@@ -29,25 +29,6 @@ p_j(x)=V_j(\lambda x/N_j),\\
 Here \(V_j\) is a real trigonometric polynomial. The coefficients supply its entire extension.
 \end{construction}
 \begin{proof}
-\textbf{Finite periodic approximants.} For integers \(j\ge2\), set
-\[
-\begin{gathered}
-t_j=1-j^{-1},\quad N_j=j^2,\\
-\epsilon_j=\lambda/(2N_j),\\
-v_j(x)=u(t_jx).
-\end{gathered}
-\]
-The spectrum of \(v_j\) lies in \([-t_j\lambda,t_j\lambda]\), by the full Fourier scaling identity, and its real bound is \(q\). Apply \emph{Resolvent sampling and positive periodization}'s positive periodization to \(v_j\), and call the result \(p_j\). It is real, bounded by \(q\), and has period \(2\pi N_j/\lambda\). Its complete finite-degree conclusion, including the vanishing triangular-spectrum endpoints, gives
-\begin{equation*}
-\begin{gathered}
-p_j(x)=V_j(\lambda x/N_j),\\
-\deg V_j\le\lceil t_jN_j\rceil\\
-=N_j-j\le N_j-1.
-\end{gathered}
-\tag{1.2}
-\end{equation*}
-Here \(V_j\) is a real trigonometric polynomial. The coefficients supply its entire extension.
-
 For any real trigonometric polynomial \(V\) of degree at most \(N-1\) with \(\sup_{\mathbb R}|V|<1\), the function \(V(\theta)-\cos(N\theta)\) has alternating strict signs at \(\theta=k\pi/N\). There are consequently \(2N\) distinct real roots in the \(2N\) open intervals of one period. With \(w=e^{i\theta}\), the Laurent polynomial becomes
 \[
 Q(w)=w^N\left(V(\theta)-\frac{w^N+w^{-N}}2\right).
@@ -118,17 +99,6 @@ The square root is defined there because its argument is nonnegative by (1.1). H
 
 The entire \(g\) is not identically zero, by its grid values. Its zeros are isolated by the Taylor argument in \emph{Sharp bounds for compact spectra}, Lemma0.1. There are finitely many in each closed grid interval: otherwise compactness would give a limit zero there, including at the endpoints, which were excluded. Two consecutive simple zeros must have opposite crossing orientations, since the sign between them is constant. The orientation just calculated is the same for all zeros in that open interval. Consequently there can be only one. This proves the complete real assertion and the precise derivative sign.
 \end{lemma}
-\begin{proof}
-At \(x=n\pi/\lambda\), \(g(x)\) is strictly negative for even \(n\) and strictly positive for odd \(n\). The intermediate value theorem therefore gives a zero in each open interval. At such a zero \(u(x)=\cos(\lambda x)\); (1.1) implies
-\[
-|u'(x)|/\lambda
-\le\sqrt{q^2-\cos^2(\lambda x)}
-<|\sin(\lambda x)|.
-\]
-The square root is defined there because its argument is nonnegative by (1.1). Hence \(g'(x)=u'(x)+\lambda\sin(\lambda x)\) is nonzero and has the sign of the sine. It has the same strict crossing orientation at every zero in a given interval.
-
-The entire \(g\) is not identically zero, by its grid values. Its zeros are isolated by the Taylor argument in \emph{Sharp bounds for compact spectra}, Lemma0.1. There are finitely many in each closed grid interval: otherwise compactness would give a limit zero there, including at the endpoints, which were excluded. Two consecutive simple zeros must have opposite crossing orientations, since the sign between them is constant. The orientation just calculated is the same for all zeros in that open interval. Consequently there can be only one. This proves the complete real assertion and the precise derivative sign.
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}cosine-\allowbreak{}crossings-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}gap-\allowbreak{}bounds.\allowbreak{}md:\allowbreak{}28-\allowbreak{}36}
 \unituses{\ref{ma:the-real-band-phase-contraction-gives-the-pointwise-bernstein-circle-bound}, \ref{ma:spectral-lesson-identity-and-maximum-principles}, \ref{ma:compact-spectrum-entire-construction}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:rolle-and-mean-value}, \ref{ma:trigonometry-arctangent-circle-length}}\end{unitnotes}
 \begin{standing}Use Ff(xi)=integral e\textasciicircum{}(-ix xi)f(x)dx, inverse factor1/(2pi), complex-linear distribution pairings without conjugation, and ordinary derivative partial\_x with its transpose minus sign. Fourier support is whole tempered-\allowbreak{}distribution support. Bounded band inputs use their unique canonical smooth/entire representative; weak-derivative inputs use the unique locally absolutely continuous representative proved in \#19. Essential and pointwise supremum bounds coincide for these continuous representatives. lambda>0, u is real bounded with whole Fourier support contained in[-\allowbreak{}lambda,lambda], and q=norm infinity of u is strictly less than1.\end{standing}
@@ -308,25 +278,12 @@ Induction shows that \(p_m\) has leading coefficient \(2^m\), degree \(m\), and 
 
 For comparison, define the probabilists' Hermite polynomials by \(h_0=1\), \(h_{m+1}(x)=xh_m(x)-h_m'(x)\). The chain rule and induction give \(p_m(s)=2^{m/2}h_m(\sqrt2\,s)\). Thus the preceding proved identity is the normalization of \href{https://dlmf.nist.gov/18.17.E22}{NIST DLMF 18.17.22}: its substitutions \(x=\sqrt2\,s\), \(y=-\sqrt2\,\xi\) turn the prefactor into \(1/\sqrt{2\pi}\), the Gaussian into \(e^{-s^2/2}\), and the phase into \(e^{-is\xi}\). Parity changes \(i^m h_m(-\sqrt2\,\xi)\) to \((-i)^m h_m(\sqrt2\,\xi)\). The local recurrence proof supplies the whole identity used here.
 \end{lemma}
-\begin{proof}
-For \(g_1(s)=e^{-s^2/2}\), F3 proves \(T_1g_1=g_1\), including the constant \(\int g_1=\sqrt{2\pi}\). Define \(p_0=1\) and \(p_{m+1}=2sp_m-p_m'\). Differentiation gives
-\[
-A^m g_1=p_mg_1,\qquad
-T_1(p_mg_1)=(-i)^m p_mg_1.
-\]
-Induction shows that \(p_m\) has leading coefficient \(2^m\), degree \(m\), and parity \(p_m(-s)=(-1)^mp_m(s)\). For parity, \(2sp_m\) and \(-p_m'\) both have the next parity. The leading term cannot cancel a derivative of smaller degree, proving nonvanishing for every \(m\). No completeness assertion about Hermite expansions is needed.
-
-For comparison, define the probabilists' Hermite polynomials by \(h_0=1\), \(h_{m+1}(x)=xh_m(x)-h_m'(x)\). The chain rule and induction give \(p_m(s)=2^{m/2}h_m(\sqrt2\,s)\). Thus the preceding proved identity is the normalization of \href{https://dlmf.nist.gov/18.17.E22}{NIST DLMF 18.17.22}: its substitutions \(x=\sqrt2\,s\), \(y=-\sqrt2\,\xi\) turn the prefactor into \(1/\sqrt{2\pi}\), the Gaussian into \(e^{-s^2/2}\), and the phase into \(e^{-is\xi}\). Parity changes \(i^m h_m(-\sqrt2\,\xi)\) to \((-i)^m h_m(\sqrt2\,\xi)\). The local recurrence proof supplies the whole identity used here.
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}euler-\allowbreak{}chains-\allowbreak{}and-\allowbreak{}fourier-\allowbreak{}eigenspaces.\allowbreak{}md:\allowbreak{}199-\allowbreak{}206}
 \unituses{\ref{ma:euler-fourier-component-29}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
 \begin{standing}Complex bilinear distribution pairings. F phi(xi)=integral exp(-i x dot xi)phi(x)dx and (Fu)(psi)=u(Fpsi). Thus F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection, and T\_n=(2pi)\textasciicircum{}(-n/2)F has T\_n\textasciicircum{}2=reflection. Schwartz seminorms are P\_\allowbreak{}N(f)=max\_\allowbreak{}|alpha|<=N sup\_x <x>\textasciicircum{}N |partial\textasciicircum{}alpha f(x)|. Indices k of Fourier eigenspaces E\_k(n)=ker(T\_n-i\textasciicircum{}k I) are modulo4. Spatial n>=1 unless the explicit zero-dimensional convention S(R\textasciicircum{}0)=C,T\_0=I is used.\end{standing}
 \begin{lemma}[The normalized Fourier transform factors on Schwartz products and fixes the product Gaussian]\label{ma:euler-fourier-component-32}
 Set \(g_n(x)=\prod_{j=1}^n g_1(x_j)=e^{-|x|^2/2}\). Absolute Fubini applies to products of Schwartz functions by F1's \(L^1\) estimate. It factors the normalized Fourier transform into the product of the normalized one-dimensional transforms. In particular \(T_ng_n=g_n\).
 \end{lemma}
-\begin{proof}
-Set \(g_n(x)=\prod_{j=1}^n g_1(x_j)=e^{-|x|^2/2}\). Absolute Fubini applies to products of Schwartz functions by F1's \(L^1\) estimate. It factors the normalized Fourier transform into the product of the normalized one-dimensional transforms. In particular \(T_ng_n=g_n\).
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}euler-\allowbreak{}chains-\allowbreak{}and-\allowbreak{}fourier-\allowbreak{}eigenspaces.\allowbreak{}md:\allowbreak{}210-\allowbreak{}210}
 \unituses{\ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
 \begin{standing}Complex bilinear distribution pairings. F phi(xi)=integral exp(-i x dot xi)phi(x)dx and (Fu)(psi)=u(Fpsi). Thus F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection, and T\_n=(2pi)\textasciicircum{}(-n/2)F has T\_n\textasciicircum{}2=reflection. Schwartz seminorms are P\_\allowbreak{}N(f)=max\_\allowbreak{}|alpha|<=N sup\_x <x>\textasciicircum{}N |partial\textasciicircum{}alpha f(x)|. Indices k of Fourier eigenspaces E\_k(n)=ker(T\_n-i\textasciicircum{}k I) are modulo4. Spatial n>=1 unless the explicit zero-dimensional convention S(R\textasciicircum{}0)=C,T\_0=I is used. This exercise is on the line.\end{standing}
@@ -351,9 +308,6 @@ Calculate \(A^2g\) and \(A^3g\). Prove that each of the four Fourier eigenspaces
 \begin{lemma}[The probabilists Hermite formula matches the local Fourier convention exactly]\label{ma:euler-fourier-component-31}
 For comparison, define the probabilists' Hermite polynomials by \(h_0=1\), \(h_{m+1}(x)=xh_m(x)-h_m'(x)\). The chain rule and induction give \(p_m(s)=2^{m/2}h_m(\sqrt2\,s)\). Thus the preceding proved identity is the normalization of \href{https://dlmf.nist.gov/18.17.E22}{NIST DLMF 18.17.22}: its substitutions \(x=\sqrt2\,s\), \(y=-\sqrt2\,\xi\) turn the prefactor into \(1/\sqrt{2\pi}\), the Gaussian into \(e^{-s^2/2}\), and the phase into \(e^{-is\xi}\). Parity changes \(i^m h_m(-\sqrt2\,\xi)\) to \((-i)^m h_m(\sqrt2\,\xi)\). The local recurrence proof supplies the whole identity used here.
 \end{lemma}
-\begin{proof}
-For comparison, define the probabilists' Hermite polynomials by \(h_0=1\), \(h_{m+1}(x)=xh_m(x)-h_m'(x)\). The chain rule and induction give \(p_m(s)=2^{m/2}h_m(\sqrt2\,s)\). Thus the preceding proved identity is the normalization of \href{https://dlmf.nist.gov/18.17.E22}{NIST DLMF 18.17.22}: its substitutions \(x=\sqrt2\,s\), \(y=-\sqrt2\,\xi\) turn the prefactor into \(1/\sqrt{2\pi}\), the Gaussian into \(e^{-s^2/2}\), and the phase into \(e^{-is\xi}\). Parity changes \(i^m h_m(-\sqrt2\,\xi)\) to \((-i)^m h_m(\sqrt2\,\xi)\). The local recurrence proof supplies the whole identity used here.
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}euler-\allowbreak{}chains-\allowbreak{}and-\allowbreak{}fourier-\allowbreak{}eigenspaces.\allowbreak{}md:\allowbreak{}206-\allowbreak{}206}
 \unituses{\ref{ma:euler-fourier-component-30}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:finite-coordinate-product-and-chain-rules}, \texttt{ext:\allowbreak{}NIST DLMF18.\allowbreak{}17.\allowbreak{}22, version1.\allowbreak{}2.\allowbreak{}8(2026), comparison statement only}}\end{unitnotes}
 \begin{standing}Complex bilinear distribution pairings. F phi(xi)=integral exp(-i x dot xi)phi(x)dx and (Fu)(psi)=u(Fpsi). Thus F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection, and T\_n=(2pi)\textasciicircum{}(-n/2)F has T\_n\textasciicircum{}2=reflection. Schwartz seminorms are P\_\allowbreak{}N(f)=max\_\allowbreak{}|alpha|<=N sup\_x <x>\textasciicircum{}N |partial\textasciicircum{}alpha f(x)|. Indices k of Fourier eigenspaces E\_k(n)=ker(T\_n-i\textasciicircum{}k I) are modulo4. Spatial n>=1 unless the explicit zero-dimensional convention S(R\textasciicircum{}0)=C,T\_0=I is used. L\_\allowbreak{}nu=x\_\allowbreak{}nu+partial\_\allowbreak{}nu, 1<=nu<=n; s=x\_nu and z are the other coordinates. R\_nu integrates from0 to s with the printed signed orientation. All function-space conclusions are on the full Schwartz space, without an L2 domain or spectral-\allowbreak{}completeness assertion. Here n2 and the datum pair is(zg2,sg2).\end{standing}
@@ -363,12 +317,6 @@ For any polynomial \(p(s,z)\), cancellation of Gaussian derivatives gives
 
 In (a), \(p=sz\) supplies both outputs. The joint kernel theorem gives all solutions \(w=(sz+c)g_2\). Each one-dimensional factor \(xg_1\) has eigenvalue \(-i\), so \(szg_2\) lies in \(E_2(2)\), while \(cg_2\) lies in \(E_0(2)\). The projections are independent, so \(c=0\) is exactly the unique \(E_2(2)\) solution. Both data have eigenvalue \(-i=i^3\), agreeing with the shift.
 \end{lemma}
-\begin{proof}
-\textbf{Solution 10.} For any polynomial \(p(s,z)\), cancellation of Gaussian derivatives gives
-\(L_1(pg_2)=(\partial_sp)g_2\) and \(L_2(pg_2)=(\partial_zp)g_2\).
-
-In (a), \(p=sz\) supplies both outputs. The joint kernel theorem gives all solutions \(w=(sz+c)g_2\). Each one-dimensional factor \(xg_1\) has eigenvalue \(-i\), so \(szg_2\) lies in \(E_2(2)\), while \(cg_2\) lies in \(E_0(2)\). The projections are independent, so \(c=0\) is exactly the unique \(E_2(2)\) solution. Both data have eigenvalue \(-i=i^3\), agreeing with the shift.
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}euler-\allowbreak{}chains-\allowbreak{}and-\allowbreak{}fourier-\allowbreak{}eigenspaces.\allowbreak{}md:\allowbreak{}361-\allowbreak{}364}
 \unituses{\ref{ma:euler-fourier-component-36}, \ref{ma:euler-fourier-component-32}, \ref{ma:euler-fourier-component-29}}\end{unitnotes}
 \begin{standing}Complex bilinear distribution pairings. F phi(xi)=integral exp(-i x dot xi)phi(x)dx and (Fu)(psi)=u(Fpsi). Thus F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection, and T\_n=(2pi)\textasciicircum{}(-n/2)F has T\_n\textasciicircum{}2=reflection. Schwartz seminorms are P\_\allowbreak{}N(f)=max\_\allowbreak{}|alpha|<=N sup\_x <x>\textasciicircum{}N |partial\textasciicircum{}alpha f(x)|. Indices k of Fourier eigenspaces E\_k(n)=ker(T\_n-i\textasciicircum{}k I) are modulo4. Spatial n>=1 unless the explicit zero-dimensional convention S(R\textasciicircum{}0)=C,T\_0=I is used. L\_\allowbreak{}nu=x\_\allowbreak{}nu+partial\_\allowbreak{}nu, 1<=nu<=n; s=x\_nu and z are the other coordinates. R\_nu integrates from0 to s with the printed signed orientation. All function-space conclusions are on the full Schwartz space, without an L2 domain or spectral-\allowbreak{}completeness assertion. Here n2 and the datum pair is(sg2,0).\end{standing}
@@ -383,17 +331,6 @@ w&=\tfrac18(4s^2-2)g_2+(c+\tfrac14)g_2.
 \end{equation*}
 The first component is nonzero in \(E_2(2)\), and the second belongs to \(E_0(2)\). Hence exactly \(c=-1/4\) gives a single-eigenspace solution, in \(E_2(2)\); every other solution has both components. There is no \(E_0(2)\) solution: its first output would lie in \(E_1(2)\), whereas the nonzero datum \(sg_2\) lies in \(E_3(2)\). The complete \(E_0(2)\) ambiguity refers to differences of unrestricted solutions, which are exactly \(\mathbb Cg_2\), not to an \(E_0(2)\) solution for these data.
 \end{lemma}
-\begin{proof}
-In (b), \(p=s^2/2\) supplies the two outputs. Again the full set is \(w=(s^2/2+c)g_2\). The exact decomposition is
-\begin{equation*}
-\begin{aligned}
-\tfrac12s^2&=\tfrac18(4s^2-2)+\tfrac14,\\
-w&=\tfrac18(4s^2-2)g_2+(c+\tfrac14)g_2.
-\end{aligned}
-\tag{J10}
-\end{equation*}
-The first component is nonzero in \(E_2(2)\), and the second belongs to \(E_0(2)\). Hence exactly \(c=-1/4\) gives a single-eigenspace solution, in \(E_2(2)\); every other solution has both components. There is no \(E_0(2)\) solution: its first output would lie in \(E_1(2)\), whereas the nonzero datum \(sg_2\) lies in \(E_3(2)\). The complete \(E_0(2)\) ambiguity refers to differences of unrestricted solutions, which are exactly \(\mathbb Cg_2\), not to an \(E_0(2)\) solution for these data.
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}euler-\allowbreak{}chains-\allowbreak{}and-\allowbreak{}fourier-\allowbreak{}eigenspaces.\allowbreak{}md:\allowbreak{}366-\allowbreak{}374}
 \unituses{\ref{ma:euler-fourier-component-36}, \ref{ma:euler-fourier-component-30}, \ref{ma:euler-fourier-component-2}, \ref{ma:euler-fourier-component-29}}\end{unitnotes}
 
@@ -497,20 +434,11 @@ Together with (3.5) this proves (3.4), with a constant independent of \(B,t\).
 \begin{lemma}[The uniform Gaussian bound and concentration extend to compact finite-regularity tests]\label{ma:gaussian-finite-test-approximation}
 For compact \(C^k\) tests, the U008 approximation has a common compact support and converges in every derivative through order \(k\). On that support it also converges in the \(L^1\) norms in (3.4). The estimate makes the normalized pairings converge uniformly over \(t>0\) and \(B\) as the smooth approximations converge. At each fixed \(B,t\), their ordinary integrals in (3.3) converge to the displayed integral by uniform convergence on that compact support. Passing the uniform estimate, then using the smooth concentration limit and a three-term difference estimate, proves both (3.4) and the mass limit for the \(C^k\) test. \(\square\)
 \end{lemma}
-\begin{proof}
-For compact \(C^k\) tests, the U008 approximation has a common compact support and converges in every derivative through order \(k\). On that support it also converges in the \(L^1\) norms in (3.4). The estimate makes the normalized pairings converge uniformly over \(t>0\) and \(B\) as the smooth approximations converge. At each fixed \(B,t\), their ordinary integrals in (3.3) converge to the displayed integral by uniform convergence on that compact support. Passing the uniform estimate, then using the smooth concentration limit and a three-term difference estimate, proves both (3.4) and the mass limit for the \(C^k\) test.
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}point-\allowbreak{}sources-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}gaussian-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}244-\allowbreak{}244}
 \unituses{\ref{ma:compact-smooth-mollification-preserves-support-control-and-finite-jets}, \ref{ma:smooth-gaussian-pairing-uniform-bound}, \ref{ma:gaussian-multiplier-test-pairing}}\end{unitnotes}
 \begin{standing}n>=1 is an integer. Distribution and Fourier-transpose pairings are complex bilinear. Delta is the point mass at the origin and Delta\_x=sum partial\_j\textasciicircum{}2 is the positive-sign differential expression, with Fourier symbol -|xi|\textasciicircum{}2. Fourier transform uses exp(-i x dot xi), inverse uses (2 pi)\textasciicircum{}-n exp(i x dot xi). B and A are complex symmetric invertible matrices whose entrywise real parts are positive semidefinite; strict positivity is specified when required. g is the matrix-domain square root of the determinant, positive on real positive definite matrices, extended from that domain to its invertible semidefinite boundary. It is not the scalar principal square root of det. t>0. N(h)=||h||\_\allowbreak{}1+||h||\_\allowbreak{}infinity.\allowbreak{} Fixed-B estimates do not assert a uniform constant in B. All compact tests are supported in Euclidean space; compact C\textasciicircum{}k tests are extended by zero.\end{standing}
 \begin{lemma}[Support-independent Gaussian estimates extend to integrable vanishing-jet tails]\label{ma:vanishing-jet-estimate-noncompact-extension}
-We first extend (5.1) to the specific noncompact remainders needed here. Suppose a \(C^{2j}\) function \(\psi\) has zero jets below \(2j\), and every derivative through order \(2j\) is integrable and tends to zero at infinity. Choose a smooth compact cutoff \(\chi_R(x)=\chi(x/R)\), equal to one near zero, with \(R\to\infty\). The product rule gives
-\begin{equation*}
-N\bigl(\partial^\alpha(\chi_R\psi-\psi)\bigr)\longrightarrow0
- \quad (|\alpha|\le2j).
-\tag{J7}
-\end{equation*}
-For the term without a derivative on the cutoff, the \(L^1\) tail and the supremum of the derivative outside a growing ball tend to zero. A term with \(q\ge1\) cutoff derivatives has coefficient bounded by \(CR^{-q}\), supported outside that ball, and is bounded by the corresponding \(L^1\) or supremum norm of a lower derivative of \(\psi\). These estimates prove (J7). The cutoffs do not alter any jet at zero for large \(R\). Apply Lemma 5.1 to \(\chi_R\psi\); its support-independent constant permits passage to the limit. The integrals converge by the \(L^1\) difference and \(|e^{-x^TBx/t}|\le1\). Thus (5.1) holds for \(\psi\).
+
 \end{lemma}
 \begin{proof}
 We first extend (5.1) to the specific noncompact remainders needed here. Suppose a \(C^{2j}\) function \(\psi\) has zero jets below \(2j\), and every derivative through order \(2j\) is integrable and tends to zero at infinity. Choose a smooth compact cutoff \(\chi_R(x)=\chi(x/R)\), equal to one near zero, with \(R\to\infty\). The product rule gives
@@ -538,20 +466,6 @@ The product rule shows that \(\partial^\alpha\psi(0)=0\) for every \(|\alpha|<k\
 \end{equation*}
 The extended Lemma 5.1, with \(j=k/2\), bounds the normalized remainder by the right side times \(t^{(k-n)/2}\le1\).
 \end{lemma}
-\begin{proof}
-Let \(T\) be the Taylor polynomial through degree \(k-1\) at zero of \(\phi(x)e^{|x|^2}\), and write
-\begin{equation*}
-\phi=T e^{-|x|^2}+\psi .
-\tag{J8}
-\end{equation*}
-The product rule shows that \(\partial^\alpha\psi(0)=0\) for every \(|\alpha|<k\). Each coefficient of \(T\) is a fixed finite linear combination of derivatives of \(\phi\) at zero, hence is bounded by \(C_{k,n}\sum_{|\alpha|<k}\|\partial^\alpha\phi\|_\infty\). Derivatives of every fixed monomial times \(e^{-|x|^2}\) are integrable, bounded, and tend to zero at infinity, by the Gaussian estimates in the Fourier foundation. Consequently
-\begin{equation*}
-\sum_{|\alpha|\le k}N(\partial^\alpha\psi)
- \le C_{k,n}\sum_{|\alpha|\le k}N(\partial^\alpha\phi).
-\tag{J9}
-\end{equation*}
-The extended Lemma 5.1, with \(j=k/2\), bounds the normalized remainder by the right side times \(t^{(k-n)/2}\le1\).
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}point-\allowbreak{}sources-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}gaussian-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}484-\allowbreak{}495}
 \unituses{\ref{ma:vanishing-jet-estimate-noncompact-extension}, \ref{ma:homogeneous-polynomial-apolar-symmetry}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}}\end{unitnotes}
 \begin{standing}n>=1 is an integer. Distribution and Fourier-transpose pairings are complex bilinear. Delta is the point mass at the origin and Delta\_x=sum partial\_j\textasciicircum{}2 is the positive-sign differential expression, with Fourier symbol -|xi|\textasciicircum{}2. Fourier transform uses exp(-i x dot xi), inverse uses (2 pi)\textasciicircum{}-n exp(i x dot xi). B and A are complex symmetric invertible matrices whose entrywise real parts are positive semidefinite; strict positivity is specified when required. g is the matrix-domain square root of the determinant, positive on real positive definite matrices, extended from that domain to its invertible semidefinite boundary. It is not the scalar principal square root of det. t>0. N(h)=||h||\_\allowbreak{}1+||h||\_\allowbreak{}infinity.\allowbreak{} Fixed-B estimates do not assert a uniform constant in B. All compact tests are supported in Euclidean space; compact C\textasciicircum{}k tests are extended by zero.\end{standing}
@@ -686,33 +600,6 @@ Both coordinate exponents are odd, while the total degree is even. \(\square\)
 
 For a diagonal \(B\), reflection in any single coordinate preserves the whole weight. An odd exponent in that coordinate then does force zero. With cross terms, the symmetry that always remains is simultaneous reflection in every coordinate.
 \end{example}
-\begin{proof}
-To see the last assertion, take
-\begin{equation*}
-B=\begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad
- P(x)=x_1x_2,\qquad
- D_t=(t+1)(t+3).
-\tag{J4}
-\end{equation*}
-Here \(g(B)=\sqrt3\), \(g(C_t)=\sqrt{D_t}\), and
-\[
- C_t^{-1}=\frac1{D_t}
-       \begin{pmatrix}t+2&-1\\-1&t+2\end{pmatrix}.
-\]
-The two mixed derivatives in \(\Delta_{C_t^{-1}}P\) give \(-2/D_t\). Hence
-\begin{equation*}
-\begin{aligned}
- \int e^{-x^TBx/t}x_1x_2e^{-|x|^2}\,dx
-    &=-\frac{\pi t^2}{2D_t^{3/2}},\\
- M_t^B(x_1x_2e^{-|x|^2})
-    &=-\frac{\sqrt3\,t}{2D_t^{3/2}}\ne0.
- \end{aligned}
-\tag{J5}
-\end{equation*}
-Both coordinate exponents are odd, while the total degree is even. \(\square\)
-
-For a diagonal \(B\), reflection in any single coordinate preserves the whole weight. An odd exponent in that coordinate then does force zero. With cross terms, the symmetry that always remains is simultaneous reflection in every coordinate.
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}point-\allowbreak{}sources-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}gaussian-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}300-\allowbreak{}324}
 \unituses{\ref{ma:finite-polynomial-gaussian-moment-formula}, \ref{ma:accretive-matrix-determinant-branch}, \ref{ma:homogeneous-polynomial-apolar-symmetry}}\end{unitnotes}
 \begin{standing}n>=1 is an integer. Distribution and Fourier-transpose pairings are complex bilinear. Delta is the point mass at the origin and Delta\_x=sum partial\_j\textasciicircum{}2 is the positive-sign differential expression, with Fourier symbol -|xi|\textasciicircum{}2. Fourier transform uses exp(-i x dot xi), inverse uses (2 pi)\textasciicircum{}-n exp(i x dot xi). B and A are complex symmetric invertible matrices whose entrywise real parts are positive semidefinite; strict positivity is specified when required. g is the matrix-domain square root of the determinant, positive on real positive definite matrices, extended from that domain to its invertible semidefinite boundary. It is not the scalar principal square root of det. t>0. N(h)=||h||\_\allowbreak{}1+||h||\_\allowbreak{}infinity.\allowbreak{} Fixed-B estimates do not assert a uniform constant in B. All compact tests are supported in Euclidean space; compact C\textasciicircum{}k tests are extended by zero.\end{standing}
@@ -861,15 +748,6 @@ This proves concentration for smooth tests.
 
 Finally approximate a compact \(C^k\) test by compact smooth tests on one common support, converging in \(C^k\), using the proved approximation in U008. On that support their \(L^1\) derivative differences also tend to zero. Multiplication of (J6) by the fixed factor \(\pi^{-n/2}|g(B)|\) gives a uniform bound on the difference of their normalized pairings for all \(0<t<1\). The values at zero converge as well. In the three-term difference between \(M_t^B(\phi)\) and \(\phi(0)\), first make these two approximation errors small, and then use the smooth concentration limit. This proves the assertion at exactly the stated finite regularity. \(\square\)
 \end{lemma}
-\begin{proof}
-Apply (J1) separately to the homogeneous parts of \(T\). Odd total degrees vanish. A term of degree \(2m\) is bounded after division by \(t^{n/2}\) by a constant times \(t^m\) times its coefficient norm. The inverse \(C_t^{-1}\) and \(g(C_t)^{-1}\) are uniformly bounded for \(0\le t\le1\): the entire path has invertible matrices, with compact parameter interval, and Lemma 2.1 supplies the continuous nonzero branch. There are finitely many polynomial terms. Together with (J9) this proves (J6).
-
-For a compact smooth \(\phi\), make (J8) instead with any even \(K>n\). The normalized remainder is \(O(t^{(K-n)/2})\), tending to zero. In the polynomial part, every positive even degree tends to zero after normalization, while the constant term contributes
-\(\phi(0)g(B)/g(B+tI)\to\phi(0)\).
-This proves concentration for smooth tests.
-
-Finally approximate a compact \(C^k\) test by compact smooth tests on one common support, converging in \(C^k\), using the proved approximation in U008. On that support their \(L^1\) derivative differences also tend to zero. Multiplication of (J6) by the fixed factor \(\pi^{-n/2}|g(B)|\) gives a uniform bound on the difference of their normalized pairings for all \(0<t<1\). The values at zero converge as well. In the three-term difference between \(M_t^B(\phi)\) and \(\phi(0)\), first make these two approximation errors small, and then use the smooth concentration limit. This proves the assertion at exactly the stated finite regularity.
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}point-\allowbreak{}sources-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}gaussian-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}497-\allowbreak{}503}
 \unituses{\ref{ma:accretive-matrix-determinant-branch}, \ref{ma:polynomial-complex-gaussian-moments}, \ref{ma:compact-smooth-mollification-preserves-support-control-and-finite-jets}}\end{unitnotes}
 
@@ -932,18 +810,12 @@ For \(n=2\), monotone integration of \(\sum_{j\ge0}t^j=(1-t)^{-1}\) on \([0,\rho
 \begin{lemma}[The determinant branch extends locally across every invertible semidefinite endpoint]\label{ma:local-determinant-branch-at-boundary}
 If \(\operatorname{Re}B\ge0\) and \(B\) is invertible, \(C_s(B)\) has strictly positive real part for \(s<1\) and an invertible endpoint at \(s=1\). The continuous nonzero determinant on this compact segment has positive minimum modulus. Uniform continuity gives a neighborhood of \(B\) on which every \(C_s\) stays invertible. Formula (2.4) therefore defines a holomorphic extension there by the same rational bounds. The formulas coincide wherever both are defined, and their values on the semidefinite set are their limits along \(B+\varepsilon I\). This proves the stated continuous and local holomorphic extension.
 \end{lemma}
-\begin{proof}
-If \(\operatorname{Re}B\ge0\) and \(B\) is invertible, \(C_s(B)\) has strictly positive real part for \(s<1\) and an invertible endpoint at \(s=1\). The continuous nonzero determinant on this compact segment has positive minimum modulus. Uniform continuity gives a neighborhood of \(B\) on which every \(C_s\) stays invertible. Formula (2.4) therefore defines a holomorphic extension there by the same rational bounds. The formulas coincide wherever both are defined, and their values on the semidefinite set are their limits along \(B+\varepsilon I\). This proves the stated continuous and local holomorphic extension.
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}point-\allowbreak{}sources-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}gaussian-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}149-\allowbreak{}149}
 \unituses{\ref{ma:jacobi-determinant-differentiation}, \ref{ma:holomorphic-matrix-inversion}, \ref{ma:symmetric-accretive-matrix-domains}, \ref{ma:polydisk-cauchy-power-series}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
 \begin{standing}n>=1 is an integer. Distribution and Fourier-transpose pairings are complex bilinear. Delta is the point mass at the origin and Delta\_x=sum partial\_j\textasciicircum{}2 is the positive-sign differential expression, with Fourier symbol -|xi|\textasciicircum{}2. Fourier transform uses exp(-i x dot xi), inverse uses (2 pi)\textasciicircum{}-n exp(i x dot xi). B and A are complex symmetric invertible matrices whose entrywise real parts are positive semidefinite; strict positivity is specified when required. g is the matrix-domain square root of the determinant, positive on real positive definite matrices, extended from that domain to its invertible semidefinite boundary. It is not the scalar principal square root of det. t>0. N(h)=||h||\_\allowbreak{}1+||h||\_\allowbreak{}infinity.\allowbreak{} Fixed-B estimates do not assert a uniform constant in B. All compact tests are supported in Euclidean space; compact C\textasciicircum{}k tests are extended by zero.\end{standing}
 \begin{lemma}[The Gaussian transform integral depends holomorphically on accretive matrix entries]\label{ma:holomorphic-complex-gaussian-integral}
 For fixed real \(\xi\), both sides are holomorphic in the \(n(n+1)/2\) independent symmetric entries on \(\mathcal H\). On a compact subset of this cone, compactness of its product with the real unit sphere gives one \(c>0\) with \(x^T\operatorname{Re}B\,x\ge c|x|^2\). Each matrix-entry derivative of the integrand is a polynomial in \(x\) times that integrand. A polynomial times \(e^{-c|x|^2}\) is integrable, by the scalar Gaussian estimates in F3 and Fubini. Dominated difference quotients therefore give joint continuity and coordinate holomorphy, hence full holomorphy by U015's polydisk proof. The branch and rational inverse give it for the right side too.
 \end{lemma}
-\begin{proof}
-For fixed real \(\xi\), both sides are holomorphic in the \(n(n+1)/2\) independent symmetric entries on \(\mathcal H\). On a compact subset of this cone, compactness of its product with the real unit sphere gives one \(c>0\) with \(x^T\operatorname{Re}B\,x\ge c|x|^2\). Each matrix-entry derivative of the integrand is a polynomial in \(x\) times that integrand. A polynomial times \(e^{-c|x|^2}\) is integrable, by the scalar Gaussian estimates in F3 and Fubini. Dominated difference quotients therefore give joint continuity and coordinate holomorphy, hence full holomorphy by U015's polydisk proof. The branch and rational inverse give it for the right side too.
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}point-\allowbreak{}sources-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}gaussian-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}204-\allowbreak{}204}
 \unituses{\ref{ma:symmetric-accretive-matrix-domains}, \ref{ma:polydisk-cauchy-power-series}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
 \begin{standing}n>=1 is an integer. Distribution and Fourier-transpose pairings are complex bilinear. Delta is the point mass at the origin and Delta\_x=sum partial\_j\textasciicircum{}2 is the positive-sign differential expression, with Fourier symbol -|xi|\textasciicircum{}2. Fourier transform uses exp(-i x dot xi), inverse uses (2 pi)\textasciicircum{}-n exp(i x dot xi). B and A are complex symmetric invertible matrices whose entrywise real parts are positive semidefinite; strict positivity is specified when required. g is the matrix-domain square root of the determinant, positive on real positive definite matrices, extended from that domain to its invertible semidefinite boundary. It is not the scalar principal square root of det. t>0. N(h)=||h||\_\allowbreak{}1+||h||\_\allowbreak{}infinity.\allowbreak{} Fixed-B estimates do not assert a uniform constant in B. All compact tests are supported in Euclidean space; compact C\textasciicircum{}k tests are extended by zero.\end{standing}
@@ -960,19 +832,6 @@ There is no need for the real and imaginary parts to commute. For example
 \end{equation*}
 Its determinant is \(1+i\), and the displayed real parts are semidefinite. Formula (3.5) still has a multiplier of modulus at most one, even though the original Gaussian lacks decay in one real direction. Purely imaginary invertible matrices are included for the same reason.
 \end{example}
-\begin{proof}
-There is no need for the real and imaginary parts to commute. For example
-\begin{equation*}
-\begin{aligned}
- B&=\begin{pmatrix}1&i\\ i&i\end{pmatrix},&
- \operatorname{Re}B&=\begin{pmatrix}1&0\\0&0\end{pmatrix},\\
- \operatorname{Re}B^{-1}
-    &=\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
- \end{aligned}
-\tag{3.7}
-\end{equation*}
-Its determinant is \(1+i\), and the displayed real parts are semidefinite. Formula (3.5) still has a multiplier of modulus at most one, even though the original Gaussian lacks decay in one real direction. Purely imaginary invertible matrices are included for the same reason.
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}point-\allowbreak{}sources-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}gaussian-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}246-\allowbreak{}256}
 \unituses{\ref{ma:inverse-preserves-accretivity}}\end{unitnotes}
 \begin{standing}n>=1 is an integer. Distribution and Fourier-transpose pairings are complex bilinear. Delta is the point mass at the origin and Delta\_x=sum partial\_j\textasciicircum{}2 is the positive-sign differential expression, with Fourier symbol -|xi|\textasciicircum{}2. Fourier transform uses exp(-i x dot xi), inverse uses (2 pi)\textasciicircum{}-n exp(i x dot xi). B and A are complex symmetric invertible matrices whose entrywise real parts are positive semidefinite; strict positivity is specified when required. g is the matrix-domain square root of the determinant, positive on real positive definite matrices, extended from that domain to its invertible semidefinite boundary. It is not the scalar principal square root of det. t>0. N(h)=||h||\_\allowbreak{}1+||h||\_\allowbreak{}infinity.\allowbreak{} Fixed-B estimates do not assert a uniform constant in B. All compact tests are supported in Euclidean space; compact C\textasciicircum{}k tests are extended by zero.\end{standing}
@@ -1028,9 +887,7 @@ Finally diagonalize \(H=Q\operatorname{diag}(h_j)Q^T\) with real orthogonal \(Q\
 For example \(\det(iI_4)=1\), but the branch prescribed by its matrix path is \(g(iI_4)=e^{i\pi}=-1\).
 \end{example}
 \begin{proof}
-Finally diagonalize \(H=Q\operatorname{diag}(h_j)Q^T\) with real orthogonal \(Q\). Uniqueness gives \(g(QBQ^T)=g(B)\) on \(\mathcal H\), and continuity gives it on the boundary. On diagonal matrices in \(\mathcal H\), the branch is the product of scalar square roots on the right half-plane: the product is holomorphic, squares to the determinant, and is positive on positive real diagonals. The scalar right-half-plane logarithm, proved in U017, has argument tending to \(\pi/2\) or \(-\pi/2\) at a nonzero positive or negative imaginary number. Consequently the \(j\)-th factor at \(\varepsilon+ih_j\) tends to \(|h_j|^{1/2}e^{i\pi\operatorname{sign}(h_j)/4}\). Their product gives (2.3). \(\square\)
-
-For example \(\det(iI_4)=1\), but the branch prescribed by its matrix path is \(g(iI_4)=e^{i\pi}=-1\).
+Finally diagonalize \(H=Q\operatorname{diag}(h_j)Q^T\) with real orthogonal \(Q\). Uniqueness gives \(g(QBQ^T)=g(B)\) on \(\mathcal H\), and continuity gives it on the boundary. On diagonal matrices in \(\mathcal H\), the branch is the product of scalar square roots on the right half-plane: the product is holomorphic, squares to the determinant, and is positive on positive real diagonals. The scalar right-half-plane logarithm, proved in U017, has argument tending to \(\pi/2\) or \(-\pi/2\) at a nonzero positive or negative imaginary number. Consequently the \(j\)-th factor at \(\varepsilon+ih_j\) tends to \(|h_j|^{1/2}e^{i\pi\operatorname{sign}(h_j)/4}\). Their product gives (2.3).
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}point-\allowbreak{}sources-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}gaussian-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}162-\allowbreak{}162}
 \unituses{\ref{ma:accretive-matrix-determinant-branch}}\end{unitnotes}
@@ -1063,9 +920,6 @@ Equality on the real positive definite matrices suffices here. Around a fixed su
 \begin{lemma}[Strictly accretive Gaussian transforms pass to invertible semidefinite matrices]\label{ma:semidefinite-gaussian-fourier-limit}
 For a boundary matrix take \(B_\varepsilon=B+\varepsilon I\). Since \(\operatorname{Re}B_\varepsilon\ge0\), the original exponential has modulus at most one; dominated convergence against each Schwartz test gives its tempered limit. Formula (2.5) gives the same bound for the transformed exponential. The constants \(g(B_\varepsilon)^{-1}\) and the inverse matrices converge, so the transformed expressions also converge against each Schwartz test. The Fourier transpose is continuous for this convergence, by F5. Passing to the limit proves (3.2) for every \(B\in\overline{\mathcal H}^{\times}\).
 \end{lemma}
-\begin{proof}
-For a boundary matrix take \(B_\varepsilon=B+\varepsilon I\). Since \(\operatorname{Re}B_\varepsilon\ge0\), the original exponential has modulus at most one; dominated convergence against each Schwartz test gives its tempered limit. Formula (2.5) gives the same bound for the transformed exponential. The constants \(g(B_\varepsilon)^{-1}\) and the inverse matrices converge, so the transformed expressions also converge against each Schwartz test. The Fourier transpose is continuous for this convergence, by F5. Passing to the limit proves (3.2) for every \(B\in\overline{\mathcal H}^{\times}\).
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}point-\allowbreak{}sources-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}gaussian-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}208-\allowbreak{}208}
 \unituses{\ref{ma:strictly-accretive-gaussian-transform}, \ref{ma:local-determinant-branch-at-boundary}, \ref{ma:inverse-preserves-accretivity}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
 \begin{standing}n>=1 is an integer. Distribution and Fourier-transpose pairings are complex bilinear. Delta is the point mass at the origin and Delta\_x=sum partial\_j\textasciicircum{}2 is the positive-sign differential expression, with Fourier symbol -|xi|\textasciicircum{}2. Fourier transform uses exp(-i x dot xi), inverse uses (2 pi)\textasciicircum{}-n exp(i x dot xi). B and A are complex symmetric invertible matrices whose entrywise real parts are positive semidefinite; strict positivity is specified when required. g is the matrix-domain square root of the determinant, positive on real positive definite matrices, extended from that domain to its invertible semidefinite boundary. It is not the scalar principal square root of det. t>0. N(h)=||h||\_\allowbreak{}1+||h||\_\allowbreak{}infinity.\allowbreak{} Fixed-B estimates do not assert a uniform constant in B. All compact tests are supported in Euclidean space; compact C\textasciicircum{}k tests are extended by zero.\end{standing}
@@ -1102,7 +956,6 @@ M_t^B(\phi)=(2\pi)^{-n}
        \int e^{-t\xi^TB^{-1}\xi/4}\widehat\phi(\xi)\,d\xi.
 \tag{3.5}
 \end{equation*}
-Precisely, if \(u=(\pi t)^{-n/2}g(B)e^{-x^TBx/t}\), then \(Fu\) is the displayed exponential. The inverse test transform is \((2\pi)^{-n}\widehat\phi(-\xi)\). Changing \(\xi\) to \(-\xi\) and using evenness gives (3.5), including its sign and factor. Its multiplier has modulus at most one by (2.5), and tends pointwise to one as \(t\downarrow0\). Since \(\widehat\phi\in L^1\), dominated convergence and inversion at zero prove the concentration for Schwartz tests, including compact smooth ones.
 \end{lemma}
 \begin{proof}
 Precisely, if \(u=(\pi t)^{-n/2}g(B)e^{-x^TBx/t}\), then \(Fu\) is the displayed exponential. The inverse test transform is \((2\pi)^{-n}\widehat\phi(-\xi)\). Changing \(\xi\) to \(-\xi\) and using evenness gives (3.5), including its sign and factor. Its multiplier has modulus at most one by (2.5), and tends pointwise to one as \(t\downarrow0\). Since \(\widehat\phi\in L^1\), dominated convergence and inversion at zero prove the concentration for Schwartz tests, including compact smooth ones.
@@ -1205,22 +1058,6 @@ When \(r=0\), take \(Q=c\). Because the number of factors is even, this is \(T\)
 
 There are at most \(2N\) available cell interiors, each allowing at most one. Thus every cell has exactly one interior crossing, and no corner can be zero. Strict monotonicity then gives \(G_s<0\) at each minimum corner and \(G_s>0\) at each maximum corner. This proves the full periodic comparison, for every translate \(s\).
 \end{lemma}
-\begin{proof}
-First suppose \(q=L<1\). Let \(h_\mu\) be the displayed triangle with \(\lambda\) replaced by \(\mu\), and translate it by an arbitrary \(s\). Its period \(T/N\) implies that every \(T\)-periodic coefficient is zero unless its index is a multiple of \(N\): translate the coefficient integral by \(T/N\) and compare its phase. Its zero coefficient is zero by integrating the two linear pieces of a triangle period. Thus
-\(G_s(x)=h_\mu(x-s)-v(x)\) is orthogonal, by ordinary integration, to every trigonometric polynomial of degree at most \(N-1\) on this circle.
-
-The triangle has \(2N\) monotone cells in one period, each of length \(\pi/\mu\). For \(x<y\) in an increasing cell, the increment of the difference is at least \((1-q)(y-x)>0\); in a decreasing cell it is at most \(-(1-q)(y-x)<0\). These follow directly from the triangle's slopes and the Lipschitz increment bound. Thus the difference is strictly monotone on each whole cell. It has at most one zero in the interior of each cell. A zero at a corner is a strict local minimum or maximum and is not a sign change. All zeros are finite in number, and all sign changes occur in the cell interiors.
-
-A continuous periodic real function with finitely many zeros has an even number \(2r\) of sign changes. If \(2r<2N\), list their points \(x_1,\ldots,x_{2r}\) in cyclic order and form
-\begin{equation*}
-Q(x)=c\prod_{\ell=1}^{2r}
-       \sin\!\left(\frac{\pi(x-x_\ell)}T\right).
-\tag{2.4}
-\end{equation*}
-When \(r=0\), take \(Q=c\). Because the number of factors is even, this is \(T\)-periodic; expanding the finite product of exponentials shows that its degree is at most \(r<N\). Its signs change precisely at the listed points. Choose \(c=1\) or \(-1\) so that \(G_sQ\ge0\) on the whole circle. Tangential zeros of \(G_s\) do not change its sign and introduce no difficulty. The product is positive on a nonempty open interval, since neither function vanishes on an interval. Therefore \(\int_0^T G_sQ>0\), contradicting the stated orthogonality. This proves that \(G_s\) has at least \(2N\) sign changes.
-
-There are at most \(2N\) available cell interiors, each allowing at most one. Thus every cell has exactly one interior crossing, and no corner can be zero. Strict monotonicity then gives \(G_s<0\) at each minimum corner and \(G_s>0\) at each maximum corner. This proves the full periodic comparison, for every translate \(s\).
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}cosine-\allowbreak{}crossings-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}gap-\allowbreak{}bounds.\allowbreak{}md:\allowbreak{}130-\allowbreak{}143}
 \unituses{\ref{ma:a-finite-product-of-sines-detects-too-few-periodic-sign-changes}, \ref{ma:the-triangle-has-zero-mean-and-no-nonmultiple-low-periodic-coefficients}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
 
@@ -1235,24 +1072,6 @@ There is a finite uniform constant
 C_\varphi=\sup_{s\in\mathbb R}
                 \sum_{k\in\mathbb Z}|\varphi'(s+\pi k)|<\infty.
 \]
-Here is an explicit bound. The finite triangular integral for \(\varphi\) gives \(|\varphi'|\le2/3\) everywhere. Its explicit derivative for \(|s|\ge1\) gives \(|\varphi'(s)|\le3|s|^{-2}\). Reduce \(s\) to \([-\pi/2,\pi/2]\); for \(k\ne0\), \(|s+\pi k|\ge\pi|k|/2>1\). The reciprocal-square comparison \(\sum_{k\ge1}k^{-2}\le1+\int_1^\infty t^{-2}dt=2\) then gives
-\begin{equation*}
-C_\varphi\le\frac23+\frac{48}{\pi^2}.
-\tag{2.5}
-\end{equation*}
-Each summand in \emph{Resolvent sampling and positive periodization}'s formula is locally absolutely continuous. Its weak derivative is represented by
-\[
-\begin{gathered}
-u'(x+ak)\varphi(\epsilon x+\pi k)\\
-{}+\epsilon u(x+ak)\varphi'(\epsilon x+\pi k)
-\end{gathered}
-\]
-almost everywhere. On every compact interval the function tails converge uniformly, and the derivative tails converge in the essential supremum norm, by the reciprocal-square bounds and \(|u'|\le M\), \(|u|\le B\). The product formula follows directly by applying the distributional product rule to the smooth weight. Uniform convergence of functions and convergence of the derivative tails in essential supremum give the corresponding weak derivative for the sum, by pairing with compact tests. The proved weak primitive theorem then gives its locally absolutely continuous representative; continuity identifies it with the displayed sum. The positive partition sums to one, and (2.5) bounds the second term of the derivative. Hence
-\begin{equation*}
-\|u_\epsilon'\|_\infty\le M+\epsilon B C_\varphi.
-\tag{2.6}
-\end{equation*}
-This is a global estimate; no continuity of \(u'\) was assumed.
 \end{lemma}
 \begin{proof}
 Here is an explicit bound. The finite triangular integral for \(\varphi\) gives \(|\varphi'|\le2/3\) everywhere. Its explicit derivative for \(|s|\ge1\) gives \(|\varphi'(s)|\le3|s|^{-2}\). Reduce \(s\) to \([-\pi/2,\pi/2]\); for \(k\ne0\), \(|s+\pi k|\ge\pi|k|/2>1\). The reciprocal-square comparison \(\sum_{k\ge1}k^{-2}\le1+\int_1^\infty t^{-2}dt=2\) then gives
@@ -1322,18 +1141,6 @@ u(x)=\int\psi(t)\\
 \end{equation*}
 The right side is finite and uniform in \(x\). This proves boundedness without adding it to the hypotheses. Write \(B=\|u\|_\infty<\infty\). If \(M=0\), (2.2) already gives \(u=0\).
 \end{lemma}
-\begin{proof}
-Choose \(\chi\in C_c^\infty((-\lambda,\lambda))\) equal to one near zero, and let \(\psi=G\chi\) under Fourier inversion. This \(\psi\) is Schwartz and \(\int\psi=\chi(0)=1\). \emph{Tempered growth and spectral cutoffs}'s complete global convolution identity gives \(F(u*\psi)=\chi Fu=0\), so the smooth convolution is zero. Its integral is absolutely convergent, because \(u\) has at most linear growth. Consequently, everywhere,
-\begin{equation*}
-\begin{gathered}
-u(x)=\int\psi(t)\\
-{}\times\bigl(u(x)-u(x-t)\bigr)\,dt,\\
-|u(x)|\le M\int|t\psi(t)|\,dt.
-\end{gathered}
-\tag{2.2}
-\end{equation*}
-The right side is finite and uniform in \(x\). This proves boundedness without adding it to the hypotheses. Write \(B=\|u\|_\infty<\infty\). If \(M=0\), (2.2) already gives \(u=0\).
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}cosine-\allowbreak{}crossings-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}gap-\allowbreak{}bounds.\allowbreak{}md:\allowbreak{}112-\allowbreak{}121}
 \unituses{\ref{ma:a-real-distribution-with-bounded-weak-derivative-has-a-unique-global-lipschitz-representative}, \ref{ma:schwartz-factor-convolution-full-dual-continuity}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
 \begin{standing}Use Ff(xi)=integral e\textasciicircum{}(-ix xi)f(x)dx, inverse factor1/(2pi), complex-linear distribution pairings without conjugation, and ordinary derivative partial\_x with its transpose minus sign. Fourier support is whole tempered-\allowbreak{}distribution support. Bounded band inputs use their unique canonical smooth/entire representative; weak-derivative inputs use the unique locally absolutely continuous representative proved in \#19. Essential and pointwise supremum bounds coincide for these continuous representatives. mu>0,N>=1 integer,T=2pi N/mu; v is real T-periodic and globally L-Lipschitz for L>=0, with every coefficient|k|<N zero.\end{standing}
@@ -1403,20 +1210,6 @@ and has zero coefficients at every index \(|k|<N-1\), by the full support gap. A
 \]
 \emph{Resolvent sampling and positive periodization}'s exact positive-periodization error tends to zero uniformly on every real compact set. Thus \(u_{\epsilon_N}(x)\to u(x)\) at every real \(x\). Let \(N\to\infty\) in the last everywhere bound and take the supremum. This proves precisely (2.1).
 \end{lemma}
-\begin{proof}
-Take integers \(N\ge2\), put \(\epsilon_N=\lambda/(2N)\) and \(\mu_N=\lambda(1-1/N)\). Then \(u_{\epsilon_N}\) has period
-\[
-\frac{2\pi N}{\lambda}
-=\frac{2\pi(N-1)}{\mu_N}
-\]
-and has zero coefficients at every index \(|k|<N-1\), by the full support gap. Apply (2.3) with order \(N-1\), then (2.6):
-\[
-\|u_{\epsilon_N}\|_\infty
-\le\frac{\pi}{2\mu_N}
-          (M+\epsilon_N B C_\varphi).
-\]
-\emph{Resolvent sampling and positive periodization}'s exact positive-periodization error tends to zero uniformly on every real compact set. Thus \(u_{\epsilon_N}(x)\to u(x)\) at every real \(x\). Let \(N\to\infty\) in the last everywhere bound and take the supremum. This proves precisely (2.1).
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}cosine-\allowbreak{}crossings-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}gap-\allowbreak{}bounds.\allowbreak{}md:\allowbreak{}176-\allowbreak{}187}
 \unituses{\ref{ma:positive-periodization-controls-range-error-and-the-whole-fourier-support}, \ref{ma:vanishing-low-periodic-coefficients-give-the-sharp-lipschitz-bohr-bound}, \ref{ma:positive-periodization-preserves-weak-derivative-bounds-up-to-a-vanishing-error}}\end{unitnotes}
 \begin{standing}Use Ff(xi)=integral e\textasciicircum{}(-ix xi)f(x)dx, inverse factor1/(2pi), complex-linear distribution pairings without conjugation, and ordinary derivative partial\_x with its transpose minus sign. Fourier support is whole tempered-\allowbreak{}distribution support. Bounded band inputs use their unique canonical smooth/entire representative; weak-derivative inputs use the unique locally absolutely continuous representative proved in \#19. Essential and pointwise supremum bounds coincide for these continuous representatives. lambda>0, u is a real distribution, its ordinary distributional derivative is represented by an L-infinity function, and Fu has no support point in(-\allowbreak{}lambda,lambda).\allowbreak{} Temperedness is established before the Fourier hypothesis is applied. M is the derivative essential norm.\end{standing}
@@ -1535,16 +1328,7 @@ If \(M<1\), the uniform strict bound \(|u(x)|<\pi/(2\lambda)\) makes \(h-u\) pos
 \section{Tempered tensors and gaussian drift}
 \begin{standing}Pairings are complex bilinear. F uses exp(-i x dot xi), and G=(2pi)\textasciicircum{}(-n)RF; distributional Fourier transformation is transposed without conjugation. The Schwartz seminorm p\_N is max over |alpha|<=N of sup (1+|x|)\textasciicircum{}N |partial\textasciicircum{}alpha phi|. n>=1 and S is the unit sphere, including the two-point sphere when n=1. Angular data are arbitrary continuous complex-linear forms on the sphere test space, bounded by C\_T q\_m for some finite order m; no measure or density assumption is imposed. L=Delta+x dot grad+n. Solutions are initially tempered distributions on the whole Euclidean space. The positive exponential is used only as a local smooth multiplier in Dprime. U=Fu.\end{standing}
 \begin{lemma}[Fourier transformation reduces stationary Gaussian drift to an Euler equation with a quadratic multiplier]\label{ma:tempered-tensor-component-18}
-Let \(U=Fu\). Fourier foundation F5 gives
-\[
- F\Delta u=-|\xi|^2U,\qquad
- F(x_j\partial_j u)=-\partial_{\xi_j}(\xi_jU)
-                  =-\xi_j\partial_{\xi_j}U-U.
-\]
-The \(n\) final terms cancel \(F(nu)\). The stationary equation is therefore
-\[
- EU+|\xi|^2U=0.
-\]
+
 \end{lemma}
 \begin{proof}
 Let \(U=Fu\). Fourier foundation F5 gives
@@ -1566,11 +1350,6 @@ Set \(a(\xi)=e^{|\xi|^2/2}\) and \(V=aU\) in the local space \(\mathcal D'\). A 
 
 In the other direction, every derivative of \(b(\xi)=e^{-|\xi|^2/2}\) is a polynomial times \(b\). The product rule and boundedness of every such polynomial times the Gaussian prove that multiplication by \(b\) is continuous on \(\mathcal S\). Thus \(U=bW_0(T)\) is tempered. Its Euler derivative is \(-|\xi|^2U\), by Lemma 2.0 and \(Eb=-|\xi|^2b\). Inverting \(F\) proves sufficiency. Multiplication by \(a\) in \(\mathcal D'\), followed by the uniqueness in Lemma 2.0, also proves injectivity of the parameter \(T\). In particular no additional origin-supported term is left over.
 \end{lemma}
-\begin{proof}
-Set \(a(\xi)=e^{|\xi|^2/2}\) and \(V=aU\) in the local space \(\mathcal D'\). A smooth function multiplies compact tests, so this is defined even though \(a\) is not a Schwartz multiplier. Testing the definitions gives \(\partial_j(aU)=a\partial_jU+(\partial_ja)U\); since \(Ea=|\xi|^2a\), the preceding equation becomes \(EV=0\). Lemma 2.0 proves \(V=W_0(T)\) with unique \(T\), yielding the necessary formula for \(U\).
-
-In the other direction, every derivative of \(b(\xi)=e^{-|\xi|^2/2}\) is a polynomial times \(b\). The product rule and boundedness of every such polynomial times the Gaussian prove that multiplication by \(b\) is continuous on \(\mathcal S\). Thus \(U=bW_0(T)\) is tempered. Its Euler derivative is \(-|\xi|^2U\), by Lemma 2.0 and \(Eb=-|\xi|^2b\). Inverting \(F\) proves sufficiency. Multiplication by \(a\) in \(\mathcal D'\), followed by the uniqueness in Lemma 2.0, also proves injectivity of the parameter \(T\). In particular no additional origin-supported term is left over.
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tempered-\allowbreak{}tensors-\allowbreak{}and-\allowbreak{}stationary-\allowbreak{}gaussian-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}147-\allowbreak{}149}
 \unituses{\ref{ma:tempered-tensor-component-2}, \ref{ma:distribution-derivatives-and-smooth-multipliers-cauchy}, \ref{ma:commuting-distribution-derivatives-and-leibniz-cauchy}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
 \begin{standing}Pairings are complex bilinear. F uses exp(-i x dot xi), and G=(2pi)\textasciicircum{}(-n)RF; distributional Fourier transformation is transposed without conjugation. The Schwartz seminorm p\_N is max over |alpha|<=N of sup (1+|x|)\textasciicircum{}N |partial\textasciicircum{}alpha phi|. n>=1 and S is the unit sphere, including the two-point sphere when n=1. Angular data are arbitrary continuous complex-linear forms on the sphere test space, bounded by C\_T q\_m for some finite order m; no measure or density assumption is imposed. r>=0, x is real, and alpha is any fixed multi-index.\end{standing}
@@ -1583,12 +1362,6 @@ Every moment \(\int_0^\infty r^j e^{-r^2/2}\,dr\), \(j\ge0\), is finite. The exp
 \]
 \end{lemma}
 \begin{proof}
-Every moment \(\int_0^\infty r^j e^{-r^2/2}\,dr\), \(j\ge0\), is finite. The exponential series dominates an arbitrarily large power of \(r\) for \(r\ge1\), and the integrand is bounded on \([0,1]\). After an \(x\)-derivative \(\alpha\), the integrand in (2.3) acquires \((ir\omega)^\alpha\). An angular derivative through order \(m\) falls on \(\omega^\alpha\) or on the phase; the latter contributes at most a factor \(r|x|\). Derivatives of the radial lift \(\omega(\xi)=\xi/|\xi|\) are bounded on the defining annulus for \(q_m\). Hence
-\[
- q_m\!\left(\partial_x^\alpha
-          [e^{irx\cdot\omega}]\right)
- \le C_{\alpha,m}r^{|\alpha|}(1+r)^m(1+|x|)^m.
-\]
 Multiplying by \(r^{n-1}e^{-r^2/2}\) gives an integrable majorant, locally uniformly in \(x\). Difference quotients and the finite bound on \(T\) prove smoothness, differentiation through both operations, and the stated polynomial estimate.
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tempered-\allowbreak{}tensors-\allowbreak{}and-\allowbreak{}stationary-\allowbreak{}gaussian-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}151-\allowbreak{}155}
@@ -1597,9 +1370,6 @@ Multiplying by \(r^{n-1}e^{-r^2/2}\) gives an integrable majorant, locally unifo
 \begin{lemma}[Equality of the two half-line coefficients is the exact Schwartz criterion for the one-dimensional profile]\label{ma:tempered-tensor-component-29}
 Differentiation gives \(I''+zI'+I=0\). The chain rule shows that \(I(-x)\) satisfies the same equation in \(x\), so every displayed \(u\) is stationary. Its transform is \(e^{-\xi^2/2}(aH(\xi)+bH(-\xi))\). When \(a\ne b\), a continuous representative is impossible at zero: on each open half-line it would equal the displayed smooth function by uniqueness of continuous distribution representatives, and its two limits disagree. It is therefore not Schwartz. When \(a=b\), the full Gaussian integral gives \(I(x)+I(-x)=\sqrt{2\pi}e^{-x^2/2}\), so \(u=a e^{-x^2/2}/\sqrt{2\pi}\).
 \end{lemma}
-\begin{proof}
-Differentiation gives \(I''+zI'+I=0\). The chain rule shows that \(I(-x)\) satisfies the same equation in \(x\), so every displayed \(u\) is stationary. Its transform is \(e^{-\xi^2/2}(aH(\xi)+bH(-\xi))\). When \(a\ne b\), a continuous representative is impossible at zero: on each open half-line it would equal the displayed smooth function by uniqueness of continuous distribution representatives, and its two limits disagree. It is therefore not Schwartz. When \(a=b\), the full Gaussian integral gives \(I(x)+I(-x)=\sqrt{2\pi}e^{-x^2/2}\), so \(u=a e^{-x^2/2}/\sqrt{2\pi}\).
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tempered-\allowbreak{}tensors-\allowbreak{}and-\allowbreak{}stationary-\allowbreak{}gaussian-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}238-\allowbreak{}238}
 \unituses{\ref{ma:tempered-tensor-component-26}, \ref{ma:regular-distributions-and-continuous-injectivity-cauchy}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}}\end{unitnotes}
 \begin{standing}Pairings are complex bilinear. F uses exp(-i x dot xi), and G=(2pi)\textasciicircum{}(-n)RF; distributional Fourier transformation is transposed without conjugation. The Schwartz seminorm p\_N is max over |alpha|<=N of sup (1+|x|)\textasciicircum{}N |partial\textasciicircum{}alpha phi|. n>=1 and S is the unit sphere, including the two-point sphere when n=1. Angular data are arbitrary continuous complex-linear forms on the sphere test space, bounded by C\_T q\_m for some finite order m; no measure or density assumption is imposed. kappa>0 and U is the Fourier transform of a solution to Delta u+kappa x dot grad u+kappa n u=0.\end{standing}
@@ -1611,23 +1381,12 @@ Fourier transformation gives \(\kappa EU+|\xi|^2U=0\). In \(\mathcal D'\) set \(
 \]
 The decreasing Gaussian is a Schwartz multiplier because \(\kappa>0\). Replacing \(e^{-r^2/2}\) by \(e^{-r^2/(2\kappa)}\) in (2.3) proves that all these solutions are smooth with polynomial derivative bounds. If \(u\) is Schwartz, the same ray and continuity-at-zero argument makes \(V\) constant. Inversion now yields \(u=C e^{-\kappa|x|^2/2}\); for frequency coefficient \(c\), the precise physical coefficient is \(c(\kappa/(2\pi))^{n/2}\). Conversely \(\Delta g=(\kappa^2|x|^2-\kappa n)g\) and \(\kappa x\cdot\nabla g=-\kappa^2|x|^2g\) verify the equation for that Gaussian.
 \end{lemma}
-\begin{proof}
-\textbf{Solution 7.} Fourier transformation gives \(\kappa EU+|\xi|^2U=0\). In \(\mathcal D'\) set \(V=e^{|\xi|^2/(2\kappa)}U\); its Euler derivative vanishes. Lemma 2.0 consequently gives all solutions, uniquely,
-\[
- u=G\bigl(e^{-|\xi|^2/(2\kappa)}W_0(T)\bigr),
- \qquad T\in\mathcal D'(S).
-\]
-The decreasing Gaussian is a Schwartz multiplier because \(\kappa>0\). Replacing \(e^{-r^2/2}\) by \(e^{-r^2/(2\kappa)}\) in (2.3) proves that all these solutions are smooth with polynomial derivative bounds. If \(u\) is Schwartz, the same ray and continuity-at-zero argument makes \(V\) constant. Inversion now yields \(u=C e^{-\kappa|x|^2/2}\); for frequency coefficient \(c\), the precise physical coefficient is \(c(\kappa/(2\pi))^{n/2}\). Conversely \(\Delta g=(\kappa^2|x|^2-\kappa n)g\) and \(\kappa x\cdot\nabla g=-\kappa^2|x|^2g\) verify the equation for that Gaussian.
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tempered-\allowbreak{}tensors-\allowbreak{}and-\allowbreak{}stationary-\allowbreak{}gaussian-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}267-\allowbreak{}272}
 \unituses{\ref{ma:tempered-tensor-component-2}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:distribution-derivatives-and-smooth-multipliers-cauchy}, \ref{ma:commuting-distribution-derivatives-and-leibniz-cauchy}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
 \begin{standing}Pairings are complex bilinear. F uses exp(-i x dot xi), and G=(2pi)\textasciicircum{}(-n)RF; distributional Fourier transformation is transposed without conjugation. The Schwartz seminorm p\_N is max over |alpha|<=N of sup (1+|x|)\textasciicircum{}N |partial\textasciicircum{}alpha phi|. n>=1 and S is the unit sphere, including the two-point sphere when n=1. Angular data are arbitrary continuous complex-linear forms on the sphere test space, bounded by C\_T q\_m for some finite order m; no measure or density assumption is imposed. L=Delta+x dot grad+n. Solutions are initially tempered distributions on the whole Euclidean space. The positive exponential is used only as a local smooth multiplier in Dprime. p is a polynomial and d its highest total degree.\end{standing}
 \begin{lemma}[The highest homogeneous degree excludes every nonzero polynomial stationary solution]\label{ma:tempered-tensor-component-34}
 If a nonzero polynomial has leading homogeneous part \(p_d\), the degree-\(d\) part of \(\mathcal Lp\) is \((d+n)p_d\): the Laplacian lowers degree by two and \(x\cdot\nabla p_d=dp_d\) on each monomial. It is nonzero because \(d+n>0\).
 \end{lemma}
-\begin{proof}
-\textbf{Solution 8.} If a nonzero polynomial has leading homogeneous part \(p_d\), the degree-\(d\) part of \(\mathcal Lp\) is \((d+n)p_d\): the Laplacian lowers degree by two and \(x\cdot\nabla p_d=dp_d\) on each monomial. It is nonzero because \(d+n>0\).
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tempered-\allowbreak{}tensors-\allowbreak{}and-\allowbreak{}stationary-\allowbreak{}gaussian-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}274-\allowbreak{}274}
 \unituses{\ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
 \begin{standing}Pairings are complex bilinear. F uses exp(-i x dot xi), and G=(2pi)\textasciicircum{}(-n)RF; distributional Fourier transformation is transposed without conjugation. The Schwartz seminorm p\_N is max over |alpha|<=N of sup (1+|x|)\textasciicircum{}N |partial\textasciicircum{}alpha phi|. n>=1 and S is the unit sphere, including the two-point sphere when n=1. Angular data are arbitrary continuous complex-linear forms on the sphere test space, bounded by C\_T q\_m for some finite order m; no measure or density assumption is imposed. L=Delta+x dot grad+n. Solutions are initially tempered distributions on the whole Euclidean space. The positive exponential is used only as a local smooth multiplier in Dprime. v is smooth and j is a coordinate index.\end{standing}
@@ -1637,21 +1396,12 @@ For a smooth \(v\), the product rule gives
  \mathcal L(\partial_jv)=\partial_j(\mathcal Lv)-\partial_jv.
 \]
 \end{lemma}
-\begin{proof}
-For a smooth \(v\), the product rule gives
-\[
- \mathcal L(\partial_jv)=\partial_j(\mathcal Lv)-\partial_jv.
-\]
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tempered-\allowbreak{}tensors-\allowbreak{}and-\allowbreak{}stationary-\allowbreak{}gaussian-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}276-\allowbreak{}279}
 \unituses{\ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
 \begin{standing}Pairings are complex bilinear. F uses exp(-i x dot xi), and G=(2pi)\textasciicircum{}(-n)RF; distributional Fourier transformation is transposed without conjugation. The Schwartz seminorm p\_N is max over |alpha|<=N of sup (1+|x|)\textasciicircum{}N |partial\textasciicircum{}alpha phi|. n>=1 and S is the unit sphere, including the two-point sphere when n=1. Angular data are arbitrary continuous complex-linear forms on the sphere test space, bounded by C\_T q\_m for some finite order m; no measure or density assumption is imposed. L=Delta+x dot grad+n. Solutions are initially tempered distributions on the whole Euclidean space. The positive exponential is used only as a local smooth multiplier in Dprime. g=exp(-|x|\textasciicircum{}2/2).\end{standing}
 \begin{lemma}[The Gaussian is Schwartz and satisfies the exact stationary differential identities]\label{ma:tempered-tensor-component-37}
 The fundamental theorem makes this value constant in \(t\), and continuity at zero gives \(V(\xi)=V(0)\). Thus \(U=c e^{-|\xi|^2/2}\). Fourier foundation F3 then gives \(u=c(2\pi)^{-n/2}e^{-|x|^2/2}\), the asserted scalar family. Conversely each such Gaussian is Schwartz, and its derivatives give \(\Delta g=(|x|^2-n)g\), \(x\cdot\nabla g=-|x|^2g\), so \(\mathcal Lg=0\). The zero-dimensional case has no coordinates or derivatives and is immediate from the scalar test space. \(\square\)
 \end{lemma}
-\begin{proof}
-The fundamental theorem makes this value constant in \(t\), and continuity at zero gives \(V(\xi)=V(0)\). Thus \(U=c e^{-|\xi|^2/2}\). Fourier foundation F3 then gives \(u=c(2\pi)^{-n/2}e^{-|x|^2/2}\), the asserted scalar family. Conversely each such Gaussian is Schwartz, and its derivatives give \(\Delta g=(|x|^2-n)g\), \(x\cdot\nabla g=-|x|^2g\), so \(\mathcal Lg=0\). The zero-dimensional case has no coordinates or derivatives and is immediate from the scalar test space.
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tempered-\allowbreak{}tensors-\allowbreak{}and-\allowbreak{}stationary-\allowbreak{}gaussian-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}179-\allowbreak{}179}
 \unituses{\ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
 \begin{standing}Pairings are complex bilinear. F uses exp(-i x dot xi), and G=(2pi)\textasciicircum{}(-n)RF; distributional Fourier transformation is transposed without conjugation. The Schwartz seminorm p\_N is max over |alpha|<=N of sup (1+|x|)\textasciicircum{}N |partial\textasciicircum{}alpha phi|. n>=1 and S is the unit sphere, including the two-point sphere when n=1. Angular data are arbitrary continuous complex-linear forms on the sphere test space, bounded by C\_T q\_m for some finite order m; no measure or density assumption is imposed. The profile is u(x)=(2pi)\textasciicircum{}(-\allowbreak{}n)T(K\_\allowbreak{}n(x dot omega)), with K\_n given at130.\end{standing}
@@ -1695,23 +1445,6 @@ Its joint integral is finite. On compact \(r,x\) rectangles, Riemann sums conver
 \]
 The last equality is exactly the transposed inverse transform in Fourier foundation F5. This proves (2.3) as a distributional identity, not only as a formal integral.
 \end{lemma}
-\begin{proof}
-For \(\theta\in\mathcal S(\mathbb R^n)\), this estimate makes \(\int u(x)\theta(x)\,dx\) absolutely convergent. More precisely, every angular derivative needed by \(T\) is dominated by a constant times
-\[
- r^{n-1}(1+r)^m e^{-r^2/2}
-                 (1+|x|)^m|\theta(x)|.
-\]
-Its joint integral is finite. On compact \(r,x\) rectangles, Riemann sums converge in each sphere seminorm, allowing \(T\) through the integrals; the displayed majorant controls the tails in those same seminorms. Absolute Fubini and passage to the limits give
-\[
- \begin{aligned}
- \int u(x)\theta(x)\,dx
- &=(2\pi)^{-n}T\!\left(\int_0^\infty
-     r^{n-1}e^{-r^2/2}F\theta(-r\omega)\,dr\right)\\
- &=[G(bW_0(T))](\theta).
- \end{aligned}
-\]
-The last equality is exactly the transposed inverse transform in Fourier foundation F5. This proves (2.3) as a distributional identity, not only as a formal integral.
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tempered-\allowbreak{}tensors-\allowbreak{}and-\allowbreak{}stationary-\allowbreak{}gaussian-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}159-\allowbreak{}173}
 \unituses{\ref{ma:tempered-tensor-component-15}, \ref{ma:tempered-tensor-component-21}, \ref{ma:differentiation-and-integration-of-distributional-parameters}, \ref{ma:sphere-tests-radial-lift-topology-and-angular-distributions}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
 \begin{standing}Pairings are complex bilinear. F uses exp(-i x dot xi), and G=(2pi)\textasciicircum{}(-n)RF; distributional Fourier transformation is transposed without conjugation. The Schwartz seminorm p\_N is max over |alpha|<=N of sup (1+|x|)\textasciicircum{}N |partial\textasciicircum{}alpha phi|. n>=1 and S is the unit sphere, including the two-point sphere when n=1. Angular data are arbitrary continuous complex-linear forms on the sphere test space, bounded by C\_T q\_m for some finite order m; no measure or density assumption is imposed. L=Delta+x dot grad+n. Solutions are initially tempered distributions on the whole Euclidean space. The positive exponential is used only as a local smooth multiplier in Dprime. This assertion classifies Schwartz solutions only; the complete tempered family is larger.\end{standing}
@@ -1736,14 +1469,6 @@ Gaussian moments justify all derivatives. Integrate the derivative of \(e^{-r^2/
 \]
 Differentiation gives \(I''+zI'+I=0\). The chain rule shows that \(I(-x)\) satisfies the same equation in \(x\), so every displayed \(u\) is stationary. Its transform is \(e^{-\xi^2/2}(aH(\xi)+bH(-\xi))\). When \(a\ne b\), a continuous representative is impossible at zero: on each open half-line it would equal the displayed smooth function by uniqueness of continuous distribution representatives, and its two limits disagree. It is therefore not Schwartz. When \(a=b\), the full Gaussian integral gives \(I(x)+I(-x)=\sqrt{2\pi}e^{-x^2/2}\), so \(u=a e^{-x^2/2}/\sqrt{2\pi}\).
 \end{lemma}
-\begin{proof}
-Gaussian moments justify all derivatives. Integrate the derivative of \(e^{-r^2/2+izr}\) over the half-line; its boundary difference is \(-1\). Thus
-\[
- \int_0^\infty r e^{-r^2/2+izr}\,dr=1+izI(z),
- \qquad I'(z)=i-zI(z).
-\]
-Differentiation gives \(I''+zI'+I=0\). The chain rule shows that \(I(-x)\) satisfies the same equation in \(x\), so every displayed \(u\) is stationary. Its transform is \(e^{-\xi^2/2}(aH(\xi)+bH(-\xi))\). When \(a\ne b\), a continuous representative is impossible at zero: on each open half-line it would equal the displayed smooth function by uniqueness of continuous distribution representatives, and its two limits disagree. It is therefore not Schwartz. When \(a=b\), the full Gaussian integral gives \(I(x)+I(-x)=\sqrt{2\pi}e^{-x^2/2}\), so \(u=a e^{-x^2/2}/\sqrt{2\pi}\).
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tempered-\allowbreak{}tensors-\allowbreak{}and-\allowbreak{}stationary-\allowbreak{}gaussian-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}233-\allowbreak{}238}
 \unituses{\ref{ma:tempered-tensor-component-21}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
 \begin{standing}Pairings are complex bilinear. F uses exp(-i x dot xi), and G=(2pi)\textasciicircum{}(-n)RF; distributional Fourier transformation is transposed without conjugation. The Schwartz seminorm p\_N is max over |alpha|<=N of sup (1+|x|)\textasciicircum{}N |partial\textasciicircum{}alpha phi|. J(z)=integral\_\allowbreak{}0\textasciicircum{}infinity r exp(-r\textasciicircum{}2/2+i z r)dr, for real z.\end{standing}
@@ -1758,17 +1483,6 @@ Every derivative is bounded by a finite Gaussian moment, so \(u\) is smooth, bou
 \]
 The equation in two dimensions follows because \(u\) is independent of \(x_2\). The primitive \(-e^{-r^2/2}\) gives \(J(0)=1\). Hence \(u(0,x_2)=(2\pi)^{-2}\) on an unbounded line, which excludes Schwartz decay.
 \end{lemma}
-\begin{proof}
-Every derivative is bounded by a finite Gaussian moment, so \(u\) is smooth, bounded and tempered. Differentiation in \(z\) gives
-\[
- \begin{aligned}
- J''(z)+zJ'(z)+2J(z)
- &=\int_0^\infty(2r-r^3+izr^2)e^{-r^2/2+izr}\,dr\\
- &=\left[r^2e^{-r^2/2+izr}\right]_0^\infty=0.
- \end{aligned}
-\]
-The equation in two dimensions follows because \(u\) is independent of \(x_2\). The primitive \(-e^{-r^2/2}\) gives \(J(0)=1\). Hence \(u(0,x_2)=(2\pi)^{-2}\) on an unbounded line, which excludes Schwartz decay.
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tempered-\allowbreak{}tensors-\allowbreak{}and-\allowbreak{}stationary-\allowbreak{}gaussian-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}244-\allowbreak{}252}
 \unituses{\ref{ma:tempered-tensor-component-21}, \ref{ma:signed-substitution-and-integration-by-parts}}\end{unitnotes}
 \begin{standing}Pairings are complex bilinear. F uses exp(-i x dot xi), and G=(2pi)\textasciicircum{}(-n)RF; distributional Fourier transformation is transposed without conjugation. The Schwartz seminorm p\_N is max over |alpha|<=N of sup (1+|x|)\textasciicircum{}N |partial\textasciicircum{}alpha phi|. n>=1 and S is the unit sphere, including the two-point sphere when n=1. Angular data are arbitrary continuous complex-linear forms on the sphere test space, bounded by C\_T q\_m for some finite order m; no measure or density assumption is imposed. L=Delta+x dot grad+n. Solutions are initially tempered distributions on the whole Euclidean space. The positive exponential is used only as a local smooth multiplier in Dprime. g=exp(-|x|\textasciicircum{}2/2), alpha is arbitrary, and no spectral-\allowbreak{}completeness or Hilbert-space domain claim is included.\end{standing}
@@ -1780,14 +1494,6 @@ Iterating over the \(|\alpha|\) individual derivatives proves
 \]
 Each derivative is a polynomial times \(g\), hence Schwartz by Gaussian decay. Its polynomial has highest homogeneous term \((-1)^{|\alpha|}x^\alpha\). Indeed, in one differentiation the polynomial derivative lowers degree, while multiplication by \(-x_j\) raises degree and gives that leading term inductively. Thus every displayed function is nonzero. This constructs the stated eigenfunctions without asserting that they exhaust any operator spectrum.
 \end{lemma}
-\begin{proof}
-Iterating over the \(|\alpha|\) individual derivatives proves
-\[
- \mathcal L(\partial^\alpha g)=-|\alpha|\partial^\alpha g,
- \qquad g=e^{-|x|^2/2}.
-\]
-Each derivative is a polynomial times \(g\), hence Schwartz by Gaussian decay. Its polynomial has highest homogeneous term \((-1)^{|\alpha|}x^\alpha\). Indeed, in one differentiation the polynomial derivative lowers degree, while multiplication by \(-x_j\) raises degree and gives that leading term inductively. Thus every displayed function is nonzero. This constructs the stated eigenfunctions without asserting that they exhaust any operator spectrum.
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tempered-\allowbreak{}tensors-\allowbreak{}and-\allowbreak{}stationary-\allowbreak{}gaussian-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}280-\allowbreak{}285}
 \unituses{\ref{ma:tempered-tensor-component-35}, \ref{ma:tempered-tensor-component-37}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
 \begin{standing}Pairings are complex bilinear. F uses exp(-i x dot xi), and G=(2pi)\textasciicircum{}(-n)RF; distributional Fourier transformation is transposed without conjugation. The Schwartz seminorm p\_N is max over |alpha|<=N of sup (1+|x|)\textasciicircum{}N |partial\textasciicircum{}alpha phi|. n>=1 and S is the unit sphere, including the two-point sphere when n=1. Angular data are arbitrary continuous complex-linear forms on the sphere test space, bounded by C\_T q\_m for some finite order m; no measure or density assumption is imposed. L=Delta+x dot grad+n. Solutions are initially tempered distributions on the whole Euclidean space. The positive exponential is used only as a local smooth multiplier in Dprime. \end{standing}
@@ -1936,9 +1642,6 @@ The equation in two dimensions follows because \(u\) is independent of \(x_2\). 
 \begin{example}[An angular atom in every dimension above one gives a smooth stationary solution that does not decay]\label{ma:tempered-tensor-component-27}
 For \(n=1\), an angular distribution is simply a pair of coefficients \(a,b\), and \(W_0(T)=aH(\xi)+bH(-\xi)\). For \(n>1\), \(T=\delta_{\omega_0}\) gives a profile depending only on \(x\cdot\omega_0\); its value on the orthogonal hyperplane is the positive constant \((2\pi)^{-n}K_n(0)\). Thus smoothness of all these solutions does not imply decay.
 \end{example}
-\begin{proof}
-For \(n=1\), an angular distribution is simply a pair of coefficients \(a,b\), and \(W_0(T)=aH(\xi)+bH(-\xi)\). For \(n>1\), \(T=\delta_{\omega_0}\) gives a profile depending only on \(x\cdot\omega_0\); its value on the orthogonal hyperplane is the positive constant \((2\pi)^{-n}K_n(0)\). Thus smoothness of all these solutions does not imply decay.
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tempered-\allowbreak{}tensors-\allowbreak{}and-\allowbreak{}stationary-\allowbreak{}gaussian-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}181-\allowbreak{}181}
 \unituses{\ref{ma:tempered-tensor-component-3}, \ref{ma:tempered-tensor-component-21}}\end{unitnotes}
 \begin{standing}Pairings are complex bilinear. F uses exp(-i x dot xi), and G=(2pi)\textasciicircum{}(-n)RF; distributional Fourier transformation is transposed without conjugation. The Schwartz seminorm p\_N is max over |alpha|<=N of sup (1+|x|)\textasciicircum{}N |partial\textasciicircum{}alpha phi|. n>=1 and S is the unit sphere, including the two-point sphere when n=1. Angular data are arbitrary continuous complex-linear forms on the sphere test space, bounded by C\_T q\_m for some finite order m; no measure or density assumption is imposed. L=Delta+x dot grad+n. Solutions are initially tempered distributions on the whole Euclidean space. The positive exponential is used only as a local smooth multiplier in Dprime. n=2 and the angular distribution acts as minus the first circle-coordinate derivative at the point(1,0).\end{standing}
@@ -1951,15 +1654,6 @@ The angular derivative of \(x\cdot\omega(\theta)\) at zero is \(x_2\). Thus
 \]
 The same moment estimates bound all derivatives by \(C_\alpha(1+|x_2|)\). Differentiating the profile equation gives \(J'''+zJ''+3J'=0\). Applying \(\Delta+x\cdot\nabla+2\) to \(x_2J'(x_1)\) produces \(x_2(J'''+x_1J''+3J')\), so the result is zero. Finally,
 \end{lemma}
-\begin{proof}
-\textbf{Solution 6.} The angular derivative of \(x\cdot\omega(\theta)\) at zero is \(x_2\). Thus
-\[
- u(x)=-\frac{x_2J'(x_1)}{(2\pi)^2}
-      =-\frac{i x_2}{(2\pi)^2}
-            \int_0^\infty r^2e^{-r^2/2+irx_1}\,dr.
-\]
-The same moment estimates bound all derivatives by \(C_\alpha(1+|x_2|)\). Differentiating the profile equation gives \(J'''+zJ''+3J'=0\). Applying \(\Delta+x\cdot\nabla+2\) to \(x_2J'(x_1)\) produces \(x_2(J'''+x_1J''+3J')\), so the result is zero. Finally,
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tempered-\allowbreak{}tensors-\allowbreak{}and-\allowbreak{}stationary-\allowbreak{}gaussian-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}254-\allowbreak{}260}
 \unituses{\ref{ma:tempered-tensor-component-3}, \ref{ma:tempered-tensor-component-30}, \ref{ma:tempered-tensor-component-21}, \ref{ma:sphere-tests-radial-lift-topology-and-angular-distributions}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
 \begin{standing}Pairings are complex bilinear. F uses exp(-i x dot xi), and G=(2pi)\textasciicircum{}(-n)RF; distributional Fourier transformation is transposed without conjugation. The Schwartz seminorm p\_N is max over |alpha|<=N of sup (1+|x|)\textasciicircum{}N |partial\textasciicircum{}alpha phi|. The profile is the one in31 and the physical line is x1=0.\end{standing}
@@ -1970,13 +1664,6 @@ The same moment estimates bound all derivatives by \(C_\alpha(1+|x_2|)\). Differ
 \]
 by integration by parts with vanishing \(r e^{-r^2/2}\) endpoints and the Gaussian mass. Therefore \(u(0,x_2)=-i\sqrt{\pi/2}\,x_2/(2\pi)^2\), an exact nonzero linear profile.
 \end{lemma}
-\begin{proof}
-\[
- \int_0^\infty r^2e^{-r^2/2}\,dr
- =\int_0^\infty e^{-r^2/2}\,dr=\sqrt{\pi/2},
-\]
-by integration by parts with vanishing \(r e^{-r^2/2}\) endpoints and the Gaussian mass. Therefore \(u(0,x_2)=-i\sqrt{\pi/2}\,x_2/(2\pi)^2\), an exact nonzero linear profile.
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tempered-\allowbreak{}tensors-\allowbreak{}and-\allowbreak{}stationary-\allowbreak{}gaussian-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}261-\allowbreak{}265}
 \unituses{\ref{ma:tempered-tensor-component-31}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:signed-substitution-and-integration-by-parts}}\end{unitnotes}
 \begin{standing}Pairings are complex bilinear. F uses exp(-i x dot xi), and G=(2pi)\textasciicircum{}(-n)RF; distributional Fourier transformation is transposed without conjugation. The Schwartz seminorm p\_N is max over |alpha|<=N of sup (1+|x|)\textasciicircum{}N |partial\textasciicircum{}alpha phi|. n>=1 and S is the unit sphere, including the two-point sphere when n=1. Angular data are arbitrary continuous complex-linear forms on the sphere test space, bounded by C\_T q\_m for some finite order m; no measure or density assumption is imposed. L=Delta+x dot grad+n. Solutions are initially tempered distributions on the whole Euclidean space. The positive exponential is used only as a local smooth multiplier in Dprime. Here n=2, omega(theta)=(cos(theta),sin(theta)), and T(phi)=-\allowbreak{}phi-\allowbreak{}prime(0) in that circle coordinate.\end{standing}
@@ -2007,11 +1694,6 @@ Now let \(A=A^t\), \(\operatorname{Im}A\ge0\), and \(\det A\ne0\). Apply (A10) t
 
 Equivalently one follows \(M_s=(1-s)(A/i)+sI\) from \(s=1\) to \(s=0\). For \(s>0\) its real part is positive definite, and at zero it is invertible. This gives exactly the same branch, since (A10) fixes the value at every interior point and continuity fixes the endpoint. For real symmetric \(A\), diagonalization reduces the limit to the one-dimensional factors; a positive eigenvalue contributes \(e^{i\pi/4}|\lambda|^{-1/2}\), and a negative one contributes \(e^{-i\pi/4}|\lambda|^{-1/2}\), as in the proved real Fresnel formula.
 \end{lemma}
-\begin{proof}
-Now let \(A=A^t\), \(\operatorname{Im}A\ge0\), and \(\det A\ne0\). Apply (A10) to \(M_\epsilon=\epsilon I-iA\), \(\epsilon>0\). The determinant is nonzero also at \(\epsilon=0\). Near that endpoint, the coefficient \(-\tfrac12\operatorname{tr}(M_\epsilon^{-1})\) in (A9) is bounded and smooth. Its integral converges as \(\epsilon\downarrow0\); the Gaussian value therefore has a finite nonzero limit. This is the Abel-regularized Gaussian. It has a smooth local branch, because the same scalar equation or the square-root series (A2) gives a smooth root in a neighborhood of its nonzero determinant.
-
-Equivalently one follows \(M_s=(1-s)(A/i)+sI\) from \(s=1\) to \(s=0\). For \(s>0\) its real part is positive definite, and at zero it is invertible. This gives exactly the same branch, since (A10) fixes the value at every interior point and continuity fixes the endpoint. For real symmetric \(A\), diagonalization reduces the limit to the one-dimensional factors; a positive eigenvalue contributes \(e^{i\pi/4}|\lambda|^{-1/2}\), and a negative one contributes \(e^{-i\pi/4}|\lambda|^{-1/2}\), as in the proved real Fresnel formula.
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}positive-\allowbreak{}ideals/\allowbreak{}contour-\allowbreak{}and-\allowbreak{}gaussian-\allowbreak{}foundations.\allowbreak{}md:\allowbreak{}111-\allowbreak{}113}
 \unituses{\ref{ma:strictly-accretive-gaussian-transform}, \ref{ma:contour-foundations-an04-7-the-local-matrix-binomial-square-root-has-bounded-derivatives-for-arbitrary-ordered-matrix-increments}, \texttt{OA:\allowbreak{}NCG-\allowbreak{}FOLIATIONS/\allowbreak{}characteristic-\allowbreak{}classes-\allowbreak{}and-\allowbreak{}the-\allowbreak{}weil-\allowbreak{}homomorphism\#\allowbreak{}7}, \ref{ma:real-exponential-logarithm-powers}, \ref{ma:finite-matrix-inverse-continuity}}\end{unitnotes}
 \begin{standing}M complex symmetric with Re M>0; directional derivatives are in symmetric complex directions, interpreted in real coordinates if needed.\end{standing}
@@ -2029,20 +1711,6 @@ Along any smooth path \(M(s)\) in this domain, (A8) gives
 \tag{A9}
 \end{equation*}
 \end{lemma}
-\begin{proof}
-\begin{equation*}
-\int x_jx_k e^{-x^tMx/2}\,dx=(M^{-1})_{jk}I(M).
-\tag{A8}
-\end{equation*}
-Indeed integrate \(\partial_{x_j}(x_k e^{-x^tMx/2})\), obtaining the matrix equation \(MJ=I(M)I_d\) for the second-moment matrix \(J\).
-
-Along any smooth path \(M(s)\) in this domain, (A8) gives
-\begin{equation*}
-\frac{d}{ds}I(M(s))
- =-\tfrac12\operatorname{tr}(M^{-1}M')I(M(s)).
-\tag{A9}
-\end{equation*}
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}positive-\allowbreak{}ideals/\allowbreak{}contour-\allowbreak{}and-\allowbreak{}gaussian-\allowbreak{}foundations.\allowbreak{}md:\allowbreak{}90-\allowbreak{}101}
 \unituses{\ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
 \begin{standing}Accretive M and then invertible complex symmetric A with Im A>=0; orientation comparison uses the exact marked quadratic.\end{standing}
@@ -2055,32 +1723,6 @@ I(M)=\int_{\mathbb R^d}e^{-x^tMx/2}\,dx.
 The real diagonalization, Gaussian integral and Fresnel normalization are proved in Point sources and complex Gaussian kernels, Section 2 and Theorem 3.1. They give \(I(I)=(2\pi)^{d/2}\). On each compact set of these complex matrices, the integrand and every prescribed matrix derivative are dominated by a polynomial times \(e^{-c|x|^2}\). The earlier dominated-integration theorem therefore permits differentiation in each real and imaginary matrix entry.
 
 The matrix \(M\) is invertible: for a complex vector \(z\), \(\operatorname{Re}(z^*Mz)=z^*(\operatorname{Re}M)z>0\) unless \(z=0\). Integration by parts, with vanishing Gaussian boundary terms, gives
-\begin{equation*}
-\int x_jx_k e^{-x^tMx/2}\,dx=(M^{-1})_{jk}I(M).
-\tag{A8}
-\end{equation*}
-Indeed integrate \(\partial_{x_j}(x_k e^{-x^tMx/2})\), obtaining the matrix equation \(MJ=I(M)I_d\) for the second-moment matrix \(J\).
-
-Along any smooth path \(M(s)\) in this domain, (A8) gives
-\begin{equation*}
-\frac{d}{ds}I(M(s))
- =-\tfrac12\operatorname{tr}(M^{-1}M')I(M(s)).
-\tag{A9}
-\end{equation*}
-Expansion of a determinant one differentiated column at a time gives
-\((\det M)'=(\det M)\operatorname{tr}(M^{-1}M')\).
-The scalar linear equation (A9) has the nonzero solution obtained by multiplying its initial value by the exponential of the integral of its coefficient. Hence \(I(M)^2\det M=(2\pi)^d\) along every path from \(I\). Such a path exists inside the domain because positive real part is preserved by the straight segment. The integral itself is single valued, so it defines one unambiguous continuous inverse square root:
-\begin{equation*}
-I(M)=(2\pi)^{d/2}\det(M)^{-1/2}.
-\tag{A10}
-\end{equation*}
-Thus no identity theorem in several complex variables or assumed analytic continuation is needed.
-
-Now let \(A=A^t\), \(\operatorname{Im}A\ge0\), and \(\det A\ne0\). Apply (A10) to \(M_\epsilon=\epsilon I-iA\), \(\epsilon>0\). The determinant is nonzero also at \(\epsilon=0\). Near that endpoint, the coefficient \(-\tfrac12\operatorname{tr}(M_\epsilon^{-1})\) in (A9) is bounded and smooth. Its integral converges as \(\epsilon\downarrow0\); the Gaussian value therefore has a finite nonzero limit. This is the Abel-regularized Gaussian. It has a smooth local branch, because the same scalar equation or the square-root series (A2) gives a smooth root in a neighborhood of its nonzero determinant.
-
-Equivalently one follows \(M_s=(1-s)(A/i)+sI\) from \(s=1\) to \(s=0\). For \(s>0\) its real part is positive definite, and at zero it is invertible. This gives exactly the same branch, since (A10) fixes the value at every interior point and continuity fixes the endpoint. For real symmetric \(A\), diagonalization reduces the limit to the one-dimensional factors; a positive eigenvalue contributes \(e^{i\pi/4}|\lambda|^{-1/2}\), and a negative one contributes \(e^{-i\pi/4}|\lambda|^{-1/2}\), as in the proved real Fresnel formula.
-
-This also fixes the oriented determinant in the companion. At its marked parameter replace the phase by its exact quadratic part. Apply the two contour identities (A4) with a compact cutoff equal to one near zero. Their errors are rapid, and the final real Gaussian in the quadratic coordinates has leading constant \((2\pi)^{d/2}\det(q_z)^{-1}\), with the inherited orientation. The Abel-regularized original quadratic integral has the constant (A10). Its cutoff complement is rapidly small: outside a fixed ball the invertible linear gradient gives integration-by-parts coefficients of order \(|x|^{-1}\), whose derivatives lose further powers. A derivative of order \(l\) of \(e^{-\epsilon|x|^2/2}\) is bounded there by \(C_l|x|^{-l}\), uniformly in \(\epsilon>0\), by bounding the resulting polynomials in \(\sqrt\epsilon x\) times their Gaussian. After \(k\) integrations the tail is bounded by \(C_kt^{-k}|x|^{-2k}\); choose \(2k>d\), then increase \(k\) to any requested decay. Compact transition terms obey the same nonstationary bound. Thus the tail estimate is integrable and uniform under Abel regularization. Comparison of the leading constants fixes the sign. Continuity preserves it on the small parameter patch. This does not permit choosing an unrelated principal scalar root.
 \end{unit}
 \begin{proof}
 \begin{equation*}
@@ -2121,17 +1763,6 @@ For a complex symmetric invertible A with \(\operatorname{Im}A\ge0\), regularize
  =(2\pi)^{d/2}\det(\epsilon I-iA)^{-1/2},\qquad\epsilon>0.
 \tag{B1}
 \end{equation*}
-
-The root on the right is determined by continuation from positive real symmetric Gaussian matrices. Foundation A3 proves this identity directly. Gaussian integration by parts gives its full second-moment matrix; differentiation along a matrix path and the cofactor determinant identity give a scalar differential equation for the integral. Its solution fixes one continuous inverse root from the positive real Gaussian, without importing an analytic-continuation theorem. The limit \(\epsilon\) down to zero is the regularized Fresnel value. Invertibility of A makes its determinant nonzero at the endpoint.
-
-Equivalently, start at I and continue the inverse root along
-
-\begin{equation*}
-M_s=(1-s)A/i+sI,\qquad 0\le s\le1.
-\tag{B2}
-\end{equation*}
-
-For \(0<s\le1\) its real part is positive definite, and \(M_0\) is invertible. The path cannot meet determinant zero. It fixes the Gaussian value even when \(\operatorname{Im}A\) has null directions. Choose the local contour orientation and q coordinate orientation to agree with this elementary quadratic computation at the mark, then continue on the small invertibility patch. This fixes \(\det(q_z)^{-1}\) and the leading coefficient. A scalar principal square root of \(\det(A/i)\) alone is insufficient.
 \end{unit}
 \begin{proof}
 The root on the right is determined by continuation from positive real symmetric Gaussian matrices. Foundation A3 proves this identity directly. Gaussian integration by parts gives its full second-moment matrix; differentiation along a matrix path and the cofactor determinant identity give a scalar differential equation for the integral. Its solution fixes one continuous inverse root from the positive real Gaussian, without importing an analytic-continuation theorem. The limit \(\epsilon\) down to zero is the regularized Fresnel value. Invertibility of A makes its determinant nonzero at the endpoint.
@@ -2152,9 +1783,6 @@ For \(0<s\le1\) its real part is positive definite, and \(M_0\) is invertible. T
 \begin{lemma}[The semipositive off-diagonal normal block has Gaussian determinant factor exactly plus one]\label{ma:contour-foundations-an04-11-the-semipositive-off-diagonal-normal-block-has-gaussian-determinant-factor-exactly-plus-one}
 For the normal-phase block \(A=\left(\begin{smallmatrix}0&I\\I&-B\end{smallmatrix}\right)\), \(B=B^t\), \(\operatorname{Im}B\le0\), its determinant after division by \(i\) is one. Replace \(B\) by \(sB\), \(0\le s\le1\). The matrices remain invertible and have nonnegative imaginary part. At \(s=0\) their real eigenvalues are \(+1\) and \(-1\), each \(d/2\) times, so the Gaussian factor is \(+1\). Its continuous square is always one, hence its value remains \(+1\). This supplies the branch in the main lesson's normal-phase model.
 \end{lemma}
-\begin{proof}
-For the normal-phase block \(A=\left(\begin{smallmatrix}0&I\\I&-B\end{smallmatrix}\right)\), \(B=B^t\), \(\operatorname{Im}B\le0\), its determinant after division by \(i\) is one. Replace \(B\) by \(sB\), \(0\le s\le1\). The matrices remain invertible and have nonnegative imaginary part. At \(s=0\) their real eigenvalues are \(+1\) and \(-1\), each \(d/2\) times, so the Gaussian factor is \(+1\). Its continuous square is always one, hence its value remains \(+1\). This supplies the branch in the main lesson's normal-phase model.
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}positive-\allowbreak{}ideals/\allowbreak{}contour-\allowbreak{}and-\allowbreak{}gaussian-\allowbreak{}foundations.\allowbreak{}md:\allowbreak{}117-\allowbreak{}117}
 \unituses{\ref{ma:contour-foundations-an04-9-the-actual-gaussian-branch-has-a-finite-nonzero-abel-value-at-every-invertible-semidefinite-endpoint}, \ref{ma:finite-determinant-and-elimination}, \texttt{OA:\allowbreak{}NCG-\allowbreak{}FOLIATIONS/\allowbreak{}characteristic-\allowbreak{}classes-\allowbreak{}and-\allowbreak{}the-\allowbreak{}weil-\allowbreak{}homomorphism\#\allowbreak{}7}}\end{unitnotes}
 \begin{standing}The assumptions of each displayed component apply: accretive M, then invertible semipositive A, with the special block separately assuming Im B<=0.\end{standing}
@@ -2165,36 +1793,6 @@ I(M)=\int_{\mathbb R^d}e^{-x^tMx/2}\,dx.
 \tag{A7}
 \end{equation*}
 The real symmetric diagonalization and Gaussian integral are the proved U001 Q5 and Q2 inputs; Q6 supplies the real Fresnel normalization. They give \(I(I)=(2\pi)^{d/2}\). On each compact set of these complex matrices, the integrand and every prescribed matrix derivative are dominated by a polynomial times \(e^{-c|x|^2}\). The earlier dominated-integration theorem therefore permits differentiation in each real and imaginary matrix entry.
-
-The matrix \(M\) is invertible: for a complex vector \(z\), \(\operatorname{Re}(z^*Mz)=z^*(\operatorname{Re}M)z>0\) unless \(z=0\). Integration by parts, with vanishing Gaussian boundary terms, gives
-\begin{equation*}
-\int x_jx_k e^{-x^tMx/2}\,dx=(M^{-1})_{jk}I(M).
-\tag{A8}
-\end{equation*}
-Indeed integrate \(\partial_{x_j}(x_k e^{-x^tMx/2})\), obtaining the matrix equation \(MJ=I(M)I_d\) for the second-moment matrix \(J\).
-
-Along any smooth path \(M(s)\) in this domain, (A8) gives
-\begin{equation*}
-\frac{d}{ds}I(M(s))
- =-\tfrac12\operatorname{tr}(M^{-1}M')I(M(s)).
-\tag{A9}
-\end{equation*}
-Expansion of a determinant one differentiated column at a time gives
-\((\det M)'=(\det M)\operatorname{tr}(M^{-1}M')\).
-The scalar linear equation (A9) has the nonzero solution obtained by multiplying its initial value by the exponential of the integral of its coefficient. Hence \(I(M)^2\det M=(2\pi)^d\) along every path from \(I\). Such a path exists inside the domain because positive real part is preserved by the straight segment. The integral itself is single valued, so it defines one unambiguous continuous inverse square root:
-\begin{equation*}
-I(M)=(2\pi)^{d/2}\det(M)^{-1/2}.
-\tag{A10}
-\end{equation*}
-Thus no identity theorem in several complex variables or assumed analytic continuation is needed.
-
-Now let \(A=A^t\), \(\operatorname{Im}A\ge0\), and \(\det A\ne0\). Apply (A10) to \(M_\epsilon=\epsilon I-iA\), \(\epsilon>0\). The determinant is nonzero also at \(\epsilon=0\). Near that endpoint, the coefficient \(-\tfrac12\operatorname{tr}(M_\epsilon^{-1})\) in (A9) is bounded and smooth. Its integral converges as \(\epsilon\downarrow0\); the Gaussian value therefore has a finite nonzero limit. This is the Abel-regularized Gaussian. It has a smooth local branch, because the same scalar equation or the square-root series (A2) gives a smooth root in a neighborhood of its nonzero determinant.
-
-Equivalently one follows \(M_s=(1-s)(A/i)+sI\) from \(s=1\) to \(s=0\). For \(s>0\) its real part is positive definite, and at zero it is invertible. This gives exactly the same branch, since (A10) fixes the value at every interior point and continuity fixes the endpoint. For real symmetric \(A\), diagonalization reduces the limit to the one-dimensional factors; a positive eigenvalue contributes \(e^{i\pi/4}|\lambda|^{-1/2}\), and a negative one contributes \(e^{-i\pi/4}|\lambda|^{-1/2}\), as in the proved real Fresnel formula.
-
-This also fixes the oriented determinant in the companion. At its marked parameter replace the phase by its exact quadratic part. Apply the two contour identities (A4) with a compact cutoff equal to one near zero. Their errors are rapid, and the final real Gaussian in the quadratic coordinates has leading constant \((2\pi)^{d/2}\det(q_z)^{-1}\), with the inherited orientation. The Abel-regularized original quadratic integral has the constant (A10). Its cutoff complement is rapidly small: outside a fixed ball the invertible linear gradient gives integration-by-parts coefficients of order \(|x|^{-1}\), whose derivatives lose further powers. A derivative of order \(l\) of \(e^{-\epsilon|x|^2/2}\) is bounded there by \(C_l|x|^{-l}\), uniformly in \(\epsilon>0\), by bounding the resulting polynomials in \(\sqrt\epsilon x\) times their Gaussian. After \(k\) integrations the tail is bounded by \(C_kt^{-k}|x|^{-2k}\); choose \(2k>d\), then increase \(k\) to any requested decay. Compact transition terms obey the same nonstationary bound. Thus the tail estimate is integrable and uniform under Abel regularization. Comparison of the leading constants fixes the sign. Continuity preserves it on the small parameter patch. This does not permit choosing an unrelated principal scalar root.
-
-For the normal-phase block \(A=\left(\begin{smallmatrix}0&I\\I&-B\end{smallmatrix}\right)\), \(B=B^t\), \(\operatorname{Im}B\le0\), its determinant after division by \(i\) is one. Replace \(B\) by \(sB\), \(0\le s\le1\). The matrices remain invertible and have nonnegative imaginary part. At \(s=0\) their real eigenvalues are \(+1\) and \(-1\), each \(d/2\) times, so the Gaussian factor is \(+1\). Its continuous square is always one, hence its value remains \(+1\). This supplies the branch in the main lesson's normal-phase model.
 \end{unit}
 \begin{proof}
 The matrix \(M\) is invertible: for a complex vector \(z\), \(\operatorname{Re}(z^*Mz)=z^*(\operatorname{Re}M)z>0\) unless \(z=0\). Integration by parts, with vanishing Gaussian boundary terms, gives
@@ -2233,8 +1831,5 @@ For the normal-phase block \(A=\left(\begin{smallmatrix}0&I\\I&-B\end{smallmatri
 \begin{lemma}[The Gaussian determinant factor is the same-branch root of the Hessian residue modulo flat errors]\label{ma:virtual-28-the-gaussian-determinant-factor-is-the-same-branch-root-of-the-hessian-residue-modulo-flat-errors}
 The contour reading's Section 7 and foundation A3 fix \((\det S)^{-1}\) by comparison with the actual marked Gaussian and continuation. It is precisely the inverse root in (V19), modulo flat functions if different Hessian residues are used. This step fixes its sign; an unrelated principal scalar root of a determinant is insufficient.
 \end{lemma}
-\begin{proof}
-The contour reading's Section 7 and foundation A3 fix \((\det S)^{-1}\) by comparison with the actual marked Gaussian and continuation. It is precisely the inverse root in (V19), modulo flat functions if different Hessian residues are used. This step fixes its sign; an unrelated principal scalar root of a determinant is insufficient.
-\end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}virtual-\allowbreak{}critical-\allowbreak{}points-\allowbreak{}and-\allowbreak{}explicit-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}245-\allowbreak{}245}
 \unituses{\ref{ma:complex-contours-an01-6-the-semidefinite-stationary-gaussian-factor-is-fixed-by-abel-normalization-and-the-inherited-orientation}, \ref{ma:complex-contours-an01-16-gaussian-coefficients-are-residues-of-at-most-twice-their-index-many-amplitude-derivatives}, \ref{ma:virtual-25-graph-flat-equivalence-is-stable-under-rational-matrix-operations-and-a-fixed-scalar-root-branch}, \ref{ma:flat-graph-residue-equals-all-ideal-powers}}\end{unitnotes}
