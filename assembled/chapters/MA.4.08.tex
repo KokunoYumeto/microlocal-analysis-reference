@@ -6,6 +6,71 @@
 The planned chapter studies convolution equations using the support, transform and division tools developed earlier. It records the additional conditions needed for global solutions and approximation.
 \end{chapterintro}
 
+\section{Anisotropic gaussian resolvents}
+\begin{standing}Euclidean dimension n>=1 unless the line is specified; all distributions and Fourier transpose pairings are complex linear. F uses exp(-i x dot xi), G uses (2pi)\textasciicircum{}(-n) exp(i x dot xi). P\_N is the maximum of bracket-weight N and derivatives through order N. Functions integrated against Lebesgue measure are measurable; the polynomial-growth assertion concerns such functions, and the more general cited provider allows an integrable compact part. Positive-half-line support means closed support contained in [0,infinity), including point-supported distributions. Convolution in that theorem is the actual proper D-prime convolution, identified with its unique tempered extension. Gaussian k is a positive integer; rho may be complex where stated and is real in (0,1) for positivity, mass and critical peaks. The logarithmic model has a>0, is smooth on all x>0, equals log(1/x)\textasciicircum{}(-a) on (0,1/2), and is zero outside [0,1]; its value at zero is immaterial. B is a fixed real symmetric positive definite matrix, and the full factor D=sqrt(det B)>0 is retained. No uniform-in-B bound, solution at a forbidden spectral denominator, or convergence of the Gaussian series outside the open unit disk is asserted. \end{standing}
+\begin{exercise}[An anisotropic Gaussian resolvent retains its full determinant factor in every derivative limit and critical peak]\label{ma:an-anisotropic-gaussian-resolvent-retains-its-full-determinant-factor-in-every-derivative-limit-and-critical-peak-an01}
+For real symmetric positive definite \(B\) and \(0<\rho<1\), put
+\begin{equation*}
+q_{k,B}(x)=\frac{e^{-x^TB^{-1}x/(4k)}}
+ {(4\pi k)^{n/2}\sqrt{\det B}},\qquad
+f_{\rho,B}=\rho q_{1,B}.
+\tag{G9}
+\end{equation*}
+Find the unique Schwartz resolvent, justify all weighted mixed-derivative limits, and determine its mass, maximum and exact critical peak in every dimension, retaining the complete determinant factor. Decide whether dimension three allows a Schwartz solution at \(\rho=1\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution 10.} First retain the matrix and its full Jacobian. U020's complete real symmetric diagonalization gives \(B=O\Lambda O^T\), with \(O^TO=I\) and all diagonal entries \(\lambda_j>0\). Define
+\[
+A=O\operatorname{diag}(\sqrt{\lambda_j})O^T,\qquad
+C=A^{-1}=B^{-1/2},\qquad D=\det A=\sqrt{\det B}>0.
+\]
+Finite matrix multiplication gives \(A^2=B\) and \(C^TC=B^{-1}\); the determinant formulas follow by multiplicativity and \((\det O)^2=1\). Thus, with \(y=Cx\),
+\begin{equation*}
+\begin{gathered}
+q_{k,B}(x)=D^{-1}q_k(B^{-1/2}x),\qquad dx=D\,dy,\\
+Fq_{k,B}(\xi)=e^{-k\xi^TB\xi}.
+\end{gathered}
+\tag{G12}
+\end{equation*}
+The last equality follows by substituting \(x=Ay\): the transform becomes \(Fq_k(A^T\xi)\), and \(|A^T\xi|^2=\xi^TB\xi\).
+
+\textbf{All mixed derivatives.} The chain rule is \(\partial_{x_i}=\sum_j C_{ji}\partial_{y_j}\). Expanding each power by the finite multinomial formula gives, for every smooth \(\phi\),
+\[
+\partial_x^\alpha\phi(Cx)
+=\sum_m
+\left(\prod_i\frac{\alpha_i!}{\prod_jm_{ij}!}\right)
+\left(\prod_{i,j}C_{ji}^{m_{ij}}\right)
+(\partial_y^{\beta(m)}\phi)(Cx).
+\]
+The finite sum runs over \(m_{ij}\ge0\) with \(\sum_jm_{ij}=\alpha_i\), and \(\beta_j(m)=\sum_i m_{ij}\). In particular \(|\beta(m)|=|\alpha|\), and every coefficient is retained. The finite operator bound for \(A\) gives
+\(\langle Ay\rangle\le\max(1,\|A\|)\langle y\rangle\).
+Taking absolute values in the displayed finite sum therefore proves
+\[
+P_N(D^{-1}\phi(C\,\cdot))\le C_{N,B}P_N(\phi)
+\]
+with a finite constant depending only on \(N,B\). Applying this inequality to the exact tails in (G2) proves every weighted mixed-derivative convergence and yields
+\begin{equation*}
+u_{\rho,B}(x)=\sum_{k\ge1}\rho^kq_{k,B}(x)
+=D^{-1}u_\rho(B^{-1/2}x).
+\tag{G13}
+\end{equation*}
+Its transform is \(\rho e^{-\xi^TB\xi}/(1-\rho e^{-\xi^TB\xi})\). The denominator is nonzero for \(0<\rho<1\), so Theorem 2.1 verifies the equation and uniqueness.
+
+\textbf{Mass and peak.} The full Jacobian and unit scalar Gaussian mass give \(\int q_{k,B}=1\). Positivity and monotone convergence give \(\|u_{\rho,B}\|_1=\rho/(1-\rho)\). The positive quadratic form in each exponent vanishes only at zero, so the maximum is at zero and equals \(D^{-1}u_\rho(0)\). Consequently
+\begin{equation*}
+\begin{aligned}
+n=1:&\quad \sqrt{1-\rho}\,u_{\rho,B}(0)\longrightarrow\frac{1}{2D},\\
+n=2:&\quad u_{\rho,B}(0)=-\frac{\log(1-\rho)}{4\pi D},\\
+n\ge3:&\quad u_{\rho,B}(0)\longrightarrow
+\frac{(4\pi)^{-n/2}}{D}\sum_{k\ge1}k^{-n/2}.
+\end{aligned}
+\tag{G14}
+\end{equation*}
+At \(\rho=1\), the Fourier denominator still vanishes at zero. No Schwartz resolvent exists, including in dimension three; the bounded local peak does not alter the equation at that frequency.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}tails.\allowbreak{}md:\allowbreak{}298-\allowbreak{}305}
+\unituses{\texttt{OA:\allowbreak{}NCG-\allowbreak{}FOLIATIONS/\allowbreak{}characteristic-\allowbreak{}classes-\allowbreak{}and-\allowbreak{}the-\allowbreak{}weil-\allowbreak{}homomorphism\#\allowbreak{}7}, \ref{ma:strictly-accretive-gaussian-transform}, \ref{ma:positive-definite-matrix-scaling-controls-every-weighted-mixed-derivative-in-schwartz-space-an01}, \ref{ma:the-gaussian-power-series-converges-in-every-schwartz-seminorm-throughout-the-open-unit-disk-an01}, \ref{ma:a-positive-gaussian-resolvent-has-exact-mass-and-its-maximum-at-the-origin-an01}, \ref{ma:gaussian-resolvent-peaks-have-the-exact-dimension-dependent-critical-limits-an01}, \ref{ma:the-critical-gaussian-convolution-equation-has-no-schwartz-solution-even-when-its-limiting-peak-is-finite-an01}, \ref{ma:a-schwartz-convolution-equation-has-a-unique-solution-exactly-when-its-fourier-denominator-never-vanishes-an01}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+
 \section{Causal classical point sources}
 \begin{standing}All distributions act complex linearly on smooth compact tests, with partial\_j T(phi)=-\allowbreak{}T(partial\_\allowbreak{}j phi). Multiplication by a smooth h is hT(phi)=T(h phi). No growth condition at infinity is imposed for Dprime. H is the positive half-line indicator, and a point mass or its derivative uses the stated distributional convention. Proper convolution uses closed support envelopes and compact preimages under addition. The one-dimensional entire family is R\_a=C\_(a-1), initially x\_+\textasciicircum{}(a-1)/Gamma(a) for Re a>0, with R\_0=delta0, R\_a prime=R\_(a-1), support in[0,infinity), and R\_a*R\_b=R\_(a+b). a>0 and f\_a=1\_(0,a); causality means support in[0,infinity).\end{standing}
 \begin{theorem}[A finite window has a unique differentiated pulse-train inverse]\label{ma:finite-window-causal-inverse-is-a-differentiated-pulse-train}
@@ -71,3 +136,250 @@ The weights are never zero. At each support point choose a test supported close 
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}causal-\allowbreak{}point-\allowbreak{}sources-\allowbreak{}and-\allowbreak{}characteristic-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}518-\allowbreak{}518}
 \unituses{\ref{ma:repeated-exponentially-weighted-causal-integral}, \ref{ma:locally-finite-lattice-point-masses-and-their-derivatives}, \ref{ma:convolution-on-properly-summing-supports}, \ref{ma:associativity-under-proper-triple-addition}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}}\end{unitnotes}
+
+\section{Critical convolution obstructions}
+\begin{standing}Euclidean dimension n>=1 unless the line is specified; all distributions and Fourier transpose pairings are complex linear. F uses exp(-i x dot xi), G uses (2pi)\textasciicircum{}(-n) exp(i x dot xi). P\_N is the maximum of bracket-weight N and derivatives through order N. Functions integrated against Lebesgue measure are measurable; the polynomial-growth assertion concerns such functions, and the more general cited provider allows an integrable compact part. Positive-half-line support means closed support contained in [0,infinity), including point-supported distributions. Convolution in that theorem is the actual proper D-prime convolution, identified with its unique tempered extension. Gaussian k is a positive integer; rho may be complex where stated and is real in (0,1) for positivity, mass and critical peaks. The logarithmic model has a>0, is smooth on all x>0, equals log(1/x)\textasciicircum{}(-a) on (0,1/2), and is zero outside [0,1]; its value at zero is immaterial. B is a fixed real symmetric positive definite matrix, and the full factor D=sqrt(det B)>0 is retained. No uniform-in-B bound, solution at a forbidden spectral denominator, or convergence of the Gaussian series outside the open unit disk is asserted. \end{standing}
+\begin{lemma}[The critical Gaussian convolution equation has no Schwartz solution even when its limiting peak is finite]\label{ma:the-critical-gaussian-convolution-equation-has-no-schwartz-solution-even-when-its-limiting-peak-is-finite-an01}
+Nevertheless \(f_1=q_1\) has no Schwartz resolvent in any dimension.
+\end{lemma}
+\begin{proof}
+For \(n=2\), monotone integration of \(\sum_{j\ge0}t^j=(1-t)^{-1}\) on \([0,\rho]\) gives \(\sum_{k\ge1}\rho^k/k=-\log(1-\rho)\). For \(n\ge3\), the series \(\sum k^{-n/2}\) converges: on \(2^j\le k<2^{j+1}\) its sum is at most \(2^{j(1-n/2)}\), a convergent geometric series. Dominated convergence for counting measure proves the last limit in (G4). Finally \(Fq_1(0)=1\), so Theorem 2.1 forbids a Schwartz solution at \(\rho=1\), including when the limiting peak is finite. ∎
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}tails.\allowbreak{}md:\allowbreak{}116-\allowbreak{}116}
+\unituses{\ref{ma:a-schwartz-convolution-equation-has-a-unique-solution-exactly-when-its-fourier-denominator-never-vanishes-an01}, \ref{ma:normalized-gaussian-kernels-have-unit-mass-and-add-their-integer-convolution-times-an01}}\end{unitnotes}
+
+\section{Gaussian convolution resolvents}
+\begin{standing}Euclidean dimension n>=1 unless the line is specified; all distributions and Fourier transpose pairings are complex linear. F uses exp(-i x dot xi), G uses (2pi)\textasciicircum{}(-n) exp(i x dot xi). P\_N is the maximum of bracket-weight N and derivatives through order N. Functions integrated against Lebesgue measure are measurable; the polynomial-growth assertion concerns such functions, and the more general cited provider allows an integrable compact part. Positive-half-line support means closed support contained in [0,infinity), including point-supported distributions. Convolution in that theorem is the actual proper D-prime convolution, identified with its unique tempered extension. Gaussian k is a positive integer; rho may be complex where stated and is real in (0,1) for positivity, mass and critical peaks. The logarithmic model has a>0, is smooth on all x>0, equals log(1/x)\textasciicircum{}(-a) on (0,1/2), and is zero outside [0,1]; its value at zero is immaterial. B is a fixed real symmetric positive definite matrix, and the full factor D=sqrt(det B)>0 is retained. No uniform-in-B bound, solution at a forbidden spectral denominator, or convergence of the Gaussian series outside the open unit disk is asserted. \end{standing}
+\begin{theorem}[Gaussian convolution powers give the Schwartz resolvent and its exact critical peak]\label{ma:gaussian-convolution-powers-give-the-schwartz-resolvent-and-its-exact-critical-peak-an01}
+For \(n\ge1\), set
+\begin{equation*}
+q_k(x)=(4\pi k)^{-n/2}e^{-|x|^2/(4k)},\qquad
+f_\rho=\rho q_1,\qquad |\rho|<1.
+\tag{G1}
+\end{equation*}
+Then \(q_j*q_k=q_{j+k}\), and the unique Schwartz solution for \(f_\rho\) is
+\begin{equation*}
+\begin{gathered}
+u_\rho=\sum_{k=1}^\infty\rho^kq_k,\\
+P_N\!\left(u_\rho-\sum_{k=1}^K\rho^kq_k\right)
+\le C_N\sum_{k>K}|\rho|^k k^{N/2}.
+\end{gathered}
+\tag{G2}
+\end{equation*}
+The constant is independent of \(K,\rho\). For real \(0<\rho<1\), this solution is positive and
+\begin{equation*}
+\begin{gathered}
+\|u_\rho\|_1=\frac{\rho}{1-\rho},\\
+\|u_\rho\|_\infty=u_\rho(0)
+=(4\pi)^{-n/2}\sum_{k\ge1}\rho^k k^{-n/2}.
+\end{gathered}
+\tag{G3}
+\end{equation*}
+As \(\rho\uparrow1\), the peak satisfies
+\begin{equation*}
+\begin{aligned}
+n=1:&\quad \sqrt{1-\rho}\,u_\rho(0)\longrightarrow\tfrac12,\\
+n=2:&\quad u_\rho(0)=-\frac{\log(1-\rho)}{4\pi},\\
+n\ge3:&\quad u_\rho(0)\longrightarrow
+(4\pi)^{-n/2}\sum_{k\ge1}k^{-n/2}<\infty.
+\end{aligned}
+\tag{G4}
+\end{equation*}
+Nevertheless \(f_1=q_1\) has no Schwartz resolvent in any dimension.
+\end{theorem}
+\begin{proof}
+The complete Gaussian calculation in the supplied Fourier foundation F3, followed by affine scaling, gives
+\[
+Fq_k(\xi)=e^{-k|\xi|^2},\qquad \int q_k(x)\,dx=1.
+\]
+These are the stated convention's exact constants. The Schwartz convolution formula and inversion prove \(q_j*q_k=q_{j+k}\).
+
+Every derivative of \(q_1\) is a polynomial times its Gaussian. The elementary bound \(e^s\ge s^L/L!\), with sufficiently large integer \(L\), proves rapid decay of every such derivative. The exact scaling gives
+\begin{equation*}
+\begin{gathered}
+q_k(x)=k^{-n/2}q_1(x/\sqrt{k}),\\
+\partial^\alpha q_k(x)
+=k^{-(n+|\alpha|)/2}(\partial^\alpha q_1)(x/\sqrt{k}).
+\end{gathered}
+\tag{G5}
+\end{equation*}
+For \(k\ge1\), \(\langle x\rangle\le\sqrt{k}\langle x/\sqrt{k}\rangle\). Therefore \(P_N(q_k)\le P_N(q_1)k^{N/2}\). For fixed \(0<r<1\), the ratio of consecutive terms of \(r^k k^{N/2}\) tends to \(r\); eventually it is at most some \(s<1\), which bounds its tail by a geometric series. The case \(r=0\) is immediate.
+
+Consequently each weighted derivative series converges uniformly and absolutely. On any compact line segment the fundamental theorem passes through the uniformly convergent function and first-derivative series, proving that the latter are the derivatives of the sum. Repeating this argument proves all derivative identities. The resulting smooth sum has every Schwartz seminorm finite, and the same estimates on tails give (G2) with \(C_N=P_N(q_1)\). No completeness assertion about an unconstructed pointwise sum is required.
+
+Fourier continuity permits termwise transformation. The geometric identity gives
+\begin{equation*}
+Fu_\rho(\xi)=
+\frac{\rho e^{-|\xi|^2}}{1-\rho e^{-|\xi|^2}}.
+\tag{G6}
+\end{equation*}
+Since the denominator is nonzero for \(|\rho|<1\), Theorem 2.1 verifies the equation and uniqueness.
+
+\textbf{Proof: mass, maximum and critical peak.} For \(0<\rho<1\), monotone convergence of the positive partial sums and unit Gaussian mass give \(\|u_\rho\|_1=\sum_{k\ge1}\rho^k=\rho/(1-\rho)\). Each Gaussian is positive and has its maximum at zero, so their sum does too, giving (G3). Continuity identifies the pointwise and essential suprema by the positive-volume-ball argument.
+
+For \(n=1\), put \(\tau=-\log\rho>0\) and \(b(t)=t^{-1/2}e^{-t}\). This function is positive decreasing. The substitution \(t=y^2\), first on finite positive intervals and then by monotone convergence at both ends, and the Gaussian mass identity give \(\int_0^\infty b(t)\,dt=\sqrt\pi\). Comparison of the decreasing rectangles with adjacent integrals yields
+\begin{equation*}
+\begin{gathered}
+\int_\tau^\infty b(t)\,dt
+\le \tau\sum_{k\ge1}b(k\tau)
+\le \int_0^\infty b(t)\,dt,\\
+0\le\sqrt\pi-\tau\sum_{k\ge1}b(k\tau)
+\le\int_0^\tau t^{-1/2}\,dt=2\sqrt\tau .
+\end{gathered}
+\tag{G7}
+\end{equation*}
+The middle sum equals \(\sqrt\tau\sum_{k\ge1}\rho^k k^{-1/2}\). Moreover
+\[
+1-\rho\le \tau=\int_\rho^1\frac{dt}{t}\le\frac{1-\rho}{\rho},
+\]
+so \(\tau/(1-\rho)\to1\). Multiplying by \((4\pi)^{-1/2}\) proves the limit \(1/2\).
+
+For \(n=2\), monotone integration of \(\sum_{j\ge0}t^j=(1-t)^{-1}\) on \([0,\rho]\) gives \(\sum_{k\ge1}\rho^k/k=-\log(1-\rho)\). For \(n\ge3\), the series \(\sum k^{-n/2}\) converges: on \(2^j\le k<2^{j+1}\) its sum is at most \(2^{j(1-n/2)}\), a convergent geometric series. Dominated convergence for counting measure proves the last limit in (G4). Finally \(Fq_1(0)=1\), so Theorem 2.1 forbids a Schwartz solution at \(\rho=1\), including when the limiting peak is finite. ∎
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}tails.\allowbreak{}md:\allowbreak{}82-\allowbreak{}116}
+\unituses{\ref{ma:normalized-gaussian-kernels-have-unit-mass-and-add-their-integer-convolution-times-an01}, \ref{ma:the-gaussian-power-series-converges-in-every-schwartz-seminorm-throughout-the-open-unit-disk-an01}, \ref{ma:a-positive-gaussian-resolvent-has-exact-mass-and-its-maximum-at-the-origin-an01}, \ref{ma:gaussian-resolvent-peaks-have-the-exact-dimension-dependent-critical-limits-an01}, \ref{ma:the-critical-gaussian-convolution-equation-has-no-schwartz-solution-even-when-its-limiting-peak-is-finite-an01}, \ref{ma:a-schwartz-convolution-equation-has-a-unique-solution-exactly-when-its-fourier-denominator-never-vanishes-an01}}\end{unitnotes}
+
+\section{Gaussian resolvent examples}
+\begin{standing}Euclidean dimension n>=1 unless the line is specified; all distributions and Fourier transpose pairings are complex linear. F uses exp(-i x dot xi), G uses (2pi)\textasciicircum{}(-n) exp(i x dot xi). P\_N is the maximum of bracket-weight N and derivatives through order N. Functions integrated against Lebesgue measure are measurable; the polynomial-growth assertion concerns such functions, and the more general cited provider allows an integrable compact part. Positive-half-line support means closed support contained in [0,infinity), including point-supported distributions. Convolution in that theorem is the actual proper D-prime convolution, identified with its unique tempered extension. Gaussian k is a positive integer; rho may be complex where stated and is real in (0,1) for positivity, mass and critical peaks. The logarithmic model has a>0, is smooth on all x>0, equals log(1/x)\textasciicircum{}(-a) on (0,1/2), and is zero outside [0,1]; its value at zero is immaterial. B is a fixed real symmetric positive definite matrix, and the full factor D=sqrt(det B)>0 is retained. No uniform-in-B bound, solution at a forbidden spectral denominator, or convergence of the Gaussian series outside the open unit disk is asserted. \end{standing}
+\begin{exercise}[An imaginary Gaussian parameter has a globally separated denominator and an explicit complex resolvent]\label{ma:an-imaginary-gaussian-parameter-has-a-globally-separated-denominator-and-an-explicit-complex-resolvent-an01}
+For \(f=G(ie^{-\xi^2})\) on the line, compute the solution's transform and a global lower bound for its denominator.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 3.} Put \(r=e^{-\xi^2}\). Then \(|1-ir|=\sqrt{1+r^2}\ge1\), and multiplication of numerator and denominator by \(1+ir\) gives
+\[
+Fu=\frac{ir}{1-ir}=\frac{-r^2+ir}{1+r^2}.
+\]
+Its inverse is the unique Schwartz solution by Theorem 2.1. The signs of both parts follow from this explicit multiplication.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}tails.\allowbreak{}md:\allowbreak{}279-\allowbreak{}279}
+\unituses{\ref{ma:a-schwartz-convolution-equation-has-a-unique-solution-exactly-when-its-fourier-denominator-never-vanishes-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
+\section{Gaussian resolvent parameters}
+\begin{standing}Euclidean dimension n>=1 unless the line is specified; all distributions and Fourier transpose pairings are complex linear. F uses exp(-i x dot xi), G uses (2pi)\textasciicircum{}(-n) exp(i x dot xi). P\_N is the maximum of bracket-weight N and derivatives through order N. Functions integrated against Lebesgue measure are measurable; the polynomial-growth assertion concerns such functions, and the more general cited provider allows an integrable compact part. Positive-half-line support means closed support contained in [0,infinity), including point-supported distributions. Convolution in that theorem is the actual proper D-prime convolution, identified with its unique tempered extension. Gaussian k is a positive integer; rho may be complex where stated and is real in (0,1) for positivity, mass and critical peaks. The logarithmic model has a>0, is smooth on all x>0, equals log(1/x)\textasciicircum{}(-a) on (0,1/2), and is zero outside [0,1]; its value at zero is immaterial. B is a fixed real symmetric positive definite matrix, and the full factor D=sqrt(det B)>0 is retained. No uniform-in-B bound, solution at a forbidden spectral denominator, or convergence of the Gaussian series outside the open unit disk is asserted. \end{standing}
+\begin{lemma}[The Gaussian resolvent denominator has an exact piecewise minimum with every attaining frequency identified]\label{ma:the-gaussian-resolvent-denominator-has-an-exact-piecewise-minimum-with-every-attaining-frequency-identified-an01}
+For complex \(\rho\), determine the full Schwartz-resolvent parameter set for \(f_\rho=\rho q_1\). Compute
+\begin{equation*}
+c_\rho=\inf_{\xi\in\mathbb R^n}|1-\rho e^{-|\xi|^2}|
+\tag{G8}
+\end{equation*}
+piecewise in \(\operatorname{Re}\rho\) and \(|\rho|\), including finite-frequency attainment. Treat \(-2,1+i,2\), and find the exact parameter set for convergence of (G2) in Schwartz space.
+\end{lemma}
+\begin{proof}
+For \(\rho\ne0\), write \(a=\operatorname{Re}\rho\), \(b=|\rho|^2>0\). The squared modulus is
+\[
+d(r)=|1-\rho r|^2=1-2ar+br^2.
+\]
+Its derivative \(2(br-a)\) changes sign at \(r=a/b\). Restricting to the closed segment \([0,1]\), whose infimum equals that on \((0,1]\) by continuity, gives
+\begin{equation*}
+\begin{gathered}
+c_0=1,\\
+a\le0:\quad c_\rho=1,\\
+a\ge b:\quad c_\rho=|1-\rho|,\\
+0<a<b:\quad c_\rho=\sqrt{1-a^2/b}.
+\end{gathered}
+\tag{G10}
+\end{equation*}
+The last radicand is nonnegative because it is the actual squared modulus at \(a/b\). At either boundary the adjacent formulas agree.
+
+For \(\rho=0\), every finite frequency attains the minimum. For nonzero \(\rho\) with \(a\le0\), \(d(r)>1\) for \(r>0\), so the infimum is approached only as \(|\xi|\to\infty\). If \(a\ge b\), the minimum occurs at \(r=1\), or \(\xi=0\). If \(0<a<b\), the minimizing frequencies form the sphere \(|\xi|=\sqrt{-\log(a/b)}\). These alternatives include a zero minimum at every forbidden parameter.
+
+At \(\rho=-2\), \(c_\rho=1\) and the resolvent exists. At \(\rho=1+i\), the minimizing \(r\) is \(1/2\), \(c_\rho=1/\sqrt2\), and the resolvent exists. At \(\rho=2\), the same \(r=1/2\) makes the denominator zero, so no Schwartz resolvent exists.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}tails.\allowbreak{}md:\allowbreak{}291-\allowbreak{}296}
+\unituses{\ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}Euclidean dimension n>=1 unless the line is specified; all distributions and Fourier transpose pairings are complex linear. F uses exp(-i x dot xi), G uses (2pi)\textasciicircum{}(-n) exp(i x dot xi). P\_N is the maximum of bracket-weight N and derivatives through order N. Functions integrated against Lebesgue measure are measurable; the polynomial-growth assertion concerns such functions, and the more general cited provider allows an integrable compact part. Positive-half-line support means closed support contained in [0,infinity), including point-supported distributions. Convolution in that theorem is the actual proper D-prime convolution, identified with its unique tempered extension. Gaussian k is a positive integer; rho may be complex where stated and is real in (0,1) for positivity, mass and critical peaks. The logarithmic model has a>0, is smooth on all x>0, equals log(1/x)\textasciicircum{}(-a) on (0,1/2), and is zero outside [0,1]; its value at zero is immaterial. B is a fixed real symmetric positive definite matrix, and the full factor D=sqrt(det B)>0 is retained. No uniform-in-B bound, solution at a forbidden spectral denominator, or convergence of the Gaussian series outside the open unit disk is asserted. \end{standing}
+\begin{lemma}[The Gaussian Schwartz resolvent exists on exactly the complex plane slit along the real ray starting at one]\label{ma:the-gaussian-schwartz-resolvent-exists-on-exactly-the-complex-plane-slit-along-the-real-ray-starting-at-one-an01}
+For complex \(\rho\), determine the full Schwartz-resolvent parameter set for \(f_\rho=\rho q_1\). Compute
+\begin{equation*}
+c_\rho=\inf_{\xi\in\mathbb R^n}|1-\rho e^{-|\xi|^2}|
+\tag{G8}
+\end{equation*}
+piecewise in \(\operatorname{Re}\rho\) and \(|\rho|\), including finite-frequency attainment. Treat \(-2,1+i,2\), and find the exact parameter set for convergence of (G2) in Schwartz space.
+\end{lemma}
+\begin{proof}
+\textbf{Solution 9.} The equality \(\rho r=1\) for some \(r\in(0,1]\) occurs exactly for \(\rho\in[1,\infty)\). Hence the allowed set is \(\mathbb C\setminus[1,\infty)\), and the solution is \(G\) applied to (G6), regardless of \(|\rho|\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}tails.\allowbreak{}md:\allowbreak{}291-\allowbreak{}296}
+\unituses{\ref{ma:a-schwartz-convolution-equation-has-a-unique-solution-exactly-when-its-fourier-denominator-never-vanishes-an01}, \ref{ma:normalized-gaussian-kernels-have-unit-mass-and-add-their-integer-convolution-times-an01}}
+\unitalso{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}tails.\allowbreak{}md:\allowbreak{}277-\allowbreak{}277}\end{unitnotes}
+\begin{standing}Euclidean dimension n>=1 unless the line is specified; all distributions and Fourier transpose pairings are complex linear. F uses exp(-i x dot xi), G uses (2pi)\textasciicircum{}(-n) exp(i x dot xi). P\_N is the maximum of bracket-weight N and derivatives through order N. Functions integrated against Lebesgue measure are measurable; the polynomial-growth assertion concerns such functions, and the more general cited provider allows an integrable compact part. Positive-half-line support means closed support contained in [0,infinity), including point-supported distributions. Convolution in that theorem is the actual proper D-prime convolution, identified with its unique tempered extension. Gaussian k is a positive integer; rho may be complex where stated and is real in (0,1) for positivity, mass and critical peaks. The logarithmic model has a>0, is smooth on all x>0, equals log(1/x)\textasciicircum{}(-a) on (0,1/2), and is zero outside [0,1]; its value at zero is immaterial. B is a fixed real symmetric positive definite matrix, and the full factor D=sqrt(det B)>0 is retained. No uniform-in-B bound, solution at a forbidden spectral denominator, or convergence of the Gaussian series outside the open unit disk is asserted. \end{standing}
+\begin{exercise}[Gaussian resolvent solvability and Gaussian power-series convergence have different exact parameter domains]\label{ma:gaussian-resolvent-solvability-and-gaussian-power-series-convergence-have-different-exact-parameter-domains-an01}
+For complex \(\rho\), determine the full Schwartz-resolvent parameter set for \(f_\rho=\rho q_1\). Compute
+\begin{equation*}
+c_\rho=\inf_{\xi\in\mathbb R^n}|1-\rho e^{-|\xi|^2}|
+\tag{G8}
+\end{equation*}
+piecewise in \(\operatorname{Re}\rho\) and \(|\rho|\), including finite-frequency attainment. Treat \(-2,1+i,2\), and find the exact parameter set for convergence of (G2) in Schwartz space.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 9.} The equality \(\rho r=1\) for some \(r\in(0,1]\) occurs exactly for \(\rho\in[1,\infty)\). Hence the allowed set is \(\mathbb C\setminus[1,\infty)\), and the solution is \(G\) applied to (G6), regardless of \(|\rho|\).
+
+For \(\rho\ne0\), write \(a=\operatorname{Re}\rho\), \(b=|\rho|^2>0\). The squared modulus is
+\[
+d(r)=|1-\rho r|^2=1-2ar+br^2.
+\]
+Its derivative \(2(br-a)\) changes sign at \(r=a/b\). Restricting to the closed segment \([0,1]\), whose infimum equals that on \((0,1]\) by continuity, gives
+\begin{equation*}
+\begin{gathered}
+c_0=1,\\
+a\le0:\quad c_\rho=1,\\
+a\ge b:\quad c_\rho=|1-\rho|,\\
+0<a<b:\quad c_\rho=\sqrt{1-a^2/b}.
+\end{gathered}
+\tag{G10}
+\end{equation*}
+The last radicand is nonnegative because it is the actual squared modulus at \(a/b\). At either boundary the adjacent formulas agree.
+
+For \(\rho=0\), every finite frequency attains the minimum. For nonzero \(\rho\) with \(a\le0\), \(d(r)>1\) for \(r>0\), so the infimum is approached only as \(|\xi|\to\infty\). If \(a\ge b\), the minimum occurs at \(r=1\), or \(\xi=0\). If \(0<a<b\), the minimizing frequencies form the sphere \(|\xi|=\sqrt{-\log(a/b)}\). These alternatives include a zero minimum at every forbidden parameter.
+
+At \(\rho=-2\), \(c_\rho=1\) and the resolvent exists. At \(\rho=1+i\), the minimizing \(r\) is \(1/2\), \(c_\rho=1/\sqrt2\), and the resolvent exists. At \(\rho=2\), the same \(r=1/2\) makes the denominator zero, so no Schwartz resolvent exists.
+
+Theorem 2.2 proves convergence of the series precisely inside the unit disk. To exclude every \(|\rho|\ge1\), choose an integer \(N>n\) and evaluate its \(k\)-th term at \(x=\sqrt{k}e_1\):
+\begin{equation*}
+P_N(\rho^kq_k)\ge
+(4\pi)^{-n/2}e^{-1/4}|\rho|^k k^{(N-n)/2}.
+\tag{G11}
+\end{equation*}
+This does not tend to zero. If the partial sums converged in every Schwartz seminorm, consecutive differences would tend to zero in each by the triangle inequality, a contradiction. This also excludes all unit-circle parameters whose resolvent nevertheless exists.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}tails.\allowbreak{}md:\allowbreak{}291-\allowbreak{}296}
+\unituses{\ref{ma:the-gaussian-schwartz-resolvent-exists-on-exactly-the-complex-plane-slit-along-the-real-ray-starting-at-one-an01}, \ref{ma:the-gaussian-resolvent-denominator-has-an-exact-piecewise-minimum-with-every-attaining-frequency-identified-an01}, \ref{ma:the-gaussian-convolution-power-series-converges-in-schwartz-space-exactly-in-the-open-unit-disk-an01}, \ref{ma:gaussian-convolution-powers-give-the-schwartz-resolvent-and-its-exact-critical-peak-an01}}\end{unitnotes}
+
+\section{Schwartz convolution resolvents}
+\begin{standing}Euclidean dimension n>=1 unless the line is specified; all distributions and Fourier transpose pairings are complex linear. F uses exp(-i x dot xi), G uses (2pi)\textasciicircum{}(-n) exp(i x dot xi). P\_N is the maximum of bracket-weight N and derivatives through order N. Functions integrated against Lebesgue measure are measurable; the polynomial-growth assertion concerns such functions, and the more general cited provider allows an integrable compact part. Positive-half-line support means closed support contained in [0,infinity), including point-supported distributions. Convolution in that theorem is the actual proper D-prime convolution, identified with its unique tempered extension. Gaussian k is a positive integer; rho may be complex where stated and is real in (0,1) for positivity, mass and critical peaks. The logarithmic model has a>0, is smooth on all x>0, equals log(1/x)\textasciicircum{}(-a) on (0,1/2), and is zero outside [0,1]; its value at zero is immaterial. B is a fixed real symmetric positive definite matrix, and the full factor D=sqrt(det B)>0 is retained. No uniform-in-B bound, solution at a forbidden spectral denominator, or convergence of the Gaussian series outside the open unit disk is asserted. \end{standing}
+\begin{theorem}[A Schwartz convolution equation has a unique solution exactly when its Fourier denominator never vanishes]\label{ma:a-schwartz-convolution-equation-has-a-unique-solution-exactly-when-its-fourier-denominator-never-vanishes-an01}
+For \(f\in\mathcal S(\mathbb R^n)\), the equation
+\begin{equation*}
+u-u*f=f
+\tag{2.1}
+\end{equation*}
+has a Schwartz solution if and only if \(Ff(\xi)\ne1\) at every real frequency. That solution is unique and equals
+\begin{equation*}
+u=G\!\left(\frac{Ff}{1-Ff}\right).
+\tag{2.2}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Put \(h=Ff\in\mathcal S\). The complete convolution identity gives \((1-h)Fu=h\). If \(h(\xi_0)=1\), evaluation of this equality of continuous functions gives \(0=1\), so a solution is impossible.
+
+Suppose \(h\ne1\) everywhere. Since \(h\to0\) at infinity, \(|1-h|\ge1/2\) outside a ball. On the remaining compact ball, its positive continuous modulus has a positive minimum. Hence \(|1-h|\ge c>0\) globally.
+
+Let \(r=(1-h)^{-1}\). Its first derivative is \(\partial_jr=(\partial_jh)/(1-h)^2\). Induction by product and quotient differentiation expresses each positive-order derivative of \(r\) as a finite linear combination of
+\[
+\frac{\prod_{\nu=1}^\ell\partial^{\gamma_\nu}h}
+ {(1-h)^{\ell+1}},\qquad
+|\gamma_\nu|\ge1,\quad\sum_{\nu=1}^\ell\gamma_\nu=\alpha.
+\]
+Differentiating a numerator increases one \(\gamma_\nu\); differentiating the denominator appends a first derivative of \(h\) and raises its power. This proves the induction, including finiteness of the coefficients. All these derivatives are bounded, since the derivatives of \(h\) are bounded and the denominator is bounded below.
+
+For \(g=hr\), Leibniz gives the explicit seminorm control
+\[
+\sup_x\langle x\rangle^N|\partial^\alpha g(x)|
+\le\sum_{\beta\le\alpha}\binom{\alpha}{\beta}
+\sup_x\langle x\rangle^N|\partial^\beta h(x)|
+\|\partial^{\alpha-\beta}r\|_\infty<\infty.
+\]
+Thus \(g\in\mathcal S\). Applying \(G\) gives (2.2), and the supplied convolution identity and inversion verify (2.1). The transform of the difference of two solutions is killed by the nowhere-zero \(1-h\); pointwise division and inversion make that difference zero. ∎
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}tails.\allowbreak{}md:\allowbreak{}48-\allowbreak{}57}
+\unituses{\ref{ma:schwartz-convolution-estimate-and-product-transform}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:a-nowhere-unit-schwartz-function-has-a-bounded-smooth-reciprocal-and-a-schwartz-resolvent-quotient-an01}}\end{unitnotes}

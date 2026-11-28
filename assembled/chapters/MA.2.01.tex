@@ -399,6 +399,141 @@ Compute \(h_1\) and \(h_2\).
 \begin{unitnotes}\unitsource{index-\allowbreak{}theory-\allowbreak{}of-\allowbreak{}elliptic-\allowbreak{}operators/\allowbreak{}src/\allowbreak{}hermite-\allowbreak{}functions-\allowbreak{}tempered-\allowbreak{}distributions-\allowbreak{}and-\allowbreak{}the-\allowbreak{}schwartz-\allowbreak{}kernel-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}119-\allowbreak{}119}
 \unituses{\ref{ma:normalized-hermite-definition}, \ref{ma:hermite-basis-and-ladder}}\end{unitnotes}
 
+\section{Causal schwartz pairings}
+\begin{standing}Euclidean dimension n>=1 unless the line is specified; all distributions and Fourier transpose pairings are complex linear. F uses exp(-i x dot xi), G uses (2pi)\textasciicircum{}(-n) exp(i x dot xi). P\_N is the maximum of bracket-weight N and derivatives through order N. Functions integrated against Lebesgue measure are measurable; the polynomial-growth assertion concerns such functions, and the more general cited provider allows an integrable compact part. Positive-half-line support means closed support contained in [0,infinity), including point-supported distributions. Convolution in that theorem is the actual proper D-prime convolution, identified with its unique tempered extension. Gaussian k is a positive integer; rho may be complex where stated and is real in (0,1) for positivity, mass and critical peaks. The logarithmic model has a>0, is smooth on all x>0, equals log(1/x)\textasciicircum{}(-a) on (0,1/2), and is zero outside [0,1]; its value at zero is immaterial. B is a fixed real symmetric positive definite matrix, and the full factor D=sqrt(det B)>0 is retained. No uniform-in-B bound, solution at a forbidden spectral denominator, or convergence of the Gaussian series outside the open unit disk is asserted. \end{standing}
+\begin{lemma}[Causal Schwartz tests have the full mixed outer and inner seminorm bound]\label{ma:causal-schwartz-tests-have-the-full-mixed-outer-and-inner-seminorm-bound-an01}
+Choose integers \(N,M\) and constants with \(|u(\phi)|\le CP_N(\phi)\), \(|v(\phi)|\le C'P_M(\phi)\). For \(\psi\in\mathcal S\), define
+\begin{equation*}
+\begin{gathered}
+V_\psi(x)=v_y\bigl(\theta(y)\psi(x+y)\bigr),\\
+\Phi_\psi(x)=\theta(x)V_\psi(x),\qquad
+W(\psi)=u(\Phi_\psi).
+\end{gathered}
+\tag{3.1}
+\end{equation*}
+For fixed \(x\) the inner test is Schwartz. The translation and difference-quotient bounds proved in U040, Lemma 2.1, show smooth dependence on \(x\) in every Schwartz seminorm; multiplication by the fixed \(\theta(y)\) preserves those bounds. Applying \(v\) therefore commutes with each \(x\) derivative.
+\end{lemma}
+\begin{proof}
+If \(x,y\ge-1\), then
+\begin{equation*}
+\begin{gathered}
+|x|+|y|\le|x+y|+4,\\
+\langle x\rangle^a\langle y\rangle^M
+\le C_{a,M}\langle x+y\rangle^{a+M}.
+\end{gathered}
+\tag{3.2}
+\end{equation*}
+For the first inequality, each variable's absolute value exceeds its signed value by at most two. It follows that each of \(1+|x|,1+|y|\) is at most \(5+|x+y|\), proving the second inequality after comparison with brackets.
+
+For \(0\le r\le a\), the outer derivative is exactly
+\[
+\partial_x^r\Phi_\psi(x)=
+\sum_{\ell=0}^r\binom r\ell\theta^{(\ell)}(x)
+v_y\bigl(\theta(y)\psi^{(r-\ell)}(x+y)\bigr).
+\]
+Its inner derivatives through order \(M\) are
+\[
+\partial_y^j\bigl(\theta(y)\psi^{(r-\ell)}(x+y)\bigr)
+=\sum_{m=0}^j\binom jm
+\theta^{(m)}(y)\psi^{(r-\ell+j-m)}(x+y).
+\]
+Every nonzero cutoff term has \(x,y\ge-1\). All its cutoff derivatives are bounded, its test derivative has order at most \(a+M\), and (3.2) bounds its product weight. Applying the \(P_M\) bound for \(v\), summing these finitely many terms and taking the \(P_a\) supremum gives
+\begin{equation*}
+P_a(\Phi_\psi)\le C_{a,M}P_{a+M}(\psi),\qquad
+|W(\psi)|\le C''P_{N+M}(\psi).
+\tag{3.3}
+\end{equation*}
+The first estimate holds for every \(a\), so \(\Phi_\psi\in\mathcal S\). The second proves that the linear functional \(W\) is tempered.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}tails.\allowbreak{}md:\allowbreak{}174-\allowbreak{}183}
+\unituses{\ref{ma:smooth-schwartz-translations-with-polynomial-parameter-bound}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
+
+\section{Compact fourier transforms}
+\begin{standing}All distributions and pairings are complex bilinear, without conjugation. D\_j=-i partial\_j; Fourier phase is exp(-ix dot xi), inverse normalization(2pi)\textasciicircum{}(-\allowbreak{}n), and F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection. E-prime denotes compact distributions, S and S-prime use the increasing Schwartz seminorms P\_N from28–35, and D-prime is the unrestricted distribution space. Compact-factor classification and finite-zero factorization are on R; coordinate, homogeneity and moment theorems allow any n>=1. Trivial factors are all nonzero scalar shifted masses, which are the convolution units. Homogeneous P may have complex coefficients, repeated factors, be zero, or be a nonzero constant where explicitly included; conditional compact uniqueness and hull preservation require only P nonzero, not homogeneous. N\_P is the global smooth nullspace. A radial exponential bound has A>=0 and a nonnegative integer polynomial order N. Homogeneous distribution degree a is complex, dilation t is positive real, and t\textasciicircum{}a=exp(a log t). Punctured homogeneity permits arbitrary point-supported terms; global homogeneity is separately required for the degree flip. In finite-data approximation J is continuous complex linear with finite-dimensional target, and prescribed data are Jv of the actual null solution.\end{standing}
+\begin{lemma}[The compact Fourier transform is entire and every derivative is its differentiated exponential pairing]\label{ma:compact-fourier-entire-and-derivative-formula}
+The finite-order construction in the proof of U059, Theorem 3.1, establishes the entire function \((2\pi)^{-n}\langle T,e^{iz\cdot y}\rangle\) for every compact distribution \(T\): exponential Taylor series and all derivatives through its finite order converge uniformly on compact parameter sets, and the real restriction represents its inverse transform. That part of the proof uses only the finite-order estimate, independently of the later \(L^p\) hypothesis. Apply it with \(T=v\), replace \(z\) by \(-z\), and multiply by \((2\pi)^n\). It gives (C2), including its real distributional interpretation and
+\begin{equation*}
+\partial_z^\alpha H_v(z)
+   =\langle v(y),(-iy)^\alpha e^{-iy\cdot z}\rangle.
+\tag{C6}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The finite-order construction in the proof of U059, Theorem 3.1, establishes the entire function \((2\pi)^{-n}\langle T,e^{iz\cdot y}\rangle\) for every compact distribution \(T\): exponential Taylor series and all derivatives through its finite order converge uniformly on compact parameter sets, and the real restriction represents its inverse transform. That part of the proof uses only the finite-order estimate, independently of the later \(L^p\) hypothesis. Apply it with \(T=v\), replace \(z\) by \(-z\), and multiply by \((2\pi)^n\). It gives (C2), including its real distributional interpretation and
+\begin{equation*}
+\partial_z^\alpha H_v(z)
+   =\langle v(y),(-iy)^\alpha e^{-iy\cdot z}\rangle.
+\tag{C6}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}factors-\allowbreak{}and-\allowbreak{}homogeneous-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}62-\allowbreak{}67}
+\unituses{\ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:compact-spectrum-entire-construction}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}
+\unitalso{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}reciprocal-\allowbreak{}tails-\allowbreak{}and-\allowbreak{}zero-\allowbreak{}frequency-\allowbreak{}jumps.\allowbreak{}md:\allowbreak{}36-\allowbreak{}40}\end{unitnotes}
+\begin{standing}All distributions and pairings are complex bilinear, without conjugation. D\_j=-i partial\_j; Fourier phase is exp(-ix dot xi), inverse normalization(2pi)\textasciicircum{}(-\allowbreak{}n), and F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection. E-prime denotes compact distributions, S and S-prime use the increasing Schwartz seminorms P\_N from28–35, and D-prime is the unrestricted distribution space. Compact-factor classification and finite-zero factorization are on R; coordinate, homogeneity and moment theorems allow any n>=1. Trivial factors are all nonzero scalar shifted masses, which are the convolution units. Homogeneous P may have complex coefficients, repeated factors, be zero, or be a nonzero constant where explicitly included; conditional compact uniqueness and hull preservation require only P nonzero, not homogeneous. N\_P is the global smooth nullspace. A radial exponential bound has A>=0 and a nonnegative integer polynomial order N. Homogeneous distribution degree a is complex, dilation t is positive real, and t\textasciicircum{}a=exp(a log t). Punctured homogeneity permits arbitrary point-supported terms; global homogeneity is separately required for the degree flip. In finite-data approximation J is continuous complex linear with finite-dimensional target, and prescribed data are Jv of the actual null solution.\end{standing}
+\begin{lemma}[Every real derivative of a compact Fourier transform has the same polynomial growth order]\label{ma:compact-fourier-all-derivatives-one-growth-order}
+There is an integer \(k\ge0\) such that, for every multi-index \(\alpha\),
+\begin{equation*}
+|\partial^\alpha H_v(\xi)|\le C_\alpha\langle\xi\rangle^k,
+ \qquad \xi\in\mathbb R^n.
+\tag{C3}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+In (C5), each derivative through order \(k\) of the last integrand, including the cutoff, has at most \(k\) factors from \(\xi\). The bounded \(y\)-polynomials only change the constant depending on \(\alpha\). This proves (C3) with the same \(k\) for every \(\alpha\). The product rule, applied through order \(N\), proves \(P_N(H_v\phi)\le C_NP_{N+k}(\phi)\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}factors-\allowbreak{}and-\allowbreak{}homogeneous-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}42-\allowbreak{}46}
+\unituses{\ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:compact-fourier-entire-and-derivative-formula}, \ref{ma:finite-coordinate-product-and-chain-rules}}
+\unitalso{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}reciprocal-\allowbreak{}tails-\allowbreak{}and-\allowbreak{}zero-\allowbreak{}frequency-\allowbreak{}jumps.\allowbreak{}md:\allowbreak{}42-\allowbreak{}42}\end{unitnotes}
+\begin{standing}All distributions and pairings are complex bilinear, without conjugation. D\_j=-i partial\_j; Fourier phase is exp(-ix dot xi), inverse normalization(2pi)\textasciicircum{}(-\allowbreak{}n), and F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection. E-prime denotes compact distributions, S and S-prime use the increasing Schwartz seminorms P\_N from28–35, and D-prime is the unrestricted distribution space. Compact-factor classification and finite-zero factorization are on R; coordinate, homogeneity and moment theorems allow any n>=1. Trivial factors are all nonzero scalar shifted masses, which are the convolution units. Homogeneous P may have complex coefficients, repeated factors, be zero, or be a nonzero constant where explicitly included; conditional compact uniqueness and hull preservation require only P nonzero, not homogeneous. N\_P is the global smooth nullspace. A radial exponential bound has A>=0 and a nonnegative integer polynomial order N. Homogeneous distribution degree a is complex, dilation t is positive real, and t\textasciicircum{}a=exp(a log t). Punctured homogeneity permits arbitrary point-supported terms; global homogeneity is separately required for the degree flip. In finite-data approximation J is continuous complex linear with finite-dimensional target, and prescribed data are Jv of the actual null solution.\end{standing}
+\begin{lemma}[Multiplication by a compact Fourier transform is a continuous Schwartz operator with a fixed derivative loss]\label{ma:compact-entire-fourier-schwartz-multiplier}
+In (C5), each derivative through order \(k\) of the last integrand, including the cutoff, has at most \(k\) factors from \(\xi\). The bounded \(y\)-polynomials only change the constant depending on \(\alpha\). This proves (C3) with the same \(k\) for every \(\alpha\). The product rule, applied through order \(N\), proves \(P_N(H_v\phi)\le C_NP_{N+k}(\phi)\).
+\end{lemma}
+\begin{proof}
+In (C5), each derivative through order \(k\) of the last integrand, including the cutoff, has at most \(k\) factors from \(\xi\). The bounded \(y\)-polynomials only change the constant depending on \(\alpha\). This proves (C3) with the same \(k\) for every \(\alpha\). The product rule, applied through order \(N\), proves \(P_N(H_v\phi)\le C_NP_{N+k}(\phi)\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}factors-\allowbreak{}and-\allowbreak{}homogeneous-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}68-\allowbreak{}68}
+\unituses{\ref{ma:compact-fourier-all-derivatives-one-growth-order}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}}\end{unitnotes}
+\begin{standing}All distributions and pairings are complex bilinear, without conjugation. D\_j=-i partial\_j; Fourier phase is exp(-ix dot xi), inverse normalization(2pi)\textasciicircum{}(-\allowbreak{}n), and F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection. E-prime denotes compact distributions, S and S-prime use the increasing Schwartz seminorms P\_N from28–35, and D-prime is the unrestricted distribution space. Compact-factor classification and finite-zero factorization are on R; coordinate, homogeneity and moment theorems allow any n>=1. Trivial factors are all nonzero scalar shifted masses, which are the convolution units. Homogeneous P may have complex coefficients, repeated factors, be zero, or be a nonzero constant where explicitly included; conditional compact uniqueness and hull preservation require only P nonzero, not homogeneous. N\_P is the global smooth nullspace. A radial exponential bound has A>=0 and a nonnegative integer polynomial order N. Homogeneous distribution degree a is complex, dilation t is positive real, and t\textasciicircum{}a=exp(a log t). Punctured homogeneity permits arbitrary point-supported terms; global homogeneity is separately required for the degree flip. In finite-data approximation J is continuous complex linear with finite-dimensional target, and prescribed data are Jv of the actual null solution.\end{standing}
+\begin{proposition}[Entire compact transforms and two continuous Schwartz test operators]\label{ma:compact-transform-and-two-schwartz-operators}
+Let \(v\in\mathcal E'(\mathbb R^n)\). Its transform is the regular tempered distribution represented on real space by the entire function
+\begin{equation*}
+H_v(z)=\langle v(y),e^{-iy\cdot z}\rangle,\qquad z\in\mathbb C^n.
+\tag{C2}
+\end{equation*}
+There is an integer \(k\ge0\) such that, for every multi-index \(\alpha\),
+\begin{equation*}
+|\partial^\alpha H_v(\xi)|\le C_\alpha\langle\xi\rangle^k,
+ \qquad \xi\in\mathbb R^n.
+\tag{C3}
+\end{equation*}
+Multiplication by \(H_v\) and the operator
+\begin{equation*}
+L_v\phi(x)=\langle v(y),\phi(x+y)\rangle
+\tag{C4}
+\end{equation*}
+are continuous maps \(\mathcal S\to\mathcal S\). For each \(N\), both output \(P_N\) seminorms are bounded by a constant times \(P_{N+k}(\phi)\).
+\end{proposition}
+\begin{proof}
+Fix a smooth compact cutoff \(\kappa\) equal to one near \(\operatorname{supp}v\), with support in \(\{|y|\le R\}\). Continuity of \(v\) on that fixed compact set gives
+\begin{equation*}
+|\langle v,f\rangle|
+ \le C\max_{|\beta|\le k}\sup_{|y|\le R}
+                       |\partial_y^\beta(\kappa f)(y)|.
+\tag{C5}
+\end{equation*}
+The finite-order construction in the proof of U059, Theorem 3.1, establishes the entire function \((2\pi)^{-n}\langle T,e^{iz\cdot y}\rangle\) for every compact distribution \(T\): exponential Taylor series and all derivatives through its finite order converge uniformly on compact parameter sets, and the real restriction represents its inverse transform. That part of the proof uses only the finite-order estimate, independently of the later \(L^p\) hypothesis. Apply it with \(T=v\), replace \(z\) by \(-z\), and multiply by \((2\pi)^n\). It gives (C2), including its real distributional interpretation and
+\begin{equation*}
+\partial_z^\alpha H_v(z)
+   =\langle v(y),(-iy)^\alpha e^{-iy\cdot z}\rangle.
+\tag{C6}
+\end{equation*}
+In (C5), each derivative through order \(k\) of the last integrand, including the cutoff, has at most \(k\) factors from \(\xi\). The bounded \(y\)-polynomials only change the constant depending on \(\alpha\). This proves (C3) with the same \(k\) for every \(\alpha\). The product rule, applied through order \(N\), proves \(P_N(H_v\phi)\le C_NP_{N+k}(\phi)\).
+
+U021, B1, permits every \(x\)-derivative to pass through the compact pairing in (C4). For \(|y|\le R\), the elementary triangle bound gives \(\langle x\rangle\le C_R\langle x+y\rangle\). Apply (C5) to each \(\partial_x^\alpha\phi(x+y)\), \(|\alpha|\le N\). Its needed derivatives have order at most \(N+k\), and its weight of degree \(N\) is bounded by the input weight of degree \(N+k\). This proves \(P_N(L_v\phi)\le C_NP_{N+k}(\phi)\). Both maps are therefore continuous. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}factors-\allowbreak{}and-\allowbreak{}homogeneous-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}37-\allowbreak{}53}
+\unituses{\ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:compact-fourier-entire-and-derivative-formula}, \ref{ma:compact-fourier-all-derivatives-one-growth-order}, \ref{ma:compact-translated-pairing-schwartz-estimate}, \ref{ma:compact-entire-fourier-schwartz-multiplier}}\end{unitnotes}
+
 \section{Distribution valued angular integration}
 \begin{standing}The dimension n is at least one. Distributions and Fourier transforms are complex-linear, with forward phase exp(-i x dot xi) and inverse factor (2pi)\textasciicircum{}(-n). The tube T is \{|Im z|<1\}; sigma is ordinary Euclidean area on S\textasciicircum{}(n-1), with mass one at each point of S\textasciicircum{}0. I(xi)=integral\_S exp(-omega dot xi) d sigma, and m\_y(xi)=exp(-y dot xi)/I(xi). A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. All limits on the closed imaginary ball are tested in the Schwartz-\allowbreak{}distribution topology specified in the source, with common finite seminorm bounds. \end{standing}
 \begin{construction}[A finite complex angular measure integrates the spherical boundary family into a tempered distribution]\label{ma:a-finite-complex-angular-measure-integrates-the-spherical-boundary-family-into-a-tempered-distribution-an01}
@@ -986,6 +1121,232 @@ If \(w\) is the constructed solution, \(L_\nu\Pi_k^{(n)}w=\Pi_{k+1}^{(n)}f_\nu=f
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}euler-\allowbreak{}chains-\allowbreak{}and-\allowbreak{}fourier-\allowbreak{}eigenspaces.\allowbreak{}md:\allowbreak{}212-\allowbreak{}222}
 \unituses{\ref{ma:euler-fourier-component-33}, \ref{ma:euler-fourier-component-34}, \ref{ma:euler-fourier-component-35}, \ref{ma:euler-fourier-component-36}, \ref{ma:euler-fourier-component-37}, \ref{ma:euler-fourier-component-32}, \ref{ma:euler-fourier-component-2}}\end{unitnotes}
 
+\section{Explicit fourier distributions}
+\begin{standing}n>=1, Fourier phase exp(-ix dot xi), inverse factor(2pi)\textasciicircum{}(-n), D=-i partial and complex bilinear distribution pairings. mu is tempered. The main theorem assumes u compact; the proper-support corollary permits arbitrary D-prime u only when addition is proper on the actual support product. The reciprocal condition Phi times Fourier(mu)=1 is distributional on the real part of an open positive complex cone outside a ball; Phi is holomorphic of polynomial growth there and may have real zeros. theta is a unit real noncharacteristic covector for the construction. Complex z dot z is bilinear, while abs(z) is the Hermitian norm. Spherical measure is Euclidean area, with mass2 in dimension1. All complex cones and cutoff supports are nested inside the actual permitted domain. Analytic wavefront omits zero covectors; every base-local equality is used by locality, not by an assumed analytic preservation under arbitrary smooth cutoffs.\end{standing}
+\begin{lemma}[The hyperplane principal value is tempered and multiplication by its normal coordinate equals one]\label{ma:hyperplane-principal-value-tempered-reciprocal}
+Define \(T=\operatorname{pv}(1/\xi_1)\otimes1\) in frequency. Its action is
+\begin{equation*}
+T(\varphi)=\lim_{\varepsilon\downarrow0}
+              \int_{|\xi_1|>\varepsilon}\frac{\varphi(\xi)}{\xi_1}\,d\xi,
+ \qquad \xi_1T=1.
+\tag{27}
+\end{equation*}
+The limit and tempered bound follow by subtracting \(\varphi(0,\xi')\) on a symmetric interval \(|\xi_1|<1\). The difference divided by \(\xi_1\) is bounded by the supremum of \(|\partial_{\xi_1}\varphi|\) on that interval; integrate in \(\xi'\) using a Schwartz weight of power greater than \(n-1\). On \(|\xi_1|\ge1\), a weight greater than \(n\) makes the tail integrable. These estimates use finitely many Schwartz seminorms. Multiplication by \(\xi_1\) removes the denominator, and the omitted strip has integral tending to zero, proving the identity in (27).
+\end{lemma}
+\begin{proof}
+The limit and tempered bound follow by subtracting \(\varphi(0,\xi')\) on a symmetric interval \(|\xi_1|<1\). The difference divided by \(\xi_1\) is bounded by the supremum of \(|\partial_{\xi_1}\varphi|\) on that interval; integrate in \(\xi'\) using a Schwartz weight of power greater than \(n-1\). On \(|\xi_1|\ge1\), a weight greater than \(n\) makes the tail integrable. These estimates use finitely many Schwartz seminorms. Multiplication by \(\xi_1\) removes the denominator, and the omitted strip has integral tending to zero, proving the identity in (27).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}regularity-\allowbreak{}for-\allowbreak{}convolution-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}314-\allowbreak{}321}
+\unituses{\ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+
+\section{Fourier coordinate rules}
+\begin{standing}All distributions and pairings are complex bilinear, without conjugation. D\_j=-i partial\_j; Fourier phase is exp(-ix dot xi), inverse normalization(2pi)\textasciicircum{}(-\allowbreak{}n), and F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection. E-prime denotes compact distributions, S and S-prime use the increasing Schwartz seminorms P\_N from28–35, and D-prime is the unrestricted distribution space. Compact-factor classification and finite-zero factorization are on R; coordinate, homogeneity and moment theorems allow any n>=1. Trivial factors are all nonzero scalar shifted masses, which are the convolution units. Homogeneous P may have complex coefficients, repeated factors, be zero, or be a nonzero constant where explicitly included; conditional compact uniqueness and hull preservation require only P nonzero, not homogeneous. N\_P is the global smooth nullspace. A radial exponential bound has A>=0 and a nonnegative integer polynomial order N. Homogeneous distribution degree a is complex, dilation t is positive real, and t\textasciicircum{}a=exp(a log t). Punctured homogeneity permits arbitrary point-supported terms; global homogeneity is separately required for the degree flip. In finite-data approximation J is continuous complex linear with finite-dimensional target, and prescribed data are Jv of the actual null solution.\end{standing}
+\begin{definition}[Schwartz seminorms, bilinear Fourier duality and the D convention]\label{ma:compact-factor-fourier-schwartz-conventions}
+For a multi-index \(\alpha\), write
+\begin{equation*}
+P_N(\phi)=\max_{|\alpha|\le N}\sup_{x\in\mathbb R^n}
+                   \langle x\rangle^N|\partial^\alpha\phi(x)|,
+ \qquad \langle x\rangle=(1+|x|^2)^{1/2}.
+\tag{C1}
+\end{equation*}
+These seminorms define the Schwartz topology by F1. Compact distributions act on smooth functions through a cutoff equal to one near their support, as proved in U021, B0. All pairings below are complex bilinear.
+\end{definition}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}factors-\allowbreak{}and-\allowbreak{}homogeneous-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}28-\allowbreak{}35}\end{unitnotes}
+\begin{standing}All distributions and pairings are complex bilinear, without conjugation. D\_j=-i partial\_j; Fourier phase is exp(-ix dot xi), inverse normalization(2pi)\textasciicircum{}(-\allowbreak{}n), and F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection. E-prime denotes compact distributions, S and S-prime use the increasing Schwartz seminorms P\_N from28–35, and D-prime is the unrestricted distribution space. Compact-factor classification and finite-zero factorization are on R; coordinate, homogeneity and moment theorems allow any n>=1. Trivial factors are all nonzero scalar shifted masses, which are the convolution units. Homogeneous P may have complex coefficients, repeated factors, be zero, or be a nonzero constant where explicitly included; conditional compact uniqueness and hull preservation require only P nonzero, not homogeneous. N\_P is the global smooth nullspace. A radial exponential bound has A>=0 and a nonnegative integer polynomial order N. Homogeneous distribution degree a is complex, dilation t is positive real, and t\textasciicircum{}a=exp(a log t). Punctured homogeneity permits arbitrary point-supported terms; global homogeneity is separately required for the degree flip. In finite-data approximation J is continuous complex linear with finite-dimensional target, and prescribed data are Jv of the actual null solution.\end{standing}
+\begin{lemma}[Invertible linear substitution, translation and real modulation act continuously on Schwartz space]\label{ma:linear-translation-modulation-schwartz-continuity}
+The chain rule and \(|Ax|\le C_A|x|\), \(|x|\le C_{A^{-1}}|Ax|\) prove continuity of composition by either \(A\) or \(A^{-1}\) on every Schwartz seminorm, allowing an increase in its index. Translations have the same property by the triangle inequality, and multiplication by \(e^{ih\cdot x}\) has it by the product rule. Hence their transposes define continuous operations on \(\mathcal S'\).
+\end{lemma}
+\begin{proof}
+The chain rule and \(|Ax|\le C_A|x|\), \(|x|\le C_{A^{-1}}|Ax|\) prove continuity of composition by either \(A\) or \(A^{-1}\) on every Schwartz seminorm, allowing an increase in its index. Translations have the same property by the triangle inequality, and multiplication by \(e^{ih\cdot x}\) has it by the product rule. Hence their transposes define continuous operations on \(\mathcal S'\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}factors-\allowbreak{}and-\allowbreak{}homogeneous-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}507-\allowbreak{}507}
+\unituses{\ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}All distributions and pairings are complex bilinear, without conjugation. D\_j=-i partial\_j; Fourier phase is exp(-ix dot xi), inverse normalization(2pi)\textasciicircum{}(-\allowbreak{}n), and F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection. E-prime denotes compact distributions, S and S-prime use the increasing Schwartz seminorms P\_N from28–35, and D-prime is the unrestricted distribution space. Compact-factor classification and finite-zero factorization are on R; coordinate, homogeneity and moment theorems allow any n>=1. Trivial factors are all nonzero scalar shifted masses, which are the convolution units. Homogeneous P may have complex coefficients, repeated factors, be zero, or be a nonzero constant where explicitly included; conditional compact uniqueness and hull preservation require only P nonzero, not homogeneous. N\_P is the global smooth nullspace. A radial exponential bound has A>=0 and a nonnegative integer polynomial order N. Homogeneous distribution degree a is complex, dilation t is positive real, and t\textasciicircum{}a=exp(a log t). Punctured homogeneity permits arbitrary point-supported terms; global homogeneity is separately required for the degree flip. In finite-data approximation J is continuous complex linear with finite-dimensional target, and prescribed data are Jv of the actual null solution.\end{standing}
+\begin{lemma}[Fourier transformation intertwines a real linear pullback with its inverse transpose and absolute determinant]\label{ma:fourier-distribution-real-linear-pullback}
+An absolutely convergent change of variables on a Schwartz test gives
+\begin{equation*}
+F(\phi\circ A^T)(x)=d^{-1}F\phi(A^{-1}x).
+\tag{H5}
+\end{equation*}
+The left side of the first identity in (H4), paired with \(\phi\), is \(d^{-1}u(F\phi\circ A^{-1})=Fu(\phi\circ A^T)\). The right side has the same pairing: \(|\det A^{-T}|^{-1}=d\) cancels its displayed \(d^{-1}\). This proves the absolute determinant and inverse transpose for every distribution, including singular ones.
+\end{lemma}
+\begin{proof}
+An absolutely convergent change of variables on a Schwartz test gives
+\begin{equation*}
+F(\phi\circ A^T)(x)=d^{-1}F\phi(A^{-1}x).
+\tag{H5}
+\end{equation*}
+The left side of the first identity in (H4), paired with \(\phi\), is \(d^{-1}u(F\phi\circ A^{-1})=Fu(\phi\circ A^T)\). The right side has the same pairing: \(|\det A^{-T}|^{-1}=d\) cancels its displayed \(d^{-1}\). This proves the absolute determinant and inverse transpose for every distribution, including singular ones.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}factors-\allowbreak{}and-\allowbreak{}homogeneous-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}509-\allowbreak{}514}
+\unituses{\ref{ma:linear-translation-modulation-schwartz-continuity}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:finite-determinant-and-elimination}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
+\begin{standing}All distributions and pairings are complex bilinear, without conjugation. D\_j=-i partial\_j; Fourier phase is exp(-ix dot xi), inverse normalization(2pi)\textasciicircum{}(-\allowbreak{}n), and F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection. E-prime denotes compact distributions, S and S-prime use the increasing Schwartz seminorms P\_N from28–35, and D-prime is the unrestricted distribution space. Compact-factor classification and finite-zero factorization are on R; coordinate, homogeneity and moment theorems allow any n>=1. Trivial factors are all nonzero scalar shifted masses, which are the convolution units. Homogeneous P may have complex coefficients, repeated factors, be zero, or be a nonzero constant where explicitly included; conditional compact uniqueness and hull preservation require only P nonzero, not homogeneous. N\_P is the global smooth nullspace. A radial exponential bound has A>=0 and a nonnegative integer polynomial order N. Homogeneous distribution degree a is complex, dilation t is positive real, and t\textasciicircum{}a=exp(a log t). Punctured homogeneity permits arbitrary point-supported terms; global homogeneity is separately required for the degree flip. In finite-data approximation J is continuous complex linear with finite-dimensional target, and prescribed data are Jv of the actual null solution.\end{standing}
+\begin{lemma}[Real translation and modulation have the exact Fourier phase and shift identities]\label{ma:fourier-real-translation-modulation-duality}
+The two test identities
+\begin{equation*}
+\begin{aligned}
+ F(e^{-ih\cdot\xi}\phi)(x)&=F\phi(x+h),\\
+ F(\phi(\,\cdot+h))(x)&=e^{ih\cdot x}F\phi(x)
+ \end{aligned}
+\tag{H6}
+\end{equation*}
+follow respectively by combining exponentials and substituting \(\eta=\xi+h\) in the absolute integral. Transposition proves the translation and modulation laws. Integration by parts and differentiation of that same Schwartz integral, justified in F2--F5, give the last two laws with \(D=-i\partial\).
+\end{lemma}
+\begin{proof}
+The two test identities
+\begin{equation*}
+\begin{aligned}
+ F(e^{-ih\cdot\xi}\phi)(x)&=F\phi(x+h),\\
+ F(\phi(\,\cdot+h))(x)&=e^{ih\cdot x}F\phi(x)
+ \end{aligned}
+\tag{H6}
+\end{equation*}
+follow respectively by combining exponentials and substituting \(\eta=\xi+h\) in the absolute integral. Transposition proves the translation and modulation laws. Integration by parts and differentiation of that same Schwartz integral, justified in F2--F5, give the last two laws with \(D=-i\partial\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}factors-\allowbreak{}and-\allowbreak{}homogeneous-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}516-\allowbreak{}524}
+\unituses{\ref{ma:linear-translation-modulation-schwartz-continuity}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
+\begin{standing}All distributions and pairings are complex bilinear, without conjugation. D\_j=-i partial\_j; Fourier phase is exp(-ix dot xi), inverse normalization(2pi)\textasciicircum{}(-\allowbreak{}n), and F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection. E-prime denotes compact distributions, S and S-prime use the increasing Schwartz seminorms P\_N from28–35, and D-prime is the unrestricted distribution space. Compact-factor classification and finite-zero factorization are on R; coordinate, homogeneity and moment theorems allow any n>=1. Trivial factors are all nonzero scalar shifted masses, which are the convolution units. Homogeneous P may have complex coefficients, repeated factors, be zero, or be a nonzero constant where explicitly included; conditional compact uniqueness and hull preservation require only P nonzero, not homogeneous. N\_P is the global smooth nullspace. A radial exponential bound has A>=0 and a nonnegative integer polynomial order N. Homogeneous distribution degree a is complex, dilation t is positive real, and t\textasciicircum{}a=exp(a log t). Punctured homogeneity permits arbitrary point-supported terms; global homogeneity is separately required for the degree flip. In finite-data approximation J is continuous complex linear with finite-dimensional target, and prescribed data are Jv of the actual null solution.\end{standing}
+\begin{proposition}[Linear coordinate, translation, modulation and differentiation laws for tempered Fourier transforms]\label{ma:distribution-fourier-linear-coordinate-laws}
+These operations preserve \(\mathcal S'\), and
+\begin{equation*}
+\begin{aligned}
+ F(A^*u)&=d^{-1}(A^{-T})^*Fu,\\
+ F(\tau_hu)&=e^{-ih\cdot\xi}Fu,&
+ F(M_hu)&=\tau_hFu,\\
+ F(D_ju)&=\xi_jFu,&F(x_ju)&=-D_{\xi_j}Fu .
+ \end{aligned}
+\tag{H4}
+\end{equation*}
+For \(t>0\), put \(D_tu=(tI)^*u\). If \(D_tu=t^a u\) for all \(t>0\), with \(a\in\mathbb C\) and \(t^a=e^{a\log t}\), then \(Fu\) is homogeneous of degree \(-a-n\).
+\end{proposition}
+\begin{proof}
+The chain rule and \(|Ax|\le C_A|x|\), \(|x|\le C_{A^{-1}}|Ax|\) prove continuity of composition by either \(A\) or \(A^{-1}\) on every Schwartz seminorm, allowing an increase in its index. Translations have the same property by the triangle inequality, and multiplication by \(e^{ih\cdot x}\) has it by the product rule. Hence their transposes define continuous operations on \(\mathcal S'\).
+
+An absolutely convergent change of variables on a Schwartz test gives
+\begin{equation*}
+F(\phi\circ A^T)(x)=d^{-1}F\phi(A^{-1}x).
+\tag{H5}
+\end{equation*}
+The left side of the first identity in (H4), paired with \(\phi\), is \(d^{-1}u(F\phi\circ A^{-1})=Fu(\phi\circ A^T)\). The right side has the same pairing: \(|\det A^{-T}|^{-1}=d\) cancels its displayed \(d^{-1}\). This proves the absolute determinant and inverse transpose for every distribution, including singular ones.
+
+The two test identities
+\begin{equation*}
+\begin{aligned}
+ F(e^{-ih\cdot\xi}\phi)(x)&=F\phi(x+h),\\
+ F(\phi(\,\cdot+h))(x)&=e^{ih\cdot x}F\phi(x)
+ \end{aligned}
+\tag{H6}
+\end{equation*}
+follow respectively by combining exponentials and substituting \(\eta=\xi+h\) in the absolute integral. Transposition proves the translation and modulation laws. Integration by parts and differentiation of that same Schwartz integral, justified in F2--F5, give the last two laws with \(D=-i\partial\).
+
+Set \(A=tI\) in the first law. Homogeneity gives \(t^aFu=t^{-n}D_{1/t}Fu\), so \(D_{1/t}Fu=t^{a+n}Fu\). Replacing \(t\) by \(1/t\) gives degree \(-a-n\), with no restriction on the complex number \(a\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}factors-\allowbreak{}and-\allowbreak{}homogeneous-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}495-\allowbreak{}506}
+\unituses{\ref{ma:linear-translation-modulation-schwartz-continuity}, \ref{ma:fourier-distribution-real-linear-pullback}, \ref{ma:fourier-real-translation-modulation-duality}, \ref{ma:fourier-global-homogeneous-degree-complement}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
+\begin{standing}All distributions and pairings are complex bilinear, without conjugation. D\_j=-i partial\_j; Fourier phase is exp(-ix dot xi), inverse normalization(2pi)\textasciicircum{}(-\allowbreak{}n), and F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection. E-prime denotes compact distributions, S and S-prime use the increasing Schwartz seminorms P\_N from28–35, and D-prime is the unrestricted distribution space. Compact-factor classification and finite-zero factorization are on R; coordinate, homogeneity and moment theorems allow any n>=1. Trivial factors are all nonzero scalar shifted masses, which are the convolution units. Homogeneous P may have complex coefficients, repeated factors, be zero, or be a nonzero constant where explicitly included; conditional compact uniqueness and hull preservation require only P nonzero, not homogeneous. N\_P is the global smooth nullspace. A radial exponential bound has A>=0 and a nonnegative integer polynomial order N. Homogeneous distribution degree a is complex, dilation t is positive real, and t\textasciicircum{}a=exp(a log t). Punctured homogeneity permits arbitrary point-supported terms; global homogeneity is separately required for the degree flip. In finite-data approximation J is continuous complex linear with finite-dimensional target, and prescribed data are Jv of the actual null solution.\end{standing}
+\begin{exercise}[A shear separates the determinant scaling of a delta from its frequency covector location]\label{ma:shear-fourier-determinant-and-covector}
+For
+\[
+ A=\begin{pmatrix}2&1\\0&1\end{pmatrix},\qquad b=(1,-1),
+\]
+compute \(A^*\delta_0\) and the transform of \(A^*e^{ib\cdot x}\). Explain separately the determinant factor and the covector location.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 13.} Here \(d=2\), so (H3) gives \(A^*\delta_0=\tfrac12\delta_0\), whose Fourier transform is the constant \(\tfrac12\). For the plane wave, \(b\cdot Ax=(A^Tb)\cdot x=2x_1\), so its transform is \((2\pi)^2\delta_{(2,0)}\). One can also apply (H4) to \((2\pi)^2\delta_b\): the pullback by \(A^{-T}\) sends \(\delta_b\) to \(2\delta_{A^Tb}\), which cancels the outside factor \(1/2\). To verify that pullback directly, pair it with \(\phi\) in (H3) using \(A^{-T}\); the result is \(2\phi(A^Tb)\). A frequency delta therefore changes its location by \(A^T\), while a regular transformed function is composed with \(A^{-T}\). These are the same distributional identity.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}factors-\allowbreak{}and-\allowbreak{}homogeneous-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}612-\allowbreak{}616}
+\unituses{\ref{ma:distribution-fourier-linear-coordinate-laws}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
+
+\section{Fourier integrable moments}
+\begin{standing}All distributions and pairings are complex bilinear, without conjugation. D\_j=-i partial\_j; Fourier phase is exp(-ix dot xi), inverse normalization(2pi)\textasciicircum{}(-\allowbreak{}n), and F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection. E-prime denotes compact distributions, S and S-prime use the increasing Schwartz seminorms P\_N from28–35, and D-prime is the unrestricted distribution space. Compact-factor classification and finite-zero factorization are on R; coordinate, homogeneity and moment theorems allow any n>=1. Trivial factors are all nonzero scalar shifted masses, which are the convolution units. Homogeneous P may have complex coefficients, repeated factors, be zero, or be a nonzero constant where explicitly included; conditional compact uniqueness and hull preservation require only P nonzero, not homogeneous. N\_P is the global smooth nullspace. A radial exponential bound has A>=0 and a nonnegative integer polynomial order N. Homogeneous distribution degree a is complex, dilation t is positive real, and t\textasciicircum{}a=exp(a log t). Punctured homogeneity permits arbitrary point-supported terms; global homogeneity is separately required for the degree flip. In finite-data approximation J is continuous complex linear with finite-dimensional target, and prescribed data are Jv of the actual null solution.\end{standing}
+\begin{lemma}[An integrable function with moments through order r has a Cr Fourier transform with the differentiated integral formula]\label{ma:integrable-fourier-moments-classical-derivatives}
+The Fourier transform of the compact term is \(C^\infty\) by Proposition 0.2. The ordinary Fourier transform of \(g\) is \(C^r\): each derivative through order \(r\) is the integral of \((-ix)^\beta g(x)e^{-ix\cdot\xi}\); the integrable moments dominate both continuity and the fundamental-theorem difference quotients. Absolute integration against a Schwartz test identifies this ordinary transform with the distributional one. Using Proposition 3.1,
+\end{lemma}
+\begin{proof}
+The Fourier transform of the compact term is \(C^\infty\) by Proposition 0.2. The ordinary Fourier transform of \(g\) is \(C^r\): each derivative through order \(r\) is the integral of \((-ix)^\beta g(x)e^{-ix\cdot\xi}\); the integrable moments dominate both continuity and the fundamental-theorem difference quotients. Absolute integration against a Schwartz test identifies this ordinary transform with the distributional one. Using Proposition 3.1,
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}factors-\allowbreak{}and-\allowbreak{}homogeneous-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}576-\allowbreak{}576}
+\unituses{\ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
+
+\section{Fourier tensors}
+\begin{standing}All distributions and pairings are complex bilinear, without conjugation. D\_j=-i partial\_j; Fourier phase is exp(-ix dot xi), inverse normalization(2pi)\textasciicircum{}(-\allowbreak{}n), and F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection. E-prime denotes compact distributions, S and S-prime use the increasing Schwartz seminorms P\_N from28–35, and D-prime is the unrestricted distribution space. Compact-factor classification and finite-zero factorization are on R; coordinate, homogeneity and moment theorems allow any n>=1. Trivial factors are all nonzero scalar shifted masses, which are the convolution units. Homogeneous P may have complex coefficients, repeated factors, be zero, or be a nonzero constant where explicitly included; conditional compact uniqueness and hull preservation require only P nonzero, not homogeneous. N\_P is the global smooth nullspace. A radial exponential bound has A>=0 and a nonnegative integer polynomial order N. Homogeneous distribution degree a is complex, dilation t is positive real, and t\textasciicircum{}a=exp(a log t). Punctured homogeneity permits arbitrary point-supported terms; global homogeneity is separately required for the degree flip. In finite-data approximation J is continuous complex linear with finite-dimensional target, and prescribed data are Jv of the actual null solution.\end{standing}
+\begin{lemma}[The Fourier transform of the planar line distribution1 tensor delta0 is2pi delta0 tensor1]\label{ma:line-distribution-partial-fourier-transform}
+For \(w(\phi)=\int_{\mathbb R}\phi(s,0)\,ds\), substitution in its dilation pairing gives \(D_tw=t^{-1}w\). It is tempered by a weighted supremum bound on that integral. Its Fourier transform is
+\begin{equation*}
+Fw=2\pi\delta_0(\xi_1)\otimes1(\xi_2).
+\tag{H15}
+\end{equation*}
+For completeness, \(F\phi(x_1,0)\) is the one-dimensional transform in \(\xi_1\) of the Schwartz function \(q(\xi_1)=\int\phi(\xi_1,\xi_2)\,d\xi_2\). The Schwartz property follows by integrating a weight of degree two more than the desired \(\xi_1\) weight. One-dimensional inversion at zero gives \(\int Fq(x_1)\,dx_1=2\pi q(0)\), which is (H15) on every two-dimensional Schwartz test. Both \(w\) and \(Fw\) are singular along a whole line. For example, near a point \((0,\xi_2)\) with \(\xi_2\ne0\), a continuous representative of \(Fw\) would vanish off that line, hence everywhere by continuity, but a compact test meeting the line has nonzero pairing. Thus \(Fw\) is not smooth on the punctured plane; \(w\) does not satisfy the punctured-smoothness hypothesis.
+\end{lemma}
+\begin{proof}
+For \(w(\phi)=\int_{\mathbb R}\phi(s,0)\,ds\), substitution in its dilation pairing gives \(D_tw=t^{-1}w\). It is tempered by a weighted supremum bound on that integral. Its Fourier transform is
+\begin{equation*}
+Fw=2\pi\delta_0(\xi_1)\otimes1(\xi_2).
+\tag{H15}
+\end{equation*}
+For completeness, \(F\phi(x_1,0)\) is the one-dimensional transform in \(\xi_1\) of the Schwartz function \(q(\xi_1)=\int\phi(\xi_1,\xi_2)\,d\xi_2\). The Schwartz property follows by integrating a weight of degree two more than the desired \(\xi_1\) weight. One-dimensional inversion at zero gives \(\int Fq(x_1)\,dx_1=2\pi q(0)\), which is (H15) on every two-dimensional Schwartz test. Both \(w\) and \(Fw\) are singular along a whole line. For example, near a point \((0,\xi_2)\) with \(\xi_2\ne0\), a continuous representative of \(Fw\) would vanish off that line, hence everywhere by continuity, but a compact test meeting the line has nonzero pairing. Thus \(Fw\) is not smooth on the punctured plane; \(w\) does not satisfy the punctured-smoothness hypothesis.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}factors-\allowbreak{}and-\allowbreak{}homogeneous-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}749-\allowbreak{}754}
+\unituses{\ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:line-distribution-construction-in-the-plane}}\end{unitnotes}
+
+\section{Gaussian schwartz series}
+\begin{standing}Euclidean dimension n>=1 unless the line is specified; all distributions and Fourier transpose pairings are complex linear. F uses exp(-i x dot xi), G uses (2pi)\textasciicircum{}(-n) exp(i x dot xi). P\_N is the maximum of bracket-weight N and derivatives through order N. Functions integrated against Lebesgue measure are measurable; the polynomial-growth assertion concerns such functions, and the more general cited provider allows an integrable compact part. Positive-half-line support means closed support contained in [0,infinity), including point-supported distributions. Convolution in that theorem is the actual proper D-prime convolution, identified with its unique tempered extension. Gaussian k is a positive integer; rho may be complex where stated and is real in (0,1) for positivity, mass and critical peaks. The logarithmic model has a>0, is smooth on all x>0, equals log(1/x)\textasciicircum{}(-a) on (0,1/2), and is zero outside [0,1]; its value at zero is immaterial. B is a fixed real symmetric positive definite matrix, and the full factor D=sqrt(det B)>0 is retained. No uniform-in-B bound, solution at a forbidden spectral denominator, or convergence of the Gaussian series outside the open unit disk is asserted. \end{standing}
+\begin{lemma}[The Gaussian power series converges in every Schwartz seminorm throughout the open unit disk]\label{ma:the-gaussian-power-series-converges-in-every-schwartz-seminorm-throughout-the-open-unit-disk-an01}
+\begin{equation*}
+q_k(x)=(4\pi k)^{-n/2}e^{-|x|^2/(4k)},\qquad
+f_\rho=\rho q_1,\qquad |\rho|<1.
+\tag{G1}
+\end{equation*}
+Then \(q_j*q_k=q_{j+k}\), and the unique Schwartz solution for \(f_\rho\) is
+\begin{equation*}
+\begin{gathered}
+u_\rho=\sum_{k=1}^\infty\rho^kq_k,\\
+P_N\!\left(u_\rho-\sum_{k=1}^K\rho^kq_k\right)
+\le C_N\sum_{k>K}|\rho|^k k^{N/2}.
+\end{gathered}
+\tag{G2}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Every derivative of \(q_1\) is a polynomial times its Gaussian. The elementary bound \(e^s\ge s^L/L!\), with sufficiently large integer \(L\), proves rapid decay of every such derivative. The exact scaling gives
+\begin{equation*}
+\begin{gathered}
+q_k(x)=k^{-n/2}q_1(x/\sqrt{k}),\\
+\partial^\alpha q_k(x)
+=k^{-(n+|\alpha|)/2}(\partial^\alpha q_1)(x/\sqrt{k}).
+\end{gathered}
+\tag{G5}
+\end{equation*}
+For \(k\ge1\), \(\langle x\rangle\le\sqrt{k}\langle x/\sqrt{k}\rangle\). Therefore \(P_N(q_k)\le P_N(q_1)k^{N/2}\). For fixed \(0<r<1\), the ratio of consecutive terms of \(r^k k^{N/2}\) tends to \(r\); eventually it is at most some \(s<1\), which bounds its tail by a geometric series. The case \(r=0\) is immediate.
+
+Consequently each weighted derivative series converges uniformly and absolutely. On any compact line segment the fundamental theorem passes through the uniformly convergent function and first-derivative series, proving that the latter are the derivatives of the sum. Repeating this argument proves all derivative identities. The resulting smooth sum has every Schwartz seminorm finite, and the same estimates on tails give (G2) with \(C_N=P_N(q_1)\). No completeness assertion about an unconstructed pointwise sum is required.
+
+Fourier continuity permits termwise transformation. The geometric identity gives
+\begin{equation*}
+Fu_\rho(\xi)=
+\frac{\rho e^{-|\xi|^2}}{1-\rho e^{-|\xi|^2}}.
+\tag{G6}
+\end{equation*}
+Since the denominator is nonzero for \(|\rho|<1\), Theorem 2.1 verifies the equation and uniqueness.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}tails.\allowbreak{}md:\allowbreak{}84-\allowbreak{}95}
+\unituses{\ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:uniform-differentiation-exponential-series}, \ref{ma:real-exponential-logarithm-powers}, \ref{ma:normalized-gaussian-kernels-have-unit-mass-and-add-their-integer-convolution-times-an01}, \ref{ma:a-schwartz-convolution-equation-has-a-unique-solution-exactly-when-its-fourier-denominator-never-vanishes-an01}}\end{unitnotes}
+\begin{standing}Euclidean dimension n>=1 unless the line is specified; all distributions and Fourier transpose pairings are complex linear. F uses exp(-i x dot xi), G uses (2pi)\textasciicircum{}(-n) exp(i x dot xi). P\_N is the maximum of bracket-weight N and derivatives through order N. Functions integrated against Lebesgue measure are measurable; the polynomial-growth assertion concerns such functions, and the more general cited provider allows an integrable compact part. Positive-half-line support means closed support contained in [0,infinity), including point-supported distributions. Convolution in that theorem is the actual proper D-prime convolution, identified with its unique tempered extension. Gaussian k is a positive integer; rho may be complex where stated and is real in (0,1) for positivity, mass and critical peaks. The logarithmic model has a>0, is smooth on all x>0, equals log(1/x)\textasciicircum{}(-a) on (0,1/2), and is zero outside [0,1]; its value at zero is immaterial. B is a fixed real symmetric positive definite matrix, and the full factor D=sqrt(det B)>0 is retained. No uniform-in-B bound, solution at a forbidden spectral denominator, or convergence of the Gaussian series outside the open unit disk is asserted. \end{standing}
+\begin{lemma}[The Gaussian convolution-power series converges in Schwartz space exactly in the open unit disk]\label{ma:the-gaussian-convolution-power-series-converges-in-schwartz-space-exactly-in-the-open-unit-disk-an01}
+piecewise in \(\operatorname{Re}\rho\) and \(|\rho|\), including finite-frequency attainment. Treat \(-2,1+i,2\), and find the exact parameter set for convergence of (G2) in Schwartz space.
+\end{lemma}
+\begin{proof}
+Theorem 2.2 proves convergence of the series precisely inside the unit disk. To exclude every \(|\rho|\ge1\), choose an integer \(N>n\) and evaluate its \(k\)-th term at \(x=\sqrt{k}e_1\):
+\begin{equation*}
+P_N(\rho^kq_k)\ge
+(4\pi)^{-n/2}e^{-1/4}|\rho|^k k^{(N-n)/2}.
+\tag{G11}
+\end{equation*}
+This does not tend to zero. If the partial sums converged in every Schwartz seminorm, consecutive differences would tend to zero in each by the triangle inequality, a contradiction. This also excludes all unit-circle parameters whose resolvent nevertheless exists.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}tails.\allowbreak{}md:\allowbreak{}296-\allowbreak{}296}
+\unituses{\ref{ma:gaussian-convolution-powers-give-the-schwartz-resolvent-and-its-exact-critical-peak-an01}, \ref{ma:the-gaussian-power-series-converges-in-every-schwartz-seminorm-throughout-the-open-unit-disk-an01}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}}\end{unitnotes}
+
 \section{Homogeneous tempered distributions}
 \begin{standing}n>=1,lambda is a real number greater than-n,homogeneity uses positive dilations and distribution degree lambda. The u\_j are globally homogeneous distributions whose restrictions converge in D-prime on R\textasciicircum{}n minus0. Tests for the conclusion belong to Schwartz space; p\_(N,k) is the maximum of sup(1+|x|)\textasciicircum{}N|partial\textasciicircum{}beta phi| for|beta|<=k. Compact distribution pairings are complex linear. No uniform global finite order is assumed before the annular argument proves a Schwartz bound.\end{standing}
 \begin{lemma}[A homogeneous distribution above degree minus dimension is reconstructed by its dyadic annular pairings]\label{ma:homogeneous-dyadic-pairing-identity}
@@ -1086,6 +1447,106 @@ For the second inequality \(1+|2^ly|\ge2^{l-1}\) on \(K\); each derivative on th
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}quadratic-\allowbreak{}cones-\allowbreak{}point-\allowbreak{}sources-\allowbreak{}and-\allowbreak{}vertex-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}753-\allowbreak{}759}
 \unituses{\ref{ma:unique-nonresonant-homogeneous-extension-through-origin}, \ref{ma:weak-sequential-completeness-and-strong-convergence-of-distributions}, \ref{ma:homogeneous-dyadic-pairing-identity}, \ref{ma:uniform-homogeneous-schwartz-annular-bound}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
 
+\section{Linear schwartz changes}
+\begin{standing}Euclidean dimension n>=1 unless the line is specified; all distributions and Fourier transpose pairings are complex linear. F uses exp(-i x dot xi), G uses (2pi)\textasciicircum{}(-n) exp(i x dot xi). P\_N is the maximum of bracket-weight N and derivatives through order N. Functions integrated against Lebesgue measure are measurable; the polynomial-growth assertion concerns such functions, and the more general cited provider allows an integrable compact part. Positive-half-line support means closed support contained in [0,infinity), including point-supported distributions. Convolution in that theorem is the actual proper D-prime convolution, identified with its unique tempered extension. Gaussian k is a positive integer; rho may be complex where stated and is real in (0,1) for positivity, mass and critical peaks. The logarithmic model has a>0, is smooth on all x>0, equals log(1/x)\textasciicircum{}(-a) on (0,1/2), and is zero outside [0,1]; its value at zero is immaterial. B is a fixed real symmetric positive definite matrix, and the full factor D=sqrt(det B)>0 is retained. No uniform-in-B bound, solution at a forbidden spectral denominator, or convergence of the Gaussian series outside the open unit disk is asserted. \end{standing}
+\begin{lemma}[Positive definite matrix scaling controls every weighted mixed derivative in Schwartz space]\label{ma:positive-definite-matrix-scaling-controls-every-weighted-mixed-derivative-in-schwartz-space-an01}
+The chain rule is \(\partial_{x_i}=\sum_j C_{ji}\partial_{y_j}\). Expanding each power by the finite multinomial formula gives, for every smooth \(\phi\),
+\[
+\partial_x^\alpha\phi(Cx)
+=\sum_m
+\left(\prod_i\frac{\alpha_i!}{\prod_jm_{ij}!}\right)
+\left(\prod_{i,j}C_{ji}^{m_{ij}}\right)
+(\partial_y^{\beta(m)}\phi)(Cx).
+\]
+The finite sum runs over \(m_{ij}\ge0\) with \(\sum_jm_{ij}=\alpha_i\), and \(\beta_j(m)=\sum_i m_{ij}\). In particular \(|\beta(m)|=|\alpha|\), and every coefficient is retained. The finite operator bound for \(A\) gives
+\(\langle Ay\rangle\le\max(1,\|A\|)\langle y\rangle\).
+Taking absolute values in the displayed finite sum therefore proves
+\[
+P_N(D^{-1}\phi(C\,\cdot))\le C_{N,B}P_N(\phi)
+\]
+with a finite constant depending only on \(N,B\). Applying this inequality to the exact tails in (G2) proves every weighted mixed-derivative convergence and yields
+\end{lemma}
+\begin{proof}
+\textbf{All mixed derivatives.} The chain rule is \(\partial_{x_i}=\sum_j C_{ji}\partial_{y_j}\). Expanding each power by the finite multinomial formula gives, for every smooth \(\phi\),
+\[
+\partial_x^\alpha\phi(Cx)
+=\sum_m
+\left(\prod_i\frac{\alpha_i!}{\prod_jm_{ij}!}\right)
+\left(\prod_{i,j}C_{ji}^{m_{ij}}\right)
+(\partial_y^{\beta(m)}\phi)(Cx).
+\]
+The finite sum runs over \(m_{ij}\ge0\) with \(\sum_jm_{ij}=\alpha_i\), and \(\beta_j(m)=\sum_i m_{ij}\). In particular \(|\beta(m)|=|\alpha|\), and every coefficient is retained. The finite operator bound for \(A\) gives
+\(\langle Ay\rangle\le\max(1,\|A\|)\langle y\rangle\).
+Taking absolute values in the displayed finite sum therefore proves
+\[
+P_N(D^{-1}\phi(C\,\cdot))\le C_{N,B}P_N(\phi)
+\]
+with a finite constant depending only on \(N,B\). Applying this inequality to the exact tails in (G2) proves every weighted mixed-derivative convergence and yields
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}tails.\allowbreak{}md:\allowbreak{}409-\allowbreak{}423}
+\unituses{\texttt{OA:\allowbreak{}NCG-\allowbreak{}FOLIATIONS/\allowbreak{}characteristic-\allowbreak{}classes-\allowbreak{}and-\allowbreak{}the-\allowbreak{}weil-\allowbreak{}homomorphism\#\allowbreak{}7}, \ref{ma:complex-field-and-finite-bases}, \ref{ma:finite-determinant-and-elimination}, \ref{ma:finite-dimensional-norm-comparison}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}}\end{unitnotes}
+
+\section{Reciprocal tails and frequency jumps}
+\begin{standing}The ambient space is the real line unless the selected provider states a general dimension. Pairings are complex bilinear. F uses exp(-i x xi), G=(2pi)\textasciicircum{}(-1)RF, F\textasciicircum{}2=2pi R, F(uprime)=i xi Fu and F(xu)=i(Fu)prime. Schwartz seminorms are p\_\allowbreak{}N(theta)=max\_\allowbreak{}(r<=N) sup(1+|x|)\textasciicircum{}N|theta\textasciicircum{}(r)(x)|.\allowbreak{} Strong S-prime convergence means uniform convergence on every bounded Schwartz test family. The word whole refers to equality on all Schwartz tests, not a claim of complex analyticity. q(x)=1\_\allowbreak{}[1,infinity)(x)/\allowbreak{}x.\allowbreak{} Its value at the cutoff endpoint is immaterial. Q is the improper oscillatory integral on nonzero real frequencies; its value at zero is immaterial as a regular distribution. epsilon decreases to zero through positive reals.\end{standing}
+\begin{lemma}[The Abel-damped reciprocal models converge strongly in the Schwartz dual]\label{ma:reciprocal-tail-component-22}
+For \(\varepsilon>0\), let \(q_\varepsilon(x)=e^{-\varepsilon x}q(x)\). It is in \(L^1\), so its whole transform is the ordinary integral
+\[
+ Q_\varepsilon(\xi)=\int_1^\infty e^{-(\varepsilon+i\xi)x}\frac{dx}{x}.
+\]
+For a Schwartz test,
+\[
+ |(q_\varepsilon-q)(\theta)|
+ \le p_2(\theta)\int_1^\infty
+      \frac{|e^{-\varepsilon x}-1|}{x(1+x)^2}\,dx.
+\]
+The last integral tends to zero by dominated convergence. This proves strong convergence on every bounded Schwartz test set.
+\end{lemma}
+\begin{proof}
+For a Schwartz test,
+\[
+ |(q_\varepsilon-q)(\theta)|
+ \le p_2(\theta)\int_1^\infty
+      \frac{|e^{-\varepsilon x}-1|}{x(1+x)^2}\,dx.
+\]
+The last integral tends to zero by dominated convergence. This proves strong convergence on every bounded Schwartz test set.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}reciprocal-\allowbreak{}tails-\allowbreak{}and-\allowbreak{}zero-\allowbreak{}frequency-\allowbreak{}jumps.\allowbreak{}md:\allowbreak{}104-\allowbreak{}114}
+\unituses{\ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
+\begin{standing}The ambient space is the real line unless the selected provider states a general dimension. Pairings are complex bilinear. F uses exp(-i x xi), G=(2pi)\textasciicircum{}(-1)RF, F\textasciicircum{}2=2pi R, F(uprime)=i xi Fu and F(xu)=i(Fu)prime. Schwartz seminorms are p\_\allowbreak{}N(theta)=max\_\allowbreak{}(r<=N) sup(1+|x|)\textasciicircum{}N|theta\textasciicircum{}(r)(x)|.\allowbreak{} Strong S-prime convergence means uniform convergence on every bounded Schwartz test family. The word whole refers to equality on all Schwartz tests, not a claim of complex analyticity. chi\_minus is one on x<=-2 and zero on x>=-1; chi\_plus is zero on x<=1 and one on x>=2.\end{standing}
+\begin{construction}[Smooth cutoffs realize the desired reciprocal tail together with an opposite exponential tail]\label{ma:reciprocal-tail-component-39}
+Choose smooth \(0\le\chi_\pm\le1\), with \(\chi_-=1\) on \(x\le-2\), \(\chi_-=0\) on \(x\ge-1\), and \(\chi_+=0\) on \(x\le1\), \(\chi_+=1\) on \(x\ge2\). Set
+\[
+ f(x)=\chi_-(x)e^{-x}+2\chi_+(x)/x,
+\]
+extending the last term by zero for \(x\le1\). It is smooth since that term vanishes on a neighborhood of zero and the cutoff is smooth across \(1\). It is nonnegative and equals \(2/x\) for \(x\ge2\).
+\end{construction}
+\begin{proof}
+\textbf{Solution 8.} Choose smooth \(0\le\chi_\pm\le1\), with \(\chi_-=1\) on \(x\le-2\), \(\chi_-=0\) on \(x\ge-1\), and \(\chi_+=0\) on \(x\le1\), \(\chi_+=1\) on \(x\ge2\). Set
+\[
+ f(x)=\chi_-(x)e^{-x}+2\chi_+(x)/x,
+\]
+extending the last term by zero for \(x\le1\). It is smooth since that term vanishes on a neighborhood of zero and the cutoff is smooth across \(1\). It is nonnegative and equals \(2/x\) for \(x\ge2\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}reciprocal-\allowbreak{}tails-\allowbreak{}and-\allowbreak{}zero-\allowbreak{}frequency-\allowbreak{}jumps.\allowbreak{}md:\allowbreak{}339-\allowbreak{}343}
+\unituses{\ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}The ambient space is the real line unless the selected provider states a general dimension. Pairings are complex bilinear. F uses exp(-i x xi), G=(2pi)\textasciicircum{}(-1)RF, F\textasciicircum{}2=2pi R, F(uprime)=i xi Fu and F(xu)=i(Fu)prime. Schwartz seminorms are p\_\allowbreak{}N(theta)=max\_\allowbreak{}(r<=N) sup(1+|x|)\textasciicircum{}N|theta\textasciicircum{}(r)(x)|.\allowbreak{} Strong S-prime convergence means uniform convergence on every bounded Schwartz test family. The word whole refers to equality on all Schwartz tests, not a claim of complex analyticity. f is the smooth nonnegative function from39 and theta\_\allowbreak{}A(x)=rho(x+A).\allowbreak{}\end{standing}
+\begin{lemma}[An exponential lower bound on translated fixed tests contradicts every tempered seminorm estimate]\label{ma:reciprocal-tail-component-38}
+Fix a nonnegative nonzero \(\rho\in C_c^\infty((-1/10,1/10))\) and let \(\theta_A(x)=\rho(x+A)\), \(A>3\). Its support lies in the region where \(f=e^{-x}\), so
+\[
+ f(\theta_A)\ge e^{A-1/10}\int\rho.
+\]
+For each fixed \(N\), \(p_N(\theta_A)\le C_N(1+A)^N\), since all derivatives of the bump are fixed and only its location changes. A tempered extension would bound the displayed pairings by \(Cp_N(\theta_A)\) for some fixed \(N\). This is impossible: the exponential series, using a term of degree greater than \(N\), proves \(e^A/(1+A)^N\to\infty\). Thus the compact-test distribution has no tempered extension.
+\end{lemma}
+\begin{proof}
+Fix a nonnegative nonzero \(\rho\in C_c^\infty((-1/10,1/10))\) and let \(\theta_A(x)=\rho(x+A)\), \(A>3\). Its support lies in the region where \(f=e^{-x}\), so
+\[
+ f(\theta_A)\ge e^{A-1/10}\int\rho.
+\]
+For each fixed \(N\), \(p_N(\theta_A)\le C_N(1+A)^N\), since all derivatives of the bump are fixed and only its location changes. A tempered extension would bound the displayed pairings by \(Cp_N(\theta_A)\) for some fixed \(N\). This is impossible: the exponential series, using a term of degree greater than \(N\), proves \(e^A/(1+A)^N\to\infty\). Thus the compact-test distribution has no tempered extension.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}reciprocal-\allowbreak{}tails-\allowbreak{}and-\allowbreak{}zero-\allowbreak{}frequency-\allowbreak{}jumps.\allowbreak{}md:\allowbreak{}345-\allowbreak{}349}
+\unituses{\ref{ma:reciprocal-tail-component-39}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:uniform-differentiation-exponential-series}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+
 \section{Regular tempered distributions}
 \begin{standing}The dimension n is a positive integer. Schwartz tests have every weighted derivative bounded; tempered distributions act complex-linearly without conjugation. Fphi(xi)=integral exp(-i x dot xi)phi(x)dx and Fu(phi)=u(Fphi), so F(partial\_j u)=i xi\_j Fu, F(x\_j u)=i partial\_(xi\_j)Fu, Fdelta0=1, and F inverse=(2pi)\textasciicircum{}(-\allowbreak{}n)F followed by reflection. Ordinary density substitutions use absolute Jacobians. Powers of positive real r use exp(z log r). Every regular distribution is the full locally integrable extension through zero, and no equality is asserted only off zero. B is complex symmetric with Re B positive definite. Independent parameters are a and the symmetric matrix entries, with0<Re a<n. Q\_B(x)=x\textasciicircum{}T B x, K\_B(xi)=xi\textasciicircum{}T B\textasciicircum{}-1 xi. On the right half-plane ell(z)=log|z|+i Arg z with Arg in(-pi/2,pi/2). All scalar quadratic powers use this ell. The canonical holomorphic matrix root g(B)\textasciicircum{}2=det B is positive on real positive matrices, satisfies g(tB)=t\textasciicircum{}(n/2)g(B) for t>0 and g(B\textasciicircum{}-1)=1/g(B). C\_\allowbreak{}(n,a)=2\textasciicircum{}(n-\allowbreak{}a)pi\textasciicircum{}(n/\allowbreak{}2)Gamma((n-\allowbreak{}a)/\allowbreak{}2)/\allowbreak{}Gamma(a/\allowbreak{}2), with Gamma normalized by its proved Euler integral and nonvanishing reciprocal product.\end{standing}
 \begin{lemma}[Complex quadratic powers have regular tempered extensions]\label{ma:complex-quadratic-powers-define-regular-tempered-distributions}
@@ -1130,6 +1591,49 @@ Inside the ball set \(\delta=1-|y|>0\). The exponential in (8) is at most \(e^{-
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}holomorphic-\allowbreak{}decompositions-\allowbreak{}of-\allowbreak{}tempered-\allowbreak{}distributions.\allowbreak{}md:\allowbreak{}74-\allowbreak{}82}
 \unituses{\ref{ma:a-spherical-cap-gives-the-exact-polynomial-loss-in-the-exponential-denominator-an01}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+
+\section{Schwartz reciprocal estimates}
+\begin{standing}Euclidean dimension n>=1 unless the line is specified; all distributions and Fourier transpose pairings are complex linear. F uses exp(-i x dot xi), G uses (2pi)\textasciicircum{}(-n) exp(i x dot xi). P\_N is the maximum of bracket-weight N and derivatives through order N. Functions integrated against Lebesgue measure are measurable; the polynomial-growth assertion concerns such functions, and the more general cited provider allows an integrable compact part. Positive-half-line support means closed support contained in [0,infinity), including point-supported distributions. Convolution in that theorem is the actual proper D-prime convolution, identified with its unique tempered extension. Gaussian k is a positive integer; rho may be complex where stated and is real in (0,1) for positivity, mass and critical peaks. The logarithmic model has a>0, is smooth on all x>0, equals log(1/x)\textasciicircum{}(-a) on (0,1/2), and is zero outside [0,1]; its value at zero is immaterial. B is a fixed real symmetric positive definite matrix, and the full factor D=sqrt(det B)>0 is retained. No uniform-in-B bound, solution at a forbidden spectral denominator, or convergence of the Gaussian series outside the open unit disk is asserted. \end{standing}
+\begin{lemma}[A nowhere-unit Schwartz function has a bounded smooth reciprocal and a Schwartz resolvent quotient]\label{ma:a-nowhere-unit-schwartz-function-has-a-bounded-smooth-reciprocal-and-a-schwartz-resolvent-quotient-an01}
+Suppose \(h\ne1\) everywhere. Since \(h\to0\) at infinity, \(|1-h|\ge1/2\) outside a ball. On the remaining compact ball, its positive continuous modulus has a positive minimum. Hence \(|1-h|\ge c>0\) globally.
+
+Let \(r=(1-h)^{-1}\). Its first derivative is \(\partial_jr=(\partial_jh)/(1-h)^2\). Induction by product and quotient differentiation expresses each positive-order derivative of \(r\) as a finite linear combination of
+\[
+\frac{\prod_{\nu=1}^\ell\partial^{\gamma_\nu}h}
+ {(1-h)^{\ell+1}},\qquad
+|\gamma_\nu|\ge1,\quad\sum_{\nu=1}^\ell\gamma_\nu=\alpha.
+\]
+Differentiating a numerator increases one \(\gamma_\nu\); differentiating the denominator appends a first derivative of \(h\) and raises its power. This proves the induction, including finiteness of the coefficients. All these derivatives are bounded, since the derivatives of \(h\) are bounded and the denominator is bounded below.
+
+For \(g=hr\), Leibniz gives the explicit seminorm control
+\[
+\sup_x\langle x\rangle^N|\partial^\alpha g(x)|
+\le\sum_{\beta\le\alpha}\binom{\alpha}{\beta}
+\sup_x\langle x\rangle^N|\partial^\beta h(x)|
+\|\partial^{\alpha-\beta}r\|_\infty<\infty.
+\]
+\end{lemma}
+\begin{proof}
+Suppose \(h\ne1\) everywhere. Since \(h\to0\) at infinity, \(|1-h|\ge1/2\) outside a ball. On the remaining compact ball, its positive continuous modulus has a positive minimum. Hence \(|1-h|\ge c>0\) globally.
+
+Let \(r=(1-h)^{-1}\). Its first derivative is \(\partial_jr=(\partial_jh)/(1-h)^2\). Induction by product and quotient differentiation expresses each positive-order derivative of \(r\) as a finite linear combination of
+\[
+\frac{\prod_{\nu=1}^\ell\partial^{\gamma_\nu}h}
+ {(1-h)^{\ell+1}},\qquad
+|\gamma_\nu|\ge1,\quad\sum_{\nu=1}^\ell\gamma_\nu=\alpha.
+\]
+Differentiating a numerator increases one \(\gamma_\nu\); differentiating the denominator appends a first derivative of \(h\) and raises its power. This proves the induction, including finiteness of the coefficients. All these derivatives are bounded, since the derivatives of \(h\) are bounded and the denominator is bounded below.
+
+For \(g=hr\), Leibniz gives the explicit seminorm control
+\[
+\sup_x\langle x\rangle^N|\partial^\alpha g(x)|
+\le\sum_{\beta\le\alpha}\binom{\alpha}{\beta}
+\sup_x\langle x\rangle^N|\partial^\beta h(x)|
+\|\partial^{\alpha-\beta}r\|_\infty<\infty.
+\]
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}tails.\allowbreak{}md:\allowbreak{}61-\allowbreak{}77}
+\unituses{\ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
 
 \section{Schwartz space}
 \begin{standing}n is an integer at least1, alpha and beta are multiindices, and S(R\textasciicircum{}n) has seminorms q\_\allowbreak{}(alpha,beta)(phi)=sup\_\allowbreak{}x|x\textasciicircum{}alpha partial\textasciicircum{}beta phi(x)|. Pairings and transposes are complex-linear without conjugation. F phi(xi)=integral exp(-i x dot xi)phi(x)dx; G psi(x)=(2pi)\textasciicircum{}(-n) integral exp(i x dot xi)psi(xi)dx; R phi(x)=phi(-x). Lebesgue integrals use completed Euclidean measure.\end{standing}
@@ -1259,6 +1763,17 @@ The last supremum is finite by a Schwartz seminorm, for example \(\sup_x(1+|x|)^
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}polynomial-\allowbreak{}phases-\allowbreak{}and-\allowbreak{}fourier-\allowbreak{}tails.\allowbreak{}md:\allowbreak{}614-\allowbreak{}623}
 \unituses{\ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:partial-fourier-transforms-and-strong-dual-continuity}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+
+\section{Tempered distribution examples}
+\begin{standing}All distributions and pairings are complex bilinear, without conjugation. D\_j=-i partial\_j; Fourier phase is exp(-ix dot xi), inverse normalization(2pi)\textasciicircum{}(-\allowbreak{}n), and F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection. E-prime denotes compact distributions, S and S-prime use the increasing Schwartz seminorms P\_N from28–35, and D-prime is the unrestricted distribution space. Compact-factor classification and finite-zero factorization are on R; coordinate, homogeneity and moment theorems allow any n>=1. Trivial factors are all nonzero scalar shifted masses, which are the convolution units. Homogeneous P may have complex coefficients, repeated factors, be zero, or be a nonzero constant where explicitly included; conditional compact uniqueness and hull preservation require only P nonzero, not homogeneous. N\_P is the global smooth nullspace. A radial exponential bound has A>=0 and a nonnegative integer polynomial order N. Homogeneous distribution degree a is complex, dilation t is positive real, and t\textasciicircum{}a=exp(a log t). Punctured homogeneity permits arbitrary point-supported terms; global homogeneity is separately required for the degree flip. In finite-data approximation J is continuous complex linear with finite-dimensional target, and prescribed data are Jv of the actual null solution.\end{standing}
+\begin{lemma}[A complex plane wave on the line is tempered exactly when its frequency is real]\label{ma:nonreal-plane-wave-not-tempered}
+work, by (C8). A different choice of \(\theta\) only reindexes the integers. Every zero is simple because \(H_v'(z)=ihce^{-ihz}=ih\ne0\) there. If \(\rho=1\), all zeros are real and their bounded plane waves are tempered. If \(\rho\ne1\), every zero has nonzero imaginary part, so its wave grows exponentially along one direction and fails to be tempered. For a direct test, choose \(\eta\in C_c^\infty(\mathbb R)\) with \(\int e^{izs}\eta(s)\,ds\ne0\); such a bump exists by the continuous nonzero integrand. Pair \(e^{izx}\) with \(\eta(x-R)\). Its absolute pairing is a fixed positive constant times \(e^{-R\operatorname{Im}z}\), whereas each fixed Schwartz seminorm of the translated bump grows at most polynomially in \(|R|\). Taking \(R\) toward the exponentially growing direction contradicts every possible finite-seminorm bound. Hence real zeros and tempered eigenwaves occur exactly when \(\rho=1\).
+\end{lemma}
+\begin{proof}
+work, by (C8). A different choice of \(\theta\) only reindexes the integers. Every zero is simple because \(H_v'(z)=ihce^{-ihz}=ih\ne0\) there. If \(\rho=1\), all zeros are real and their bounded plane waves are tempered. If \(\rho\ne1\), every zero has nonzero imaginary part, so its wave grows exponentially along one direction and fails to be tempered. For a direct test, choose \(\eta\in C_c^\infty(\mathbb R)\) with \(\int e^{izs}\eta(s)\,ds\ne0\); such a bump exists by the continuous nonzero integrand. Pair \(e^{izx}\) with \(\eta(x-R)\). Its absolute pairing is a fixed positive constant times \(e^{-R\operatorname{Im}z}\), whereas each fixed Schwartz seminorm of the translated bump grows at most polynomially in \(|R|\). Taking \(R\) toward the exponentially growing direction contradicts every possible finite-seminorm bound. Hence real zeros and tempered eigenwaves occur exactly when \(\rho=1\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}factors-\allowbreak{}and-\allowbreak{}homogeneous-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}738-\allowbreak{}738}
+\unituses{\ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
 
 \section{Tempered distributions}
 \begin{standing}Euclidean space has completed Lebesgue measure and positive finite dimension. Functions in Lp are classes modulo almost-everywhere equality, represented by Borel functions when product measurability is used. Fourier transform is Ff(xi)=integral exp(-ix.xi)f(x)dx, inverse factor(2pi)\textasciicircum{}(-n), unitary map(2pi)\textasciicircum{}(-n/2)F, and D\_j=-i partial\_j. Distribution pairings are complex bilinear; Hilbert inner products are linear in the first argument. Norm approximation is restricted to1<=p<infinity; the separate uniform assertion requires bounded uniform continuity. Sobolev orders k,m are nonnegative integers.\end{standing}
@@ -1417,7 +1932,8 @@ q_B(A^tu)=q_{AB}(u).
 This proves strong continuity as well. F2 and F5 supply these estimates and both inverse identities for the test Fourier maps. Applying the same transpose argument gives their weak and strong continuity and inverse identities on \(\mathcal S'\), with the signs and normalization of (0.1). \(\square\)
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tempered-\allowbreak{}growth-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}cutoffs.\allowbreak{}md:\allowbreak{}306-\allowbreak{}311}
-\unituses{\ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}}\end{unitnotes}
+\unituses{\ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}}
+\unitalso{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}reciprocal-\allowbreak{}tails-\allowbreak{}and-\allowbreak{}zero-\allowbreak{}frequency-\allowbreak{}jumps.\allowbreak{}md:\allowbreak{}11-\allowbreak{}11}\end{unitnotes}
 
 \section{Tempered embeddings}
 \begin{standing}Use Ff(xi)=integral exp(-i*x dot xi)f(x)dx, G=(2*pi)\textasciicircum{}(-n)*R*F, D=-i*partial, and bilinear distribution pairings. Lebesgue measure is the original real-coordinate measure. Compact spectral support is the actual distributional support, including band endpoints. All Lp statements include1<=p<=infinity with the canonical smooth representative supplied by the compact-spectrum cutoff theorem. Bandwidth lambda is strictly positive. The actual support function is used only for a nonempty spectrum and may be negative; empty spectrum is handled by u=0. Atom sums are absolute in the stated norms; a signed measure means finite real weights unless an explicit modulation gives complex weights. Entire extensions are jointly entire on C\textasciicircum{}n. No finite-p membership is asserted for a nonzero plane wave.\end{standing}
@@ -1683,6 +2199,122 @@ Their supports are all in one compact subset of the unit ball. The ratio tends t
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tempered-\allowbreak{}growth-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}cutoffs.\allowbreak{}md:\allowbreak{}593-\allowbreak{}593}
 \unituses{\ref{ma:local-zero-order-can-have-large-fourier-order}}\end{unitnotes}
 
+\section{Tempered tensors and gaussian drift}
+\begin{standing}Pairings are complex bilinear. F uses exp(-i x dot xi), and G=(2pi)\textasciicircum{}(-n)RF; distributional Fourier transformation is transposed without conjugation. The Schwartz seminorm p\_N is max over |alpha|<=N of sup (1+|x|)\textasciicircum{}N |partial\textasciicircum{}alpha phi|. A is bounded by C\_A p\_M and B by C\_B p\_N. h(y)=A(theta(.,y)) for a joint Schwartz test theta.\end{standing}
+\begin{lemma}[A tempered partial pairing is Schwartz with the exact sum-of-orders seminorm bound]\label{ma:tempered-tensor-component-13}
+After any \(x\)-derivative and the weight \((1+|x|)^M\), the integral is bounded uniformly in \(x\), locally uniformly in \(y\) and \(|t|\le1\). A higher joint Schwartz seminorm gives that bound. Applying \(A\), dividing by \(t\), and letting \(t\to0\) proves differentiation under the pairing. Repetition proves smoothness and \(\partial_y^\beta h=A(\partial_y^\beta\theta)\). Moreover, for every \(k\ge0\),
+\begin{equation*}
+\begin{aligned}
+ p_k(h)
+ &\le C_A\max_{\substack{|\alpha|\le M\\|\beta|\le k}}
+       \sup_{x,y}(1+|x|)^M(1+|y|)^k\\
+ &\hspace{40mm}{}\cdot
+       |\partial_x^\alpha\partial_y^\beta\theta(x,y)|\\
+ &\le C_Ap_{M+k}(\theta).
+ \end{aligned}
+\tag{1.2}
+\end{equation*}
+The last inequality uses \(1+|x|,1+|y|\le1+|(x,y)|\) and \(|\alpha|+|\beta|\le M+k\). Thus \(h\in\mathcal S\) and \(|B(h)|\le C_AC_Bp_{M+N}(\theta)\). Reversing the roles gives another continuous functional. On compact tests both are exactly the tensor of U021 B2. The cutoff approximation of Fourier foundation F1 shows that compact tests are dense in the joint Schwartz space, so these two functionals agree and the extension is unique.
+\end{lemma}
+\begin{proof}
+Choose bounds \(|A(\alpha)|\le C_Ap_M(\alpha)\) and \(|B(\beta)|\le C_Bp_N(\beta)\). For a joint Schwartz test set \(h(y)=A(\theta(\,\cdot\,,y))\). Each slice is a Schwartz test. The one-variable Taylor formula in a parameter direction gives
+\[
+ \theta(x,y+te_j)-\theta(x,y)-t\partial_{y_j}\theta(x,y)
+ =t^2\int_0^1(1-s)\partial_{y_j}^2\theta(x,y+ste_j)\,ds.
+\]
+After any \(x\)-derivative and the weight \((1+|x|)^M\), the integral is bounded uniformly in \(x\), locally uniformly in \(y\) and \(|t|\le1\). A higher joint Schwartz seminorm gives that bound. Applying \(A\), dividing by \(t\), and letting \(t\to0\) proves differentiation under the pairing. Repetition proves smoothness and \(\partial_y^\beta h=A(\partial_y^\beta\theta)\). Moreover, for every \(k\ge0\),
+\begin{equation*}
+\begin{aligned}
+ p_k(h)
+ &\le C_A\max_{\substack{|\alpha|\le M\\|\beta|\le k}}
+       \sup_{x,y}(1+|x|)^M(1+|y|)^k\\
+ &\hspace{40mm}{}\cdot
+       |\partial_x^\alpha\partial_y^\beta\theta(x,y)|\\
+ &\le C_Ap_{M+k}(\theta).
+ \end{aligned}
+\tag{1.2}
+\end{equation*}
+The last inequality uses \(1+|x|,1+|y|\le1+|(x,y)|\) and \(|\alpha|+|\beta|\le M+k\). Thus \(h\in\mathcal S\) and \(|B(h)|\le C_AC_Bp_{M+N}(\theta)\). Reversing the roles gives another continuous functional. On compact tests both are exactly the tensor of U021 B2. The cutoff approximation of Fourier foundation F1 shows that compact tests are dense in the joint Schwartz space, so these two functionals agree and the extension is unique.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tempered-\allowbreak{}tensors-\allowbreak{}and-\allowbreak{}stationary-\allowbreak{}gaussian-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}28-\allowbreak{}40}
+\unituses{\ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}Pairings are complex bilinear. F uses exp(-i x dot xi), and G=(2pi)\textasciicircum{}(-n)RF; distributional Fourier transformation is transposed without conjugation. The Schwartz seminorm p\_N is max over |alpha|<=N of sup (1+|x|)\textasciicircum{}N |partial\textasciicircum{}alpha phi|. n>=1 and S is the unit sphere, including the two-point sphere when n=1. Angular data are arbitrary continuous complex-linear forms on the sphere test space, bounded by C\_T q\_m for some finite order m; no measure or density assumption is imposed. I\_\allowbreak{}theta(omega)=integral\_\allowbreak{}0\textasciicircum{}infinity r\textasciicircum{}(n-1)theta(r omega)dr.\end{standing}
+\begin{lemma}[Radial integration maps Schwartz tests continuously into all sphere seminorms]\label{ma:tempered-tensor-component-15}
+The radial-lift chain rule from angular foundation A2 bounds an angular derivative of \(\theta(r\omega)\), through order \(k\), by
+\[
+ C_k\sum_{j=0}^k r^j
+       \max_{|\alpha|\le k}|\partial^\alpha\theta(r\omega)|.
+\]
+For \(0<r\le1\), multiplying this by \(r^{n-1}\) is bounded by \(C_kp_k(\theta)r^{n-1}\). For \(r\ge1\), choose an integer \(L>n+k\); the bound is \(C_kp_{\max(k,L)}(\theta)r^{n+k-1}(1+r)^{-L}\). Both radial majorants are integrable, independently of \(\omega\). Dominated difference quotients therefore show that \(I_\theta\) is smooth on the sphere and
+\[
+ q_k(I_\theta)\le C_{n,k,L}p_{\max(k,L)}(\theta).
+\]
+Taking the finite order \(k=m\) of \(T\) proves temperedness. The same estimates show that the truncated radial integrals converge in every sphere seminorm, so applying \(T\) after this integral is justified.
+\end{lemma}
+\begin{proof}
+The radial-lift chain rule from angular foundation A2 bounds an angular derivative of \(\theta(r\omega)\), through order \(k\), by
+\[
+ C_k\sum_{j=0}^k r^j
+       \max_{|\alpha|\le k}|\partial^\alpha\theta(r\omega)|.
+\]
+For \(0<r\le1\), multiplying this by \(r^{n-1}\) is bounded by \(C_kp_k(\theta)r^{n-1}\). For \(r\ge1\), choose an integer \(L>n+k\); the bound is \(C_kp_{\max(k,L)}(\theta)r^{n+k-1}(1+r)^{-L}\). Both radial majorants are integrable, independently of \(\omega\). Dominated difference quotients therefore show that \(I_\theta\) is smooth on the sphere and
+\[
+ q_k(I_\theta)\le C_{n,k,L}p_{\max(k,L)}(\theta).
+\]
+Taking the finite order \(k=m\) of \(T\) proves temperedness. The same estimates show that the truncated radial integrals converge in every sphere seminorm, so applying \(T\) after this integral is justified.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tempered-\allowbreak{}tensors-\allowbreak{}and-\allowbreak{}stationary-\allowbreak{}gaussian-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}92-\allowbreak{}101}
+\unituses{\ref{ma:sphere-tests-radial-lift-topology-and-angular-distributions}, \ref{ma:angular-radial-maps-and-full-multivariable-taylor-bounds}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
+\begin{standing}Pairings are complex bilinear. F uses exp(-i x dot xi), and G=(2pi)\textasciicircum{}(-n)RF; distributional Fourier transformation is transposed without conjugation. The Schwartz seminorm p\_N is max over |alpha|<=N of sup (1+|x|)\textasciicircum{}N |partial\textasciicircum{}alpha phi|. The explicitly proved factor is b=exp(-|xi|\textasciicircum{}2/2); the positive-width specialization exp(-\allowbreak{}|xi|\textasciicircum{}2/\allowbreak{}(2kappa)), kappa>0, is used at272.\end{standing}
+\begin{lemma}[Every positive-width radial Gaussian is a continuous multiplier of Schwartz space and its tempered dual]\label{ma:tempered-tensor-component-20}
+In the other direction, every derivative of \(b(\xi)=e^{-|\xi|^2/2}\) is a polynomial times \(b\). The product rule and boundedness of every such polynomial times the Gaussian prove that multiplication by \(b\) is continuous on \(\mathcal S\). Thus \(U=bW_0(T)\) is tempered. Its Euler derivative is \(-|\xi|^2U\), by Lemma 2.0 and \(Eb=-|\xi|^2b\). Inverting \(F\) proves sufficiency. Multiplication by \(a\) in \(\mathcal D'\), followed by the uniqueness in Lemma 2.0, also proves injectivity of the parameter \(T\). In particular no additional origin-supported term is left over.
+\end{lemma}
+\begin{proof}
+In the other direction, every derivative of \(b(\xi)=e^{-|\xi|^2/2}\) is a polynomial times \(b\). The product rule and boundedness of every such polynomial times the Gaussian prove that multiplication by \(b\) is continuous on \(\mathcal S\). Thus \(U=bW_0(T)\) is tempered. Its Euler derivative is \(-|\xi|^2U\), by Lemma 2.0 and \(Eb=-|\xi|^2b\). Inverting \(F\) proves sufficiency. Multiplication by \(a\) in \(\mathcal D'\), followed by the uniqueness in Lemma 2.0, also proves injectivity of the parameter \(T\). In particular no additional origin-supported term is left over.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tempered-\allowbreak{}tensors-\allowbreak{}and-\allowbreak{}stationary-\allowbreak{}gaussian-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}149-\allowbreak{}149}
+\unituses{\ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}Pairings are complex bilinear. F uses exp(-i x dot xi), and G=(2pi)\textasciicircum{}(-n)RF; distributional Fourier transformation is transposed without conjugation. The Schwartz seminorm p\_N is max over |alpha|<=N of sup (1+|x|)\textasciicircum{}N |partial\textasciicircum{}alpha phi|. A is in Sprime(R\textasciicircum{}p), B in Sprime(R\textasciicircum{}q); dimensions p,q are nonnegative integers, with the explicitly stated scalar convention at dimension zero.\end{standing}
+\begin{theorem}[The local tensor has a unique tempered extension and its Fourier transform factorizes]\label{ma:tempered-tensor-component-1}
+Let \(A\in\mathcal S'(\mathbb R^p)\), \(B\in\mathcal S'(\mathbb R^q)\). Their compact-test tensor has a unique continuous extension to \(\mathcal S(\mathbb R^{p+q})\). Both iterated pairings define that extension, and
+\begin{equation*}
+F_{p+q}(A\otimes B)=(F_pA)\otimes(F_qB).
+\tag{1.1}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Choose bounds \(|A(\alpha)|\le C_Ap_M(\alpha)\) and \(|B(\beta)|\le C_Bp_N(\beta)\). For a joint Schwartz test set \(h(y)=A(\theta(\,\cdot\,,y))\). Each slice is a Schwartz test. The one-variable Taylor formula in a parameter direction gives
+\[
+ \theta(x,y+te_j)-\theta(x,y)-t\partial_{y_j}\theta(x,y)
+ =t^2\int_0^1(1-s)\partial_{y_j}^2\theta(x,y+ste_j)\,ds.
+\]
+After any \(x\)-derivative and the weight \((1+|x|)^M\), the integral is bounded uniformly in \(x\), locally uniformly in \(y\) and \(|t|\le1\). A higher joint Schwartz seminorm gives that bound. Applying \(A\), dividing by \(t\), and letting \(t\to0\) proves differentiation under the pairing. Repetition proves smoothness and \(\partial_y^\beta h=A(\partial_y^\beta\theta)\). Moreover, for every \(k\ge0\),
+\begin{equation*}
+\begin{aligned}
+ p_k(h)
+ &\le C_A\max_{\substack{|\alpha|\le M\\|\beta|\le k}}
+       \sup_{x,y}(1+|x|)^M(1+|y|)^k\\
+ &\hspace{40mm}{}\cdot
+       |\partial_x^\alpha\partial_y^\beta\theta(x,y)|\\
+ &\le C_Ap_{M+k}(\theta).
+ \end{aligned}
+\tag{1.2}
+\end{equation*}
+The last inequality uses \(1+|x|,1+|y|\le1+|(x,y)|\) and \(|\alpha|+|\beta|\le M+k\). Thus \(h\in\mathcal S\) and \(|B(h)|\le C_AC_Bp_{M+N}(\theta)\). Reversing the roles gives another continuous functional. On compact tests both are exactly the tensor of U021 B2. The cutoff approximation of Fourier foundation F1 shows that compact tests are dense in the joint Schwartz space, so these two functionals agree and the extension is unique.
+
+For \(\alpha\in\mathcal D(\mathbb R^p)\), \(\beta\in\mathcal D(\mathbb R^q)\), absolute Fubini gives \(F_{p+q}(\alpha\otimes\beta)=F_p\alpha\otimes F_q\beta\). The functions on the right are Schwartz. Applying the already proved iterated formula shows
+\[
+ \begin{aligned}
+ [F_{p+q}(A\otimes B)](\alpha\otimes\beta)
+ &=A(F_p\alpha)B(F_q\beta)\\
+ &=[(F_pA)\otimes(F_qB)](\alpha\otimes\beta).
+ \end{aligned}
+\]
+Both sides are tempered distributions. Product-test density in U021 B2 first identifies their compact-test restrictions, and Fourier foundation F1 then identifies them on \(\mathcal S\). This proves (1.1). If a coordinate space has dimension zero, its test space is \(\mathbb C\), its Fourier map is the identity, and the statement is just scalar multiplication. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tempered-\allowbreak{}tensors-\allowbreak{}and-\allowbreak{}stationary-\allowbreak{}gaussian-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}17-\allowbreak{}21}
+\unituses{\ref{ma:tempered-tensor-component-13}, \ref{ma:tempered-tensor-component-14}, \ref{ma:tensor-products-of-tempered-distributions}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:product-test-density-and-the-tensor-distribution}}\end{unitnotes}
+
 \section{Wave powers and causal data}
 \begin{standing}All distributions act complex linearly, with partial\_j T(phi)=-\allowbreak{}T(partial\_\allowbreak{}j phi). Spatial Fourier transform is integral exp(-ix dot xi)phi(x)dx, inversion has factor(2pi)\textasciicircum{}(-n), and the same convention is used in spacetime. The spatial dimension n>=1, Box=partial\_\allowbreak{}t\textasciicircum{}2-\allowbreak{}Delta\_\allowbreak{}x, q=t\textasciicircum{}2-|x|\textasciicircum{}2, and Cplus=\{t>=|x|\}. R\_lambda is the entire spacetime family constructed in causal-point\#5, with Box R\_\allowbreak{}(lambda+1)=R\_\allowbreak{}lambda and R0=delta. Initially R\_\allowbreak{}lambda=2\textasciicircum{}(1-\allowbreak{}2lambda)pi\textasciicircum{}((1-\allowbreak{}n)/\allowbreak{}2)H(t-\allowbreak{}|x|)q\textasciicircum{}(lambda-\allowbreak{}(n+1)/\allowbreak{}2)/\allowbreak{}(Gamma(lambda)Gamma(lambda+(1-\allowbreak{}n)/\allowbreak{}2)).\allowbreak{} Positive q powers use the real logarithm. Its global continuation includes the vertex. E\_k=R\_(k+1), k>=0, with no k! factor. No growth condition at spatial infinity is assumed unless temperedness is explicitly stated. s>0 and theta is smooth, equals1 for t>=-1, and equals0 for t<=-2; T is tempered and supported in Cplus.\end{standing}
 \begin{lemma}[Damping is a Schwartz multiplier and conjugates the wave operator]\label{ma:exponential-damping-transfers-the-full-wave-operator}
@@ -1707,3 +2339,144 @@ Thus Fourier differentiation contributes precisely the polynomial in (T6). All p
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}wave-\allowbreak{}powers-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}potentials.\allowbreak{}md:\allowbreak{}331-\allowbreak{}338}
 \unituses{\ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
+\section{Weighted fourier estimates}
+\begin{standing}n>=1 unless the statement specifies the line. F uses exp(-i x dot xi), G=(2pi)\textasciicircum{}(-n) reflection-F, and distributional pairings are complex bilinear. Hermitian L2 inner products are linear in the first slot. <x>=(1+|x|\textasciicircum{}2)\textasciicircum{}(1/\allowbreak{}2), and P\_\allowbreak{}N(phi)=max\_\allowbreak{}(|alpha|<=N) sup\_x <x>\textasciicircum{}N |partial\textasciicircum{}alpha phi(x)|. Strong S-prime convergence means uniform convergence on every bounded Schwartz family. The frequency family is finite or countable and satisfies |xi\_i-xi\_j|>=1 for i!=j. The integer m>=0 and A\textasciicircum{}2=sum\_j |a\_j|\textasciicircum{}2 <xi\_j>\textasciicircum{}(-2m) is finite. \end{standing}
+\begin{lemma}[The coefficient weighted l2 norm controls one Schwartz seminorm and every finite-complement tail]\label{ma:separated-frequencies-component-22}
+\begin{equation*}
+\begin{aligned}
+\sum_j\langle\xi_j\rangle^{2m}|F\phi(-\xi_j)|^2
+&\le C_{m,n}\!
+ \left(\sup_\xi\langle\xi\rangle^Q|F\phi(\xi)|\right)^2\\
+&\le C P_L(\phi)^2
+\end{aligned}
+\tag{3.5}
+\end{equation*}
+for one finite integer \(L\), by the proved Fourier seminorm estimates. Weighted Cauchy--Schwarz makes
+\[
+T(\phi):=\sum_j a_jF\phi(-\xi_j)
+\]
+absolutely convergent and bounds it by \(CA P_L(\phi)\). This defines a continuous tempered functional directly.
+
+For a finite partial sum \(T_N\) in any fixed enumeration, the same estimate gives
+\begin{equation*}
+\begin{gathered}
+|(T-T_N)(\phi)|\le C A_NP_L(\phi),\\
+A_N^2=\sum_{j>N}|a_j|^2\langle\xi_j\rangle^{-2m}.
+\end{gathered}
+\tag{3.6}
+\end{equation*}
+The tail \(A_N\) tends to zero. More generally, outside any finite index set use its weighted square tail in place of \(A_N\). These tails become arbitrarily small, while \(P_L\) is uniformly bounded on a bounded Schwartz family. This proves strong convergence of the finite-subset sums, and therefore of every enumeration, to the same already constructed \(T\).
+\end{lemma}
+\begin{proof}
+\begin{equation*}
+\begin{aligned}
+\sum_j\langle\xi_j\rangle^{2m}|F\phi(-\xi_j)|^2
+&\le C_{m,n}\!
+ \left(\sup_\xi\langle\xi\rangle^Q|F\phi(\xi)|\right)^2\\
+&\le C P_L(\phi)^2
+\end{aligned}
+\tag{3.5}
+\end{equation*}
+for one finite integer \(L\), by the proved Fourier seminorm estimates. Weighted Cauchy--Schwarz makes
+\[
+T(\phi):=\sum_j a_jF\phi(-\xi_j)
+\]
+absolutely convergent and bounds it by \(CA P_L(\phi)\). This defines a continuous tempered functional directly.
+
+For a finite partial sum \(T_N\) in any fixed enumeration, the same estimate gives
+\begin{equation*}
+\begin{gathered}
+|(T-T_N)(\phi)|\le C A_NP_L(\phi),\\
+A_N^2=\sum_{j>N}|a_j|^2\langle\xi_j\rangle^{-2m}.
+\end{gathered}
+\tag{3.6}
+\end{equation*}
+The tail \(A_N\) tends to zero. More generally, outside any finite index set use its weighted square tail in place of \(A_N\). These tails become arbitrarily small, while \(P_L\) is uniformly bounded on a bounded Schwartz family. This proves strong convergence of the finite-subset sums, and therefore of every enumeration, to the same already constructed \(T\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}separated-\allowbreak{}frequencies-\allowbreak{}and-\allowbreak{}distributional-\allowbreak{}order.\allowbreak{}md:\allowbreak{}194-\allowbreak{}215}
+\unituses{\ref{ma:separated-frequencies-component-21}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:holder-minkowski-euclidean-young}}\end{unitnotes}
+\begin{standing}n>=1 unless the statement specifies the line. F uses exp(-i x dot xi), G=(2pi)\textasciicircum{}(-n) reflection-F, and distributional pairings are complex bilinear. Hermitian L2 inner products are linear in the first slot. <x>=(1+|x|\textasciicircum{}2)\textasciicircum{}(1/\allowbreak{}2), and P\_\allowbreak{}N(phi)=max\_\allowbreak{}(|alpha|<=N) sup\_x <x>\textasciicircum{}N |partial\textasciicircum{}alpha phi(x)|. Strong S-prime convergence means uniform convergence on every bounded Schwartz family. u is measurable, m>=0 is an integer and I=integral|u|\textasciicircum{}2 <x>\textasciicircum{}(-2m) is finite.\end{standing}
+\begin{lemma}[Weighted L2 control defines the density as a regular tempered distribution before taking its transform]\label{ma:separated-frequencies-component-32}
+On a compact \(K\), Cauchy--Schwarz bounds
+\[
+\int_K|u|\le \sqrt I
+ \left(\int_K\langle x\rangle^{2m}\,dx\right)^{1/2}<\infty.
+\]
+Thus the regular distribution is defined. For \(\phi\in\mathcal S\), the same inequality gives
+\(\int|u\phi|\le\sqrt I\,\|\langle x\rangle^m\phi\|_2\). Choose an integer \(N>m+n/2\). Then
+\begin{equation*}
+\|\langle x\rangle^m\phi\|_2
+\le P_N(\phi)
+ \left(\int\langle x\rangle^{2m-2N}\,dx\right)^{1/2}.
+\tag{1.2}
+\end{equation*}
+The shell proof above makes the last constant finite. This proves absolute pairing and Schwartz continuity.
+\end{lemma}
+\begin{proof}
+On a compact \(K\), Cauchy--Schwarz bounds
+\[
+\int_K|u|\le \sqrt I
+ \left(\int_K\langle x\rangle^{2m}\,dx\right)^{1/2}<\infty.
+\]
+Thus the regular distribution is defined. For \(\phi\in\mathcal S\), the same inequality gives
+\(\int|u\phi|\le\sqrt I\,\|\langle x\rangle^m\phi\|_2\). Choose an integer \(N>m+n/2\). Then
+\begin{equation*}
+\|\langle x\rangle^m\phi\|_2
+\le P_N(\phi)
+ \left(\int\langle x\rangle^{2m-2N}\,dx\right)^{1/2}.
+\tag{1.2}
+\end{equation*}
+The shell proof above makes the last constant finite. This proves absolute pairing and Schwartz continuity.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}separated-\allowbreak{}frequencies-\allowbreak{}and-\allowbreak{}distributional-\allowbreak{}order.\allowbreak{}md:\allowbreak{}69-\allowbreak{}82}
+\unituses{\ref{ma:separated-frequencies-component-16}, \ref{ma:holder-minkowski-euclidean-young}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}}\end{unitnotes}
+\begin{standing}n>=1 unless the statement specifies the line. F uses exp(-i x dot xi), G=(2pi)\textasciicircum{}(-n) reflection-F, and distributional pairings are complex bilinear. Hermitian L2 inner products are linear in the first slot. <x>=(1+|x|\textasciicircum{}2)\textasciicircum{}(1/\allowbreak{}2), and P\_\allowbreak{}N(phi)=max\_\allowbreak{}(|alpha|<=N) sup\_x <x>\textasciicircum{}N |partial\textasciicircum{}alpha phi(x)|. Strong S-prime convergence means uniform convergence on every bounded Schwartz family. n=1, a locally integrable2pi-\allowbreak{}periodic function, and any fixed translation theta. In the application the function is -2 log(2|sin((x-\allowbreak{}theta)/\allowbreak{}2)|).\allowbreak{}\end{standing}
+\begin{lemma}[A locally integrable periodic function is tempered by a periodwise Schwartz bound]\label{ma:separated-frequencies-component-37}
+This formula defines a locally integrable periodic function. If \(M\) is the absolute integral over one period, splitting the line into periods bounds its pairing by
+\[
+M\sum_{k\in\mathbb Z}\sup_{x\in[-\pi,\pi]}
+|\psi(\theta+x+2\pi k)|\le C_\theta M P_2(\psi).
+\]
+The last sum is finite by the same integer-weight estimate as (K4), with a fixed translation. Thus it is tempered. Its compact-test limit equals the already proved strong limit; compact-test density identifies the distributions. The singularities occur at \(\theta+2\pi\mathbb Z\), and the factor 2 inside the logarithm preserves the constant term.
+\end{lemma}
+\begin{proof}
+This formula defines a locally integrable periodic function. If \(M\) is the absolute integral over one period, splitting the line into periods bounds its pairing by
+\[
+M\sum_{k\in\mathbb Z}\sup_{x\in[-\pi,\pi]}
+|\psi(\theta+x+2\pi k)|\le C_\theta M P_2(\psi).
+\]
+The last sum is finite by the same integer-weight estimate as (K4), with a fixed translation. Thus it is tempered. Its compact-test limit equals the already proved strong limit; compact-test density identifies the distributions. The singularities occur at \(\theta+2\pi\mathbb Z\), and the factor 2 inside the logarithm preserves the constant term.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}separated-\allowbreak{}frequencies-\allowbreak{}and-\allowbreak{}distributional-\allowbreak{}order.\allowbreak{}md:\allowbreak{}474-\allowbreak{}479}
+\unituses{\ref{ma:separated-frequencies-component-27}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}}\end{unitnotes}
+\begin{standing}n>=1 unless the statement specifies the line. F uses exp(-i x dot xi), G=(2pi)\textasciicircum{}(-n) reflection-F, and distributional pairings are complex bilinear. Hermitian L2 inner products are linear in the first slot. <x>=(1+|x|\textasciicircum{}2)\textasciicircum{}(1/\allowbreak{}2), and P\_\allowbreak{}N(phi)=max\_\allowbreak{}(|alpha|<=N) sup\_x <x>\textasciicircum{}N |partial\textasciicircum{}alpha phi(x)|. Strong S-prime convergence means uniform convergence on every bounded Schwartz family. n=1, lambda>0 and theta,b are fixed real numbers.\end{standing}
+\begin{lemma}[Fixed affine changes and modulation act continuously on Schwartz space and its strong dual]\label{ma:separated-frequencies-component-39}
+The maps
+\(\psi(y)\mapsto\psi(\theta+y/\lambda)\) and
+\(\psi(x)\mapsto e^{ibx}\psi(x)\) are continuous on \(\mathcal S\) and preserve bounded families. For the first, differentiate by the ordinary chain rule and use
+\(\langle y\rangle^N\le C_{\lambda,\theta,N}\langle\theta+y/\lambda\rangle^N\).
+For the second, use its finite Leibniz expansion. These inequalities follow from the weight comparison in U040 and fixed affine constants. Their transpose operations are strongly continuous.
+\end{lemma}
+\begin{proof}
+\textbf{Solution 9.} The maps
+\(\psi(y)\mapsto\psi(\theta+y/\lambda)\) and
+\(\psi(x)\mapsto e^{ibx}\psi(x)\) are continuous on \(\mathcal S\) and preserve bounded families. For the first, differentiate by the ordinary chain rule and use
+\(\langle y\rangle^N\le C_{\lambda,\theta,N}\langle\theta+y/\lambda\rangle^N\).
+For the second, use its finite Leibniz expansion. These inequalities follow from the weight comparison in U040 and fixed affine constants. Their transpose operations are strongly continuous.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}separated-\allowbreak{}frequencies-\allowbreak{}and-\allowbreak{}distributional-\allowbreak{}order.\allowbreak{}md:\allowbreak{}511-\allowbreak{}515}
+\unituses{\ref{ma:japanese-bracket-submultiplicative-bound}, \ref{ma:schwartz-transposes-continuous-for-weak-and-strong-duals}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}n>=1 unless the statement specifies the line. F uses exp(-i x dot xi), G=(2pi)\textasciicircum{}(-n) reflection-F, and distributional pairings are complex bilinear. Hermitian L2 inner products are linear in the first slot. <x>=(1+|x|\textasciicircum{}2)\textasciicircum{}(1/\allowbreak{}2), and P\_\allowbreak{}N(phi)=max\_\allowbreak{}(|alpha|<=N) sup\_x <x>\textasciicircum{}N |partial\textasciicircum{}alpha phi(x)|. Strong S-prime convergence means uniform convergence on every bounded Schwartz family. n=1, g is smooth and every derivative has at most polynomial growth.\end{standing}
+\begin{lemma}[Polynomial growth of each multiplier derivative gives a finite Schwartz seminorm estimate]\label{ma:separated-frequencies-component-43}
+Multiplication by \(g\) is continuous on \(\mathcal S\). For each \(P_N(g\psi)\), choose a nonnegative integer \(M\) bounding the polynomial growth of the finitely many derivatives of \(g\) through order \(N\). Leibniz gives
+\(P_N(g\psi)\le C P_{N+M}(\psi)\).
+Its transpose therefore defines the tempered distribution \(gT_P\).
+\end{lemma}
+\begin{proof}
+\textbf{Solution 10.} Multiplication by \(g\) is continuous on \(\mathcal S\). For each \(P_N(g\psi)\), choose a nonnegative integer \(M\) bounding the polynomial growth of the finitely many derivatives of \(g\) through order \(N\). Leibniz gives
+\(P_N(g\psi)\le C P_{N+M}(\psi)\).
+Its transpose therefore defines the tempered distribution \(gT_P\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}separated-\allowbreak{}frequencies-\allowbreak{}and-\allowbreak{}distributional-\allowbreak{}order.\allowbreak{}md:\allowbreak{}557-\allowbreak{}559}
+\unituses{\ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:schwartz-transposes-continuous-for-weak-and-strong-duals}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}

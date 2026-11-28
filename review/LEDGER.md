@@ -179,3 +179,25 @@ This interval added exact flow, complex-phase, finite-order phase, finite convex
 Direct original-paper comparisons reduced the ODE, local nonnegative-gradient, Peano remainder-method and functional-extension historical gates. Each retains its remaining formulation/priority conditions. The Pesenson finite-grid normalization error is a documented external-source discrepancy, distinct from the independently verified lesson atom proof. Entire translation bounds retain negative support functions and prove finite-p integrability through bounded compact dual tests.
 
 All records remain proposed. No recursive derive-before-reading whole-proof certificate, chapter absence audit or completed part is claimed. The first formal progress review is still05:20:01UTC; no no-movement review has been consumed. Work continues after this immutable checkpoint.
+
+### Sixth checkpoint interval — 2026-11-28T05:33:57.999751+01:00
+
+Aggregate:3,665 reviewed records (2,077 original and 1,588 recovered),15,271 reviewed edges,3,704 original-edge adjudications and 138 references resolved. Remaining original queues:10,150 statements,22,104 edges,2,112 references. Source states:{"not-reported-read": 663, "full-source-read": 132, "partial-or-comparison-read": 39}. Structural validation has zero errors and zero warnings.
+
+This interval completes derivative-budget,summable-smoothing,Banach-calculus/operator-foundation,radial/separated/stationary-jet,periodization/Green and several hyperfunction editorial batches. Exact OA comparisons retain scope differences and source-hash mismatches. Carleman1923 now supplies the verified tail-majorant criterion component; the convex-minorant/ratio equivalence,constructive converse,proof provenance and earliest priority remain open. All whole-proof recursive certificates and chapter absence audits remain uncompleted.
+
+Nine post-checkpoint05 source-echo logs were excluded from future archives under the user's explicit source-copy ban,with commands,bytecounts,hashes and input paths preserved. No computation output was removed and no earlier sealed archive was changed.
+
+Checkpoint06 is due no earlier than 2026-11-28T04:35:04.181617+00:00. The first formal progress review remains05:20:01UTC; no no-movement review has been consumed. Work continues after this immutable checkpoint.
+
+### Formal progress review 1 — 2026-11-28T06:20:08.028029+01:00
+
+Every open part, chapter and known unit is listed in `progress/review_001/OPEN_ROWS.tsv`, with its actual state and remaining gate. There are 10 part rows, 65 chapter rows and 14232 unit rows. The dated main questions and strongest recorded reductions are in `progress/review_001/MAIN_GATES.jsonl`.
+
+Compared with Unchanged checkpoint03 restored at continuation start2026-11-28T02:20:01UTC. No earlier conversation was used. Its proposed editorial records are the starting state, not finished proofs. There are 970 status changes of already-known rows, recorded individually in `progress/review_001/STATUS_TRANSITIONS.tsv`. Newly discovered rows (1376), packaging and bibliography additions are not counted as movement. Movement=True; consecutive no-movement reviews=0; decision=continue-substantive-work. All changes are editorial/proposed; no part or chapter is complete and zero recursive whole-proof certificates are claimed.
+
+### Checkpoint07 prepared state — 2026-11-28T06:20:08.824967+01:00
+
+4,258 reviewed records = 2,253 original swept records + 2,005 recovered records; 9,974 original statements remain pending. The aggregate has 17,475 edges, 4,106 original bindings adjudicated and 21,702 pending; 142 references resolved and 2,108 pending. There are 545 internal duplicate pointers,36 OA pointers and 4,367 check events. Source states: {"not-reported-read": 648, "full-source-read": 146, "partial-or-comparison-read": 40}.
+
+All writers paused at a stable boundary. Root harmonic fields, analytic convolution, complex ideals and compact factors; kernel strip/oriented results; homogeneous paired expansions; and positivity historical components have exact source records. Zero structural errors/warnings, zero full recursive certificates and no completed part or chapter. See RESUME and the dated formal review for the remaining gates. No archive is created by this preparation step.

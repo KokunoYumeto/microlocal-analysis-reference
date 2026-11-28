@@ -288,6 +288,27 @@ There are \(r\) and \(\varepsilon>0\) with \(\{p_r<\varepsilon\}\subset W\). For
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}distributions-\allowbreak{}as-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}64-\allowbreak{}68}
 \unituses{\texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}hahn-\allowbreak{}banach-\allowbreak{}baire-\allowbreak{}and-\allowbreak{}the-\allowbreak{}basic-\allowbreak{}theorems-\allowbreak{}on-\allowbreak{}banach-\allowbreak{}spaces\#\allowbreak{}5}}
 \unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}distributions-\allowbreak{}as-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}56-\allowbreak{}60}\end{unitnotes}
+\begin{standing}X and Y are open subsets of a finite-dimensional real Euclidean space. Smooth functions and distributions are complex valued and all pairings are bilinear. Compact sets lie inside the open domain; a seminorm on the empty compact is zero. Smooth topology means uniform convergence of every derivative on every compact. M is a linear subspace and is closed only when the separation assertion requires it. The seminorm quotient is merely normed.\end{standing}
+\begin{lemma}[The smooth compact-derivative topology is countably generated, complete, and sequential]\label{ma:smooth-seminorm-topology-completeness}
+Write
+\[
+ p_{K,r}(f)=\max_{|\alpha|\le r}\sup_K|\partial^\alpha f|,
+ \qquad K\Subset X.
+\]
+The seminorm on an empty compact set is defined to be zero. The countable increasing seminorms \(p_{L_j,j}\) determine the same topology as all \(p_{K,r}\): every compact \(K\Subset X\) lies in some \(\operatorname{int}L_j\). Closure can consequently be tested by sequences, choosing errors \(1/j\) in the \(j\)-th seminorm.
+\end{lemma}
+\begin{proof}
+The seminorm on an empty compact set is defined to be zero. The countable increasing seminorms \(p_{L_j,j}\) determine the same topology as all \(p_{K,r}\): every compact \(K\Subset X\) lies in some \(\operatorname{int}L_j\). Closure can consequently be tested by sequences, choosing errors \(1/j\) in the \(j\)-th seminorm.
+
+If a sequence is Cauchy in every such seminorm, every derivative has a uniform limit on each compact set. These limits agree on overlaps and are continuous. On a small closed coordinate box, pass to the limit in
+\[
+ \partial^\alpha f_k(x+te_\ell)-\partial^\alpha f_k(x)
+ =\int_0^t\partial^{\alpha+e_\ell}f_k(x+se_\ell)\,ds.
+\]
+The fundamental theorem then identifies the derivative of the first limit with the second. Induction proves that the function limit is smooth with the prescribed derivatives. This proves the completeness and smooth-series convergence used later.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}fundamental-\allowbreak{}solutions-\allowbreak{}continuation-\allowbreak{}and-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}24-\allowbreak{}30}
+\unituses{\ref{ma:open-euclidean-compact-exhaustion}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:euclidean-compactness-equivalences}}\end{unitnotes}
 \begin{standing}Real or complex locally convex/normed spaces as specified. Zorn maximality is an explicitly selected axiom. No completeness or closedness is assumed unless stated. Countable seminorm families separate points; compact supports lie inside the open Euclidean domain.\end{standing}
 \begin{unit}[A countable seminorm metric and Frechet completeness]\label{ma:countable-seminorm-metric}
 Let \(E\) be a real or complex vector space with a countable family of seminorms \(p_j\), \(j\geq1\), separating points: \(p_j(x)=0\) for every \(j\) implies \(x=0\). A seminorm has the triangle inequality and \(p_j(ax)=|a|p_j(x)\). Give \(E\) the topology whose neighborhoods of zero are finite intersections of sets \(p_j(x)<a_j\), with all \(a_j>0\). Translates are neighborhoods at other points. The separating property makes this topology Hausdorff: if \(p_j(x-y)>0\), disjoint sufficiently small translates of a \(p_j\)-ball separate \(x,y\). Each seminorm is continuous, since \(|p_j(x)-p_j(y)|\leq p_j(x-y)\). Addition is continuous by the triangle inequalities. Scalar multiplication is continuous by
@@ -329,6 +350,55 @@ Finite products of Fréchet spaces are Fréchet: use all the coordinate seminorm
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}functional-\allowbreak{}foundations-\allowbreak{}U008.\allowbreak{}md:\allowbreak{}60-\allowbreak{}76}
 \unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}325-\allowbreak{}341; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}362-\allowbreak{}378}\end{unitnotes}
+\begin{standing}All spaces are real or complex normed spaces over the same field. Completeness is imposed only where stated: the target for operator completeness, both spaces for open mapping, and the underlying space for an absolutely summable vector series. The unit ball is open unless explicitly closed. Zero spaces and the empty finite product are included.\end{standing}
+\begin{lemma}[Continuous linear maps are exactly bounded maps and their operator norm is submultiplicative]\label{ma:continuous-linear-map-operator-norm}
+First note that a linear map \(T:X\to Y\) is continuous exactly when \(\|Tx\|\leq C\|x\|\) for some finite \(C\). The estimate implies continuity. Conversely, continuity at zero gives \(\|Tx\|<1\) when \(\|x\|<r\), for some \(r>0\). For \(x\ne0\), apply this to \(rx/(2\|x\|)\) to obtain \(\|Tx\|\leq2\|x\|/r\). Define
+\[
+\|T\|=\sup_{\|x\|\leq1}\|Tx\|.
+\]
+It is finite, and scaling gives \(\|Tx\|\leq\|T\|\|x\|\). The triangle inequality and homogeneity pass through the supremum. If \(\|T\|=0\), scaling shows that \(T\) vanishes everywhere. Thus this is a norm, also for the zero domain, whose unit ball still contains zero. Composition satisfies \(\|ST\|\leq\|S\|\|T\|\).
+\end{lemma}
+\begin{proof}
+First note that a linear map \(T:X\to Y\) is continuous exactly when \(\|Tx\|\leq C\|x\|\) for some finite \(C\). The estimate implies continuity. Conversely, continuity at zero gives \(\|Tx\|<1\) when \(\|x\|<r\), for some \(r>0\). For \(x\ne0\), apply this to \(rx/(2\|x\|)\) to obtain \(\|Tx\|\leq2\|x\|/r\). Define
+\[
+\|T\|=\sup_{\|x\|\leq1}\|Tx\|.
+\]
+It is finite, and scaling gives \(\|Tx\|\leq\|T\|\|x\|\). The triangle inequality and homogeneity pass through the supremum. If \(\|T\|=0\), scaling shows that \(T\) vanishes everywhere. Thus this is a norm, also for the zero domain, whose unit ball still contains zero. Composition satisfies \(\|ST\|\leq\|S\|\|T\|\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}operator-\allowbreak{}completeness-\allowbreak{}and-\allowbreak{}open-\allowbreak{}mapping.\allowbreak{}md:\allowbreak{}9-\allowbreak{}13}\end{unitnotes}
+\begin{standing}All spaces are real or complex normed spaces over the same field. Completeness is imposed only where stated: the target for operator completeness, both spaces for open mapping, and the underlying space for an absolutely summable vector series. The unit ball is open unless explicitly closed. Zero spaces and the empty finite product are included.\end{standing}
+\begin{lemma}[A closed linear subspace of a Banach space is complete]\label{ma:closed-banach-subspace-complete}
+A closed linear subspace of a Banach space is Banach: a Cauchy sequence has a limit in the ambient space, and closedness keeps the limit in the subspace. A finite product \(X_1\times\cdots\times X_q\) of Banach spaces is Banach under \(\|(x_1,\ldots,x_q)\|_{\max}=\max_j\|x_j\|\). A Cauchy sequence has a limit in every coordinate; taking the maximum of finitely many coordinate errors proves norm convergence. The sum norm is equivalent, since
+\end{lemma}
+\begin{proof}
+A closed linear subspace of a Banach space is Banach: a Cauchy sequence has a limit in the ambient space, and closedness keeps the limit in the subspace. A finite product \(X_1\times\cdots\times X_q\) of Banach spaces is Banach under \(\|(x_1,\ldots,x_q)\|_{\max}=\max_j\|x_j\|\). A Cauchy sequence has a limit in every coordinate; taking the maximum of finitely many coordinate errors proves norm convergence. The sum norm is equivalent, since
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}operator-\allowbreak{}completeness-\allowbreak{}and-\allowbreak{}open-\allowbreak{}mapping.\allowbreak{}md:\allowbreak{}15-\allowbreak{}15}\end{unitnotes}
+\begin{standing}All spaces are real or complex normed spaces over the same field. Completeness is imposed only where stated: the target for operator completeness, both spaces for open mapping, and the underlying space for an absolutely summable vector series. The unit ball is open unless explicitly closed. Zero spaces and the empty finite product are included.\end{standing}
+\begin{lemma}[Finite products of Banach spaces are complete for the maximum norm and the equivalent sum norm]\label{ma:finite-banach-product-max-norm}
+A closed linear subspace of a Banach space is Banach: a Cauchy sequence has a limit in the ambient space, and closedness keeps the limit in the subspace. A finite product \(X_1\times\cdots\times X_q\) of Banach spaces is Banach under \(\|(x_1,\ldots,x_q)\|_{\max}=\max_j\|x_j\|\). A Cauchy sequence has a limit in every coordinate; taking the maximum of finitely many coordinate errors proves norm convergence. The sum norm is equivalent, since
+\[
+\|x\|_{\max}\leq\sum_j\|x_j\|\leq q\|x\|_{\max}.
+\]
+The empty product is the zero vector space. A product of the coordinate norms is not a norm and is never used here.
+\end{lemma}
+\begin{proof}
+A closed linear subspace of a Banach space is Banach: a Cauchy sequence has a limit in the ambient space, and closedness keeps the limit in the subspace. A finite product \(X_1\times\cdots\times X_q\) of Banach spaces is Banach under \(\|(x_1,\ldots,x_q)\|_{\max}=\max_j\|x_j\|\). A Cauchy sequence has a limit in every coordinate; taking the maximum of finitely many coordinate errors proves norm convergence. The sum norm is equivalent, since
+\[
+\|x\|_{\max}\leq\sum_j\|x_j\|\leq q\|x\|_{\max}.
+\]
+The empty product is the zero vector space. A product of the coordinate norms is not a norm and is never used here.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}operator-\allowbreak{}completeness-\allowbreak{}and-\allowbreak{}open-\allowbreak{}mapping.\allowbreak{}md:\allowbreak{}15-\allowbreak{}19}\end{unitnotes}
+\begin{standing}All spaces are real or complex normed spaces over the same field. Completeness is imposed only where stated: the target for operator completeness, both spaces for open mapping, and the underlying space for an absolutely summable vector series. The unit ball is open unless explicitly closed. Zero spaces and the empty finite product are included.\end{standing}
+\begin{lemma}[An absolutely summable Banach-space series converges with its scalar tail estimate]\label{ma:absolutely-summable-banach-vector-series}
+We shall repeatedly use the resulting series criterion: if \(X\) is Banach and \(\sum_j\|x_j\|<\infty\), then \(\sum_jx_j\) converges in \(X\), with every tail norm bounded by the corresponding scalar tail sum. Indeed the finite partial sums are Cauchy by the triangle inequality; pass to their limit in that same inequality. No integration theorem is involved.
+\end{lemma}
+\begin{proof}
+We shall repeatedly use the resulting series criterion: if \(X\) is Banach and \(\sum_j\|x_j\|<\infty\), then \(\sum_jx_j\) converges in \(X\), with every tail norm bounded by the corresponding scalar tail sum. Indeed the finite partial sums are Cauchy by the triangle inequality; pass to their limit in that same inequality. No integration theorem is involved.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}operator-\allowbreak{}completeness-\allowbreak{}and-\allowbreak{}open-\allowbreak{}mapping.\allowbreak{}md:\allowbreak{}27-\allowbreak{}27}
+\unituses{\ref{ma:real-completeness-and-field-uniqueness}}\end{unitnotes}
 \begin{standing}X is an open subset of R\textasciicircum{}n, n>=1. Scalars and all distribution pairings are complex linear. D(X)=C\_\allowbreak{}c\textasciicircum{}infinity(X), D\_K consists of tests supported in compact K contained in X, and p\_\allowbreak{}\{K,m\}=max\_\allowbreak{}\{|alpha|<=m\} sup\_K |partial\textasciicircum{}alpha phi|. D(X) has the locally convex inductive-limit topology, characterized in the lesson by admissible fixed-support seminorms. Distributional derivatives act by (partial\textasciicircum{}alpha u)(phi)=(-\allowbreak{}1)\textasciicircum{}|alpha| u(partial\textasciicircum{}alpha phi). A locally finite complex Radon measure is interpreted consistently on relatively compact regions; it need not assign a finite complex value to all of X. B is the countable l\textasciicircum{}1 sum of C\_0(X), with norm sum\_alpha ||g\_\allowbreak{}alpha||\_\allowbreak{}infinity.\allowbreak{}\end{standing}
 \begin{corollary}[the exact dual norm for a summable array]\label{ma:summable-continuous-array-dual-norm}
 For the countable array space \(B\) used in Theorem 3.2, every bounded linear functional has a unique representation
@@ -453,7 +523,7 @@ The full polynomial \(Q\) is continuous, so its sublevel set is closed and bound
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}metric-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}347-\allowbreak{}395}
 \unituses{\ref{ma:euclidean-norm-and-completeness}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-gram-residuals-and-projection}, \ref{ma:finite-inner-product-explicit-bounds}}
-\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}metric-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}345-\allowbreak{}393; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}metric-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}514-\allowbreak{}562; matrix-\allowbreak{}extension/\allowbreak{}src/\allowbreak{}metric-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}514-\allowbreak{}562}\end{unitnotes}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}metric-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}345-\allowbreak{}393; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}metric-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}514-\allowbreak{}562; matrix-\allowbreak{}extension/\allowbreak{}src/\allowbreak{}metric-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}514-\allowbreak{}562; AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}summable-\allowbreak{}smoothing-\allowbreak{}and-\allowbreak{}fixed-\allowbreak{}fourier-\allowbreak{}tests.\allowbreak{}md:\allowbreak{}168-\allowbreak{}168}\end{unitnotes}
 \begin{standing}c00 is the vector space of finitely supported complex scalar sequences, with p(a)=max|a\_j| and q(a)=sum|a\_j|. All sums defining the functionals are finite.\end{standing}
 \begin{exercise}[Coordinate tests do not replace all continuous functionals]\label{ma:coordinates-do-not-test-entire-continuous-dual}
 On the space \(c_{00}\) of finite scalar sequences, put \(p(a)=\max_j|a_j|\) and \(q(a)=\sum_j|a_j|\). Show that every coordinate functional is bounded for \(p\), but that the \(q\)-bounded functional \(\lambda(a)=\sum_j a_j\) is not. Explain why checking only coordinate functionals would not justify Theorem 6.1.
@@ -490,6 +560,78 @@ Their pairings tend to two, giving a concrete maximizing sequence.
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}order-\allowbreak{}positivity-\allowbreak{}and-\allowbreak{}limits.\allowbreak{}md:\allowbreak{}393-\allowbreak{}393}
 \unituses{\ref{ma:complex-measure-norm-detected-by-smooth-tests}, \ref{ma:smooth-cutoff-around-a-compact-set}}\end{unitnotes}
+\begin{standing}X and Y are open subsets of a finite-dimensional real Euclidean space. Smooth functions and distributions are complex valued and all pairings are bilinear. Compact sets lie inside the open domain; a seminorm on the empty compact is zero. Smooth topology means uniform convergence of every derivative on every compact. M is a linear subspace and is closed only when the separation assertion requires it. The seminorm quotient is merely normed.\end{standing}
+\begin{lemma}[A seminorm induces a norm on the quotient by its kernel]\label{ma:seminorm-kernel-normed-quotient}
+Thus \(\ell\) descends to the image of this subspace in \(C^\infty(Y)/\ker p\). The formula \(\|[f]\|=p(f)\) is well defined by the two triangle inequalities, and is a norm on that quotient. The norm-preserving complex Hahn--Banach theorem, proved in functional foundations Section 5, extends \(\ell\) to the whole quotient with the same bound. Pull back to \(C^\infty(Y)\), then apply B2. This yields the required compact distribution. The normed quotient need not be complete, and its subspace need not be closed. \(\square\)
+\end{lemma}
+\begin{proof}
+Thus \(\ell\) descends to the image of this subspace in \(C^\infty(Y)/\ker p\). The formula \(\|[f]\|=p(f)\) is well defined by the two triangle inequalities, and is a norm on that quotient. The norm-preserving complex Hahn--Banach theorem, proved in functional foundations Section 5, extends \(\ell\) to the whole quotient with the same bound. Pull back to \(C^\infty(Y)\), then apply B2. This yields the required compact distribution. The normed quotient need not be complete, and its subspace need not be closed. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}fundamental-\allowbreak{}solutions-\allowbreak{}continuation-\allowbreak{}and-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}148-\allowbreak{}148}\end{unitnotes}
+\begin{standing}E,F,G and every E\_i are real Banach spaces; complex spaces are regarded as real and differentiation is real Frechet differentiation. O is open. Bounded linear maps carry the operator norm; bounded multilinear maps carry the product unit-ball supremum norm. Ck means continuous recursively defined Frechet derivatives,with no symmetry presumed until proved. Segments and compact parameter boxes lie inside the stated domains. A bounded isomorphism has a bounded two-sided inverse; bijective bounded maps between Banach spaces obtain boundedness of their inverse from the verified OA theorem. Higher inverse products retain their noncommutative order and E/F types. Supremum estimates may take value infinity. All local inverses,sections and retractions are based at the specified points. k is a positive integer when a Taylor or coordinate-\allowbreak{}division formula is stated.\end{standing}
+\begin{lemma}[Real ell-two is complete by coordinate limits and finite-sum norm estimates]\label{ma:real-ell-two-coordinate-completeness}
+For completeness of this example, a norm-Cauchy sequence \(x_m\) has coordinate limits \(x_j\), by real completeness. Boundedness \(\|x_m\|_2\le C\) gives \(\sum_{j=1}^N|x_j|^2\le C^2\) by passage to the limit in each finite sum, so \(x\in\ell^2\). If \(\|x_m-x_l\|_2\le\varepsilon\) for \(m,l\ge M\), first let \(l\to\infty\) in the first \(N\) coordinates and then let \(N\to\infty\). This gives \(\|x_m-x\|_2\le\varepsilon\) for \(m\ge M\). The finite-dimensional Cauchy--Schwarz inequality gives the triangle inequality for finite sums, and its limit gives the \(\ell^2\) triangle inequality. Thus this particular space satisfies the Banach hypothesis used above.
+\end{lemma}
+\begin{proof}
+For completeness of this example, a norm-Cauchy sequence \(x_m\) has coordinate limits \(x_j\), by real completeness. Boundedness \(\|x_m\|_2\le C\) gives \(\sum_{j=1}^N|x_j|^2\le C^2\) by passage to the limit in each finite sum, so \(x\in\ell^2\). If \(\|x_m-x_l\|_2\le\varepsilon\) for \(m,l\ge M\), first let \(l\to\infty\) in the first \(N\) coordinates and then let \(N\to\infty\). This gives \(\|x_m-x\|_2\le\varepsilon\) for \(m\ge M\). The finite-dimensional Cauchy--Schwarz inequality gives the triangle inequality for finite sums, and its limit gives the \(\ell^2\) triangle inequality. Thus this particular space satisfies the Banach hypothesis used above.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}differentiation-\allowbreak{}and-\allowbreak{}local-\allowbreak{}inverses-\allowbreak{}in-\allowbreak{}banach-\allowbreak{}spaces.\allowbreak{}md:\allowbreak{}319-\allowbreak{}319}
+\unituses{\ref{ma:real-completeness-and-field-uniqueness}}\end{unitnotes}
+\begin{standing}E,F,G and every E\_i are real Banach spaces; complex spaces are regarded as real and differentiation is real Frechet differentiation. O is open. Bounded linear maps carry the operator norm; bounded multilinear maps carry the product unit-ball supremum norm. Ck means continuous recursively defined Frechet derivatives,with no symmetry presumed until proved. Segments and compact parameter boxes lie inside the stated domains. A bounded isomorphism has a bounded two-sided inverse; bijective bounded maps between Banach spaces obtain boundedness of their inverse from the verified OA theorem. Higher inverse products retain their noncommutative order and E/F types. Supremum estimates may take value infinity. All local inverses,sections and retractions are based at the specified points. k is a positive integer when a Taylor or coordinate-\allowbreak{}division formula is stated.\end{standing}
+\begin{lemma}[Finite coordinate vectors have dense real linear span in ell-two]\label{ma:ell-two-finite-coordinate-density}
+The finite truncations \(x^{(N)}\) satisfy \(\|x-x^{(N)}\|_2^2=\sum_{j>N}|x_j|^2\to0\), by convergence of the defining nonnegative series. Thus the linear span of the coordinate vectors is dense. Theorem 6 first supplies identities for their finite linear combinations, then for limits, and finally the uniform remainder (B18). Merely knowing the individual coordinate derivatives without the continuous operator-valued map \(A\) would not be this theorem's hypothesis.
+\end{lemma}
+\begin{proof}
+\textbf{Solution.} The finite truncations \(x^{(N)}\) satisfy \(\|x-x^{(N)}\|_2^2=\sum_{j>N}|x_j|^2\to0\), by convergence of the defining nonnegative series. Thus the linear span of the coordinate vectors is dense. Theorem 6 first supplies identities for their finite linear combinations, then for limits, and finally the uniform remainder (B18). Merely knowing the individual coordinate derivatives without the continuous operator-valued map \(A\) would not be this theorem's hypothesis.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}differentiation-\allowbreak{}and-\allowbreak{}local-\allowbreak{}inverses-\allowbreak{}in-\allowbreak{}banach-\allowbreak{}spaces.\allowbreak{}md:\allowbreak{}317-\allowbreak{}317}\end{unitnotes}
+\begin{standing}Use ordinary real derivatives and Fourier phase exp(-i*x dot xi), with bilinear distribution pairings. All widths are strictly positive. Centered widths start at1; one-sided widths start at0. Indicator endpoint values are irrelevant to Lebesgue integration. Products with no factors equal1. Fixed derivative order is retained while the number of averaging factors tends to infinity. Monotone widths are required only where explicitly stated for the multidimensional cutoff estimate. V is a real normed space of finite dimension n>=1; the original norm and the actual input directions are retained. Distance to the empty set is infinity. A growth scale is positive, L0=1, k<=Lk<=L(k+1)<=Q*Lk with fixed Q>=1; C\textasciicircum{}L means local compact derivative bounds A*(B*Lk)\textasciicircum{}k with the degree-zero expression1. Bounded sequences in E-prime(X) mean strong-dual boundedness, hence one common compact support and one finite distributional order. Frequency cones exclude zero and are invariant under positive scaling. Quasianalyticity means uniqueness from a full flat jet on every connected interval, not convergence of a Taylor series.\end{standing}
+\begin{lemma}[A determinant-maximizing basis has unit vectors and unit coordinate functionals]\label{ma:determinant-maximizing-norm-basis}
+In a real normed space \(V\) of dimension \(n\ge1\), there is a basis \(e_1,\ldots,e_n\), with coordinate functionals \(\ell_i\), for which
+
+\begin{equation*}
+\|e_i\|=1,\qquad
+ |\ell_i(v)|\le\|v\|,\qquad
+ \|v\|\le \sum_i|\ell_i(v)|\le n\max_i|\ell_i(v)|.
+\tag{S6}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Start with any basis. The triangle inequality bounds the given norm by a constant times the Euclidean coordinate norm and makes it continuous in those coordinates. Its minimum on the Euclidean unit sphere is positive, by compactness, continuity and positivity of a norm. Hence its closed unit ball is compact in these same coordinates. On the product of \(n\) such balls, maximize the absolute coordinate determinant. The maximum is positive because some scaled basis lies in the balls. A maximizing tuple is a basis, and every member has norm one: otherwise increasing that vector to norm one increases the determinant. Replacing its \(i\)-th column by any unit-ball vector \(v\) multiplies the determinant by \(\ell_i(v)\). Maximality gives \(|\ell_i(v)|\le1\); scaling gives the first inequality for every \(v\). The expansion \(v=\sum_i\ell_i(v)e_i\) and the triangle inequality give the rest. This uses the finite determinant identity, not an ellipsoid comparison. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}summable-\allowbreak{}smoothing-\allowbreak{}and-\allowbreak{}fixed-\allowbreak{}fourier-\allowbreak{}tests.\allowbreak{}md:\allowbreak{}159-\allowbreak{}166}
+\unituses{\ref{ma:finite-dimensional-norm-comparison}, \ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-determinant-and-elimination}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}All spaces are real or complex normed spaces over the same field. Completeness is imposed only where stated: the target for operator completeness, both spaces for open mapping, and the underlying space for an absolutely summable vector series. The unit ball is open unless explicitly closed. Zero spaces and the empty finite product are included.\end{standing}
+\begin{lemma}[A Banach-space surjection has a fixed ball in the closure of its unit-ball image]\label{ma:baire-surjection-image-closure-ball}
+Let \(T:X\to Y\) be a bounded surjective linear map between Banach spaces. We show that a fixed ball about zero in \(Y\) lies in the image of the closed unit ball of \(X\). If \(Y=\{0\}\), this holds for every positive radius, so suppose otherwise. Write \(B_X\) for the open unit ball. Surjectivity gives
+\[
+Y=\bigcup_{n\geq1}\overline{T(nB_X)}.
+\]
+By the Baire theorem, Section 6, applied to \(Y\), some closed set on the right contains \(B_Y(y_0,r)\), where \(r>0\). If \(\|y\|<r\), approximate both \(y_0+y\) and \(y_0\) by images of vectors in \(nB_X\). Their differences approximate \(y\) by images of vectors in \(2nB_X\). Consequently
+\begin{equation*}
+B_Y(0,r)\subset\overline{T(2nB_X)},\qquad
+B_Y(0,\delta)\subset\overline{T(B_X)},
+\quad\delta=\frac r{2n}>0.
+\tag{B8}
+\end{equation*}
+The second inclusion follows by scaling. Scaling again gives \(B_Y(0,t\delta)\subset\overline{T(tB_X)}\) for every \(t>0\).
+\end{lemma}
+\begin{proof}
+Let \(T:X\to Y\) be a bounded surjective linear map between Banach spaces. We show that a fixed ball about zero in \(Y\) lies in the image of the closed unit ball of \(X\). If \(Y=\{0\}\), this holds for every positive radius, so suppose otherwise. Write \(B_X\) for the open unit ball. Surjectivity gives
+\[
+Y=\bigcup_{n\geq1}\overline{T(nB_X)}.
+\]
+By the Baire theorem, Section 6, applied to \(Y\), some closed set on the right contains \(B_Y(y_0,r)\), where \(r>0\). If \(\|y\|<r\), approximate both \(y_0+y\) and \(y_0\) by images of vectors in \(nB_X\). Their differences approximate \(y\) by images of vectors in \(2nB_X\). Consequently
+\begin{equation*}
+B_Y(0,r)\subset\overline{T(2nB_X)},\qquad
+B_Y(0,\delta)\subset\overline{T(B_X)},
+\quad\delta=\frac r{2n}>0.
+\tag{B8}
+\end{equation*}
+The second inclusion follows by scaling. Scaling again gives \(B_Y(0,t\delta)\subset\overline{T(tB_X)}\) for every \(t>0\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}operator-\allowbreak{}completeness-\allowbreak{}and-\allowbreak{}open-\allowbreak{}mapping.\allowbreak{}md:\allowbreak{}31-\allowbreak{}42}
+\unituses{\texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}hahn-\allowbreak{}banach-\allowbreak{}baire-\allowbreak{}and-\allowbreak{}the-\allowbreak{}basic-\allowbreak{}theorems-\allowbreak{}on-\allowbreak{}banach-\allowbreak{}spaces\#\allowbreak{}5}, \ref{ma:continuous-linear-map-operator-norm}}\end{unitnotes}
 \begin{standing}X is an open subset of R\textasciicircum{}n, n>=1. Scalars and all distribution pairings are complex linear. D(X)=C\_\allowbreak{}c\textasciicircum{}infinity(X), D\_K consists of tests supported in compact K contained in X, and p\_\allowbreak{}\{K,m\}=max\_\allowbreak{}\{|alpha|<=m\} sup\_K |partial\textasciicircum{}alpha phi|. D(X) has the locally convex inductive-limit topology, characterized in the lesson by admissible fixed-support seminorms. Distributional derivatives act by (partial\textasciicircum{}alpha u)(phi)=(-\allowbreak{}1)\textasciicircum{}|alpha| u(partial\textasciicircum{}alpha phi). A locally finite complex Radon measure is interpreted consistently on relatively compact regions; it need not assign a finite complex value to all of X. This particular example is on X=R (one real dimension).\end{standing}
 \begin{exercise}[Uniform coordinate bounds are enough — intermediate]\label{ma:summable-array-duality-needs-uniform-coordinate-mass}
 \leavevmode
@@ -506,6 +648,76 @@ Their pairings tend to two, giving a concrete maximizing sequence.
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}order-\allowbreak{}positivity-\allowbreak{}and-\allowbreak{}limits.\allowbreak{}md:\allowbreak{}394-\allowbreak{}394}
 \unituses{\ref{ma:summable-continuous-array-dual-norm}, \ref{ma:smooth-cutoff-around-a-compact-set}}\end{unitnotes}
+\begin{standing}E,F,G and every E\_i are real Banach spaces; complex spaces are regarded as real and differentiation is real Frechet differentiation. O is open. Bounded linear maps carry the operator norm; bounded multilinear maps carry the product unit-ball supremum norm. Ck means continuous recursively defined Frechet derivatives,with no symmetry presumed until proved. Segments and compact parameter boxes lie inside the stated domains. A bounded isomorphism has a bounded two-sided inverse; bijective bounded maps between Banach spaces obtain boundedness of their inverse from the verified OA theorem. Higher inverse products retain their noncommutative order and E/F types. Supremum estimates may take value infinity. All local inverses,sections and retractions are based at the specified points. k is a positive integer when a Taylor or coordinate-\allowbreak{}division formula is stated.\end{standing}
+\begin{lemma}[Iterated currying is an isometric identification of complete bounded multilinear spaces]\label{ma:multilinear-currying-isometric-completeness}
+The space \(\mathcal L(E_1,\ldots,E_k;F)\) of bounded multilinear maps, with norm
+
+\begin{equation*}
+\|T\|=\sup_{\|v_i\|\le1}\|T(v_1,\ldots,v_k)\|,
+\tag{B7}
+\end{equation*}
+
+is Banach. Currying identifies it isometrically with
+\end{lemma}
+\begin{proof}
+Successive evaluation and currying are inverse linear maps; the suprema over all unit arguments in (B7) agree in either order. Completeness follows inductively from Section 3 of the operator foundation. For \(k=0\), the space is \(F\). For \(k\ge1\), boundedness is equivalent to continuity: continuity at zero supplies a product neighborhood where the value is bounded; rescale each nonzero argument into that neighborhood and use multilinearity. A zero argument makes the value zero.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}differentiation-\allowbreak{}and-\allowbreak{}local-\allowbreak{}inverses-\allowbreak{}in-\allowbreak{}banach-\allowbreak{}spaces.\allowbreak{}md:\allowbreak{}66-\allowbreak{}73}
+\unituses{\texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}hahn-\allowbreak{}banach-\allowbreak{}baire-\allowbreak{}and-\allowbreak{}the-\allowbreak{}basic-\allowbreak{}theorems-\allowbreak{}on-\allowbreak{}banach-\allowbreak{}spaces\#\allowbreak{}8}, \ref{ma:continuous-linear-map-operator-norm}}\end{unitnotes}
+\begin{standing}E,F,G and every E\_i are real Banach spaces; complex spaces are regarded as real and differentiation is real Frechet differentiation. O is open. Bounded linear maps carry the operator norm; bounded multilinear maps carry the product unit-ball supremum norm. Ck means continuous recursively defined Frechet derivatives,with no symmetry presumed until proved. Segments and compact parameter boxes lie inside the stated domains. A bounded isomorphism has a bounded two-sided inverse; bijective bounded maps between Banach spaces obtain boundedness of their inverse from the verified OA theorem. Higher inverse products retain their noncommutative order and E/F types. Supremum estimates may take value infinity. All local inverses,sections and retractions are based at the specified points. k is a positive integer when a Taylor or coordinate-\allowbreak{}division formula is stated.\end{standing}
+\begin{lemma}[A surjective linear map with finite-dimensional codomain has a bounded right inverse]\label{ma:finite-codomain-surjection-bounded-section}
+When \(F\) is finite dimensional, surjectivity of \(T\) supplies a bounded right inverse: choose preimages of a finite basis and extend linearly. The finite-dimensional norm comparison in the scalar foundation bounds that map. When \(E\) is finite dimensional, injectivity supplies a bounded left inverse: the coordinate functionals of \(T(E)\) are bounded by the same norm comparison; extend each to \(F\) by Hahn--Banach and combine them with the basis of \(E\). Thus these finite-dimensional rank criteria are consequences of the bounded one-sided conditions, with no such rank-only assertion made for arbitrary Banach spaces.
+\end{lemma}
+\begin{proof}
+When \(F\) is finite dimensional, surjectivity of \(T\) supplies a bounded right inverse: choose preimages of a finite basis and extend linearly. The finite-dimensional norm comparison in the scalar foundation bounds that map. When \(E\) is finite dimensional, injectivity supplies a bounded left inverse: the coordinate functionals of \(T(E)\) are bounded by the same norm comparison; extend each to \(F\) by Hahn--Banach and combine them with the basis of \(E\). Thus these finite-dimensional rank criteria are consequences of the bounded one-sided conditions, with no such rank-only assertion made for arbitrary Banach spaces.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}differentiation-\allowbreak{}and-\allowbreak{}local-\allowbreak{}inverses-\allowbreak{}in-\allowbreak{}banach-\allowbreak{}spaces.\allowbreak{}md:\allowbreak{}174-\allowbreak{}174}
+\unituses{\ref{ma:finite-dimensional-norm-comparison}}\end{unitnotes}
+\begin{standing}E,F,G and every E\_i are real Banach spaces; complex spaces are regarded as real and differentiation is real Frechet differentiation. O is open. Bounded linear maps carry the operator norm; bounded multilinear maps carry the product unit-ball supremum norm. Ck means continuous recursively defined Frechet derivatives,with no symmetry presumed until proved. Segments and compact parameter boxes lie inside the stated domains. A bounded isomorphism has a bounded two-sided inverse; bijective bounded maps between Banach spaces obtain boundedness of their inverse from the verified OA theorem. Higher inverse products retain their noncommutative order and E/F types. Supremum estimates may take value infinity. All local inverses,sections and retractions are based at the specified points. k is a positive integer when a Taylor or coordinate-\allowbreak{}division formula is stated.\end{standing}
+\begin{lemma}[An injective linear map with finite-dimensional domain has a bounded left inverse]\label{ma:finite-domain-injection-bounded-retraction}
+When \(F\) is finite dimensional, surjectivity of \(T\) supplies a bounded right inverse: choose preimages of a finite basis and extend linearly. The finite-dimensional norm comparison in the scalar foundation bounds that map. When \(E\) is finite dimensional, injectivity supplies a bounded left inverse: the coordinate functionals of \(T(E)\) are bounded by the same norm comparison; extend each to \(F\) by Hahn--Banach and combine them with the basis of \(E\). Thus these finite-dimensional rank criteria are consequences of the bounded one-sided conditions, with no such rank-only assertion made for arbitrary Banach spaces.
+\end{lemma}
+\begin{proof}
+When \(F\) is finite dimensional, surjectivity of \(T\) supplies a bounded right inverse: choose preimages of a finite basis and extend linearly. The finite-dimensional norm comparison in the scalar foundation bounds that map. When \(E\) is finite dimensional, injectivity supplies a bounded left inverse: the coordinate functionals of \(T(E)\) are bounded by the same norm comparison; extend each to \(F\) by Hahn--Banach and combine them with the basis of \(E\). Thus these finite-dimensional rank criteria are consequences of the bounded one-sided conditions, with no such rank-only assertion made for arbitrary Banach spaces.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}differentiation-\allowbreak{}and-\allowbreak{}local-\allowbreak{}inverses-\allowbreak{}in-\allowbreak{}banach-\allowbreak{}spaces.\allowbreak{}md:\allowbreak{}174-\allowbreak{}174}
+\unituses{\ref{ma:finite-dimensional-norm-comparison}, \texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}hahn-\allowbreak{}banach-\allowbreak{}baire-\allowbreak{}and-\allowbreak{}the-\allowbreak{}basic-\allowbreak{}theorems-\allowbreak{}on-\allowbreak{}banach-\allowbreak{}spaces\#\allowbreak{}3}}\end{unitnotes}
+\begin{standing}All spaces are real or complex normed spaces over the same field. Completeness is imposed only where stated: the target for operator completeness, both spaces for open mapping, and the underlying space for an absolutely summable vector series. The unit ball is open unless explicitly closed. Zero spaces and the empty finite product are included.\end{standing}
+\begin{lemma}[Geometrically summable corrections turn the closure inclusion into an actual image inclusion]\label{ma:summable-corrections-remove-image-closure}
+Take \(\|y\|<\delta/2\). From (B8) with \(t=1/2\), choose \(x_1\) with \(\|x_1\|<1/2\) and \(\|y-Tx_1\|<\delta/4\). If \(x_1,\ldots,x_j\) have been chosen with residual norm less than \(\delta 2^{-j-1}\), use (B8) at \(t=2^{-j-1}\) to choose \(x_{j+1}\) with
+\[
+\|x_{j+1}\|<2^{-j-1},\qquad
+\left\|y-T\sum_{k=1}^{j+1}x_k\right\|<\delta 2^{-j-2}.
+\]
+Section 3 and completeness of \(X\) give \(x=\sum_{j\geq1}x_j\) with \(\|x\|\leq1\). Continuity of \(T\) and the residual bounds give \(Tx=y\). This is actual surjectivity of a ball, not merely density of its image.
+\end{lemma}
+\begin{proof}
+Take \(\|y\|<\delta/2\). From (B8) with \(t=1/2\), choose \(x_1\) with \(\|x_1\|<1/2\) and \(\|y-Tx_1\|<\delta/4\). If \(x_1,\ldots,x_j\) have been chosen with residual norm less than \(\delta 2^{-j-1}\), use (B8) at \(t=2^{-j-1}\) to choose \(x_{j+1}\) with
+\[
+\|x_{j+1}\|<2^{-j-1},\qquad
+\left\|y-T\sum_{k=1}^{j+1}x_k\right\|<\delta 2^{-j-2}.
+\]
+Section 3 and completeness of \(X\) give \(x=\sum_{j\geq1}x_j\) with \(\|x\|\leq1\). Continuity of \(T\) and the residual bounds give \(Tx=y\). This is actual surjectivity of a ball, not merely density of its image.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}operator-\allowbreak{}completeness-\allowbreak{}and-\allowbreak{}open-\allowbreak{}mapping.\allowbreak{}md:\allowbreak{}44-\allowbreak{}49}
+\unituses{\ref{ma:baire-surjection-image-closure-ball}, \ref{ma:absolutely-summable-banach-vector-series}, \ref{ma:continuous-linear-map-operator-norm}, \ref{ma:real-completeness-and-field-uniqueness}}\end{unitnotes}
+\begin{standing}All spaces are real or complex normed spaces over the same field. Completeness is imposed only where stated: the target for operator completeness, both spaces for open mapping, and the underlying space for an absolutely summable vector series. The unit ball is open unless explicitly closed. Zero spaces and the empty finite product are included.\end{standing}
+\begin{lemma}[A fixed ball-image inclusion implies openness by translation and scaling]\label{ma:ball-image-inclusion-implies-openness}
+For any open \(O\subset X\) and \(x_0\in O\), choose \(s>0\) with \(x_0+s\overline B_X\subset O\), for example half a radius of an open ball contained in \(O\). The preceding conclusion gives
+\[
+Tx_0+B_Y(0,s\delta/2)\subset T(O).
+\]
+Therefore \(T\) is open. If \(T\) is bijective, its inverse is linear by uniqueness of preimages. For \(y\ne0\), apply the unit-ball conclusion to \(\delta y/(4\|y\|)\); rescaling and uniqueness yield
+\end{lemma}
+\begin{proof}
+For any open \(O\subset X\) and \(x_0\in O\), choose \(s>0\) with \(x_0+s\overline B_X\subset O\), for example half a radius of an open ball contained in \(O\). The preceding conclusion gives
+\[
+Tx_0+B_Y(0,s\delta/2)\subset T(O).
+\]
+Therefore \(T\) is open. If \(T\) is bijective, its inverse is linear by uniqueness of preimages. For \(y\ne0\), apply the unit-ball conclusion to \(\delta y/(4\|y\|)\); rescaling and uniqueness yield
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}operator-\allowbreak{}completeness-\allowbreak{}and-\allowbreak{}open-\allowbreak{}mapping.\allowbreak{}md:\allowbreak{}51-\allowbreak{}55}
+\unituses{\ref{ma:summable-corrections-remove-image-closure}}\end{unitnotes}
 
 \section{Operator interpolation}
 \begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. T is complex linear on the entire intersection L\textasciicircum{}(p0)(X,mu) intersect L\textasciicircum{}(p1)(X,mu), with both endpoint bounds in the stated output classes. Measures are entirely arbitrary, 0<theta<1, and 1<=pj,qj<=infinity.\allowbreak{} Uniqueness of extension is asserted only when the interpolated input exponent is finite.\end{standing}
@@ -710,6 +922,67 @@ The original (BF8) remains valid. No seminorm, tolerance, null direction or targ
 \begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}416-\allowbreak{}452}
 \unituses{\texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}hahn-\allowbreak{}banach-\allowbreak{}baire-\allowbreak{}and-\allowbreak{}the-\allowbreak{}basic-\allowbreak{}theorems-\allowbreak{}on-\allowbreak{}banach-\allowbreak{}spaces\#\allowbreak{}5}, \ref{ma:countable-seminorm-metric}, \ref{ma:smooth-test-space-completeness}, \ref{ma:euclidean-compactness-equivalences}}
 \unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}379-\allowbreak{}407}\end{unitnotes}
+
+\section{Weighted fourier estimates}
+\begin{standing}A finite selection of L2 vectors g\_j has Gram entries A\_ij=<g\_i,g\_j>, with all absolute row and column sums at most B. Coefficients c\_j are complex and finitely supported.\end{standing}
+\begin{lemma}[The finite Gram quadratic estimate follows from the row and column sums]\label{ma:separated-frequencies-component-19}
+For finitely supported complex \(c_j\), norm expansion and
+\(2|c_i||c_j|\le |c_i|^2+|c_j|^2\) give
+\begin{equation*}
+\begin{aligned}
+\left\|\sum_jc_jg_j\right\|_2^2
+&\le\sum_{i,j}|A_{ij}||c_i||c_j|\\
+&\le\tfrac12\sum_{i,j}|A_{ij}|
+ (|c_i|^2+|c_j|^2)\\
+&\le B\sum_j|c_j|^2.
+\end{aligned}
+\tag{2.5}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+For finitely supported complex \(c_j\), norm expansion and
+\(2|c_i||c_j|\le |c_i|^2+|c_j|^2\) give
+\begin{equation*}
+\begin{aligned}
+\left\|\sum_jc_jg_j\right\|_2^2
+&\le\sum_{i,j}|A_{ij}||c_i||c_j|\\
+&\le\tfrac12\sum_{i,j}|A_{ij}|
+ (|c_i|^2+|c_j|^2)\\
+&\le B\sum_j|c_j|^2.
+\end{aligned}
+\tag{2.5}
+\end{equation*}
+Every sum in this computation is finite. This is the elementary matrix form of the Schur estimate; no infinite-matrix operator theorem is being assumed.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}separated-\allowbreak{}frequencies-\allowbreak{}and-\allowbreak{}distributional-\allowbreak{}order.\allowbreak{}md:\allowbreak{}140-\allowbreak{}150}
+\unituses{\ref{ma:holder-minkowski-euclidean-young}}\end{unitnotes}
+\begin{standing}n>=1 unless the statement specifies the line. F uses exp(-i x dot xi), G=(2pi)\textasciicircum{}(-n) reflection-F, and distributional pairings are complex bilinear. Hermitian L2 inner products are linear in the first slot. <x>=(1+|x|\textasciicircum{}2)\textasciicircum{}(1/\allowbreak{}2), and P\_\allowbreak{}N(phi)=max\_\allowbreak{}(|alpha|<=N) sup\_x <x>\textasciicircum{}N |partial\textasciicircum{}alpha phi(x)|. Strong S-prime convergence means uniform convergence on every bounded Schwartz family. phi is supported in K and g\_j=eta exp(i x dot xi\_j), with eta real and equal1 near K. The finite synthesis estimate has one common constant B.\end{standing}
+\begin{lemma}[A finite synthesis estimate gives the required sampling estimate by the exact coefficient choice]\label{ma:separated-frequencies-component-20}
+Write \(v_j=\langle\phi,g_j\rangle=F\phi(\xi_j)\). For any finite \(J\), set \(c_j=v_j\) on \(J\) and zero elsewhere. Then
+\[
+\begin{aligned}
+\sum_{j\in J}|v_j|^2
+&=\left\langle\phi,\sum_{j\in J}v_jg_j\right\rangle\\
+&\le\|\phi\|_2\sqrt B
+ \left(\sum_{j\in J}|v_j|^2\right)^{1/2}.
+\end{aligned}
+\]
+The first quantity is real and nonnegative; the inequality follows by taking the absolute value of the inner product and applying Cauchy--Schwarz. Divide if the sum is positive; if zero, the desired bound already holds. Taking the supremum over finite \(J\) gives (2.1) with \(C_K=B\). All constants were uniform over the frequency family. \(\square\)
+\end{lemma}
+\begin{proof}
+Write \(v_j=\langle\phi,g_j\rangle=F\phi(\xi_j)\). For any finite \(J\), set \(c_j=v_j\) on \(J\) and zero elsewhere. Then
+\[
+\begin{aligned}
+\sum_{j\in J}|v_j|^2
+&=\left\langle\phi,\sum_{j\in J}v_jg_j\right\rangle\\
+&\le\|\phi\|_2\sqrt B
+ \left(\sum_{j\in J}|v_j|^2\right)^{1/2}.
+\end{aligned}
+\]
+The first quantity is real and nonnegative; the inequality follows by taking the absolute value of the inner product and applying Cauchy--Schwarz. Divide if the sum is positive; if zero, the desired bound already holds. Taking the supremum over finite \(J\) gives (2.1) with \(C_K=B\). All constants were uniform over the frequency family. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}separated-\allowbreak{}frequencies-\allowbreak{}and-\allowbreak{}distributional-\allowbreak{}order.\allowbreak{}md:\allowbreak{}154-\allowbreak{}163}
+\unituses{\ref{ma:separated-frequencies-component-19}, \ref{ma:holder-minkowski-euclidean-young}}\end{unitnotes}
 
 \section{Worked analytic examples}
 \begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. \end{standing}

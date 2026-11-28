@@ -6,6 +6,27 @@
 The planned chapter organizes finite-dimensional algebra and spectral decompositions used in analysis. Shared abstract results receive their prescribed external homes, with PDE-specific applications retained in MA.
 \end{chapterintro}
 
+\section{Augmented flow jacobians}
+\begin{standing}k>=1 is an integer, n>=0, and f(t,x) is real smooth on an actual neighborhood of(0,0) in R times R\textasciicircum{}n. Its distinguished derivatives below k vanish at the mark and partial\_t\textasciicircum{}k f(0,0)>0. Every coordinate and coefficient in the conclusion is real; parameter coordinates remain fixed. The scalar coordinate has strictly positive t derivative on a sufficiently small neighborhood, the leading coefficient is1/k, and the polynomial has no degree k-1 term and no multiplying unit. Induction is on n. Auxiliary coefficients a\_j have indices0 through k-2 and are independent real variables. The flow uses s=x\_n as a small two-sided time, state(theta,a), external parameter x-prime and initial state(tau,A). No time-one, global normal-form, coordinate-\allowbreak{}uniqueness or coefficient-\allowbreak{}uniqueness assertion is made.\end{standing}
+\begin{lemma}[The full augmented flow Jacobian is block triangular but its time column need not vanish]\label{ma:the-full-augmented-flow-jacobian-is-block-triangular-but-its-time-column-need-not-vanish-an01}
+The full map \((\tau,x,A)\mapsto(\theta(\tau,x,A),x,a(x,A))\) also has an invertible derivative at the mark. With state coordinates first, its derivative at \(s=0\) has the form
+\begin{equation*}
+\begin{pmatrix}I_k&B\\0&I_n\end{pmatrix}.
+\tag{C13}
+\end{equation*}
+Its \(s\)-column in the state block is \((-q,-r)\); that column need not vanish. The state derivative is the identity, whereas the full augmented derivative need not be the identity. Multiplication by the corresponding block matrix with \(-B\) verifies invertibility directly.
+\end{lemma}
+\begin{proof}
+The full map \((\tau,x,A)\mapsto(\theta(\tau,x,A),x,a(x,A))\) also has an invertible derivative at the mark. With state coordinates first, its derivative at \(s=0\) has the form
+\begin{equation*}
+\begin{pmatrix}I_k&B\\0&I_n\end{pmatrix}.
+\tag{C13}
+\end{equation*}
+Its \(s\)-column in the state block is \((-q,-r)\); that column need not vanish. The state derivative is the identity, whereas the full augmented derivative need not be the identity. Multiplication by the corresponding block matrix with \(-B\) verifies invertibility directly.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}oriented-\allowbreak{}coordinate-\allowbreak{}normal-\allowbreak{}form.\allowbreak{}md:\allowbreak{}116-\allowbreak{}121}
+\unituses{\ref{ma:the-augmented-division-field-has-one-common-smooth-local-flow-for-nearby-initial-states-and-parameters-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
 \section{Companion matrices}
 \begin{standing}Distributions and tests are complex, with complex-linear pairing and no conjugation. Ordinary coordinate derivatives act by transposition with a minus sign. A compact distribution acts on smooth functions through a cutoff equal to one near its support and has finite order on that fixed cutoff support. Laplacian means the sum of ordinary second derivatives, with Phi\_2=log|z|/(2pi) and Phi\_3=-1/(4pi|x|). All principal values here use the explicitly stated spherical excision. P(z)=sum from0 to m of a\_j z\textasciicircum{}j, m>=1, a\_m nonzero. A has superdiagonal ones and last row(-\allowbreak{}a0/\allowbreak{}a\_\allowbreak{}m,.\allowbreak{}.\allowbreak{}.\allowbreak{},-\allowbreak{}a\_\allowbreak{}(m-\allowbreak{}1)/\allowbreak{}a\_\allowbreak{}m).\allowbreak{}\end{standing}
 \begin{lemma}[a companion matrix annihilates its defining polynomial by a cyclic row calculation]\label{ma:a-companion-matrix-annihilates-its-defining-polynomial-by-a-cyclic-row-calculation}
@@ -1571,7 +1592,19 @@ The equality follows by multiplying (E9) by \(A^2\) and taking the trace, or by 
 \(((a+b)/2)^2-ab=(a-b)^2/4\). Thus every maximizing tuple is equal. For \(n=1\) the assertion is an identity.
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}ellipsoids-\allowbreak{}contact-\allowbreak{}points-\allowbreak{}and-\allowbreak{}sharp-\allowbreak{}norm-\allowbreak{}comparison.\allowbreak{}md:\allowbreak{}133-\allowbreak{}134}
-\unituses{\ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\unituses{\ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}
+\unitalso{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}derivative-\allowbreak{}budgets-\allowbreak{}and-\allowbreak{}unique-\allowbreak{}jets.\allowbreak{}md:\allowbreak{}101-\allowbreak{}101}\end{unitnotes}
+
+\section{Finite dimensional algebra}
+\begin{standing}All distributions and pairings are complex bilinear, without conjugation. D\_j=-i partial\_j; Fourier phase is exp(-ix dot xi), inverse normalization(2pi)\textasciicircum{}(-\allowbreak{}n), and F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection. E-prime denotes compact distributions, S and S-prime use the increasing Schwartz seminorms P\_N from28–35, and D-prime is the unrestricted distribution space. Compact-factor classification and finite-zero factorization are on R; coordinate, homogeneity and moment theorems allow any n>=1. Trivial factors are all nonzero scalar shifted masses, which are the convolution units. Homogeneous P may have complex coefficients, repeated factors, be zero, or be a nonzero constant where explicitly included; conditional compact uniqueness and hull preservation require only P nonzero, not homogeneous. N\_P is the global smooth nullspace. A radial exponential bound has A>=0 and a nonnegative integer polynomial order N. Homogeneous distribution degree a is complex, dilation t is positive real, and t\textasciicircum{}a=exp(a log t). Punctured homogeneity permits arbitrary point-supported terms; global homogeneity is separately required for the degree flip. In finite-data approximation J is continuous complex linear with finite-dimensional target, and prescribed data are Jv of the actual null solution.\end{standing}
+\begin{lemma}[A finite-dimensional linear image is closed and its basis coefficients are continuous through an invertible minor]\label{ma:finite-coordinate-minor-closed-image}
+Let \(V\) be the polynomial null space. Theorem 2.1 gives \(s_j\in V\) converging to \(v\). Choose a basis \(e_1,\ldots,e_d\) of \(E=J(V)\subset\mathbb C^r\). Finite elimination on the independent columns supplies \(d\) coordinate rows \(I\) such that the matrix \(A=((e_\ell)_I)\) is invertible. For \(b\in E\), its basis coordinates are \(A^{-1}b_I\), a continuous function of \(b\). If \(b_j\in E\) converges to \(b\) in \(\mathbb C^r\), pass to the limit in \(b_j=\sum_\ell(A^{-1}(b_j)_I)_\ell e_\ell\) to get that same identity for \(b\). Hence \(E\) is closed.
+\end{lemma}
+\begin{proof}
+Let \(V\) be the polynomial null space. Theorem 2.1 gives \(s_j\in V\) converging to \(v\). Choose a basis \(e_1,\ldots,e_d\) of \(E=J(V)\subset\mathbb C^r\). Finite elimination on the independent columns supplies \(d\) coordinate rows \(I\) such that the matrix \(A=((e_\ell)_I)\) is invertible. For \(b\in E\), its basis coordinates are \(A^{-1}b_I\), a continuous function of \(b\). If \(b_j\in E\) converges to \(b\) in \(\mathbb C^r\), pass to the limit in \(b_j=\sum_\ell(A^{-1}(b_j)_I)_\ell e_\ell\) to get that same identity for \(b\). Hence \(E\) is closed.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}factors-\allowbreak{}and-\allowbreak{}homogeneous-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}470-\allowbreak{}470}
+\unituses{\ref{ma:complex-field-and-finite-bases}, \ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-rank-nullity-and-quotients}, \ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
 
 \section{Finite dimensional convexity}
 \begin{standing}The dimension is n>=1, pairings are complex-linear, D=-i partial, and P is a nonzero polynomial with arbitrary complex coefficients. The localization invariant sigma\_P(W) is measured on real frequency subspaces; physical subspaces V enter through V-perp. Singular support is the complement of the smooth locus. Distances from empty sets are infinity; the whole-space boundary-distance value is infinity and empty-domain assertions are vacuous. A minimum principle on an affine plane uses relative boundary. A bad normal nu is nonzero with sigma\_P(R nu)=0. Lineality of a nonempty closed convex set I is the largest V with I+V=I. \end{standing}
@@ -1672,6 +1705,137 @@ For \(s\) distinct exponents \(e_1,\ldots,e_s\) and \(s\) distinct positive node
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}reciprocal-\allowbreak{}scaling-\allowbreak{}and-\allowbreak{}pole-\allowbreak{}cancellation.\allowbreak{}md:\allowbreak{}165-\allowbreak{}165}
 \unituses{\ref{ma:a-real-polynomial-with-s-nonzero-monomials-has-at-most-s-minus-one-distinct-positive-zeros}, \ref{ma:finite-rank-nullity-and-quotients}, \ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
 
+\section{Finite jet algebra}
+\begin{standing}The distinguished variable t and all auxiliary x variables are real; complex coefficient vectors b are treated as 2k real coordinates. k>=1 is fixed, p(t,b)=t\textasciicircum{}k+sum\_\allowbreak{}(j<k)b\_\allowbreak{}j t\textasciicircum{}j, and Omega=\{sum|b\_\allowbreak{}j|<1\}.\allowbreak{} Fourier transform is integral exp(-it tau)H(t)dt and inversion has factor1/(2pi). A\_(nu,K,eta) is the supremum over compact K of the sum of the L1 norms of partial\_x\textasciicircum{}eta H and partial\_t\textasciicircum{}nu partial\_x\textasciicircum{}eta H. Each compact parameter set has a surrounding parameter neighborhood and one compact t support interval, unless the explicit uniform Schwartz condition is used. All coefficient derivatives are real-coordinate derivatives. Final preparation assumes f smooth on an actual open neighborhood, all distinguished jets below k zero at the mark, and lambda=partial\_t\textasciicircum{}k f(0,0)/k! nonzero. No condition of order k on every nearby fibre is assumed. Domains are shrunk inside actual supplied domains; one common output domain is claimed only for dividends supplied on one common input product. The selected receiving proofs and the earlier full-strip construction have been read; the latter is recorded in the paired preparation\_\allowbreak{}remainder batch as\#39.\end{standing}
+\begin{lemma}[The complex remainder Jacobian is invertible in all real coefficient directions]\label{ma:the-complex-remainder-jacobian-is-invertible-in-all-real-coefficient-directions-an01}
+Multiplication by \(z\in\mathbb C\), in the real basis \((1,i)\), has matrix
+
+\begin{equation*}
+M(z)=\begin{pmatrix}\operatorname{Re}z&-\operatorname{Im}z\\
+                     \operatorname{Im}z&\operatorname{Re}z\end{pmatrix},
+\qquad\det M(z)=|z|^2.
+\tag{P22}
+\end{equation*}
+
+Thus, in the actual ordered coordinates (P3), the real Jacobian of \(R\) has blocks
+
+\begin{equation*}
+A^{\mathbb R}_{j\ell}=
+\begin{cases}
+M(-q_{j-\ell})
+=\begin{pmatrix}-\operatorname{Re}q_{j-\ell}&\operatorname{Im}q_{j-\ell}\\
+                -\operatorname{Im}q_{j-\ell}&-\operatorname{Re}q_{j-\ell}
+  \end{pmatrix},&\ell\le j,\\
+0,&\ell>j.
+\end{cases}
+\tag{P23}
+\end{equation*}
+
+It is lower triangular in \(2\times2\) blocks. Every diagonal block is \(M(-\lambda)\), so
+
+\begin{equation*}
+\det_{\mathbb R}D_bR(0,0)=|\lambda|^{2k}>0.
+\tag{P24}
+\end{equation*}
+
+An explicit inverse also records that no complex coefficient direction is missing. Write \(A=-(\lambda I+N)\), where \(N_{j\ell}=q_{j-\ell}\) when \(\ell<j\) and \(N_{j\ell}=0\) otherwise. This \(N\) is strictly lower triangular, so \(N^k=0\). The finite geometric identity gives
+
+\begin{equation*}
+A^{-1}=-\lambda^{-1}\sum_{h=0}^{k-1}(-\lambda^{-1}N)^h.
+\tag{P25}
+\end{equation*}
+
+Multiplication in both orders verifies (P25). It is a complex-linear inverse and therefore also the inverse of the real map. Equivalently, \(Av=w\) is solved successively by
+
+\begin{equation*}
+v_0=-\frac{w_0}{\lambda},\qquad
+v_j=-\frac{w_j+\sum_{\ell<j}q_{j-\ell}v_\ell}{\lambda}
+\quad(1\le j<k).
+\tag{P26}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Multiplication by \(z\in\mathbb C\), in the real basis \((1,i)\), has matrix
+
+\begin{equation*}
+M(z)=\begin{pmatrix}\operatorname{Re}z&-\operatorname{Im}z\\
+                     \operatorname{Im}z&\operatorname{Re}z\end{pmatrix},
+\qquad\det M(z)=|z|^2.
+\tag{P22}
+\end{equation*}
+
+Thus, in the actual ordered coordinates (P3), the real Jacobian of \(R\) has blocks
+
+\begin{equation*}
+A^{\mathbb R}_{j\ell}=
+\begin{cases}
+M(-q_{j-\ell})
+=\begin{pmatrix}-\operatorname{Re}q_{j-\ell}&\operatorname{Im}q_{j-\ell}\\
+                -\operatorname{Im}q_{j-\ell}&-\operatorname{Re}q_{j-\ell}
+  \end{pmatrix},&\ell\le j,\\
+0,&\ell>j.
+\end{cases}
+\tag{P23}
+\end{equation*}
+
+It is lower triangular in \(2\times2\) blocks. Every diagonal block is \(M(-\lambda)\), so
+
+\begin{equation*}
+\det_{\mathbb R}D_bR(0,0)=|\lambda|^{2k}>0.
+\tag{P24}
+\end{equation*}
+
+An explicit inverse also records that no complex coefficient direction is missing. Write \(A=-(\lambda I+N)\), where \(N_{j\ell}=q_{j-\ell}\) when \(\ell<j\) and \(N_{j\ell}=0\) otherwise. This \(N\) is strictly lower triangular, so \(N^k=0\). The finite geometric identity gives
+
+\begin{equation*}
+A^{-1}=-\lambda^{-1}\sum_{h=0}^{k-1}(-\lambda^{-1}N)^h.
+\tag{P25}
+\end{equation*}
+
+Multiplication in both orders verifies (P25). It is a complex-linear inverse and therefore also the inverse of the real map. Equivalently, \(Av=w\) is solved successively by
+
+\begin{equation*}
+v_0=-\frac{w_0}{\lambda},\qquad
+v_j=-\frac{w_j+\sum_{\ell<j}q_{j-\ell}v_\ell}{\lambda}
+\quad(1\le j<k).
+\tag{P26}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}classical-\allowbreak{}finite-\allowbreak{}order-\allowbreak{}preparation-\allowbreak{}and-\allowbreak{}division.\allowbreak{}md:\allowbreak{}1445-\allowbreak{}1489}
+\unituses{\ref{ma:the-remainder-derivative-is-negative-truncated-multiplication-by-the-quotient-jet-an01}}\end{unitnotes}
+\begin{standing}For strip division k>=1,0<epsilon<=1, p(t,b)=t\textasciicircum{}k+sum\_\allowbreak{}(j<k)b\_\allowbreak{}jt\textasciicircum{}j, Omega=\{sum|b\_\allowbreak{}j|<1\}, and b in C\textasciicircum{}k is a2k-dimensional real parameter. D\_epsilon has |Re z|<3 and |Im z|<epsilon; E\_epsilon has |Re t|<3/2 and |Im t|<epsilon/4. Inputs are bounded holomorphic functions on their actual specified domain, and contour orientation is positive. Output coefficients are smooth on all C\textasciicircum{}k, but the division identity is asserted only on Omega. Full-strip inputs have full reduced-strip outputs; no full strip is presumed for local germs. Analytic-family results use complex base z-prime and distinguished w; order k along the distinguished axis does not imply total ambient order k. Root lists count occurrences with multiplicity but need not vary continuously. Smooth-data results use real variables and actual domain intersections and do not assert uniqueness. The distinct eight exercises retain their stated real or complex variables and parameters.\end{standing}
+\begin{exercise}[The cubic remainder-Jacobian exercise verifies all six real coefficient directions and its inverse]\label{ma:the-cubic-remainder-jacobian-exercise-verifies-all-six-real-coefficient-directions-and-its-inverse-an01}
+Suppose a smooth generic-polynomial division operator gives
+\[
+F(t)=Q(t,b)p(t,b)+\sum_{j=0}^2R_j(b)t^j,
+\qquad p(t,b)=t^3+b_2t^2+b_1t+b_0,
+\]
+where \(b\in\mathbb C^3\simeq\mathbb R^6\), \(R(0)=0\), and
+\(Q(t,0)=2+3t-t^2+O(t^3)\). Regard all coefficient derivatives as real-coordinate derivatives. Compute \(D_bR(0)\), its complex and real determinants, and its inverse applied to a vector \(y=(y_0,y_1,y_2)\). Explain why the differential is complex-linear at this point even though the operator need not be holomorphic in \(b\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution 4.} Differentiate the identity in a real coefficient direction \(v=(v_0,v_1,v_2)\in\mathbb C^3\). Since \(F\) does not vary with \(b\), at zero it gives
+\[
+0=t^3D_bQ(t,0)[v]
+  +Q(t,0)(v_0+v_1t+v_2t^2)
+  +\sum_{j=0}^2D_bR_j(0)[v]t^j.
+\]
+The first summand has its first three \(t\)-jets zero. Taking the degree-below-three Taylor coefficients therefore gives
+\[
+D_bR(0)[v]=
+\begin{pmatrix}-2&0&0\\-3&-2&0\\1&-3&-2\end{pmatrix}v.
+\]
+The differential is complex-linear because multiplication of finite complex jets is complex-linear in \(v\); no parameter holomorphy was assumed. The complex determinant is \(-8\). For the real map underlying a complex-linear matrix, the determinant is its complex determinant times its conjugate, so it is \(64\). Successive solution of the triangular equations gives
+\[
+v_0=-\frac{y_0}{2},\qquad
+v_1=-\frac{y_1}{2}+\frac{3y_0}{4},\qquad
+v_2=-\frac{y_2}{2}+\frac{3y_1}{4}-\frac{11y_0}{8}.
+\]
+The real determinant formula also follows directly by grouping real and imaginary coordinates: the real matrix is two copies of this real triangular matrix, whose determinants multiply.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}classical-\allowbreak{}finite-\allowbreak{}order-\allowbreak{}preparation-\allowbreak{}and-\allowbreak{}division.\allowbreak{}md:\allowbreak{}1703-\allowbreak{}1709}
+\unituses{\ref{ma:the-remainder-derivative-is-negative-truncated-multiplication-by-the-quotient-jet-an01}, \ref{ma:the-complex-remainder-jacobian-is-invertible-in-all-real-coefficient-directions-an01}}\end{unitnotes}
+
 \section{Finite linear algebra}
 \begin{standing}The covectors lie in the complexification of a finite-dimensional real vector space; independence is over C for the original list and over R for its real/imaginary components.\end{standing}
 \begin{lemma}[Complex-independent covectors yield enough independent real components]\label{ma:complex-independence-has-enough-real-component-directions}
@@ -1752,6 +1916,91 @@ Each differentiation either adds its label to one existing derivative block or i
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}implicit-\allowbreak{}maps-\allowbreak{}U070.\allowbreak{}md:\allowbreak{}99-\allowbreak{}109}
 \unituses{\ref{ma:finite-determinant-and-elimination}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}}\end{unitnotes}
+\begin{standing}Variables t in Rm and x in Rn are real; all functions, coefficients and ideals are complex smooth germs on actual supplied domains. m>=1 and n>=0. The marked point is0, f\_j(0)=0, and the complex t-Jacobian is invertible when the division and graph theorems require it. T is a smooth complex graph with T(0)=0 and Y=Im T. Common neighborhoods apply to dividends on a prescribed common larger domain; unrelated germs first use their own domain intersections. Constants can depend on the function, derivative order and power; no uniformity over all smooth functions or all ideal powers is claimed. Every-power inequalities hold on one fixed neighborhood. D denotes all real derivatives. No analytic continuation or smoothness of the real zero set is assumed.\end{standing}
+\begin{lemma}[A smooth complex matrix invertible at the mark has a smooth inverse nearby]\label{ma:smooth-inverse-generator-matrix}
+Differentiating at the mark gives \(dF=A(0)\,df\), since all \(f_j(0)\) vanish. If \(A(0)\) were singular, a nonzero row vector annihilating it would give a nontrivial linear relation between the \(dF_i(0)\). Thus \(\det A(0)\ne0\). On a smaller neighborhood the determinant stays nonzero, and the adjugate formula gives a smooth inverse matrix. The identity \(f=A^{-1}F\) proves the reverse ideal inclusion. \(\square\)
+\end{lemma}
+\begin{proof}
+Differentiating at the mark gives \(dF=A(0)\,df\), since all \(f_j(0)\) vanish. If \(A(0)\) were singular, a nonzero row vector annihilating it would give a nontrivial linear relation between the \(dF_i(0)\). Thus \(\det A(0)\ne0\). On a smaller neighborhood the determinant stays nonzero, and the adjugate formula gives a smooth inverse matrix. The identity \(f=A^{-1}F\) proves the reverse ideal inclusion. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}complex-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}flat-\allowbreak{}remainders.\allowbreak{}md:\allowbreak{}63-\allowbreak{}63}
+\unituses{\ref{ma:finite-determinant-and-elimination}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
+\section{Finite stationary jets}
+\begin{standing}Fourier transform uses exp(-i x dot xi), inverse factor (2pi)\textasciicircum{}(-n), ordinary partial derivatives and D=-i partial. Quadratic forms are complex bilinear. Matrices have the Euclidean operator norm on C\textasciicircum{}n. For invertible complex symmetric A, L\_A=partial\textasciicircum{}T A\textasciicircum{}(-1) partial and c\_j(A,u)=(i/2)\textasciicircum{}j (L\_A\textasciicircum{}j u)(0)/j!. A is invertible complex symmetric, Im A>=0, omega>0 and xi is real.\end{standing}
+\begin{lemma}[The imaginary part of the complex inverse has the opposite sign]\label{ma:finite-stationary-component-13}
+Matrix multiplication gives
+\begin{equation*}
+\operatorname{Im}(A^{-1})
+   =-A^{-*}(\operatorname{Im}A)A^{-1}\leq0.
+\tag{F6}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Matrix multiplication gives
+\begin{equation*}
+\operatorname{Im}(A^{-1})
+   =-A^{-*}(\operatorname{Im}A)A^{-1}\leq0.
+\tag{F6}
+\end{equation*}
+Consequently \(\operatorname{Re}[-i\xi^TA^{-1}\xi/(2\omega)]\leq0\) for real \(\xi\). Taylor's integral formula on the segment from zero to this complex number bounds the exponential remainder after \(k\) terms by
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}finite-\allowbreak{}stationary-\allowbreak{}jets-\allowbreak{}and-\allowbreak{}quadratic-\allowbreak{}exchange.\allowbreak{}md:\allowbreak{}57-\allowbreak{}61}
+\unituses{\ref{ma:inverse-preserves-accretivity}, \ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
+\begin{standing}Fourier transform uses exp(-i x dot xi), inverse factor (2pi)\textasciicircum{}(-n), ordinary partial derivatives and D=-i partial. Quadratic forms are complex bilinear. Matrices have the Euclidean operator norm on C\textasciicircum{}n. For invertible complex symmetric A, L\_A=partial\textasciicircum{}T A\textasciicircum{}(-1) partial and c\_j(A,u)=(i/2)\textasciicircum{}j (L\_A\textasciicircum{}j u)(0)/j!. A ranges over complex symmetric matrices with bounded entries, Im A>=0 and a fixed lower bound |Av|>=c|v| for every real v, c>0. The final application uses the finite phase theorem with x0 interior to K.\end{standing}
+\begin{lemma}[A positive imaginary Hessian and a real-vector lower bound give a uniform complex inverse]\label{ma:finite-stationary-component-18}
+Here is also the uniform inverse bound needed below. If \(x_0\) is interior to \(K\), its fixed small ball lies in \(K\). Taking directional limits in (F17) gives \(|Av|\geq c|v|\) for real \(v\), uniformly. The matrices \(A=R+iS\) have bounded entries, \(S\geq0\), and satisfy this real-vector lower bound. Their closure is compact and consists of invertible matrices. Indeed, if \(Az=0\) for a complex vector, the imaginary part of \(z^*Az=0\) gives \(z^*Sz=0\). The real orthogonal diagonalization of \(S\) gives \(Sz=0\), and then \(Rz=0\). The real or imaginary part of a nonzero \(z\) would be a nonzero real vector killed by \(A\), a contradiction. Continuity of inversion on that compact set gives a common bound on \(\|A^{-1}\|\).
+\end{lemma}
+\begin{proof}
+Here is also the uniform inverse bound needed below. If \(x_0\) is interior to \(K\), its fixed small ball lies in \(K\). Taking directional limits in (F17) gives \(|Av|\geq c|v|\) for real \(v\), uniformly. The matrices \(A=R+iS\) have bounded entries, \(S\geq0\), and satisfy this real-vector lower bound. Their closure is compact and consists of invertible matrices. Indeed, if \(Az=0\) for a complex vector, the imaginary part of \(z^*Az=0\) gives \(z^*Sz=0\). The real orthogonal diagonalization of \(S\) gives \(Sz=0\), and then \(Rz=0\). The real or imaginary part of a nonzero \(z\) would be a nonzero real vector killed by \(A\), a contradiction. Continuity of inversion on that compact set gives a common bound on \(\|A^{-1}\|\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}finite-\allowbreak{}stationary-\allowbreak{}jets-\allowbreak{}and-\allowbreak{}quadratic-\allowbreak{}exchange.\allowbreak{}md:\allowbreak{}168-\allowbreak{}168}
+\unituses{\texttt{OA:\allowbreak{}NCG-\allowbreak{}FOLIATIONS/\allowbreak{}characteristic-\allowbreak{}classes-\allowbreak{}and-\allowbreak{}the-\allowbreak{}weil-\allowbreak{}homomorphism\#\allowbreak{}7}, \ref{ma:finite-matrix-inverse-continuity}, \ref{ma:euclidean-bounded-subsequence}, \ref{ma:euclidean-compactness-equivalences}}\end{unitnotes}
+\begin{standing}M is a complex square matrix with M\textasciicircum{}r=0 for an integer r>=1. For the A\_t form, A is invertible and M=A\textasciicircum{}(-1)B.\end{standing}
+\begin{lemma}[A nilpotent perturbation has a finite polynomial inverse]\label{ma:finite-stationary-component-30}
+\begin{equation*}
+(I+tM)^{-1}=\sum_{a=0}^{r-1}(-tM)^a.
+\tag{F32}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Set \(M=A^{-1}B\). If \(M^r=0\), then
+\begin{equation*}
+(I+tM)^{-1}=\sum_{a=0}^{r-1}(-tM)^a.
+\tag{F32}
+\end{equation*}
+Multiplying determinants gives two polynomials with product one. Their degrees must both be zero, and their values at zero are one. Hence \(\det(I+tM)=1\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}finite-\allowbreak{}stationary-\allowbreak{}jets-\allowbreak{}and-\allowbreak{}quadratic-\allowbreak{}exchange.\allowbreak{}md:\allowbreak{}314-\allowbreak{}317}
+\unituses{\ref{ma:finite-coordinate-matrix-comparison}}\end{unitnotes}
+\begin{standing}For any complex n by n matrix M, n>=1, det(I+tM) is constant as a polynomial in t if and only if M is nilpotent. For invertible A and B in the source theorem take M=A\textasciicircum{}(-1)B; symmetry is not needed for this algebraic subclaim.\end{standing}
+\begin{lemma}[A constant determinant polynomial is equivalent to nilpotence]\label{ma:finite-stationary-component-29}
+Let \(A=A^T\) be invertible and \(B=B^T\). The polynomial \(\det(A+tB)\) is constant if and only if \(A^{-1}B\) is nilpotent. If
+\((A^{-1}B)^r=0\) for an integer \(r\geq1\), put
+\end{lemma}
+\begin{proof}
+Set \(M=A^{-1}B\). If \(M^r=0\), then
+\begin{equation*}
+(I+tM)^{-1}=\sum_{a=0}^{r-1}(-tM)^a.
+\tag{F32}
+\end{equation*}
+Multiplying determinants gives two polynomials with product one. Their degrees must both be zero, and their values at zero are one. Hence \(\det(I+tM)=1\).
+
+Conversely, if \(\det(I+tM)=1\), its inverse is its adjugate, a matrix polynomial of degree at most \(n-1\). Near zero, direct multiplication shows that its successive Taylor coefficients are \((-M)^a\): the coefficient recursion in \((I+tM)P(t)=I\) is \(P_0=I\), \(P_a=-MP_{a-1}\). The coefficient at degree \(n\) is zero and therefore \(M^n=0\). This proof uses no spectral or canonical-form theorem.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}finite-\allowbreak{}stationary-\allowbreak{}jets-\allowbreak{}and-\allowbreak{}quadratic-\allowbreak{}exchange.\allowbreak{}md:\allowbreak{}297-\allowbreak{}298}
+\unituses{\ref{ma:finite-stationary-component-30}, \ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
+\begin{standing}Fourier transform uses exp(-i x dot xi), inverse factor (2pi)\textasciicircum{}(-n), ordinary partial derivatives and D=-i partial. Quadratic forms are complex bilinear. Matrices have the Euclidean operator norm on C\textasciicircum{}n. For invertible complex symmetric A, L\_A=partial\textasciicircum{}T A\textasciicircum{}(-1) partial and c\_j(A,u)=(i/2)\textasciicircum{}j (L\_A\textasciicircum{}j u)(0)/j!. Here A and B are arbitrary complex symmetric n by n matrices, n>=1; A is invertible. Positivity is not assumed for quadratic exchange. q\_B=x\textasciicircum{}T Bx/2, and u is smooth on a neighborhood of zero; only its finite jets are used, so no global support or growth hypothesis is imposed. M=A\textasciicircum{}(-1)B is nilpotent and A\_t=A+tB.\end{standing}
+\begin{lemma}[The infinitesimal trace of a nilpotent determinant-preserving perturbation vanishes]\label{ma:finite-stationary-component-31}
+Thus \(c_j(A_t,u)\) is a polynomial in \(t\) of degree at most \(j(r-1)\). Determinant differentiation gives
+\(\operatorname{tr}(A_t^{-1}B)=0\). Iterating (F27), with \(q_B\) fixed, gives
+\end{lemma}
+\begin{proof}
+Thus \(c_j(A_t,u)\) is a polynomial in \(t\) of degree at most \(j(r-1)\). Determinant differentiation gives
+\(\operatorname{tr}(A_t^{-1}B)=0\). Iterating (F27), with \(q_B\) fixed, gives
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}finite-\allowbreak{}stationary-\allowbreak{}jets-\allowbreak{}and-\allowbreak{}quadratic-\allowbreak{}exchange.\allowbreak{}md:\allowbreak{}327-\allowbreak{}328}
+\unituses{\ref{ma:finite-stationary-component-29}, \ref{ma:finite-stationary-component-30}, \ref{ma:jacobi-determinant-differentiation}}\end{unitnotes}
 
 \section{First contact geometry}
 \begin{standing}The ambient dimension is n>=1. A convex body is nonempty compact convex with nonempty interior; the original approximated set may have empty interior and need not contain zero. Smooth positively curved means smooth boundary and positive definite derivative of the outward unit normal on tangent vectors. In dimension one the tangent spaces are zero-dimensional and positive definiteness is vacuous. Support functions may be negative. Endpoint bodies satisfy strict compact containment. All entry and normal formulas use outward, positively scaled normals; the first-contact set is closed in a neighborhood of the outer compact body. \end{standing}
@@ -2220,6 +2469,122 @@ Since \(L_0\) is compactly contained in \(\operatorname{int}L_1\), choose \(a>0\
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}convex-\allowbreak{}sweeps-\allowbreak{}and-\allowbreak{}first-\allowbreak{}contact.\allowbreak{}md:\allowbreak{}192-\allowbreak{}192}
 \unituses{\ref{ma:finite-convex-homogeneous-functions-are-exactly-compact-convex-support-functions-an01}, \ref{ma:support-functions-encode-inclusion-minkowski-sums-and-signed-dilations-an01}, \ref{ma:every-affine-image-of-a-closed-euclidean-ball-has-an-explicit-support-function-an01}, \ref{ma:euclidean-compactness-equivalences}}\end{unitnotes}
 
+\section{Noncancelling convex cone sums}
+\begin{standing}Arbitrary complex-linear hyperfunctions on Euclidean open sets use the previously constructed analytic-\allowbreak{}functional tensor and scalar coordinate pullback. W is analytic wavefront. E(u)=W(u) union zero covectors only over supp(u), whereas K\_x(u)=W(u)\_x union\{0\} allows zero at every base point for sufficient multi-factor hypotheses. Zero covectors are never declared singular. Cones include zero, are closed convex pointed where specified, and use positive duals. Binary products require absence of opposite nonzero singular covectors; finite products require the full joint zero-sum exclusion, not pairwise exclusion alone. Scalar coordinate changes retain the inverse absolute Jacobian. Zero-dimensional spaces and empty products are explicitly included. \end{standing}
+\begin{lemma}[Nonopposing pointed closed cones have a closed pointed sum and a nonempty exact intersection of dual interiors]\label{ma:nonopposing-pointed-closed-cones-have-a-closed-pointed-sum-and-a-nonempty-exact-intersection-of-dual-interiors-an01}
+Let \(C,D\subset\mathbb R^n\) be closed convex pointed cones, including zero, with
+\begin{equation*}
+C\cap(-D)=\{0\}.
+\tag{G1}
+\end{equation*}
+Then \(C+D\) is closed, convex and pointed. There is \(c>0\) such that
+\begin{equation*}
+|a+b|\ge c(|a|+|b|)\qquad(a\in C,\ b\in D),
+\tag{G2}
+\end{equation*}
+unless both cones are zero, when the assertion is immediate. Moreover
+\begin{equation*}
+\operatorname{int}(C+D)^*
+             =\operatorname{int}C^*\cap\operatorname{int}D^*
+             \ne\varnothing.
+\tag{G3}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Minimize \(|a+b|\) on the compact set
+\(\{(a,b)\in C\times D:|a|+|b|=1\}\). A zero minimum would contradict (G1). Scaling gives (G2). If a sequence of sums converges, (G2) bounds both summands; a convergent subsequence proves closedness of \(C+D\). Convexity is immediate. If
+\(a_1+b_1=-(a_2+b_2)\), then \(a_1+a_2=-(b_1+b_2)\) lies in \(C\cap(-D)\). Both sums are zero, and pointedness of the individual cones makes all four summands zero. Thus the sum is pointed.
+
+The previously proved strict-pairing characterization of dual interiors says that a vector lies in \(\operatorname{int}Q^*\) exactly when it pairs positively with every nonzero vector of a closed pointed cone \(Q\). Applied to \(C,D,C+D\), this gives (G3): a nonzero sum has at least one nonzero summand, while the other implication follows by taking one summand zero. Nonemptiness follows from pointedness of the closed sum. Zero cones have full-space dual and fit the same argument. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tensor-\allowbreak{}directions-\allowbreak{}and-\allowbreak{}admissible-\allowbreak{}hyperfunction-\allowbreak{}products.\allowbreak{}md:\allowbreak{}100-\allowbreak{}116}
+\unituses{\ref{ma:positive-dual-interiors-of-pointed-closed-cones-are-nonempty-and-their-sums-exactly-dualize-intersections-an01}, \ref{ma:a-noncharacteristic-transpose-maps-a-pointed-closed-convex-cone-to-a-pointed-closed-cone-with-exact-dual-approach-directions-an01}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+
+\section{Noncharacteristic convex cones}
+\begin{standing}Real analytic F:X subset R\textasciicircum{}n to Y subset R\textasciicircum{}m has no constant-rank hypothesis. The normal condition excludes every nonzero actual analytic-wavefront covector killed by DF-transpose. Cotangent images always omit zero. Pairings are complex linear. Closed convex cones include zero; pointedness excludes nontrivial lines, and positive duals use nonnegative pairing. Hyperfunctions use compact analytic-\allowbreak{}functional representatives modulo boundary carriers, with bounds in every prescribed complex carrier neighborhood. Scalar-function coordinates use the inverse absolute real Jacobian, continued as an analytic germ; contour determinants remain complex and oriented. Initial n,m>=1; the final zero-dimensional cases are explicit. Strong distribution smoothness is uniform on bounded test families, with spatial test order allowed to grow with parameter derivative order. \end{standing}
+\begin{lemma}[A noncharacteristic transpose maps a pointed closed convex cone to a pointed closed cone with exact dual approach directions]\label{ma:a-noncharacteristic-transpose-maps-a-pointed-closed-convex-cone-to-a-pointed-closed-cone-with-exact-dual-approach-directions-an01}
+Let \(A:\mathbb R^n\to\mathbb R^m\) be linear, and let \(C\subset\mathbb R^m\) be closed, convex and pointed. Suppose
+\begin{equation*}
+A^T\eta\ne0\qquad(\eta\in C\setminus\{0\}).
+\tag{G1}
+\end{equation*}
+Then \(A^TC\) is closed, convex and pointed. With \(G=\operatorname{int}C^*\),
+\begin{equation*}
+H:=\operatorname{int}(A^TC)^*
+                      =\{v:Av\in G\}\ne\varnothing.
+\tag{G2}
+\end{equation*}
+If \(C\ne\{0\}\), every compact set of unit directions in \(H\) has a uniform positive margin inside \(G\) after applying \(A\), and its images have a positive lower norm.
+\end{lemma}
+\begin{proof}
+If \(C=\{0\}\), both approach cones are their full spaces and the assertions follow directly. Otherwise compactness gives \(c>0\) with
+\begin{equation*}
+|A^T\eta|\ge c|\eta|\qquad(\eta\in C).
+\tag{G3}
+\end{equation*}
+Thus a convergent sequence of images has bounded lifts in \(C\); a convergent subsequence of lifts proves closedness of the image. Convexity is preserved by a linear map. If \(A^T\eta_1=-A^T\eta_2\), then \(\eta_1+\eta_2\in C\) is in the kernel. It is zero by (G1), and pointedness gives \(\eta_1=\eta_2=0\). The image is pointed.
+
+For any closed pointed cone \(D\), a vector is in \(\operatorname{int}D^*\) exactly when it pairs strictly positively with every nonzero vector of \(D\). In one direction a small ball in the dual excludes a zero pairing. In the other, the minimum on \(D\cap S\) is positive and gives such a ball. Lemma 3 of the preceding lesson proves that the interior is nonempty. Apply this characterization to \(D=C\) and \(D=A^TC\). The pairings are identical:
+\begin{equation*}
+v\cdot A^T\eta=(Av)\cdot\eta.
+\tag{G4}
+\end{equation*}
+This proves (G2). On a compact set of unit vectors in \(H\), the minimum of (G4) over its product with \(C\cap S\) is positive. It provides both a fixed ball about each \(Av\) inside \(G\), and a positive lower bound for \(|Av|\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}substitution-\allowbreak{}for-\allowbreak{}hyperfunctions.\allowbreak{}md:\allowbreak{}31-\allowbreak{}42}
+\unituses{\ref{ma:positive-dual-interiors-of-pointed-closed-cones-are-nonempty-and-their-sums-exactly-dualize-intersections-an01}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}Real analytic F:X subset R\textasciicircum{}n to Y subset R\textasciicircum{}m has no constant-rank hypothesis. The normal condition excludes every nonzero actual analytic-wavefront covector killed by DF-transpose. Cotangent images always omit zero. Pairings are complex linear. Closed convex cones include zero; pointedness excludes nontrivial lines, and positive duals use nonnegative pairing. Hyperfunctions use compact analytic-\allowbreak{}functional representatives modulo boundary carriers, with bounds in every prescribed complex carrier neighborhood. Scalar-function coordinates use the inverse absolute real Jacobian, continued as an analytic germ; contour determinants remain complex and oriented. Initial n,m>=1; the final zero-dimensional cases are explicit. Strong distribution smoothness is uniform on bounded test families, with spatial test order allowed to grow with parameter derivative order. \end{standing}
+\begin{lemma}[Every safe pointed target cone admits a strict pointed enlargement retaining a quantitative transpose-kernel margin]\label{ma:every-safe-pointed-target-cone-admits-a-strict-pointed-enlargement-retaining-a-quantitative-transpose-kernel-margin-an01}
+where \(d_0\) is analytic. Every \(C_j\) still satisfies (G1). Choose \(v_j\in\operatorname{int}(A^TC_j)^*\). Its pairing with \(A^T\eta\), for \(\eta\in C_j\cap S\), has a minimum \(a_j>0\). For \(0<b_j<a_j\) put
+\begin{equation*}
+C'_j=\{\eta:v_j\cdot A^T\eta\ge b_j|\eta|\}.
+\tag{R4}
+\end{equation*}
+This is a closed convex pointed cone, with \(C_j\setminus0\) in its interior. The inequality implies
+\(|A^T\eta|\ge b_j|\eta|/|v_j|\) on \(C'_j\), so it remains noncharacteristic. Replace each \(h_j\) by its restriction to \(G'_j=\operatorname{int}(C'_j)^*\subset G_j\); its boundary does not change.
+\end{lemma}
+\begin{proof}
+where \(d_0\) is analytic. Every \(C_j\) still satisfies (G1). Choose \(v_j\in\operatorname{int}(A^TC_j)^*\). Its pairing with \(A^T\eta\), for \(\eta\in C_j\cap S\), has a minimum \(a_j>0\). For \(0<b_j<a_j\) put
+\begin{equation*}
+C'_j=\{\eta:v_j\cdot A^T\eta\ge b_j|\eta|\}.
+\tag{R4}
+\end{equation*}
+This is a closed convex pointed cone, with \(C_j\setminus0\) in its interior. The inequality implies
+\(|A^T\eta|\ge b_j|\eta|/|v_j|\) on \(C'_j\), so it remains noncharacteristic. Replace each \(h_j\) by its restriction to \(G'_j=\operatorname{int}(C'_j)^*\subset G_j\); its boundary does not change.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}substitution-\allowbreak{}for-\allowbreak{}hyperfunctions.\allowbreak{}md:\allowbreak{}110-\allowbreak{}116}
+\unituses{\ref{ma:a-noncharacteristic-transpose-maps-a-pointed-closed-convex-cone-to-a-pointed-closed-cone-with-exact-dual-approach-directions-an01}, \ref{ma:positive-dual-interiors-of-pointed-closed-cones-are-nonempty-and-their-sums-exactly-dualize-intersections-an01}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+
+\section{Paired stationary parameters}
+\begin{standing}d>=1,m>=0; f is real smooth near(0,0) in R\textasciicircum{}(d+m), f\_xprime(0,0)=0, and A0=f\_\allowbreak{}xxdoubleprime(0,0) is invertible. Shrink to one sufficiently small product neighborhood with a smooth critical branch c(y). All supports and compact bounds are fixed there. \end{standing}
+\begin{lemma}[The positive and negative indices of a real nonsingular symmetric matrix are locally constant]\label{ma:paired-variable-component-10}
+For clarity, the signature does not require an unproved continuity assertion about individual eigenvalues. Diagonalize \(A_0\). Its positive and negative eigenspaces have dimensions \(p,q\), with \(p+q=d\), and its quadratic form has a strict sign bound on each of their unit spheres. A sufficiently small symmetric perturbation preserves these bounds. Its positive index is at least \(p\): otherwise its nonpositive eigenspace would intersect the old \(p\)-dimensional positive subspace nontrivially, contradicting that bound. The negative index is at least \(q\) by the same dimension argument. Since their sum cannot exceed \(d\), both indices stay fixed.
+\end{lemma}
+\begin{proof}
+For clarity, the signature does not require an unproved continuity assertion about individual eigenvalues. Diagonalize \(A_0\). Its positive and negative eigenspaces have dimensions \(p,q\), with \(p+q=d\), and its quadratic form has a strict sign bound on each of their unit spheres. A sufficiently small symmetric perturbation preserves these bounds. Its positive index is at least \(p\): otherwise its nonpositive eigenspace would intersect the old \(p\)-dimensional positive subspace nontrivially, contradicting that bound. The negative index is at least \(q\) by the same dimension argument. Since their sum cannot exceed \(d\), both indices stay fixed.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}paired-\allowbreak{}variables-\allowbreak{}and-\allowbreak{}stationary-\allowbreak{}parameters.\allowbreak{}md:\allowbreak{}61-\allowbreak{}61}
+\unituses{\texttt{OA:\allowbreak{}NCG-\allowbreak{}FOLIATIONS/\allowbreak{}characteristic-\allowbreak{}classes-\allowbreak{}and-\allowbreak{}the-\allowbreak{}weil-\allowbreak{}homomorphism\#\allowbreak{}7}, \ref{ma:finite-rank-nullity-and-quotients}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}n>=1, omega>=1, negative Fourier phase, D=-i partial. The real smooth phase f(x,y) is defined on R\textasciicircum{}(n+m), m>=0; y ranges over a fixed compact set. The amplitude is smooth with support in one fixed compact subset of the full variable space. M\_q sums the suprema of all x,xi derivatives through total order q, without y derivatives. Constants may depend on the fixed support and finitely many phase derivatives, but not on the amplitude or omega. a(y)=f\_\allowbreak{}xprime(0,y), r(x,y)=f(x,y)-\allowbreak{}f(0,y)-\allowbreak{}a(y) dot x, eta=xi-a(y), and P=sum partial\_xj partial\_xij. 0<=t<=1.\end{standing}
+\begin{lemma}[The paired critical Hessian has an explicit inverse and determinant of modulus one]\label{ma:paired-variable-component-15}
+Let \(F(y)=f_{xx}''(0,y)\). At the critical point,
+\begin{equation*}
+H_t=\begin{pmatrix}tF&-I\\-I&0\end{pmatrix},
+ \qquad
+ H_t^{-1}=\begin{pmatrix}0&-I\\-I&-tF\end{pmatrix},
+ \qquad |\det H_t|=1.
+\tag{P12}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The two matrix products are identities. The determinant follows by writing
+\(H_t=\left(\begin{smallmatrix}0&-I\\-I&0\end{smallmatrix}\right)
+\left(\begin{smallmatrix}I&0\\-tF&I\end{smallmatrix}\right)\):
+the second determinant is one and the first has modulus one.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}paired-\allowbreak{}variables-\allowbreak{}and-\allowbreak{}stationary-\allowbreak{}parameters.\allowbreak{}md:\allowbreak{}110-\allowbreak{}116}
+\unituses{\ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
+
 \section{Polynomial division}
 \begin{standing}Use Ff(xi)=integral e\textasciicircum{}(-ix xi)f(x)dx, inverse factor1/(2pi), complex-linear distribution pairings without conjugation, and ordinary derivative partial\_x with its transpose minus sign. Fourier support is whole tempered-\allowbreak{}distribution support. Bounded band inputs use their unique canonical smooth/entire representative; weak-derivative inputs use the unique locally absolutely continuous representative proved in \#19. Essential and pointwise supremum bounds coincide for these continuous representatives. P is a nonzero complex polynomial of finite degree d. Known roots are distinct; the actual source application has d=2N and leading coefficient-1/2.\end{standing}
 \begin{lemma}[finite polynomial division exhausts the degree at distinct prescribed roots]\label{ma:finite-polynomial-division-exhausts-the-degree-at-distinct-prescribed-roots}
@@ -2241,17 +2606,308 @@ follows by telescoping each \(w^k-r^k\). At every other distinct root the extrac
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}cosine-\allowbreak{}crossings-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}gap-\allowbreak{}bounds.\allowbreak{}md:\allowbreak{}61-\allowbreak{}66}\end{unitnotes}
 
 \section{Polynomial foundations}
-\begin{standing}All distributions and pairings are complex linear. Unless another dimension is specified, the domain is the whole real line. E=x partial\_x, a is any complex number, q is a positive integer, Z(a,q)=ker(E-a)\textasciicircum{}q in D-prime(R), and Z(a,0)=\{0\}. Dilation on R\textasciicircum{}n is (D\_\allowbreak{}tu)(phi)=t\textasciicircum{}(-\allowbreak{}n)u(phi(.\allowbreak{}/\allowbreak{}t)) for t>0; t\textasciicircum{}a=exp(a log t) with the real logarithm. Reflection is Ru(phi)=u(phi(-\allowbreak{}.\allowbreak{})); distributional derivatives carry the usual minus sign. U\_b=x-plus\textasciicircum{}b is a meromorphic family with no value assigned at its negative-integer poles; F\_k denotes its constant Laurent coefficient, S\_k the symmetric finite part, and B\_plus/minus the entire boundary-value families. Order at most k uses the same nonnegative integer k on every compact support, with its constant allowed to depend on that support. Exact order is the least such integer. Nonzero is required in every exact-order classification. The polynomial is nonconstant and complex, with all roots counted with multiplicity and a nonzero leading coefficient. Exact OA/shared-home treatment of the factorization refinement remains open.\end{standing}
-\begin{lemma}[every complex polynomial factors into linear factors]\label{ma:every-complex-polynomial-factors-into-linear-factors}
-Every nonconstant complex polynomial factors into linear factors, and coprime polynomial factors have a Bézout identity. Here are the needed proofs.
+\begin{standing}Polynomial coefficients are complex except for the arbitrary-field division theorem. Degree statements exclude the zero polynomial. q is a positive integer. All real bounds use the complete ordered real field. E(t) is the actual absolutely convergent sum of (it)\textasciicircum{}k/k!, with t real. The root proof uses no polynomial factorization or general Cauchy theorem as a prerequisite. Nonzero constants use the empty product.\end{standing}
+\begin{unit}[Scope of the elementary complex-root selection]\label{ma:complex-polynomial-root-selection-scope}
+\par\noindent\textbf{9. Complex roots with all original coefficients retained}\par 
+
+This selection proves the complex-root fact and full factorization, retaining every coefficient, leading factor and translated remainder. The original source's later spectral and Bézout applications are outside this selection.
+
+The scalar entry bases are real completeness, field arithmetic, finite polynomial arithmetic and degree induction, real differentiation and integration on compact intervals, and the finite-dimensional definitions in the supplied finite-algebra foundation. Absolute convergence and the required exponential differentiation are justified directly below. No root theorem, primary decomposition or general Cauchy integral theorem is used to prove its own prerequisite.
+\end{unit}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}polynomial-\allowbreak{}roots-\allowbreak{}U070.\allowbreak{}md:\allowbreak{}13-\allowbreak{}17}\end{unitnotes}
+\begin{standing}Polynomial coefficients are complex except for the arbitrary-field division theorem. Degree statements exclude the zero polynomial. q is a positive integer. All real bounds use the complete ordered real field. E(t) is the actual absolutely convergent sum of (it)\textasciicircum{}k/k!, with t real. The root proof uses no polynomial factorization or general Cauchy theorem as a prerequisite. Nonzero constants use the empty product.\end{standing}
+\begin{lemma}[Polynomial division with unique remainder over an arbitrary field]\label{ma:field-polynomial-division-with-remainder}
+For a field \(F\), every \(f,g\in F[z]\) with \(g\ne0\) has unique \(f=gq+r\), where \(r=0\) or \(\deg r<\deg g\).
 \end{lemma}
 \begin{proof}
-If a nonconstant polynomial \(p\) had no zero, \(1/p\) would be holomorphic everywhere by the scalar quotient rule. Writing \(p(z)=c_mz^m+\sum_{j<m}c_jz^j\) shows
-\(|p(z)|\ge |c_m||z|^m/2\)
-for sufficiently large \(|z|\): divide the finite lower-term sum by \(|z|^m\) and let \(|z|\) increase. On the remaining compact disk, continuity and the absence of zeros give a positive minimum. Thus \(1/p\) is bounded by one fixed constant \(M\) on the whole plane. U013, Corollary 2.2, gives \(|(1/p)'(z)|\le M/R\) on every centered circle of radius \(R\). Letting \(R\) tend to infinity makes this derivative zero. The fundamental theorem along line segments makes \(1/p\) constant, a contradiction. Hence \(p\) has a root \(a\). The finite identity \(z^j-a^j=(z-a)\sum_{l=0}^{j-1}z^{j-1-l}a^l\) divides \(p(z)-p(a)\) by \(z-a\). Repeating on the quotient proves factorization by induction on degree, including multiplicities.
+Let \(e=\deg g\) and let \(b\ne0\) be its leading coefficient. If \(f=0\) or \(\deg f<e\), take \(q=0\) and \(r=f\). Otherwise let \(d=\deg f\), with leading coefficient \(a\ne0\), and subtract \((a/b)z^{d-e}g\) from \(f\). The leading terms cancel, so the difference is zero or has degree strictly below \(d\). Repeating this step terminates because the degree of a nonzero remainder decreases at every step. The sum of the subtracted monomials is \(q\), and the final difference is the required \(r\). This includes a constant divisor and the zero dividend. If \(f=gq+r=gq'+r'\) with both remainders zero or of degree below \(e\), then \(g(q-q')=r'-r\). A nonzero left side has degree at least \(e\), whereas the right side is zero or has degree below \(e\). Therefore \(q=q'\) and \(r=r'\).
 \end{proof}
-\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}euler-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}singularity-\allowbreak{}order.\allowbreak{}md:\allowbreak{}180-\allowbreak{}180}
-\unituses{\texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}cauchy-\allowbreak{}s-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}cycles-\allowbreak{}and-\allowbreak{}its-\allowbreak{}consequences\#\allowbreak{}17}}\end{unitnotes}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}polynomial-\allowbreak{}roots-\allowbreak{}U070.\allowbreak{}md:\allowbreak{}9-\allowbreak{}9}\end{unitnotes}
+\begin{standing}Polynomial coefficients are complex except for the arbitrary-field division theorem. Degree statements exclude the zero polynomial. q is a positive integer. All real bounds use the complete ordered real field. E(t) is the actual absolutely convergent sum of (it)\textasciicircum{}k/k!, with t real. The root proof uses no polynomial factorization or general Cauchy theorem as a prerequisite. Nonzero constants use the empty product.\end{standing}
+\begin{lemma}[The cosine defined by its actual series has a first positive zero below two and sine equals one there]\label{ma:first-cosine-zero-quarter-circle}
+There is a first positive zero \(t_0\) of \(C\), and \(0<t_0<2\). For existence, its actual series gives
+\(C(2)=1-2+2/3+\sum_{k\geq3}(-1)^k2^{2k}/(2k)!\leq-1/3<0\):
+the remaining terms are decreasing in absolute value, and each consecutive negative/positive pair has nonpositive sum. Continuity and the intermediate value property supply a zero in \((0,2)\). The intermediate value property follows directly from real completeness. For a continuous real function \(f\) with \(f(a)>0>f(b)\), let \(c=\sup\{x\in[a,b]:f(x)>0\}\). Positivity near \(a\) and negativity near \(b\) give \(a<c<b\). Points of that set approach \(c\), so continuity gives \(f(c)\geq0\). If \(f(c)>0\), continuity supplies a point of the set strictly to its right, a contradiction. Thus \(f(c)=0\). Reversing the signs covers the other case, and subtracting a requested intermediate value covers arbitrary endpoint values. Since \(C>0\) near zero, the closed nonempty zero set in a compact subinterval has a positive infimum that belongs to it by continuity. This gives \(t_0\); another change of sign before it would have supplied an earlier zero. Therefore \(C>0\) on \([0,t_0)\).
+
+The integral \(S(t)=\int_0^t C(s)\,ds\) is strictly positive for \(0<t\leq t_0\). Formula (CR2) gives \(S(t_0)=1\). Also \(C\) decreases from one to zero there, because \(C'=-S<0\) on the interior. For any unit complex number \(a+ib\) in the first quadrant, the intermediate value property supplies \(t\in[0,t_0]\) with \(C(t)=a\), and positivity plus (CR2) gives \(S(t)=b\). Any unit complex number can be multiplied by one of \(1,-i,-1,i\) to lie in that quadrant. Since \(E(t_0)=i\), (CR1) then shows that it is \(E(t+j t_0)\) for some \(j\in\{0,1,2,3\}\). Thus every prescribed unit number \(d\) is \(E(\theta)\) for a real \(\theta\). For any positive integer \(q\),
+\end{lemma}
+\begin{proof}
+There is a first positive zero \(t_0\) of \(C\), and \(0<t_0<2\). For existence, its actual series gives
+\(C(2)=1-2+2/3+\sum_{k\geq3}(-1)^k2^{2k}/(2k)!\leq-1/3<0\):
+the remaining terms are decreasing in absolute value, and each consecutive negative/positive pair has nonpositive sum. Continuity and the intermediate value property supply a zero in \((0,2)\). The intermediate value property follows directly from real completeness. For a continuous real function \(f\) with \(f(a)>0>f(b)\), let \(c=\sup\{x\in[a,b]:f(x)>0\}\). Positivity near \(a\) and negativity near \(b\) give \(a<c<b\). Points of that set approach \(c\), so continuity gives \(f(c)\geq0\). If \(f(c)>0\), continuity supplies a point of the set strictly to its right, a contradiction. Thus \(f(c)=0\). Reversing the signs covers the other case, and subtracting a requested intermediate value covers arbitrary endpoint values. Since \(C>0\) near zero, the closed nonempty zero set in a compact subinterval has a positive infimum that belongs to it by continuity. This gives \(t_0\); another change of sign before it would have supplied an earlier zero. Therefore \(C>0\) on \([0,t_0)\).
+
+The integral \(S(t)=\int_0^t C(s)\,ds\) is strictly positive for \(0<t\leq t_0\). Formula (CR2) gives \(S(t_0)=1\). Also \(C\) decreases from one to zero there, because \(C'=-S<0\) on the interior. For any unit complex number \(a+ib\) in the first quadrant, the intermediate value property supplies \(t\in[0,t_0]\) with \(C(t)=a\), and positivity plus (CR2) gives \(S(t)=b\). Any unit complex number can be multiplied by one of \(1,-i,-1,i\) to lie in that quadrant. Since \(E(t_0)=i\), (CR1) then shows that it is \(E(t+j t_0)\) for some \(j\in\{0,1,2,3\}\). Thus every prescribed unit number \(d\) is \(E(\theta)\) for a real \(\theta\). For any positive integer \(q\),
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}polynomial-\allowbreak{}roots-\allowbreak{}U070.\allowbreak{}md:\allowbreak{}32-\allowbreak{}36}
+\unituses{\ref{ma:uniform-differentiation-exponential-series}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:real-completeness-and-field-uniqueness}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:rolle-and-mean-value}}\end{unitnotes}
+\begin{standing}Polynomial coefficients are complex except for the arbitrary-field division theorem. Degree statements exclude the zero polynomial. q is a positive integer. All real bounds use the complete ordered real field. E(t) is the actual absolutely convergent sum of (it)\textasciicircum{}k/k!, with t real. The root proof uses no polynomial factorization or general Cauchy theorem as a prerequisite. Nonzero constants use the empty product.\end{standing}
+\begin{lemma}[A positive real number has a unique positive q-th root]\label{ma:positive-real-integer-root}
+For any positive real \(r\), there is a unique positive \(q\)-th root of \(r\). The continuous function \(x\mapsto x^q\) increases strictly on \([0,\infty)\), since for \(y>x\geq0\) its difference is
+\((y-x)\sum_{j=0}^{q-1}y^{q-1-j}x^j>0\).
+It is zero at zero and exceeds \(r\) at \(r+1\). The same intermediate value argument gives existence and the strict inequality gives uniqueness. These are the real roots used in the bounds below.
+\end{lemma}
+\begin{proof}
+For any positive real \(r\), there is a unique positive \(q\)-th root of \(r\). The continuous function \(x\mapsto x^q\) increases strictly on \([0,\infty)\), since for \(y>x\geq0\) its difference is
+\((y-x)\sum_{j=0}^{q-1}y^{q-1-j}x^j>0\).
+It is zero at zero and exceeds \(r\) at \(r+1\). The same intermediate value argument gives existence and the strict inequality gives uniqueness. These are the real roots used in the bounds below.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}polynomial-\allowbreak{}roots-\allowbreak{}U070.\allowbreak{}md:\allowbreak{}42-\allowbreak{}44}
+\unituses{\ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}Polynomial coefficients are complex except for the arbitrary-field division theorem. Degree statements exclude the zero polynomial. q is a positive integer. All real bounds use the complete ordered real field. E(t) is the actual absolutely convergent sum of (it)\textasciicircum{}k/k!, with t real. The root proof uses no polynomial factorization or general Cauchy theorem as a prerequisite. Nonzero constants use the empty product.\end{standing}
+\begin{lemma}[Translation preserves the leading coefficient and gives every coefficient by a finite binomial sum]\label{ma:translated-polynomial-coefficients-exact}
+Suppose \(b_0=p(z_0)\ne0\). The complete finite binomial formula is
+\begin{equation*}
+p(z_0+w)=\sum_{r=0}^N b_r w^r,\qquad
+ b_r=\sum_{k=r}^N a_k\binom{k}{r}z_0^{\,k-r},\qquad b_N=a_N.
+\tag{CR8}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Suppose \(b_0=p(z_0)\ne0\). The complete finite binomial formula is
+\begin{equation*}
+p(z_0+w)=\sum_{r=0}^N b_r w^r,\qquad
+ b_r=\sum_{k=r}^N a_k\binom{k}{r}z_0^{\,k-r},\qquad b_N=a_N.
+\tag{CR8}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}polynomial-\allowbreak{}roots-\allowbreak{}U070.\allowbreak{}md:\allowbreak{}76-\allowbreak{}80}
+\unituses{\ref{ma:complex-field-and-finite-bases}}\end{unitnotes}
+\begin{standing}Polynomial coefficients are complex except for the arbitrary-field division theorem. Degree statements exclude the zero polynomial. q is a positive integer. All real bounds use the complete ordered real field. E(t) is the actual absolutely convergent sum of (it)\textasciicircum{}k/k!, with t real. The root proof uses no polynomial factorization or general Cauchy theorem as a prerequisite. Nonzero constants use the empty product.\end{standing}
+\begin{lemma}[The exact polynomial difference identity proves continuity uniformly on bounded disks]\label{ma:polynomial-finite-difference-continuity}
+Here is the existence argument for the attained minimum. The nonempty set of values on that disk is bounded below by zero; real completeness defines its infimum \(b\). Choose original points \(z_j\) in the disk with \(|p(z_j)|<b+1/j\). A bounded sequence in a closed complex square has a convergent subsequence: repeatedly divide the square into four closed subsquares, retain one with infinitely many original points, and choose increasing original indices in the nested squares. Their diameters tend to zero, so completeness in each real coordinate gives a common limit. The disk is closed, hence its subsequence limit \(z_0\) belongs to it. Polynomial continuity follows directly from the full identity
+\begin{equation*}
+p(z)-p(w)=(z-w)\sum_{k=1}^N a_k
+                    \sum_{j=0}^{k-1}z^{k-1-j}w^j .
+\tag{CR7}
+\end{equation*}
+On any fixed disk its finite sum is bounded; thus the difference tends to zero with \(z-w\). Consequently \(|p(z_0)|=b\). By the strict outside bound and the available value \(|p(0)|=|a_0|\), this is a global minimum.
+\end{lemma}
+\begin{proof}
+Here is the existence argument for the attained minimum. The nonempty set of values on that disk is bounded below by zero; real completeness defines its infimum \(b\). Choose original points \(z_j\) in the disk with \(|p(z_j)|<b+1/j\). A bounded sequence in a closed complex square has a convergent subsequence: repeatedly divide the square into four closed subsquares, retain one with infinitely many original points, and choose increasing original indices in the nested squares. Their diameters tend to zero, so completeness in each real coordinate gives a common limit. The disk is closed, hence its subsequence limit \(z_0\) belongs to it. Polynomial continuity follows directly from the full identity
+\begin{equation*}
+p(z)-p(w)=(z-w)\sum_{k=1}^N a_k
+                    \sum_{j=0}^{k-1}z^{k-1-j}w^j .
+\tag{CR7}
+\end{equation*}
+On any fixed disk its finite sum is bounded; thus the difference tends to zero with \(z-w\). Consequently \(|p(z_0)|=b\). By the strict outside bound and the available value \(|p(0)|=|a_0|\), this is a global minimum.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}polynomial-\allowbreak{}roots-\allowbreak{}U070.\allowbreak{}md:\allowbreak{}67-\allowbreak{}72}\end{unitnotes}
+\begin{standing}All distributions and pairings are complex bilinear, without conjugation. D\_j=-i partial\_j; Fourier phase is exp(-ix dot xi), inverse normalization(2pi)\textasciicircum{}(-\allowbreak{}n), and F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection. E-prime denotes compact distributions, S and S-prime use the increasing Schwartz seminorms P\_N from28–35, and D-prime is the unrestricted distribution space. Compact-factor classification and finite-zero factorization are on R; coordinate, homogeneity and moment theorems allow any n>=1. Trivial factors are all nonzero scalar shifted masses, which are the convolution units. Homogeneous P may have complex coefficients, repeated factors, be zero, or be a nonzero constant where explicitly included; conditional compact uniqueness and hull preservation require only P nonzero, not homogeneous. N\_P is the global smooth nullspace. A radial exponential bound has A>=0 and a nonnegative integer polynomial order N. Homogeneous distribution degree a is complex, dilation t is positive real, and t\textasciicircum{}a=exp(a log t). Punctured homogeneity permits arbitrary point-supported terms; global homogeneity is separately required for the degree flip. In finite-data approximation J is continuous complex linear with finite-dimensional target, and prescribed data are Jv of the actual null solution.\end{standing}
+\begin{lemma}[The complex multivariate polynomial ring has no zero divisors]\label{ma:complex-multivariate-polynomials-integral-domain}
+The quotient polynomial is unique because the complex polynomial ring has no zero divisors: the product of the leading monomials in any fixed lexicographic order has a nonzero coefficient. The scalar factors in (2.9)--(2.11) are never suppressed.
+\end{lemma}
+\begin{proof}
+The quotient polynomial is unique because the complex polynomial ring has no zero divisors: the product of the leading monomials in any fixed lexicographic order has a nonzero coefficient. The scalar factors in (2.9)--(2.11) are never suppressed.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}factors-\allowbreak{}and-\allowbreak{}homogeneous-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}384-\allowbreak{}384}\end{unitnotes}
+\begin{standing}Polynomial coefficients are complex except for the arbitrary-field division theorem. Degree statements exclude the zero polynomial. q is a positive integer. All real bounds use the complete ordered real field. E(t) is the actual absolutely convergent sum of (it)\textasciicircum{}k/k!, with t real. The root proof uses no polynomial factorization or general Cauchy theorem as a prerequisite. Nonzero constants use the empty product.\end{standing}
+\begin{lemma}[The explicit polynomial radius gives a leading-term lower bound and a strict outside modulus bound]\label{ma:explicit-polynomial-leading-term-coercivity}
+Its actual leading coefficient remains \(a_N\). For \(r=|z|\geq1\), the full reverse triangle inequality gives
+\begin{equation*}
+|p(z)|\geq |a_N|r^N-\sum_{k=0}^{N-1}|a_k|r^k
+            \geq r^{N-1}(|a_N|r-A_0).
+\tag{CR5}
+\end{equation*}
+Choose
+\begin{equation*}
+R=1+\frac{2A_0}{|a_N|}
+              +\left(\frac{2(|a_0|+1)}{|a_N|}\right)^{1/N}.
+\tag{CR6}
+\end{equation*}
+For \(r\geq R\), (CR5) is at least \(|a_N|r^N/2\) and exceeds \(|a_0|+1\). Thus the global infimum is attained inside the original disk \(|z|\leq R\).
+\end{lemma}
+\begin{proof}
+Its actual leading coefficient remains \(a_N\). For \(r=|z|\geq1\), the full reverse triangle inequality gives
+\begin{equation*}
+|p(z)|\geq |a_N|r^N-\sum_{k=0}^{N-1}|a_k|r^k
+            \geq r^{N-1}(|a_N|r-A_0).
+\tag{CR5}
+\end{equation*}
+Choose
+\begin{equation*}
+R=1+\frac{2A_0}{|a_N|}
+              +\left(\frac{2(|a_0|+1)}{|a_N|}\right)^{1/N}.
+\tag{CR6}
+\end{equation*}
+For \(r\geq R\), (CR5) is at least \(|a_N|r^N/2\) and exceeds \(|a_0|+1\). Thus the global infimum is attained inside the original disk \(|z|\leq R\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}polynomial-\allowbreak{}roots-\allowbreak{}U070.\allowbreak{}md:\allowbreak{}54-\allowbreak{}65}
+\unituses{\ref{ma:positive-real-integer-root}}\end{unitnotes}
+\begin{standing}Polynomial coefficients are complex except for the arbitrary-field division theorem. Degree statements exclude the zero polynomial. q is a positive integer. All real bounds use the complete ordered real field. E(t) is the actual absolutely convergent sum of (it)\textasciicircum{}k/k!, with t real. The root proof uses no polynomial factorization or general Cauchy theorem as a prerequisite. Nonzero constants use the empty product.\end{standing}
+\begin{lemma}[Root multiplicity equals the first nonzero Taylor order and the largest divisible linear power]\label{ma:polynomial-root-intrinsic-multiplicity}
+Here \(Z(p)\) is the finite set of distinct roots of the original polynomial, and \(m_\lambda\) counts its occurrences in the list, including repetitions. These multiplicities are intrinsic: in (CR8) centered at a root, the least index \(r\) with nonzero coefficient is exactly the largest power of \(z-\lambda\) dividing \(p\), since division at that power leaves a quotient with nonzero value at the root. The derivative identity \(p^{(r)}(\lambda)=r!b_r\), obtained by differentiating every finite term, gives the same characterization with its full factorial. Thus distinct factorizations have the same root set and multiplicities. A nonzero constant has no roots and is its original leading constant times the empty product. The zero polynomial has every complex number as a root and no finite multiplicity at any point; it is excluded from the degree-\(N\), \(a_N\ne0\) theorem. \(\square\)
+\end{lemma}
+\begin{proof}
+Here \(Z(p)\) is the finite set of distinct roots of the original polynomial, and \(m_\lambda\) counts its occurrences in the list, including repetitions. These multiplicities are intrinsic: in (CR8) centered at a root, the least index \(r\) with nonzero coefficient is exactly the largest power of \(z-\lambda\) dividing \(p\), since division at that power leaves a quotient with nonzero value at the root. The derivative identity \(p^{(r)}(\lambda)=r!b_r\), obtained by differentiating every finite term, gives the same characterization with its full factorial. Thus distinct factorizations have the same root set and multiplicities. A nonzero constant has no roots and is its original leading constant times the empty product. The zero polynomial has every complex number as a root and no finite multiplicity at any point; it is excluded from the degree-\(N\), \(a_N\ne0\) theorem. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}polynomial-\allowbreak{}roots-\allowbreak{}U070.\allowbreak{}md:\allowbreak{}114-\allowbreak{}114}
+\unituses{\ref{ma:translated-polynomial-coefficients-exact}, \ref{ma:field-polynomial-division-with-remainder}}\end{unitnotes}
+\begin{standing}Polynomial coefficients are complex except for the arbitrary-field division theorem. Degree statements exclude the zero polynomial. q is a positive integer. All real bounds use the complete ordered real field. E(t) is the actual absolutely convergent sum of (it)\textasciicircum{}k/k!, with t real. The root proof uses no polynomial factorization or general Cauchy theorem as a prerequisite. Nonzero constants use the empty product.\end{standing}
+\begin{lemma}[Division by z minus alpha has the exact finite quotient and remainder p(alpha)]\label{ma:exact-linear-polynomial-division-identity}
+For an arbitrary \(\alpha\in\mathbb C\), the full division identity is
+\begin{equation*}
+p(z)=p(\alpha)+(z-\alpha)q_\alpha(z),\qquad
+ q_\alpha(z)=\sum_{k=1}^N a_k
+                    \sum_{j=0}^{k-1}z^{k-1-j}\alpha^j .
+\tag{CR11}
+\end{equation*}
+It follows from (CR7) with \(w=\alpha\). When \(p(\alpha)=0\), the quotient has degree \(N-1\) and exactly the same leading coefficient \(a_N\); its original finite coefficient sums are shown in (CR11). Applying the proved root theorem to each successive nonconstant quotient, and retaining every zero remainder, yields
+\end{lemma}
+\begin{proof}
+For an arbitrary \(\alpha\in\mathbb C\), the full division identity is
+\begin{equation*}
+p(z)=p(\alpha)+(z-\alpha)q_\alpha(z),\qquad
+ q_\alpha(z)=\sum_{k=1}^N a_k
+                    \sum_{j=0}^{k-1}z^{k-1-j}\alpha^j .
+\tag{CR11}
+\end{equation*}
+It follows from (CR7) with \(w=\alpha\). When \(p(\alpha)=0\), the quotient has degree \(N-1\) and exactly the same leading coefficient \(a_N\); its original finite coefficient sums are shown in (CR11). Applying the proved root theorem to each successive nonconstant quotient, and retaining every zero remainder, yields
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}polynomial-\allowbreak{}roots-\allowbreak{}U070.\allowbreak{}md:\allowbreak{}102-\allowbreak{}108}
+\unituses{\ref{ma:polynomial-finite-difference-continuity}}\end{unitnotes}
+\begin{standing}Polynomial coefficients are complex except for the arbitrary-field division theorem. Degree statements exclude the zero polynomial. q is a positive integer. All real bounds use the complete ordered real field. E(t) is the actual absolutely convergent sum of (it)\textasciicircum{}k/k!, with t real. The root proof uses no polynomial factorization or general Cauchy theorem as a prerequisite. Nonzero constants use the empty product.\end{standing}
+\begin{lemma}[The actual complex exponential reaches every unit complex number]\label{ma:exponential-parametrizes-unit-circle}
+The integral \(S(t)=\int_0^t C(s)\,ds\) is strictly positive for \(0<t\leq t_0\). Formula (CR2) gives \(S(t_0)=1\). Also \(C\) decreases from one to zero there, because \(C'=-S<0\) on the interior. For any unit complex number \(a+ib\) in the first quadrant, the intermediate value property supplies \(t\in[0,t_0]\) with \(C(t)=a\), and positivity plus (CR2) gives \(S(t)=b\). Any unit complex number can be multiplied by one of \(1,-i,-1,i\) to lie in that quadrant. Since \(E(t_0)=i\), (CR1) then shows that it is \(E(t+j t_0)\) for some \(j\in\{0,1,2,3\}\). Thus every prescribed unit number \(d\) is \(E(\theta)\) for a real \(\theta\). For any positive integer \(q\),
+\end{lemma}
+\begin{proof}
+The integral \(S(t)=\int_0^t C(s)\,ds\) is strictly positive for \(0<t\leq t_0\). Formula (CR2) gives \(S(t_0)=1\). Also \(C\) decreases from one to zero there, because \(C'=-S<0\) on the interior. For any unit complex number \(a+ib\) in the first quadrant, the intermediate value property supplies \(t\in[0,t_0]\) with \(C(t)=a\), and positivity plus (CR2) gives \(S(t)=b\). Any unit complex number can be multiplied by one of \(1,-i,-1,i\) to lie in that quadrant. Since \(E(t_0)=i\), (CR1) then shows that it is \(E(t+j t_0)\) for some \(j\in\{0,1,2,3\}\). Thus every prescribed unit number \(d\) is \(E(\theta)\) for a real \(\theta\). For any positive integer \(q\),
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}polynomial-\allowbreak{}roots-\allowbreak{}U070.\allowbreak{}md:\allowbreak{}36-\allowbreak{}36}
+\unituses{\ref{ma:uniform-differentiation-exponential-series}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:first-cosine-zero-quarter-circle}}\end{unitnotes}
+\begin{standing}Polynomial coefficients are complex except for the arbitrary-field division theorem. Degree statements exclude the zero polynomial. q is a positive integer. All real bounds use the complete ordered real field. E(t) is the actual absolutely convergent sum of (it)\textasciicircum{}k/k!, with t real. The root proof uses no polynomial factorization or general Cauchy theorem as a prerequisite. Nonzero constants use the empty product.\end{standing}
+\begin{lemma}[Every unit complex number has a unit q-th root for every positive integer q]\label{ma:prescribed-unit-complex-integer-root}
+The integral \(S(t)=\int_0^t C(s)\,ds\) is strictly positive for \(0<t\leq t_0\). Formula (CR2) gives \(S(t_0)=1\). Also \(C\) decreases from one to zero there, because \(C'=-S<0\) on the interior. For any unit complex number \(a+ib\) in the first quadrant, the intermediate value property supplies \(t\in[0,t_0]\) with \(C(t)=a\), and positivity plus (CR2) gives \(S(t)=b\). Any unit complex number can be multiplied by one of \(1,-i,-1,i\) to lie in that quadrant. Since \(E(t_0)=i\), (CR1) then shows that it is \(E(t+j t_0)\) for some \(j\in\{0,1,2,3\}\). Thus every prescribed unit number \(d\) is \(E(\theta)\) for a real \(\theta\). For any positive integer \(q\),
+\begin{equation*}
+c=E(\theta/q),\qquad |c|=1,\qquad c^q=d.
+\tag{CR3}
+\end{equation*}
+This proves the needed direction without assuming a root theorem for an arbitrary complex polynomial. The parameter \(t_0\) serves only this proof; no original circle, contour or Fourier constant is being changed.
+\end{lemma}
+\begin{proof}
+Define \(E(t)=\sum_{k=0}^{\infty}(it)^k/k!\) for real \(t\). On \(|t|\leq T\) the absolute series and its first derivative are uniformly convergent: once \(k+1>2T\), the ratio of successive absolute majorants is less than \(1/2\); finitely many earlier terms and the resulting geometric tail are included. To justify the derivative rule directly, finite partial sums obey their integral derivative formula. Uniform limits of the functions and derivatives let that formula pass to the limit on every compact interval, proving \(E'=iE\). Absolute convergence, finite binomial expansion and regrouping of the double series give
+\begin{equation*}
+E(s)E(t)=\sum_{m\geq0}i^m
+       \sum_{k=0}^m\frac{s^kt^{m-k}}{k!(m-k)!}
+       =\sum_{m\geq0}\frac{i^m(s+t)^m}{m!}=E(s+t).
+\tag{CR1}
+\end{equation*}
+Conjugation of the actual series gives \(\overline{E(t)}=E(-t)\); hence \(E(t)\overline{E(t)}=E(0)=1\). Put \(C(t)=\operatorname{Re}E(t)\), \(S(t)=\operatorname{Im}E(t)\). Thus
+\begin{equation*}
+C'=-S,\quad S'=C,\quad C(0)=1,\quad S(0)=0,\quad
+                         C(t)^2+S(t)^2=1.
+\tag{CR2}
+\end{equation*}
+There is a first positive zero \(t_0\) of \(C\), and \(0<t_0<2\). For existence, its actual series gives
+\(C(2)=1-2+2/3+\sum_{k\geq3}(-1)^k2^{2k}/(2k)!\leq-1/3<0\):
+the remaining terms are decreasing in absolute value, and each consecutive negative/positive pair has nonpositive sum. Continuity and the intermediate value property supply a zero in \((0,2)\). The intermediate value property follows directly from real completeness. For a continuous real function \(f\) with \(f(a)>0>f(b)\), let \(c=\sup\{x\in[a,b]:f(x)>0\}\). Positivity near \(a\) and negativity near \(b\) give \(a<c<b\). Points of that set approach \(c\), so continuity gives \(f(c)\geq0\). If \(f(c)>0\), continuity supplies a point of the set strictly to its right, a contradiction. Thus \(f(c)=0\). Reversing the signs covers the other case, and subtracting a requested intermediate value covers arbitrary endpoint values. Since \(C>0\) near zero, the closed nonempty zero set in a compact subinterval has a positive infimum that belongs to it by continuity. This gives \(t_0\); another change of sign before it would have supplied an earlier zero. Therefore \(C>0\) on \([0,t_0)\).
+
+The integral \(S(t)=\int_0^t C(s)\,ds\) is strictly positive for \(0<t\leq t_0\). Formula (CR2) gives \(S(t_0)=1\). Also \(C\) decreases from one to zero there, because \(C'=-S<0\) on the interior. For any unit complex number \(a+ib\) in the first quadrant, the intermediate value property supplies \(t\in[0,t_0]\) with \(C(t)=a\), and positivity plus (CR2) gives \(S(t)=b\). Any unit complex number can be multiplied by one of \(1,-i,-1,i\) to lie in that quadrant. Since \(E(t_0)=i\), (CR1) then shows that it is \(E(t+j t_0)\) for some \(j\in\{0,1,2,3\}\). Thus every prescribed unit number \(d\) is \(E(\theta)\) for a real \(\theta\). For any positive integer \(q\),
+\begin{equation*}
+c=E(\theta/q),\qquad |c|=1,\qquad c^q=d.
+\tag{CR3}
+\end{equation*}
+This proves the needed direction without assuming a root theorem for an arbitrary complex polynomial. The parameter \(t_0\) serves only this proof; no original circle, contour or Fourier constant is being changed.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}polynomial-\allowbreak{}roots-\allowbreak{}U070.\allowbreak{}md:\allowbreak{}36-\allowbreak{}40}
+\unituses{\ref{ma:uniform-differentiation-exponential-series}, \ref{ma:first-cosine-zero-quarter-circle}, \ref{ma:exponential-parametrizes-unit-circle}}\end{unitnotes}
+\begin{standing}Polynomial coefficients are complex except for the arbitrary-field division theorem. Degree statements exclude the zero polynomial. q is a positive integer. All real bounds use the complete ordered real field. E(t) is the actual absolutely convergent sum of (it)\textasciicircum{}k/k!, with t real. The root proof uses no polynomial factorization or general Cauchy theorem as a prerequisite. Nonzero constants use the empty product.\end{standing}
+\begin{lemma}[The modulus of a nonconstant complex polynomial attains its global minimum]\label{ma:complex-polynomial-attains-modulus-minimum}
+Let the original nonconstant polynomial be
+\begin{equation*}
+p(z)=\sum_{k=0}^N a_k z^k,\qquad
+              N\geq1,\quad a_N\ne0,\quad
+       A_0=\sum_{k=0}^{N-1}|a_k| .
+\tag{CR4}
+\end{equation*}
+Its actual leading coefficient remains \(a_N\). For \(r=|z|\geq1\), the full reverse triangle inequality gives
+\begin{equation*}
+|p(z)|\geq |a_N|r^N-\sum_{k=0}^{N-1}|a_k|r^k
+            \geq r^{N-1}(|a_N|r-A_0).
+\tag{CR5}
+\end{equation*}
+Choose
+\begin{equation*}
+R=1+\frac{2A_0}{|a_N|}
+              +\left(\frac{2(|a_0|+1)}{|a_N|}\right)^{1/N}.
+\tag{CR6}
+\end{equation*}
+For \(r\geq R\), (CR5) is at least \(|a_N|r^N/2\) and exceeds \(|a_0|+1\). Thus the global infimum is attained inside the original disk \(|z|\leq R\).
+\end{lemma}
+\begin{proof}
+Its actual leading coefficient remains \(a_N\). For \(r=|z|\geq1\), the full reverse triangle inequality gives
+\begin{equation*}
+|p(z)|\geq |a_N|r^N-\sum_{k=0}^{N-1}|a_k|r^k
+            \geq r^{N-1}(|a_N|r-A_0).
+\tag{CR5}
+\end{equation*}
+Choose
+\begin{equation*}
+R=1+\frac{2A_0}{|a_N|}
+              +\left(\frac{2(|a_0|+1)}{|a_N|}\right)^{1/N}.
+\tag{CR6}
+\end{equation*}
+For \(r\geq R\), (CR5) is at least \(|a_N|r^N/2\) and exceeds \(|a_0|+1\). Thus the global infimum is attained inside the original disk \(|z|\leq R\).
+
+Here is the existence argument for the attained minimum. The nonempty set of values on that disk is bounded below by zero; real completeness defines its infimum \(b\). Choose original points \(z_j\) in the disk with \(|p(z_j)|<b+1/j\). A bounded sequence in a closed complex square has a convergent subsequence: repeatedly divide the square into four closed subsquares, retain one with infinitely many original points, and choose increasing original indices in the nested squares. Their diameters tend to zero, so completeness in each real coordinate gives a common limit. The disk is closed, hence its subsequence limit \(z_0\) belongs to it. Polynomial continuity follows directly from the full identity
+\begin{equation*}
+p(z)-p(w)=(z-w)\sum_{k=1}^N a_k
+                    \sum_{j=0}^{k-1}z^{k-1-j}w^j .
+\tag{CR7}
+\end{equation*}
+On any fixed disk its finite sum is bounded; thus the difference tends to zero with \(z-w\). Consequently \(|p(z_0)|=b\). By the strict outside bound and the available value \(|p(0)|=|a_0|\), this is a global minimum.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}polynomial-\allowbreak{}roots-\allowbreak{}U070.\allowbreak{}md:\allowbreak{}48-\allowbreak{}65}
+\unituses{\ref{ma:positive-real-integer-root}, \ref{ma:explicit-polynomial-leading-term-coercivity}, \ref{ma:euclidean-bounded-subsequence}, \ref{ma:polynomial-finite-difference-continuity}, \ref{ma:real-completeness-and-field-uniqueness}}\end{unitnotes}
+\begin{standing}Polynomial coefficients are complex except for the arbitrary-field division theorem. Degree statements exclude the zero polynomial. q is a positive integer. All real bounds use the complete ordered real field. E(t) is the actual absolutely convergent sum of (it)\textasciicircum{}k/k!, with t real. The root proof uses no polynomial factorization or general Cauchy theorem as a prerequisite. Nonzero constants use the empty product.\end{standing}
+\begin{theorem}[Full complex factorization retains the leading coefficient and intrinsic multiplicities]\label{ma:full-complex-factorization-leading-coefficient}
+It follows from (CR7) with \(w=\alpha\). When \(p(\alpha)=0\), the quotient has degree \(N-1\) and exactly the same leading coefficient \(a_N\); its original finite coefficient sums are shown in (CR11). Applying the proved root theorem to each successive nonconstant quotient, and retaining every zero remainder, yields
+\begin{equation*}
+p(z)=a_N\prod_{\ell=1}^N(z-\alpha_\ell)
+      =a_N\prod_{\lambda\in Z(p)}(z-\lambda)^{m_\lambda},
+ \qquad \sum_{\lambda\in Z(p)}m_\lambda=N .
+\tag{CR12}
+\end{equation*}
+Here \(Z(p)\) is the finite set of distinct roots of the original polynomial, and \(m_\lambda\) counts its occurrences in the list, including repetitions. These multiplicities are intrinsic: in (CR8) centered at a root, the least index \(r\) with nonzero coefficient is exactly the largest power of \(z-\lambda\) dividing \(p\), since division at that power leaves a quotient with nonzero value at the root. The derivative identity \(p^{(r)}(\lambda)=r!b_r\), obtained by differentiating every finite term, gives the same characterization with its full factorial. Thus distinct factorizations have the same root set and multiplicities. A nonzero constant has no roots and is its original leading constant times the empty product. The zero polynomial has every complex number as a root and no finite multiplicity at any point; it is excluded from the degree-\(N\), \(a_N\ne0\) theorem. \(\square\)
+\end{theorem}
+\begin{proof}
+For an arbitrary \(\alpha\in\mathbb C\), the full division identity is
+\begin{equation*}
+p(z)=p(\alpha)+(z-\alpha)q_\alpha(z),\qquad
+ q_\alpha(z)=\sum_{k=1}^N a_k
+                    \sum_{j=0}^{k-1}z^{k-1-j}\alpha^j .
+\tag{CR11}
+\end{equation*}
+It follows from (CR7) with \(w=\alpha\). When \(p(\alpha)=0\), the quotient has degree \(N-1\) and exactly the same leading coefficient \(a_N\); its original finite coefficient sums are shown in (CR11). Applying the proved root theorem to each successive nonconstant quotient, and retaining every zero remainder, yields
+\begin{equation*}
+p(z)=a_N\prod_{\ell=1}^N(z-\alpha_\ell)
+      =a_N\prod_{\lambda\in Z(p)}(z-\lambda)^{m_\lambda},
+ \qquad \sum_{\lambda\in Z(p)}m_\lambda=N .
+\tag{CR12}
+\end{equation*}
+Here \(Z(p)\) is the finite set of distinct roots of the original polynomial, and \(m_\lambda\) counts its occurrences in the list, including repetitions. These multiplicities are intrinsic: in (CR8) centered at a root, the least index \(r\) with nonzero coefficient is exactly the largest power of \(z-\lambda\) dividing \(p\), since division at that power leaves a quotient with nonzero value at the root. The derivative identity \(p^{(r)}(\lambda)=r!b_r\), obtained by differentiating every finite term, gives the same characterization with its full factorial. Thus distinct factorizations have the same root set and multiplicities. A nonzero constant has no roots and is its original leading constant times the empty product. The zero polynomial has every complex number as a root and no finite multiplicity at any point; it is excluded from the degree-\(N\), \(a_N\ne0\) theorem. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}polynomial-\allowbreak{}roots-\allowbreak{}U070.\allowbreak{}md:\allowbreak{}108-\allowbreak{}114}
+\unituses{\texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}cauchy-\allowbreak{}s-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}cycles-\allowbreak{}and-\allowbreak{}its-\allowbreak{}consequences\#\allowbreak{}17}, \ref{ma:exact-linear-polynomial-division-identity}, \ref{ma:polynomial-root-intrinsic-multiplicity}}
+\unitalso{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}euler-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}singularity-\allowbreak{}order.\allowbreak{}md:\allowbreak{}180-\allowbreak{}180; AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}factors-\allowbreak{}and-\allowbreak{}homogeneous-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}13-\allowbreak{}13}\end{unitnotes}
+\begin{standing}All distributions and pairings are complex bilinear, without conjugation. D\_j=-i partial\_j; Fourier phase is exp(-ix dot xi), inverse normalization(2pi)\textasciicircum{}(-\allowbreak{}n), and F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection. E-prime denotes compact distributions, S and S-prime use the increasing Schwartz seminorms P\_N from28–35, and D-prime is the unrestricted distribution space. Compact-factor classification and finite-zero factorization are on R; coordinate, homogeneity and moment theorems allow any n>=1. Trivial factors are all nonzero scalar shifted masses, which are the convolution units. Homogeneous P may have complex coefficients, repeated factors, be zero, or be a nonzero constant where explicitly included; conditional compact uniqueness and hull preservation require only P nonzero, not homogeneous. N\_P is the global smooth nullspace. A radial exponential bound has A>=0 and a nonnegative integer polynomial order N. Homogeneous distribution degree a is complex, dilation t is positive real, and t\textasciicircum{}a=exp(a log t). Punctured homogeneity permits arbitrary point-supported terms; global homogeneity is separately required for the degree flip. In finite-data approximation J is continuous complex linear with finite-dimensional target, and prescribed data are Jv of the actual null solution.\end{standing}
+\begin{lemma}[Exact linear division and the first nonzero Taylor order give full factorization multiplicities]\label{ma:compact-factor-linear-division-and-multiplicity}
+The finite telescoping identity
+\[
+ p(z)-p(r)=(z-r)\sum_{k=1}^d a_k
+                         \sum_{j=0}^{k-1}z^{k-1-j}r^j
+\]
+divides out that root and leaves a degree-\(d-1\) polynomial with leading coefficient \(a_d\). Induction completes the factorization. At any root, the number of its occurrences in the product is exactly the first nonzero Taylor order, because all other factors are nonzero there. This proves the multiplicity statement and also the bound of \(d\) on the number of distinct roots. \(\square\)
+\end{lemma}
+\begin{proof}
+The finite telescoping identity
+\[
+ p(z)-p(r)=(z-r)\sum_{k=1}^d a_k
+                         \sum_{j=0}^{k-1}z^{k-1-j}r^j
+\]
+divides out that root and leaves a degree-\(d-1\) polynomial with leading coefficient \(a_d\). Induction completes the factorization. At any root, the number of its occurrences in the product is exactly the first nonzero Taylor order, because all other factors are nonzero there. This proves the multiplicity statement and also the bound of \(d\) on the number of distinct roots. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}factors-\allowbreak{}and-\allowbreak{}homogeneous-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}19-\allowbreak{}24}
+\unituses{\ref{ma:exact-linear-polynomial-division-identity}, \ref{ma:polynomial-root-intrinsic-multiplicity}}\end{unitnotes}
 \begin{standing}All distributions and pairings are complex linear. Unless another dimension is specified, the domain is the whole real line. E=x partial\_x, a is any complex number, q is a positive integer, Z(a,q)=ker(E-a)\textasciicircum{}q in D-prime(R), and Z(a,0)=\{0\}. Dilation on R\textasciicircum{}n is (D\_\allowbreak{}tu)(phi)=t\textasciicircum{}(-\allowbreak{}n)u(phi(.\allowbreak{}/\allowbreak{}t)) for t>0; t\textasciicircum{}a=exp(a log t) with the real logarithm. Reflection is Ru(phi)=u(phi(-\allowbreak{}.\allowbreak{})); distributional derivatives carry the usual minus sign. U\_b=x-plus\textasciicircum{}b is a meromorphic family with no value assigned at its negative-integer poles; F\_k denotes its constant Laurent coefficient, S\_k the symmetric finite part, and B\_plus/minus the entire boundary-value families. Order at most k uses the same nonnegative integer k on every compact support, with its constant allowed to depend on that support. Exact order is the least such integer. Nonzero is required in every exact-order classification. Polynomial coefficients are complex. The finite list for the gcd/Bezout assertion is nonempty and has at least one nonzero member; the theorem application uses nonzero Q\_nu. Exact OA/\allowbreak{}shared-\allowbreak{}foundation home remains open.\end{standing}
 \begin{lemma}[polynomial euclidean algorithm and finite bezout identities]\label{ma:polynomial-euclidean-algorithm-and-finite-bezout-identities}
 Every nonconstant complex polynomial factors into linear factors, and coprime polynomial factors have a Bézout identity. Here are the needed proofs.
@@ -2260,7 +2916,7 @@ Every nonconstant complex polynomial factors into linear factors, and coprime po
 Polynomial division is obtained by subtracting the leading monomial multiple of the divisor; each subtraction lowers the remainder degree and the process terminates. Repeated division, exchanging divisor and nonzero remainder, strictly lowers the latter's degree. The last nonzero remainder \(d\) divides both original polynomials by back-substitution through the divisions; every common divisor divides each remainder and hence \(d\). Back-substitution also expresses \(d\) as a polynomial combination of the originals. Iterating this procedure gives the same statement for any finite list. If the list has no common nonconstant divisor, rescale the final constant to one to obtain its Bézout identity. By factorization, having no common root implies precisely this condition.
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}euler-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}singularity-\allowbreak{}order.\allowbreak{}md:\allowbreak{}180-\allowbreak{}180}
-\unituses{\ref{ma:every-complex-polynomial-factors-into-linear-factors}}\end{unitnotes}
+\unituses{\ref{ma:full-complex-factorization-leading-coefficient}}\end{unitnotes}
 
 \section{Polynomial growth}
 \begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. P is a polynomial in real variables with real or complex coefficients and 1<=q<infinity; the source proof in fact works for every q>0.\end{standing}
@@ -2285,6 +2941,41 @@ For \(d\ge1\), along a ray where \(H_d\ne0\) the difference from \(P(0)\) grows 
 \unituses{\ref{ma:no-nonzero-polynomial-belongs-to-a-finite-global-lq-space-an01}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
 
 \section{Polynomial interpolation}
+\begin{standing}Variables t in Rm and x in Rn are real; all functions, coefficients and ideals are complex smooth germs on actual supplied domains. m>=1 and n>=0. The marked point is0, f\_j(0)=0, and the complex t-Jacobian is invertible when the division and graph theorems require it. T is a smooth complex graph with T(0)=0 and Y=Im T. Common neighborhoods apply to dividends on a prescribed common larger domain; unrelated germs first use their own domain intersections. Constants can depend on the function, derivative order and power; no uniformity over all smooth functions or all ideal powers is claimed. Every-power inequalities hold on one fixed neighborhood. D denotes all real derivatives. No analytic continuation or smoothness of the real zero set is assumed.\end{standing}
+\begin{lemma}[A fixed tensor Lagrange grid bounds every derivative of a bounded-degree polynomial]\label{ma:finite-tensor-lagrange-coefficient-bound}
+Choose \(l\) distinct fixed nodes in each coordinate in \([-1/(2\sqrt d),1/(2\sqrt d)]\). Their tensor grid lies in the unit ball. Tensor Lagrange interpolation recovers every polynomial of degree at most \(l-1\) in each coordinate, hence recovers \(P\). Its finite, fixed basis polynomials show that any derivative of \(P\) at zero is bounded by a constant times the largest of its grid values. For completeness, for distinct scalar nodes \(a_1,\ldots,a_l\) define
+
+\[
+ L_j(u)=\prod_{v\ne j}\frac{u-a_v}{a_j-a_v}.
+\]
+
+The denominators are nonzero, and \(L_j(a_v)\) equals one for \(j=v\) and zero otherwise. The difference between a polynomial \(p\) of degree below \(l\) and \(\sum_jp(a_j)L_j\) has degree below \(l\) and vanishes at all \(l\) nodes. Repeated scalar factorization makes that difference divisible by \(\prod_j(u-a_j)\), so it is zero. Applying this identity successively in each of the \(d\) coordinates yields
+
+\[
+ P(y)=\sum_{j_1,\ldots,j_d=1}^{l}
+ P(a_{j_1},\ldots,a_{j_d})\prod_{v=1}^{d}L_{j_v}(y_v).
+\]
+
+Differentiating this finite identity at zero bounds \(|D^\alpha P(0)|\) by the largest grid value times the finite constant \(\sum_{j_1,\ldots,j_d}|D^\alpha(\prod_vL_{j_v})(0)|\). Thus the interpolation estimate has an explicit finite proof on the stated grid.
+\end{lemma}
+\begin{proof}
+Choose \(l\) distinct fixed nodes in each coordinate in \([-1/(2\sqrt d),1/(2\sqrt d)]\). Their tensor grid lies in the unit ball. Tensor Lagrange interpolation recovers every polynomial of degree at most \(l-1\) in each coordinate, hence recovers \(P\). Its finite, fixed basis polynomials show that any derivative of \(P\) at zero is bounded by a constant times the largest of its grid values. For completeness, for distinct scalar nodes \(a_1,\ldots,a_l\) define
+
+\[
+ L_j(u)=\prod_{v\ne j}\frac{u-a_v}{a_j-a_v}.
+\]
+
+The denominators are nonzero, and \(L_j(a_v)\) equals one for \(j=v\) and zero otherwise. The difference between a polynomial \(p\) of degree below \(l\) and \(\sum_jp(a_j)L_j\) has degree below \(l\) and vanishes at all \(l\) nodes. Repeated scalar factorization makes that difference divisible by \(\prod_j(u-a_j)\), so it is zero. Applying this identity successively in each of the \(d\) coordinates yields
+
+\[
+ P(y)=\sum_{j_1,\ldots,j_d=1}^{l}
+ P(a_{j_1},\ldots,a_{j_d})\prod_{v=1}^{d}L_{j_v}(y_v).
+\]
+
+Differentiating this finite identity at zero bounds \(|D^\alpha P(0)|\) by the largest grid value times the finite constant \(\sum_{j_1,\ldots,j_d}|D^\alpha(\prod_vL_{j_v})(0)|\). Thus the interpolation estimate has an explicit finite proof on the stated grid.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}complex-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}flat-\allowbreak{}remainders.\allowbreak{}md:\allowbreak{}166-\allowbreak{}179}
+\unituses{\ref{ma:field-polynomial-division-with-remainder}, \ref{ma:exact-linear-polynomial-division-identity}}\end{unitnotes}
 \begin{standing}Distributions and tests are complex, with complex-linear pairing and no conjugation. Ordinary coordinate derivatives act by transposition with a minus sign. A compact distribution acts on smooth functions through a cutoff equal to one near its support and has finite order on that fixed cutoff support. Laplacian means the sum of ordinary second derivatives, with Phi\_2=log|z|/(2pi) and Phi\_3=-1/(4pi|x|). All principal values here use the explicitly stated spherical excision. The nodes z1,...,zm are distinct complex numbers and m>=1. The cardinal polynomials have degree at most m-1.\end{standing}
 \begin{construction}[lagrange cardinal polynomials separate finitely many distinct complex points]\label{ma:lagrange-cardinal-polynomials-separate-finitely-many-distinct-complex-points}
 Write \(f=\sum_{j=1}^m c_j\delta_{z_j}\) with distinct \(z_j\). A compact Laplace primitive forces every holomorphic polynomial moment to vanish. For each \(j\), the polynomial
@@ -2321,6 +3012,38 @@ Indeed, on monomials both sides are zero unless the multiindices agree, in which
 Indeed, on monomials both sides are zero unless the multiindices agree, in which case both equal that multiindex factorial times the two coefficients. Bilinearity proves the identity. For degree \(2m\), the factor \(i^{2m}=(-1)^m\) cancels the sign in \((-t/4)^m\). Applying (J3) to \(Q(\xi)=(\xi^TC_t^{-1}\xi)^m\) proves (J1), first on homogeneous parts and then on their finite sum.
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}point-\allowbreak{}sources-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}gaussian-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}293-\allowbreak{}296}\end{unitnotes}
+
+\section{Positive kernels and spectral representation}
+\begin{standing}n>=1; complex-bilinear distribution pairings; F has phase exp(-i*x dot xi), G has phase exp(i*x dot xi) and factor(2*pi)\textasciicircum{}(-n). Reflection tilde includes no conjugation. P\_N is the maximum of weighted derivatives through N with weight <x>\textasciicircum{}N. Positivity of the convolution form means a real nonnegative value on tilde(phi)*bar(phi) for every complex compact smooth phi. It is distinct from positivity on nonnegative scalar tests. The coefficients may be complex; the degree is finite and the polynomial is nonzero.\end{standing}
+\begin{lemma}[a nonzero one variable polynomial has at most its degree many distinct real roots]\label{ma:a-nonzero-one-variable-polynomial-has-at-most-its-degree-many-distinct-real-roots}
+Theorem 1.1 bounds any positive continuous kernel by \(K(0)\). A nonconstant complex polynomial cannot be bounded on \(\mathbb R^n\). To verify this, its top homogeneous part \(p_d\), \(d>0\), is nonzero at some real \(v\). A polynomial vanishing at all real points has all coefficients zero: in one variable, division by \(t-r\) at each distinct root proves by degree induction that a nonzero degree-\(d\) polynomial has at most \(d\) roots; in several variables, regard it as a polynomial in the last coordinate and apply this fact to each coefficient, inducting on the number of coordinates. Thus such \(v\) exists.
+\end{lemma}
+\begin{proof}
+\textbf{Solution 7.} Theorem 1.1 bounds any positive continuous kernel by \(K(0)\). A nonconstant complex polynomial cannot be bounded on \(\mathbb R^n\). To verify this, its top homogeneous part \(p_d\), \(d>0\), is nonzero at some real \(v\). A polynomial vanishing at all real points has all coefficients zero: in one variable, division by \(t-r\) at each distinct root proves by degree induction that a nonzero degree-\(d\) polynomial has at most \(d\) roots; in several variables, regard it as a polynomial in the last coordinate and apply this fact to each coefficient, inducting on the number of coordinates. Thus such \(v\) exists.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}positive-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}measures.\allowbreak{}md:\allowbreak{}389-\allowbreak{}389}\end{unitnotes}
+\begin{standing}n>=1; complex-bilinear distribution pairings; F has phase exp(-i*x dot xi), G has phase exp(i*x dot xi) and factor(2*pi)\textasciicircum{}(-n). Reflection tilde includes no conjugation. P\_N is the maximum of weighted derivatives through N with weight <x>\textasciicircum{}N. Positivity of the convolution form means a real nonnegative value on tilde(phi)*bar(phi) for every complex compact smooth phi. It is distinct from positivity on nonnegative scalar tests. A finite complex polynomial vanishes at every point of R\textasciicircum{}n.\end{standing}
+\begin{lemma}[a complex polynomial vanishing at every real point has zero coefficients]\label{ma:a-complex-polynomial-vanishing-at-every-real-point-has-zero-coefficients}
+Theorem 1.1 bounds any positive continuous kernel by \(K(0)\). A nonconstant complex polynomial cannot be bounded on \(\mathbb R^n\). To verify this, its top homogeneous part \(p_d\), \(d>0\), is nonzero at some real \(v\). A polynomial vanishing at all real points has all coefficients zero: in one variable, division by \(t-r\) at each distinct root proves by degree induction that a nonzero degree-\(d\) polynomial has at most \(d\) roots; in several variables, regard it as a polynomial in the last coordinate and apply this fact to each coefficient, inducting on the number of coordinates. Thus such \(v\) exists.
+\end{lemma}
+\begin{proof}
+\textbf{Solution 7.} Theorem 1.1 bounds any positive continuous kernel by \(K(0)\). A nonconstant complex polynomial cannot be bounded on \(\mathbb R^n\). To verify this, its top homogeneous part \(p_d\), \(d>0\), is nonzero at some real \(v\). A polynomial vanishing at all real points has all coefficients zero: in one variable, division by \(t-r\) at each distinct root proves by degree induction that a nonzero degree-\(d\) polynomial has at most \(d\) roots; in several variables, regard it as a polynomial in the last coordinate and apply this fact to each coefficient, inducting on the number of coordinates. Thus such \(v\) exists.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}positive-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}measures.\allowbreak{}md:\allowbreak{}389-\allowbreak{}389}
+\unituses{\ref{ma:a-nonzero-one-variable-polynomial-has-at-most-its-degree-many-distinct-real-roots}}\end{unitnotes}
+\begin{standing}n>=1; complex-bilinear distribution pairings; F has phase exp(-i*x dot xi), G has phase exp(i*x dot xi) and factor(2*pi)\textasciicircum{}(-n). Reflection tilde includes no conjugation. P\_N is the maximum of weighted derivatives through N with weight <x>\textasciicircum{}N. Positivity of the convolution form means a real nonnegative value on tilde(phi)*bar(phi) for every complex compact smooth phi. It is distinct from positivity on nonnegative scalar tests. p is a complex polynomial in n real variables, globally bounded on R\textasciicircum{}n.\end{standing}
+\begin{lemma}[a complex polynomial bounded on all real space is constant]\label{ma:a-complex-polynomial-bounded-on-all-real-space-is-constant}
+Theorem 1.1 bounds any positive continuous kernel by \(K(0)\). A nonconstant complex polynomial cannot be bounded on \(\mathbb R^n\). To verify this, its top homogeneous part \(p_d\), \(d>0\), is nonzero at some real \(v\). A polynomial vanishing at all real points has all coefficients zero: in one variable, division by \(t-r\) at each distinct root proves by degree induction that a nonzero degree-\(d\) polynomial has at most \(d\) roots; in several variables, regard it as a polynomial in the last coordinate and apply this fact to each coefficient, inducting on the number of coordinates. Thus such \(v\) exists.
+
+Now \(t^{-d}p(tv)\to p_d(v)\ne0\) as positive \(t\to\infty\), so \(|p(tv)|\to\infty\). The only positive polynomial kernels are therefore real nonnegative constants, all supplied by Solution 1. For \(-x^2\), choose points zero and one and both coefficients one. The diagonal entries are zero and each off-diagonal entry is \(-1\), giving the negative Gram sum \(-2\).
+\end{lemma}
+\begin{proof}
+\textbf{Solution 7.} Theorem 1.1 bounds any positive continuous kernel by \(K(0)\). A nonconstant complex polynomial cannot be bounded on \(\mathbb R^n\). To verify this, its top homogeneous part \(p_d\), \(d>0\), is nonzero at some real \(v\). A polynomial vanishing at all real points has all coefficients zero: in one variable, division by \(t-r\) at each distinct root proves by degree induction that a nonzero degree-\(d\) polynomial has at most \(d\) roots; in several variables, regard it as a polynomial in the last coordinate and apply this fact to each coefficient, inducting on the number of coordinates. Thus such \(v\) exists.
+
+Now \(t^{-d}p(tv)\to p_d(v)\ne0\) as positive \(t\to\infty\), so \(|p(tv)|\to\infty\). The only positive polynomial kernels are therefore real nonnegative constants, all supplied by Solution 1. For \(-x^2\), choose points zero and one and both coefficients one. The diagonal entries are zero and each off-diagonal entry is \(-1\), giving the negative Gram sum \(-2\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}positive-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}measures.\allowbreak{}md:\allowbreak{}389-\allowbreak{}391}
+\unituses{\ref{ma:a-complex-polynomial-vanishing-at-every-real-point-has-zero-coefficients}}\end{unitnotes}
 
 \section{Smooth convex approximation}
 \begin{standing}The ambient dimension is n>=1. A convex body is nonempty compact convex with nonempty interior; the original approximated set may have empty interior and need not contain zero. Smooth positively curved means smooth boundary and positive definite derivative of the outward unit normal on tangent vectors. In dimension one the tangent spaces are zero-dimensional and positive definiteness is vacuous. Support functions may be negative. Endpoint bodies satisfy strict compact containment. All entry and normal formulas use outward, positively scaled normals; the first-contact set is closed in a neighborhood of the outer compact body. \end{standing}
@@ -2542,3 +3265,54 @@ is the inverse of the shape operator, and is positive definite.
 \end{proof}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}convex-\allowbreak{}sweeps-\allowbreak{}and-\allowbreak{}first-\allowbreak{}contact.\allowbreak{}md:\allowbreak{}160-\allowbreak{}173}
 \unituses{\ref{ma:the-outward-gauss-map-of-a-smooth-positively-curved-convex-body-is-a-smooth-global-bijection-onto-the-sphere-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}}\end{unitnotes}
+
+\section{Symmetric polynomial examples}
+\begin{standing}For strip division k>=1,0<epsilon<=1, p(t,b)=t\textasciicircum{}k+sum\_\allowbreak{}(j<k)b\_\allowbreak{}jt\textasciicircum{}j, Omega=\{sum|b\_\allowbreak{}j|<1\}, and b in C\textasciicircum{}k is a2k-dimensional real parameter. D\_epsilon has |Re z|<3 and |Im z|<epsilon; E\_epsilon has |Re t|<3/2 and |Im t|<epsilon/4. Inputs are bounded holomorphic functions on their actual specified domain, and contour orientation is positive. Output coefficients are smooth on all C\textasciicircum{}k, but the division identity is asserted only on Omega. Full-strip inputs have full reduced-strip outputs; no full strip is presumed for local germs. Analytic-family results use complex base z-prime and distinguished w; order k along the distinguished axis does not imply total ambient order k. Root lists count occurrences with multiplicity but need not vary continuously. Smooth-data results use real variables and actual domain intersections and do not assert uniqueness. The distinct eight exercises retain their stated real or complex variables and parameters.\end{standing}
+\begin{example}[A repeated cubic root list gives exact coefficients and distinguishes positive moments from zero count]\label{ma:a-repeated-cubic-root-list-gives-exact-coefficients-and-distinguishes-positive-moments-from-zero-count-an01}
+A degree-three fibre has roots \(\alpha,\alpha,\beta\), with occurrences counted separately. Recover its monic coefficients from its first three power sums, including the cases \(\alpha=\beta\) and \(\alpha=0\). What does the weighted contour assign to the repeated root?
+\end{example}
+\begin{proof}
+\textbf{Calculation.} The power sums are \(S_j=2\alpha^j+\beta^j\). Equations (N5) and (N7) give
+
+\[
+A_1=-(2\alpha+\beta),\qquad
+A_2=\alpha^2+2\alpha\beta,\qquad
+A_3=-\alpha^2\beta.
+\]
+
+Thus \(P(w)=(w-\alpha)^2(w-\beta)\). If \(\alpha\ne\beta\), the weighted residue at \(\alpha\) is \(2\alpha^j\) for \(j\ge1\), and two for \(j=0\). If \(\alpha=\beta\), the actual multiplicity is three and the residue is \(3\alpha^j\), or three for \(j=0\). At a zero root, positive-degree moments contribute zero although its zero-count contribution remains its full multiplicity. Every formula remains valid in all these cases.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}classical-\allowbreak{}finite-\allowbreak{}order-\allowbreak{}preparation-\allowbreak{}and-\allowbreak{}division.\allowbreak{}md:\allowbreak{}280-\allowbreak{}280}
+\unituses{\texttt{AN-\allowbreak{}01/\allowbreak{}weierstrass-\allowbreak{}preparation-\allowbreak{}U070\#\allowbreak{}9}, \ref{ma:fixed-logarithmic-derivative-contour-moments-count-all-fibre-zeros-with-their-multiplicities-an01}}\end{unitnotes}
+\begin{standing}For strip division k>=1,0<epsilon<=1, p(t,b)=t\textasciicircum{}k+sum\_\allowbreak{}(j<k)b\_\allowbreak{}jt\textasciicircum{}j, Omega=\{sum|b\_\allowbreak{}j|<1\}, and b in C\textasciicircum{}k is a2k-dimensional real parameter. D\_epsilon has |Re z|<3 and |Im z|<epsilon; E\_epsilon has |Re t|<3/2 and |Im t|<epsilon/4. Inputs are bounded holomorphic functions on their actual specified domain, and contour orientation is positive. Output coefficients are smooth on all C\textasciicircum{}k, but the division identity is asserted only on Omega. Full-strip inputs have full reduced-strip outputs; no full strip is presumed for local germs. Analytic-family results use complex base z-prime and distinguished w; order k along the distinguished axis does not imply total ambient order k. Root lists count occurrences with multiplicity but need not vary continuously. Smooth-data results use real variables and actual domain intersections and do not assert uniqueness. The distinct eight exercises retain their stated real or complex variables and parameters.\end{standing}
+\begin{exercise}[The repeated quartic root exercise verifies every Newton sign and coefficient]\label{ma:the-repeated-quartic-root-exercise-verifies-every-newton-sign-and-coefficient-an01}
+A monic polynomial of degree four has root list \(1,1,-2,-2\), with repeated occurrences counted separately. Compute its first four power sums. Recover all four descending coefficients from
+\[
+jA_j+\sum_{\ell=1}^j A_{j-\ell}S_\ell=0,
+\qquad A_0=1.
+\]
+Check the result by multiplying its factors. Explain why a zero or a repeated root would not invalidate the recursion.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 1.} The moments are
+\[
+S_1=-2,\qquad S_2=10,\qquad S_3=-14,\qquad S_4=34.
+\]
+The four recursive equations are
+\[
+\begin{aligned}
+A_1&=2,\\
+2A_2&=-(A_1S_1+S_2)=-6,\\
+3A_3&=-(A_2S_1+A_1S_2+S_3)=-12,\\
+4A_4&=-(A_3S_1+A_2S_2+A_1S_3+S_4)=16.
+\end{aligned}
+\]
+Thus \(A=(2,-3,-4,4)\), and
+\[
+P(t)=t^4+2t^3-3t^2-4t+4
+     =(t-1)^2(t+2)^2=(t^2+t-2)^2.
+\]
+Newton's identity is a finite polynomial identity in a list of occurrences; it divides only by positive integers. Repeating or setting any root to zero therefore preserves the identity. A zero occurrence contributes zero to each positive-degree moment while still contributing one to the zero count.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}classical-\allowbreak{}finite-\allowbreak{}order-\allowbreak{}preparation-\allowbreak{}and-\allowbreak{}division.\allowbreak{}md:\allowbreak{}1686-\allowbreak{}1691}
+\unituses{\texttt{AN-\allowbreak{}01/\allowbreak{}weierstrass-\allowbreak{}preparation-\allowbreak{}U070\#\allowbreak{}9}}\end{unitnotes}

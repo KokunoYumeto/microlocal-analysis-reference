@@ -244,6 +244,86 @@ The limit is independent of the small cone. On an overlapping pair, an interior 
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}holomorphic-\allowbreak{}boundary-\allowbreak{}values-\allowbreak{}without-\allowbreak{}growth-\allowbreak{}bounds.\allowbreak{}md:\allowbreak{}222-\allowbreak{}229}
 \unituses{\ref{ma:a-holomorphic-contour-difference-is-carried-on-an-arbitrary-open-set-boundary-without-a-surface-integral-an01}, \ref{ma:every-holomorphic-wedge-function-has-a-unique-growth-free-hyperfunction-boundary-class-an01}, \ref{ma:a-compact-family-of-directions-in-a-connected-open-cone-admits-uniformly-small-finite-contour-connections-an01}, \ref{ma:the-fixed-carrier-space-of-analytic-functionals-is-complete-and-determined-by-polynomial-tests-an01}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
 
+\section{Closed ball angular boundaries}
+\begin{standing}p(x,y)=x on Euclidean product open sets, initially n,m>=1. The closed actual support S is proper over the output: S intersect p-inverse(C) is compact inside X times Y for each compact C subset X. Hyperfunctions and analytic functionals are complex linear. Fiber integration uses ordinary Lebesgue measure and scalar distribution coordinates. Compact representatives agree on a whole output patch times every fiber point, including their prescribed zeros outside a compact fiber subset of Y. Canonical K\_d and spherical recovery use unnormalized surface measure; its projection is a finite measure on the entire closed output unit ball. Only nonzero output covectors are singular, and only zero fiber components can survive integration. Zero-dimensional cases are included. \end{standing}
+\begin{lemma}[Finite measures on the closed angular ball give seminorm-continuous boundary functionals with only sphere-endpoint singular directions]\label{ma:finite-measures-on-the-closed-angular-ball-give-seminorm-continuous-boundary-functionals-with-only-sphere-endpoint-singular-directions-an01}
+Let \(F\) be holomorphic on \(\{z:|\operatorname{Im}z|<1\}\), let \(B\subset\mathbb R^n\) be bounded and open, and let \(\mu\) be a finite complex Borel measure with compact support \(E\subset\overline{\mathbb B}_n\). Assume \(F\) has compatible holomorphic continuations near \(\partial B+iE\). For \(|y|<1\), put
+\begin{equation*}
+A_y^B(\phi)=\int_B F(x+iy)\phi(x)\,dx.
+\tag{A1}
+\end{equation*}
+These functionals extend continuously to every height in \(E\), in each analytic-functional carrier seminorm for \(\overline B\). Hence
+\begin{equation*}
+A_\mu^B=\int_E A_\omega^B\,d\mu(\omega)\in A'(\overline B).
+\tag{A2}
+\end{equation*}
+At an interior point \(x\in B\), a nonzero covector \(\xi\) is absent from its analytic wavefront if either
+\begin{equation*}
+-\xi/|\xi|\notin E
+ \quad\hbox{or}\quad
+ F\hbox{ continues holomorphically at }x-i\xi/|\xi|.
+\tag{A3}
+\end{equation*}
+In particular only the part of \(E\) on the unit sphere can produce a singular direction.
+\end{lemma}
+\begin{proof}
+At an interior-ball height, continuity follows directly from uniform convergence on the compact real domain, with bound by \(\sup_N|\phi|\) for any complex neighborhood \(N\) of \(\overline B\). At a unit height \(\omega_0\in E\), choose a boundary collar on which the given extension exists and a cutoff \(\chi\in C_c^\infty(B)\) equal to one off that collar. For small \(\varepsilon>0\), the inward contour argument gives, at interior heights \(y\) near \(\omega_0\),
+\begin{equation*}
+\begin{split}
+ A_y^B(\phi)=\int_B&
+ F(x+iy-i\varepsilon\chi(x)\omega_0)
+ \phi(x-i\varepsilon\chi(x)\omega_0)\\
+ &{}\cdot(1-i\varepsilon\omega_0\cdot\nabla\chi(x))\,dx.
+ \end{split}
+\tag{A4}
+\end{equation*}
+This is the exact contour formula proved in Proposition 2 of the boundary lesson. Its elementary height check is
+\begin{equation*}
+|y-s\varepsilon\chi\omega_0|^2
+ =|y|^2-2s\varepsilon\chi\,y\cdot\omega_0
+                       +s^2\varepsilon^2\chi^2.
+\tag{A5}
+\end{equation*}
+For interior \(y\) near \(\omega_0\), a small fixed \(\varepsilon\) keeps the homotopy in the tube away from the collar; the collar uses the continuation. The final graph also exists at \(y=\omega_0\). Choose \(\varepsilon\) so its test arguments lie in the prescribed \(N\). On this compact graph the \(F\)-factor converges uniformly, so differences are bounded by \(o(1)\sup_N|\phi|\). The same graph works for all nearby allowed heights, including interior heights approaching nearby sphere points. A finite cover of the compact \(E\) therefore gives uniform continuity and a uniform bound in every carrier seminorm. Integration against \(|\mu|\) proves (A2) and allows the radial limit through its integral.
+
+\textbf{Proof: inward wedges.} Suppose a compact subset \(E_0\subset E\) and a nonempty open convex cone \(G\) satisfy
+\begin{equation*}
+\omega\cdot h<-c|h|\qquad(\omega\in E_0,\ h\in G)
+\tag{A6}
+\end{equation*}
+for some \(c>0\). For small \(h\in G\),
+\begin{equation*}
+|\omega+h|^2\le1-2c|h|+|h|^2<1.
+\tag{A7}
+\end{equation*}
+Thus the integral \(f(z)=\int_{E_0}F(z+i\omega)\,d\mu(\omega)\) is holomorphic on that wedge. On each compact subset, all arguments stay in a compact subset of the tube; finite total variation and Cauchy estimates justify every derivative. The given boundary continuations also continue \(f\) near \(\partial B\).
+
+Fubini and the uniform carrier continuity just proved show
+\begin{equation*}
+\int_B f(x+ih)\phi(x)\,dx
+       =\int_{E_0}A_{\omega+h}^B(\phi)\,d\mu(\omega)
+       \longrightarrow A_{1_{E_0}\mu}^B(\phi)
+\tag{A8}
+\end{equation*}
+in every carrier seminorm. The complete boundary-regular comparison identifies the local class with \(b_Gf\). Its wavefront is in \(G^*\setminus\{0\}\). If \(E_0\) lies compactly inside the unit ball, the same integral is instead holomorphic on a whole neighborhood of the real base, so its local class is analytic.
+
+\textbf{Proof: excluding a direction.} Fix a unit \(\nu\) with \(-\nu\notin E\). At a sphere point \(\omega\in E\) choose \(v=-(\omega+\nu)\). Then
+\begin{equation*}
+v\cdot\omega=v\cdot\nu=-(1+\omega\cdot\nu)<0.
+\tag{A9}
+\end{equation*}
+On a sufficiently small closed-ball neighborhood of \(\omega\), the first inequality has a uniform negative margin. Choose a small open convex cone about \(v\) retaining that margin and the negative pairing with \(\nu\). Finitely many such neighborhoods cover \(E\) near its sphere part. Their complement in \(E\) is compactly inside the ball. Assign the measure to these neighborhoods in order, using a finite Borel partition with supports in their closures. The interior contribution is analytic. Each boundary contribution is the boundary of an inward-wedge function as in (A8), whose positive dual excludes \(\nu\). Their finite sum is therefore regular at \((x,\nu)\).
+
+If \(F\) continues at \(x_0-i\nu\), choose a small relative neighborhood \(O\) of \(-\nu\) in the closed ball and a real ball \(D\Subset B\) about \(x_0\), such that \(F\) continues near \(\overline D+i\overline O\). Split \(\mu\) into its restrictions to \(O\) and its complement. The complementary support avoids \(-\nu\), so its contribution is regular by the preceding paragraph. The first contribution on \(D\) is the analytic function
+\begin{equation*}
+g(x)=\int_O F(x+i\omega)\,d\mu(\omega).
+\tag{A10}
+\end{equation*}
+To identify its local class, split (A1) into \(D\) and \(B\setminus\overline D\). The omitted real sphere \(\partial D\) has Lebesgue measure zero. Both domains satisfy the needed continuation on their boundaries for the restricted measure. Passing to the carrier limits leaves a remainder carried by \(\overline B\setminus D\), while the integral over \(D\) has the ordinary trace (A10). This proves (A3). The compact functional vanishes off \(\overline B\); its boundary points impose no assertion here. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}integrating-\allowbreak{}hyperfunctions-\allowbreak{}over-\allowbreak{}proper-\allowbreak{}fibers.\allowbreak{}md:\allowbreak{}56-\allowbreak{}73}
+\unituses{\ref{ma:angular-spherical-boundary-functionals-converge-in-every-carrier-seminorm-and-integrate-against-finite-measures-an01}, \ref{ma:compact-analytic-functionals-have-spherical-recovery-and-seminorm-continuous-angular-boundary-functionals-an01}, \ref{ma:boundary-continuation-gives-an-unshifted-test-analytic-functional-limit-in-every-carrier-seminorm-an01}, \ref{ma:a-growth-free-holomorphic-boundary-has-analytic-wavefront-in-the-positive-dual-cone-an01}, \ref{ma:the-spherical-analytic-wavefront-of-a-hyperfunction-is-local-and-projects-exactly-onto-its-analytic-singular-support-an01}, \ref{ma:angular-analytic-functional-integration-preserves-exactly-the-selected-possible-singular-directions-in-the-interior-an01}, \ref{ma:a-finite-closed-directional-cover-has-an-exact-ordered-borel-partition-even-when-boundaries-have-positive-measure-an01}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:general-measure-completion-convergence}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:polydisk-cauchy-power-series}}\end{unitnotes}
+
 \section{Common wedge examples}
 \begin{standing}n>=1; all distribution pairings are complex linear. Fourier transformation uses exp(-i x dot xi). Analytic wavefront witnesses have one compact support, one uniform finite-order bound and one common neighborhood on which they equal the distribution. The analytic scale is L\_N=N+1; positive conicity concerns nonzero real covectors. Holomorphic functions are jointly continuous and complex differentiable on each coordinate slice, so the earlier polydisk result supplies smoothness and power series. X is open in R\textasciicircum{}n and Gamma is a nonempty open convex cone. For proper Gamma, one holomorphic function has the local wedge property of\#14 on every relatively compact real neighborhood and every strict subcone; no uniform whole-cone growth bound is assumed. For Gamma=R\textasciicircum{}n there is an actual complex neighborhood with ordinary trace. Here n=2 and the two imaginary cones are the upper and lower right quadrants. Their boundary distributions are assumed equal; neither analytic continuation nor equality of the holomorphic functions is an additional premise.\end{standing}
 \begin{exercise}[two adjacent wedges restrict a common boundary to one normal ray]\label{ma:two-adjacent-wedges-restrict-a-common-boundary-to-one-normal-ray}
@@ -778,6 +858,59 @@ The exact restriction criterion for hyperfunctions proves compatibility. Relativ
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}holomorphic-\allowbreak{}boundary-\allowbreak{}values-\allowbreak{}without-\allowbreak{}growth-\allowbreak{}bounds.\allowbreak{}md:\allowbreak{}181-\allowbreak{}189}
 \unituses{\ref{ma:a-holomorphic-contour-difference-is-carried-on-an-arbitrary-open-set-boundary-without-a-surface-integral-an01}, \ref{ma:a-compact-family-of-directions-in-a-connected-open-cone-admits-uniformly-small-finite-contour-connections-an01}, \ref{ma:eventual-concentration-of-analytic-functional-differences-gives-completeness-modulo-a-smaller-real-carrier-an01}, \ref{ma:the-fixed-carrier-space-of-analytic-functionals-is-complete-and-determined-by-polynomial-tests-an01}, \ref{ma:bounded-open-hyperfunction-restriction-has-an-exact-carrier-characterization-and-preserves-relative-support-an01}, \ref{ma:compatible-bounded-restrictions-define-a-sheaf-of-hyperfunctions-on-every-euclidean-open-set-an01}, \ref{ma:euclidean-compactness-equivalences}}\end{unitnotes}
 
+\section{Holomorphic composition}
+\begin{standing}Real analytic F:X subset R\textasciicircum{}n to Y subset R\textasciicircum{}m has no constant-rank hypothesis. The normal condition excludes every nonzero actual analytic-wavefront covector killed by DF-transpose. Cotangent images always omit zero. Pairings are complex linear. Closed convex cones include zero; pointedness excludes nontrivial lines, and positive duals use nonnegative pairing. Hyperfunctions use compact analytic-\allowbreak{}functional representatives modulo boundary carriers, with bounds in every prescribed complex carrier neighborhood. Scalar-function coordinates use the inverse absolute real Jacobian, continued as an analytic germ; contour determinants remain complex and oriented. Initial n,m>=1; the final zero-dimensional cases are explicit. Strong distribution smoothness is uniform on bounded test families, with spatial test order allowed to grow with parameter derivative order. \end{standing}
+\begin{lemma}[One holomorphic side composes on every strict source approach cone and gives a cone-independent boundary germ]\label{ma:one-holomorphic-side-composes-on-every-strict-source-approach-cone-and-gives-a-cone-independent-boundary-germ-an01}
+Put \(A=DF(x_0)\), and suppose \(C\ne\{0\}\) satisfies (G1). Let \(f\) be \(G\)-holomorphic near \(F(x_0)\), where \(G=\operatorname{int}C^*\). For every nonempty open convex cone \(H_1\) with
+\begin{equation*}
+\overline{H_1}\setminus\{0\}\subset H=A^{-1}G,
+\tag{G5}
+\end{equation*}
+the composition \(f\circ F^{\mathbb C}\) is \(H_1\)-holomorphic on a sufficiently small real neighborhood of \(x_0\). Here \(F^{\mathbb C}\) is its holomorphic extension. The resulting boundary germ at \(x_0\) is independent of \(H_1\).
+\end{lemma}
+\begin{proof}
+The extension exists by the convergent real power series; overlapping extensions agree near the real set by the power-series identity. On a compact real neighborhood, its Taylor expansion gives
+\begin{equation*}
+\operatorname{Im}F^{\mathbb C}(x+iy)
+               =DF(x)y+R(x,y),\qquad |R(x,y)|\le M|y|^2.
+\tag{G6}
+\end{equation*}
+The Cauchy derivative bounds on a fixed smaller complex neighborhood give one \(M\); the real constant and linear Taylor terms have the displayed imaginary parts. Lemma 1 supplies a uniform angular and norm margin for \(A(\overline H_1\cap S)\). Shrink the real neighborhood so \(DF(x)\) is uniformly close to \(A\), then shrink the height so the remainder divided by \(|y|\) is small. The output imaginary vectors stay in a fixed closed subcone of \(G\), with
+\begin{equation*}
+c_1|y|\le|\operatorname{Im}F^{\mathbb C}(x+iy)|
+                                      \le c_2|y|.
+\tag{G7}
+\end{equation*}
+Their real parts stay in a fixed compact target neighborhood. These facts meet the exact local wedge condition for \(f\), proving the composition assertion.
+
+For two choices of \(H_1\), their closed unit-direction sets have a common positive margin in the open convex cone \(H\). Their positive convex hull, thickened slightly, has closure away from zero inside \(H\). To see the separation from zero, choose a nonzero \(\eta\in C\): the functional \(v\mapsto v\cdot A^T\eta\) has a positive minimum on those compact direction sets, and controls the sum of the positive coefficients. Convexity and a sufficiently small thickening preserve their common strict margins. Thus a larger open convex cone still satisfies (G5) and contains both choices. On a smaller common real neighborhood the compositions are restrictions of the same holomorphic function on that wedge. Boundary cone independence gives the same germ. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}substitution-\allowbreak{}for-\allowbreak{}hyperfunctions.\allowbreak{}md:\allowbreak{}58-\allowbreak{}63}
+\unituses{\ref{ma:a-noncharacteristic-transpose-maps-a-pointed-closed-convex-cone-to-a-pointed-closed-cone-with-exact-dual-approach-directions-an01}, \ref{ma:polydisk-cauchy-power-series}, \ref{ma:every-holomorphic-wedge-function-has-a-unique-growth-free-hyperfunction-boundary-class-an01}, \ref{ma:a-holomorphic-side-with-zero-hyperfunction-boundary-vanishes-on-every-component-reached-from-that-edge-an01}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+
+\section{Holomorphic formula for hyperfunction products}
+\begin{standing}Arbitrary complex-linear hyperfunctions on Euclidean open sets use the previously constructed analytic-\allowbreak{}functional tensor and scalar coordinate pullback. W is analytic wavefront. E(u)=W(u) union zero covectors only over supp(u), whereas K\_x(u)=W(u)\_x union\{0\} allows zero at every base point for sufficient multi-factor hypotheses. Zero covectors are never declared singular. Cones include zero, are closed convex pointed where specified, and use positive duals. Binary products require absence of opposite nonzero singular covectors; finite products require the full joint zero-sum exclusion, not pairwise exclusion alone. Scalar coordinate changes retain the inverse absolute Jacobian. Zero-dimensional spaces and empty products are explicitly included. \end{standing}
+\begin{lemma}[Two nonopposing holomorphic sides multiply by taking the boundary of their ordinary product on the common approach cone]\label{ma:two-nonopposing-holomorphic-sides-multiply-by-taking-the-boundary-of-their-ordinary-product-on-the-common-approach-cone-an01}
+Use the simultaneous finite decompositions in (G4). For one pair let
+\(G=\operatorname{int}C^*\), \(H=\operatorname{int}D^*\). The tensor-boundary identity and diagonal pullback give
+\begin{equation*}
+(b_G f)(b_H h)=b_{G\cap H}(fh).
+\tag{P6}
+\end{equation*}
+Indeed the complex diagonal sends \(z\) to \((z,z)\), and its inverse image of \(G\times H\) is \(G\cap H\). Lemma 3 makes this cone nonempty. On any strictly smaller approach cone the definition of pullback is precisely composition of \(f\otimes h\) with that diagonal; boundary cone independence identifies the displayed boundary. If a factor is analytic, its full-space approach cone gives the existing analytic multiplier identity.
+\end{lemma}
+\begin{proof}
+Use the simultaneous finite decompositions in (G4). For one pair let
+\(G=\operatorname{int}C^*\), \(H=\operatorname{int}D^*\). The tensor-boundary identity and diagonal pullback give
+\begin{equation*}
+(b_G f)(b_H h)=b_{G\cap H}(fh).
+\tag{P6}
+\end{equation*}
+Indeed the complex diagonal sends \(z\) to \((z,z)\), and its inverse image of \(G\times H\) is \(G\cap H\). Lemma 3 makes this cone nonempty. On any strictly smaller approach cone the definition of pullback is precisely composition of \(f\otimes h\) with that diagonal; boundary cone independence identifies the displayed boundary. If a factor is analytic, its full-space approach cone gives the existing analytic multiplier identity.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tensor-\allowbreak{}directions-\allowbreak{}and-\allowbreak{}admissible-\allowbreak{}hyperfunction-\allowbreak{}products.\allowbreak{}md:\allowbreak{}169-\allowbreak{}175}
+\unituses{\ref{ma:nonopposing-pointed-closed-cones-have-a-closed-pointed-sum-and-a-nonempty-exact-intersection-of-dual-interiors-an01}, \ref{ma:two-nonopposing-compact-singular-fibers-admit-simultaneous-arbitrarily-fine-cone-splittings-with-every-pair-nonopposing-an01}, \ref{ma:tensoring-holomorphic-sides-commutes-with-their-hyperfunction-boundaries-including-ordinary-analytic-factors-an01}, \ref{ma:every-noncharacteristic-analytic-map-has-a-local-linear-hyperfunction-pullback-with-actual-singular-fiber-wavefront-bound-an01}, \ref{ma:one-holomorphic-side-composes-on-every-strict-source-approach-cone-and-gives-a-cone-independent-boundary-germ-an01}, \ref{ma:every-holomorphic-wedge-function-has-a-unique-growth-free-hyperfunction-boundary-class-an01}, \ref{ma:a-holomorphic-side-with-zero-hyperfunction-boundary-vanishes-on-every-component-reached-from-that-edge-an01}}\end{unitnotes}
+
 \section{Holomorphic foundations}
 \begin{standing}Use Ff(xi)=integral exp(-i*x dot xi)f(x)dx, G=(2*pi)\textasciicircum{}(-n)*R*F, D=-i*partial, and bilinear distribution pairings. Lebesgue measure is the original real-coordinate measure. Compact spectral support is the actual distributional support, including band endpoints. All Lp statements include1<=p<=infinity with the canonical smooth representative supplied by the compact-spectrum cutoff theorem. Bandwidth lambda is strictly positive. The actual support function is used only for a nonempty spectrum and may be negative; empty spectrum is handled by u=0. Atom sums are absolute in the stated norms; a signed measure means finite real weights unless an explicit modulation gives complex weights. Entire extensions are jointly entire on C\textasciicircum{}n. No finite-p membership is asserted for a nonzero plane wave.\end{standing}
 \begin{lemma}[The spectral proof supplies connected identity and local maximum principles]\label{ma:spectral-lesson-identity-and-maximum-principles}
@@ -1216,6 +1349,30 @@ They therefore glue to a holomorphic function on the union \(Z\) of their wedges
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}holomorphic-\allowbreak{}boundary-\allowbreak{}values-\allowbreak{}without-\allowbreak{}growth-\allowbreak{}bounds.\allowbreak{}md:\allowbreak{}351-\allowbreak{}361}
 \unituses{\ref{ma:compact-analytic-functionals-have-spherical-recovery-and-seminorm-continuous-angular-boundary-functionals-an01}, \ref{ma:the-spherical-analytic-wavefront-of-a-hyperfunction-is-local-and-projects-exactly-onto-its-analytic-singular-support-an01}, \ref{ma:every-holomorphic-wedge-function-has-a-unique-growth-free-hyperfunction-boundary-class-an01}, \ref{ma:growth-free-boundaries-agree-with-distributional-traces-and-with-boundary-regular-carrier-limits-an01}, \ref{ma:growth-free-holomorphic-boundaries-satisfy-the-positive-dual-bound-and-connected-component-uniqueness-an01}, \ref{ma:a-strict-inner-cone-has-a-uniform-positive-pairing-margin-with-a-neighborhood-of-the-dual-sphere-an01}, \ref{ma:a-real-analytic-function-near-a-compact-set-extends-to-a-uniform-bounded-smaller-complex-tube-an01}, \ref{ma:bounded-open-hyperfunction-restriction-has-an-exact-carrier-characterization-and-preserves-relative-support-an01}, \ref{ma:hyperfunctions-supported-in-a-fixed-compact-set-are-exactly-the-analytic-functionals-carried-there-an01}, \ref{ma:several-variable-holomorphic-identity}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
 
+\section{Hyperfunction tensor boundaries}
+\begin{standing}Real analytic F:X subset R\textasciicircum{}n to Y subset R\textasciicircum{}m has no constant-rank hypothesis. The normal condition excludes every nonzero actual analytic-wavefront covector killed by DF-transpose. Cotangent images always omit zero. Pairings are complex linear. Closed convex cones include zero; pointedness excludes nontrivial lines, and positive duals use nonnegative pairing. Hyperfunctions use compact analytic-\allowbreak{}functional representatives modulo boundary carriers, with bounds in every prescribed complex carrier neighborhood. Scalar-function coordinates use the inverse absolute real Jacobian, continued as an analytic germ; contour determinants remain complex and oriented. Initial n,m>=1; the final zero-dimensional cases are explicit. Strong distribution smoothness is uniform on bounded test families, with spatial test order allowed to grow with parameter derivative order. \end{standing}
+\begin{lemma}[Tensoring holomorphic sides commutes with their hyperfunction boundaries including ordinary analytic factors]\label{ma:tensoring-holomorphic-sides-commutes-with-their-hyperfunction-boundaries-including-ordinary-analytic-factors-an01}
+For holomorphic sides \(f,g\) with convex approach cones \(G,H\),
+\begin{equation*}
+b_{G\times H}(f\otimes g)=(b_G f)\otimes(b_H g).
+\tag{T1}
+\end{equation*}
+An analytic factor may use the full space as its approach cone and ordinary trace. The tensor on the right is the existing analytic-functional tensor from Analytic tests and real carriers, Proposition 7, localized by Theorem 6 of the hyperfunction lesson.
+\end{lemma}
+\begin{proof}
+On a relatively compact rectangle \(V\times W\), choose the compact boundary representatives \(a,b\) and their translated integrals \(a_y,b_z\). Fubini identifies the translated integral of \(f\otimes g\) with \(a_y\otimes b_z\), including the translation of the entire test in both variables. Algebra gives
+\begin{equation*}
+a\otimes b-a_y\otimes b_z
+       =(a-a_y)\otimes b+a_y\otimes(b-b_z).
+\tag{T2}
+\end{equation*}
+The complete tensor bound applies to complex compact carriers. For any chosen neighborhood of \(\partial(V\times W)\), take the boundary neighborhoods in the two factors and the imaginary displacements sufficiently small. Each term on the right is then carried in that chosen neighborhood: its first or second factor is near the respective boundary, while the other factor is near its closed real domain. This proves the required shrinking-carrier comparison on the rectangle.
+
+For an analytic factor take its ordinary real integral as representative. The contour lemma gives its comparison with the translated integral for every small height, including zero. For a closed subcone of \(G\times H\), each nonanalytic factor's component is bounded below by a positive multiple of the total height and has directions compactly in its cone. Thus the comparisons are uniform in precisely the required approaches. Boundary uniqueness and restriction to smaller rectangles prove (T1); gluing covers the open product. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}substitution-\allowbreak{}for-\allowbreak{}hyperfunctions.\allowbreak{}md:\allowbreak{}252-\allowbreak{}257}
+\unituses{\ref{ma:analytic-functionals-admit-derivatives-local-analytic-multipliers-tensors-transport-and-convolution-with-exact-carrier-bounds-an01}, \ref{ma:differentiation-analytic-multiplication-tensor-products-and-analytic-scalar-pullback-act-canonically-on-hyperfunctions-an01}, \ref{ma:a-smooth-complex-contour-homotopy-changes-its-analytic-functional-only-by-a-carrier-on-the-moving-boundary-an01}, \ref{ma:every-holomorphic-wedge-function-has-a-unique-growth-free-hyperfunction-boundary-class-an01}, \ref{ma:a-holomorphic-side-with-zero-hyperfunction-boundary-vanishes-on-every-component-reached-from-that-edge-an01}, \ref{ma:boundary-continuation-gives-an-unshifted-test-analytic-functional-limit-in-every-carrier-seminorm-an01}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+
 \section{Hyperfunctions beyond distributions}
 \begin{standing}Euclidean dimension n is positive. Pairings are complex-linear and the Fourier sign is exp(-i x dot xi). A prime of a real compact carrier means an entire-test analytic functional bounded on every complex neighborhood, with its proved germ action; carrier seminorm convergence is distinguished from pointwise convergence. Hyperfunctions are the local quotients of real-carried analytic functionals by boundary-carried ones. The sphere has ordinary unnormalized surface measure, with one unit atom at each endpoint in dimension one. K is the normalized even spherical kernel, continued to Q=\{z:z dot z not in(-infinity,-1]\}, where the dot product is complex bilinear. A Gamma-holomorphic function is holomorphic on an actual open complex domain containing, over every compact real base and every closed angular subcone inside Gamma, a wedge of some positive height. Gamma is a nonempty connected open cone avoiding zero; Theorem7 additionally assumes convexity. The dual convention is positive: Gamma-star consists of xi with y dot xi>=0 for all y in Gamma. All germ uniqueness is on adjacent wedges or connected components reached from the edge. \end{standing}
 \begin{exercise}[The upper boundary of exp minus one over z squared exists as a hyperfunction and is never a distribution near zero]\label{ma:the-upper-boundary-of-exp-minus-one-over-z-squared-exists-as-a-hyperfunction-and-is-never-a-distribution-near-zero-an01}
@@ -1235,6 +1392,65 @@ At every nonzero real point, \(f\) extends holomorphically and its boundary is t
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}holomorphic-\allowbreak{}boundary-\allowbreak{}values-\allowbreak{}without-\allowbreak{}growth-\allowbreak{}bounds.\allowbreak{}md:\allowbreak{}440-\allowbreak{}440}
 \unituses{\ref{ma:every-holomorphic-wedge-function-has-a-unique-growth-free-hyperfunction-boundary-class-an01}, \ref{ma:growth-free-holomorphic-boundaries-satisfy-the-positive-dual-bound-and-connected-component-uniqueness-an01}, \ref{ma:the-spherical-analytic-wavefront-of-a-hyperfunction-is-local-and-projects-exactly-onto-its-analytic-singular-support-an01}, \ref{ma:a-dual-cone-wavefront-bound-gives-a-polynomial-growth-holomorphic-wedge-modulo-a-regular-function-an01}, \ref{ma:an-analytic-remainder-can-be-absorbed-to-give-an-exact-holomorphic-wedge-boundary-an01}, \ref{ma:distributions-embed-injectively-and-support-preservingly-into-hyperfunctions-with-well-defined-regular-loci-an01}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+
+\section{Integrated canonical field}
+\begin{standing}p(x,y)=x on Euclidean product open sets, initially n,m>=1. The closed actual support S is proper over the output: S intersect p-inverse(C) is compact inside X times Y for each compact C subset X. Hyperfunctions and analytic functionals are complex linear. Fiber integration uses ordinary Lebesgue measure and scalar distribution coordinates. Compact representatives agree on a whole output patch times every fiber point, including their prescribed zeros outside a compact fiber subset of Y. Canonical K\_d and spherical recovery use unnormalized surface measure; its projection is a finite measure on the entire closed output unit ball. Only nonzero output covectors are singular, and only zero fiber components can survive integration. Zero-dimensional cases are included. \end{standing}
+\begin{lemma}[Integrating the canonical compact-source field gives exponential fiber tails, fiber-shift invariance and continuation from horizontal regularity]\label{ma:integrating-the-canonical-compact-source-field-gives-exponential-fiber-tails-fiber-shift-invariance-and-continuation-from-horizontal-regularity-an01}
+The integral
+\begin{equation*}
+V(z')=\int_{\mathbb R^m}U(z',y)\,dy
+\tag{K3}
+\end{equation*}
+is holomorphic for \(|\operatorname{Im}z'|<1\). It satisfies
+\begin{equation*}
+V(z')=\int_{\mathbb R^m}U(z',y+ih)\,dy
+ \quad\hbox{if }|\operatorname{Im}z'|^2+|h|^2<1.
+\tag{K4}
+\end{equation*}
+If no \((x_0,y;\nu,0)\), \(|\nu|=1\), belongs to \(W(a)\), then \(V\) continues holomorphically at \(x_0-i\nu\).
+\end{lemma}
+\begin{proof}
+Fix a compact set of output real coordinates and a bound for all imaginary coordinates. For large real fiber \(y\), the vectors
+\((z',y+ih)-t\), with \(t\) in one fixed small complex neighborhood of \(H\), lie in a closed cone close to the real directions. For instance one can use \(|\operatorname{Im}q|\le\theta|\operatorname{Re}q|\), with \(\theta<1\), once \(|y|\) is sufficiently large. Then \(\operatorname{Re}(q\cdot q)>0\) for nonzero \(q\), so the full complex conic estimate for \(K_d\) applies. Its derivative form, followed by the fixed-neighborhood bound for \(a\), gives
+\begin{equation*}
+|\partial_z^\alpha U(z',y+ih)|\le C_\alpha e^{-c|y|}
+\tag{K5}
+\end{equation*}
+on those tails, uniformly in the chosen compact parameters. Every fixed derivative is included. The bounded part of the fiber has the ordinary compact holomorphic bounds wherever the integrand is defined.
+
+The exponential is integrable in \(y\); this follows also from
+\(|y|\ge m^{-1/2}\sum_j|y_j|\) and product integration. Thus (K3) and its parameter derivatives converge locally uniformly. Taylor remainders on a slightly larger compact parameter set give holomorphy. For (K4), shift one fiber coordinate at a time on a finite rectangle. All intermediate imaginary vectors have norm at most the final joint norm, after ordering the coordinate shifts from zero, so the contour stays in the tube. Complex Green and the fixed-derivative estimates justify the identity on the finite contours. The vertical faces tend to zero by (K5); their integrals in the remaining real variables also tend to zero by the product exponential bound. Successive absolute integrations prove (K4).
+
+For the continuation assertion, the actual canonical-field definition of \(W(a)\) gives continuation of \(U\) at \((x_0,y)-i(\nu,0)\) for every real \(y\). Cover a large compact fiber ball by finitely many real neighborhoods with these continuations and shrink to one common complex output neighborhood of \(x_0-i\nu\). The local extensions agree on overlaps: after shrinking to product neighborhoods, their overlaps meet the original tube, where both are \(U\), and the holomorphic identity principle applies. On the complementary fiber tail, (K2) already gives continuation to that output neighborhood, while (K5) gives integrable bounds for every fixed derivative. Integrating the finite part and the tail therefore continues \(V\) holomorphically as claimed. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}integrating-\allowbreak{}hyperfunctions-\allowbreak{}over-\allowbreak{}proper-\allowbreak{}fibers.\allowbreak{}md:\allowbreak{}147-\allowbreak{}158}
+\unituses{\ref{ma:the-spherical-fourier-kernel-continues-to-the-bilinear-square-cut-domain-an01}, \ref{ma:the-continued-spherical-kernel-and-all-derivatives-decay-exponentially-on-separated-complex-cones-an01}, \ref{ma:the-fixed-carrier-space-of-analytic-functionals-is-complete-and-determined-by-polynomial-tests-an01}, \ref{ma:real-carried-analytic-functionals-extend-uniquely-to-local-holomorphic-tests-and-preserve-holomorphic-parameter-dependence-an01}, \ref{ma:the-spherical-analytic-wavefront-of-a-hyperfunction-is-local-and-projects-exactly-onto-its-analytic-singular-support-an01}, \ref{ma:the-continued-spherical-kernel-holomorphically-represents-and-recovers-a-real-compact-analytic-functional-an01}, \ref{ma:several-variable-holomorphic-identity}, \ref{ma:dominated-holomorphic-integrals-with-mixed-derivatives}, \ref{ma:green-formulas-with-finitely-many-planar-corners}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+
+\section{Integrated holomorphic wedge sides}
+\begin{standing}All hyperfunctions are scalar and complex-linear, and fiber integrals use ordinary Lebesgue density. Moving complex contours instead use the oriented complex determinant, not its absolute value. The local fixed-boundary construction uses bounded output and fiber boxes, a convex wedge and analytic continuation in a fiber-boundary collar. Cancellation is imposed on the sum of holomorphic tail traces, with exponential bounds for every fixed derivative; individual sides need not be properly supported. Base change assumes properness of the original support over the output and excludes precisely horizontal wavefront covectors killed by the analytic base map. Finite kernel chains require joint support properness and the triviality of every zero-ended extended-relation path for every contiguous block. A support zero belongs to the extended relation only over actual support, and every intermediate covector may be zero. \end{standing}
+\begin{lemma}[Exponentially decaying holomorphic wedge sides integrate to well-defined holomorphic germs on their projected approach cones]\label{ma:exponentially-decaying-holomorphic-wedge-sides-integrate-to-well-defined-holomorphic-germs-on-their-projected-approach-cones-an01}
+Let \(P_j\) be the projection of \(\Gamma_j\) to the base imaginary coordinates. If \(0\in P_j\), interpret the integrated side below as an ordinary holomorphic germ near the real base. Otherwise \(P_j\) is an open convex cone not containing zero.
+
+\textbf{Theorem 2 (integration of a canceling family).} The hyperfunction
+\begin{equation*}
+w=\sum_j b_{\Gamma_j}H_j
+\tag{I3}
+\end{equation*}
+has support proper over \(X\). Its proper integral is
+\begin{equation*}
+p_*w=\sum_j b_{P_j}h_j,\qquad
+ h_j(z)=\int_{\mathbb R^m}H_j(z,y+i\eta)\,dy,
+\tag{I4}
+\end{equation*}
+where \((\operatorname{Im}z,\eta)\) is any sufficiently small admissible lift in \(\Gamma_j\). The value is independent of that lift.
+\end{lemma}
+\begin{proof}
+For a fixed admissible lift, (I1) gives absolute convergence, locally uniform with every fixed derivative. It follows by local power series, or the supplied Cauchy formula, that the integral is holomorphic in \(z\). If two fiber heights have the same base imaginary coordinate, their segment is in the convex cone. Shift fiber coordinates on finite rectangles and use (C4), or one-variable Cauchy integration. Their remote faces are bounded by a polynomial in their radius times \(e^{-cR}\), which tends to zero. Thus the two integrals agree. These local definitions glue.
+
+Projection of an open convex set under a linear projection is open and convex: a small ball about each lift projects onto a base ball. Compact subsets of projected directions have finitely many such lift neighborhoods, with bounded lifts. This gives the uniform small heights required for a \(P_j\)-holomorphic germ. If \(0\in P_j\), fix a lift \((0,\eta)\in\Gamma_j\); openness gives a full complex base neighborhood on which the same fiber height works. The output is then an ordinary holomorphic germ.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}interchanging-\allowbreak{}hyperfunction-\allowbreak{}integration-\allowbreak{}and-\allowbreak{}analytic-\allowbreak{}substitution.\allowbreak{}md:\allowbreak{}75-\allowbreak{}88}
+\unituses{\ref{ma:a-smooth-complex-contour-homotopy-changes-its-analytic-functional-only-by-a-carrier-on-the-moving-boundary-an01}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:dominated-holomorphic-integrals-with-mixed-derivatives}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:green-formulas-with-finitely-many-planar-corners}}\end{unitnotes}
 
 \section{Local spherical regularity tests}
 \begin{standing}The dimension n is at least one. Fourier transform uses exp(-i x dot xi) with inverse factor (2pi)\textasciicircum{}(-n), with complex-linear distribution pairings. U is the normalized spherical tube representation of the tempered distribution u; its boundary family B\_omega has ordinary Euclidean sphere average u. The growth sequence is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. Boundary L-regularity requires bounds A(B L\_k)\textasciicircum{}k for every real derivative of order k on one fixed complex ball intersected with |Im z|<1. Smooth boundary regularity permits separate constants C\_alpha on one common ball. Cauchy–Riemann equations identify imaginary derivatives with real derivatives. \end{standing}
@@ -1304,6 +1520,23 @@ All three quantities may depend on \(U,V\). The same \(f\) is used on overlaps. 
 \end{definition}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}holomorphic-\allowbreak{}boundaries-\allowbreak{}and-\allowbreak{}analytic-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}251-\allowbreak{}264}\end{unitnotes}
 
+\section{One sided essential boundary full support}
+\begin{standing}Hyperfunctions and analytic-\allowbreak{}functional pairings are complex-linear. Real compact carriers require a supremum bound on every complex neighborhood and have unique holomorphic-germ action; compact sections are identified with their actual supports. In the carrier-separation theorem L is a closed real box, J=[a,b]with a<b, and E is a nonempty compact subset of J, with the empty-E and zero-\allowbreak{}dimensional-\allowbreak{}factor cases stated separately. Every analytic fiber germ is tested, not merely a finite family or an unweighted marginal. An exterior normal has its base point x0inF, as required by the cited geometric definition, and is a nonzero differential of a real C2supporting function; N1is read with that base condition. Signed normals include covector reversal, and closures exclude the zero section. C1differentials give limiting normals, not necessarily actual C2witnesses. Analytic maps are used to transport analytic wavefront, while the normal geometry alone is C2covariant. No finite distributional order, real-valuedness, equation or polynomial boundary growth is assumed. \end{standing}
+\begin{exercise}[The essential-pole upper boundary has one analytic singular ray and full support and exemplifies the full-support rule for nonzero pointed-cone boundaries]\label{ma:the-essential-pole-upper-boundary-has-one-analytic-singular-ray-and-full-support-and-exemplifies-the-full-support-rule-for-nonzero-pointed-cone-boundaries-an01}
+Let \(v=b_+e^{-1/z^2}\) on the line. Explain how its one-sided singular wavefront is compatible with Theorem 5.
+
+\textbf{Solution.} The complete calculation in the boundary lesson, Exercise 2, proves that this boundary exists, is not a distribution near zero, and has exactly the positive analytic ray over zero. Away from zero it equals the nonzero analytic function \(e^{-1/x^2}\). Every nonempty real interval contains such a point and an open neighborhood where the section is nonzero. Thus \(\operatorname{supp}v=\mathbb R\), whose relative boundary and exterior normal set are empty. Theorem 5 imposes no support-boundary pair in this example.
+
+More generally a nonzero boundary from a pointed wavefront cone on connected \(X\) has full support: otherwise it vanishes on the nonempty open complement of its support, and Theorem 7 would make it zero.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The complete calculation in the boundary lesson, Exercise 2, proves that this boundary exists, is not a distribution near zero, and has exactly the positive analytic ray over zero. Away from zero it equals the nonzero analytic function \(e^{-1/x^2}\). Every nonempty real interval contains such a point and an open neighborhood where the section is nonzero. Thus \(\operatorname{supp}v=\mathbb R\), whose relative boundary and exterior normal set are empty. Theorem 5 imposes no support-boundary pair in this example.
+
+More generally a nonzero boundary from a pointed wavefront cone on connected \(X\) has full support: otherwise it vanishes on the nonempty open complement of its support, and Theorem 7 would make it zero.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}support-\allowbreak{}normals-\allowbreak{}force-\allowbreak{}both-\allowbreak{}hyperfunction-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}326-\allowbreak{}330}
+\unituses{\ref{ma:the-upper-boundary-of-exp-minus-one-over-z-squared-exists-as-a-hyperfunction-and-is-never-a-distribution-near-zero-an01}, \ref{ma:boundary-continuation-gives-an-unshifted-test-analytic-functional-limit-in-every-carrier-seminorm-an01}, \ref{ma:a-hyperfunction-with-no-opposite-analytic-singular-pair-on-a-connected-base-is-determined-by-any-nonempty-open-subset-an01}, \ref{ma:a-nonzero-hyperfunction-with-a-fixed-pointed-wavefront-cone-on-a-connected-base-has-full-support-an01}, \ref{ma:compatible-bounded-restrictions-define-a-sheaf-of-hyperfunctions-on-every-euclidean-open-set-an01}}\end{unitnotes}
+
 \section{Opposite wedge boundaries}
 \begin{standing}X is an arbitrary open subset of R\textasciicircum{}n, n>=1. Distribution pairings are complex linear. Fourier transformation uses exp(-i x dot xi), so at imaginary height y the exponential has modulus exp(y dot xi). Gamma is a nonempty open convex cone invariant under all positive dilations; its closure may contain lines. A proper cone here means Gamma is not R\textasciicircum{}n, equivalently 0 is not in Gamma. Holomorphic means jointly continuous and complex differentiable on coordinate slices; the polydisk theorem supplies smoothness, Cauchy–Riemann equations and local power series. For the full-cone theorem f is holomorphic on x in X, y in Gamma, |y|<gamma, with gamma>0. On each slightly enlarged compact real support there are m>=0 an integer, C and a positive permitted height with |f(x+i y)|<=C|y|\textasciicircum{}-m uniformly in all sufficiently small directions of Gamma. The positive dual consists of xi with Y dot xi>=0 for every Y in Gamma. Frequency covectors are nonzero. Analytic wavefront witnesses are sequences bounded in the strong dual of C\textasciicircum{}infinity, with one compact support and one uniform finite-order bound; they equal the distribution on a fixed neighborhood and satisfy A(B(N+1)/|xi|)\textasciicircum{}N on an open frequency cone. All displayed convergence on a fixed cone is a full neighborhood limit, not only a fixed-ray limit. \end{standing}
 \begin{exercise}[a common boundary from opposite open cones is real analytic]\label{ma:a-common-boundary-from-opposite-open-cones-is-real-analytic}
@@ -1314,6 +1547,51 @@ Suppose \(f_+\) and \(f_-\) satisfy the theorem on the cones \(\Gamma\) and \(-\
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}holomorphic-\allowbreak{}boundaries-\allowbreak{}and-\allowbreak{}analytic-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}322-\allowbreak{}322}
 \unituses{\ref{ma:holomorphic-boundaries-have-analytic-wavefront-in-the-positive-dual-cone}, \ref{ma:the-positive-dual-of-an-open-convex-cone-is-closed-and-conic}, \ref{ma:growth-wavefront-singular-support-projection}}\end{unitnotes}
+
+\section{Parameter dependent boundary examples}
+\begin{standing}Real analytic F:X subset R\textasciicircum{}n to Y subset R\textasciicircum{}m has no constant-rank hypothesis. The normal condition excludes every nonzero actual analytic-wavefront covector killed by DF-transpose. Cotangent images always omit zero. Pairings are complex linear. Closed convex cones include zero; pointedness excludes nontrivial lines, and positive duals use nonnegative pairing. Hyperfunctions use compact analytic-\allowbreak{}functional representatives modulo boundary carriers, with bounds in every prescribed complex carrier neighborhood. Scalar-function coordinates use the inverse absolute real Jacobian, continued as an analytic germ; contour determinants remain complex and oriented. Initial n,m>=1; the final zero-dimensional cases are explicit. Strong distribution smoothness is uniform on bounded test families, with spatial test order allowed to grow with parameter derivative order. \end{standing}
+\begin{exercise}[A sufficient spatial test order for q parameter derivatives is M plus q plus one and need not be uniform in q]\label{ma:a-sufficient-spatial-test-order-for-q-parameter-derivatives-is-m-plus-q-plus-one-and-need-not-be-uniform-in-q-an01}
+Under the hypotheses of Lemma 9, suppose the original polynomial exponent is \(M\). Give a sufficient spatial test order for \(q\) parameter derivatives, and explain why the proof does not assert one common order for all \(q\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Cauchy bounds give exponent at most \(M+q\) for a derivative of order \(q\). A Taylor test polynomial of degree \(k\ge M+q\) has integrable remainder (D3) and requires derivatives of the spatial test up to order \(k+1\). Thus \(M+q+1\) is a sufficient test order. Each bounded set of tests controls that finite collection of derivatives, proving the corresponding strong derivative. As \(q\) increases the sufficient order increases; the proof makes no finite-order assertion uniform over all parameter derivatives, and no such assertion is needed for smoothness in the strong distribution topology.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}substitution-\allowbreak{}for-\allowbreak{}hyperfunctions.\allowbreak{}md:\allowbreak{}443-\allowbreak{}443}
+\unituses{\ref{ma:a-polynomially-bounded-holomorphic-side-with-an-interior-horizontal-approach-gives-a-strong-smooth-family-of-distribution-boundaries-an01}, \ref{ma:polydisk-cauchy-power-series}, \ref{ma:directional-test-polynomial-identity}}\end{unitnotes}
+
+\section{Parameter dependent holomorphic boundaries}
+\begin{standing}Real analytic F:X subset R\textasciicircum{}n to Y subset R\textasciicircum{}m has no constant-rank hypothesis. The normal condition excludes every nonzero actual analytic-wavefront covector killed by DF-transpose. Cotangent images always omit zero. Pairings are complex linear. Closed convex cones include zero; pointedness excludes nontrivial lines, and positive duals use nonnegative pairing. Hyperfunctions use compact analytic-\allowbreak{}functional representatives modulo boundary carriers, with bounds in every prescribed complex carrier neighborhood. Scalar-function coordinates use the inverse absolute real Jacobian, continued as an analytic germ; contour determinants remain complex and oriented. Initial n,m>=1; the final zero-dimensional cases are explicit. Strong distribution smoothness is uniform on bounded test families, with spatial test order allowed to grow with parameter derivative order. \end{standing}
+\begin{lemma}[A polynomially bounded holomorphic side with an interior horizontal approach gives a strong smooth family of distribution boundaries]\label{ma:a-polynomially-bounded-holomorphic-side-with-an-interior-horizontal-approach-gives-a-strong-smooth-family-of-distribution-boundaries-an01}
+Let \(f(x,t)\) be a holomorphic side in the joint variables, with polynomial bounds on each compact real neighborhood and each closed approach subcone. Suppose its approach cone contains a vector \((h,0)\), \(h\ne0\). Then its boundaries
+\begin{equation*}
+w_t=\lim_{\delta\downarrow0}f(\,\cdot+i\delta h,t)
+\tag{D1}
+\end{equation*}
+exist as distributions in \(x\), depend smoothly on the real parameter \(t\) in the strong distribution topology, and reconstruct the joint distributional boundary of \(f\).
+\end{lemma}
+\begin{proof}
+Fix a compact real product and a slightly larger one. Because \((h,0)\) is an interior approach direction, a complex polydisk of radius \(c\delta\) about \((x+i\delta h,t)\) remains within a fixed closed approach subcone for sufficiently small \(\delta>0\). Cauchy estimates therefore give, for each parameter multi-index \(\alpha\),
+\begin{equation*}
+|\partial_t^\alpha f(x+i\delta h,t)|
+                    \le C_\alpha\delta^{-M-|\alpha|},
+\tag{D2}
+\end{equation*}
+uniformly on the compact real product. The polynomial exponent \(M\) can be enlarged to an integer.
+
+Apply the full finite Taylor test formula, (2.6)--(2.8) of Holomorphic boundaries in convex cones, with spatial direction \(h\), to \(\partial_t^\alpha f\). Choose the test-polynomial order \(k\ge M+|\alpha|\). In its remainder integral the bound is a constant times
+\begin{equation*}
+s^k(\delta+s)^{-M-|\alpha|}
+                          \le s^{k-M-|\alpha|},\qquad 0<s<T.
+\tag{D3}
+\end{equation*}
+The right side is integrable. On \(s\ge a>0\), all coefficients converge uniformly on the compact \(x,t\) product as \(\delta\to0\). On \(0<s<a\), the integral of the displayed majorant tends to zero with \(a\), uniformly in \(\delta\). The top-height term converges uniformly as well. Since the test derivatives occur only up to order \(k+1\), this proves convergence uniformly for \(t\) in the compact parameter set and for bounded sets of spatial tests.
+
+Do this for every \(\alpha\). The ordinary fundamental theorem along a real parameter segment holds before the limit. The uniform bounds just proved permit passage of its integral to the limit, so the limit for \(\alpha+e_j\) is the \(j\)-th derivative of the limit for \(\alpha\), uniformly on bounded test sets. Repeating proves strong smoothness. The test order may increase with \(\alpha\); no common finite order for all parameter derivatives is claimed.
+
+Finally test with \(\psi(x,t)\in C_c^\infty\). The family \(\psi(\,\cdot,t)\) has a common compact support and uniformly bounded derivatives. Fubini at positive height, followed by the same uniform estimates, identifies the limit with \(\int w_t(\psi(\,\cdot,t))\,dt\). Since translation along \((h,0)\) lies in the original cone, its distributional boundary is exactly this limit. This proves reconstruction. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}substitution-\allowbreak{}for-\allowbreak{}hyperfunctions.\allowbreak{}md:\allowbreak{}280-\allowbreak{}285}
+\unituses{\ref{ma:polydisk-cauchy-power-series}, \ref{ma:directional-test-polynomial-identity}, \ref{ma:uniform-finite-test-bound-in-cone}, \ref{ma:holomorphic-full-cone-boundary}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
 
 \section{Pole wavefront examples}
 \begin{standing}n>=1; all distribution pairings are complex linear. Fourier transformation uses exp(-i x dot xi). Analytic wavefront witnesses have one compact support, one uniform finite-order bound and one common neighborhood on which they equal the distribution. The analytic scale is L\_N=N+1; positive conicity concerns nonzero real covectors. Holomorphic functions are jointly continuous and complex differentiable on each coordinate slice, so the earlier polydisk result supplies smoothness and power series. Here X=R; the upper and lower simple-pole boundary distributions and the symmetric principal value are exactly those of the earlier Cauchy formula, with upper value pv(1/x)-i pi delta\_0.\end{standing}
@@ -1326,6 +1604,67 @@ Compute the analytic wavefront sets of \((x-i0)^{-1}\) and \(\operatorname{pv}(1
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}holomorphic-\allowbreak{}boundaries-\allowbreak{}and-\allowbreak{}analytic-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}333-\allowbreak{}333}
 \unituses{\ref{ma:every-upper-linear-pole-has-exactly-the-positive-conormal-analytic-ray}, \ref{ma:simple-pole-boundary-values-and-jump}, \ref{ma:growth-wavefront-singular-support-projection}, \ref{ma:growth-wavefront-under-algebra-and-differentiation}, \ref{ma:wavefront-conjugation-reflects-covectors}, \ref{ma:derivative-growth-wavefront-definition}, \ref{ma:locally-integrable-functions-are-determined-almost-everywhere-by-tests}}\end{unitnotes}
+
+\section{Projected spherical recovery}
+\begin{standing}p(x,y)=x on Euclidean product open sets, initially n,m>=1. The closed actual support S is proper over the output: S intersect p-inverse(C) is compact inside X times Y for each compact C subset X. Hyperfunctions and analytic functionals are complex linear. Fiber integration uses ordinary Lebesgue measure and scalar distribution coordinates. Compact representatives agree on a whole output patch times every fiber point, including their prescribed zeros outside a compact fiber subset of Y. Canonical K\_d and spherical recovery use unnormalized surface measure; its projection is a finite measure on the entire closed output unit ball. Only nonzero output covectors are singular, and only zero fiber components can survive integration. Zero-dimensional cases are included. \end{standing}
+\begin{lemma}[Compact hyperfunction integration is recovered by projecting the original unnormalized spherical measure onto the whole closed output ball]\label{ma:compact-hyperfunction-integration-is-recovered-by-projecting-the-original-unnormalized-spherical-measure-onto-the-whole-closed-output-ball-an01}
+For sufficiently large \(R\), the exact spherical recovery on
+\(B\times(-R,R)^m\) gives, for every entire \(\phi\) in the output variables,
+\begin{equation*}
+\begin{split}
+ a(\phi\circ p)=\lim_{r\uparrow1}\int_{S^{d-1}}\int_B
+ \int_{(-R,R)^m}
+ U(x+ir\omega',y+ir\omega'')\phi(x)\,dy\,dx\,d\sigma_d(\omega).
+ \end{split}
+\tag{K7}
+\end{equation*}
+The tail estimate (K5) is uniform for \(x\in\overline B\), \(\omega\in S^{d-1}\), and \(r\le1\) close to one. Its integral outside the fiber box tends to zero as \(R\to\infty\), uniformly in \(r\). Thus the radial limit of the integral over the whole fiber is still the left side of (K7): subtract the finite-box integral, bound the tail uniformly, and then let \(R\) increase.
+
+For each \(r<1\), use (K4) with \(z'=x+ir\omega'\) and \(h=r\omega''\). The strict inequality follows from \(r^2(|\omega'|^2+|\omega''|^2)=r^2<1\). Put
+\begin{equation*}
+\mu=(\omega\mapsto\omega')_*\sigma_d,
+\tag{K8}
+\end{equation*}
+a finite measure on the closed output unit ball. The recovered identity becomes
+\begin{equation*}
+a(\phi\circ p)=
+       \lim_{r\uparrow1}\int_{\overline{\mathbb B}_n}
+                    \int_B V(x+ir\omega')\phi(x)\,dx\,d\mu(\omega').
+\tag{K9}
+\end{equation*}
+Its normalization is exactly that of (K1); no division by a sphere area has occurred. Lemma 3 identifies the right side with \(A_\mu^B\) on entire tests. Equality on these tests gives equality of the analytic functionals; the unique extension to real-carrier germs proved in Theorem 5 of the analytic-functional lesson then gives equality on every admissible local test.
+\end{lemma}
+\begin{proof}
+Choose a bounded open \(B\) containing \(p(H)\) with positive distance from \(p(H)\) to \(\partial B\). Formula (K2) and the tail proof show that \(U\) continues near \(\partial B\times\mathbb R^m+i\overline{\mathbb B}_d\), and \(V\) continues near \(\partial B+i\overline{\mathbb B}_n\).
+
+For sufficiently large \(R\), the exact spherical recovery on
+\(B\times(-R,R)^m\) gives, for every entire \(\phi\) in the output variables,
+\begin{equation*}
+\begin{split}
+ a(\phi\circ p)=\lim_{r\uparrow1}\int_{S^{d-1}}\int_B
+ \int_{(-R,R)^m}
+ U(x+ir\omega',y+ir\omega'')\phi(x)\,dy\,dx\,d\sigma_d(\omega).
+ \end{split}
+\tag{K7}
+\end{equation*}
+The tail estimate (K5) is uniform for \(x\in\overline B\), \(\omega\in S^{d-1}\), and \(r\le1\) close to one. Its integral outside the fiber box tends to zero as \(R\to\infty\), uniformly in \(r\). Thus the radial limit of the integral over the whole fiber is still the left side of (K7): subtract the finite-box integral, bound the tail uniformly, and then let \(R\) increase.
+
+For each \(r<1\), use (K4) with \(z'=x+ir\omega'\) and \(h=r\omega''\). The strict inequality follows from \(r^2(|\omega'|^2+|\omega''|^2)=r^2<1\). Put
+\begin{equation*}
+\mu=(\omega\mapsto\omega')_*\sigma_d,
+\tag{K8}
+\end{equation*}
+a finite measure on the closed output unit ball. The recovered identity becomes
+\begin{equation*}
+a(\phi\circ p)=
+       \lim_{r\uparrow1}\int_{\overline{\mathbb B}_n}
+                    \int_B V(x+ir\omega')\phi(x)\,dx\,d\mu(\omega').
+\tag{K9}
+\end{equation*}
+Its normalization is exactly that of (K1); no division by a sphere area has occurred. Lemma 3 identifies the right side with \(A_\mu^B\) on entire tests. Equality on these tests gives equality of the analytic functionals; the unique extension to real-carrier germs proved in Theorem 5 of the analytic-functional lesson then gives equality on every admissible local test.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}integrating-\allowbreak{}hyperfunctions-\allowbreak{}over-\allowbreak{}proper-\allowbreak{}fibers.\allowbreak{}md:\allowbreak{}182-\allowbreak{}206}
+\unituses{\ref{ma:integrating-the-canonical-compact-source-field-gives-exponential-fiber-tails-fiber-shift-invariance-and-continuation-from-horizontal-regularity-an01}, \ref{ma:finite-measures-on-the-closed-angular-ball-give-seminorm-continuous-boundary-functionals-with-only-sphere-endpoint-singular-directions-an01}, \ref{ma:the-continued-spherical-kernel-holomorphically-represents-and-recovers-a-real-compact-analytic-functional-an01}, \ref{ma:real-carried-analytic-functionals-extend-uniquely-to-local-holomorphic-tests-and-preserve-holomorphic-parameter-dependence-an01}, \ref{ma:analytic-functionals-admit-derivatives-local-analytic-multipliers-tensors-transport-and-convolution-with-exact-carrier-bounds-an01}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:the-spherical-fourier-kernel-continues-to-the-bilinear-square-cut-domain-an01}}\end{unitnotes}
 
 \section{Regular remainder counterexamples}
 \begin{standing}n>=1; all distribution pairings are complex linear. Fourier transformation uses exp(-i x dot xi). Analytic wavefront witnesses have one compact support, one uniform finite-order bound and one common neighborhood on which they equal the distribution. The analytic scale is L\_N=N+1; positive conicity concerns nonzero real covectors. Holomorphic functions are jointly continuous and complex differentiable on each coordinate slice, so the earlier polydisk result supplies smoothness and power series. Here h=exp(-1/x²) for x>0 and0 for x<=0. The comparison boundary is the zero holomorphic function on the upper half-plane.\end{standing}
@@ -2195,6 +2534,17 @@ The closed-ball convergence just proved extends (18) to \(y=\omega\). All expone
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}holomorphic-\allowbreak{}decompositions-\allowbreak{}of-\allowbreak{}tempered-\allowbreak{}distributions.\allowbreak{}md:\allowbreak{}157-\allowbreak{}164}
 \unituses{\ref{ma:polynomial-growth-holomorphic-tube-slices-extend-continuously-as-tempered-distributions-to-the-closed-imaginary-ball-an01}, \ref{ma:compact-frequency-transport-fixes-the-spherical-average-normalization-of-a-polynomial-growth-tube-function-an01}, \ref{ma:closed-ball-spherical-multipliers-act-continuously-on-schwartz-space-with-uniform-seminorm-bounds-an01}, \ref{ma:every-tempered-distribution-has-a-normalized-spherical-tube-representation-with-a-closed-ball-boundary-family-an01}}\end{unitnotes}
+
+\section{Wedge boundary open set uniqueness}
+\begin{standing}Hyperfunctions and analytic-\allowbreak{}functional pairings are complex-linear. Real compact carriers require a supremum bound on every complex neighborhood and have unique holomorphic-germ action; compact sections are identified with their actual supports. In the carrier-separation theorem L is a closed real box, J=[a,b]with a<b, and E is a nonempty compact subset of J, with the empty-E and zero-\allowbreak{}dimensional-\allowbreak{}factor cases stated separately. Every analytic fiber germ is tested, not merely a finite family or an unweighted marginal. An exterior normal has its base point x0inF, as required by the cited geometric definition, and is a nonzero differential of a real C2supporting function; N1is read with that base condition. Signed normals include covector reversal, and closures exclude the zero section. C1differentials give limiting normals, not necessarily actual C2witnesses. Analytic maps are used to transport analytic wavefront, while the normal geometry alone is C2covariant. No finite distributional order, real-valuedness, equation or polynomial boundary growth is assumed. \end{standing}
+\begin{lemma}[A growth-free holomorphic wedge boundary on a connected real base is determined by any nonempty open subdomain]\label{ma:a-growth-free-holomorphic-wedge-boundary-on-a-connected-real-base-is-determined-by-any-nonempty-open-subdomain-an01}
+For example, a wavefront contained in a cone \(C\) with \(C\cap(-C)=\{0\}\) satisfies this condition. If \(u=b_\Gamma f\) for a holomorphic function on a wedge with nonempty open convex imaginary cone \(\Gamma\), the full boundary theorem gives \(W(u)\subset X\times(\Gamma^*\setminus0)\). This dual is pointed: if both signs of \(\xi\) pair nonnegatively with every \(y\in\Gamma\), all those pairings are zero; perturbing a point inside the open cone in each coordinate direction gives \(\xi=0\). The uniqueness conclusion therefore applies without any polynomial growth bound.
+\end{lemma}
+\begin{proof}
+For example, a wavefront contained in a cone \(C\) with \(C\cap(-C)=\{0\}\) satisfies this condition. If \(u=b_\Gamma f\) for a holomorphic function on a wedge with nonempty open convex imaginary cone \(\Gamma\), the full boundary theorem gives \(W(u)\subset X\times(\Gamma^*\setminus0)\). This dual is pointed: if both signs of \(\xi\) pair nonnegatively with every \(y\in\Gamma\), all those pairings are zero; perturbing a point inside the open cone in each coordinate direction gives \(\xi=0\). The uniqueness conclusion therefore applies without any polynomial growth bound.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}support-\allowbreak{}normals-\allowbreak{}force-\allowbreak{}both-\allowbreak{}hyperfunction-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}233-\allowbreak{}233}
+\unituses{\ref{ma:a-hyperfunction-with-no-opposite-analytic-singular-pair-on-a-connected-base-is-determined-by-any-nonempty-open-subset-an01}, \ref{ma:dual-of-open-cone-is-pointed}, \ref{ma:a-growth-free-holomorphic-boundary-has-analytic-wavefront-in-the-positive-dual-cone-an01}}\end{unitnotes}
 
 \section{Wedge examples}
 \begin{standing}The dimension n is at least one and all distribution pairings are complex-linear. Fourier transform uses exp(-i x dot xi). Gamma is a nonempty open convex cone invariant under positive scaling, with the full space allowed; Gamma-star consists of covectors having nonnegative pairing with every vector of Gamma. Gamma\_1 is a nonempty open convex cone whose nonzero closed directions lie inside Gamma. In dimension one Gamma\_1 may equal Gamma. Real localization sets X\_1 have compact closure in X. A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. Spherical representations use ordinary area, boundary values B\_omega at x+i omega, and the opposite-point direction x-i theta. \end{standing}
