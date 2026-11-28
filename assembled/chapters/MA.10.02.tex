@@ -7,6 +7,34 @@ Banach-space methods, duality and functional analysis are shared with OA Part 1.
 \end{chapterintro}
 
 \section{Continuous linear functionals}
+\begin{standing}The scalar field is real or complex as specified, and all complex functional pairings are linear with no conjugation. The seminorm extension requires no completeness, normability or Hausdorff property; continuity is asserted only when the controlling seminorm is continuous. Closed-subspace separation assumes a Hausdorff locally convex space. Fixed-support test spaces use every original derivative seminorm and allow arbitrary compact boundaries. The test topology is the finest locally convex topology making these inclusions continuous. Countable selections and scalar completeness are used. Compact metric spaces, empty sets, dimension zero and finite-component versions are treated as stated. OA Corollary6.4(2) is the exact broader provider component; this normalized subspace consequence is not a whole duplicate of its three-part corollary.\end{standing}
+\begin{proposition}[A point outside a closed locally convex linear subspace is separated by a normalized continuous linear functional]\label{ma:a-point-outside-a-closed-locally-convex-linear-subspace-is-separated-by-a-normalized-continuous-linear-functional-an01}
+If \(M\) is a closed linear subspace of a Hausdorff locally convex real or complex space \(E\), and \(x\notin M\), there is a continuous linear \(F\) with \(F|_M=0\) and \(F(x)=1\).
+\end{proposition}
+\begin{proof}
+Choose a balanced convex open neighborhood \(V\) of zero such that \((x+V)\cap M=\varnothing\). Such a neighborhood is contained in a sufficiently small neighborhood supplied by closedness and local convexity; balance ensures \(V=-V\). Its gauge is
+
+\begin{equation*}
+p(v)=\inf\{t>0:v\in tV\}.
+\tag{2}
+\end{equation*}
+
+It is finite because \(V\) is absorbing: continuity of \(t\mapsto tv\) at zero puts small multiples of each \(v\) in \(V\). Convexity proves \(p(v+w)\le p(v)+p(w)\) by choosing any admissible positive \(a,b\), writing \((v+w)/(a+b)\) as a convex combination of \(v/a,w/b\), and taking infima. Balance gives invariance under unit scalars; rescaling the defining set gives \(p(cv)=|c|p(v)\). Thus it is a seminorm. Also \(V=\{p<1\}\): if \(p(v)<1\), an admissible \(t<1\) and balance put \(v\in V\); if \(v\in V\), openness and continuity of real scalar multiplication give \((1+\varepsilon)v\in V\) for some \(\varepsilon>0\), so \(p(v)<1\). Rescaling gives \(\{p<a\}=aV\) for every \(a>0\), proving continuity of the gauge.
+
+No \(x-m\), \(m\in M\), is in \(V\), so \(p(x-m)\ge1\). On \(M+\mathbb Kx\) define \(f(m+cx)=c\); the representation is unique since \(x\notin M\). If \(c\ne0\), homogeneity gives
+
+\begin{equation*}
+\begin{gathered}
+p(m+cx)=|c|p(x+m/c)\\
+\ge |c|=|f(m+cx)|.
+\end{gathered}
+\tag{3}
+\end{equation*}
+
+For \(c=0\) the same bound holds. Proposition 1.1 extends this functional with bound \(p\). It is continuous, vanishes on \(M\), and takes value one at \(x\). This proves precisely the closed-subspace separation used for density in the global approximation lesson and the polynomial approximation lesson; normability and metrizability of \(E\) are unnecessary. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}continuous-\allowbreak{}functionals-\allowbreak{}and-\allowbreak{}test-\allowbreak{}families.\allowbreak{}md:\allowbreak{}24-\allowbreak{}24}
+\unituses{\ref{ma:the-gauge-of-a-balanced-convex-open-zero-neighborhood-is-a-continuous-seminorm-an01}, \texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}hahn-\allowbreak{}banach-\allowbreak{}baire-\allowbreak{}and-\allowbreak{}the-\allowbreak{}basic-\allowbreak{}theorems-\allowbreak{}on-\allowbreak{}banach-\allowbreak{}spaces\#\allowbreak{}3}, \texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}hahn-\allowbreak{}banach-\allowbreak{}baire-\allowbreak{}and-\allowbreak{}the-\allowbreak{}basic-\allowbreak{}theorems-\allowbreak{}on-\allowbreak{}banach-\allowbreak{}spaces\#\allowbreak{}19}}\end{unitnotes}
 \begin{standing}The scalar field is real or complex as specified, and all complex functional pairings are linear with no conjugation. The seminorm extension requires no completeness, normability or Hausdorff property; continuity is asserted only when the controlling seminorm is continuous. Closed-subspace separation assumes a Hausdorff locally convex space. Fixed-support test spaces use every original derivative seminorm and allow arbitrary compact boundaries. The test topology is the finest locally convex topology making these inclusions continuous. Countable selections and scalar completeness are used. Compact metric spaces, empty sets, dimension zero and finite-component versions are treated as stated. \end{standing}
 \begin{exercise}[Range Hahn–Banach extension preserves a seminorm bound through both map and seminorm kernels]\label{ma:range-hahn-banach-extension-preserves-a-seminorm-bound-through-both-map-and-seminorm-kernels-an01}
 Let \(E=\mathcal D(X)\oplus\ell^1\), \(p(w,a)=q(w)+\|a\|_1\), and suppose a linear functional \(f\) on the range of a linear \(T\) has \(|f(Tv)|\le Cp(Tv)\). Show that the extension bound survives a nontrivial kernel of both \(T\) and \(p\), and identify the \(\ell^1\) term.
@@ -15,7 +43,7 @@ Let \(E=\mathcal D(X)\oplus\ell^1\), \(p(w,a)=q(w)+\|a\|_1\), and suppose a line
 \textbf{Solution 1.} If \(Tv=Tv'\), the estimate for their difference gives \(f(T(v-v'))=0\); the range functional is well defined. If a range vector belongs to \(\ker p\), its value is zero. It therefore descends to the image of the range in \(E/\ker p\), with norm at most \(C\). Normed Hahn--Banach and pullback give \(|F(w,a)|\le C(q(w)+\|a\|_1)\). The coefficients \(c_j=F(0,e_j)\) satisfy \(|c_j|\le C\); finite sums and their \(\ell^1\) limits give \(F(0,a)=\sum_jc_ja_j\). This is a complex-linear sum with every scalar coefficient retained.
 \end{proof}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}continuous-\allowbreak{}functionals-\allowbreak{}and-\allowbreak{}test-\allowbreak{}families.\allowbreak{}md:\allowbreak{}146-\allowbreak{}146}
-\unituses{\texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}hahn-\allowbreak{}banach-\allowbreak{}baire-\allowbreak{}and-\allowbreak{}the-\allowbreak{}basic-\allowbreak{}theorems-\allowbreak{}on-\allowbreak{}banach-\allowbreak{}spaces\#\allowbreak{}3}, \texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}compact-\allowbreak{}and-\allowbreak{}trace-\allowbreak{}class-\allowbreak{}operators-\allowbreak{}the-\allowbreak{}predual-\allowbreak{}of-\allowbreak{}b-\allowbreak{}h-\allowbreak{}and-\allowbreak{}the-\allowbreak{}operator-\allowbreak{}topologies\#\allowbreak{}28}}\end{unitnotes}
+\unituses{\texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}hahn-\allowbreak{}banach-\allowbreak{}baire-\allowbreak{}and-\allowbreak{}the-\allowbreak{}basic-\allowbreak{}theorems-\allowbreak{}on-\allowbreak{}banach-\allowbreak{}spaces\#\allowbreak{}3}, \ref{ma:the-complex-linear-dual-of-ell-one-is-isometrically-ell-infinity-by-the-coefficient-pairing-an01}}\end{unitnotes}
 
 \section{Dominated linear extension}
 \begin{standing}The ambient space is R\textasciicircum{}n with n>=1. Distributions and pairings are complex linear, derivatives have the usual transpose signs, and E prime denotes compact support. The closed convex hull ch E is the closure of finite convex combinations. For nonempty bounded E, H\_E(xi)=sup(x dot xi); it can be negative and need not be even. From the convolution theorem onward ch(empty)=empty and empty+E=empty. Compact distributions use canonical support-relative pairings with arbitrary smooth functions. The reflection in the square-integral argument is the conjugate reflection tilde u(x)=overline(u(-\allowbreak{}x)); conjugation is essential for complex factors. H is finite, convex and positively homogeneous on a finite real vector space, L is real linear and dominated by H on V, and v is outside V.\end{standing}
@@ -47,6 +75,28 @@ Taking \(m=0\) or \(k=0\) also bounds both endpoints by finite numbers, so compl
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convex-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}convolution-\allowbreak{}cancellation.\allowbreak{}md:\allowbreak{}30-\allowbreak{}40}
 \unituses{\ref{ma:finite-sublinear-support-data-are-lipschitz-in-the-coordinate-norm-an01}, \ref{ma:real-completeness-and-field-uniqueness}, \ref{ma:complex-field-and-finite-bases}, \ref{ma:finite-coordinate-matrix-comparison}}\end{unitnotes}
+
+\section{Finite hermitian geometry}
+\begin{standing}n>=1, m>=0 and rho>0 are fixed. P\_m contains all complex polynomials of degree at most m, including degree drops. The Hermitian jet inner product is linear in its first variable. Smooth coefficient dependence is real smooth dependence; entire means jointly holomorphic on C\textasciicircum{}n. Lebesgue measure is real2n-\allowbreak{}dimensional.\allowbreak{} The separate n=0 endpoint uses unit mass and does not require punctured support. \end{standing}
+\begin{lemma}[The distance between Hermitian unit vectors modulo a scalar phase is exactly the square root of two minus twice the inner-product modulus]\label{ma:the-distance-between-hermitian-unit-vectors-modulo-a-scalar-phase-is-exactly-the-square-root-of-two-minus-twice-the-inner-product-modulus-an01}
+The distance formula
+
+\[
+ \min_{|a|=1}|v-au|^2=2-2|\langle v,u\rangle|
+ \quad(|u|=|v|=1)
+\]
+\end{lemma}
+\begin{proof}
+\textbf{Solution.} For \(|a|=1\), expand
+
+\[
+ |p-aq|_J^2=2-2\operatorname{Re}
+                       (\overline a\langle p,q\rangle_J).
+\]
+
+The maximum of that real part is \(|\langle p,q\rangle_J|\), attained by choosing its phase when the inner product is nonzero. If it is zero every phase attains zero. Thus the minimum is \(2-2|\langle p,q\rangle_J|\). The hypothesis implies \(|\langle p,q\rangle_J|>\sqrt{1-\delta}\), so the squared distance is less than \(2(1-\sqrt{1-\delta})\leq2\delta\). This treats arbitrary coefficient vectors, irrespective of their actual polynomial degree.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}averaging-\allowbreak{}an-\allowbreak{}entire-\allowbreak{}function-\allowbreak{}while-\allowbreak{}avoiding-\allowbreak{}polynomial-\allowbreak{}zeros.\allowbreak{}md:\allowbreak{}70-\allowbreak{}75}\end{unitnotes}
 
 \section{Finite matrix identities}
 \begin{standing}Open ambient domains are Euclidean; distributions pair complex-linearly with compact smooth tests. Fourier transform uses exp(-i x dot xi), with inverse factor (2pi)\textasciicircum{}(-n). The derivative-growth sequence is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. W\_L denotes that wavefront and W\_infinity denotes ordinary smooth wavefront. All submanifolds here are embedded, relatively closed and without boundary. Densities are scalar distributions relative to the ambient Euclidean volume, and restriction to a submanifold uses its induced volume. Weights may be complex and vanish at points of their support. Empty determinants and zero-dimensional Gram volume factors are one. G is real symmetric positive definite; A is any set of coordinate indices.\end{standing}
@@ -168,6 +218,17 @@ Thus \(v\in U\) and continuity gives \(Tv=y\). Hence \(W_1\subset T(U)\). Transl
 \begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}456-\allowbreak{}481}
 \unituses{\ref{ma:countable-seminorm-metric}, \texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}hahn-\allowbreak{}banach-\allowbreak{}baire-\allowbreak{}and-\allowbreak{}the-\allowbreak{}basic-\allowbreak{}theorems-\allowbreak{}on-\allowbreak{}banach-\allowbreak{}spaces\#\allowbreak{}5}, \ref{ma:real-completeness-and-field-uniqueness}}
 \unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}411-\allowbreak{}436}\end{unitnotes}
+
+\section{Holomorphic supremum spaces}
+\begin{standing}Only Sections7.1–7.2 are selected. The vector dimension is arbitrary finite, all pairings are bilinear and coefficients may be complex. For the analytic Cauchy construction, z is complex tangential and q is a real parameter: coefficients are holomorphic near the closed outer polydisk and smooth in q with the required derivatives bounded. The uniqueness application has real analytic coefficients and arbitrary vector distributions, with no trace or growth assumption. The real quadratic coordinate change uses sum z\_j squared as its holomorphic extension, not the nonholomorphic complex modulus. \end{standing}
+\begin{lemma}[Finite-vector holomorphic functions continuous on a closed polydisk form a complete supremum norm space]\label{ma:finite-vector-holomorphic-functions-continuous-on-a-closed-polydisk-form-a-complete-supremum-norm-space-an01}
+Let \(z\in\mathbb C^d\), and let \(V_0\Subset V_1\) be concentric polydisks. Insert intermediate polydisks \(V_s\), \(0\le s\le1\), whose radii grow linearly with \(s\). Let \(\mathcal H_s\) be the Banach space of continuous vector-valued functions on \(\overline{V_s}\), holomorphic inside, with its supremum norm. Uniform limits remain holomorphic by Cauchy's formula, so these spaces are complete. Suppose
+\end{lemma}
+\begin{proof}
+Let \(z\in\mathbb C^d\), and let \(V_0\Subset V_1\) be concentric polydisks. Insert intermediate polydisks \(V_s\), \(0\le s\le1\), whose radii grow linearly with \(s\). Let \(\mathcal H_s\) be the Banach space of continuous vector-valued functions on \(\overline{V_s}\), holomorphic inside, with its supremum norm. Uniform limits remain holomorphic by Cauchy's formula, so these spaces are complete. Suppose
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}fundamental-\allowbreak{}solutions-\allowbreak{}in-\allowbreak{}shrinking-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}374-\allowbreak{}374}
+\unituses{\ref{ma:cauchy-bounds-cc-12-a-compact-uniform-limit-of-holomorphic-functions-is-holomorphic-with-compact-uniform-convergence-of-every-fixed-derivative}, \texttt{ext:\allowbreak{}Finite-\allowbreak{}dimensional complex completeness and uniform Cauchy-\allowbreak{}limit completeness; exact OA home remains to be compared}}\end{unitnotes}
 
 \section{Integration of vector values}
 \begin{standing}Euclidean space has completed Lebesgue measure and positive finite dimension. Functions in Lp are classes modulo almost-everywhere equality, represented by Borel functions when product measurability is used. Fourier transform is Ff(xi)=integral exp(-ix.xi)f(x)dx, inverse factor(2pi)\textasciicircum{}(-n), unitary map(2pi)\textasciicircum{}(-n/2)F, and D\_j=-i partial\_j. Distribution pairings are complex bilinear; Hilbert inner products are linear in the first argument. Norm approximation is restricted to1<=p<infinity; the separate uniform assertion requires bounded uniform continuity. Sobolev orders k,m are nonnegative integers.\end{standing}
@@ -838,6 +899,17 @@ Open balls centered at this countable family with positive rational radii form a
 \end{proof}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}continuous-\allowbreak{}functionals-\allowbreak{}and-\allowbreak{}test-\allowbreak{}families.\allowbreak{}md:\allowbreak{}82-\allowbreak{}90}
 \unituses{\ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:countable-euclidean-bases-local-finiteness}}\end{unitnotes}
+
+\section{Sequence space duality}
+\begin{standing}The scalar field is real or complex as specified, and all complex functional pairings are linear with no conjugation. The seminorm extension requires no completeness, normability or Hausdorff property; continuity is asserted only when the controlling seminorm is continuous. Closed-subspace separation assumes a Hausdorff locally convex space. Fixed-support test spaces use every original derivative seminorm and allow arbitrary compact boundaries. The test topology is the finest locally convex topology making these inclusions continuous. Countable selections and scalar completeness are used. Compact metric spaces, empty sets, dimension zero and finite-component versions are treated as stated. The exact broader provider is part(b) of OA Example5.1 for arbitrary index sets. Its additional c0 duality part(a) is not part of this countable statement, so no whole-compound duplicate is assigned.\end{standing}
+\begin{lemma}[The complex-linear dual of ell one is isometrically ell infinity by the coefficient pairing]\label{ma:the-complex-linear-dual-of-ell-one-is-isometrically-ell-infinity-by-the-coefficient-pairing-an01}
+\textbf{The range adapter for the distributional solvability lesson.} The seminorm on \(\mathcal D(X)\oplus\ell^1\) is \(p(w,a)=C(q(w)+\|a\|_1)\). The estimate in that lesson kills the kernel of \(Tv=(P^tv,(v(\psi_j))_j)\), so \(Tv\mapsto f(v)\) is a well-defined functional bounded by \(p\). Proposition 1.1 supplies exactly the extension used there, with every original factor retained. For its \(\ell^1\) restriction, let \(c_j=F(0,e_j)\). Then \(|c_j|\le C\), finite sums give \(F(0,a)=\sum c_ja_j\) for finite-support \(a\), and truncation convergence in \(\ell^1\) gives that equality for every \(a\in\ell^1\). Conversely a bounded sequence defines such a functional by an absolutely convergent sum, with norm \(\sup_j|c_j|\), attained in the supremum sense by coordinate vectors. There is no conjugation in this complex-linear pairing.
+\end{lemma}
+\begin{proof}
+\textbf{The range adapter for the distributional solvability lesson.} The seminorm on \(\mathcal D(X)\oplus\ell^1\) is \(p(w,a)=C(q(w)+\|a\|_1)\). The estimate in that lesson kills the kernel of \(Tv=(P^tv,(v(\psi_j))_j)\), so \(Tv\mapsto f(v)\) is a well-defined functional bounded by \(p\). Proposition 1.1 supplies exactly the extension used there, with every original factor retained. For its \(\ell^1\) restriction, let \(c_j=F(0,e_j)\). Then \(|c_j|\le C\), finite sums give \(F(0,a)=\sum c_ja_j\) for finite-support \(a\), and truncation convergence in \(\ell^1\) gives that equality for every \(a\in\ell^1\). Conversely a bounded sequence defines such a functional by an absolutely convergent sum, with norm \(\sup_j|c_j|\), attained in the supremum sense by coordinate vectors. There is no conjugation in this complex-linear pairing.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}continuous-\allowbreak{}functionals-\allowbreak{}and-\allowbreak{}test-\allowbreak{}families.\allowbreak{}md:\allowbreak{}47-\allowbreak{}47}
+\unituses{\ref{ma:real-completeness-and-field-uniqueness}, \texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}compact-\allowbreak{}and-\allowbreak{}trace-\allowbreak{}class-\allowbreak{}operators-\allowbreak{}the-\allowbreak{}predual-\allowbreak{}of-\allowbreak{}b-\allowbreak{}h-\allowbreak{}and-\allowbreak{}the-\allowbreak{}operator-\allowbreak{}topologies\#\allowbreak{}28}}\end{unitnotes}
 
 \section{Uniform boundedness}
 \begin{standing}Real or complex Frechet spaces use a countable family of separating seminorms and the topology of finite intersections of seminorm balls. Completeness is with respect to sum\_j2\textasciicircum{}-j min(1,p\_j(x-y)). A target may have a continuous seminorm q with nontrivial null directions. Family indices may be uncountable and the family may be empty. Each L\_t:E->F is linear and continuous, q is a fixed continuous seminorm on F, and sup\_t q(L\_t x)<infinity for each x. In the distribution application E=D\_K(Omega) and q=absolute value.\end{standing}

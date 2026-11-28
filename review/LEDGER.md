@@ -201,3 +201,33 @@ Compared with Unchanged checkpoint03 restored at continuation start2026-11-28T02
 4,258 reviewed records = 2,253 original swept records + 2,005 recovered records; 9,974 original statements remain pending. The aggregate has 17,475 edges, 4,106 original bindings adjudicated and 21,702 pending; 142 references resolved and 2,108 pending. There are 545 internal duplicate pointers,36 OA pointers and 4,367 check events. Source states: {"not-reported-read": 648, "full-source-read": 146, "partial-or-comparison-read": 40}.
 
 All writers paused at a stable boundary. Root harmonic fields, analytic convolution, complex ideals and compact factors; kernel strip/oriented results; homogeneous paired expansions; and positivity historical components have exact source records. Zero structural errors/warnings, zero full recursive certificates and no completed part or chapter. See RESUME and the dated formal review for the remaining gates. No archive is created by this preparation step.
+
+### Checkpoint 07 persistence confirmed
+
+MA_REFERENCE_checkpoint_07.zip was created at 2026-11-28T05:20:26.295900+00:00 and persistently saved with identifier libfile_df902d65d3d08191a9727c40d85aee8f. Its digest is 6315cb209c6a5bd5acb77f2375fcd5036fc22f1d0fd952bd581250cc194f7778. Returned version attributes were applied to the local file in the same tool transaction. The archive is immutable. The aggregate was structurally validated before packaging. To avoid an early next checkpoint, checkpoint08 is not before 2026-11-28T06:05:26.295900+00:00 (2026-11-28T07:05:26.295900+01:00 locally),45minutes after this archive creation.
+
+### Checkpoint08 prepared state — 2026-11-28T07:03:08.316644+01:00
+
+4,824 proposed editorial units = 2,458 swept records + 2,366 recovered results. The original-statement queue retains 9,769 pending rows. There are 19,463 reviewed edges, 4,562 adjudicated input bindings and 21,246 pending bindings; 216 unresolved references now have decisions, with 2,034 pending. There are 585 internal duplicate pointers, 36 OA pointers, and 4,992 check events. Source states: {"not-reported-read": 622, "full-source-read": 165, "partial-or-comparison-read": 47}.
+
+Formal review 1, 2026-11-28T05:20:08.028029+00:00, recorded 970 status transitions of existing open rows; 1376 newly discovered rows were excluded. Consecutive no-movement reviews: 0. Decision: continue-substantive-work. Next review not before 2026-11-28T06:20:08.028029+00:00.
+
+Writers paused at a stable boundary. New root concentration and exact-halfspace proofs, kernel partial smoothing/providers, homogeneous parameter Morse, and positivity Gaussian originals/boundary providers preserve their exact read scopes. No full recursive certificate or completed chapter is claimed. Archive preparation creates no ZIP.
+
+### Checkpoint 08 persistence confirmed
+
+MA_REFERENCE_checkpoint_08.zip was created at 2026-11-28T06:05:33.737771+00:00 and persistently saved with identifier libfile_697e25a8de40819188e321c3aed5d7c7. Its digest is bb18606565e5323a2764854b4a1cac3eff634b20ff5ac7f753c3a20cf27702a9. Returned version attributes were applied to the local file in the same tool transaction. The archive is immutable. The aggregate was structurally validated before packaging. To avoid an early next checkpoint, checkpoint09 is not before 2026-11-28T06:50:33.737771+00:00 (2026-11-28T07:50:33.737771+01:00 locally),45minutes after this archive creation.
+
+### Formal progress review 2 — 2026-11-28T07:20:15.003406+01:00
+
+Every open part, chapter and known unit is listed in `progress/review_002/OPEN_ROWS.tsv`, with its actual state and remaining gate. There are 10 part rows, 65 chapter rows and 14746 unit rows. The dated main questions and strongest recorded reductions are in `progress/review_002/MAIN_GATES.jsonl`.
+
+Compared with Previous immutable formal review snapshot. There are 295 status changes of already-known rows, recorded individually in `progress/review_002/STATUS_TRANSITIONS.tsv`. Newly discovered rows (514), packaging and bibliography additions are not counted as movement. Movement=True; consecutive no-movement reviews=0; decision=continue-substantive-work. All changes are editorial/proposed; no part or chapter is complete and zero recursive whole-proof certificates are claimed.
+
+### Checkpoint09 prepared state — 2026-11-28T07:48:26.469406+01:00
+
+5,434 proposed editorial units = 2,690 swept records + 2,744 recovered results. The original-statement queue retains 9,537 pending rows. There are 21,504 reviewed edges, 4,921 adjudicated input bindings and 20,887 pending bindings; 271 original unresolved references now have decisions, with 1,979 pending. There are 643 internal duplicate pointers, 34 OA pointers, and 5,608 check events. Source states: {"not-reported-read": 608, "full-source-read": 176, "partial-or-comparison-read": 50}.
+
+Formal review 2, 2026-11-28T06:20:15.003406+00:00, recorded 295 status transitions of existing open rows; 514 newly discovered rows were excluded. Consecutive no-movement reviews: 0. Decision: continue-substantive-work. Next review not before 2026-11-28T07:20:15.003406+00:00.
+
+Stable writers, exact source scopes and validation were checked. L200 order reduction has an actual formula refutation and corrected component with exact computation; boundary-flux comparisons distinguish exact components from generalizations. No whole recursive certificate, completed chapter or confirmed gap audit is claimed. This preparation creates no ZIP.

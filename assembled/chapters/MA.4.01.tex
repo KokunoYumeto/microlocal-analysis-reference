@@ -6,6 +6,313 @@
 The planned chapter establishes existence of fundamental solutions and division results for constant-coefficient operators. It converts the Fourier-side polynomial problem into distributional solutions.
 \end{chapterintro}
 
+\section{Active polynomial directions}
+\begin{standing}P is a nonzero complex polynomial on a positive-\allowbreak{}dimensional real Euclidean space, D=-i partial, complex-linear distribution pairings. Active and inactive spaces are real orthogonal spaces even for complex coefficients. The hyperplane expansion and order bound are local; no global finite order is assumed. Zero active dimension uses scalar inversion. \end{standing}
+\begin{lemma}[Inactive real directions are exactly polynomial translation-invariant directions and active directions span the real and imaginary gradient coefficients]\label{ma:inactive-real-directions-are-exactly-polynomial-translation-invariant-directions-and-active-directions-span-the-real-and-imaginary-gradient-coefficients-an01}
+A vector \(v\) belongs to \(N_P\) precisely when
+\[
+P(\xi+tv)=P(\xi)\qquad(\xi\in\mathbb R^n,\ t\in\mathbb R).
+\]
+The space \(V_P\) is the real span of the real and imaginary parts of all coefficient vectors of the vector-valued polynomial \(\nabla P\).
+\end{lemma}
+\begin{proof}
+Differentiate the displayed identity in \(t\) to get necessity. Conversely, the derivative of \(t\mapsto P(\xi+tv)\) vanishes everywhere when \(v\in N_P\), so the function is constant. If \(\nabla P(\xi)=\sum_\beta a_\beta\xi^\beta\) with \(a_\beta\in\mathbb C^n\), the identity \(v\cdot\nabla P=0\) says exactly that \(v\) is perpendicular to every \(\operatorname{Re}a_\beta\) and \(\operatorname{Im}a_\beta\). Taking orthogonal complements proves the span description. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}fundamental-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}active-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}42-\allowbreak{}46}
+\unituses{\texttt{ext:\allowbreak{}orthogonal complement and orthonormal coordinate completion in finite real Euclidean spaces (exact OA home pending)}}\end{unitnotes}
+
+\section{Canonical kernel estimates}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{lemma}[Slowly expanding frequency windows form a partition with exact derivative and support-volume bounds]\label{ma:slowly-expanding-frequency-windows-form-a-partition-with-exact-derivative-and-support-volume-bounds-an01}
+Choose a nonnegative \(\psi\in C_c^\infty(B(0,1))\) of integral one. For \(0<\epsilon<1\), to be chosen below, set
+\begin{equation*}
+\begin{gathered}
+\langle\xi\rangle=(1+|\xi|^2)^{1/2},\\
+y_\epsilon(\xi,\eta)
+=\langle\xi\rangle^{-n\epsilon}
+\psi\big((\eta-\xi)\langle\xi\rangle^{-\epsilon}\big).
+\end{gathered}
+\tag{13}
+\end{equation*}
+Then
+\begin{equation*}
+\int_{\mathbb R^n}y_\epsilon(\xi,\eta)\,d\eta=1.
+\tag{14}
+\end{equation*}
+On its support, \(|\eta-\xi|\leq\langle\xi\rangle^\epsilon\). For large \(|\eta|\), the two frequency lengths are comparable, and
+\begin{equation*}
+\begin{gathered}
+|\xi-\eta|\leq C\langle\eta\rangle^\epsilon,\\
+|\partial_\xi^\alpha y_\epsilon(\xi,\eta)|
+\leq C_\alpha
+\langle\eta\rangle^{-(n+|\alpha|)\epsilon}.
+\end{gathered}
+\tag{15}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+To check the derivative estimate, each derivative of the argument of \(\psi\) costs at most \(\langle\xi\rangle^{-\epsilon}\): differentiation of \(\eta-\xi\) gives that factor, while differentiation of the scale gives \(\langle\xi\rangle^{-1}\) times a bounded argument on the support. Further derivatives obey the same bound because \(\epsilon<1\). Differentiating the prefactor only improves it. The support in \(\xi\), for fixed large \(\eta\), has volume at most \(C\langle\eta\rangle^{n\epsilon}\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}181-\allowbreak{}204}
+\unituses{\ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{lemma}[Joint directional localization approximation gives uniform spatial separation from the nearby active spaces]\label{ma:joint-directional-localization-approximation-gives-uniform-spatial-separation-from-the-nearby-active-spaces-an01}
+The graph approximation theorem in the symbols-at-infinity lesson gives \(b>0\) and, for each sufficiently large \(\eta\in\Gamma_b\), a unit \(\omega_\eta\) and \(Q_\eta\in\mathcal L_{\omega_\eta}(P)\) such that
+\begin{equation*}
+\begin{gathered}
+T_P(\eta)=Q_\eta+R_\eta,\\
+|R_\eta|_J\leq C|\eta|^{-b},\\
+\left|\omega_\eta-\frac{\eta}{|\eta|}\right|\leq C|\eta|^{-b}.
+\end{gathered}
+\tag{21}
+\end{equation*}
+Increasing the lower bound on \(|\eta|\) ensures \(\omega_\eta\in\Gamma_0\). There is a constant \(\delta>0\) such that
+\begin{equation*}
+\operatorname{dist}(x,V_{Q_\eta})\geq\delta
+\quad(x\in K).
+\tag{22}
+\end{equation*}
+Indeed, if these distances tended to zero, choose nearest points in \(V_{Q_\eta}\) to points of \(K\), and convergent subsequences of the base points and unit directions. Their limits would lie in \(\mathcal F_P\) and \(K\times\overline{\Gamma_0}\), a contradiction. This uses the closure in (1); no continuity of \(Q\mapsto V_Q\) is needed.
+
+Choose
+\begin{equation*}
+0<\epsilon<1,\qquad 2m\epsilon\leq b.
+\tag{23}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+\begin{equation*}
+\operatorname{dist}(x,V_{Q_\eta})\geq\delta
+\quad(x\in K).
+\tag{22}
+\end{equation*}
+Indeed, if these distances tended to zero, choose nearest points in \(V_{Q_\eta}\) to points of \(K\), and convergent subsequences of the base points and unit directions. Their limits would lie in \(\mathcal F_P\) and \(K\times\overline{\Gamma_0}\), a contradiction. This uses the closure in (1); no continuity of \(Q\mapsto V_Q\) is needed.
+
+Choose
+\begin{equation*}
+0<\epsilon<1,\qquad 2m\epsilon\leq b.
+\tag{23}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}247-\allowbreak{}266}
+\unituses{\ref{ma:normalized-translated-polynomials-approach-their-joint-directional-localization-graph-at-a-uniform-positive-power-rate-an01}, \ref{ma:the-limiting-active-space-carrier-is-closed-conic-and-its-base-projection-is-closed-an01}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{lemma}[Inactive-direction derivatives of the nearby polynomial and averaging amplitude gain one window power per derivative]\label{ma:inactive-direction-derivatives-of-the-nearby-polynomial-and-averaging-amplitude-gain-one-window-power-per-derivative-an01}
+\begin{equation*}
+0<\epsilon<1,\qquad 2m\epsilon\leq b.
+\tag{23}
+\end{equation*}
+For \(m=0\), only the first inequality is needed. Write \(\partial_t=t\cdot\partial_\xi\) for a real vector \(t\in N_{Q_\eta}\). When \(j\geq1\), \(\partial_t^jQ_\eta=0\). The finite Taylor formula applied to \(R_\eta\), at \(u=\xi-\eta\), gives for \(1\leq j\leq m\)
+\begin{equation*}
+\begin{aligned}
+\left|\partial_t^j P_\xi\right|_J
+&\leq C_j S_P(\eta)|t|^j\\
+&\quad\cdot|\eta|^{-b}(1+|u|)^{m-j}.
+\end{aligned}
+\tag{24}
+\end{equation*}
+Here the left side is the coefficient norm of the polynomial obtained by differentiating \(P_\xi\) with respect to its center. Higher \(j\)'s give zero. The moderate reverse shift estimate gives
+\begin{equation*}
+S_P(\eta)\leq
+C S_P(\xi)(1+|u|)^m.
+\tag{25}
+\end{equation*}
+For \(|u|\leq C\langle\eta\rangle^\epsilon\), (23)--(25) imply, for every \(j\geq1\),
+\begin{equation*}
+\left|\partial_t^j P_\xi\right|_J
+\leq C_j S_P(\xi)|t|^j
+\langle\eta\rangle^{-j\epsilon}.
+\tag{26}
+\end{equation*}
+The exponent before using (23) is \(-b+(2m-j)\epsilon\), which is at most \(-j\epsilon\). This is why a power rate in (21) was needed.
+
+Apply the homogeneous-function lemma, Lemma 7.1 of the symbols-at-infinity lesson, to the curve \(s\mapsto P_{\xi+st}\) and the coefficient function \(A(q,z)\), of degree \(-1\). Its constants are uniform on the compact \(z\)-set. Equation (26) gives
+\begin{equation*}
+\begin{gathered}
+|\partial_t^j A(P_\xi,z)|\\
+\leq C_j S_P(\xi)^{-1}|t|^j\langle\eta\rangle^{-j\epsilon},
+\qquad j\geq0.
+\end{gathered}
+\tag{27}
+\end{equation*}
+For \(j=0\) this is the original averaging bound. Combining with (15) and using \(S_P(\xi)^{-1}\leq C_P\), we obtain
+\begin{equation*}
+|\partial_t^j(y_\epsilon A)(\xi,\eta,z)|
+\leq C_j |t|^j
+\langle\eta\rangle^{-(n+j)\epsilon}.
+\tag{28}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+\begin{equation*}
+\begin{aligned}
+\left|\partial_t^j P_\xi\right|_J
+&\leq C_j S_P(\eta)|t|^j\\
+&\quad\cdot|\eta|^{-b}(1+|u|)^{m-j}.
+\end{aligned}
+\tag{24}
+\end{equation*}
+Here the left side is the coefficient norm of the polynomial obtained by differentiating \(P_\xi\) with respect to its center. Higher \(j\)'s give zero. The moderate reverse shift estimate gives
+\begin{equation*}
+S_P(\eta)\leq
+C S_P(\xi)(1+|u|)^m.
+\tag{25}
+\end{equation*}
+For \(|u|\leq C\langle\eta\rangle^\epsilon\), (23)--(25) imply, for every \(j\geq1\),
+\begin{equation*}
+\left|\partial_t^j P_\xi\right|_J
+\leq C_j S_P(\xi)|t|^j
+\langle\eta\rangle^{-j\epsilon}.
+\tag{26}
+\end{equation*}
+The exponent before using (23) is \(-b+(2m-j)\epsilon\), which is at most \(-j\epsilon\). This is why a power rate in (21) was needed.
+
+Apply the homogeneous-function lemma, Lemma 7.1 of the symbols-at-infinity lesson, to the curve \(s\mapsto P_{\xi+st}\) and the coefficient function \(A(q,z)\), of degree \(-1\). Its constants are uniform on the compact \(z\)-set. Equation (26) gives
+\begin{equation*}
+\begin{gathered}
+|\partial_t^j A(P_\xi,z)|\\
+\leq C_j S_P(\xi)^{-1}|t|^j\langle\eta\rangle^{-j\epsilon},
+\qquad j\geq0.
+\end{gathered}
+\tag{27}
+\end{equation*}
+For \(j=0\) this is the original averaging bound. Combining with (15) and using \(S_P(\xi)^{-1}\leq C_P\), we obtain
+\begin{equation*}
+|\partial_t^j(y_\epsilon A)(\xi,\eta,z)|
+\leq C_j |t|^j
+\langle\eta\rangle^{-(n+j)\epsilon}.
+\tag{28}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}268-\allowbreak{}308}
+\unituses{\ref{ma:joint-directional-localization-approximation-gives-uniform-spatial-separation-from-the-nearby-active-spaces-an01}, \ref{ma:a-smooth-homogeneous-coefficient-function-has-quantitative-curve-derivatives-with-the-exact-derivative-order-exponents-an01}, \ref{ma:the-full-derivative-norm-of-every-nonzero-bounded-degree-polynomial-is-a-uniformly-moderate-weight-an01}, \ref{ma:the-divided-averaging-density-extends-smoothly-through-denominator-zeros-and-has-every-homogeneous-coefficient-differential-bound-an01}}\end{unitnotes}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{lemma}[The averaging inverse is the distributional integral of smooth frequency-window kernels]\label{ma:the-averaging-inverse-is-the-distributional-integral-of-smooth-frequency-window-kernels-an01}
+Define the smooth function of \(x\)
+\begin{equation*}
+\begin{aligned}
+E_\eta(x)&=(2\pi)^{-n}\int\!\!\int\\
+&\quad e^{ix\cdot(\xi+z)}y_\epsilon(\xi,\eta)\\
+&\quad\cdot A(P_\xi,z)\,d\lambda(z)\,d\xi.
+\end{aligned}
+\tag{16}
+\end{equation*}
+For fixed \(\eta\), the \(\xi\)-set in this integral is compact. For tests of compact support the rapid decrease of their entire Fourier transforms, uniformly on the compact \(z\)-set, and \(S_P(\xi)\geq c_P>0\) justify Fubini. Equations (11) and (14) give, in distributions,
+\begin{equation*}
+E_\rho(P)=\int E_\eta\,d\eta.
+\tag{17}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+For fixed \(\eta\), the \(\xi\)-set in this integral is compact. For tests of compact support the rapid decrease of their entire Fourier transforms, uniformly on the compact \(z\)-set, and \(S_P(\xi)\geq c_P>0\) justify Fubini. Equations (11) and (14) give, in distributions,
+\begin{equation*}
+E_\rho(P)=\int E_\eta\,d\eta.
+\tag{17}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}208-\allowbreak{}220}
+\unituses{\ref{ma:slowly-expanding-frequency-windows-form-a-partition-with-exact-derivative-and-support-volume-bounds-an01}, \ref{ma:smooth-polynomial-averaging-gives-a-strongly-smooth-family-of-regular-fundamental-solutions-with-prescribed-positive-exponential-rate-and-active-subspace-support-an01}, \ref{ma:the-divided-averaging-density-extends-smoothly-through-denominator-zeros-and-has-every-homogeneous-coefficient-differential-bound-an01}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{lemma}[Frequency-window centers away from the observed cone contribute arbitrary rapid localized Fourier decrease]\label{ma:frequency-window-centers-away-from-the-observed-cone-contribute-arbitrary-rapid-localized-fourier-decrease-an01}
+Let \(\phi\in C_c^\infty(\Omega)\). When \(\eta\notin\Gamma_b\) is large and \((\xi,\eta)\) belongs to the support of \(y_\epsilon\), (15) implies \(\xi\notin\Gamma_a\). Angular separation then gives
+\begin{equation*}
+|\tau-\xi|\geq c(|\tau|+|\xi|)
+\quad(\tau\in\overline\Gamma).
+\tag{19}
+\end{equation*}
+The transform of \(\phi E_\eta\) is obtained from (16) by replacing its exponential with \(\widehat\phi(\tau-\xi-z)\). Compact support of \(\phi\) gives arbitrary power decrease in the real part of this argument, uniformly in \(z\). Bound \(A(P_\xi,z)\) by \(C/S_P(\xi)\leq C_P\). Its integral against \(y_\epsilon\) is uniformly bounded, by the amplitude and volume estimates (15). Equation (19) thus gives, for every \(N\),
+\begin{equation*}
+|\widehat{\phi E_\eta}(\tau)|
+\leq C_N(1+|\tau|+|\eta|)^{-N}
+\tag{20}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Let \(\phi\in C_c^\infty(\Omega)\). When \(\eta\notin\Gamma_b\) is large and \((\xi,\eta)\) belongs to the support of \(y_\epsilon\), (15) implies \(\xi\notin\Gamma_a\). Angular separation then gives
+\begin{equation*}
+|\tau-\xi|\geq c(|\tau|+|\xi|)
+\quad(\tau\in\overline\Gamma).
+\tag{19}
+\end{equation*}
+The transform of \(\phi E_\eta\) is obtained from (16) by replacing its exponential with \(\widehat\phi(\tau-\xi-z)\). Compact support of \(\phi\) gives arbitrary power decrease in the real part of this argument, uniformly in \(z\). Bound \(A(P_\xi,z)\) by \(C/S_P(\xi)\leq C_P\). Its integral against \(y_\epsilon\) is uniformly bounded, by the amplitude and volume estimates (15). Equation (19) thus gives, for every \(N\),
+\begin{equation*}
+|\widehat{\phi E_\eta}(\tau)|
+\leq C_N(1+|\tau|+|\eta|)^{-N}
+\tag{20}
+\end{equation*}
+for these large centers. For bounded centers, the \(\xi\)-set is bounded, and the same argument gives arbitrary decrease in \(\tau\) uniformly over that bounded set. Integrating the part with \(\eta\notin\Gamma_b\) therefore gives rapid decrease on \(\Gamma\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}232-\allowbreak{}242}
+\unituses{\ref{ma:slowly-expanding-frequency-windows-form-a-partition-with-exact-derivative-and-support-volume-bounds-an01}, \ref{ma:the-averaging-inverse-is-the-distributional-integral-of-smooth-frequency-window-kernels-an01}, \ref{ma:the-divided-averaging-density-extends-smoothly-through-denominator-zeros-and-has-every-homogeneous-coefficient-differential-bound-an01}, \ref{ma:separated-closed-cone-directions-give-the-exact-lower-bound-for-the-difference-of-two-frequencies-an01}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}}\end{unitnotes}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{lemma}[Repeated inactive-direction integration by parts gives all spatial derivatives of the window kernel integrable after sufficiently many repetitions]\label{ma:repeated-inactive-direction-integration-by-parts-gives-all-spatial-derivatives-of-the-window-kernel-integrable-after-sufficiently-many-repetitions-an01}
+Multiplication of the exponential in (16) by \(t\cdot x\) is its derivative in \(\xi\), up to a factor of \(i\). Integrating by parts \(j\) times in that direction, with no boundary term because the amplitude has compact \(\xi\)-support, gives
+\begin{equation*}
+\begin{gathered}
+|(t\cdot x)^j E_\eta(x)|
+\leq C_{K,j}|t|^j\langle\eta\rangle^{-j\epsilon},\\
+x\in K.
+\end{gathered}
+\tag{29}
+\end{equation*}
+The factor \(\langle\eta\rangle^{-n\epsilon}\) in (28) is canceled by the support volume. The imaginary part of the exponential is bounded uniformly for \(x\in K\) and \(z\) in its compact set.
+
+The same argument applies after an arbitrary spatial derivative \(\partial_x^\alpha\). It inserts a polynomial \((i(\xi+z))^\alpha\), bounded by \(C_\alpha\langle\eta\rangle^{|\alpha|}\). When integration by parts differentiates this factor \(l\) times, it costs at most \(C|t|^l\langle\eta\rangle^{|\alpha|-l}\), or gives zero. Since \(\epsilon<1\), this is bounded by \(C|t|^l\langle\eta\rangle^{|\alpha|-l\epsilon}\). The full Leibniz sum therefore gives
+\begin{equation*}
+\begin{aligned}
+|(t\cdot x)^j\partial_x^\alpha E_\eta(x)|
+&\leq C_{K,\alpha,j}|t|^j\\
+&\quad\cdot\langle\eta\rangle^{|\alpha|-j\epsilon}.
+\end{aligned}
+\tag{30}
+\end{equation*}
+
+For each \(x\in K\), choose a unit \(t\in N_{Q_\eta}\) maximizing \(|t\cdot x|\). It equals the length of the orthogonal projection of \(x\) onto \(N_{Q_\eta}\), namely \(\operatorname{dist}(x,V_{Q_\eta})\). By (22) it is at least \(\delta\). We may choose this vector separately at each point after taking the spatial derivative; we never differentiate that choice. Thus
+\begin{equation*}
+|\partial_x^\alpha E_\eta(x)|
+\leq C_{K,\alpha,j}\delta^{-j}
+\langle\eta\rangle^{|\alpha|-j\epsilon}.
+\tag{31}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Multiplication of the exponential in (16) by \(t\cdot x\) is its derivative in \(\xi\), up to a factor of \(i\). Integrating by parts \(j\) times in that direction, with no boundary term because the amplitude has compact \(\xi\)-support, gives
+\begin{equation*}
+\begin{gathered}
+|(t\cdot x)^j E_\eta(x)|
+\leq C_{K,j}|t|^j\langle\eta\rangle^{-j\epsilon},\\
+x\in K.
+\end{gathered}
+\tag{29}
+\end{equation*}
+The factor \(\langle\eta\rangle^{-n\epsilon}\) in (28) is canceled by the support volume. The imaginary part of the exponential is bounded uniformly for \(x\in K\) and \(z\) in its compact set.
+
+The same argument applies after an arbitrary spatial derivative \(\partial_x^\alpha\). It inserts a polynomial \((i(\xi+z))^\alpha\), bounded by \(C_\alpha\langle\eta\rangle^{|\alpha|}\). When integration by parts differentiates this factor \(l\) times, it costs at most \(C|t|^l\langle\eta\rangle^{|\alpha|-l}\), or gives zero. Since \(\epsilon<1\), this is bounded by \(C|t|^l\langle\eta\rangle^{|\alpha|-l\epsilon}\). The full Leibniz sum therefore gives
+\begin{equation*}
+\begin{aligned}
+|(t\cdot x)^j\partial_x^\alpha E_\eta(x)|
+&\leq C_{K,\alpha,j}|t|^j\\
+&\quad\cdot\langle\eta\rangle^{|\alpha|-j\epsilon}.
+\end{aligned}
+\tag{30}
+\end{equation*}
+
+For each \(x\in K\), choose a unit \(t\in N_{Q_\eta}\) maximizing \(|t\cdot x|\). It equals the length of the orthogonal projection of \(x\) onto \(N_{Q_\eta}\), namely \(\operatorname{dist}(x,V_{Q_\eta})\). By (22) it is at least \(\delta\). We may choose this vector separately at each point after taking the spatial derivative; we never differentiate that choice. Thus
+\begin{equation*}
+|\partial_x^\alpha E_\eta(x)|
+\leq C_{K,\alpha,j}\delta^{-j}
+\langle\eta\rangle^{|\alpha|-j\epsilon}.
+\tag{31}
+\end{equation*}
+Taking \(j\epsilon>|\alpha|+n\) makes this integrable in \(\eta\). Consequently the integral over the large centers in \(\Gamma_b\) is smooth on \(\Omega\), with every derivative given by its absolutely convergent integral. Bounded centers also give a smooth function there.
+
+Multiply this smooth part by \(\phi\); its transform is rapidly decreasing everywhere. The remaining part is rapidly decreasing in \(\Gamma\) by (20). This proves \((x_0,\theta_0)\notin\operatorname{WF}(E_\rho(P))\), and completes Theorem 2.1. \(\square\)
+
+The proof controls every derivative order by increasing the number of integrations by parts. A single integrable estimate for \(E_\eta\) would establish continuity, but would not establish the required smoothness.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}313-\allowbreak{}339}
+\unituses{\ref{ma:inactive-direction-derivatives-of-the-nearby-polynomial-and-averaging-amplitude-gain-one-window-power-per-derivative-an01}, \ref{ma:joint-directional-localization-approximation-gives-uniform-spatial-separation-from-the-nearby-active-spaces-an01}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
 \section{Causal classical point sources}
 \begin{standing}All distributions act complex linearly on smooth compact tests, with partial\_j T(phi)=-\allowbreak{}T(partial\_\allowbreak{}j phi). Multiplication by a smooth h is hT(phi)=T(h phi). No growth condition at infinity is imposed for Dprime. H is the positive half-line indicator, and a point mass or its derivative uses the stated distributional convention. Proper convolution uses closed support envelopes and compact preimages under addition. C is a nonempty closed convex cone on which finite addition is proper; P has constant complex coefficients; E is C-supported with PE=delta0. The forcing f and candidate solution u are C-supported.\end{standing}
 \begin{lemma}[A point source in a proper cone gives every supported inverse]\label{ma:proper-cone-point-source-gives-all-supported-inverses}
@@ -30,3 +337,1217 @@ Since \(C+C\subset C\), the first expression constructs a solution with the pres
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}causal-\allowbreak{}point-\allowbreak{}sources-\allowbreak{}and-\allowbreak{}characteristic-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}68-\allowbreak{}75}
 \unituses{\ref{ma:convolution-on-properly-summing-supports}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}}\end{unitnotes}
+
+\section{Fundamental solution inverses}
+\begin{standing}n>=1, D=-i partial, Fourier kernel exp(-ix dot xi) and inverse factor(2pi)\textasciicircum{}(-n). Pairings are complex linear. Smooth wavefront excludes zero covectors and is defined by a compact cutoff equal to one near the base point and rapid decay in one open cone. E is an arbitrary distribution smooth off0, without a global tempered assumption; f is compactly supported. F in the scalar cone lemma is measurable with polynomial growth and rapid decay on the stated cone. \end{standing}
+\begin{lemma}[A fundamental solution is a left inverse on every compact distribution under constant-coefficient convolution]\label{ma:a-fundamental-solution-is-a-left-inverse-on-every-compact-distribution-under-constant-coefficient-convolution-an01}
+Suppose additionally that \(P(D)E=\delta_0\). For every compact distribution \(v\), differentiating the compact-factor convolution gives
+\begin{equation*}
+E*P(D)v=P(D)E*v=\delta_0*v=v.
+\tag{WFC16}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The equality follows directly by moving each constant-coefficient derivative between the two factors in the tensor/test definition; integration by parts supplies the matching signs. In the \(D=-i\partial\) convention the two factors use the same \(D\), so no new minus sign is inserted. Applying WFC1 to the compact input \(P(D)v\) gives \(\operatorname{WF}(v)\subset\operatorname{WF}(P(D)v)\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}wavefront-\allowbreak{}convolution.\allowbreak{}md:\allowbreak{}168-\allowbreak{}171}
+\unituses{\ref{ma:convolution-on-properly-summing-supports}}\end{unitnotes}
+
+\section{Fundamental solution support}
+\begin{standing}P is a nonzero complex polynomial on a positive-\allowbreak{}dimensional real Euclidean space, D=-i partial, complex-linear distribution pairings. Active and inactive spaces are real orthogonal spaces even for complex coefficients. The hyperplane expansion and order bound are local; no global finite order is assumed. Zero active dimension uses scalar inversion. \end{standing}
+\begin{theorem}[The support of any fundamental solution in a real linear subspace forces that subspace to contain every active direction]\label{ma:the-support-of-any-fundamental-solution-in-a-real-linear-subspace-forces-that-subspace-to-contain-every-active-direction-an01}
+Let \(P\ne0\). There exists a fundamental solution supported in \(V_P\). If a fundamental solution is supported in any real linear subspace \(W\), then \(V_P\subset W\).
+\end{theorem}
+\begin{proof}
+Fix a nonzero normal to \(W\) and choose orthonormal coordinates with that normal in the \(t\)-direction. Since \(W\subset\{t=0\}\), write locally near the origin
+\[
+P(D)=\sum_{k=0}^d a_k(D_y)D_t^k,
+\qquad a_d\ne0,
+\qquad E=\sum_{j=0}^r E_j\otimes D_t^j\delta_0.
+\]
+All the tangential operators commute. Suppose \(d>0\). Equality of the normal coefficients in \(P(D)E=\delta_0\) gives
+\[
+\sum_{k+j=\ell}a_k(D_y)E_j=0\quad(\ell>0),\qquad
+a_0(D_y)E_0=\delta_0(y).
+\]
+The coefficient of normal order \(d+r\) says \(a_dE_r=0\). Descending through orders \(d+r-1,\ldots,d\) gives
+\[
+a_d^{\,r-j+1}E_j=0\qquad(j=r,r-1,\ldots,0).
+\]
+Here is the induction explicitly. At order \(d+j\), the term involving \(E_j\) is \(a_dE_j\); every other term involves \(E_l\) with \(l>j\). Multiplication by \(a_d^{r-j}\) kills those terms by the previously proved identities. It leaves \(a_d^{r-j+1}E_j=0\).
+
+Consequently \(a_d^{r+1}\delta_0=a_0a_d^{r+1}E_0=0\). A nonzero constant-coefficient differential operator cannot annihilate delta, even locally near the origin: its action is a nonzero finite combination of delta derivatives, and a test function with a prescribed finite Taylor polynomial separates those derivatives. Since the polynomial \(a_d^{r+1}\) is nonzero, we have a contradiction. Thus \(d=0\). The polynomial is independent of this normal covariable. Every normal to \(W\) therefore lies in \(N_P\), which says \(V_P\subset W\). \(\square\)
+
+The theorem concerns linear subspaces. It does not say that every fundamental solution has support inside \(V_P\), or that there is a smallest closed support among all fundamental solutions. Adding a homogeneous solution can enlarge support.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}fundamental-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}active-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}64-\allowbreak{}64}
+\unituses{\ref{ma:inactive-real-directions-are-exactly-polynomial-translation-invariant-directions-and-active-directions-span-the-real-and-imaginary-gradient-coefficients-an01}, \ref{ma:a-distribution-supported-on-a-real-hyperplane-has-a-unique-local-finite-expansion-in-normal-d-delta-derivatives-with-the-precise-powers-of-i-an01}, \ref{ma:a-nonzero-constant-coefficient-differential-polynomial-cannot-annihilate-a-point-mass-even-locally-an01}, \texttt{ext:\allowbreak{}polynomial rings over C have no zero divisors (exact algebra provider pending)}}\end{unitnotes}
+\begin{standing}P is a nonzero complex polynomial on a positive-\allowbreak{}dimensional real Euclidean space, D=-i partial, complex-linear distribution pairings. Active and inactive spaces are real orthogonal spaces even for complex coefficients. The hyperplane expansion and order bound are local; no global finite order is assumed. Zero active dimension uses scalar inversion. \end{standing}
+\begin{theorem}[A nonzero constant-coefficient operator has a fundamental solution supported in its active space and no smaller real linear subspace can support one]\label{ma:a-nonzero-constant-coefficient-operator-has-a-fundamental-solution-supported-in-its-active-space-and-no-smaller-real-linear-subspace-can-support-one-an01}
+Let \(P\ne0\). There exists a fundamental solution supported in \(V_P\). If a fundamental solution is supported in any real linear subspace \(W\), then \(V_P\subset W\).
+\end{theorem}
+\begin{proof}
+Choose orthonormal coordinates \(x=(y,z)\) in which \(V_P\) is the \(y\)-space and \(N_P\) is the \(z\)-space. By Lemma 2.1 the transformed polynomial is a polynomial \(q\) in the \(y\)-covariables alone. Choose a fundamental solution \(G\) of \(q(D_y)\). Then
+\[
+E=G\otimes\delta_0(z)
+\]
+satisfies \(P(D)E=\delta_0(y)\otimes\delta_0(z)=\delta_0(x)\) and has support in \(V_P\). Orthonormal coordinates introduce no volume factor. \(\square\)
+
+For the converse, we use the hyperplane structure theorem for distributions in this precise local form: if a distribution is supported on \(t=0\), then near any point of that hyperplane it can be written
+\[
+E=\sum_{j=0}^r E_j(y)\otimes D_t^j\delta_0(t)
+\]
+for a finite \(r\), with distributional coefficients \(E_j\) in the tangential variables. The coefficients are unique. Finiteness is local; the distribution need not have a globally bounded order.
+
+\par\noindent\textbf{Hyperplane proof and derivative convention}\par 
+
+The needed expansion is proved in Jets, supported distributions and local operators, Theorem 3.1, together with its local form immediately after the proof. That reading includes the vanishing-jet argument used in the proof as Theorem 1.1. The AN-01 chapter reproduced here retains its original proof and attribution. The bundled reading remains available in this course's download. Its convention uses ordinary derivatives; the following comparison fixes the factors of \(i\) and the localization needed here.
+
+Let \(E\in\mathcal D'(\Omega)\), where \(\Omega\) is open in \(\mathbb R^{n-1}_y\times\mathbb R_t\), and suppose its support is contained in \(t=0\). Around a point of that plane choose relatively compact product neighborhoods \(V\Subset U\Subset\Omega\), and a smooth compactly supported function \(\chi\) on \(\Omega\) equal to one on a neighborhood of \(\overline V\). The formula
+\[
+T(\varphi)=E\bigl(\chi\varphi|_\Omega\bigr)
+\]
+defines the extension of \(\chi E\) to a compactly supported distribution \(T\in\mathcal E'(\mathbb R^n)\). Multiplication by \(\chi\) sends smooth functions continuously into tests on one fixed compact set. Continuity of \(E\) on that test space bounds the pairing by finitely many derivative seminorms, hence by derivatives through some finite order \(r\). The support of \(T\) is still contained in the plane. Thus the provider theorem applies with one normal variable and \(n-1\) tangential variables.
+
+In the provider's notation it gives tangential distributions \(H_j\in\mathcal E'(\mathbb R^{n-1})\) satisfying
+\[
+T(\varphi)=\sum_{j=0}^{r}
+H_j\bigl(\partial_t^j\varphi(\cdot,0)\bigr).
+\]
+The provider orders its variables as normal then tangential. Exchanging the two blocks means composing each test function with the coordinate permutation; its absolute Jacobian is one. These are ordinary, ungraded tensor products of distributions, so this exchange introduces no sign.
+
+For a one-variable test \(h\), the convention of this lesson gives
+\[
+\langle D_t^j\delta_0,h\rangle
+=(-i)^j(-1)^j h^{(j)}(0)
+=i^j h^{(j)}(0).
+\]
+Consequently set \(E_j=i^{-j}H_j\), and restrict these distributions to the tangential part of \(V\). For a test \(\varphi\) supported in \(V\), the preceding two identities give
+\[
+E(\varphi)=T(\varphi)
+=\sum_{j=0}^{r}
+\langle E_j(y)\otimes D_t^j\delta_0(t),\varphi(y,t)\rangle.
+\]
+This proves the asserted expansion with precisely this lesson's convention. No global order bound on \(E\) has been imposed.
+
+For completeness, uniqueness is also visible directly in these coordinates. Choose a compact smooth \(\theta\) in the normal interval of \(V\), equal to one near zero. For each \(0\leq\ell\leq r\), the continuous linear map
+\[
+\mathcal D(V_y)\longrightarrow\mathcal D(V),\qquad
+\psi\longmapsto\psi(y)\frac{t^\ell}{\ell!}\theta(t)
+\]
+has normal trace of order \(j\) equal to \(\psi\) when \(j=\ell\) and zero otherwise. Continuity follows from the product rule on every fixed compact test-support set. Substitution in the expansion recovers \(i^\ell E_\ell(\psi)\), so every coefficient is determined. Representations of different finite lengths are compared by adding zero coefficients. The same test argument proves that choices of \(\chi\) give identical coefficient restrictions on smaller common neighborhoods. If \(n=1\), the tangential space is a point and these coefficients are scalars, with the same calculation.
+
+Finally, the cutoff is used only to obtain the representation. We do \textbf{not} assert that \(P(D)(\chi E)=\delta_0\) on the whole space: differentiating \(\chi\) would add terms. In the minimality argument below the original equation \(P(D)E=\delta_0\) is used only on \(V\), where \(\chi=1\). All coefficient comparisons therefore hold on that same neighborhood.
+
+\textbf{Proof of minimality.} Fix a nonzero normal to \(W\) and choose orthonormal coordinates with that normal in the \(t\)-direction. Since \(W\subset\{t=0\}\), write locally near the origin
+\[
+P(D)=\sum_{k=0}^d a_k(D_y)D_t^k,
+\qquad a_d\ne0,
+\qquad E=\sum_{j=0}^r E_j\otimes D_t^j\delta_0.
+\]
+All the tangential operators commute. Suppose \(d>0\). Equality of the normal coefficients in \(P(D)E=\delta_0\) gives
+\[
+\sum_{k+j=\ell}a_k(D_y)E_j=0\quad(\ell>0),\qquad
+a_0(D_y)E_0=\delta_0(y).
+\]
+The coefficient of normal order \(d+r\) says \(a_dE_r=0\). Descending through orders \(d+r-1,\ldots,d\) gives
+\[
+a_d^{\,r-j+1}E_j=0\qquad(j=r,r-1,\ldots,0).
+\]
+Here is the induction explicitly. At order \(d+j\), the term involving \(E_j\) is \(a_dE_j\); every other term involves \(E_l\) with \(l>j\). Multiplication by \(a_d^{r-j}\) kills those terms by the previously proved identities. It leaves \(a_d^{r-j+1}E_j=0\).
+
+Consequently \(a_d^{r+1}\delta_0=a_0a_d^{r+1}E_0=0\). A nonzero constant-coefficient differential operator cannot annihilate delta, even locally near the origin: its action is a nonzero finite combination of delta derivatives, and a test function with a prescribed finite Taylor polynomial separates those derivatives. Since the polynomial \(a_d^{r+1}\) is nonzero, we have a contradiction. Thus \(d=0\). The polynomial is independent of this normal covariable. Every normal to \(W\) therefore lies in \(N_P\), which says \(V_P\subset W\). \(\square\)
+
+The theorem concerns linear subspaces. It does not say that every fundamental solution has support inside \(V_P\), or that there is a smallest closed support among all fundamental solutions. Adding a homogeneous solution can enlarge support.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}fundamental-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}active-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}64-\allowbreak{}64}
+\unituses{\ref{ma:inactive-real-directions-are-exactly-polynomial-translation-invariant-directions-and-active-directions-span-the-real-and-imaginary-gradient-coefficients-an01}, \ref{ma:the-support-of-any-fundamental-solution-in-a-real-linear-subspace-forces-that-subspace-to-contain-every-active-direction-an01}, \ref{ma:smooth-polynomial-averaging-gives-a-strongly-smooth-family-of-regular-fundamental-solutions-with-prescribed-positive-exponential-rate-and-active-subspace-support-an01}, \ref{ma:existence-iterated-evaluation-and-support-of-tensor-distributions}, \ref{ma:derivatives-separated-multipliers-and-associativity-of-tensors}}\end{unitnotes}
+
+\section{Localized inverse limits}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{lemma}[Normalized modulation of a regular inverse solves the translated normalized equation and has uniform localized polynomial Fourier bounds]\label{ma:normalized-modulation-of-a-regular-inverse-solves-the-translated-normalized-equation-and-has-uniform-localized-polynomial-fourier-bounds-an01}
+Choose centers \(\eta_j\) tending to infinity with directions tending to \(\theta/|\theta|\) and \(T_P(\eta_j)\to Q\). Put
+\begin{equation*}
+\begin{gathered}
+P_j=T_P(\eta_j),\\
+E_j=S_P(\eta_j)e^{-ix\cdot\eta_j}E.
+\end{gathered}
+\tag{4}
+\end{equation*}
+The modulation identity and the value of the exponential at zero give
+\begin{equation*}
+P_j(D)E_j=\delta_0.
+\tag{5}
+\end{equation*}
+
+For each \(\chi\in C_c^\infty\), regularity says that
+\[
+|\widehat{\chi E}(\zeta)|\leq C_\chi/S_P(\zeta).
+\]
+The moderate shift estimate from the weighted-spaces lesson implies
+\begin{equation*}
+\begin{aligned}
+|\widehat{\chi E_j}(\xi)|
+&\leq C_\chi
+\frac{S_P(\eta_j)}{S_P(\eta_j+\xi)}\\
+&\leq C_\chi'(1+|\xi|)^m.
+\end{aligned}
+\tag{6}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The modulation identity and the value of the exponential at zero give
+\begin{equation*}
+P_j(D)E_j=\delta_0.
+\tag{5}
+\end{equation*}
+
+For each \(\chi\in C_c^\infty\), regularity says that
+\[
+|\widehat{\chi E}(\zeta)|\leq C_\chi/S_P(\zeta).
+\]
+The moderate shift estimate from the weighted-spaces lesson implies
+\begin{equation*}
+\begin{aligned}
+|\widehat{\chi E_j}(\xi)|
+&\leq C_\chi
+\frac{S_P(\eta_j)}{S_P(\eta_j+\xi)}\\
+&\leq C_\chi'(1+|\xi|)^m.
+\end{aligned}
+\tag{6}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}87-\allowbreak{}113}
+\unituses{\ref{ma:the-full-derivative-norm-of-every-nonzero-bounded-degree-polynomial-is-a-uniformly-moderate-weight-an01}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}}\end{unitnotes}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{lemma}[A diagonal compactness limit of normalized regular inverses yields a distributional inverse for each limiting symbol]\label{ma:a-diagonal-compactness-limit-of-normalized-regular-inverses-yields-a-distributional-inverse-for-each-limiting-symbol-an01}
+The constants do not depend on \(j\). The distributions \(\chi E_j\) have a fixed compact support. Apply the compactness theorem with weights
+\begin{equation*}
+\begin{gathered}
+k_2(\xi)=(1+|\xi|)^{-m},\\
+k_1(\xi)=(1+|\xi|)^{-m-1}.
+\end{gathered}
+\tag{7}
+\end{equation*}
+Their ratio tends to zero, so a subsequence converges in \(B_{\infty,k_1}\), including uniform convergence of its Fourier transforms on every compact frequency set.
+
+Take cutoffs \(\chi_l\) equal to one on successive compact sets exhausting \(\mathbb R^n\). A diagonal subsequence makes every \(\chi_lE_j\) converge in this weighted space. Distributional convergence makes the limits agree where the cutoffs are one. They define \(G\in\mathcal D'(\mathbb R^n)\), and \(E_j\to G\) locally in distributions. Passing to the limit in (5) is valid because the coefficients of \(P_j\) converge and the differential orders are bounded. Hence \(Q(D)G=\delta_0\).
+\end{lemma}
+\begin{proof}
+The constants do not depend on \(j\). The distributions \(\chi E_j\) have a fixed compact support. Apply the compactness theorem with weights
+\begin{equation*}
+\begin{gathered}
+k_2(\xi)=(1+|\xi|)^{-m},\\
+k_1(\xi)=(1+|\xi|)^{-m-1}.
+\end{gathered}
+\tag{7}
+\end{equation*}
+Their ratio tends to zero, so a subsequence converges in \(B_{\infty,k_1}\), including uniform convergence of its Fourier transforms on every compact frequency set.
+
+Take cutoffs \(\chi_l\) equal to one on successive compact sets exhausting \(\mathbb R^n\). A diagonal subsequence makes every \(\chi_lE_j\) converge in this weighted space. Distributional convergence makes the limits agree where the cutoffs are one. They define \(G\in\mathcal D'(\mathbb R^n)\), and \(E_j\to G\) locally in distributions. Passing to the limit in (5) is valid because the coefficients of \(P_j\) converge and the differential orders are bounded. Hence \(Q(D)G=\delta_0\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}115-\allowbreak{}125}
+\unituses{\ref{ma:normalized-modulation-of-a-regular-inverse-solves-the-translated-normalized-equation-and-has-uniform-localized-polynomial-fourier-bounds-an01}, \ref{ma:fixed-physical-support-makes-a-weaker-weighted-fourier-inclusion-compact-exactly-when-the-weight-ratio-tends-to-zero-an01}, \ref{ma:moderate-weighted-fourier-spaces-are-banach-spaces-continuously-between-schwartz-space-and-its-strong-dual-and-have-compact-smooth-density-for-finite-exponents-an01}, \ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{lemma}[The extracted limiting inverse remains regular by pointwise Fourier convergence and convergence of normalized derivative weights]\label{ma:the-extracted-limiting-inverse-remains-regular-by-pointwise-fourier-convergence-and-convergence-of-normalized-derivative-weights-an01}
+For any compact cutoff \(\chi\), choose an exhausting cutoff equal to one on its support. Multiplication by \(\chi\) is continuous in \(B_{\infty,k_1}\), so \(\chi E_j\to\chi G\) in that space. Its Fourier transform converges pointwise. Since
+\begin{equation*}
+\frac{S_P(\eta_j+\xi)}{S_P(\eta_j)}
+=S_{P_j}(\xi)\longrightarrow S_Q(\xi),
+\tag{8}
+\end{equation*}
+the first inequality of (6) gives
+\begin{equation*}
+|\widehat{\chi G}(\xi)|\leq C_\chi/S_Q(\xi).
+\tag{9}
+\end{equation*}
+The limit \(G\) is regular.
+\end{lemma}
+\begin{proof}
+For any compact cutoff \(\chi\), choose an exhausting cutoff equal to one on its support. Multiplication by \(\chi\) is continuous in \(B_{\infty,k_1}\), so \(\chi E_j\to\chi G\) in that space. Its Fourier transform converges pointwise. Since
+\begin{equation*}
+\frac{S_P(\eta_j+\xi)}{S_P(\eta_j)}
+=S_{P_j}(\xi)\longrightarrow S_Q(\xi),
+\tag{8}
+\end{equation*}
+the first inequality of (6) gives
+\begin{equation*}
+|\widehat{\chi G}(\xi)|\leq C_\chi/S_Q(\xi).
+\tag{9}
+\end{equation*}
+The limit \(G\) is regular.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}127-\allowbreak{}138}
+\unituses{\ref{ma:a-diagonal-compactness-limit-of-normalized-regular-inverses-yields-a-distributional-inverse-for-each-limiting-symbol-an01}, \ref{ma:schwartz-multiplication-is-bounded-on-every-moderate-weighted-fourier-lp-space-with-its-explicit-shift-envelope-norm-an01}}\end{unitnotes}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{lemma}[A regular covector direction of the original inverse excludes its base point from the support of the extracted localization inverse]\label{ma:a-regular-covector-direction-of-the-original-inverse-excludes-its-base-point-from-the-support-of-the-extracted-localization-inverse-an01}
+Suppose \((x_0,\theta)\notin\operatorname{WF}(E)\). Choose a cutoff \(\chi\) equal to one near \(x_0\) with rapid Fourier decrease in a cone about \(\theta\). For \(\xi\) in any fixed compact set, \(\eta_j+\xi\) lies in that cone for large \(j\). Also \(S_P(\eta_j)\leq C(1+|\eta_j|)^m\). Therefore
+\begin{equation*}
+S_P(\eta_j)\widehat{\chi E}(\eta_j+\xi)
+\longrightarrow0
+\tag{10}
+\end{equation*}
+uniformly on each such set. But this is the Fourier transform of \(\chi E_j\), whose limit is \(\widehat{\chi G}\). Consequently \(\chi G=0\), and \(x_0\notin\operatorname{supp}G\). This proves the first inclusion in (3). Projecting the wavefront set gives the second. \(\square\)
+\end{lemma}
+\begin{proof}
+Suppose \((x_0,\theta)\notin\operatorname{WF}(E)\). Choose a cutoff \(\chi\) equal to one near \(x_0\) with rapid Fourier decrease in a cone about \(\theta\). For \(\xi\) in any fixed compact set, \(\eta_j+\xi\) lies in that cone for large \(j\). Also \(S_P(\eta_j)\leq C(1+|\eta_j|)^m\). Therefore
+\begin{equation*}
+S_P(\eta_j)\widehat{\chi E}(\eta_j+\xi)
+\longrightarrow0
+\tag{10}
+\end{equation*}
+uniformly on each such set. But this is the Fourier transform of \(\chi E_j\), whose limit is \(\widehat{\chi G}\). Consequently \(\chi G=0\), and \(x_0\notin\operatorname{supp}G\). This proves the first inclusion in (3). Projecting the wavefront set gives the second. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}140-\allowbreak{}146}
+\unituses{\ref{ma:a-diagonal-compactness-limit-of-normalized-regular-inverses-yields-a-distributional-inverse-for-each-limiting-symbol-an01}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
+
+\section{Polynomial averaging}
+\begin{standing}n>=1, m>=0 and rho>0 are fixed. P\_m contains all complex polynomials of degree at most m, including degree drops. The Hermitian jet inner product is linear in its first variable. Smooth coefficient dependence is real smooth dependence; entire means jointly holomorphic on C\textasciicircum{}n. Lebesgue measure is real2n-\allowbreak{}dimensional.\allowbreak{} The separate n=0 endpoint uses unit mass and does not require punctured support. \end{standing}
+\begin{unit}[Every nonzero bounded-degree complex polynomial has a full small phase circle and a phase-invariant smooth averaging neighborhood avoiding its zeros]\label{ma:every-nonzero-bounded-degree-complex-polynomial-has-a-full-small-phase-circle-and-a-phase-invariant-smooth-averaging-neighborhood-avoiding-its-zeros-an01}
+Normalize \(|q_0|_J=1\). Some unit \(u\) makes \(t\mapsto q_0(tu)\) a nonzero polynomial. Otherwise every complex line would have zero restriction, forcing \(q_0\) to vanish everywhere. A nonzero polynomial in one variable has finitely many roots. Choose
+
+\[
+ \rho/3<r<2\rho/3
+\]
+
+different from the modulus of every root of this restriction. Then the complete circle \(re^{it}u\), for \(0\leq t\leq2\pi\), avoids the zeros. Its compactness gives
+
+\[
+ d_0=\min_t|q_0(re^{it}u)|>0.
+\]
+
+Uniform continuity gives a narrow closed annular and angular neighborhood on which \(|q_0|\geq d_0/2\). Choose the density from section 2 inside that neighborhood. It still averages every entire function correctly because the neighborhood contains the full phase orbit and the density is invariant under simultaneous rotation.
+
+The distance formula
+
+\[
+ \min_{|a|=1}|v-au|^2=2-2|\langle v,u\rangle|
+ \quad(|u|=|v|=1)
+\]
+
+explains precisely why a small angular parameter places a vector near this orbit. The construction uses a circle for each local coefficient neighborhood. It does not attempt to label roots continuously as coefficients change.
+\end{unit}
+\begin{proof}
+Normalize \(|q_0|_J=1\). Some unit \(u\) makes \(t\mapsto q_0(tu)\) a nonzero polynomial. Otherwise every complex line would have zero restriction, forcing \(q_0\) to vanish everywhere. A nonzero polynomial in one variable has finitely many roots. Choose
+
+\[
+ \rho/3<r<2\rho/3
+\]
+
+different from the modulus of every root of this restriction. Then the complete circle \(re^{it}u\), for \(0\leq t\leq2\pi\), avoids the zeros. Its compactness gives
+
+\[
+ d_0=\min_t|q_0(re^{it}u)|>0.
+\]
+
+Uniform continuity gives a narrow closed annular and angular neighborhood on which \(|q_0|\geq d_0/2\). Choose the density from section 2 inside that neighborhood. It still averages every entire function correctly because the neighborhood contains the full phase orbit and the density is invariant under simultaneous rotation.
+
+The distance formula
+
+\[
+ \min_{|a|=1}|v-au|^2=2-2|\langle v,u\rangle|
+ \quad(|u|=|v|=1)
+\]
+
+explains precisely why a small angular parameter places a vector near this orbit. The construction uses a circle for each local coefficient neighborhood. It does not attempt to label roots continuously as coefficients change.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}averaging-\allowbreak{}an-\allowbreak{}entire-\allowbreak{}function-\allowbreak{}while-\allowbreak{}avoiding-\allowbreak{}polynomial-\allowbreak{}zeros.\allowbreak{}md:\allowbreak{}56-\allowbreak{}77}
+\unituses{\ref{ma:a-nonzero-complex-polynomial-has-a-point-where-it-does-not-vanish-an01}, \ref{ma:full-complex-factorization-leading-coefficient}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:the-distance-between-hermitian-unit-vectors-modulo-a-scalar-phase-is-exactly-the-square-root-of-two-minus-twice-the-inner-product-modulus-an01}, \ref{ma:phase-invariant-normalized-smooth-densities-can-be-supported-in-arbitrarily-narrow-annular-neighborhoods-of-a-complex-line-orbit-an01}, \ref{ma:a-normalized-compact-density-invariant-under-simultaneous-complex-rotation-reproduces-the-value-of-every-entire-function-at-zero-an01}}\end{unitnotes}
+\begin{standing}n>=1, m>=0 and rho>0 are fixed. P\_m contains all complex polynomials of degree at most m, including degree drops. The Hermitian jet inner product is linear in its first variable. Smooth coefficient dependence is real smooth dependence; entire means jointly holomorphic on C\textasciicircum{}n. Lebesgue measure is real2n-\allowbreak{}dimensional.\allowbreak{} The separate n=0 endpoint uses unit mass and does not require punctured support. \end{standing}
+\begin{lemma}[The zero-dimensional averaging endpoint uses unit mass and has no punctured-support condition]\label{ma:the-zero-dimensional-averaging-endpoint-uses-unit-mass-and-has-no-punctured-support-condition-an01}
+For n=0 the space is one point with its unit-mass zero-dimensional Lebesgue convention. Nonzero polynomials are constants. Phi(q,0)=1 gives the same averaging identity and bound with c=1, with K=\{0\}. The additional assertion K separated from0 is specific to n\textgreater=1 and is not imposed at this endpoint.
+\end{lemma}
+\begin{proof}
+For n=0 the space is one point with its unit-mass zero-dimensional Lebesgue convention. Nonzero polynomials are constants. Phi(q,0)=1 gives the same averaging identity and bound with c=1, with K=\{0\}. The additional assertion K separated from0 is specific to n\textgreater=1 and is not imposed at this endpoint.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}averaging-\allowbreak{}an-\allowbreak{}entire-\allowbreak{}function-\allowbreak{}while-\allowbreak{}avoiding-\allowbreak{}polynomial-\allowbreak{}zeros.\allowbreak{}md:\allowbreak{}367-\allowbreak{}367}\end{unitnotes}
+\begin{standing}n>=1, m>=0 and rho>0 are fixed. P\_m contains all complex polynomials of degree at most m, including degree drops. The Hermitian jet inner product is linear in its first variable. Smooth coefficient dependence is real smooth dependence; entire means jointly holomorphic on C\textasciicircum{}n. Lebesgue measure is real2n-\allowbreak{}dimensional.\allowbreak{} The separate n=0 endpoint uses unit mass and does not require punctured support. \end{standing}
+\begin{lemma}[The polynomial denominator lower bound persists on a smooth phase-invariant coefficient neighborhood]\label{ma:the-polynomial-denominator-lower-bound-persists-on-a-smooth-phase-invariant-coefficient-neighborhood-an01}
+Consequently a polynomial close to a unit complex multiple of \(q_0\) remains nonzero on the same density support. On the coefficient unit sphere define
+
+\[
+ s_{q_0}(p)=1-|\langle p,q_0\rangle_J|^2.
+\]
+
+If \(s_{q_0}(p)<\delta\), the distance to the phase orbit of \(q_0\) is at most \(\sqrt{2\delta}\). Choose \(\delta\) with \(B_\rho\sqrt{2\delta}<d_0/4\). The lower bound on the support is then \(|p(z)|\geq d_0/4\).
+\end{lemma}
+\begin{proof}
+Consequently a polynomial close to a unit complex multiple of \(q_0\) remains nonzero on the same density support. On the coefficient unit sphere define
+
+\[
+ s_{q_0}(p)=1-|\langle p,q_0\rangle_J|^2.
+\]
+
+If \(s_{q_0}(p)<\delta\), the distance to the phase orbit of \(q_0\) is at most \(\sqrt{2\delta}\). Choose \(\delta\) with \(B_\rho\sqrt{2\delta}<d_0/4\). The lower bound on the support is then \(|p(z)|\geq d_0/4\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}averaging-\allowbreak{}an-\allowbreak{}entire-\allowbreak{}function-\allowbreak{}while-\allowbreak{}avoiding-\allowbreak{}polynomial-\allowbreak{}zeros.\allowbreak{}md:\allowbreak{}89-\allowbreak{}95}
+\unituses{\ref{ma:every-nonzero-bounded-degree-complex-polynomial-has-a-full-small-phase-circle-and-a-phase-invariant-smooth-averaging-neighborhood-avoiding-its-zeros-an01}, \ref{ma:the-distance-between-hermitian-unit-vectors-modulo-a-scalar-phase-is-exactly-the-square-root-of-two-minus-twice-the-inner-product-modulus-an01}, \ref{ma:evaluation-on-a-fixed-complex-ball-is-bounded-by-the-exact-finite-taylor-coefficient-norm-constant-an01}}\end{unitnotes}
+\begin{standing}n>=1, m>=0 and rho>0 are fixed. P\_m contains all complex polynomials of degree at most m, including degree drops. The Hermitian jet inner product is linear in its first variable. Smooth coefficient dependence is real smooth dependence; entire means jointly holomorphic on C\textasciicircum{}n. Lebesgue measure is real2n-\allowbreak{}dimensional.\allowbreak{} The separate n=0 endpoint uses unit mass and does not require punctured support. \end{standing}
+\begin{unit}[A finite smooth coefficient partition patches local zero-free averaging densities with uniform support and denominator bounds]\label{ma:a-finite-smooth-coefficient-partition-patches-local-zero-free-averaging-densities-with-uniform-support-and-denominator-bounds-an01}
+The smaller neighborhoods \(s_{q_0}<\delta/2\) cover the compact coefficient unit sphere. Select a finite subcover indexed by \(j\), with centres \(q_j\), bounds \(d_j\), parameters \(\delta_j\), and normalized densities \(\psi_j\). For a smooth scalar cutoff \(\beta\), positive on \([0,1/2]\) and zero on \([1,\infty)\), set
+
+\[
+ b_j(q)=\beta\left(\frac{1-|\langle q,q_j\rangle_J|^2/|q|_J^2}
+                        {\delta_j}\right),
+ \qquad h_j(q)=\frac{b_j(q)}{\sum_\ell b_\ell(q)}.
+\]
+
+The denominator is positive because of the smaller subcover. These weights are smooth for \(q\neq0\), nonnegative, sum to one, and are invariant under every nonzero complex scaling of \(q\). Define
+
+\[
+ \Phi(q,z)=\sum_jh_j(q)\psi_j(z),
+ \qquad K=\bigcup_j\operatorname{supp}\psi_j,
+ \qquad c=\min_jd_j/4.
+\]
+
+This is a finite smooth formula. If \(\Phi(q,z)>0\), some positive term has both \(h_j(q)>0\) and \(\psi_j(z)>0\). That term supplies \(|q(z)|\geq(d_j/4)|q|_J\geq c|q|_J\). Each density supplies the entire-function averaging identity, so their weighted sum does too. The finite union of supports is compact inside the punctured ball. Constant polynomials and families with decreasing actual degree belong to the same fixed coefficient sphere and need no separate argument.
+\end{unit}
+\begin{proof}
+The smaller neighborhoods \(s_{q_0}<\delta/2\) cover the compact coefficient unit sphere. Select a finite subcover indexed by \(j\), with centres \(q_j\), bounds \(d_j\), parameters \(\delta_j\), and normalized densities \(\psi_j\). For a smooth scalar cutoff \(\beta\), positive on \([0,1/2]\) and zero on \([1,\infty)\), set
+
+\[
+ b_j(q)=\beta\left(\frac{1-|\langle q,q_j\rangle_J|^2/|q|_J^2}
+                        {\delta_j}\right),
+ \qquad h_j(q)=\frac{b_j(q)}{\sum_\ell b_\ell(q)}.
+\]
+
+The denominator is positive because of the smaller subcover. These weights are smooth for \(q\neq0\), nonnegative, sum to one, and are invariant under every nonzero complex scaling of \(q\). Define
+
+\[
+ \Phi(q,z)=\sum_jh_j(q)\psi_j(z),
+ \qquad K=\bigcup_j\operatorname{supp}\psi_j,
+ \qquad c=\min_jd_j/4.
+\]
+
+This is a finite smooth formula. If \(\Phi(q,z)>0\), some positive term has both \(h_j(q)>0\) and \(\psi_j(z)>0\). That term supplies \(|q(z)|\geq(d_j/4)|q|_J\geq c|q|_J\). Each density supplies the entire-function averaging identity, so their weighted sum does too. The finite union of supports is compact inside the punctured ball. Constant polynomials and families with decreasing actual degree belong to the same fixed coefficient sphere and need no separate argument.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}averaging-\allowbreak{}an-\allowbreak{}entire-\allowbreak{}function-\allowbreak{}while-\allowbreak{}avoiding-\allowbreak{}polynomial-\allowbreak{}zeros.\allowbreak{}md:\allowbreak{}97-\allowbreak{}113}
+\unituses{\ref{ma:the-polynomial-denominator-lower-bound-persists-on-a-smooth-phase-invariant-coefficient-neighborhood-an01}, \ref{ma:a-normalized-compact-density-invariant-under-simultaneous-complex-rotation-reproduces-the-value-of-every-entire-function-at-zero-an01}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
+\begin{standing}n>=1, m>=0 and rho>0 are fixed. P\_m contains all complex polynomials of degree at most m, including degree drops. The Hermitian jet inner product is linear in its first variable. Smooth coefficient dependence is real smooth dependence; entire means jointly holomorphic on C\textasciicircum{}n. Lebesgue measure is real2n-\allowbreak{}dimensional.\allowbreak{} The separate n=0 endpoint uses unit mass and does not require punctured support. \end{standing}
+\begin{theorem}[Every nonzero polynomial in a fixed finite-degree space admits a smooth scalar-invariant entire-function averaging density uniformly separated from its zeros]\label{ma:every-nonzero-polynomial-in-a-fixed-finite-degree-space-admits-a-smooth-scalar-invariant-entire-function-averaging-density-uniformly-separated-from-its-zeros-an01}
+Fix \(n\geq1\), \(m\geq0\), and \(\rho>0\). Write \(\mathcal P_m\) for complex polynomials in \(n\) variables of degree at most \(m\), including those of smaller actual degree. Give this finite-dimensional space the Hermitian norm
+
+\[
+ |q|_J^2=\sum_{|\alpha|\leq m}|\partial^\alpha q(0)|^2,
+ \qquad
+ \langle p,q\rangle_J=\sum_{|\alpha|\leq m}
+ \partial^\alpha p(0)\overline{\partial^\alpha q(0)}.
+\]
+
+The inner product is linear in its first variable. We will find a nonnegative function \(\Phi(q,z)\), smooth in the real coefficient coordinates for \(q\neq0\) and in \(z\in\mathbb C^n\), with one compact support \(K\subset\{0<|z|<\rho\}\) and one constant \(c>0\) such that
+
+\[
+ \Phi(aq,z)=\Phi(q,z)\quad(a\neq0),\qquad
+ \int H(z)\Phi(q,z)\,d\lambda(z)=H(0),
+\]
+\[
+ \operatorname{supp}\Phi(q,\cdot)\subset K,
+ \qquad |q(z)|\geq c|q|_J\quad\hbox{if }\Phi(q,z)>0.
+\]
+
+Here \(a\) may be any nonzero complex number, and \(H\) may be any entire holomorphic function. Setting \(H=1\) shows that each density has integral one. The constant and compact set are uniform across the whole fixed coefficient space. The density itself depends on \(q\).
+\end{theorem}
+\begin{proof}
+Take any normalized compact smooth density \(\psi\geq0\) satisfying \(\psi(e^{it}z)=\psi(z)\). The map \(z\mapsto e^{it}z\) preserves real Lebesgue measure. Averaging this change of variables gives
+
+\[
+ \int H(z)\psi(z)\,d\lambda(z)
+ =\int\psi(z)\left(\frac1{2\pi}\int_0^{2\pi}
+                  H(e^{it}z)\,dt\right)d\lambda(z).
+\]
+
+For fixed \(z\), the function \(w\mapsto H(wz)\) is entire in one variable. Its Taylor series converges uniformly on \(|w|=1\). Every positive power of \(e^{it}\) has mean zero, while its constant term is \(H(0)\). The inner integral is therefore \(H(0)\). Compact support justifies Fubini and termwise integration. This proves the averaging identity without requiring separate rotations of the individual coordinates.
+
+One may localize such a density near the entire phase orbit of a unit vector \(u\). On a radial annulus away from zero use
+
+\[
+ \psi(z)=Z^{-1}a(|z|)
+ b\left(1-\frac{|\langle z,u\rangle|^2}{|z|^2}\right).
+\]
+
+The radial bump \(a\) has a nonzero compact support inside \((0,\rho)\). The angular bump \(b\) is positive near zero and vanishes for sufficiently large positive arguments. The expression is extended by zero outside the annulus. It is globally smooth because its radial support stays away from zero. The normalization \(Z\) is finite and positive. For \(n=1\), the angular argument is identically zero; for larger \(n\), it describes an open neighborhood of the complex line through \(u\).
+
+\par\noindent\textbf{3. Finding a circle without zeros}\par 
+
+Normalize \(|q_0|_J=1\). Some unit \(u\) makes \(t\mapsto q_0(tu)\) a nonzero polynomial. Otherwise every complex line would have zero restriction, forcing \(q_0\) to vanish everywhere. A nonzero polynomial in one variable has finitely many roots. Choose
+
+\[
+ \rho/3<r<2\rho/3
+\]
+
+different from the modulus of every root of this restriction. Then the complete circle \(re^{it}u\), for \(0\leq t\leq2\pi\), avoids the zeros. Its compactness gives
+
+\[
+ d_0=\min_t|q_0(re^{it}u)|>0.
+\]
+
+Uniform continuity gives a narrow closed annular and angular neighborhood on which \(|q_0|\geq d_0/2\). Choose the density from section 2 inside that neighborhood. It still averages every entire function correctly because the neighborhood contains the full phase orbit and the density is invariant under simultaneous rotation.
+
+The distance formula
+
+\[
+ \min_{|a|=1}|v-au|^2=2-2|\langle v,u\rangle|
+ \quad(|u|=|v|=1)
+\]
+
+explains precisely why a small angular parameter places a vector near this orbit. The construction uses a circle for each local coefficient neighborhood. It does not attempt to label roots continuously as coefficients change.
+
+\par\noindent\textbf{4. Making the construction smooth for every polynomial}\par 
+
+Finite Taylor expansion and Cauchy--Schwarz yield, on \(|z|\leq\rho\),
+
+\[
+ |p(z)|\leq B_\rho|p|_J,
+ \qquad B_\rho^2=\sum_{|\alpha|\leq m}
+              \frac{\rho^{2|\alpha|}}{(\alpha!)^2}.
+\]
+
+Consequently a polynomial close to a unit complex multiple of \(q_0\) remains nonzero on the same density support. On the coefficient unit sphere define
+
+\[
+ s_{q_0}(p)=1-|\langle p,q_0\rangle_J|^2.
+\]
+
+If \(s_{q_0}(p)<\delta\), the distance to the phase orbit of \(q_0\) is at most \(\sqrt{2\delta}\). Choose \(\delta\) with \(B_\rho\sqrt{2\delta}<d_0/4\). The lower bound on the support is then \(|p(z)|\geq d_0/4\).
+
+The smaller neighborhoods \(s_{q_0}<\delta/2\) cover the compact coefficient unit sphere. Select a finite subcover indexed by \(j\), with centres \(q_j\), bounds \(d_j\), parameters \(\delta_j\), and normalized densities \(\psi_j\). For a smooth scalar cutoff \(\beta\), positive on \([0,1/2]\) and zero on \([1,\infty)\), set
+
+\[
+ b_j(q)=\beta\left(\frac{1-|\langle q,q_j\rangle_J|^2/|q|_J^2}
+                        {\delta_j}\right),
+ \qquad h_j(q)=\frac{b_j(q)}{\sum_\ell b_\ell(q)}.
+\]
+
+The denominator is positive because of the smaller subcover. These weights are smooth for \(q\neq0\), nonnegative, sum to one, and are invariant under every nonzero complex scaling of \(q\). Define
+
+\[
+ \Phi(q,z)=\sum_jh_j(q)\psi_j(z),
+ \qquad K=\bigcup_j\operatorname{supp}\psi_j,
+ \qquad c=\min_jd_j/4.
+\]
+
+This is a finite smooth formula. If \(\Phi(q,z)>0\), some positive term has both \(h_j(q)>0\) and \(\psi_j(z)>0\). That term supplies \(|q(z)|\geq(d_j/4)|q|_J\geq c|q|_J\). Each density supplies the entire-function averaging identity, so their weighted sum does too. The finite union of supports is compact inside the punctured ball. Constant polynomials and families with decreasing actual degree belong to the same fixed coefficient sphere and need no separate argument.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}averaging-\allowbreak{}an-\allowbreak{}entire-\allowbreak{}function-\allowbreak{}while-\allowbreak{}avoiding-\allowbreak{}polynomial-\allowbreak{}zeros.\allowbreak{}md:\allowbreak{}11-\allowbreak{}31}
+\unituses{\ref{ma:a-normalized-compact-density-invariant-under-simultaneous-complex-rotation-reproduces-the-value-of-every-entire-function-at-zero-an01}, \ref{ma:every-nonzero-bounded-degree-complex-polynomial-has-a-full-small-phase-circle-and-a-phase-invariant-smooth-averaging-neighborhood-avoiding-its-zeros-an01}, \ref{ma:a-finite-smooth-coefficient-partition-patches-local-zero-free-averaging-densities-with-uniform-support-and-denominator-bounds-an01}}\end{unitnotes}
+\begin{standing}n>=1, m>=0 and rho>0 are fixed. P\_m contains all complex polynomials of degree at most m, including degree drops. The Hermitian jet inner product is linear in its first variable. Smooth coefficient dependence is real smooth dependence; entire means jointly holomorphic on C\textasciicircum{}n. Lebesgue measure is real2n-\allowbreak{}dimensional.\allowbreak{} The separate n=0 endpoint uses unit mass and does not require punctured support. \end{standing}
+\begin{lemma}[The divided averaging density extends smoothly through denominator zeros and has every homogeneous coefficient differential bound]\label{ma:the-divided-averaging-density-extends-smoothly-through-denominator-zeros-and-has-every-homogeneous-coefficient-differential-bound-an01}
+Define \(A(q,z)=\Phi(q,z)/q(z)\) where the denominator is nonzero. Extend it by zero near denominator zeros. This extension is smooth: the established lower bound forces \(\Phi=0\) throughout the open set \(|q(z)|<c|q|_J\). Every division zero therefore has a whole neighborhood on which \(A=0\).
+
+All coefficient derivatives of \(A\) have support inside the same \(K\). Their multilinear norms are bounded on the compact product \(\{|q|_J=1\}\times K\). Positive real scaling gives \(A(tq,z)=t^{-1}A(q,z)\). Differentiating this identity and rescaling the directions yields, for every \(j\geq0\),
+
+\[
+ |d^jA(q,z)[r_1,\ldots,r_j]|
+ \leq C_j\frac{\prod_{\nu=1}^j|r_\nu|_J}{|q|_J^{j+1}}.
+\]
+
+These are derivatives in the real coefficient variables; no holomorphic dependence on coefficients is asserted. This is the denominator estimate required by L004 Lemma 2.1. It leaves the other distributional and topological statements of that lesson at their declared scopes.
+\end{lemma}
+\begin{proof}
+Define \(A(q,z)=\Phi(q,z)/q(z)\) where the denominator is nonzero. Extend it by zero near denominator zeros. This extension is smooth: the established lower bound forces \(\Phi=0\) throughout the open set \(|q(z)|<c|q|_J\). Every division zero therefore has a whole neighborhood on which \(A=0\).
+
+All coefficient derivatives of \(A\) have support inside the same \(K\). Their multilinear norms are bounded on the compact product \(\{|q|_J=1\}\times K\). Positive real scaling gives \(A(tq,z)=t^{-1}A(q,z)\). Differentiating this identity and rescaling the directions yields, for every \(j\geq0\),
+
+\[
+ |d^jA(q,z)[r_1,\ldots,r_j]|
+ \leq C_j\frac{\prod_{\nu=1}^j|r_\nu|_J}{|q|_J^{j+1}}.
+\]
+
+These are derivatives in the real coefficient variables; no holomorphic dependence on coefficients is asserted. This is the denominator estimate required by L004 Lemma 2.1. It leaves the other distributional and topological statements of that lesson at their declared scopes.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}averaging-\allowbreak{}an-\allowbreak{}entire-\allowbreak{}function-\allowbreak{}while-\allowbreak{}avoiding-\allowbreak{}polynomial-\allowbreak{}zeros.\allowbreak{}md:\allowbreak{}155-\allowbreak{}164}
+\unituses{\ref{ma:every-nonzero-polynomial-in-a-fixed-finite-degree-space-admits-a-smooth-scalar-invariant-entire-function-averaging-density-uniformly-separated-from-its-zeros-an01}, \ref{ma:compact-continuity-and-intermediate-values}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}regular-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}parameter-\allowbreak{}changes.\allowbreak{}md:\allowbreak{}77-\allowbreak{}83}\end{unitnotes}
+
+\section{Polynomial averaging examples}
+\begin{standing}n>=1, m>=0 and rho>0 are fixed. P\_m contains all complex polynomials of degree at most m, including degree drops. The Hermitian jet inner product is linear in its first variable. Smooth coefficient dependence is real smooth dependence; entire means jointly holomorphic on C\textasciicircum{}n. Lebesgue measure is real2n-\allowbreak{}dimensional.\allowbreak{} The separate n=0 endpoint uses unit mass and does not require punctured support. \end{standing}
+\begin{example}[The quadratic z squared minus one sixteenth has an explicit zero-free averaging annulus and normalized denominator constant]\label{ma:the-quadratic-z-squared-minus-one-sixteenth-has-an-explicit-zero-free-averaging-annulus-and-normalized-denominator-constant-an01}
+Let \(q(z)=z^2-1/16\) and \(\rho=1\). Its zeros are \(\pm1/4\). Choose a radial density whose compact support lies strictly inside \(1/3<|z|<5/12\). On the entire closed annulus,
+
+\[
+ |q(z)|\geq|z|^2-1/16\geq7/144,
+ \qquad |q|_J=\sqrt{1025}/16.
+\]
+
+Thus this example has the explicit normalized lower bound \(c=7/(9\sqrt{1025})\). On the circle \(|z|=3/8\), the polynomial image is
+
+\[
+ q((3/8)e^{it})=-1/16+(9/64)e^{2it}.
+\]
+
+It is a circle centred at \(-1/16\) with radius \(9/64\), traversed twice as \(t\) runs once around. Its distance from the origin is at least \(5/64\). The image surrounds the origin but never passes through it. Avoiding zero is a pointwise condition on the circle; it does not require zero to lie outside the region enclosed by its image.
+\end{example}
+\begin{proof}
+Let \(q(z)=z^2-1/16\) and \(\rho=1\). Its zeros are \(\pm1/4\). Choose a radial density whose compact support lies strictly inside \(1/3<|z|<5/12\). On the entire closed annulus,
+
+\[
+ |q(z)|\geq|z|^2-1/16\geq7/144,
+ \qquad |q|_J=\sqrt{1025}/16.
+\]
+
+Thus this example has the explicit normalized lower bound \(c=7/(9\sqrt{1025})\). On the circle \(|z|=3/8\), the polynomial image is
+
+\[
+ q((3/8)e^{it})=-1/16+(9/64)e^{2it}.
+\]
+
+It is a circle centred at \(-1/16\) with radius \(9/64\), traversed twice as \(t\) runs once around. Its distance from the origin is at least \(5/64\). The image surrounds the origin but never passes through it. Avoiding zero is a pointwise condition on the circle; it does not require zero to lie outside the region enclosed by its image.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}averaging-\allowbreak{}an-\allowbreak{}entire-\allowbreak{}function-\allowbreak{}while-\allowbreak{}avoiding-\allowbreak{}polynomial-\allowbreak{}zeros.\allowbreak{}md:\allowbreak{}119-\allowbreak{}132}
+\unituses{\ref{ma:a-normalized-compact-density-invariant-under-simultaneous-complex-rotation-reproduces-the-value-of-every-entire-function-at-zero-an01}, \ref{ma:phase-invariant-normalized-smooth-densities-can-be-supported-in-arbitrarily-narrow-annular-neighborhoods-of-a-complex-line-orbit-an01}}\end{unitnotes}
+\begin{standing}n>=1, m>=0 and rho>0 are fixed. P\_m contains all complex polynomials of degree at most m, including degree drops. The Hermitian jet inner product is linear in its first variable. Smooth coefficient dependence is real smooth dependence; entire means jointly holomorphic on C\textasciicircum{}n. Lebesgue measure is real2n-\allowbreak{}dimensional.\allowbreak{} The separate n=0 endpoint uses unit mass and does not require punctured support. \end{standing}
+\begin{example}[A diagonal complex line gives a zero-free phase orbit for the product polynomial in two variables]\label{ma:a-diagonal-complex-line-gives-a-zero-free-phase-orbit-for-the-product-polynomial-in-two-variables-an01}
+For \(q(z_1,z_2)=z_1z_2\), choose \(u=(1,1)/\sqrt2\). Then
+
+\[
+ q(re^{it}u)=\frac{r^2}{2}e^{2it},
+ \qquad |q(re^{it}u)|=r^2/2>0.
+\]
+
+A narrow angular neighborhood of the phase orbit of this \(u\) gives a suitable density. Rotating only \(z_1\) need not preserve that neighborhood. The proof needs simultaneous phase rotation, and this example shows why imposing separate coordinate invariance would discard useful localized densities.
+\end{example}
+\begin{proof}
+For \(q(z_1,z_2)=z_1z_2\), choose \(u=(1,1)/\sqrt2\). Then
+
+\[
+ q(re^{it}u)=\frac{r^2}{2}e^{2it},
+ \qquad |q(re^{it}u)|=r^2/2>0.
+\]
+
+A narrow angular neighborhood of the phase orbit of this \(u\) gives a suitable density. Rotating only \(z_1\) need not preserve that neighborhood. The proof needs simultaneous phase rotation, and this example shows why imposing separate coordinate invariance would discard useful localized densities.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}averaging-\allowbreak{}an-\allowbreak{}entire-\allowbreak{}function-\allowbreak{}while-\allowbreak{}avoiding-\allowbreak{}polynomial-\allowbreak{}zeros.\allowbreak{}md:\allowbreak{}140-\allowbreak{}147}
+\unituses{\ref{ma:phase-invariant-normalized-smooth-densities-can-be-supported-in-arbitrarily-narrow-annular-neighborhoods-of-a-complex-line-orbit-an01}, \ref{ma:a-normalized-compact-density-invariant-under-simultaneous-complex-rotation-reproduces-the-value-of-every-entire-function-at-zero-an01}}\end{unitnotes}
+\begin{standing}n>=1, m>=0 and rho>0 are fixed. P\_m contains all complex polynomials of degree at most m, including degree drops. The Hermitian jet inner product is linear in its first variable. Smooth coefficient dependence is real smooth dependence; entire means jointly holomorphic on C\textasciicircum{}n. Lebesgue measure is real2n-\allowbreak{}dimensional.\allowbreak{} The separate n=0 endpoint uses unit mass and does not require punctured support. \end{standing}
+\begin{example}[The invariant averaging construction stays smooth when the leading coefficient vanishes and the actual degree drops]\label{ma:the-invariant-averaging-construction-stays-smooth-when-the-leading-coefficient-vanishes-and-the-actual-degree-drops-an01}
+For fixed \(m\geq1\), consider \(q_\varepsilon(z)=1+\varepsilon z^m\). At \(\varepsilon=0\) its actual degree drops to zero. The coefficient vector remains nonzero, so \(q_\varepsilon/|q_\varepsilon|_J\) varies smoothly through the same fixed coefficient sphere. Our weights and density remain smooth there. The argument never divides by the leading coefficient and never follows roots escaping to infinity.
+\end{example}
+\begin{proof}
+For fixed \(m\geq1\), consider \(q_\varepsilon(z)=1+\varepsilon z^m\). At \(\varepsilon=0\) its actual degree drops to zero. The coefficient vector remains nonzero, so \(q_\varepsilon/|q_\varepsilon|_J\) varies smoothly through the same fixed coefficient sphere. Our weights and density remain smooth there. The argument never divides by the leading coefficient and never follows roots escaping to infinity.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}averaging-\allowbreak{}an-\allowbreak{}entire-\allowbreak{}function-\allowbreak{}while-\allowbreak{}avoiding-\allowbreak{}polynomial-\allowbreak{}zeros.\allowbreak{}md:\allowbreak{}151-\allowbreak{}151}
+\unituses{\ref{ma:every-nonzero-polynomial-in-a-fixed-finite-degree-space-admits-a-smooth-scalar-invariant-entire-function-averaging-density-uniformly-separated-from-its-zeros-an01}}\end{unitnotes}
+\begin{standing}n>=1, m>=0 and rho>0 are fixed. P\_m contains all complex polynomials of degree at most m, including degree drops. The Hermitian jet inner product is linear in its first variable. Smooth coefficient dependence is real smooth dependence; entire means jointly holomorphic on C\textasciicircum{}n. Lebesgue measure is real2n-\allowbreak{}dimensional.\allowbreak{} The separate n=0 endpoint uses unit mass and does not require punctured support. \end{standing}
+\begin{unit}[Quadratic annuli complex-line orbits and degree-dropping families illustrate the exact scope of polynomial averaging]\label{ma:quadratic-annuli-complex-line-orbits-and-degree-dropping-families-illustrate-the-exact-scope-of-polynomial-averaging-an01}
+Let \(q(z)=z^2-1/16\) and \(\rho=1\). Its zeros are \(\pm1/4\). Choose a radial density whose compact support lies strictly inside \(1/3<|z|<5/12\). On the entire closed annulus,
+
+\[
+ |q(z)|\geq|z|^2-1/16\geq7/144,
+ \qquad |q|_J=\sqrt{1025}/16.
+\]
+
+Thus this example has the explicit normalized lower bound \(c=7/(9\sqrt{1025})\). On the circle \(|z|=3/8\), the polynomial image is
+
+\[
+ q((3/8)e^{it})=-1/16+(9/64)e^{2it}.
+\]
+
+It is a circle centred at \(-1/16\) with radius \(9/64\), traversed twice as \(t\) runs once around. Its distance from the origin is at least \(5/64\). The image surrounds the origin but never passes through it. Avoiding zero is a pointwise condition on the circle; it does not require zero to lie outside the region enclosed by its image.
+
+\begin{figure}
+\centering
+\pandocbounded{\emph{(a figure of the lesson: polynomial-averaging-annulus.png)}}
+\caption{A zero-free annular averaging region and its quadratic image.}
+\end{figure}
+
+\emph{Left: the exact annulus \(1/3\leq|z|\leq5/12\), the roots \(\pm1/4\), and the circle \(|z|=3/8\), inside the unit ball. The shading describes an available support region, not a particular cutoff density. Right: the exact image of that phase circle under \(z^2-1/16\), with centre, radius and minimum distance marked. The drawn geometry illustrates the algebraic bounds above and PA036-3--4; sampled points are not used to prove nonvanishing.}
+
+\par\noindent\textbf{A complex line in two variables}\par 
+
+For \(q(z_1,z_2)=z_1z_2\), choose \(u=(1,1)/\sqrt2\). Then
+
+\[
+ q(re^{it}u)=\frac{r^2}{2}e^{2it},
+ \qquad |q(re^{it}u)|=r^2/2>0.
+\]
+
+A narrow angular neighborhood of the phase orbit of this \(u\) gives a suitable density. Rotating only \(z_1\) need not preserve that neighborhood. The proof needs simultaneous phase rotation, and this example shows why imposing separate coordinate invariance would discard useful localized densities.
+
+\par\noindent\textbf{A family whose degree drops}\par 
+
+For fixed \(m\geq1\), consider \(q_\varepsilon(z)=1+\varepsilon z^m\). At \(\varepsilon=0\) its actual degree drops to zero. The coefficient vector remains nonzero, so \(q_\varepsilon/|q_\varepsilon|_J\) varies smoothly through the same fixed coefficient sphere. Our weights and density remain smooth there. The argument never divides by the leading coefficient and never follows roots escaping to infinity.
+\end{unit}
+\begin{proof}
+Let \(q(z)=z^2-1/16\) and \(\rho=1\). Its zeros are \(\pm1/4\). Choose a radial density whose compact support lies strictly inside \(1/3<|z|<5/12\). On the entire closed annulus,
+
+\[
+ |q(z)|\geq|z|^2-1/16\geq7/144,
+ \qquad |q|_J=\sqrt{1025}/16.
+\]
+
+Thus this example has the explicit normalized lower bound \(c=7/(9\sqrt{1025})\). On the circle \(|z|=3/8\), the polynomial image is
+
+\[
+ q((3/8)e^{it})=-1/16+(9/64)e^{2it}.
+\]
+
+It is a circle centred at \(-1/16\) with radius \(9/64\), traversed twice as \(t\) runs once around. Its distance from the origin is at least \(5/64\). The image surrounds the origin but never passes through it. Avoiding zero is a pointwise condition on the circle; it does not require zero to lie outside the region enclosed by its image.
+
+\begin{figure}
+\centering
+\pandocbounded{\emph{(a figure of the lesson: polynomial-averaging-annulus.png)}}
+\caption{A zero-free annular averaging region and its quadratic image.}
+\end{figure}
+
+\emph{Left: the exact annulus \(1/3\leq|z|\leq5/12\), the roots \(\pm1/4\), and the circle \(|z|=3/8\), inside the unit ball. The shading describes an available support region, not a particular cutoff density. Right: the exact image of that phase circle under \(z^2-1/16\), with centre, radius and minimum distance marked. The drawn geometry illustrates the algebraic bounds above and PA036-3--4; sampled points are not used to prove nonvanishing.}
+
+\par\noindent\textbf{A complex line in two variables}\par 
+
+For \(q(z_1,z_2)=z_1z_2\), choose \(u=(1,1)/\sqrt2\). Then
+
+\[
+ q(re^{it}u)=\frac{r^2}{2}e^{2it},
+ \qquad |q(re^{it}u)|=r^2/2>0.
+\]
+
+A narrow angular neighborhood of the phase orbit of this \(u\) gives a suitable density. Rotating only \(z_1\) need not preserve that neighborhood. The proof needs simultaneous phase rotation, and this example shows why imposing separate coordinate invariance would discard useful localized densities.
+
+\par\noindent\textbf{A family whose degree drops}\par 
+
+For fixed \(m\geq1\), consider \(q_\varepsilon(z)=1+\varepsilon z^m\). At \(\varepsilon=0\) its actual degree drops to zero. The coefficient vector remains nonzero, so \(q_\varepsilon/|q_\varepsilon|_J\) varies smoothly through the same fixed coefficient sphere. Our weights and density remain smooth there. The argument never divides by the leading coefficient and never follows roots escaping to infinity.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}averaging-\allowbreak{}an-\allowbreak{}entire-\allowbreak{}function-\allowbreak{}while-\allowbreak{}avoiding-\allowbreak{}polynomial-\allowbreak{}zeros.\allowbreak{}md:\allowbreak{}119-\allowbreak{}151}
+\unituses{\ref{ma:the-quadratic-z-squared-minus-one-sixteenth-has-an-explicit-zero-free-averaging-annulus-and-normalized-denominator-constant-an01}, \ref{ma:a-diagonal-complex-line-gives-a-zero-free-phase-orbit-for-the-product-polynomial-in-two-variables-an01}, \ref{ma:the-invariant-averaging-construction-stays-smooth-when-the-leading-coefficient-vanishes-and-the-actual-degree-drops-an01}}\end{unitnotes}
+
+\section{Polynomial averaging exercises}
+\begin{standing}n>=1, m>=0 and rho>0 are fixed. P\_m contains all complex polynomials of degree at most m, including degree drops. The Hermitian jet inner product is linear in its first variable. Smooth coefficient dependence is real smooth dependence; entire means jointly holomorphic on C\textasciicircum{}n. Lebesgue measure is real2n-\allowbreak{}dimensional.\allowbreak{} The separate n=0 endpoint uses unit mass and does not require punctured support. \end{standing}
+\begin{exercise}[A repeated root has exact circle minimum equal to the radial distance raised to its multiplicity]\label{ma:a-repeated-root-has-exact-circle-minimum-equal-to-the-radial-distance-raised-to-its-multiplicity-an01}
+Let \(q(t)=(t-a)^k\), where \(k\geq1\). Show that a circle of radius \(r\neq|a|\) avoids every zero and find its minimum denominator modulus.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The only zero is \(a\), with multiplicity \(k\). For \(|t|=r\), the reverse triangle inequality gives \(|t-a|\geq|r-|a||\). If \(a\neq0\), equality occurs at \(t=ra/|a|\); if \(a=0\), every point has modulus \(r\). Consequently
+
+\[
+ \min_{|t|=r}|q(t)|=|r-|a||^k>0.
+\]
+
+The finite exceptional set of root moduli remains finite even when roots have multiplicity. A sufficiently small closed annular neighborhood has a positive lower bound by continuity.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}averaging-\allowbreak{}an-\allowbreak{}entire-\allowbreak{}function-\allowbreak{}while-\allowbreak{}avoiding-\allowbreak{}polynomial-\allowbreak{}zeros.\allowbreak{}md:\allowbreak{}170-\allowbreak{}170}\end{unitnotes}
+\begin{standing}n>=1, m>=0 and rho>0 are fixed. P\_m contains all complex polynomials of degree at most m, including degree drops. The Hermitian jet inner product is linear in its first variable. Smooth coefficient dependence is real smooth dependence; entire means jointly holomorphic on C\textasciicircum{}n. Lebesgue measure is real2n-\allowbreak{}dimensional.\allowbreak{} The separate n=0 endpoint uses unit mass and does not require punctured support. \end{standing}
+\begin{exercise}[One fixed density cannot avoid every nonconstant polynomial but suffices for the constant coefficient space]\label{ma:one-fixed-density-cannot-avoid-every-nonconstant-polynomial-but-suffices-for-the-constant-coefficient-space-an01}
+For \(n\geq1\) and \(m\geq1\), prove that no single smooth nonnegative density of integral one can satisfy the support lower bound for every nonzero \(q\in\mathcal P_m\). Explain the case \(m=0\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Some point \(z_0\) has \(\psi(z_0)>0\), since the integral is one. The polynomial \(q(z)=z_1-(z_0)_1\) is nonzero, belongs to \(\mathcal P_m\), and vanishes at \(z_0\). The required inequality at that point would say \(0\geq c|q|_J>0\), a contradiction. For \(m=0\), every nonzero polynomial is constant; its modulus equals its coefficient norm. Any normalized phase-invariant compact smooth density in the punctured ball then works for every such polynomial with \(c=1\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}averaging-\allowbreak{}an-\allowbreak{}entire-\allowbreak{}function-\allowbreak{}while-\allowbreak{}avoiding-\allowbreak{}polynomial-\allowbreak{}zeros.\allowbreak{}md:\allowbreak{}182-\allowbreak{}182}
+\unituses{\ref{ma:a-normalized-compact-density-invariant-under-simultaneous-complex-rotation-reproduces-the-value-of-every-entire-function-at-zero-an01}}\end{unitnotes}
+\begin{standing}n>=1, m>=0 and rho>0 are fixed. P\_m contains all complex polynomials of degree at most m, including degree drops. The Hermitian jet inner product is linear in its first variable. Smooth coefficient dependence is real smooth dependence; entire means jointly holomorphic on C\textasciicircum{}n. Lebesgue measure is real2n-\allowbreak{}dimensional.\allowbreak{} The separate n=0 endpoint uses unit mass and does not require punctured support. \end{standing}
+\begin{exercise}[Phase averaging reproduces holomorphic monomials but not squared modulus]\label{ma:phase-averaging-reproduces-holomorphic-monomials-but-not-squared-modulus-an01}
+Compute the phase averages of \(z^\alpha\), for a multi-index \(\alpha\), and of \(|z|^2\). Explain why the second computation does not extend our theorem to all smooth functions.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Simultaneous rotation gives \((e^{it}z)^\alpha=e^{i|\alpha|t}z^\alpha\). Its mean is zero when \(|\alpha|>0\) and is one for the constant monomial. In contrast \(|e^{it}z|^2=|z|^2\), so its phase average equals \(|z|^2\), whereas its value at zero is zero. In fact any normalized nonnegative density supported away from zero has \(\int|z|^2\psi(z)d\lambda(z)>0\). The entire Taylor argument applies to holomorphic functions; it supplies no such identity for arbitrary smooth functions.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}averaging-\allowbreak{}an-\allowbreak{}entire-\allowbreak{}function-\allowbreak{}while-\allowbreak{}avoiding-\allowbreak{}polynomial-\allowbreak{}zeros.\allowbreak{}md:\allowbreak{}188-\allowbreak{}188}
+\unituses{\ref{ma:a-normalized-compact-density-invariant-under-simultaneous-complex-rotation-reproduces-the-value-of-every-entire-function-at-zero-an01}}\end{unitnotes}
+\begin{standing}n>=1, m>=0 and rho>0 are fixed. P\_m contains all complex polynomials of degree at most m, including degree drops. The Hermitian jet inner product is linear in its first variable. Smooth coefficient dependence is real smooth dependence; entire means jointly holomorphic on C\textasciicircum{}n. Lebesgue measure is real2n-\allowbreak{}dimensional.\allowbreak{} The separate n=0 endpoint uses unit mass and does not require punctured support. \end{standing}
+\begin{exercise}[The quadratic averaging constants follow exactly from the derivative jet and reverse triangle inequality]\label{ma:the-quadratic-averaging-constants-follow-exactly-from-the-derivative-jet-and-reverse-triangle-inequality-an01}
+For the first example, compute the coefficient norm, the annular bound, the circle-image bound, and the normalized annular constant.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The derivatives at zero are \(q(0)=-1/16\), \(q'(0)=0\), and \(q''(0)=2\). Hence \(|q|_J^2=1/256+4=1025/256\). On the closed annulus the reverse triangle bound is \(1/9-1/16=7/144\). On \(|z|=3/8\), it is \(9/64-1/16=5/64\). Dividing the annular bound by \(\sqrt{1025}/16\) gives \(7/(9\sqrt{1025})\). All three bounds are exact at positive real points of the appropriate circles. A smooth radial density compactly supported in the open annulus therefore satisfies the claimed weaker closed-annulus estimate.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}averaging-\allowbreak{}an-\allowbreak{}entire-\allowbreak{}function-\allowbreak{}while-\allowbreak{}avoiding-\allowbreak{}polynomial-\allowbreak{}zeros.\allowbreak{}md:\allowbreak{}194-\allowbreak{}194}
+\unituses{\ref{ma:the-quadratic-z-squared-minus-one-sixteenth-has-an-explicit-zero-free-averaging-annulus-and-normalized-denominator-constant-an01}}\end{unitnotes}
+\begin{standing}n>=1, m>=0 and rho>0 are fixed. P\_m contains all complex polynomials of degree at most m, including degree drops. The Hermitian jet inner product is linear in its first variable. Smooth coefficient dependence is real smooth dependence; entire means jointly holomorphic on C\textasciicircum{}n. Lebesgue measure is real2n-\allowbreak{}dimensional.\allowbreak{} The separate n=0 endpoint uses unit mass and does not require punctured support. \end{standing}
+\begin{exercise}[The coefficient projective distance is the explicit Hermitian phase distance]\label{ma:the-coefficient-projective-distance-is-the-explicit-hermitian-phase-distance-an01}
+For unit vectors \(p,q\) in the coefficient inner product, prove the phase-distance formula and the estimate used when \(1-|\langle p,q\rangle_J|^2<\delta\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} For \(|a|=1\), expand
+
+\[
+ |p-aq|_J^2=2-2\operatorname{Re}
+                       (\overline a\langle p,q\rangle_J).
+\]
+
+The maximum of that real part is \(|\langle p,q\rangle_J|\), attained by choosing its phase when the inner product is nonzero. If it is zero every phase attains zero. Thus the minimum is \(2-2|\langle p,q\rangle_J|\). The hypothesis implies \(|\langle p,q\rangle_J|>\sqrt{1-\delta}\), so the squared distance is less than \(2(1-\sqrt{1-\delta})\leq2\delta\). This treats arbitrary coefficient vectors, irrespective of their actual polynomial degree.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}averaging-\allowbreak{}an-\allowbreak{}entire-\allowbreak{}function-\allowbreak{}while-\allowbreak{}avoiding-\allowbreak{}polynomial-\allowbreak{}zeros.\allowbreak{}md:\allowbreak{}200-\allowbreak{}200}
+\unituses{\ref{ma:the-distance-between-hermitian-unit-vectors-modulo-a-scalar-phase-is-exactly-the-square-root-of-two-minus-twice-the-inner-product-modulus-an01}}\end{unitnotes}
+\begin{standing}n>=1, m>=0 and rho>0 are fixed. P\_m contains all complex polynomials of degree at most m, including degree drops. The Hermitian jet inner product is linear in its first variable. Smooth coefficient dependence is real smooth dependence; entire means jointly holomorphic on C\textasciicircum{}n. Lebesgue measure is real2n-\allowbreak{}dimensional.\allowbreak{} The separate n=0 endpoint uses unit mass and does not require punctured support. \end{standing}
+\begin{exercise}[For constant polynomials the divided density has explicit real multilinear reciprocal derivatives]\label{ma:for-constant-polynomials-the-divided-density-has-explicit-real-multilinear-reciprocal-derivatives-an01}
+When \(m=0\), take a fixed normalized density \(\psi\). Determine \(\Phi\), \(A\), their behavior under complex scaling, and all coefficient derivatives of \(A\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Set \(\Phi(q,z)=\psi(z)\) for a nonzero complex constant \(q\). Then \(A(q,z)=\psi(z)/q\). For \(a\neq0\), \(\Phi(aq,z)=\Phi(q,z)\), while \(A(aq,z)=a^{-1}A(q,z)\). Regarding complex numbers as a real coefficient space, the directional derivatives are
+
+\[
+ d^jA(q,z)[r_1,\ldots,r_j]
+ =(-1)^j j!\,\psi(z)\frac{r_1\cdots r_j}{q^{j+1}}.
+\]
+
+This follows by differentiating \(q^{-1}\) repeatedly; multiplication of complex directions is also real multilinear. Its modulus is bounded by \(j!\|\psi\|_\infty\prod|r_\nu|/|q|^{j+1}\), including \(j=0\). This verifies the power and shows why the density is invariant while the divided density has degree minus one.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}averaging-\allowbreak{}an-\allowbreak{}entire-\allowbreak{}function-\allowbreak{}while-\allowbreak{}avoiding-\allowbreak{}polynomial-\allowbreak{}zeros.\allowbreak{}md:\allowbreak{}213-\allowbreak{}213}
+\unituses{\ref{ma:a-normalized-compact-density-invariant-under-simultaneous-complex-rotation-reproduces-the-value-of-every-entire-function-at-zero-an01}}\end{unitnotes}
+
+\section{Regular fundamental solutions}
+\begin{standing}D=-i partial, negative-\allowbreak{}exponential Fourier transform, complex-linear distribution pairings. A fixed maximum polynomial degree m is used, allowing drops of actual degree. Regular means local B\_infinity,S\_P membership; it does not imply global temperateness. The averaging radius rho is fixed before any epsilon>rho growth estimate. Coefficient smoothness is real smoothness. \end{standing}
+\begin{lemma}[Translated coefficient differentials of the averaging reciprocal are bounded by products of full derivative weights]\label{ma:translated-coefficient-differentials-of-the-averaging-reciprocal-are-bounded-by-products-of-full-derivative-weights-an01}
+For a translated polynomial \(P_\xi(z)=P(\xi+z)\), its coefficient norm is exactly \(S_P(\xi)\). Translation of the directions gives \(|(Q_\nu)_\xi|_J=S_{Q_\nu}(\xi)\). Therefore (5) becomes a frequency estimate, uniform over all nonzero \(P\):
+\begin{equation*}
+\big|d^jA(P_\xi,z)[(Q_1)_\xi,\ldots,(Q_j)_\xi]\big|
+\leq C_j\frac{\prod_\nu S_{Q_\nu}(\xi)}{S_P(\xi)^{j+1}}.
+\tag{6}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+For a translated polynomial \(P_\xi(z)=P(\xi+z)\), its coefficient norm is exactly \(S_P(\xi)\). Translation of the directions gives \(|(Q_\nu)_\xi|_J=S_{Q_\nu}(\xi)\). Therefore (5) becomes a frequency estimate, uniform over all nonzero \(P\):
+\begin{equation*}
+\big|d^jA(P_\xi,z)[(Q_1)_\xi,\ldots,(Q_j)_\xi]\big|
+\leq C_j\frac{\prod_\nu S_{Q_\nu}(\xi)}{S_P(\xi)^{j+1}}.
+\tag{6}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}regular-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}parameter-\allowbreak{}changes.\allowbreak{}md:\allowbreak{}87-\allowbreak{}91}
+\unituses{\ref{ma:the-divided-averaging-density-extends-smoothly-through-denominator-zeros-and-has-every-homogeneous-coefficient-differential-bound-an01}}\end{unitnotes}
+\begin{standing}D=-i partial, negative-\allowbreak{}exponential Fourier transform, complex-linear distribution pairings. A fixed maximum polynomial degree m is used, allowing drops of actual degree. Regular means local B\_infinity,S\_P membership; it does not imply global temperateness. The averaging radius rho is fixed before any epsilon>rho growth estimate. Coefficient smoothness is real smoothness. \end{standing}
+\begin{theorem}[Smooth polynomial averaging gives a strongly smooth family of regular fundamental solutions with prescribed positive exponential rate and active-subspace support]\label{ma:smooth-polynomial-averaging-gives-a-strongly-smooth-family-of-regular-fundamental-solutions-with-prescribed-positive-exponential-rate-and-active-subspace-support-an01}
+Fix \(m,n\) and \(\rho>0\), and choose one averaging function with support in \(|z|<\rho\). There is a real \(C^\infty\) map
+\[
+P\longmapsto E_\rho(P),\qquad
+\mathcal P_m\setminus\{0\}\longrightarrow\mathcal D'(\mathbb R^n),
+\]
+such that \(P(D)E_\rho(P)=\delta_0\). For every \(\varepsilon>\rho\),
+\begin{equation*}
+\left\|\frac{E_\rho(P)}{w_\varepsilon}\right\|_{\infty,S_P}
+\leq C_0.
+\tag{7}
+\end{equation*}
+For nonzero \(Q_1,\ldots,Q_j\in\mathcal P_m\), put
+\[
+F_j(\xi)=\frac{S_P(\xi)^{j+1}}{\prod_{\nu=1}^jS_{Q_\nu}(\xi)}.
+\]
+Then
+\begin{equation*}
+\left\|\frac{E_\rho^{(j)}(P)[Q_1,\ldots,Q_j]}{w_\varepsilon}\right\|_{\infty,F_j}
+\leq C_j.
+\tag{8}
+\end{equation*}
+The constants are independent of the coefficients of \(P,Q_1,\ldots,Q_j\). They depend on the fixed averaging choice, \(m,n,j,\varepsilon\). A zero direction makes the differential zero. Every \(E_\rho(P)\) is regular and has support in the active subspace \(V_P=N_P^\perp\).
+\end{theorem}
+\begin{proof}
+Define the distribution by
+\begin{equation*}
+\langle E_\rho(P),\phi\rangle
+=(2\pi)^{-n}\int_{\mathbb R^n}\int_{\mathbb C^n}
+\widehat\phi(-\xi-z)A(P_\xi,z)\,d\lambda(z)\,d\xi,
+\qquad\phi\in C_c^\infty.
+\tag{9}
+\end{equation*}
+For a fixed \(P\ne0\), \(S_P\) is bounded below by a positive constant, because a derivative of its highest nonzero homogeneous part is a nonzero constant. The inner integrand is bounded by \(C/S_P(\xi)\), apart from the rapidly decreasing test transform. The transform \(\widehat\phi(-\xi-z)\) decreases faster than any power of \(|\xi|\), uniformly for \(z\) in the fixed compact set. This follows by integration by parts in \(x\), with its imaginary-frequency growth bounded on \(\operatorname{supp}\phi\). Thus (9) converges absolutely and defines a distribution.
+
+The Fourier--Laplace transform of \(P(-D)\phi\), evaluated at \(-\xi-z\), is \(P(\xi+z)\widehat\phi(-\xi-z)\). Cancel that polynomial in (9) and apply (3) to the entire function \(z\mapsto\widehat\phi(-\xi-z)\). Fourier inversion gives
+\[
+\langle P(D)E_\rho(P),\phi\rangle
+=(2\pi)^{-n}\int\widehat\phi(-\xi)\,d\xi
+=\phi(0).
+\]
+
+For each \(z\), let \(g_z\) be the tempered distribution with transform \(A(P_\xi,z)\). Formula (9) can also be written
+\begin{equation*}
+E_\rho(P)=\int e^{ix\cdot z}g_z\,d\lambda(z)
+\quad\hbox{in distributions}.
+\tag{10}
+\end{equation*}
+After division by \(w_\varepsilon\), the multiplier in (10) is the Schwartz function (2). Apply (1) with \(k=S_P\), using (6) for \(j=0\). The shift function \(M_{S_P}\) has a polynomial bound with constants depending only on \(m,n\), by Proposition 1.3 of the weighted-spaces lesson. The functions \(f_z\) are uniformly Schwartz, and the \(z\)-set has finite measure. Integrating (1) proves (7), and also shows that the quotient in (7) is tempered. Multiplication by \(\chi w_\varepsilon\), for any \(\chi\in C_c^\infty\), proves local regularity.
+
+To differentiate (9), observe that on a compact subset of \(\mathcal P_m\setminus\{0\}\),
+\[
+S_P(\xi)\geq C^{-1}(1+|\xi|)^{-m}S_P(0)
+\geq c_K(1+|\xi|)^{-m}.
+\]
+The first inequality is the reverse moderate shift estimate. For bounded coefficient directions, \(S_Q(\xi)\) is bounded by a fixed polynomial in \(|\xi|\). Consequently every order of coefficient differentiation in (9) has a polynomially bounded integrand before multiplication by the test transform. The rapid decrease of that transform justifies differentiation under the integrals. The same estimates are uniform on bounded sets of test functions with a common compact support. This proves smoothness in the strong distribution topology, as well as the formula obtained by replacing \(A\) by its corresponding differential.
+
+Now apply (1) to that differentiated formula. Estimate (6) bounds its Fourier coefficient by \(C_j/F_j\). Products and reciprocals of the weights \(S_Q\) are moderate. Their shift constants are uniform for degrees at most \(m\), so
+\[
+M_{F_j}(h)\leq(1+C|h|)^{m(2j+1)}.
+\]
+Equations (1) and (2) therefore prove (8).
+
+Finally, split the Euclidean coordinates as \(V_P\oplus N_P\). The polynomial \(P(\xi+z)\), and hence the translated polynomial \(P_\xi\) as an element of \(\mathcal P_m\), is independent of the \(N_P\)-component of \(\xi\). It follows that \(\widehat g_z\) is independent of that component. Its inverse transform is a distribution in the active coordinates tensored with \(\delta_0\) in the inactive coordinates. Thus \(g_z\), every multiplier in (10), and their integral are supported in \(V_P\). \(\square\)
+
+For any prescribed positive exponential rate \(\varepsilon\), choose \(\rho<\varepsilon\). The theorem gives a family with the bound (7) at that rate. A fixed averaging choice has a fixed \(\rho\); the proof does not assert (7) for all smaller rates with that same choice. The parameter map is smooth in real coefficient coordinates. We have made no claim of holomorphic dependence on unrestricted complex coefficients.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}regular-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}parameter-\allowbreak{}changes.\allowbreak{}md:\allowbreak{}97-\allowbreak{}118}
+\unituses{\ref{ma:every-nonzero-polynomial-in-a-fixed-finite-degree-space-admits-a-smooth-scalar-invariant-entire-function-averaging-density-uniformly-separated-from-its-zeros-an01}, \ref{ma:the-divided-averaging-density-extends-smoothly-through-denominator-zeros-and-has-every-homogeneous-coefficient-differential-bound-an01}, \ref{ma:schwartz-multiplication-of-an-inverse-fourier-coefficient-bounded-by-a-reciprocal-moderate-weight-has-the-exact-weighted-supremum-bound-an01}, \ref{ma:complex-exponentials-divided-by-a-strictly-faster-hyperbolic-cosine-form-a-bounded-schwartz-family-an01}, \ref{ma:translated-coefficient-differentials-of-the-averaging-reciprocal-are-bounded-by-products-of-full-derivative-weights-an01}, \ref{ma:moderate-weights-have-continuous-submultiplicative-shift-envelopes-and-are-closed-under-the-stated-positive-operations-an01}, \ref{ma:the-full-derivative-norm-of-every-nonzero-bounded-degree-polynomial-is-a-uniformly-moderate-weight-an01}, \ref{ma:schwartz-multiplication-is-bounded-on-every-moderate-weighted-fourier-lp-space-with-its-explicit-shift-envelope-norm-an01}, \ref{ma:inactive-real-directions-are-exactly-polynomial-translation-invariant-directions-and-active-directions-span-the-real-and-imaginary-gradient-coefficients-an01}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:differentiation-and-integration-of-distributional-parameters}, \ref{ma:tempered-tensor-component-1}}\end{unitnotes}
+
+\section{Regular inverse counterexamples}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{example}[The one-sided derivative inverse on a plane is regular although it is not the canonical averaging choice]\label{ma:the-one-sided-derivative-inverse-on-a-plane-is-regular-although-it-is-not-the-canonical-averaging-choice-an01}
+The restriction to the averaging construction in Theorem 2.1 is essential. In two variables take \(P(\xi)=\xi_1\), so \(P(D)=-i\partial_1\). Then
+\begin{equation*}
+E=iH(x_1)\otimes\delta_0(x_2)
+\tag{32}
+\end{equation*}
+is a regular fundamental solution. After any compact cutoff, its transform is independent of \(\xi_2\) and is \(O((1+|\xi_1|)^{-1})\), by one integration by parts on the half-line. This is exactly the regular weight \(S_P(\xi)=\sqrt{1+\xi_1^2}\).
+\end{example}
+\begin{proof}
+The restriction to the averaging construction in Theorem 2.1 is essential. In two variables take \(P(\xi)=\xi_1\), so \(P(D)=-i\partial_1\). Then
+\begin{equation*}
+E=iH(x_1)\otimes\delta_0(x_2)
+\tag{32}
+\end{equation*}
+is a regular fundamental solution. After any compact cutoff, its transform is independent of \(\xi_2\) and is \(O((1+|\xi_1|)^{-1})\), by one integration by parts on the half-line. This is exactly the regular weight \(S_P(\xi)=\sqrt{1+\xi_1^2}\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}349-\allowbreak{}354}
+\unituses{\ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:existence-iterated-evaluation-and-support-of-tensor-distributions}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}}\end{unitnotes}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{lemma}[The one-sided derivative inverse has only the positive horizontal conormal ray away from the origin and every nonzero covector at the origin]\label{ma:the-one-sided-derivative-inverse-has-only-the-positive-horizontal-conormal-ray-away-from-the-origin-and-every-nonzero-covector-at-the-origin-an01}
+\begin{equation*}
+\begin{aligned}
+ \mathcal F_P
+  &=(\{0\}\times(\mathbb R^2\setminus\{0\}))
+       \cup((\mathbb R e_1)\times(\mathbb R^*e_2)),\\
+ \operatorname{WF}(E)
+  &=(\{0\}\times(\mathbb R^2\setminus\{0\}))
+       \cup(\{se_1:s>0\}\times(\mathbb R^*e_2)).
+\end{aligned}
+\tag{W1}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+For the second equality, \(E\) vanishes near every point outside the closed positive horizontal ray. At a positive point of the ray it equals \(i\,1\otimes\delta_0\). A product cutoff has transform independent of the second frequency and rapidly decreasing in the first. It therefore excludes every nonvertical covector. Conversely, for any cutoff equal to one near that point, its restriction to the horizontal line is a nonzero compact smooth function. Its one-dimensional Fourier transform is nonzero at some fixed real frequency. Holding that frequency fixed and letting the second frequency tend to either infinity gives points in every corresponding vertical cone on which the transform does not decrease. Both vertical covectors are present.
+
+At the origin the localized transform of \(\delta_0\) is the constant one, so every nonzero covector is singular for \(\delta_0\). Since \(D_1E=\delta_0\), (C1) forces all those covectors into \(\operatorname{WF}(E)\). This completes the second equality and proves strict inclusion in the canonical upper bound. Regularity alone therefore does not select an inverse with the smallest wavefront set.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}362-\allowbreak{}365}
+\unituses{\ref{ma:the-one-sided-derivative-inverse-on-a-plane-is-regular-although-it-is-not-the-canonical-averaging-choice-an01}, \ref{ma:smooth-wavefront-under-constant-differential-action}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}}\end{unitnotes}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{example}[Adding a regular homogeneous shifted line distribution can place a regular inverse outside the canonical wavefront carrier]\label{ma:adding-a-regular-homogeneous-shifted-line-distribution-can-place-a-regular-inverse-outside-the-canonical-wavefront-carrier-an01}
+The distribution
+\begin{equation*}
+w(x_1,x_2)=1\otimes\delta_1(x_2)
+\tag{33}
+\end{equation*}
+satisfies \(P(D)w=0\) and is regular. Its localized Fourier transform decreases rapidly in \(\xi_1\), uniformly in \(\xi_2\), since its amplitude along \(x_2=1\) is smooth and compactly supported. Thus \(E+w\) is another regular fundamental solution.
+
+For this symbol all \(V_Q\)'s are either \(\{0\}\) or the axis \(x_2=0\), so \(\mathcal F_{P,1}\subset\{x_2=0\}\). Yet \(E+w\) is singular on \(x_2=1\): near that line it equals \(w\), a delta distribution in its normal variable. Its wavefront covectors there are \((0,\theta_2)\), \(\theta_2\ne0\). The universal lower statement of Theorem 1.1 remains valid, while the canonical upper statement need not hold for this choice.
+\end{example}
+\begin{proof}
+satisfies \(P(D)w=0\) and is regular. Its localized Fourier transform decreases rapidly in \(\xi_1\), uniformly in \(\xi_2\), since its amplitude along \(x_2=1\) is smooth and compactly supported. Thus \(E+w\) is another regular fundamental solution.
+
+For this symbol all \(V_Q\)'s are either \(\{0\}\) or the axis \(x_2=0\), so \(\mathcal F_{P,1}\subset\{x_2=0\}\). Yet \(E+w\) is singular on \(x_2=1\): near that line it equals \(w\), a delta distribution in its normal variable. Its wavefront covectors there are \((0,\theta_2)\), \(\theta_2\ne0\). The universal lower statement of Theorem 1.1 remains valid, while the canonical upper statement need not hold for this choice.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}378-\allowbreak{}385}
+\unituses{\ref{ma:the-one-sided-derivative-inverse-on-a-plane-is-regular-although-it-is-not-the-canonical-averaging-choice-an01}, \ref{ma:the-derivative-symbol-has-a-full-horizontal-line-carrier-over-vertical-covectors-and-all-covectors-at-the-origin-an01}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}}\end{unitnotes}
+
+\section{Regular inverse wavefront}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{theorem}[Every regular inverse carries the support of a regular inverse of each normalized localization in its corresponding wavefront direction]\label{ma:every-regular-inverse-carries-the-support-of-a-regular-inverse-of-each-normalized-localization-in-its-corresponding-wavefront-direction-an01}
+Let \(E\) be a regular fundamental solution of \(P(D)\). For every normalized \(Q\in\mathcal L_\theta(P)\) there is a regular fundamental solution \(G\) of \(Q(D)\) such that
+\begin{equation*}
+\begin{gathered}
+\operatorname{supp}G\times\{\theta\}
+\subset\operatorname{WF}(E),\\
+\operatorname{supp}G\subset\operatorname{sing\,supp}E.
+\end{gathered}
+\tag{3}
+\end{equation*}
+No temperedness of \(E\) is assumed.
+\end{theorem}
+\begin{proof}
+Choose centers \(\eta_j\) tending to infinity with directions tending to \(\theta/|\theta|\) and \(T_P(\eta_j)\to Q\). Put
+\begin{equation*}
+\begin{gathered}
+P_j=T_P(\eta_j),\\
+E_j=S_P(\eta_j)e^{-ix\cdot\eta_j}E.
+\end{gathered}
+\tag{4}
+\end{equation*}
+The modulation identity and the value of the exponential at zero give
+\begin{equation*}
+P_j(D)E_j=\delta_0.
+\tag{5}
+\end{equation*}
+
+For each \(\chi\in C_c^\infty\), regularity says that
+\[
+|\widehat{\chi E}(\zeta)|\leq C_\chi/S_P(\zeta).
+\]
+The moderate shift estimate from the weighted-spaces lesson implies
+\begin{equation*}
+\begin{aligned}
+|\widehat{\chi E_j}(\xi)|
+&\leq C_\chi
+\frac{S_P(\eta_j)}{S_P(\eta_j+\xi)}\\
+&\leq C_\chi'(1+|\xi|)^m.
+\end{aligned}
+\tag{6}
+\end{equation*}
+The constants do not depend on \(j\). The distributions \(\chi E_j\) have a fixed compact support. Apply the compactness theorem with weights
+\begin{equation*}
+\begin{gathered}
+k_2(\xi)=(1+|\xi|)^{-m},\\
+k_1(\xi)=(1+|\xi|)^{-m-1}.
+\end{gathered}
+\tag{7}
+\end{equation*}
+Their ratio tends to zero, so a subsequence converges in \(B_{\infty,k_1}\), including uniform convergence of its Fourier transforms on every compact frequency set.
+
+Take cutoffs \(\chi_l\) equal to one on successive compact sets exhausting \(\mathbb R^n\). A diagonal subsequence makes every \(\chi_lE_j\) converge in this weighted space. Distributional convergence makes the limits agree where the cutoffs are one. They define \(G\in\mathcal D'(\mathbb R^n)\), and \(E_j\to G\) locally in distributions. Passing to the limit in (5) is valid because the coefficients of \(P_j\) converge and the differential orders are bounded. Hence \(Q(D)G=\delta_0\).
+
+For any compact cutoff \(\chi\), choose an exhausting cutoff equal to one on its support. Multiplication by \(\chi\) is continuous in \(B_{\infty,k_1}\), so \(\chi E_j\to\chi G\) in that space. Its Fourier transform converges pointwise. Since
+\begin{equation*}
+\frac{S_P(\eta_j+\xi)}{S_P(\eta_j)}
+=S_{P_j}(\xi)\longrightarrow S_Q(\xi),
+\tag{8}
+\end{equation*}
+the first inequality of (6) gives
+\begin{equation*}
+|\widehat{\chi G}(\xi)|\leq C_\chi/S_Q(\xi).
+\tag{9}
+\end{equation*}
+The limit \(G\) is regular.
+
+Suppose \((x_0,\theta)\notin\operatorname{WF}(E)\). Choose a cutoff \(\chi\) equal to one near \(x_0\) with rapid Fourier decrease in a cone about \(\theta\). For \(\xi\) in any fixed compact set, \(\eta_j+\xi\) lies in that cone for large \(j\). Also \(S_P(\eta_j)\leq C(1+|\eta_j|)^m\). Therefore
+\begin{equation*}
+S_P(\eta_j)\widehat{\chi E}(\eta_j+\xi)
+\longrightarrow0
+\tag{10}
+\end{equation*}
+uniformly on each such set. But this is the Fourier transform of \(\chi E_j\), whose limit is \(\widehat{\chi G}\). Consequently \(\chi G=0\), and \(x_0\notin\operatorname{supp}G\). This proves the first inclusion in (3). Projecting the wavefront set gives the second. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}76-\allowbreak{}85}
+\unituses{\ref{ma:a-diagonal-compactness-limit-of-normalized-regular-inverses-yields-a-distributional-inverse-for-each-limiting-symbol-an01}, \ref{ma:the-extracted-limiting-inverse-remains-regular-by-pointwise-fourier-convergence-and-convergence-of-normalized-derivative-weights-an01}, \ref{ma:a-regular-covector-direction-of-the-original-inverse-excludes-its-base-point-from-the-support-of-the-extracted-localization-inverse-an01}, \ref{ma:the-base-projection-of-ordinary-wavefront-is-exactly-singular-support-an01}}\end{unitnotes}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{theorem}[The fixed averaging fundamental solution has ordinary wavefront inside the closed directional active-space carrier]\label{ma:the-fixed-averaging-fundamental-solution-has-ordinary-wavefront-inside-the-closed-directional-active-space-carrier-an01}
+For this fundamental solution,
+\begin{equation*}
+\begin{gathered}
+\operatorname{WF}(E_\rho(P))\subset\mathcal F_P,\\
+\operatorname{sing\,supp}E_\rho(P)\subset\mathcal F_{P,1}.
+\end{gathered}
+\tag{12}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+\par\noindent\textbf{A partition whose windows grow slowly}\par 
+
+Choose a nonnegative \(\psi\in C_c^\infty(B(0,1))\) of integral one. For \(0<\epsilon<1\), to be chosen below, set
+\begin{equation*}
+\begin{gathered}
+\langle\xi\rangle=(1+|\xi|^2)^{1/2},\\
+y_\epsilon(\xi,\eta)
+=\langle\xi\rangle^{-n\epsilon}
+\psi\big((\eta-\xi)\langle\xi\rangle^{-\epsilon}\big).
+\end{gathered}
+\tag{13}
+\end{equation*}
+Then
+\begin{equation*}
+\int_{\mathbb R^n}y_\epsilon(\xi,\eta)\,d\eta=1.
+\tag{14}
+\end{equation*}
+On its support, \(|\eta-\xi|\leq\langle\xi\rangle^\epsilon\). For large \(|\eta|\), the two frequency lengths are comparable, and
+\begin{equation*}
+\begin{gathered}
+|\xi-\eta|\leq C\langle\eta\rangle^\epsilon,\\
+|\partial_\xi^\alpha y_\epsilon(\xi,\eta)|
+\leq C_\alpha
+\langle\eta\rangle^{-(n+|\alpha|)\epsilon}.
+\end{gathered}
+\tag{15}
+\end{equation*}
+To check the derivative estimate, each derivative of the argument of \(\psi\) costs at most \(\langle\xi\rangle^{-\epsilon}\): differentiation of \(\eta-\xi\) gives that factor, while differentiation of the scale gives \(\langle\xi\rangle^{-1}\) times a bounded argument on the support. Further derivatives obey the same bound because \(\epsilon<1\). Differentiating the prefactor only improves it. The support in \(\xi\), for fixed large \(\eta\), has volume at most \(C\langle\eta\rangle^{n\epsilon}\).
+
+Define the smooth function of \(x\)
+\begin{equation*}
+\begin{aligned}
+E_\eta(x)&=(2\pi)^{-n}\int\!\!\int\\
+&\quad e^{ix\cdot(\xi+z)}y_\epsilon(\xi,\eta)\\
+&\quad\cdot A(P_\xi,z)\,d\lambda(z)\,d\xi.
+\end{aligned}
+\tag{16}
+\end{equation*}
+For fixed \(\eta\), the \(\xi\)-set in this integral is compact. For tests of compact support the rapid decrease of their entire Fourier transforms, uniformly on the compact \(z\)-set, and \(S_P(\xi)\geq c_P>0\) justify Fubini. Equations (11) and (14) give, in distributions,
+\begin{equation*}
+E_\rho(P)=\int E_\eta\,d\eta.
+\tag{17}
+\end{equation*}
+
+\par\noindent\textbf{Frequency centers away from the observed cone}\par 
+
+Fix \((x_0,\theta_0)\notin\mathcal F_P\). Choose a relatively compact neighborhood \(\Omega\) of \(x_0\), and open cones
+\begin{equation*}
+\Gamma\Subset\Gamma_a\Subset\Gamma_b\Subset\Gamma_0
+\tag{18}
+\end{equation*}
+about \(\theta_0\), such that \(\overline\Omega\times\overline{\Gamma_0}\) avoids \(\mathcal F_P\). Closure and compact inclusion of cones here refer to their unit-sphere sections. Put \(K=\overline\Omega\).
+
+Let \(\phi\in C_c^\infty(\Omega)\). When \(\eta\notin\Gamma_b\) is large and \((\xi,\eta)\) belongs to the support of \(y_\epsilon\), (15) implies \(\xi\notin\Gamma_a\). Angular separation then gives
+\begin{equation*}
+|\tau-\xi|\geq c(|\tau|+|\xi|)
+\quad(\tau\in\overline\Gamma).
+\tag{19}
+\end{equation*}
+The transform of \(\phi E_\eta\) is obtained from (16) by replacing its exponential with \(\widehat\phi(\tau-\xi-z)\). Compact support of \(\phi\) gives arbitrary power decrease in the real part of this argument, uniformly in \(z\). Bound \(A(P_\xi,z)\) by \(C/S_P(\xi)\leq C_P\). Its integral against \(y_\epsilon\) is uniformly bounded, by the amplitude and volume estimates (15). Equation (19) thus gives, for every \(N\),
+\begin{equation*}
+|\widehat{\phi E_\eta}(\tau)|
+\leq C_N(1+|\tau|+|\eta|)^{-N}
+\tag{20}
+\end{equation*}
+for these large centers. For bounded centers, the \(\xi\)-set is bounded, and the same argument gives arbitrary decrease in \(\tau\) uniformly over that bounded set. Integrating the part with \(\eta\notin\Gamma_b\) therefore gives rapid decrease on \(\Gamma\).
+
+\par\noindent\textbf{Derivatives in a direction the nearby symbol loses}\par 
+
+The graph approximation theorem in the symbols-at-infinity lesson gives \(b>0\) and, for each sufficiently large \(\eta\in\Gamma_b\), a unit \(\omega_\eta\) and \(Q_\eta\in\mathcal L_{\omega_\eta}(P)\) such that
+\begin{equation*}
+\begin{gathered}
+T_P(\eta)=Q_\eta+R_\eta,\\
+|R_\eta|_J\leq C|\eta|^{-b},\\
+\left|\omega_\eta-\frac{\eta}{|\eta|}\right|\leq C|\eta|^{-b}.
+\end{gathered}
+\tag{21}
+\end{equation*}
+Increasing the lower bound on \(|\eta|\) ensures \(\omega_\eta\in\Gamma_0\). There is a constant \(\delta>0\) such that
+\begin{equation*}
+\operatorname{dist}(x,V_{Q_\eta})\geq\delta
+\quad(x\in K).
+\tag{22}
+\end{equation*}
+Indeed, if these distances tended to zero, choose nearest points in \(V_{Q_\eta}\) to points of \(K\), and convergent subsequences of the base points and unit directions. Their limits would lie in \(\mathcal F_P\) and \(K\times\overline{\Gamma_0}\), a contradiction. This uses the closure in (1); no continuity of \(Q\mapsto V_Q\) is needed.
+
+Choose
+\begin{equation*}
+0<\epsilon<1,\qquad 2m\epsilon\leq b.
+\tag{23}
+\end{equation*}
+For \(m=0\), only the first inequality is needed. Write \(\partial_t=t\cdot\partial_\xi\) for a real vector \(t\in N_{Q_\eta}\). When \(j\geq1\), \(\partial_t^jQ_\eta=0\). The finite Taylor formula applied to \(R_\eta\), at \(u=\xi-\eta\), gives for \(1\leq j\leq m\)
+\begin{equation*}
+\begin{aligned}
+\left|\partial_t^j P_\xi\right|_J
+&\leq C_j S_P(\eta)|t|^j\\
+&\quad\cdot|\eta|^{-b}(1+|u|)^{m-j}.
+\end{aligned}
+\tag{24}
+\end{equation*}
+Here the left side is the coefficient norm of the polynomial obtained by differentiating \(P_\xi\) with respect to its center. Higher \(j\)'s give zero. The moderate reverse shift estimate gives
+\begin{equation*}
+S_P(\eta)\leq
+C S_P(\xi)(1+|u|)^m.
+\tag{25}
+\end{equation*}
+For \(|u|\leq C\langle\eta\rangle^\epsilon\), (23)--(25) imply, for every \(j\geq1\),
+\begin{equation*}
+\left|\partial_t^j P_\xi\right|_J
+\leq C_j S_P(\xi)|t|^j
+\langle\eta\rangle^{-j\epsilon}.
+\tag{26}
+\end{equation*}
+The exponent before using (23) is \(-b+(2m-j)\epsilon\), which is at most \(-j\epsilon\). This is why a power rate in (21) was needed.
+
+Apply the homogeneous-function lemma, Lemma 7.1 of the symbols-at-infinity lesson, to the curve \(s\mapsto P_{\xi+st}\) and the coefficient function \(A(q,z)\), of degree \(-1\). Its constants are uniform on the compact \(z\)-set. Equation (26) gives
+\begin{equation*}
+\begin{gathered}
+|\partial_t^j A(P_\xi,z)|\\
+\leq C_j S_P(\xi)^{-1}|t|^j\langle\eta\rangle^{-j\epsilon},
+\qquad j\geq0.
+\end{gathered}
+\tag{27}
+\end{equation*}
+For \(j=0\) this is the original averaging bound. Combining with (15) and using \(S_P(\xi)^{-1}\leq C_P\), we obtain
+\begin{equation*}
+|\partial_t^j(y_\epsilon A)(\xi,\eta,z)|
+\leq C_j |t|^j
+\langle\eta\rangle^{-(n+j)\epsilon}.
+\tag{28}
+\end{equation*}
+
+\par\noindent\textbf{Integration by parts and the spatial exclusion}\par 
+
+Multiplication of the exponential in (16) by \(t\cdot x\) is its derivative in \(\xi\), up to a factor of \(i\). Integrating by parts \(j\) times in that direction, with no boundary term because the amplitude has compact \(\xi\)-support, gives
+\begin{equation*}
+\begin{gathered}
+|(t\cdot x)^j E_\eta(x)|
+\leq C_{K,j}|t|^j\langle\eta\rangle^{-j\epsilon},\\
+x\in K.
+\end{gathered}
+\tag{29}
+\end{equation*}
+The factor \(\langle\eta\rangle^{-n\epsilon}\) in (28) is canceled by the support volume. The imaginary part of the exponential is bounded uniformly for \(x\in K\) and \(z\) in its compact set.
+
+The same argument applies after an arbitrary spatial derivative \(\partial_x^\alpha\). It inserts a polynomial \((i(\xi+z))^\alpha\), bounded by \(C_\alpha\langle\eta\rangle^{|\alpha|}\). When integration by parts differentiates this factor \(l\) times, it costs at most \(C|t|^l\langle\eta\rangle^{|\alpha|-l}\), or gives zero. Since \(\epsilon<1\), this is bounded by \(C|t|^l\langle\eta\rangle^{|\alpha|-l\epsilon}\). The full Leibniz sum therefore gives
+\begin{equation*}
+\begin{aligned}
+|(t\cdot x)^j\partial_x^\alpha E_\eta(x)|
+&\leq C_{K,\alpha,j}|t|^j\\
+&\quad\cdot\langle\eta\rangle^{|\alpha|-j\epsilon}.
+\end{aligned}
+\tag{30}
+\end{equation*}
+
+For each \(x\in K\), choose a unit \(t\in N_{Q_\eta}\) maximizing \(|t\cdot x|\). It equals the length of the orthogonal projection of \(x\) onto \(N_{Q_\eta}\), namely \(\operatorname{dist}(x,V_{Q_\eta})\). By (22) it is at least \(\delta\). We may choose this vector separately at each point after taking the spatial derivative; we never differentiate that choice. Thus
+\begin{equation*}
+|\partial_x^\alpha E_\eta(x)|
+\leq C_{K,\alpha,j}\delta^{-j}
+\langle\eta\rangle^{|\alpha|-j\epsilon}.
+\tag{31}
+\end{equation*}
+Taking \(j\epsilon>|\alpha|+n\) makes this integrable in \(\eta\). Consequently the integral over the large centers in \(\Gamma_b\) is smooth on \(\Omega\), with every derivative given by its absolutely convergent integral. Bounded centers also give a smooth function there.
+
+Multiply this smooth part by \(\phi\); its transform is rapidly decreasing everywhere. The remaining part is rapidly decreasing in \(\Gamma\) by (20). This proves \((x_0,\theta_0)\notin\operatorname{WF}(E_\rho(P))\), and completes Theorem 2.1. \(\square\)
+
+The proof controls every derivative order by increasing the number of integrations by parts. A single integrable estimate for \(E_\eta\) would establish continuity, but would not establish the required smoothness.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}168-\allowbreak{}174}
+\unituses{\ref{ma:smooth-polynomial-averaging-gives-a-strongly-smooth-family-of-regular-fundamental-solutions-with-prescribed-positive-exponential-rate-and-active-subspace-support-an01}, \ref{ma:the-averaging-inverse-is-the-distributional-integral-of-smooth-frequency-window-kernels-an01}, \ref{ma:frequency-window-centers-away-from-the-observed-cone-contribute-arbitrary-rapid-localized-fourier-decrease-an01}, \ref{ma:repeated-inactive-direction-integration-by-parts-gives-all-spatial-derivatives-of-the-window-kernel-integrable-after-sufficiently-many-repetitions-an01}, \ref{ma:the-base-projection-of-ordinary-wavefront-is-exactly-singular-support-an01}}\end{unitnotes}
+
+\section{Regular kernel exercises}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{exercise}[A constant localization forces its direction at the origin of every regular inverse]\label{ma:a-constant-localization-forces-its-direction-at-the-origin-of-every-regular-inverse-an01}
+Suppose \(Q=c\ne0\) belongs to \(\mathcal L_\theta(P)\). What does Theorem 1.1 force at the origin? Apply this to \(P(\xi)=1+|\xi|^2\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The only fundamental solution of the scalar operator \(c\) is \(G=c^{-1}\delta_0\); multiplication by \(c\) is invertible on distributions. Its support is \(\{0\}\), so \((0,\theta)\in\operatorname{WF}(E)\) for every regular fundamental solution \(E\) of \(P\). For \(1+|\xi|^2\), Exercise 1 of the symbols-at-infinity lesson gives the constant localization \(1\) in every direction. Thus all nonzero covectors occur over the origin. The canonical upper bound has \(\mathcal F_{P,1}=\{0\}\), so its kernel is smooth away from zero.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}389-\allowbreak{}389}
+\unituses{\ref{ma:every-regular-inverse-carries-the-support-of-a-regular-inverse-of-each-normalized-localization-in-its-corresponding-wavefront-direction-an01}, \ref{ma:an-elliptic-polynomial-has-one-constant-normalized-localization-in-each-direction-with-the-exact-complex-principal-phase-an01}, \ref{ma:the-fixed-averaging-fundamental-solution-has-ordinary-wavefront-inside-the-closed-directional-active-space-carrier-an01}}\end{unitnotes}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{exercise}[The product-symbol carrier is the two coordinate axes with their matching normal covectors and every covector at zero]\label{ma:the-product-symbol-carrier-is-the-two-coordinate-axes-with-their-matching-normal-covectors-and-every-covector-at-zero-an01}
+Compute \(\mathcal F_P\) for \(P(\xi_1,\xi_2)=\xi_1\xi_2\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} In a direction with both components nonzero the normalized limit is a nonzero constant, since the quadratic undifferentiated term has order \(|\eta|^2\) and every derivative has smaller order. Along the second axis the nonconstant limits are nonzero scalar multiples of \(a+\xi_1\), as in Exercise 2 of the preceding lesson; their active subspace is the first axis. Along the first axis the active subspace is the second axis. Constants also occur in the axial directions. These sets are already closed after including the origin for every covector, so
+\begin{equation*}
+\begin{aligned}
+\mathcal F_P={}&\{0\}\times(\mathbb R^2\setminus\{0\})\\
+&\cup(\mathbb R e_1)\times(\mathbb R e_2\setminus\{0\})\\
+&\cup(\mathbb R e_2)\times(\mathbb R e_1\setminus\{0\}).
+\end{aligned}
+\tag{34}
+\end{equation*}
+Thus the canonical kernel is smooth off the two axes; away from their intersection, only covectors normal to the relevant axis are permitted by this bound.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}393-\allowbreak{}393}
+\unituses{\ref{ma:the-product-polynomial-has-a-continuum-of-affine-localizations-and-two-constant-limits-along-an-axis-an01}, \ref{ma:inactive-real-directions-are-exactly-polynomial-translation-invariant-directions-and-active-directions-span-the-real-and-imaginary-gradient-coefficients-an01}, \ref{ma:the-fixed-averaging-fundamental-solution-has-ordinary-wavefront-inside-the-closed-directional-active-space-carrier-an01}}\end{unitnotes}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{exercise}[The quantitative window example requires ninety-seven integrations by parts for the indicated fourth derivative]\label{ma:the-quantitative-window-example-requires-ninety-seven-integrations-by-parts-for-the-indicated-fourth-derivative-an01}
+Let \(m=3\), let the graph approximation error be \(O(|\eta|^{-1/2})\), and choose \(\epsilon=1/16\). Verify (26) for \(j=1,2,3\). For \(n=2\) and a spatial derivative of order four, how many integrations by parts suffice in (31)?
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Here \(2m\epsilon=3/8\leq1/2=b\). The unreduced exponent \(-b+(2m-j)\epsilon\) is respectively \(-3/16,-4/16,-5/16\). Each is at most the required \(-j/16\). A derivative of order four is integrable if \(j/16>4+2=6\), so any integer \(j\geq97\) suffices. There is no upper restriction on the number of amplitude differentiations; although the polynomial path has only three nonzero derivative orders, the smooth reciprocal averaging function can be differentiated arbitrarily many times.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}406-\allowbreak{}406}
+\unituses{\ref{ma:inactive-direction-derivatives-of-the-nearby-polynomial-and-averaging-amplitude-gain-one-window-power-per-derivative-an01}, \ref{ma:repeated-inactive-direction-integration-by-parts-gives-all-spatial-derivatives-of-the-window-kernel-integrable-after-sufficiently-many-repetitions-an01}}\end{unitnotes}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{exercise}[The canonical upper proof requires approximation of localization directions as well as coefficients]\label{ma:the-canonical-upper-proof-requires-approximation-of-localization-directions-as-well-as-coefficients-an01}
+Explain where the direction estimate in (21) is used, and why coefficient approximation by some \(Q\in\mathcal L(P)\) without a directional restriction is insufficient.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The estimate ensures that, for centers in \(\Gamma_b\), the chosen localization direction belongs to the larger cone \(\Gamma_0\). The exclusion \(K\times\overline{\Gamma_0}\cap\mathcal F_P=\varnothing\) then gives the uniform spatial separation (22). A coefficient approximation with no direction control could choose a localization whose active subspace meets \(K\), giving zero separation and preventing division by \(t\cdot x\). The proof therefore needs the joint graph estimate rather than just distance to \(\mathcal L(P)\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}410-\allowbreak{}410}
+\unituses{\ref{ma:joint-directional-localization-approximation-gives-uniform-spatial-separation-from-the-nearby-active-spaces-an01}}\end{unitnotes}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{exercise}[Weighted supremum compactness supplies both pointwise regularity passage and zero Fourier-limit identification]\label{ma:weighted-supremum-compactness-supplies-both-pointwise-regularity-passage-and-zero-fourier-limit-identification-an01}
+In Theorem 1.1, why is convergence in \(B_{\infty,k_1}\) stronger than just distributional convergence, and which two later steps use that extra information?
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The weighted norm gives uniform convergence of Fourier transforms on every compact frequency set. Distributional convergence alone would not give their pointwise values. Pointwise convergence is used in (8)--(9) to pass the regular estimate to \(G\). It is also used after (10), where the same transforms tend locally uniformly to zero on frequency space; identifying this limit with \(\widehat{\chi G}\) proves \(\chi G=0\). The compactness theorem supplies this convergence even for \(p=\infty\), because the weakened weight has a ratio tending to zero.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}414-\allowbreak{}414}
+\unituses{\ref{ma:every-regular-inverse-carries-the-support-of-a-regular-inverse-of-each-normalized-localization-in-its-corresponding-wavefront-direction-an01}, \ref{ma:the-extracted-limiting-inverse-remains-regular-by-pointwise-fourier-convergence-and-convergence-of-normalized-derivative-weights-an01}, \ref{ma:a-regular-covector-direction-of-the-original-inverse-excludes-its-base-point-from-the-support-of-the-extracted-localization-inverse-an01}, \ref{ma:fixed-physical-support-makes-a-weaker-weighted-fourier-inclusion-compact-exactly-when-the-weight-ratio-tends-to-zero-an01}}\end{unitnotes}

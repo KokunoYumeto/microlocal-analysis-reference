@@ -255,6 +255,80 @@ Evaluate (T3) at \(k=-1,-2,-3\), and compare the results with (3.2) at \(a=0,1,2
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}complex-\allowbreak{}powers-\allowbreak{}at-\allowbreak{}a-\allowbreak{}boundary.\allowbreak{}md:\allowbreak{}364-\allowbreak{}364}
 \unituses{\ref{ma:fourier-table-for-powers-and-finite-parts}, \ref{ma:boundary-power-one-sided-fourier-support}, \ref{ma:normalized-one-sided-power-entire-family}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
 
+\section{Analytic support normal components}
+\begin{standing}All distributions act complex-linearly. The Fourier convention is exp(-ix dot xi), with inverse factor(2pi)\textasciicircum{}(-n). Analytic wavefront uses one common compact support and finite distribution order for its analytic witness sequence. Covectors and closures exclude the zero section, and conicity is positive. Support and supporting functions are local. v on Y times I has proper projection support; pi\_*(exp(-i eta dot y)v)=0 on I for every real eta.\end{standing}
+\begin{lemma}[Every real exponential fiber marginal determines a distribution with proper projection support]\label{ma:support-normal-cc-35-every-real-exponential-fiber-marginal-determines-a-distribution-with-proper-projection-support}
+These equalities force \(v=0\) in \(Y\times I\). Here is the full separation step. Given \(\psi\in C_c^\infty(Y\times I)\), Fourier inversion in its fiber variables gives
+\begin{equation*}
+\psi(y',t)=(2\pi)^{1-n}
+       \int_{\mathbb R^{n-1}} e^{iy'\cdot\eta}
+                   \widehat\psi(\eta,t)\,d\eta .
+\tag{SN20}
+\end{equation*}
+The fiber transform and each of its fixed \(t\)-derivatives decrease faster than every power of \(|\eta|\), by repeated integration by parts. Their \(t\)-supports stay in one compact subinterval of \(I\). Properness supplies one compact fiber cutoff equal to one near the support of \(v\) over that subinterval. Insert it in (SN20) before pairing with \(v\). Differentiating the integrand through the finite distributional order costs only a fixed polynomial in \(\eta\), so the integral converges in that compact test seminorm. Each paired integrand is \(v_{-\eta}(\widehat\psi(\eta,\cdot))=0\). Thus \(v(\psi)=0\). For a zero-dimensional fiber (SN20) is just the original test itself.
+\end{lemma}
+\begin{proof}
+\begin{equation*}
+\psi(y',t)=(2\pi)^{1-n}
+       \int_{\mathbb R^{n-1}} e^{iy'\cdot\eta}
+                   \widehat\psi(\eta,t)\,d\eta .
+\tag{SN20}
+\end{equation*}
+The fiber transform and each of its fixed \(t\)-derivatives decrease faster than every power of \(|\eta|\), by repeated integration by parts. Their \(t\)-supports stay in one compact subinterval of \(I\). Properness supplies one compact fiber cutoff equal to one near the support of \(v\) over that subinterval. Insert it in (SN20) before pairing with \(v\). Differentiating the integrand through the finite distributional order costs only a fixed polynomial in \(\eta\), so the integral converges in that compact test seminorm. Each paired integrand is \(v_{-\eta}(\widehat\psi(\eta,\cdot))=0\). Thus \(v(\psi)=0\). For a zero-dimensional fiber (SN20) is just the original test itself.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}support-\allowbreak{}normals-\allowbreak{}and-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}416-\allowbreak{}423}
+\unituses{\ref{ma:a-distribution-with-proper-projection-support-has-a-cutoff-independent-pushforward-an01}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:distribution-pairing-compact-parameter-integral}, \ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
+\begin{standing}All distributions act complex-linearly. The Fourier convention is exp(-ix dot xi), with inverse factor(2pi)\textasciicircum{}(-n). Analytic wavefront uses one common compact support and finite distribution order for its analytic witness sequence. Covectors and closures exclude the zero section, and conicity is positive. Support and supporting functions are local. The finite frequency list lies in R and may repeat values or be empty; there is one fiber coordinate.\end{standing}
+\begin{lemma}[A compact derivative-of-delta polynomial annihilates any finite prescribed list of fiber frequencies]\label{ma:support-normal-cc-40-a-compact-derivative-of-delta-polynomial-annihilates-any-finite-prescribed-list-of-fiber-frequencies}
+For a finite prescribed list \(\eta_1,\ldots,\eta_k\) in one fiber dimension and a nonzero \(\phi\in C_c^\infty(\mathbb R)\), take
+\begin{equation*}
+w(y,t)=\left[\prod_{\ell=1}^k
+               (\partial_y-i\eta_\ell)\delta_0(y)\right]\phi(t).
+\tag{SE5}
+\end{equation*}
+Its weighted projection at a real frequency \(\eta\) is
+\begin{equation*}
+\pi_*(e^{-i\eta y}w)
+       =\prod_{\ell=1}^k(i\eta-i\eta_\ell)\,\phi(t).
+\tag{SE6}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+It vanishes at each listed frequency. The distribution itself is nonzero because the product of differential operators has leading term \(\partial_y^k\); pairing its fiber factor with a test equal to \(y^k\) near zero yields \((-1)^k k!\), while all lower derivatives give zero. Its support is compact. For an empty list, \(\delta_0(y)\phi(t)\) already supplies the assertion. Thus a finite list cannot replace all Fourier weights.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}support-\allowbreak{}normals-\allowbreak{}and-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}220-\allowbreak{}230}
+\unituses{\ref{ma:distribution-derivatives-and-smooth-multipliers-cauchy}, \ref{ma:regular-distributions-and-continuous-injectivity-cauchy}, \ref{ma:existence-iterated-evaluation-and-support-of-tensor-distributions}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
+\begin{standing}All distributions act complex-linearly. The Fourier convention is exp(-ix dot xi), with inverse factor(2pi)\textasciicircum{}(-n). Analytic wavefront uses one common compact support and finite distribution order for its analytic witness sequence. Covectors and closures exclude the zero section, and conicity is positive. Support and supporting functions are local. For separation the projection is proper on support. The finite-list counterexample has one real fiber coordinate and arbitrary prescribed real frequencies, including an empty list.\end{standing}
+\begin{exercise}[All real fiber frequencies determine a proper distribution but no prescribed finite list does]\label{ma:support-normal-cc-14-all-real-fiber-frequencies-determine-a-proper-distribution-but-no-prescribed-finite-list-does}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{7}
+\tightlist
+\item
+  \textbf{All fiber frequencies are needed, 14 points.} Prove that proper projection against every exponential separates a distribution as in (SN20). For any prescribed finite set of real frequencies, construct a nonzero compactly supported distribution annihilated by all those weighted projections.
+\end{enumerate}
+\end{exercise}
+\begin{proof}
+For a compact test \(\psi(y,t)\), its fiber Fourier inversion converges with every derivative, after multiplication by a compact fiber cutoff equal to one near the relevant proper support. Integration by parts in \(y\) gives arbitrary polynomial decrease of \(\widehat\psi(\eta,t)\), uniformly with the finitely many \(t\)-derivatives needed. Derivatives of the exponential cost a fixed polynomial in \(\eta\). The paired integral therefore converges in the distribution's finite-order seminorm. Every term is the corresponding zero weighted projection, so the pairing with \(\psi\) is zero.
+
+For a finite prescribed list \(\eta_1,\ldots,\eta_k\) in one fiber dimension and a nonzero \(\phi\in C_c^\infty(\mathbb R)\), take
+\begin{equation*}
+w(y,t)=\left[\prod_{\ell=1}^k
+               (\partial_y-i\eta_\ell)\delta_0(y)\right]\phi(t).
+\tag{SE5}
+\end{equation*}
+Its weighted projection at a real frequency \(\eta\) is
+\begin{equation*}
+\pi_*(e^{-i\eta y}w)
+       =\prod_{\ell=1}^k(i\eta-i\eta_\ell)\,\phi(t).
+\tag{SE6}
+\end{equation*}
+It vanishes at each listed frequency. The distribution itself is nonzero because the product of differential operators has leading term \(\partial_y^k\); pairing its fiber factor with a test equal to \(y^k\) near zero yields \((-1)^k k!\), while all lower derivatives give zero. Its support is compact. For an empty list, \(\delta_0(y)\phi(t)\) already supplies the assertion. Thus a finite list cannot replace all Fourier weights.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}support-\allowbreak{}normals-\allowbreak{}and-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}149-\allowbreak{}149}
+\unituses{\ref{ma:support-normal-cc-35-every-real-exponential-fiber-marginal-determines-a-distribution-with-proper-projection-support}, \ref{ma:support-normal-cc-40-a-compact-derivative-of-delta-polynomial-annihilates-any-finite-prescribed-list-of-fiber-frequencies}}\end{unitnotes}
+
 \section{Bernoulli providers}
 \begin{standing}The physical line is R, Fourier phase is exp(-i*x*xi), F squared is 2*pi times reflection, and all distribution pairings are complex bilinear. C\_L is the full lattice sum of delta at L*k. Means are normalized by the period. Strong S-prime convergence means uniform convergence of pairings on every bounded Schwartz test set. Every point sample of an L1 class uses the proved continuous representative. B1=x-1/2 on(0,1), periodically extended, with the symmetric value0 at integers. Period a is positive; sampling input f is Schwartz.\end{standing}
 \begin{theorem}[the sawtooth series proves all strong comb and schwartz poisson identities]\label{ma:the-sawtooth-series-proves-all-strong-comb-and-schwartz-poisson-identities}
@@ -679,6 +753,46 @@ Theorem 0.4 gives \(B=cI\), and multiplication by \(F\) yields \(A=cF\). No cont
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tempered-\allowbreak{}growth-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}cutoffs.\allowbreak{}md:\allowbreak{}603-\allowbreak{}603}
 \unituses{\ref{ma:algebraic-weyl-commutant-on-schwartz-space}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}}\end{unitnotes}
+
+\section{Compact distribution fourier}
+\begin{standing}n>=1, D=-i partial, Fourier kernel exp(-ix dot xi) and inverse factor(2pi)\textasciicircum{}(-n). Pairings are complex linear. Smooth wavefront excludes zero covectors and is defined by a compact cutoff equal to one near the base point and rapid decay in one open cone. E is an arbitrary distribution smooth off0, without a global tempered assumption; f is compactly supported. F in the scalar cone lemma is measurable with polynomial growth and rapid decay on the stated cone. \end{standing}
+\begin{lemma}[A compact distribution has a cutoff-independent smooth Fourier representative with polynomial growth]\label{ma:a-compact-distribution-has-a-cutoff-independent-smooth-fourier-representative-with-polynomial-growth-an01}
+For clarity, the particular compact-distribution facts used here can be seen directly. If \(a\) has compact support, choose \(\nu=1\) on a neighborhood of that support. Its finite-order bound gives
+\begin{equation*}
+\widehat a(\eta)=\langle a,\nu(x)e^{-ix\cdot\eta}\rangle,
+ \qquad |\widehat a(\eta)|\le C\langle\eta\rangle^M.
+\tag{WFC3}
+\end{equation*}
+It is smooth in \(\eta\): differentiating the exponential produces a fixed compact test times a monomial in \(x\); difference quotients converge in every required test seminorm. The transform does not depend on \(\nu\).
+\end{lemma}
+\begin{proof}
+For clarity, the particular compact-distribution facts used here can be seen directly. If \(a\) has compact support, choose \(\nu=1\) on a neighborhood of that support. Its finite-order bound gives
+\begin{equation*}
+\widehat a(\eta)=\langle a,\nu(x)e^{-ix\cdot\eta}\rangle,
+ \qquad |\widehat a(\eta)|\le C\langle\eta\rangle^M.
+\tag{WFC3}
+\end{equation*}
+It is smooth in \(\eta\): differentiating the exponential produces a fixed compact test times a monomial in \(x\); difference quotients converge in every required test seminorm. The transform does not depend on \(\nu\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}wavefront-\allowbreak{}convolution.\allowbreak{}md:\allowbreak{}37-\allowbreak{}43}
+\unituses{\ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:differentiation-and-integration-of-distributional-parameters}, \ref{ma:compact-fourier-entire-and-derivative-formula}, \ref{ma:compact-fourier-all-derivatives-one-growth-order}}\end{unitnotes}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{lemma}[Finite compact distribution order gives a polynomial Fourier bound]\label{ma:finite-compact-distribution-order-gives-a-polynomial-fourier-bound-an01}
+A compact distribution has a smooth Fourier transform of polynomial growth: its finite-order bound applied to a compactly cut off exponential gives
+\begin{equation*}
+|\widehat v(\eta)|\leq C(1+|\eta|)^M
+\tag{C2}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+A compact distribution has a smooth Fourier transform of polynomial growth: its finite-order bound applied to a compactly cut off exponential gives
+\begin{equation*}
+|\widehat v(\eta)|\leq C(1+|\eta|)^M
+\tag{C2}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}39-\allowbreak{}43}
+\unituses{\ref{ma:a-compact-distribution-has-a-cutoff-independent-smooth-fourier-representative-with-polynomial-growth-an01}}\end{unitnotes}
 
 \section{Compact fourier tests}
 \begin{standing}Y is an arbitrary open subset of R\textasciicircum{}d and I an open interval. Pairings are complex linear. A bounded smooth test family has one common compact support and uniform bounds for every derivative. Weak continuity means continuity of every scalar test pairing; strong seminorms are q\_B(v)=sup over phi in B of |v(phi)|. Strong Cm uses successive difference quotients in all these seminorms and strong continuity of the resulting derivatives. A transverse operator differentiates only x; its coefficients are smooth jointly in (x,t), with finite order on each local compact region. Finite vectors are treated componentwise. At a finite endpoint derivatives are one-sided and all derivatives through order m are strongly continuous; no condition is imposed at an infinite endpoint. \end{standing}
@@ -2129,6 +2243,232 @@ Since \(v_0\ne0\), invertibility implies \(w_0\ne0\). Thus the second iterated i
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}euler-\allowbreak{}chains-\allowbreak{}and-\allowbreak{}fourier-\allowbreak{}eigenspaces.\allowbreak{}md:\allowbreak{}274-\allowbreak{}274}
 \unituses{\ref{ma:euler-fourier-component-20}, \ref{ma:euler-fourier-component-1}}\end{unitnotes}
 
+\section{Exact gaussian inversion}
+\begin{standing}n>=1; complex-linear pairings, Fourier phase exp(-i*x dot xi), D=-i*partial. Complex squares are bilinear; sphere measure is unnormalized with one unit atom at each sign in dimension1. Tests are compact smooth. Parameters r>0 and a>=0 have their exact displayed scopes. For\#13/\#18 only n=1,a>0 and a real nonzero spatial variable are used. Only selected inversion/\allowbreak{}correction judgments are serialized in this batch; the whole411-line source has been read and its remainder is separately assigned.\end{standing}
+\begin{lemma}[compact test gaussian phase integrals are uniformly rapid with parameter derivatives]\label{ma:compact-test-gaussian-phase-integrals-are-uniformly-rapid-with-parameter-derivatives}
+The inner integral is performed first. The derivative in the \(s\)-direction \(\theta\) of \(s\cdot\theta+ia|s|^2\) is \(1+2ia\,s\cdot\theta\), whose modulus is at least one. Integrating by parts with
+\begin{equation*}
+L={1\over i\rho(1+2ia\,s\cdot\theta)}\,\theta\cdot\partial_s,
+ \qquad L e^{i\rho(s\cdot\theta+ia|s|^2)}
+             =e^{i\rho(s\cdot\theta+ia|s|^2)}
+\tag{G16}
+\end{equation*}
+therefore bounds the inner integral by \(C_N(1+\rho)^{-N}\), uniformly for \(a\) in any compact interval. Each formal transpose introduces one factor \(\rho^{-1}\); all derivatives of the remaining coefficients are uniformly bounded on the fixed test support. The exponential has modulus at most one. Parameter derivatives and insertion of fixed powers of \(s\) have the same bound after more integrations; a derivative in \(a\) introduces at most one extra factor \(\rho\). Near \(\rho=0\) these integrals are bounded. Thus (G15) and its \(a\)-derivative converge, with the stated uniformity.
+\end{lemma}
+\begin{proof}
+The inner integral is performed first. The derivative in the \(s\)-direction \(\theta\) of \(s\cdot\theta+ia|s|^2\) is \(1+2ia\,s\cdot\theta\), whose modulus is at least one. Integrating by parts with
+\begin{equation*}
+L={1\over i\rho(1+2ia\,s\cdot\theta)}\,\theta\cdot\partial_s,
+ \qquad L e^{i\rho(s\cdot\theta+ia|s|^2)}
+             =e^{i\rho(s\cdot\theta+ia|s|^2)}
+\tag{G16}
+\end{equation*}
+therefore bounds the inner integral by \(C_N(1+\rho)^{-N}\), uniformly for \(a\) in any compact interval. Each formal transpose introduces one factor \(\rho^{-1}\); all derivatives of the remaining coefficients are uniformly bounded on the fixed test support. The exponential has modulus at most one. Parameter derivatives and insertion of fixed powers of \(s\) have the same bound after more integrations; a derivative in \(a\) introduces at most one extra factor \(\rho\). Near \(\rho=0\) these integrals are bounded. Thus (G15) and its \(a\)-derivative converge, with the stated uniformity.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}gaussian-\allowbreak{}windows-\allowbreak{}and-\allowbreak{}analytic-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}138-\allowbreak{}145}
+\unituses{\ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}n>=1; complex-linear pairings, Fourier phase exp(-i*x dot xi), D=-i*partial. Complex squares are bilinear; sphere measure is unnormalized with one unit atom at each sign in dimension1. Tests are compact smooth. Parameters r>0 and a>=0 have their exact displayed scopes. For\#13/\#18 only n=1,a>0 and a real nonzero spatial variable are used. Only selected inversion/\allowbreak{}correction judgments are serialized in this batch; the whole411-line source has been read and its remainder is separately assigned.\end{standing}
+\begin{lemma}[polar conversion and gaussian differentiation produce the exact inversion correction]\label{ma:polar-conversion-and-gaussian-differentiation-produce-the-exact-inversion-correction}
+Replace \(\phi(s)\) by \(\phi(x+s)\), put \(\zeta=-\lambda r\omega\), and choose \(a=1/(2r)\). Polar integration changes \(d\zeta\) to \(r^n\lambda^{n-1}d\lambda\,d\sigma\). With \(s=x-y\), the exponent becomes
+\begin{equation*}
+\lambda\big(ir\,s\cdot\omega-|s|^2/2\big)
+ =-\lambda(s-ir\omega)^2/2-\lambda r^2/2.
+\tag{G18}
+\end{equation*}
+Moreover
+\begin{equation*}
+e^{-\lambda r^2/2}
+ {\omega\cdot D\over r\lambda}G_\lambda\phi(x-ir\omega)
+ =\int \left(1+{i\,s\cdot\omega\over r}\right)
+             e^{\lambda(ir\,s\cdot\omega-|s|^2/2)}\phi(y)\,dy.
+\tag{G19}
+\end{equation*}
+Half of the sum with the undifferentiated transform is the amplitude \(1+i\,s\cdot\omega/(2r)\) obtained from (G15). This proves (G14), including its factor \(1/2\). The preceding integration-by-parts bounds prove the asserted convergence; at zero, the factor \(1/\lambda\) is canceled by differentiating the Gaussian. \(\square\)
+\end{lemma}
+\begin{proof}
+Replace \(\phi(s)\) by \(\phi(x+s)\), put \(\zeta=-\lambda r\omega\), and choose \(a=1/(2r)\). Polar integration changes \(d\zeta\) to \(r^n\lambda^{n-1}d\lambda\,d\sigma\). With \(s=x-y\), the exponent becomes
+\begin{equation*}
+\lambda\big(ir\,s\cdot\omega-|s|^2/2\big)
+ =-\lambda(s-ir\omega)^2/2-\lambda r^2/2.
+\tag{G18}
+\end{equation*}
+Moreover
+\begin{equation*}
+e^{-\lambda r^2/2}
+ {\omega\cdot D\over r\lambda}G_\lambda\phi(x-ir\omega)
+ =\int \left(1+{i\,s\cdot\omega\over r}\right)
+             e^{\lambda(ir\,s\cdot\omega-|s|^2/2)}\phi(y)\,dy.
+\tag{G19}
+\end{equation*}
+Half of the sum with the undifferentiated transform is the amplitude \(1+i\,s\cdot\omega/(2r)\) obtained from (G15). This proves (G14), including its factor \(1/2\). The preceding integration-by-parts bounds prove the asserted convergence; at zero, the factor \(1/\lambda\) is canceled by differentiating the Gaussian. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}gaussian-\allowbreak{}windows-\allowbreak{}and-\allowbreak{}analytic-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}156-\allowbreak{}170}
+\unituses{\ref{ma:polar-integration-from-graph-surface-measure-and-flux}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}n>=1; complex-linear pairings, Fourier phase exp(-i*x dot xi), D=-i*partial. Complex squares are bilinear; sphere measure is unnormalized with one unit atom at each sign in dimension1. Tests are compact smooth. Parameters r>0 and a>=0 have their exact displayed scopes. For\#13/\#18 only n=1,a>0 and a real nonzero spatial variable are used. Only selected inversion/\allowbreak{}correction judgments are serialized in this batch; the whole411-line source has been read and its remainder is separately assigned.\end{standing}
+\begin{lemma}[the one dimensional corrected gaussian frequency kernel vanishes off zero]\label{ma:the-one-dimensional-corrected-gaussian-frequency-kernel-vanishes-off-zero}
+For \(\rho>0\), the two signs give
+\begin{equation*}
+2e^{-a s^2\rho}
+        \big(\cos(s\rho)-a s\sin(s\rho)\big).
+\tag{E7}
+\end{equation*}
+For \(p>0\), integration of \(e^{-(p-is)\rho}\) on \((0,\infty)\) gives \(1/(p-is)\). Taking real and imaginary parts with \(p=a s^2\) shows that the integral of (E7) is
+\begin{equation*}
+{2a s^2\over a^2s^4+s^2}
+       -{2a s^2\over a^2s^4+s^2}=0.
+\tag{E8}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+\textbf{Solution.} For \(\rho>0\), the two signs give
+\begin{equation*}
+2e^{-a s^2\rho}
+        \big(\cos(s\rho)-a s\sin(s\rho)\big).
+\tag{E7}
+\end{equation*}
+For \(p>0\), integration of \(e^{-(p-is)\rho}\) on \((0,\infty)\) gives \(1/(p-is)\). Taking real and imaginary parts with \(p=a s^2\) shows that the integral of (E7) is
+\begin{equation*}
+{2a s^2\over a^2s^4+s^2}
+       -{2a s^2\over a^2s^4+s^2}=0.
+\tag{E8}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}gaussian-\allowbreak{}windows-\allowbreak{}and-\allowbreak{}analytic-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}393-\allowbreak{}403}
+\unituses{\ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:real-exponential-logarithm-powers}, \ref{ma:trigonometry-arctangent-circle-length}}
+\unitalso{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}global-\allowbreak{}regular-\allowbreak{}differences.\allowbreak{}md:\allowbreak{}298-\allowbreak{}303}\end{unitnotes}
+\begin{standing}n>=1; complex-linear pairings, Fourier phase exp(-i*x dot xi), D=-i*partial. Complex squares are bilinear; sphere measure is unnormalized with one unit atom at each sign in dimension1. Tests are compact smooth. Parameters r>0 and a>=0 have their exact displayed scopes. For\#13/\#18 only n=1,a>0 and a real nonzero spatial variable are used. Only selected inversion/\allowbreak{}correction judgments are serialized in this batch; the whole411-line source has been read and its remainder is separately assigned.\end{standing}
+\begin{exercise}[the tested off diagonal gaussian correction is essential]\label{ma:the-tested-off-diagonal-gaussian-correction-is-essential}
+In one dimension, fix \(a>0\) and a smooth test supported away from zero. Evaluate the kernel in (G15) at \(s\ne0\) after summing the two frequency signs. Compare it with the kernel without \(ia\,s\theta\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} For \(\rho>0\), the two signs give
+\begin{equation*}
+2e^{-a s^2\rho}
+        \big(\cos(s\rho)-a s\sin(s\rho)\big).
+\tag{E7}
+\end{equation*}
+For \(p>0\), integration of \(e^{-(p-is)\rho}\) on \((0,\infty)\) gives \(1/(p-is)\). Taking real and imaginary parts with \(p=a s^2\) shows that the integral of (E7) is
+\begin{equation*}
+{2a s^2\over a^2s^4+s^2}
+       -{2a s^2\over a^2s^4+s^2}=0.
+\tag{E8}
+\end{equation*}
+On the support of the test all integrals are absolutely convergent, so this is a valid kernel computation there. Without the correction, the integral is \(2a/(1+a^2s^2)\), which is positive and not zero away from the origin. Hence omitting the correction would introduce an ordinary nonzero kernel off the required delta support. The calculation says nothing about interchanging the untested integrals at \(s=0\); Lemma 2 supplies their correct distributional meaning. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}gaussian-\allowbreak{}windows-\allowbreak{}and-\allowbreak{}analytic-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}391-\allowbreak{}391}
+\unituses{\ref{ma:the-one-dimensional-corrected-gaussian-frequency-kernel-vanishes-off-zero}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}n>=1; complex-linear pairings, Fourier phase exp(-i*x dot xi), D=-i*partial. Complex squares are bilinear; sphere measure is unnormalized with one unit atom at each sign in dimension1. Tests are compact smooth. Parameters r>0 and a>=0 have their exact displayed scopes. For\#13/\#18 only n=1,a>0 and a real nonzero spatial variable are used. Only selected inversion/\allowbreak{}correction judgments are serialized in this batch; the whole411-line source has been read and its remainder is separately assigned.\end{standing}
+\begin{lemma}[the parameter derivative is a frequency divergence with vanishing boundary collars]\label{ma:the-parameter-derivative-is-a-frequency-divergence-with-vanishing-boundary-collars}
+With \(E=e^{is\cdot\zeta-a|s|^2\rho}\), direct differentiation on \(\zeta\ne0\) gives
+\begin{equation*}
+\partial_a\big(E(1+ia\,s\cdot\theta)\big)
+       =i\,\operatorname{div}_\zeta(s\rho E).
+\tag{G17}
+\end{equation*}
+Indeed the right side is
+\(E(i s\cdot\theta-\rho|s|^2-ia\rho|s|^2s\cdot\theta)\), exactly the derivative on the left. Integrate first in \(s\), and insert a smooth radial cutoff in \(\zeta\) which is one for \(2\varepsilon<|\zeta|<R\), zero for \(|\zeta|<\varepsilon\) and \(|\zeta|>2R\). Coordinate integration by parts moves each divergence derivative onto this cutoff. On its inner transition, the vector field is \(O(\varepsilon)\), the cutoff derivative is \(O(\varepsilon^{-1})\), and the volume is \(O(\varepsilon^n)\); the resulting integral tends to zero. On its outer transition, the rapid bounds for the integrated vector field, including its factor \(\rho s\), give a bound tending to zero as \(R\to\infty\). Thus \(I^\prime(a)=0\). Continuity at \(a=0\) follows from the same uniform bounds. Fourier inversion gives \(I(0)=\phi(0)\), hence \(I(a)=\phi(0)\) for every \(a\ge0\).
+\end{lemma}
+\begin{proof}
+With \(E=e^{is\cdot\zeta-a|s|^2\rho}\), direct differentiation on \(\zeta\ne0\) gives
+\begin{equation*}
+\partial_a\big(E(1+ia\,s\cdot\theta)\big)
+       =i\,\operatorname{div}_\zeta(s\rho E).
+\tag{G17}
+\end{equation*}
+Indeed the right side is
+\(E(i s\cdot\theta-\rho|s|^2-ia\rho|s|^2s\cdot\theta)\), exactly the derivative on the left. Integrate first in \(s\), and insert a smooth radial cutoff in \(\zeta\) which is one for \(2\varepsilon<|\zeta|<R\), zero for \(|\zeta|<\varepsilon\) and \(|\zeta|>2R\). Coordinate integration by parts moves each divergence derivative onto this cutoff. On its inner transition, the vector field is \(O(\varepsilon)\), the cutoff derivative is \(O(\varepsilon^{-1})\), and the volume is \(O(\varepsilon^n)\); the resulting integral tends to zero. On its outer transition, the rapid bounds for the integrated vector field, including its factor \(\rho s\), give a bound tending to zero as \(R\to\infty\). Thus \(I^\prime(a)=0\). Continuity at \(a=0\) follows from the same uniform bounds. Fourier inversion gives \(I(0)=\phi(0)\), hence \(I(a)=\phi(0)\) for every \(a\ge0\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}gaussian-\allowbreak{}windows-\allowbreak{}and-\allowbreak{}analytic-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}147-\allowbreak{}154}
+\unituses{\ref{ma:compact-test-gaussian-phase-integrals-are-uniformly-rapid-with-parameter-derivatives}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}n>=1; complex-linear pairings, Fourier phase exp(-i*x dot xi), D=-i*partial. Complex squares are bilinear; sphere measure is unnormalized with one unit atom at each sign in dimension1. Tests are compact smooth. Parameters r>0 and a>=0 have their exact displayed scopes. For\#13/\#18 only n=1,a>0 and a real nonzero spatial variable are used. Only selected inversion/\allowbreak{}correction judgments are serialized in this batch; the whole411-line source has been read and its remainder is separately assigned.\end{standing}
+\begin{lemma}[the corrected cartesian gaussian inversion is independent of its nonnegative parameter]\label{ma:the-corrected-cartesian-gaussian-inversion-is-independent-of-its-nonnegative-parameter}
+For \(a\ge0\), \(\rho=|\zeta|>0\) and \(\theta=\zeta/\rho\), set
+\begin{equation*}
+I(a)=(2\pi)^{-n}\int_{\mathbb R^n}\int_{\mathbb R^n}
+ e^{is\cdot\zeta-a|s|^2\rho}
+       (1+ia\,s\cdot\theta)\phi(s)\,ds\,d\zeta.
+\tag{G15}
+\end{equation*}
+The inner integral is performed first. The derivative in the \(s\)-direction \(\theta\) of \(s\cdot\theta+ia|s|^2\) is \(1+2ia\,s\cdot\theta\), whose modulus is at least one. Integrating by parts with
+\end{lemma}
+\begin{proof}
+The inner integral is performed first. The derivative in the \(s\)-direction \(\theta\) of \(s\cdot\theta+ia|s|^2\) is \(1+2ia\,s\cdot\theta\), whose modulus is at least one. Integrating by parts with
+\begin{equation*}
+L={1\over i\rho(1+2ia\,s\cdot\theta)}\,\theta\cdot\partial_s,
+ \qquad L e^{i\rho(s\cdot\theta+ia|s|^2)}
+             =e^{i\rho(s\cdot\theta+ia|s|^2)}
+\tag{G16}
+\end{equation*}
+therefore bounds the inner integral by \(C_N(1+\rho)^{-N}\), uniformly for \(a\) in any compact interval. Each formal transpose introduces one factor \(\rho^{-1}\); all derivatives of the remaining coefficients are uniformly bounded on the fixed test support. The exponential has modulus at most one. Parameter derivatives and insertion of fixed powers of \(s\) have the same bound after more integrations; a derivative in \(a\) introduces at most one extra factor \(\rho\). Near \(\rho=0\) these integrals are bounded. Thus (G15) and its \(a\)-derivative converge, with the stated uniformity.
+
+\textbf{Proof: the parameter does not change the value.} With \(E=e^{is\cdot\zeta-a|s|^2\rho}\), direct differentiation on \(\zeta\ne0\) gives
+\begin{equation*}
+\partial_a\big(E(1+ia\,s\cdot\theta)\big)
+       =i\,\operatorname{div}_\zeta(s\rho E).
+\tag{G17}
+\end{equation*}
+Indeed the right side is
+\(E(i s\cdot\theta-\rho|s|^2-ia\rho|s|^2s\cdot\theta)\), exactly the derivative on the left. Integrate first in \(s\), and insert a smooth radial cutoff in \(\zeta\) which is one for \(2\varepsilon<|\zeta|<R\), zero for \(|\zeta|<\varepsilon\) and \(|\zeta|>2R\). Coordinate integration by parts moves each divergence derivative onto this cutoff. On its inner transition, the vector field is \(O(\varepsilon)\), the cutoff derivative is \(O(\varepsilon^{-1})\), and the volume is \(O(\varepsilon^n)\); the resulting integral tends to zero. On its outer transition, the rapid bounds for the integrated vector field, including its factor \(\rho s\), give a bound tending to zero as \(R\to\infty\). Thus \(I^\prime(a)=0\). Continuity at \(a=0\) follows from the same uniform bounds. Fourier inversion gives \(I(0)=\phi(0)\), hence \(I(a)=\phi(0)\) for every \(a\ge0\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}gaussian-\allowbreak{}windows-\allowbreak{}and-\allowbreak{}analytic-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}131-\allowbreak{}138}
+\unituses{\ref{ma:compact-test-gaussian-phase-integrals-are-uniformly-rapid-with-parameter-derivatives}, \ref{ma:the-parameter-derivative-is-a-frequency-divergence-with-vanishing-boundary-collars}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}n>=1; complex-linear pairings, Fourier phase exp(-i*x dot xi), D=-i*partial. Complex squares are bilinear; sphere measure is unnormalized with one unit atom at each sign in dimension1. Tests are compact smooth. Parameters r>0 and a>=0 have their exact displayed scopes. For\#13/\#18 only n=1,a>0 and a real nonzero spatial variable are used. Only selected inversion/\allowbreak{}correction judgments are serialized in this batch; the whole411-line source has been read and its remainder is separately assigned.\end{standing}
+\begin{lemma}[the corrected spherical gaussian inversion has the exact half factor]\label{ma:the-corrected-spherical-gaussian-inversion-has-the-exact-half-factor}
+For \(r>0\), \(\phi\in C_c^\infty(\mathbb R^n)\), and \(c_n=\tfrac12(2\pi)^{-n}\),
+\begin{equation*}
+\phi(x)=c_n r^n\int_0^\infty\lambda^{n-1}e^{-\lambda r^2/2}
+       \int_{S^{n-1}}
+       \left(1+{\omega\cdot D\over r\lambda}\right)
+          G_\lambda\phi(x-ir\omega)\,d\sigma(\omega)\,d\lambda.
+\tag{G14}
+\end{equation*}
+Here \(D\) differentiates the argument of \(G_\lambda\phi\). After the test integral defining that transform is performed, the integrand is rapidly decreasing at infinity and integrable at zero, locally uniformly in \(x\).
+\end{lemma}
+\begin{proof}
+For \(a\ge0\), \(\rho=|\zeta|>0\) and \(\theta=\zeta/\rho\), set
+\begin{equation*}
+I(a)=(2\pi)^{-n}\int_{\mathbb R^n}\int_{\mathbb R^n}
+ e^{is\cdot\zeta-a|s|^2\rho}
+       (1+ia\,s\cdot\theta)\phi(s)\,ds\,d\zeta.
+\tag{G15}
+\end{equation*}
+The inner integral is performed first. The derivative in the \(s\)-direction \(\theta\) of \(s\cdot\theta+ia|s|^2\) is \(1+2ia\,s\cdot\theta\), whose modulus is at least one. Integrating by parts with
+\begin{equation*}
+L={1\over i\rho(1+2ia\,s\cdot\theta)}\,\theta\cdot\partial_s,
+ \qquad L e^{i\rho(s\cdot\theta+ia|s|^2)}
+             =e^{i\rho(s\cdot\theta+ia|s|^2)}
+\tag{G16}
+\end{equation*}
+therefore bounds the inner integral by \(C_N(1+\rho)^{-N}\), uniformly for \(a\) in any compact interval. Each formal transpose introduces one factor \(\rho^{-1}\); all derivatives of the remaining coefficients are uniformly bounded on the fixed test support. The exponential has modulus at most one. Parameter derivatives and insertion of fixed powers of \(s\) have the same bound after more integrations; a derivative in \(a\) introduces at most one extra factor \(\rho\). Near \(\rho=0\) these integrals are bounded. Thus (G15) and its \(a\)-derivative converge, with the stated uniformity.
+
+\textbf{Proof: the parameter does not change the value.} With \(E=e^{is\cdot\zeta-a|s|^2\rho}\), direct differentiation on \(\zeta\ne0\) gives
+\begin{equation*}
+\partial_a\big(E(1+ia\,s\cdot\theta)\big)
+       =i\,\operatorname{div}_\zeta(s\rho E).
+\tag{G17}
+\end{equation*}
+Indeed the right side is
+\(E(i s\cdot\theta-\rho|s|^2-ia\rho|s|^2s\cdot\theta)\), exactly the derivative on the left. Integrate first in \(s\), and insert a smooth radial cutoff in \(\zeta\) which is one for \(2\varepsilon<|\zeta|<R\), zero for \(|\zeta|<\varepsilon\) and \(|\zeta|>2R\). Coordinate integration by parts moves each divergence derivative onto this cutoff. On its inner transition, the vector field is \(O(\varepsilon)\), the cutoff derivative is \(O(\varepsilon^{-1})\), and the volume is \(O(\varepsilon^n)\); the resulting integral tends to zero. On its outer transition, the rapid bounds for the integrated vector field, including its factor \(\rho s\), give a bound tending to zero as \(R\to\infty\). Thus \(I^\prime(a)=0\). Continuity at \(a=0\) follows from the same uniform bounds. Fourier inversion gives \(I(0)=\phi(0)\), hence \(I(a)=\phi(0)\) for every \(a\ge0\).
+
+Replace \(\phi(s)\) by \(\phi(x+s)\), put \(\zeta=-\lambda r\omega\), and choose \(a=1/(2r)\). Polar integration changes \(d\zeta\) to \(r^n\lambda^{n-1}d\lambda\,d\sigma\). With \(s=x-y\), the exponent becomes
+\begin{equation*}
+\lambda\big(ir\,s\cdot\omega-|s|^2/2\big)
+ =-\lambda(s-ir\omega)^2/2-\lambda r^2/2.
+\tag{G18}
+\end{equation*}
+Moreover
+\begin{equation*}
+e^{-\lambda r^2/2}
+ {\omega\cdot D\over r\lambda}G_\lambda\phi(x-ir\omega)
+ =\int \left(1+{i\,s\cdot\omega\over r}\right)
+             e^{\lambda(ir\,s\cdot\omega-|s|^2/2)}\phi(y)\,dy.
+\tag{G19}
+\end{equation*}
+Half of the sum with the undifferentiated transform is the amplitude \(1+i\,s\cdot\omega/(2r)\) obtained from (G15). This proves (G14), including its factor \(1/2\). The preceding integration-by-parts bounds prove the asserted convergence; at zero, the factor \(1/\lambda\) is canceled by differentiating the Gaussian. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}gaussian-\allowbreak{}windows-\allowbreak{}and-\allowbreak{}analytic-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}121-\allowbreak{}129}
+\unituses{\ref{ma:the-corrected-cartesian-gaussian-inversion-is-independent-of-its-nonnegative-parameter}, \ref{ma:polar-conversion-and-gaussian-differentiation-produce-the-exact-inversion-correction}}\end{unitnotes}
+
 \section{Explicit fourier and spectral primitives}
 \begin{standing}On the real line use Ff(xi)=integral exp(-\allowbreak{}i*x*xi)f(x)dx, inverse factor1/(2*pi), F squared=2*pi times reflection, and complex-bilinear distribution pairings. All displayed transform identities are whole tempered-\allowbreak{}distribution identities, retaining contacts at every singular frequency. Ordinary derivatives have the negative transpose sign. Indicator endpoint values do not change regular distributions. f is smooth and L2 on R; its whole tempered transform equals a regular v in L2. No general density-based L2 transform is assumed.\end{standing}
 \begin{lemma}[the schwartz parseval factor survives the smooth l2 cutoff limit]\label{ma:the-schwartz-parseval-factor-survives-the-smooth-l2-cutoff-limit}
@@ -3545,6 +3885,37 @@ The last integral is finite by Gaussian decay. Applying the same argument to \(\
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tempered-\allowbreak{}growth-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}cutoffs.\allowbreak{}md:\allowbreak{}607-\allowbreak{}607}
 \unituses{\ref{ma:complex-schwartz-cutoff-fourier-inversion}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
 
+\section{Fourier inversion components}
+\begin{standing}The Fourier convention is hat(f)(xi)=integral\_\allowbreak{}R exp(-\allowbreak{}i*x*xi)f(x)dx.\allowbreak{} Schwartz functions are smooth with every polynomially weighted derivative bounded. For epsilon>0, rho\_\allowbreak{}epsilon(s)=(4*pi*epsilon)\textasciicircum{}(-\allowbreak{}1/\allowbreak{}2)*exp(-\allowbreak{}s\textasciicircum{}2/\allowbreak{}(4*epsilon)); its mass is1. The inverse Fourier factor is(2*pi)\textasciicircum{}(-1). All double integrals in the Gaussian argument are absolutely integrable before their order is interchanged.\end{standing}
+\begin{lemma}[The normalized line Gaussian has the exact inverse Fourier identity used by the halfspace proof]\label{ma:normalized-line-gaussian-exact-fourier-identity}
+We only need injectivity of the Fourier transform, not a general distribution theorem. If a Schwartz function \(f\) has \(\int e^{-irs}f(s)\,ds=0\) for every real \(r\), convolve it with
+\begin{equation*}
+g_\epsilon(s)=(4\pi\epsilon)^{-1/2}e^{-s^2/(4\epsilon)}
+       =\frac1{2\pi}\int_{\mathbb R}e^{irs}e^{-\epsilon r^2}\,dr.
+\tag{CH24}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Fubini's theorem, justified by \(\|f\|_1\int e^{-\epsilon r^2}dr<\infty\), gives \(f*g_\epsilon=0\). These Gaussian kernels have mass one and concentrate at zero as \(\epsilon\downarrow0\). Boundedness and uniform continuity of \(f\), splitting the integral into \(|s|<\eta\) and its Gaussian tail, give \(f*g_\epsilon\to f\) uniformly. Thus \(f=0\). For completeness, the Gaussian identity in CH24 follows by differentiating \(I(s)=\int e^{-\epsilon r^2}e^{irs}dr\) and integrating by parts to get \(I'(s)=-sI(s)/(2\epsilon)\); the value \(I(0)=\sqrt{\pi/\epsilon}\) follows from the two-dimensional polar-coordinate Gaussian integral.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exact-\allowbreak{}solutions-\allowbreak{}on-\allowbreak{}characteristic-\allowbreak{}half-\allowbreak{}spaces.\allowbreak{}md:\allowbreak{}213-\allowbreak{}218}
+\unituses{\ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}The Fourier convention is hat(f)(xi)=integral\_\allowbreak{}R exp(-\allowbreak{}i*x*xi)f(x)dx.\allowbreak{} Schwartz functions are smooth with every polynomially weighted derivative bounded. For epsilon>0, rho\_\allowbreak{}epsilon(s)=(4*pi*epsilon)\textasciicircum{}(-\allowbreak{}1/\allowbreak{}2)*exp(-\allowbreak{}s\textasciicircum{}2/\allowbreak{}(4*epsilon)); its mass is1. The inverse Fourier factor is(2*pi)\textasciicircum{}(-1). All double integrals in the Gaussian argument are absolutely integrable before their order is interchanged.\end{standing}
+\begin{lemma}[Gaussian regularization proves injectivity of the line Fourier transform on Schwartz functions]\label{ma:gaussian-regularization-proves-schwartz-fourier-injectivity}
+We only need injectivity of the Fourier transform, not a general distribution theorem. If a Schwartz function \(f\) has \(\int e^{-irs}f(s)\,ds=0\) for every real \(r\), convolve it with
+\begin{equation*}
+g_\epsilon(s)=(4\pi\epsilon)^{-1/2}e^{-s^2/(4\epsilon)}
+       =\frac1{2\pi}\int_{\mathbb R}e^{irs}e^{-\epsilon r^2}\,dr.
+\tag{CH24}
+\end{equation*}
+Fubini's theorem, justified by \(\|f\|_1\int e^{-\epsilon r^2}dr<\infty\), gives \(f*g_\epsilon=0\). These Gaussian kernels have mass one and concentrate at zero as \(\epsilon\downarrow0\). Boundedness and uniform continuity of \(f\), splitting the integral into \(|s|<\eta\) and its Gaussian tail, give \(f*g_\epsilon\to f\) uniformly. Thus \(f=0\). For completeness, the Gaussian identity in CH24 follows by differentiating \(I(s)=\int e^{-\epsilon r^2}e^{irs}dr\) and integrating by parts to get \(I'(s)=-sI(s)/(2\epsilon)\); the value \(I(0)=\sqrt{\pi/\epsilon}\) follows from the two-dimensional polar-coordinate Gaussian integral.
+\end{lemma}
+\begin{proof}
+Fubini's theorem, justified by \(\|f\|_1\int e^{-\epsilon r^2}dr<\infty\), gives \(f*g_\epsilon=0\). These Gaussian kernels have mass one and concentrate at zero as \(\epsilon\downarrow0\). Boundedness and uniform continuity of \(f\), splitting the integral into \(|s|<\eta\) and its Gaussian tail, give \(f*g_\epsilon\to f\) uniformly. Thus \(f=0\). For completeness, the Gaussian identity in CH24 follows by differentiating \(I(s)=\int e^{-\epsilon r^2}e^{irs}dr\) and integrating by parts to get \(I'(s)=-sI(s)/(2\epsilon)\); the value \(I(0)=\sqrt{\pi/\epsilon}\) follows from the two-dimensional polar-coordinate Gaussian integral.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exact-\allowbreak{}solutions-\allowbreak{}on-\allowbreak{}characteristic-\allowbreak{}half-\allowbreak{}spaces.\allowbreak{}md:\allowbreak{}213-\allowbreak{}219}
+\unituses{\ref{ma:normalized-line-gaussian-exact-fourier-identity}, \ref{ma:gaussian-convolution-uniformly-recovers-schwartz-functions}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+
 \section{Fourier normalization}
 \begin{standing}Use the Fourier kernel exp(-ix dot xi), inverse factor(2pi)\textasciicircum{}(-d), and complex-linear distribution pairings without conjugation. Fourier support means whole tempered-\allowbreak{}distribution support. Ordinary derivatives use the transpose minus sign. Every point evaluation of an integrable equivalence class uses the proved continuous representative when one is needed. phi(t)=(sin(t)/\allowbreak{}t)\textasciicircum{}2 with phi(0)=1; epsilon>0 and a=pi/epsilon in periodization statements. n>=1,b in R\textasciicircum{}n; the positive dilation formulas in the source are on the line with a>0. All distribution pairings are bilinear.\end{standing}
 \begin{proposition}[plane wave normalization and affine fourier rules retain all point contacts]\label{ma:plane-wave-normalization-and-affine-fourier-rules-retain-all-point-contacts}
@@ -3600,7 +3971,8 @@ Since \(a_Nu=a_Nv_N\), Fourier inversion on the smooth compact factor gives
 For completeness, insert a fixed cutoff near the support of \(v_N\) when writing its smooth pairing. The inverse formula for \(a_N\), multiplied by \(e^{-ix\cdot\xi}\), converges in each of the finite smooth seminorms controlling that pairing: every differentiated integrand is bounded by a polynomial times the Schwartz function \(\widehat a_N\). Moving \(v_N\) through this integral gives (13), with the factor shown in (1). The polynomial estimate (4) and Schwartz decay make the resulting integral absolutely convergent for every fixed \(N,\xi\).
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}cones-\allowbreak{}and-\allowbreak{}derivative-\allowbreak{}growth-\allowbreak{}wavefronts.\allowbreak{}md:\allowbreak{}151-\allowbreak{}160}
-\unituses{\ref{ma:compact-distribution-fourier-function}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\unituses{\ref{ma:compact-distribution-fourier-function}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:euclidean-convergence-fubini-affine-change}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}44-\allowbreak{}48}\end{unitnotes}
 
 \section{Fourier rotation and origin support}
 \begin{standing}n>=1; all distributions under consideration are tempered, and pairings are complex linear without conjugation. Ff(xi)=integral exp(-i x dot xi)f(x)dx, inverse factor(2pi)\textasciicircum{}(-n), so F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection. Covectors are always nonzero. A scale L is positive and nondecreasing, L0=1, k<=Lk and L\_(k+1)<=Q Lk with Q>=1. L-regularity requires a bounded compact-\allowbreak{}distribution sequence with one support and uniform finite order, equal to u on one fixed base neighborhood, and Fourier bounds A(B L\_N/|xi|)\textasciicircum{}N on one open positive cone. Analytic wavefront means Lk=k+1; smooth wavefront uses one fixed cutoff and arbitrary rapid decay. E=sum x\_j partial\_j; D\_\allowbreak{}tu(phi)=t\textasciicircum{}(-\allowbreak{}n)u(phi(.\allowbreak{}/\allowbreak{}t)); t\textasciicircum{}a=exp(a log t), t>0. The degree a is complex. Punctured homogeneity means the scaling law only on R\textasciicircum{}n minus0; arbitrary point terms are retained. Global homogeneity is explicitly required where stated. For this assertion u is globally homogeneous of degree a. chi\_N is a compact smooth frequency cutoff, t>=1.\end{standing}
@@ -4918,6 +5290,27 @@ Consequently \(\xi(\log\xi)^a\widehat v(\xi)\to0\), by the logarithm-versus-expo
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}tails.\allowbreak{}md:\allowbreak{}289-\allowbreak{}289}
 \unituses{\ref{ma:the-logarithmic-endpoint-has-an-integrable-derivative-and-no-integration-by-parts-boundary-mass-an01}, \ref{ma:the-logarithmic-derivative-fourier-integral-has-an-explicit-leading-term-and-controlled-errors-an01}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:real-exponential-logarithm-powers}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+
+\section{Partial convolution multipliers}
+\begin{standing}D=-i partial, Fourier phase is exp(-ix dot xi), and distribution pairings are complex-linear. Polynomial coefficients may be complex; P is nonzero. The coordinate split has 0<=j<n, so the double-prime block has positive dimension; j=0 means a scalar test on the zero-dimensional prime block. The prime test is fixed and compactly supported. Its output domain is X\_psi=\{x:x-(supp psi times \{0\}) is contained in X\}, which can extend beyond X; for psi=0 it is all of R\textasciicircum{}n. The weights are positive and moderate, and 1<=p<=infinity. S\_P and J\_P are the Euclidean norms of all and positive-order polynomial derivatives, respectively; nonzero constants have d\_P=infinity, S\_P=|P| and J\_P=0. Bounded-prime strip limits are uniform over every fixed bounded prime set. Quotients by P or P\_0 require the stated eventual nonvanishing; the exponents and constants may change between equivalent conditions. \end{standing}
+\begin{lemma}[The Fourier multiplier of the prime smoothing kernel is the prime Fourier transform alone]\label{ma:the-fourier-multiplier-of-the-prime-smoothing-kernel-is-the-prime-fourier-transform-alone-an01}
+\begin{equation*}
+\widehat{(\chi u)*T_\psi}(\xi)
+=\widehat{\chi u}(\xi)\widehat\psi(\xi').
+\tag{6}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+lies in \(X\). Choose \(\chi\in C_c^\infty(X)\) equal to one on a neighborhood of this set. Near \(\operatorname{supp}\phi\), the partial convolution is \((\chi u)*T_\psi\), defined globally. Its Fourier transform is
+\begin{equation*}
+\widehat{(\chi u)*T_\psi}(\xi)
+=\widehat{\chi u}(\xi)\widehat\psi(\xi').
+\tag{6}
+\end{equation*}
+Because \(\widehat\psi\) decreases faster than every power on real prime frequency space,
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}partial-\allowbreak{}smoothing-\allowbreak{}and-\allowbreak{}polynomial-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}59-\allowbreak{}62}
+\unituses{\ref{ma:local-partial-convolution-is-constructed-with-one-cutoff-around-all-translated-source-points-an01}, \ref{ma:compact-factor-fourier-test-interchange}, \ref{ma:existence-iterated-evaluation-and-support-of-tensor-distributions}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}}\end{unitnotes}
 
 \section{Periodic distributions}
 \begin{standing}Use the Fourier kernel exp(-ix dot xi), inverse factor(2pi)\textasciicircum{}(-d), and complex-linear distribution pairings without conjugation. Fourier support means whole tempered-\allowbreak{}distribution support. Ordinary derivatives use the transpose minus sign. Every point evaluation of an integrable equivalence class uses the proved continuous representative when one is needed. phi(t)=(sin(t)/\allowbreak{}t)\textasciicircum{}2 with phi(0)=1; epsilon>0 and a=pi/epsilon in periodization statements. u is a bounded measurable complex representative and w=u*phi\_epsilon. The product symbol in w means ordinary pointwise multiplication, not convolution.\end{standing}
@@ -9516,6 +9909,36 @@ On each compact upper-half-plane parameter set the physical derivatives are boun
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}resolvent-\allowbreak{}sampling-\allowbreak{}and-\allowbreak{}positive-\allowbreak{}periodization.\allowbreak{}md:\allowbreak{}280-\allowbreak{}280}
 \unituses{\ref{ma:the-complex-upper-half-plane-resolvent-transform-is-complete-at-the-frequency-origin}, \ref{ma:upper-half-plane-resolvent-sampling-sums-exactly-to-the-cotangent}, \ref{ma:resolvent-transform-and-sampling-identities-admit-all-holomorphic-parameter-derivatives}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:real-exponential-logarithm-powers}, \ref{ma:trigonometry-arctangent-circle-length}}\end{unitnotes}
+
+\section{Riemann lebesgue components}
+\begin{standing}All distribution pairings are complex linear. The Fourier transform is integral exp(-i*x*xi)f(x)dx and its inverse has factor(2*pi)\textasciicircum{}(-1) in dimension one. Unless a stronger topology is explicitly stated, limits are tested on each compact smooth test. Positive oscillation parameters tend to infinity. The compact-profile scale may approach zero through either sign and its normalization uses the absolute Jacobian. Strong dual conclusions mean uniform convergence on bounded sets of the stated test space. The exercise sources have been compared separately; original priority and the later recursive derive-\allowbreak{}before-\allowbreak{}reading proof audit remain open. The amplitude h lies in L1(R), or in C\_c\textasciicircum{}infinity(R) for the derivative estimate. Frequency t is nonzero real and its absolute value tends to infinity; N and L are nonnegative integers and q is a fixed real exponent.\end{standing}
+\begin{lemma}[A compact smooth line amplitude has an exact Fourier bound by each derivative L1 norm]\label{ma:compact-line-amplitude-exact-ibp-fourier-bound}
+For \(h\in C_c^\infty(\mathbb R)\) and every integer \(N\ge0\),
+\begin{equation*}
+\left|\int e^{itx}h(x)\,dx\right|
+                   \le |t|^{-N}\|h^{(N)}\|_1\qquad(t\ne0).
+\tag{L3}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Integrate by parts \(N\) times; every boundary term vanishes by compact support. This proves (L3). For arbitrary \(h\in L^1\), the smooth-density theorem in §15.3 of the integration foundation gives \(h_0\in C_c^\infty\) with \(\|h-h_0\|_1<\eta\). The difference of the oscillatory integrals is at most \(\eta\), uniformly in \(t\). The integral of \(h_0\) tends to zero by (L3) with \(N=1\). Take the upper limit and then let \(\eta\downarrow0\). The same proof applies at both frequency ends and to real and imaginary parts. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}concentration-\allowbreak{}and-\allowbreak{}oscillatory-\allowbreak{}limits.\allowbreak{}md:\allowbreak{}26-\allowbreak{}31}
+\unituses{\ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:uniform-differentiation-exponential-series}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}All distribution pairings are complex linear. The Fourier transform is integral exp(-i*x*xi)f(x)dx and its inverse has factor(2*pi)\textasciicircum{}(-1) in dimension one. Unless a stronger topology is explicitly stated, limits are tested on each compact smooth test. Positive oscillation parameters tend to infinity. The compact-profile scale may approach zero through either sign and its normalization uses the absolute Jacobian. Strong dual conclusions mean uniform convergence on bounded sets of the stated test space. The exercise sources have been compared separately; original priority and the later recursive derive-\allowbreak{}before-\allowbreak{}reading proof audit remain open. The amplitude h lies in L1(R), or in C\_c\textasciicircum{}infinity(R) for the derivative estimate. Frequency t is nonzero real and its absolute value tends to infinity; N and L are nonnegative integers and q is a fixed real exponent.\end{standing}
+\begin{lemma}[An integrable line amplitude has vanishing Fourier integrals at both frequency ends]\label{ma:integrable-line-amplitude-two-sided-oscillatory-decay}
+If \(h\in L^1(\mathbb R)\), then
+\begin{equation*}
+\int_{\mathbb R}e^{itx}h(x)\,dx\longrightarrow0
+                  \qquad(|t|\to\infty).
+\tag{L2}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Integrate by parts \(N\) times; every boundary term vanishes by compact support. This proves (L3). For arbitrary \(h\in L^1\), the smooth-density theorem in §15.3 of the integration foundation gives \(h_0\in C_c^\infty\) with \(\|h-h_0\|_1<\eta\). The difference of the oscillatory integrals is at most \(\eta\), uniformly in \(t\). The integral of \(h_0\) tends to zero by (L3) with \(N=1\). Take the upper limit and then let \(\eta\downarrow0\). The same proof applies at both frequency ends and to real and imaginary parts. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}concentration-\allowbreak{}and-\allowbreak{}oscillatory-\allowbreak{}limits.\allowbreak{}md:\allowbreak{}20-\allowbreak{}25}
+\unituses{\ref{ma:compact-line-amplitude-exact-ibp-fourier-bound}, \ref{ma:compact-smooth-density-lp}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
 
 \section{Schwartz space and tempered distributions}
 \begin{standing}Tests are arbitrary complex-valued compactly supported smooth functions and distribution pairings are complex linear, without conjugation. Ordinary derivatives act by partial\_j u(phi)=-\allowbreak{}u(partial\_\allowbreak{}j phi), so delta\_\allowbreak{}a\textasciicircum{}(j)(phi)=(-\allowbreak{}1)\textasciicircum{}j phi\textasciicircum{}(j)(a). Order at most m means one nonnegative derivative degree m works on every compact test support, with constants allowed to depend on that support. The vector space is Schwartz space on R with the increasing q\_N seminorms printed in268–272. T is complex linear; the forward assertion assumes continuity in that topology.\end{standing}

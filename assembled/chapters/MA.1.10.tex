@@ -494,6 +494,491 @@ This is (F11). For a zero-form there is no \(A\) term, and the same calculation 
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}regular-\allowbreak{}level-\allowbreak{}sets-\allowbreak{}and-\allowbreak{}transverse-\allowbreak{}convolution.\allowbreak{}md:\allowbreak{}891-\allowbreak{}904}
 \unituses{\ref{ma:alternating-forms-exterior-differentiation-and-arbitrary-smooth-pullback-an01}, \ref{ma:differentiation-and-integration-of-distributional-parameters}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
 
+\section{Local geometric calculus}
+\begin{standing}All manifolds are smooth, Hausdorff and second countable. Every flow assertion uses its actual open local domain; no completeness or global quotient is assumed. Coordinate vector spaces are finite dimensional. \end{standing}
+\begin{lemma}[The determinant definition makes wedge products associative and graded commutative]\label{ma:differential-forms-and-flow-pullbacks-6-the-determinant-definition-makes-wedge-products-associative-and-graded-commutative}
+For coordinates \(x^1,\ldots,x^d\), a smooth \(k\)-form is a finite sum \(\eta=\sum_{i_1<\cdots<i_k}\eta_{i_1\cdots i_k}\,dx^{i_1}\wedge\cdots\wedge dx^{i_k}\), with smooth coefficients. The wedge of the coordinate covectors is evaluated by the determinant of their values on the argument vectors. Repeated indices give zero; exchanging adjacent covectors changes the sign. Extend the product by linearity. Concatenating lists and then sorting shows associativity; exchanging lists of lengths \(k,l\) uses \(kl\) transpositions and proves \(\eta\wedge\zeta=(-1)^{kl}\zeta\wedge\eta\). These calculations also define the product independently of a basis, since determinants are multilinear and alternating.
+\end{lemma}
+\begin{proof}
+For coordinates \(x^1,\ldots,x^d\), a smooth \(k\)-form is a finite sum \(\eta=\sum_{i_1<\cdots<i_k}\eta_{i_1\cdots i_k}\,dx^{i_1}\wedge\cdots\wedge dx^{i_k}\), with smooth coefficients. The wedge of the coordinate covectors is evaluated by the determinant of their values on the argument vectors. Repeated indices give zero; exchanging adjacent covectors changes the sign. Extend the product by linearity. Concatenating lists and then sorting shows associativity; exchanging lists of lengths \(k,l\) uses \(kl\) transpositions and proves \(\eta\wedge\zeta=(-1)^{kl}\zeta\wedge\eta\). These calculations also define the product independently of a basis, since determinants are multilinear and alternating.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}phase-\allowbreak{}space/\allowbreak{}differential-\allowbreak{}forms-\allowbreak{}and-\allowbreak{}flow-\allowbreak{}pullbacks.\allowbreak{}md:\allowbreak{}7-\allowbreak{}7}
+\unituses{\ref{ma:finite-determinant-and-elimination}, \ref{ma:finite-coordinate-matrix-comparison}}\end{unitnotes}
+\begin{standing}All manifolds are smooth, Hausdorff and second countable. Every flow assertion uses its actual open local domain; no completeness or global quotient is assumed. Coordinate vector spaces are finite dimensional. The smooth finite matrix or bundle map has constant rank on the neighborhood.\end{standing}
+\begin{lemma}[An invertible pivot block yields smooth local kernel and image frames at constant rank]\label{ma:flows-constant-rank-and-leaves-13-an-invertible-pivot-block-yields-smooth-local-kernel-and-image-frames-at-constant-rank}
+Consider a smooth matrix \(A(x)\) with constant rank \(r\). For \(r>0\), permute rows and columns so an \(r\)-by-\(r\) block \(B\) is invertible at the marked point, and restrict to a neighborhood on which it stays invertible. Write
+\[
+ A=\begin{pmatrix}B&E\\ C&D\end{pmatrix}.
+\]
+Multiplication by invertible block triangular matrices reduces this to diagonal blocks \(B\) and \(D-CB^{-1}E\). Constant rank forces the second block to be zero. Hence the kernel consists exactly of vectors \((-B^{-1}Ew,w)\), with \(w\) free. They give a smooth frame of the kernel. The first \(r\) columns of \(A\) give a smooth frame of the image. Matrix inversion is smooth by the cofactor formula and the nonzero determinant. For \(r=0\), the matrix is identically zero and the conclusion is immediate. Applying these computations in bundle frames proves the same claims for smooth bundle maps of constant rank.
+\end{lemma}
+\begin{proof}
+Multiplication by invertible block triangular matrices reduces this to diagonal blocks \(B\) and \(D-CB^{-1}E\). Constant rank forces the second block to be zero. Hence the kernel consists exactly of vectors \((-B^{-1}Ew,w)\), with \(w\) free. They give a smooth frame of the kernel. The first \(r\) columns of \(A\) give a smooth frame of the image. Matrix inversion is smooth by the cofactor formula and the nonzero determinant. For \(r=0\), the matrix is identically zero and the conclusion is immediate. Applying these computations in bundle frames proves the same claims for smooth bundle maps of constant rank.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}submanifolds/\allowbreak{}flows-\allowbreak{}constant-\allowbreak{}rank-\allowbreak{}and-\allowbreak{}leaves.\allowbreak{}md:\allowbreak{}34-\allowbreak{}38}
+\unituses{\ref{ma:all-ordered-derivatives-of-matrix-inversion}, \ref{ma:finite-rank-nullity-and-quotients}, \ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
+\begin{standing}All manifolds are smooth, Hausdorff and second countable. Every flow assertion uses its actual open local domain; no completeness or global quotient is assumed. Coordinate vector spaces are finite dimensional. The given distribution has a product-chart atlas; the ambient manifold is Hausdorff and second countable.\end{standing}
+\begin{lemma}[Finite plaque chains carry a Hausdorff second-countable immersed leaf structure]\label{ma:flows-constant-rank-and-leaves-17-finite-plaque-chains-carry-a-hausdorff-second-countable-immersed-leaf-structure}
+Suppose a smooth rank-\(k\) distribution already has an atlas of product charts \((q,z)\) in which it is spanned by \(\partial_{q_1},\ldots,\partial_{q_k}\). A plaque is a connected coordinate slice with \(z\) fixed. This assumption is supplied by the ordinary submanifold normal form in the lesson; no general integrability theorem is being invoked here.
+
+On an overlap, the transverse coordinates of the second chart have zero derivative in every \(q\) direction of the first. The fundamental theorem along coordinate segments makes them constant on each connected overlap component of a plaque. The two plaques through an overlap point therefore agree locally. Define two points to be equivalent when a finite chain of intersecting plaques joins them. The equivalence class has the topology and smooth charts generated by those plaque patches. On overlaps the transition maps are restrictions of ambient smooth coordinate maps and have smooth inverses. Its inclusion into the ambient manifold is an injective immersion with tangent equal to the given distribution. It need not be an embedding with the ambient subspace topology.
+
+Here are the needed topological details. The ambient manifold is Hausdorff and second countable, as in the programme's manifold convention. Distinct leaf points can be separated by ambient open sets, whose intersections with every plaque are open; hence the leaf topology is Hausdorff. Take a countable product-chart cover, obtained by choosing from a countable ambient basis a subcover of the product neighborhoods. For any one plaque, its intersection with another chart is an open subset of its coordinate \(\mathbb R^k\), with at most countably many connected components: each component contains a different member of a countable basis. Each component lies in one plaque of the other chart. Starting with a plaque through the marked point, passage through countably many charts and then through finite chains consequently reaches only countably many plaques. They cover its entire equivalence class. Their countable coordinate bases give a countable basis for the leaf topology. When \(k=0\), the leaf is a single point and the same conclusions hold directly. The class is connected because every reached plaque is connected to the first by such a finite chain.
+\end{lemma}
+\begin{proof}
+On an overlap, the transverse coordinates of the second chart have zero derivative in every \(q\) direction of the first. The fundamental theorem along coordinate segments makes them constant on each connected overlap component of a plaque. The two plaques through an overlap point therefore agree locally. Define two points to be equivalent when a finite chain of intersecting plaques joins them. The equivalence class has the topology and smooth charts generated by those plaque patches. On overlaps the transition maps are restrictions of ambient smooth coordinate maps and have smooth inverses. Its inclusion into the ambient manifold is an injective immersion with tangent equal to the given distribution. It need not be an embedding with the ambient subspace topology.
+
+Here are the needed topological details. The ambient manifold is Hausdorff and second countable, as in the programme's manifold convention. Distinct leaf points can be separated by ambient open sets, whose intersections with every plaque are open; hence the leaf topology is Hausdorff. Take a countable product-chart cover, obtained by choosing from a countable ambient basis a subcover of the product neighborhoods. For any one plaque, its intersection with another chart is an open subset of its coordinate \(\mathbb R^k\), with at most countably many connected components: each component contains a different member of a countable basis. Each component lies in one plaque of the other chart. Starting with a plaque through the marked point, passage through countably many charts and then through finite chains consequently reaches only countably many plaques. They cover its entire equivalence class. Their countable coordinate bases give a countable basis for the leaf topology. When \(k=0\), the leaf is a single point and the same conclusions hold directly. The class is connected because every reached plaque is connected to the first by such a finite chain.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}submanifolds/\allowbreak{}flows-\allowbreak{}constant-\allowbreak{}rank-\allowbreak{}and-\allowbreak{}leaves.\allowbreak{}md:\allowbreak{}48-\allowbreak{}52}
+\unituses{\ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:countable-euclidean-bases-local-finiteness}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}All manifolds are smooth, Hausdorff and second countable. Every flow assertion uses its actual open local domain; no completeness or global quotient is assumed. Coordinate vector spaces are finite dimensional. \end{standing}
+\begin{lemma}[The coordinate exterior derivative obeys the signed product rule and squares to zero]\label{ma:differential-forms-and-flow-pullbacks-7-the-coordinate-exterior-derivative-obeys-the-signed-product-rule-and-squares-to-zero}
+Define the exterior derivative by
+
+\begin{equation*}
+d\eta=\sum_I\sum_j(\partial_j\eta_I)\,dx^j\wedge dx^I.
+\tag{F0.1}
+\end{equation*}
+
+The product rule and the sign for moving \(dx^j\) past a list of length \(k\) give
+\(d(\eta\wedge\zeta)=d\eta\wedge\zeta+(-1)^k\eta\wedge d\zeta\).
+In \(d^2\eta\), the terms with indices \(j,l\) cancel those with \(l,j\): mixed partials agree while their two covectors change sign. The terms with \(j=l\) vanish. Thus \(d^2=0\).
+\end{lemma}
+\begin{proof}
+The product rule and the sign for moving \(dx^j\) past a list of length \(k\) give
+\(d(\eta\wedge\zeta)=d\eta\wedge\zeta+(-1)^k\eta\wedge d\zeta\).
+In \(d^2\eta\), the terms with indices \(j,l\) cancel those with \(l,j\): mixed partials agree while their two covectors change sign. The terms with \(j=l\) vanish. Thus \(d^2=0\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}phase-\allowbreak{}space/\allowbreak{}differential-\allowbreak{}forms-\allowbreak{}and-\allowbreak{}flow-\allowbreak{}pullbacks.\allowbreak{}md:\allowbreak{}9-\allowbreak{}18}
+\unituses{\ref{ma:differential-forms-and-flow-pullbacks-6-the-determinant-definition-makes-wedge-products-associative-and-graded-commutative}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}}\end{unitnotes}
+\begin{standing}All manifolds are smooth, Hausdorff and second countable. Every flow assertion uses its actual open local domain; no completeness or global quotient is assumed. Coordinate vector spaces are finite dimensional. \end{standing}
+\begin{lemma}[Interior multiplication is the alternating degree-minus-one derivation]\label{ma:differential-forms-and-flow-pullbacks-9-interior-multiplication-is-the-alternating-degree-minus-one-derivation}
+\begin{equation*}
+\iota_V(dx^{i_1}\wedge\cdots\wedge dx^{i_k})
+=\sum_{a=1}^k(-1)^{a-1}V^{i_a}
+ dx^{i_1}\wedge\cdots\widehat{dx^{i_a}}\cdots\wedge dx^{i_k}.
+\tag{F0.2}
+\end{equation*}
+
+Splitting this sum between two lists proves
+\(\iota_V(\eta\wedge\zeta)=\iota_V\eta\wedge\zeta+(-1)^k\eta\wedge\iota_V\zeta\).
+All identities include degree zero and degrees above the coordinate dimension, where the corresponding alternating forms vanish.
+\end{lemma}
+\begin{proof}
+\begin{equation*}
+\iota_V(dx^{i_1}\wedge\cdots\wedge dx^{i_k})
+=\sum_{a=1}^k(-1)^{a-1}V^{i_a}
+ dx^{i_1}\wedge\cdots\widehat{dx^{i_a}}\cdots\wedge dx^{i_k}.
+\tag{F0.2}
+\end{equation*}
+
+Splitting this sum between two lists proves
+\(\iota_V(\eta\wedge\zeta)=\iota_V\eta\wedge\zeta+(-1)^k\eta\wedge\iota_V\zeta\).
+All identities include degree zero and degrees above the coordinate dimension, where the corresponding alternating forms vanish.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}phase-\allowbreak{}space/\allowbreak{}differential-\allowbreak{}forms-\allowbreak{}and-\allowbreak{}flow-\allowbreak{}pullbacks.\allowbreak{}md:\allowbreak{}25-\allowbreak{}35}
+\unituses{\ref{ma:differential-forms-and-flow-pullbacks-6-the-determinant-definition-makes-wedge-products-associative-and-graded-commutative}, \ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
+\begin{standing}All manifolds are smooth, Hausdorff and second countable. Every flow assertion uses its actual open local domain; no completeness or global quotient is assumed. Coordinate vector spaces are finite dimensional. \end{standing}
+\begin{lemma}[Local frame completion constructs quotient bundles and constant-rank sums and intersections]\label{ma:flows-constant-rank-and-leaves-14-local-frame-completion-constructs-quotient-bundles-and-constant-rank-sums-and-intersections}
+A smooth subbundle frame can be completed locally to an ambient frame: choose complementary vectors at one point and keep their coordinate coefficients constant; the resulting determinant stays nonzero nearby. This supplies local complements and quotient frames. On overlaps, their transition functions are the corresponding smooth matrices of basis changes, using the same inverse formula. Thus quotients are smooth vector bundles, without any claim that they are globally trivial. Constant-rank sums of subbundles are images of their addition map; intersections are identified with kernels of their difference map. The preceding matrix argument applies to both.
+\end{lemma}
+\begin{proof}
+A smooth subbundle frame can be completed locally to an ambient frame: choose complementary vectors at one point and keep their coordinate coefficients constant; the resulting determinant stays nonzero nearby. This supplies local complements and quotient frames. On overlaps, their transition functions are the corresponding smooth matrices of basis changes, using the same inverse formula. Thus quotients are smooth vector bundles, without any claim that they are globally trivial. Constant-rank sums of subbundles are images of their addition map; intersections are identified with kernels of their difference map. The preceding matrix argument applies to both.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}submanifolds/\allowbreak{}flows-\allowbreak{}constant-\allowbreak{}rank-\allowbreak{}and-\allowbreak{}leaves.\allowbreak{}md:\allowbreak{}40-\allowbreak{}40}
+\unituses{\ref{ma:flows-constant-rank-and-leaves-13-an-invertible-pivot-block-yields-smooth-local-kernel-and-image-frames-at-constant-rank}, \ref{ma:complex-field-and-finite-bases}, \ref{ma:finite-determinant-and-elimination}, \ref{ma:all-ordered-derivatives-of-matrix-inversion}}\end{unitnotes}
+\begin{standing}All manifolds are smooth, Hausdorff and second countable. Every flow assertion uses its actual open local domain; no completeness or global quotient is assumed. Coordinate vector spaces are finite dimensional. \end{standing}
+\begin{lemma}[Every connected integral manifold and every tangent curve stays in one maximal plaque leaf]\label{ma:flows-constant-rank-and-leaves-18-every-connected-integral-manifold-and-every-tangent-curve-stays-in-one-maximal-plaque-leaf}
+Any connected immersed integral manifold is contained in one such leaf. Locally its transverse coordinate derivatives vanish, so its image lies in one plaque. A connected manifold is path connected here: the points reachable by piecewise coordinate paths form open equivalence classes, so connectedness leaves only one class. A path has compact parameter interval; subdividing into finitely many chart intervals gives a finite plaque chain. This also proves that every piecewise smooth curve tangent to the distribution stays in one leaf on each connected parameter interval, by applying the same finite subdivision on compact subintervals. The leaves are therefore the unique maximal connected integral manifolds, with the specified immersed smooth structure.
+\end{lemma}
+\begin{proof}
+Any connected immersed integral manifold is contained in one such leaf. Locally its transverse coordinate derivatives vanish, so its image lies in one plaque. A connected manifold is path connected here: the points reachable by piecewise coordinate paths form open equivalence classes, so connectedness leaves only one class. A path has compact parameter interval; subdividing into finitely many chart intervals gives a finite plaque chain. This also proves that every piecewise smooth curve tangent to the distribution stays in one leaf on each connected parameter interval, by applying the same finite subdivision on compact subintervals. The leaves are therefore the unique maximal connected integral manifolds, with the specified immersed smooth structure.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}submanifolds/\allowbreak{}flows-\allowbreak{}constant-\allowbreak{}rank-\allowbreak{}and-\allowbreak{}leaves.\allowbreak{}md:\allowbreak{}54-\allowbreak{}54}
+\unituses{\ref{ma:flows-constant-rank-and-leaves-17-finite-plaque-chains-carry-a-hausdorff-second-countable-immersed-leaf-structure}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:euclidean-compactness-equivalences}}\end{unitnotes}
+\begin{standing}All manifolds are smooth, Hausdorff and second countable. Every flow assertion uses its actual open local domain; no completeness or global quotient is assumed. Coordinate vector spaces are finite dimensional. \end{standing}
+\begin{unit}[Constant matrix rank assembles smooth kernels, images, quotients and symplectic frames]\label{ma:flows-constant-rank-and-leaves-3-constant-matrix-rank-assembles-smooth-kernels-images-quotients-and-symplectic-frames}
+Consider a smooth matrix \(A(x)\) with constant rank \(r\). For \(r>0\), permute rows and columns so an \(r\)-by-\(r\) block \(B\) is invertible at the marked point, and restrict to a neighborhood on which it stays invertible. Write
+\[
+ A=\begin{pmatrix}B&E\\ C&D\end{pmatrix}.
+\]
+Multiplication by invertible block triangular matrices reduces this to diagonal blocks \(B\) and \(D-CB^{-1}E\). Constant rank forces the second block to be zero. Hence the kernel consists exactly of vectors \((-B^{-1}Ew,w)\), with \(w\) free. They give a smooth frame of the kernel. The first \(r\) columns of \(A\) give a smooth frame of the image. Matrix inversion is smooth by the cofactor formula and the nonzero determinant. For \(r=0\), the matrix is identically zero and the conclusion is immediate. Applying these computations in bundle frames proves the same claims for smooth bundle maps of constant rank.
+
+A smooth subbundle frame can be completed locally to an ambient frame: choose complementary vectors at one point and keep their coordinate coefficients constant; the resulting determinant stays nonzero nearby. This supplies local complements and quotient frames. On overlaps, their transition functions are the corresponding smooth matrices of basis changes, using the same inverse formula. Thus quotients are smooth vector bundles, without any claim that they are globally trivial. Constant-rank sums of subbundles are images of their addition map; intersections are identified with kernels of their difference map. The preceding matrix argument applies to both.
+
+For a submanifold \(V\) of a symplectic manifold, the map \(TS|_V\to T^*V\), sending \(u\) to \(\omega(u,\cdot)|_{TV}\), is surjective: extend any covector from \(TV\) to the ambient tangent and use the nondegenerate ambient form. Its kernel is \((TV)^\omega\), so this orthogonal bundle is smooth. If the restricted form has constant rank, its bundle-map kernel \(\mathcal Z=TV\cap(TV)^\omega\) is smooth as well. The rank formula for the sum then makes \(TV+(TV)^\omega\) smooth.
+
+A smooth bilinear form whose radical is a smooth subbundle descends to a smooth nondegenerate form on the quotient: evaluate it on any local smooth representatives in a complementary frame. Changing a representative by a radical vector changes no value, and nondegeneracy is precisely the definition of the radical. In particular the fiberwise symplectic quotient and its orthogonal splitting in the lesson assemble into smooth symplectic bundles. If symplectic frames are desired, choose at a point a pair with nonzero pairing, retain that pair nearby, divide by its smooth nonzero pairing and subtract its two components from the remaining vectors. Repeat on the symplectic orthogonal complement. This finite construction is smooth and produces the required local symplectic frames.
+\end{unit}
+\begin{proof}
+Consider a smooth matrix \(A(x)\) with constant rank \(r\). For \(r>0\), permute rows and columns so an \(r\)-by-\(r\) block \(B\) is invertible at the marked point, and restrict to a neighborhood on which it stays invertible. Write
+\[
+ A=\begin{pmatrix}B&E\\ C&D\end{pmatrix}.
+\]
+Multiplication by invertible block triangular matrices reduces this to diagonal blocks \(B\) and \(D-CB^{-1}E\). Constant rank forces the second block to be zero. Hence the kernel consists exactly of vectors \((-B^{-1}Ew,w)\), with \(w\) free. They give a smooth frame of the kernel. The first \(r\) columns of \(A\) give a smooth frame of the image. Matrix inversion is smooth by the cofactor formula and the nonzero determinant. For \(r=0\), the matrix is identically zero and the conclusion is immediate. Applying these computations in bundle frames proves the same claims for smooth bundle maps of constant rank.
+
+A smooth subbundle frame can be completed locally to an ambient frame: choose complementary vectors at one point and keep their coordinate coefficients constant; the resulting determinant stays nonzero nearby. This supplies local complements and quotient frames. On overlaps, their transition functions are the corresponding smooth matrices of basis changes, using the same inverse formula. Thus quotients are smooth vector bundles, without any claim that they are globally trivial. Constant-rank sums of subbundles are images of their addition map; intersections are identified with kernels of their difference map. The preceding matrix argument applies to both.
+
+For a submanifold \(V\) of a symplectic manifold, the map \(TS|_V\to T^*V\), sending \(u\) to \(\omega(u,\cdot)|_{TV}\), is surjective: extend any covector from \(TV\) to the ambient tangent and use the nondegenerate ambient form. Its kernel is \((TV)^\omega\), so this orthogonal bundle is smooth. If the restricted form has constant rank, its bundle-map kernel \(\mathcal Z=TV\cap(TV)^\omega\) is smooth as well. The rank formula for the sum then makes \(TV+(TV)^\omega\) smooth.
+
+A smooth bilinear form whose radical is a smooth subbundle descends to a smooth nondegenerate form on the quotient: evaluate it on any local smooth representatives in a complementary frame. Changing a representative by a radical vector changes no value, and nondegeneracy is precisely the definition of the radical. In particular the fiberwise symplectic quotient and its orthogonal splitting in the lesson assemble into smooth symplectic bundles. If symplectic frames are desired, choose at a point a pair with nonzero pairing, retain that pair nearby, divide by its smooth nonzero pairing and subtract its two components from the remaining vectors. Repeat on the symplectic orthogonal complement. This finite construction is smooth and produces the required local symplectic frames.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}submanifolds/\allowbreak{}flows-\allowbreak{}constant-\allowbreak{}rank-\allowbreak{}and-\allowbreak{}leaves.\allowbreak{}md:\allowbreak{}34-\allowbreak{}44}
+\unituses{\ref{ma:flows-constant-rank-and-leaves-13-an-invertible-pivot-block-yields-smooth-local-kernel-and-image-frames-at-constant-rank}, \ref{ma:flows-constant-rank-and-leaves-14-local-frame-completion-constructs-quotient-bundles-and-constant-rank-sums-and-intersections}, \ref{ma:flows-constant-rank-and-leaves-15-symplectic-orthogonals-and-constant-rank-characteristic-radicals-are-smooth-subbundles}, \ref{ma:flows-constant-rank-and-leaves-16-a-smooth-radical-quotient-has-a-smooth-nondegenerate-form-and-local-symplectic-frames}}\end{unitnotes}
+\begin{standing}All manifolds are smooth, Hausdorff and second countable. Every flow assertion uses its actual open local domain; no completeness or global quotient is assumed. Coordinate vector spaces are finite dimensional. \end{standing}
+\begin{lemma}[Pullback commutes with exterior derivative, preserves wedges and reverses composition order]\label{ma:differential-forms-and-flow-pullbacks-8-pullback-commutes-with-exterior-derivative-preserves-wedges-and-reverses-composition-order}
+For a smooth map \(f\), define \((f^*\eta)_x(v_1,\ldots,v_k)=\eta_{f(x)}(Df_xv_1,\ldots,Df_xv_k)\). Substituting the coordinate expression gives
+\(f^*(a\,dy^{i_1}\wedge\cdots\wedge dy^{i_k})=(a\circ f)\,df^{i_1}\wedge\cdots\wedge df^{i_k}\).
+The chain rule, the product rule and \(d^2f^j=0\) now prove \(d f^*\eta=f^*d\eta\). The same evaluation proves that pullback preserves wedge products and that \((f\circ g)^*=g^*f^*\). In particular F0.1 is compatible with changes of coordinates, so these local definitions agree on overlaps.
+\end{lemma}
+\begin{proof}
+For a smooth map \(f\), define \((f^*\eta)_x(v_1,\ldots,v_k)=\eta_{f(x)}(Df_xv_1,\ldots,Df_xv_k)\). Substituting the coordinate expression gives
+\(f^*(a\,dy^{i_1}\wedge\cdots\wedge dy^{i_k})=(a\circ f)\,df^{i_1}\wedge\cdots\wedge df^{i_k}\).
+The chain rule, the product rule and \(d^2f^j=0\) now prove \(d f^*\eta=f^*d\eta\). The same evaluation proves that pullback preserves wedge products and that \((f\circ g)^*=g^*f^*\). In particular F0.1 is compatible with changes of coordinates, so these local definitions agree on overlaps.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}phase-\allowbreak{}space/\allowbreak{}differential-\allowbreak{}forms-\allowbreak{}and-\allowbreak{}flow-\allowbreak{}pullbacks.\allowbreak{}md:\allowbreak{}20-\allowbreak{}23}
+\unituses{\ref{ma:differential-forms-and-flow-pullbacks-6-the-determinant-definition-makes-wedge-products-associative-and-graded-commutative}, \ref{ma:differential-forms-and-flow-pullbacks-7-the-coordinate-exterior-derivative-obeys-the-signed-product-rule-and-squares-to-zero}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}All manifolds are smooth, Hausdorff and second countable. Every flow assertion uses its actual open local domain; no completeness or global quotient is assumed. Coordinate vector spaces are finite dimensional. \end{standing}
+\begin{lemma}[A distribution-preserving diffeomorphism permutes its maximal leaves smoothly]\label{ma:flows-constant-rank-and-leaves-19-a-distribution-preserving-diffeomorphism-permutes-its-maximal-leaves-smoothly}
+A diffeomorphism preserving the distribution sends plaques locally into plaques and hence sends a leaf into a leaf. Its inverse gives equality and the inverse smooth map on the leaf structures. It therefore permutes the maximal leaves. This is the exact patching and maximality assertion used in the lesson's radial dichotomy. It makes no assertion that the global space of leaves is Hausdorff.
+\end{lemma}
+\begin{proof}
+A diffeomorphism preserving the distribution sends plaques locally into plaques and hence sends a leaf into a leaf. Its inverse gives equality and the inverse smooth map on the leaf structures. It therefore permutes the maximal leaves. This is the exact patching and maximality assertion used in the lesson's radial dichotomy. It makes no assertion that the global space of leaves is Hausdorff.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}submanifolds/\allowbreak{}flows-\allowbreak{}constant-\allowbreak{}rank-\allowbreak{}and-\allowbreak{}leaves.\allowbreak{}md:\allowbreak{}56-\allowbreak{}56}
+\unituses{\ref{ma:flows-constant-rank-and-leaves-18-every-connected-integral-manifold-and-every-tangent-curve-stays-in-one-maximal-plaque-leaf}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}All manifolds are smooth, Hausdorff and second countable. Every flow assertion uses its actual open local domain; no completeness or global quotient is assumed. Coordinate vector spaces are finite dimensional. \end{standing}
+\begin{unit}[Coordinate exterior calculus gives the wedge, exterior derivative, pullback and contraction identities]\label{ma:differential-forms-and-flow-pullbacks-1-coordinate-exterior-calculus-gives-the-wedge-exterior-derivative-pullback-and-contraction-identities}
+For coordinates \(x^1,\ldots,x^d\), a smooth \(k\)-form is a finite sum \(\eta=\sum_{i_1<\cdots<i_k}\eta_{i_1\cdots i_k}\,dx^{i_1}\wedge\cdots\wedge dx^{i_k}\), with smooth coefficients. The wedge of the coordinate covectors is evaluated by the determinant of their values on the argument vectors. Repeated indices give zero; exchanging adjacent covectors changes the sign. Extend the product by linearity. Concatenating lists and then sorting shows associativity; exchanging lists of lengths \(k,l\) uses \(kl\) transpositions and proves \(\eta\wedge\zeta=(-1)^{kl}\zeta\wedge\eta\). These calculations also define the product independently of a basis, since determinants are multilinear and alternating.
+
+Define the exterior derivative by
+
+\begin{equation*}
+d\eta=\sum_I\sum_j(\partial_j\eta_I)\,dx^j\wedge dx^I.
+\tag{F0.1}
+\end{equation*}
+
+The product rule and the sign for moving \(dx^j\) past a list of length \(k\) give
+\(d(\eta\wedge\zeta)=d\eta\wedge\zeta+(-1)^k\eta\wedge d\zeta\).
+In \(d^2\eta\), the terms with indices \(j,l\) cancel those with \(l,j\): mixed partials agree while their two covectors change sign. The terms with \(j=l\) vanish. Thus \(d^2=0\).
+
+For a smooth map \(f\), define \((f^*\eta)_x(v_1,\ldots,v_k)=\eta_{f(x)}(Df_xv_1,\ldots,Df_xv_k)\). Substituting the coordinate expression gives
+\(f^*(a\,dy^{i_1}\wedge\cdots\wedge dy^{i_k})=(a\circ f)\,df^{i_1}\wedge\cdots\wedge df^{i_k}\).
+The chain rule, the product rule and \(d^2f^j=0\) now prove \(d f^*\eta=f^*d\eta\). The same evaluation proves that pullback preserves wedge products and that \((f\circ g)^*=g^*f^*\). In particular F0.1 is compatible with changes of coordinates, so these local definitions agree on overlaps.
+
+For a vector field \(V\), let \((\iota_V\eta)(v_1,\ldots,v_{k-1})=\eta(V,v_1,\ldots,v_{k-1})\), and set \(\iota_Va=0\) on functions. Expansion along the first row of the defining determinant gives
+
+\begin{equation*}
+\iota_V(dx^{i_1}\wedge\cdots\wedge dx^{i_k})
+=\sum_{a=1}^k(-1)^{a-1}V^{i_a}
+ dx^{i_1}\wedge\cdots\widehat{dx^{i_a}}\cdots\wedge dx^{i_k}.
+\tag{F0.2}
+\end{equation*}
+
+Splitting this sum between two lists proves
+\(\iota_V(\eta\wedge\zeta)=\iota_V\eta\wedge\zeta+(-1)^k\eta\wedge\iota_V\zeta\).
+All identities include degree zero and degrees above the coordinate dimension, where the corresponding alternating forms vanish.
+\end{unit}
+\begin{proof}
+For coordinates \(x^1,\ldots,x^d\), a smooth \(k\)-form is a finite sum \(\eta=\sum_{i_1<\cdots<i_k}\eta_{i_1\cdots i_k}\,dx^{i_1}\wedge\cdots\wedge dx^{i_k}\), with smooth coefficients. The wedge of the coordinate covectors is evaluated by the determinant of their values on the argument vectors. Repeated indices give zero; exchanging adjacent covectors changes the sign. Extend the product by linearity. Concatenating lists and then sorting shows associativity; exchanging lists of lengths \(k,l\) uses \(kl\) transpositions and proves \(\eta\wedge\zeta=(-1)^{kl}\zeta\wedge\eta\). These calculations also define the product independently of a basis, since determinants are multilinear and alternating.
+
+Define the exterior derivative by
+
+\begin{equation*}
+d\eta=\sum_I\sum_j(\partial_j\eta_I)\,dx^j\wedge dx^I.
+\tag{F0.1}
+\end{equation*}
+
+The product rule and the sign for moving \(dx^j\) past a list of length \(k\) give
+\(d(\eta\wedge\zeta)=d\eta\wedge\zeta+(-1)^k\eta\wedge d\zeta\).
+In \(d^2\eta\), the terms with indices \(j,l\) cancel those with \(l,j\): mixed partials agree while their two covectors change sign. The terms with \(j=l\) vanish. Thus \(d^2=0\).
+
+For a smooth map \(f\), define \((f^*\eta)_x(v_1,\ldots,v_k)=\eta_{f(x)}(Df_xv_1,\ldots,Df_xv_k)\). Substituting the coordinate expression gives
+\(f^*(a\,dy^{i_1}\wedge\cdots\wedge dy^{i_k})=(a\circ f)\,df^{i_1}\wedge\cdots\wedge df^{i_k}\).
+The chain rule, the product rule and \(d^2f^j=0\) now prove \(d f^*\eta=f^*d\eta\). The same evaluation proves that pullback preserves wedge products and that \((f\circ g)^*=g^*f^*\). In particular F0.1 is compatible with changes of coordinates, so these local definitions agree on overlaps.
+
+For a vector field \(V\), let \((\iota_V\eta)(v_1,\ldots,v_{k-1})=\eta(V,v_1,\ldots,v_{k-1})\), and set \(\iota_Va=0\) on functions. Expansion along the first row of the defining determinant gives
+
+\begin{equation*}
+\iota_V(dx^{i_1}\wedge\cdots\wedge dx^{i_k})
+=\sum_{a=1}^k(-1)^{a-1}V^{i_a}
+ dx^{i_1}\wedge\cdots\widehat{dx^{i_a}}\cdots\wedge dx^{i_k}.
+\tag{F0.2}
+\end{equation*}
+
+Splitting this sum between two lists proves
+\(\iota_V(\eta\wedge\zeta)=\iota_V\eta\wedge\zeta+(-1)^k\eta\wedge\iota_V\zeta\).
+All identities include degree zero and degrees above the coordinate dimension, where the corresponding alternating forms vanish.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}phase-\allowbreak{}space/\allowbreak{}differential-\allowbreak{}forms-\allowbreak{}and-\allowbreak{}flow-\allowbreak{}pullbacks.\allowbreak{}md:\allowbreak{}7-\allowbreak{}35}
+\unituses{\ref{ma:differential-forms-and-flow-pullbacks-6-the-determinant-definition-makes-wedge-products-associative-and-graded-commutative}, \ref{ma:differential-forms-and-flow-pullbacks-7-the-coordinate-exterior-derivative-obeys-the-signed-product-rule-and-squares-to-zero}, \ref{ma:differential-forms-and-flow-pullbacks-8-pullback-commutes-with-exterior-derivative-preserves-wedges-and-reverses-composition-order}, \ref{ma:differential-forms-and-flow-pullbacks-9-interior-multiplication-is-the-alternating-degree-minus-one-derivation}}\end{unitnotes}
+\begin{standing}All manifolds are smooth, Hausdorff and second countable. Every flow assertion uses its actual open local domain; no completeness or global quotient is assumed. Coordinate vector spaces are finite dimensional. A smooth rank-k distribution already admits charts where it is spanned by the first k coordinate fields; k=0 is allowed.\end{standing}
+\begin{unit}[A product-chart distribution has unique maximal connected immersed leaves]\label{ma:flows-constant-rank-and-leaves-4-a-product-chart-distribution-has-unique-maximal-connected-immersed-leaves}
+Suppose a smooth rank-\(k\) distribution already has an atlas of product charts \((q,z)\) in which it is spanned by \(\partial_{q_1},\ldots,\partial_{q_k}\). A plaque is a connected coordinate slice with \(z\) fixed. This assumption is supplied by the ordinary submanifold normal form in the lesson; no general integrability theorem is being invoked here.
+
+On an overlap, the transverse coordinates of the second chart have zero derivative in every \(q\) direction of the first. The fundamental theorem along coordinate segments makes them constant on each connected overlap component of a plaque. The two plaques through an overlap point therefore agree locally. Define two points to be equivalent when a finite chain of intersecting plaques joins them. The equivalence class has the topology and smooth charts generated by those plaque patches. On overlaps the transition maps are restrictions of ambient smooth coordinate maps and have smooth inverses. Its inclusion into the ambient manifold is an injective immersion with tangent equal to the given distribution. It need not be an embedding with the ambient subspace topology.
+
+Here are the needed topological details. The ambient manifold is Hausdorff and second countable, as in the programme's manifold convention. Distinct leaf points can be separated by ambient open sets, whose intersections with every plaque are open; hence the leaf topology is Hausdorff. Take a countable product-chart cover, obtained by choosing from a countable ambient basis a subcover of the product neighborhoods. For any one plaque, its intersection with another chart is an open subset of its coordinate \(\mathbb R^k\), with at most countably many connected components: each component contains a different member of a countable basis. Each component lies in one plaque of the other chart. Starting with a plaque through the marked point, passage through countably many charts and then through finite chains consequently reaches only countably many plaques. They cover its entire equivalence class. Their countable coordinate bases give a countable basis for the leaf topology. When \(k=0\), the leaf is a single point and the same conclusions hold directly. The class is connected because every reached plaque is connected to the first by such a finite chain.
+
+Any connected immersed integral manifold is contained in one such leaf. Locally its transverse coordinate derivatives vanish, so its image lies in one plaque. A connected manifold is path connected here: the points reachable by piecewise coordinate paths form open equivalence classes, so connectedness leaves only one class. A path has compact parameter interval; subdividing into finitely many chart intervals gives a finite plaque chain. This also proves that every piecewise smooth curve tangent to the distribution stays in one leaf on each connected parameter interval, by applying the same finite subdivision on compact subintervals. The leaves are therefore the unique maximal connected integral manifolds, with the specified immersed smooth structure.
+
+A diffeomorphism preserving the distribution sends plaques locally into plaques and hence sends a leaf into a leaf. Its inverse gives equality and the inverse smooth map on the leaf structures. It therefore permutes the maximal leaves. This is the exact patching and maximality assertion used in the lesson's radial dichotomy. It makes no assertion that the global space of leaves is Hausdorff.
+\end{unit}
+\begin{proof}
+On an overlap, the transverse coordinates of the second chart have zero derivative in every \(q\) direction of the first. The fundamental theorem along coordinate segments makes them constant on each connected overlap component of a plaque. The two plaques through an overlap point therefore agree locally. Define two points to be equivalent when a finite chain of intersecting plaques joins them. The equivalence class has the topology and smooth charts generated by those plaque patches. On overlaps the transition maps are restrictions of ambient smooth coordinate maps and have smooth inverses. Its inclusion into the ambient manifold is an injective immersion with tangent equal to the given distribution. It need not be an embedding with the ambient subspace topology.
+
+Here are the needed topological details. The ambient manifold is Hausdorff and second countable, as in the programme's manifold convention. Distinct leaf points can be separated by ambient open sets, whose intersections with every plaque are open; hence the leaf topology is Hausdorff. Take a countable product-chart cover, obtained by choosing from a countable ambient basis a subcover of the product neighborhoods. For any one plaque, its intersection with another chart is an open subset of its coordinate \(\mathbb R^k\), with at most countably many connected components: each component contains a different member of a countable basis. Each component lies in one plaque of the other chart. Starting with a plaque through the marked point, passage through countably many charts and then through finite chains consequently reaches only countably many plaques. They cover its entire equivalence class. Their countable coordinate bases give a countable basis for the leaf topology. When \(k=0\), the leaf is a single point and the same conclusions hold directly. The class is connected because every reached plaque is connected to the first by such a finite chain.
+
+Any connected immersed integral manifold is contained in one such leaf. Locally its transverse coordinate derivatives vanish, so its image lies in one plaque. A connected manifold is path connected here: the points reachable by piecewise coordinate paths form open equivalence classes, so connectedness leaves only one class. A path has compact parameter interval; subdividing into finitely many chart intervals gives a finite plaque chain. This also proves that every piecewise smooth curve tangent to the distribution stays in one leaf on each connected parameter interval, by applying the same finite subdivision on compact subintervals. The leaves are therefore the unique maximal connected integral manifolds, with the specified immersed smooth structure.
+
+A diffeomorphism preserving the distribution sends plaques locally into plaques and hence sends a leaf into a leaf. Its inverse gives equality and the inverse smooth map on the leaf structures. It therefore permutes the maximal leaves. This is the exact patching and maximality assertion used in the lesson's radial dichotomy. It makes no assertion that the global space of leaves is Hausdorff.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}submanifolds/\allowbreak{}flows-\allowbreak{}constant-\allowbreak{}rank-\allowbreak{}and-\allowbreak{}leaves.\allowbreak{}md:\allowbreak{}48-\allowbreak{}56}
+\unituses{\ref{ma:flows-constant-rank-and-leaves-17-finite-plaque-chains-carry-a-hausdorff-second-countable-immersed-leaf-structure}, \ref{ma:flows-constant-rank-and-leaves-18-every-connected-integral-manifold-and-every-tangent-curve-stays-in-one-maximal-plaque-leaf}, \ref{ma:flows-constant-rank-and-leaves-19-a-distribution-preserving-diffeomorphism-permutes-its-maximal-leaves-smoothly}}\end{unitnotes}
+\begin{standing}All manifolds are smooth, Hausdorff and second countable. Every flow assertion uses its actual open local domain; no completeness or global quotient is assumed. Coordinate vector spaces are finite dimensional. \end{standing}
+\begin{lemma}[Cartan formula identifies the Lie derivative and proves its commutation with exterior derivative]\label{ma:differential-forms-and-flow-pullbacks-10-cartan-formula-identifies-the-lie-derivative-and-proves-its-commutation-with-exterior-derivative}
+Let \(\varphi_t\) be the local flow of \(V\), supplied by NF1--NF20, and define
+\(\mathcal L_V\eta=\left.\partial_t\varphi_t^*\eta\right|_{t=0}\).
+The coordinate pullback formula of F0 and \(\partial_t\varphi_t^j|_0=V^j\) imply
+\(\mathcal L_Va=V(a)\) and \(\mathcal L_Vdx^j=dV^j\).
+Differentiating the wedge product shows that \(\mathcal L_V\) is a derivation of degree zero.
+
+The sum \(d\iota_V+\iota_Vd\) is also a degree-zero derivation: insert the two signed product rules in F0; the terms containing \(d\eta\wedge\iota_V\zeta\) and \(\iota_V\eta\wedge d\zeta\) cancel in pairs. On a function its value is \(\iota_Vda=V(a)\), and on \(dx^j\) its value is \(dV^j\). Every coordinate form is a sum of products of these generators. Therefore
+
+\begin{equation*}
+\mathcal L_V=d\iota_V+\iota_Vd,\qquad
+\mathcal L_Vd=d\mathcal L_V.
+\tag{F1.1}
+\end{equation*}
+
+For the second equality use \(d^2=0\) in the first. For two fields define \([V,W]^j=\sum_l(V^l\partial_lW^j-W^l\partial_lV^j)\); expanding on a smooth function and cancelling its symmetric second derivatives gives \([V,W]a=V(Wa)-W(Va)\).
+\end{lemma}
+\begin{proof}
+Let \(\varphi_t\) be the local flow of \(V\), supplied by NF1--NF20, and define
+\(\mathcal L_V\eta=\left.\partial_t\varphi_t^*\eta\right|_{t=0}\).
+The coordinate pullback formula of F0 and \(\partial_t\varphi_t^j|_0=V^j\) imply
+\(\mathcal L_Va=V(a)\) and \(\mathcal L_Vdx^j=dV^j\).
+Differentiating the wedge product shows that \(\mathcal L_V\) is a derivation of degree zero.
+
+The sum \(d\iota_V+\iota_Vd\) is also a degree-zero derivation: insert the two signed product rules in F0; the terms containing \(d\eta\wedge\iota_V\zeta\) and \(\iota_V\eta\wedge d\zeta\) cancel in pairs. On a function its value is \(\iota_Vda=V(a)\), and on \(dx^j\) its value is \(dV^j\). Every coordinate form is a sum of products of these generators. Therefore
+
+\begin{equation*}
+\mathcal L_V=d\iota_V+\iota_Vd,\qquad
+\mathcal L_Vd=d\mathcal L_V.
+\tag{F1.1}
+\end{equation*}
+
+For the second equality use \(d^2=0\) in the first. For two fields define \([V,W]^j=\sum_l(V^l\partial_lW^j-W^l\partial_lV^j)\); expanding on a smooth function and cancelling its symmetric second derivatives gives \([V,W]a=V(Wa)-W(Va)\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}phase-\allowbreak{}space/\allowbreak{}differential-\allowbreak{}forms-\allowbreak{}and-\allowbreak{}flow-\allowbreak{}pullbacks.\allowbreak{}md:\allowbreak{}39-\allowbreak{}53}
+\unituses{\ref{ma:differential-forms-and-flow-pullbacks-6-the-determinant-definition-makes-wedge-products-associative-and-graded-commutative}, \ref{ma:differential-forms-and-flow-pullbacks-7-the-coordinate-exterior-derivative-obeys-the-signed-product-rule-and-squares-to-zero}, \ref{ma:differential-forms-and-flow-pullbacks-8-pullback-commutes-with-exterior-derivative-preserves-wedges-and-reverses-composition-order}, \ref{ma:differential-forms-and-flow-pullbacks-9-interior-multiplication-is-the-alternating-degree-minus-one-derivation}, \ref{ma:nonlinear-flow-all-mixed-parameter-and-time-derivatives}, \ref{ma:actual-domain-flow-composition-and-inverses}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}All manifolds are smooth, Hausdorff and second countable. Every flow assertion uses its actual open local domain; no completeness or global quotient is assumed. Coordinate vector spaces are finite dimensional. The field V\_t and form eta\_t are smooth in time and coordinates, and Psi\_t is their actual smooth local solution map.\end{standing}
+\begin{unit}[A time-dependent flow differentiates the pulled-back form by its material Lie derivative]\label{ma:differential-forms-and-flow-pullbacks-3-a-time-dependent-flow-differentiates-the-pulled-back-form-by-its-material-lie-derivative}
+Suppose \(\Psi_t\) solves \(\partial_t\Psi_t=V_t\circ\Psi_t\), with its actual domain, and \(\eta_t\) is a smooth family of forms. NF1--NF20 gives joint smoothness of \(\Psi\), so coordinate and time derivatives commute. On a coefficient \(a_t\), the chain rule gives
+\(\partial_t(a_t\circ\Psi_t)=(\partial_ta_t+V_ta_t)\circ\Psi_t\).
+On a pulled-back coordinate covector,
+\(\partial_t d\Psi_t^j=d(V_t^j\circ\Psi_t)=\Psi_t^*dV_t^j\).
+Expand a general form as in F0 and differentiate each factor. F1 identifies the resulting sum as
+
+\begin{equation*}
+\frac{d}{dt}\Psi_t^*\eta_t
+=\Psi_t^*(\partial_t\eta_t+\mathcal L_{V_t}\eta_t).
+\tag{F2.1}
+\end{equation*}
+
+The identity holds on each common open domain and hence in every chart. It requires neither a globally complete vector field nor a time-independent one. If the right side is zero, each coordinate coefficient has zero time derivative; the scalar FTC proves that the pullback is constant in time.
+\end{unit}
+\begin{proof}
+Suppose \(\Psi_t\) solves \(\partial_t\Psi_t=V_t\circ\Psi_t\), with its actual domain, and \(\eta_t\) is a smooth family of forms. NF1--NF20 gives joint smoothness of \(\Psi\), so coordinate and time derivatives commute. On a coefficient \(a_t\), the chain rule gives
+\(\partial_t(a_t\circ\Psi_t)=(\partial_ta_t+V_ta_t)\circ\Psi_t\).
+On a pulled-back coordinate covector,
+\(\partial_t d\Psi_t^j=d(V_t^j\circ\Psi_t)=\Psi_t^*dV_t^j\).
+Expand a general form as in F0 and differentiate each factor. F1 identifies the resulting sum as
+
+\begin{equation*}
+\frac{d}{dt}\Psi_t^*\eta_t
+=\Psi_t^*(\partial_t\eta_t+\mathcal L_{V_t}\eta_t).
+\tag{F2.1}
+\end{equation*}
+
+The identity holds on each common open domain and hence in every chart. It requires neither a globally complete vector field nor a time-independent one. If the right side is zero, each coordinate coefficient has zero time derivative; the scalar FTC proves that the pullback is constant in time.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}phase-\allowbreak{}space/\allowbreak{}differential-\allowbreak{}forms-\allowbreak{}and-\allowbreak{}flow-\allowbreak{}pullbacks.\allowbreak{}md:\allowbreak{}65-\allowbreak{}77}
+\unituses{\ref{ma:differential-forms-and-flow-pullbacks-8-pullback-commutes-with-exterior-derivative-preserves-wedges-and-reverses-composition-order}, \ref{ma:differential-forms-and-flow-pullbacks-10-cartan-formula-identifies-the-lie-derivative-and-proves-its-commutation-with-exterior-derivative}, \ref{ma:nonlinear-flow-all-mixed-parameter-and-time-derivatives}, \ref{ma:maximal-flow-domain-open-and-smooth}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
+\begin{standing}All manifolds are smooth, Hausdorff and second countable. Every flow assertion uses its actual open local domain; no completeness or global quotient is assumed. Coordinate vector spaces are finite dimensional. \end{standing}
+\begin{lemma}[The Lie derivative and contraction commutator is contraction by the vector-field bracket]\label{ma:differential-forms-and-flow-pullbacks-11-the-lie-derivative-and-contraction-commutator-is-contraction-by-the-vector-field-bracket}
+\(V(W^j)-\iota_WdV^j=[V,W]^j\).
+It agrees with \(\iota_{[V,W]}\) on every generator and hence on every form:
+
+\begin{equation*}
+\mathcal L_V\iota_W-\iota_W\mathcal L_V=\iota_{[V,W]}.
+\tag{F1.2}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+\(V(W^j)-\iota_WdV^j=[V,W]^j\).
+It agrees with \(\iota_{[V,W]}\) on every generator and hence on every form:
+
+\begin{equation*}
+\mathcal L_V\iota_W-\iota_W\mathcal L_V=\iota_{[V,W]}.
+\tag{F1.2}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}phase-\allowbreak{}space/\allowbreak{}differential-\allowbreak{}forms-\allowbreak{}and-\allowbreak{}flow-\allowbreak{}pullbacks.\allowbreak{}md:\allowbreak{}55-\allowbreak{}61}
+\unituses{\ref{ma:differential-forms-and-flow-pullbacks-9-interior-multiplication-is-the-alternating-degree-minus-one-derivation}, \ref{ma:differential-forms-and-flow-pullbacks-10-cartan-formula-identifies-the-lie-derivative-and-proves-its-commutation-with-exterior-derivative}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}}\end{unitnotes}
+\begin{standing}All manifolds are smooth, Hausdorff and second countable. Every flow assertion uses its actual open local domain; no completeness or global quotient is assumed. Coordinate vector spaces are finite dimensional. \end{standing}
+\begin{unit}[Cartan differentiation and Lie contraction satisfy their exact graded identities]\label{ma:differential-forms-and-flow-pullbacks-2-cartan-differentiation-and-lie-contraction-satisfy-their-exact-graded-identities}
+Let \(\varphi_t\) be the local flow of \(V\), supplied by NF1--NF20, and define
+\(\mathcal L_V\eta=\left.\partial_t\varphi_t^*\eta\right|_{t=0}\).
+The coordinate pullback formula of F0 and \(\partial_t\varphi_t^j|_0=V^j\) imply
+\(\mathcal L_Va=V(a)\) and \(\mathcal L_Vdx^j=dV^j\).
+Differentiating the wedge product shows that \(\mathcal L_V\) is a derivation of degree zero.
+
+The sum \(d\iota_V+\iota_Vd\) is also a degree-zero derivation: insert the two signed product rules in F0; the terms containing \(d\eta\wedge\iota_V\zeta\) and \(\iota_V\eta\wedge d\zeta\) cancel in pairs. On a function its value is \(\iota_Vda=V(a)\), and on \(dx^j\) its value is \(dV^j\). Every coordinate form is a sum of products of these generators. Therefore
+
+\begin{equation*}
+\mathcal L_V=d\iota_V+\iota_Vd,\qquad
+\mathcal L_Vd=d\mathcal L_V.
+\tag{F1.1}
+\end{equation*}
+
+For the second equality use \(d^2=0\) in the first. For two fields define \([V,W]^j=\sum_l(V^l\partial_lW^j-W^l\partial_lV^j)\); expanding on a smooth function and cancelling its symmetric second derivatives gives \([V,W]a=V(Wa)-W(Va)\).
+The operator \(\mathcal L_V\iota_W-\iota_W\mathcal L_V\) is a derivation of degree minus one, by the same signed-product cancellation. It vanishes on functions, and on \(dx^j\) it is
+\(V(W^j)-\iota_WdV^j=[V,W]^j\).
+It agrees with \(\iota_{[V,W]}\) on every generator and hence on every form:
+
+\begin{equation*}
+\mathcal L_V\iota_W-\iota_W\mathcal L_V=\iota_{[V,W]}.
+\tag{F1.2}
+\end{equation*}
+\end{unit}
+\begin{proof}
+Let \(\varphi_t\) be the local flow of \(V\), supplied by NF1--NF20, and define
+\(\mathcal L_V\eta=\left.\partial_t\varphi_t^*\eta\right|_{t=0}\).
+The coordinate pullback formula of F0 and \(\partial_t\varphi_t^j|_0=V^j\) imply
+\(\mathcal L_Va=V(a)\) and \(\mathcal L_Vdx^j=dV^j\).
+Differentiating the wedge product shows that \(\mathcal L_V\) is a derivation of degree zero.
+
+The sum \(d\iota_V+\iota_Vd\) is also a degree-zero derivation: insert the two signed product rules in F0; the terms containing \(d\eta\wedge\iota_V\zeta\) and \(\iota_V\eta\wedge d\zeta\) cancel in pairs. On a function its value is \(\iota_Vda=V(a)\), and on \(dx^j\) its value is \(dV^j\). Every coordinate form is a sum of products of these generators. Therefore
+
+\begin{equation*}
+\mathcal L_V=d\iota_V+\iota_Vd,\qquad
+\mathcal L_Vd=d\mathcal L_V.
+\tag{F1.1}
+\end{equation*}
+
+For the second equality use \(d^2=0\) in the first. For two fields define \([V,W]^j=\sum_l(V^l\partial_lW^j-W^l\partial_lV^j)\); expanding on a smooth function and cancelling its symmetric second derivatives gives \([V,W]a=V(Wa)-W(Va)\).
+The operator \(\mathcal L_V\iota_W-\iota_W\mathcal L_V\) is a derivation of degree minus one, by the same signed-product cancellation. It vanishes on functions, and on \(dx^j\) it is
+\(V(W^j)-\iota_WdV^j=[V,W]^j\).
+It agrees with \(\iota_{[V,W]}\) on every generator and hence on every form:
+
+\begin{equation*}
+\mathcal L_V\iota_W-\iota_W\mathcal L_V=\iota_{[V,W]}.
+\tag{F1.2}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}phase-\allowbreak{}space/\allowbreak{}differential-\allowbreak{}forms-\allowbreak{}and-\allowbreak{}flow-\allowbreak{}pullbacks.\allowbreak{}md:\allowbreak{}39-\allowbreak{}61}
+\unituses{\ref{ma:differential-forms-and-flow-pullbacks-10-cartan-formula-identifies-the-lie-derivative-and-proves-its-commutation-with-exterior-derivative}, \ref{ma:differential-forms-and-flow-pullbacks-11-the-lie-derivative-and-contraction-commutator-is-contraction-by-the-vector-field-bracket}}\end{unitnotes}
+\begin{standing}All manifolds are smooth, Hausdorff and second countable. Every flow assertion uses its actual open local domain; no completeness or global quotient is assumed. Coordinate vector spaces are finite dimensional. U is star-shaped about zero. k is a nonnegative integer; the displayed K integral applies for k>=1.\end{standing}
+\begin{lemma}[The radial integral satisfies the full chain-homotopy identity in every form degree]\label{ma:differential-forms-and-flow-pullbacks-12-the-radial-integral-satisfies-the-full-chain-homotopy-identity-in-every-form-degree}
+Let \(U\subset\mathbb R^d\) be star-shaped about zero. For \(k\geq1\) and a smooth \(k\)-form \(\eta\), define
+
+\begin{equation*}
+(K\eta)_x(v_1,\ldots,v_{k-1})
+=\int_0^1t^{k-1}\eta_{tx}(x,v_1,\ldots,v_{k-1})\,dt.
+\tag{F3.1}
+\end{equation*}
+
+Set \(K=0\) on zero-forms. The integrand is smooth through \(t=0\); every compact local set of \(x\)'s and its radial segments lie in a compact subset of \(U\). The proved compact parameter integral rule makes \(K\eta\) smooth and permits exterior differentiation under the integral.
+
+Write \(h_t(x)=tx\), \(E_x=x\). For \(t>0\), \(h_t\) is the flow of \(E\) with time \(\log t\). By F1--F2,
+\(\partial_t h_t^*\eta=t^{-1}h_t^*(d\iota_E\eta+\iota_Ed\eta)\).
+The first integrand \(t^{-1}h_t^*\iota_E\eta\), evaluated on \(k-1\) vectors, equals exactly the integrand in F3.1; the corresponding expression for \(d\eta\) is its degree \(k+1\) version. Integrate from \(\epsilon\) to 1, use F0 to commute pullback and \(d\), and let \(\epsilon\downarrow0\). The smooth integrands give uniform convergence with each local derivative; for \(k>0\), \(h_\epsilon^*\eta=\epsilon^k\eta_{\epsilon x}\) tends to zero. For a function it tends to its value at zero. Thus
+
+\begin{equation*}
+dK\eta+Kd\eta=\eta-h_0^*\eta.
+\tag{F3.2}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Write \(h_t(x)=tx\), \(E_x=x\). For \(t>0\), \(h_t\) is the flow of \(E\) with time \(\log t\). By F1--F2,
+\(\partial_t h_t^*\eta=t^{-1}h_t^*(d\iota_E\eta+\iota_Ed\eta)\).
+The first integrand \(t^{-1}h_t^*\iota_E\eta\), evaluated on \(k-1\) vectors, equals exactly the integrand in F3.1; the corresponding expression for \(d\eta\) is its degree \(k+1\) version. Integrate from \(\epsilon\) to 1, use F0 to commute pullback and \(d\), and let \(\epsilon\downarrow0\). The smooth integrands give uniform convergence with each local derivative; for \(k>0\), \(h_\epsilon^*\eta=\epsilon^k\eta_{\epsilon x}\) tends to zero. For a function it tends to its value at zero. Thus
+
+\begin{equation*}
+dK\eta+Kd\eta=\eta-h_0^*\eta.
+\tag{F3.2}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}phase-\allowbreak{}space/\allowbreak{}differential-\allowbreak{}forms-\allowbreak{}and-\allowbreak{}flow-\allowbreak{}pullbacks.\allowbreak{}md:\allowbreak{}81-\allowbreak{}98}
+\unituses{\ref{ma:differential-forms-and-flow-pullbacks-8-pullback-commutes-with-exterior-derivative-preserves-wedges-and-reverses-composition-order}, \ref{ma:differential-forms-and-flow-pullbacks-10-cartan-formula-identifies-the-lie-derivative-and-proves-its-commutation-with-exterior-derivative}, \ref{ma:differential-forms-and-flow-pullbacks-3-a-time-dependent-flow-differentiates-the-pulled-back-form-by-its-material-lie-derivative}, \ref{ma:oriented-riemann-integral}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:compact-integral-an04-11-every-continuous-ordered-parameter-derivative-passes-through-a-fixed-compact-interval-integral}}\end{unitnotes}
+\begin{standing}All manifolds are smooth, Hausdorff and second countable. Every flow assertion uses its actual open local domain; no completeness or global quotient is assumed. Coordinate vector spaces are finite dimensional. \end{standing}
+\begin{lemma}[Every closed positive-degree form on a star-shaped chart has the explicit radial primitive]\label{ma:differential-forms-and-flow-pullbacks-13-every-closed-positive-degree-form-on-a-star-shaped-chart-has-the-explicit-radial-primitive}
+In particular, every closed positive-degree form on \(U\) has primitive \(K\eta\). For a closed one-form its primitive is the function \(\int_0^1\eta_{tx}(x)\,dt\). For a closed two-form \(\beta\) with \(\beta_0=0\), F3.1 gives the one-form used in Darboux's proof. The segment FTC bounds \(\|\beta_{tx}\|\leq Ct|x|\) near zero, whence \(|(K\beta)_x(v)|\leq C|x|^2|v|/3\). This proves the stated quadratic vanishing, not just existence of a primitive.
+\end{lemma}
+\begin{proof}
+In particular, every closed positive-degree form on \(U\) has primitive \(K\eta\). For a closed one-form its primitive is the function \(\int_0^1\eta_{tx}(x)\,dt\). For a closed two-form \(\beta\) with \(\beta_0=0\), F3.1 gives the one-form used in Darboux's proof. The segment FTC bounds \(\|\beta_{tx}\|\leq Ct|x|\) near zero, whence \(|(K\beta)_x(v)|\leq C|x|^2|v|/3\). This proves the stated quadratic vanishing, not just existence of a primitive.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}phase-\allowbreak{}space/\allowbreak{}differential-\allowbreak{}forms-\allowbreak{}and-\allowbreak{}flow-\allowbreak{}pullbacks.\allowbreak{}md:\allowbreak{}100-\allowbreak{}100}
+\unituses{\ref{ma:differential-forms-and-flow-pullbacks-12-the-radial-integral-satisfies-the-full-chain-homotopy-identity-in-every-form-degree}}\end{unitnotes}
+\begin{standing}All manifolds are smooth, Hausdorff and second countable. Every flow assertion uses its actual open local domain; no completeness or global quotient is assumed. Coordinate vector spaces are finite dimensional. \end{standing}
+\begin{lemma}[A closed two-form vanishing at the center has a radial primitive with a quadratic bound]\label{ma:differential-forms-and-flow-pullbacks-14-a-closed-two-form-vanishing-at-the-center-has-a-radial-primitive-with-a-quadratic-bound}
+In particular, every closed positive-degree form on \(U\) has primitive \(K\eta\). For a closed one-form its primitive is the function \(\int_0^1\eta_{tx}(x)\,dt\). For a closed two-form \(\beta\) with \(\beta_0=0\), F3.1 gives the one-form used in Darboux's proof. The segment FTC bounds \(\|\beta_{tx}\|\leq Ct|x|\) near zero, whence \(|(K\beta)_x(v)|\leq C|x|^2|v|/3\). This proves the stated quadratic vanishing, not just existence of a primitive.
+\end{lemma}
+\begin{proof}
+In particular, every closed positive-degree form on \(U\) has primitive \(K\eta\). For a closed one-form its primitive is the function \(\int_0^1\eta_{tx}(x)\,dt\). For a closed two-form \(\beta\) with \(\beta_0=0\), F3.1 gives the one-form used in Darboux's proof. The segment FTC bounds \(\|\beta_{tx}\|\leq Ct|x|\) near zero, whence \(|(K\beta)_x(v)|\leq C|x|^2|v|/3\). This proves the stated quadratic vanishing, not just existence of a primitive.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}phase-\allowbreak{}space/\allowbreak{}differential-\allowbreak{}forms-\allowbreak{}and-\allowbreak{}flow-\allowbreak{}pullbacks.\allowbreak{}md:\allowbreak{}100-\allowbreak{}100}
+\unituses{\ref{ma:differential-forms-and-flow-pullbacks-12-the-radial-integral-satisfies-the-full-chain-homotopy-identity-in-every-form-degree}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:oriented-riemann-integral}}\end{unitnotes}
+\begin{standing}All manifolds are smooth, Hausdorff and second countable. Every flow assertion uses its actual open local domain; no completeness or global quotient is assumed. Coordinate vector spaces are finite dimensional. The coordinate domain is star-shaped about zero.\end{standing}
+\begin{unit}[Radial homotopy supplies primitives and the exact quadratic vanishing needed in Darboux]\label{ma:differential-forms-and-flow-pullbacks-4-radial-homotopy-supplies-primitives-and-the-exact-quadratic-vanishing-needed-in-darboux}
+Let \(U\subset\mathbb R^d\) be star-shaped about zero. For \(k\geq1\) and a smooth \(k\)-form \(\eta\), define
+
+\begin{equation*}
+(K\eta)_x(v_1,\ldots,v_{k-1})
+=\int_0^1t^{k-1}\eta_{tx}(x,v_1,\ldots,v_{k-1})\,dt.
+\tag{F3.1}
+\end{equation*}
+
+Set \(K=0\) on zero-forms. The integrand is smooth through \(t=0\); every compact local set of \(x\)'s and its radial segments lie in a compact subset of \(U\). The proved compact parameter integral rule makes \(K\eta\) smooth and permits exterior differentiation under the integral.
+
+Write \(h_t(x)=tx\), \(E_x=x\). For \(t>0\), \(h_t\) is the flow of \(E\) with time \(\log t\). By F1--F2,
+\(\partial_t h_t^*\eta=t^{-1}h_t^*(d\iota_E\eta+\iota_Ed\eta)\).
+The first integrand \(t^{-1}h_t^*\iota_E\eta\), evaluated on \(k-1\) vectors, equals exactly the integrand in F3.1; the corresponding expression for \(d\eta\) is its degree \(k+1\) version. Integrate from \(\epsilon\) to 1, use F0 to commute pullback and \(d\), and let \(\epsilon\downarrow0\). The smooth integrands give uniform convergence with each local derivative; for \(k>0\), \(h_\epsilon^*\eta=\epsilon^k\eta_{\epsilon x}\) tends to zero. For a function it tends to its value at zero. Thus
+
+\begin{equation*}
+dK\eta+Kd\eta=\eta-h_0^*\eta.
+\tag{F3.2}
+\end{equation*}
+
+In particular, every closed positive-degree form on \(U\) has primitive \(K\eta\). For a closed one-form its primitive is the function \(\int_0^1\eta_{tx}(x)\,dt\). For a closed two-form \(\beta\) with \(\beta_0=0\), F3.1 gives the one-form used in Darboux's proof. The segment FTC bounds \(\|\beta_{tx}\|\leq Ct|x|\) near zero, whence \(|(K\beta)_x(v)|\leq C|x|^2|v|/3\). This proves the stated quadratic vanishing, not just existence of a primitive.
+\end{unit}
+\begin{proof}
+Let \(U\subset\mathbb R^d\) be star-shaped about zero. For \(k\geq1\) and a smooth \(k\)-form \(\eta\), define
+
+\begin{equation*}
+(K\eta)_x(v_1,\ldots,v_{k-1})
+=\int_0^1t^{k-1}\eta_{tx}(x,v_1,\ldots,v_{k-1})\,dt.
+\tag{F3.1}
+\end{equation*}
+
+Set \(K=0\) on zero-forms. The integrand is smooth through \(t=0\); every compact local set of \(x\)'s and its radial segments lie in a compact subset of \(U\). The proved compact parameter integral rule makes \(K\eta\) smooth and permits exterior differentiation under the integral.
+
+Write \(h_t(x)=tx\), \(E_x=x\). For \(t>0\), \(h_t\) is the flow of \(E\) with time \(\log t\). By F1--F2,
+\(\partial_t h_t^*\eta=t^{-1}h_t^*(d\iota_E\eta+\iota_Ed\eta)\).
+The first integrand \(t^{-1}h_t^*\iota_E\eta\), evaluated on \(k-1\) vectors, equals exactly the integrand in F3.1; the corresponding expression for \(d\eta\) is its degree \(k+1\) version. Integrate from \(\epsilon\) to 1, use F0 to commute pullback and \(d\), and let \(\epsilon\downarrow0\). The smooth integrands give uniform convergence with each local derivative; for \(k>0\), \(h_\epsilon^*\eta=\epsilon^k\eta_{\epsilon x}\) tends to zero. For a function it tends to its value at zero. Thus
+
+\begin{equation*}
+dK\eta+Kd\eta=\eta-h_0^*\eta.
+\tag{F3.2}
+\end{equation*}
+
+In particular, every closed positive-degree form on \(U\) has primitive \(K\eta\). For a closed one-form its primitive is the function \(\int_0^1\eta_{tx}(x)\,dt\). For a closed two-form \(\beta\) with \(\beta_0=0\), F3.1 gives the one-form used in Darboux's proof. The segment FTC bounds \(\|\beta_{tx}\|\leq Ct|x|\) near zero, whence \(|(K\beta)_x(v)|\leq C|x|^2|v|/3\). This proves the stated quadratic vanishing, not just existence of a primitive.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}phase-\allowbreak{}space/\allowbreak{}differential-\allowbreak{}forms-\allowbreak{}and-\allowbreak{}flow-\allowbreak{}pullbacks.\allowbreak{}md:\allowbreak{}81-\allowbreak{}100}
+\unituses{\ref{ma:differential-forms-and-flow-pullbacks-12-the-radial-integral-satisfies-the-full-chain-homotopy-identity-in-every-form-degree}, \ref{ma:differential-forms-and-flow-pullbacks-13-every-closed-positive-degree-form-on-a-star-shaped-chart-has-the-explicit-radial-primitive}, \ref{ma:differential-forms-and-flow-pullbacks-14-a-closed-two-form-vanishing-at-the-center-has-a-radial-primitive-with-a-quadratic-bound}}\end{unitnotes}
+
 \section{Local reflected wave parametrices}
 \begin{standing}n>=1; a smooth boundary collar and a compact set of base points p. P=-\allowbreak{}partial\_\allowbreak{}j(g\textasciicircum{}\{jk\}partial\_\allowbreak{}k) I\_r+b\textasciicircum{}j partial\_j+c has real symmetric positive definite scalar principal metric and smooth complex matrix lower terms acting on the left, with rank r>=0, including the zero bundle. g\_jk is the inverse metric, rho=(det g\textasciicircum{}\{jk\})\textasciicircum{}(-1/2), and kernels act on rho(y)dy, so the source is rho(y)\textasciicircum{}(-1)delta\_y I\_r. The wave operator is partial\_t\textasciicircum{}2+P. In inward normal collar coordinates the source is (p,epsilon), scaled coordinates have source e=(0,...,0,1), and time and space are scaled by epsilon. Assertions concern a uniform local transverse single-reflection region with scaled path lengths and times below4, not glancing, multiple reflections or a global exact inverse. Smooth uniform parameter bounds are on compact subsets of these domains.\end{standing}
 \begin{lemma}[Coordinate densities fix the wave source normalization]\label{ma:reflected-component-31}

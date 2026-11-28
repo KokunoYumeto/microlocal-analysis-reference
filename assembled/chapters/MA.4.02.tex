@@ -1,0 +1,332 @@
+% MA MA.4.02: Operator strength, comparison of operators, local solvability. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Operator strength, comparison of operators, local solvability}
+\chaptermark{Operator strength}
+\label{ma:MA.4.02}
+\begin{chapterintro}
+Operator strength and comparison measure how one constant-coefficient operator controls another. The planned chapter relates these estimates to local solvability and the spaces in which solutions are constructed.
+\end{chapterintro}
+
+\section{Hypoelliptic quotient criteria}
+\begin{standing}Complex coefficients and pairings are allowed. D=-i partial, forward Fourier phase exp(-ix dot xi), and inverse factor (2pi)\textasciicircum{}(-n). All derivative sums are finite. For a nonzero polynomial S\_P is the Euclidean norm of its full derivative vector; it is positive because a highest-order derivative is a nonzero constant. P is hypoelliptic except in the converse, which assumes eventual real nonvanishing and the asserted domination/\allowbreak{}quotient equivalence for every polynomial Q. Weakness compares unit derivative norms globally. Domination enlarges the rescaled denominator uniformly over all centers. Quotient bounds and limits are outside a real ball. Nonzero constant P is included separately. \end{standing}
+\begin{theorem}[For a hypoelliptic denominator weakness and domination are exactly boundedness and vanishing of the symbol quotient]\label{ma:for-a-hypoelliptic-denominator-weakness-and-domination-are-exactly-boundedness-and-vanishing-of-the-symbol-quotient-an01}
+If \(P(D)\) is hypoelliptic, then for every polynomial \(Q\),
+\begin{equation*}
+\begin{aligned}
+Q\prec P&\Longleftrightarrow Q/P=O(1),\\
+Q\ll P&\Longleftrightarrow Q/P\to0.
+\end{aligned}
+\tag{31}
+\end{equation*}
+The quotients are taken outside a ball, where \(P\ne0\), and both conditions on the right concern the limit \(|\xi|\to\infty\). Conversely, if the second equivalence holds for every polynomial \(Q\), with eventual nonvanishing of \(P\), then \(P(D)\) is hypoelliptic.
+\end{theorem}
+\begin{proof}
+First let \(P\) have positive degree. Hypoellipticity gives \(S_P(\xi)/|P(\xi)|\to1\). Ordinary weakness is equivalent to \(|Q|\leq CS_P\), so it implies the bounded quotient. Conversely a bounded quotient gives that bound outside a ball. On the ball it also holds after increasing \(C\), since \(S_P\) is positive and \(Q\) is bounded. This proves the first equivalence.
+
+Domination has the following characterization from Proposition 3.1 of the rescaled-symbols lesson:
+\begin{equation*}
+Q\ll P
+\Longleftrightarrow
+\lim_{t\to\infty}\sup_{\xi\in\mathbb R^n}
+\frac{|Q(\xi)|}{S_P(\xi,t)}=0.
+\tag{32}
+\end{equation*}
+If \(Q\ll P\), choose a fixed \(t\geq1\) making the supremum smaller than a prescribed \(\varepsilon>0\). At this fixed scale the derivative ratios of \(P\) imply
+\[
+\frac{S_P(\xi,t)}{|P(\xi)|}\longrightarrow1.
+\]
+Thus \(\limsup_{|\xi|\to\infty}|Q/P|\leq\varepsilon\). Let \(\varepsilon\) decrease to zero.
+
+Conversely suppose \(Q/P\to0\). Given \(\varepsilon>0\), choose \(R\) so that \(|Q|\leq\varepsilon|P|\) when \(|\xi|>R\). On that set \(|Q|/S_P(\xi,t)\leq\varepsilon\) for all \(t\geq1\). On \(|\xi|\leq R\), \(Q\) is bounded and a nonzero top derivative gives \(S_P(\xi,t)\geq c t^m\). The quotient tends uniformly to zero on this ball. This proves (32).
+
+For a nonzero constant \(P\), a polynomial \(Q\) is weaker exactly when it is constant, equivalently when \(Q/P\) is bounded at infinity. It is dominated exactly when it is zero, equivalently when \(Q/P\to0\).
+
+Finally every positive-order derivative \(\partial^\alpha P\) is dominated by \(P\), as already proved in the rescaled-symbols lesson. If the asserted equivalence with quotient decay holds for every \(Q\), each derivative ratio tends to zero. Together with eventual nonvanishing, this is the hypoellipticity criterion. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}weighted-\allowbreak{}interior-\allowbreak{}estimates-\allowbreak{}and-\allowbreak{}strength.\allowbreak{}md:\allowbreak{}325-\allowbreak{}333}
+\unituses{\ref{ma:complex-zero-escape-real-zero-distance-divergence-and-every-derivative-ratio-criterion-are-equivalent-with-a-quantitative-positive-power-rate-an01}, \ref{ma:all-algebraic-hypoellipticity-conditions-are-equivalent-to-local-wavefront-equality-singular-support-equality-smooth-homogeneous-solutions-and-a-point-singular-fundamental-solution-an01}, \ref{ma:polynomial-weakness-is-equivalent-to-a-pointwise-bound-by-the-full-derivative-norm-and-gives-a-finite-dimensional-space-of-weaker-symbols-an01}, \ref{ma:domination-has-a-scalar-supremum-criterion-forces-strict-degree-drop-and-holds-for-every-derivative-of-a-weaker-symbol-an01}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+
+\section{Limiting symbol carriers}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{lemma}[The limiting active-space carrier is closed conic and its base projection is closed]\label{ma:the-limiting-active-space-carrier-is-closed-conic-and-its-base-projection-is-closed-an01}
+For a nonzero polynomial \(P\), let \(S_P\), \(\mathcal L_\theta(P)\), \(N_Q\), and \(V_Q=N_Q^\perp\) have the meanings of the preceding lesson. Let \(\mathcal Z_P\) consist of all pairs \((x,\theta)\), \(\theta\ne0\), for which some \(Q\in\mathcal L_\theta(P)\) satisfies \(x\in V_Q\). Define
+\begin{equation*}
+\mathcal F_P=\overline{\mathcal Z_P}.
+\tag{1}
+\end{equation*}
+where closure is in \(\mathbb R^n\times(\mathbb R^n\setminus\{0\})\).
+
+This is a closed conic set. Its projection \(\mathcal F_{P,1}\) onto \(x\)-space is closed: normalize the covectors to length one and use their compactness when a sequence of base points converges. The inactive-direction theorem gives
+\end{lemma}
+\begin{proof}
+This is a closed conic set. Its projection \(\mathcal F_{P,1}\) onto \(x\)-space is closed: normalize the covectors to length one and use their compactness when a sequence of base points converges. The inactive-direction theorem gives
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}11-\allowbreak{}18}
+\unituses{\ref{ma:every-directional-normalized-localization-set-and-the-joint-direction-polynomial-graph-are-nonempty-compact-and-all-localizations-arise-in-some-direction-an01}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{lemma}[Every limiting active-space carrier pair has orthogonal base vector and covector]\label{ma:every-limiting-active-space-carrier-pair-has-orthogonal-base-vector-and-covector-an01}
+This is a closed conic set. Its projection \(\mathcal F_{P,1}\) onto \(x\)-space is closed: normalize the covectors to length one and use their compactness when a sequence of base points converges. The inactive-direction theorem gives
+\begin{equation*}
+x\cdot\theta=0\quad\text{on }\mathcal F_P.
+\tag{2}
+\end{equation*}
+The same equation holds on the closure by continuity.
+\end{lemma}
+\begin{proof}
+This is a closed conic set. Its projection \(\mathcal F_{P,1}\) onto \(x\)-space is closed: normalize the covectors to length one and use their compactness when a sequence of base points converges. The inactive-direction theorem gives
+\begin{equation*}
+x\cdot\theta=0\quad\text{on }\mathcal F_P.
+\tag{2}
+\end{equation*}
+The same equation holds on the closure by continuity.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}18-\allowbreak{}23}
+\unituses{\texttt{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}symbols-\allowbreak{}at-\allowbreak{}infinity\#\allowbreak{}6}, \ref{ma:inactive-real-directions-are-exactly-polynomial-translation-invariant-directions-and-active-directions-span-the-real-and-imaginary-gradient-coefficients-an01}}\end{unitnotes}
+
+\section{Operator domination}
+\begin{standing}Complex coefficients and pairings are allowed. D=-i partial, forward Fourier phase exp(-ix dot xi), and inverse factor (2pi)\textasciicircum{}(-n). All derivative sums are finite. For a nonzero polynomial S\_P is the Euclidean norm of its full derivative vector; it is positive because a highest-order derivative is a nonzero constant. The center xi is real, t>0, and S\_P(xi,t) squared is the sum t\textasciicircum{}(2|alpha|)|partial\textasciicircum{}alpha P(xi)| squared. Weakness Q prec P means S\_Q(xi,1)<=C S\_P(xi,1) at every real center. Domination Q ll P means sup\_xi S\_\allowbreak{}Q(xi,1)/\allowbreak{}S\_\allowbreak{}P(xi,t) tends to zero as t tends to infinity. The denominator P is nonzero; the numerator may be zero. Degree bounds fix the constants and factorial comparison between ordinary coefficients and derivative coordinates. \end{standing}
+\begin{proposition}[Domination has a scalar supremum criterion forces strict degree drop and holds for every derivative of a weaker symbol]\label{ma:domination-has-a-scalar-supremum-criterion-forces-strict-degree-drop-and-holds-for-every-derivative-of-a-weaker-symbol-an01}
+The relation \(Q\ll P\) is equivalent to
+\begin{equation*}
+\inf_{t\geq1}\sup_\xi\frac{|Q(\xi)|}{S_P(\xi,t)}=0.
+\tag{9}
+\end{equation*}
+If \(R\prec P\) and \(\alpha\ne0\), then \(\partial^\alpha R\ll P\). A dominated polynomial has degree strictly less than that of \(P\), unless it is zero.
+\end{proposition}
+\begin{proof}
+Equation (8) implies (9). Conversely, denote the supremum in (9) at \(t\) by \(a_t\). Finite-dimensional norm equivalence and (3) give
+\[
+\begin{aligned}
+S_Q(\xi,1)
+&\leq C\sup_{|h|\leq1}|Q(\xi+h)|\\
+&\leq Ca_t\sup_{|h|\leq1}S_P(\xi+h,t)
+\leq Ca_t(1+C'/t)^mS_P(\xi,t).
+\end{aligned}
+\]
+The values \(a_t\) decrease as \(t\) increases. Thus an infimum of zero gives (8).
+
+For \(t\geq1\), a direct comparison of the derivative sums gives
+\[
+S_{\partial^\alpha R}(\xi,1)
+\leq t^{-|\alpha|}S_R(\xi,t).
+\]
+Proposition 1.2 then proves domination. Finally a dominated polynomial is weaker, so its degree \(d\) is at most \(m=\deg P\). If \(d=m\), choose a real \(a\) with \(Q_m(a)\ne0\). For fixed \(t\), as \(s\to\infty\), the ratio \(|Q(sa)|/S_P(sa,t)\) tends to a positive number if \(P_m(a)\ne0\), and tends to infinity if \(P_m(a)=0\). The positive limit in the first case is independent of \(t\), since only the undifferentiated top-order term contributes at order \(s^m\). Both possibilities contradict (9). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}rescaled-\allowbreak{}symbols-\allowbreak{}and-\allowbreak{}stable-\allowbreak{}strength.\allowbreak{}md:\allowbreak{}89-\allowbreak{}94}
+\unituses{\ref{ma:rescaled-polynomial-derivative-norms-are-uniformly-equivalent-to-real-window-suprema-and-obey-exact-shift-and-scale-estimates-an01}, \ref{ma:weakness-of-polynomial-symbols-is-equivalent-to-the-same-comparison-at-every-real-center-and-every-scale-at-least-one-an01}, \ref{ma:polynomial-weakness-is-equivalent-to-a-pointwise-bound-by-the-full-derivative-norm-and-gives-a-finite-dimensional-space-of-weaker-symbols-an01}, \ref{ma:homogeneous-polynomial-real-nonzero-direction}}\end{unitnotes}
+\begin{standing}D=-i partial, Fourier phase is exp(-ix dot xi), and distribution pairings are complex-linear. Polynomial coefficients may be complex; P is nonzero. The coordinate split has 0<=j<n, so the double-prime block has positive dimension; j=0 means a scalar test on the zero-dimensional prime block. The prime test is fixed and compactly supported. Its output domain is X\_psi=\{x:x-(supp psi times \{0\}) is contained in X\}, which can extend beyond X; for psi=0 it is all of R\textasciicircum{}n. The weights are positive and moderate, and 1<=p<=infinity. S\_P and J\_P are the Euclidean norms of all and positive-order polynomial derivatives, respectively; nonzero constants have d\_P=infinity, S\_P=|P| and J\_P=0. Bounded-prime strip limits are uniform over every fixed bounded prime set. Quotients by P or P\_0 require the stated eventual nonvanishing; the exponents and constants may change between equivalent conditions. \end{standing}
+\begin{lemma}[Weak comparison and polynomial differentiation preserve domination by the same expanding symbol denominator]\label{ma:weak-comparison-and-polynomial-differentiation-preserve-domination-by-the-same-expanding-symbol-denominator-an01}
+Every derivative of \(P_\gamma\) is weaker than \(P_\gamma\). A polynomial weaker than a dominated polynomial is also dominated: its unit derivative norm is bounded by that polynomial's unit norm, so divide by the same expanding denominator in the definition of domination. Thus all derivatives of \(P_\gamma\) are dominated by \(P_0\), and the same quotient criterion gives
+\begin{equation*}
+\begin{gathered}
+\frac{\partial_{\xi''}^\beta P_\gamma}{P_0}
+\longrightarrow0\\
+(\gamma\ne0,\ \beta\text{ arbitrary}).
+\end{gathered}
+\tag{19}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Every derivative of \(P_\gamma\) is weaker than \(P_\gamma\). A polynomial weaker than a dominated polynomial is also dominated: its unit derivative norm is bounded by that polynomial's unit norm, so divide by the same expanding denominator in the definition of domination. Thus all derivatives of \(P_\gamma\) are dominated by \(P_0\), and the same quotient criterion gives
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}partial-\allowbreak{}smoothing-\allowbreak{}and-\allowbreak{}polynomial-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}188-\allowbreak{}195}
+\unituses{\ref{ma:domination-has-a-scalar-supremum-criterion-forces-strict-degree-drop-and-holds-for-every-derivative-of-a-weaker-symbol-an01}}\end{unitnotes}
+
+\section{Operator strength}
+\begin{standing}Complex coefficients and pairings are allowed. D=-i partial, forward Fourier phase exp(-ix dot xi), and inverse factor (2pi)\textasciicircum{}(-n). All derivative sums are finite. For a nonzero polynomial S\_P is the Euclidean norm of its full derivative vector; it is positive because a highest-order derivative is a nonzero constant. Weakness Q prec P is the global comparison of full derivative norms S\_Q<=C S\_P on real space. P is nonzero; Q may be zero. Degree refers to the total degree. The coefficient vector space is over C and real-ray testing remains valid for complex polynomials. \end{standing}
+\begin{lemma}[Polynomial weakness is equivalent to a pointwise bound by the full derivative norm and gives a finite-dimensional space of weaker symbols]\label{ma:polynomial-weakness-is-equivalent-to-a-pointwise-bound-by-the-full-derivative-norm-and-gives-a-finite-dimensional-space-of-weaker-symbols-an01}
+A polynomial \(Q\) is weaker than \(P\) if and only if
+\begin{equation*}
+|Q(\xi)|\leq C S_P(\xi)\qquad(\xi\in\mathbb R^n).
+\tag{2}
+\end{equation*}
+Every polynomial weaker than a polynomial of degree \(m\) has degree at most \(m\). The set of weaker polynomials is a finite-dimensional complex vector space.
+\end{lemma}
+\begin{proof}
+The zero polynomial satisfies both conditions. For a nonzero polynomial, equation (1) immediately implies (2). Conversely, let \(d=\deg Q\). On the finite-dimensional space of polynomials of degree at most \(d\), the supremum over the real unit ball is a norm: if the supremum is zero, the polynomial vanishes on an open set and all its coefficients vanish. Equivalence of finite-dimensional norms gives
+\[
+\left(\sum_\alpha|\partial^\alpha q(0)|^2\right)^{1/2}
+\leq C_d\sup_{|h|\leq1}|q(h)|.
+\]
+Apply this to \(q(h)=Q(\xi+h)\). Using (2) and the moderate shift estimate for \(S_P\),
+\[
+S_Q(\xi)\leq C_d\sup_{|h|\leq1}|Q(\xi+h)|
+\leq C'\sup_{|h|\leq1}S_P(\xi+h)
+\leq C''S_P(\xi).
+\]
+This proves (1).
+
+The polynomial derivative norm satisfies \(S_P(\xi)\leq C_P(1+|\xi|)^m\). If \(Q\) had degree \(d>m\), choose a real vector \(a\) on which its highest homogeneous part is nonzero. Then \(|Q(ta)|\) grows like \(|t|^d\), contradicting (2). Thus every weaker polynomial belongs to the finite-dimensional space of degree at most \(m\). That set is closed under addition and scalar multiplication by the triangle inequality for its derivative vector, so it is a vector subspace. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}operator-\allowbreak{}strength-\allowbreak{}and-\allowbreak{}local-\allowbreak{}inverses.\allowbreak{}md:\allowbreak{}24-\allowbreak{}29}
+\unituses{\ref{ma:finite-dimensional-norm-comparison}, \ref{ma:the-full-derivative-norm-of-every-nonzero-bounded-degree-polynomial-is-a-uniformly-moderate-weight-an01}, \ref{ma:homogeneous-polynomial-real-nonzero-direction}}\end{unitnotes}
+\begin{standing}Complex coefficients and pairings are allowed. D=-i partial, forward Fourier phase exp(-ix dot xi), and inverse factor (2pi)\textasciicircum{}(-n). All derivative sums are finite. For a nonzero polynomial S\_P is the Euclidean norm of its full derivative vector; it is positive because a highest-order derivative is a nonzero constant. The center xi is real, t>0, and S\_P(xi,t) squared is the sum t\textasciicircum{}(2|alpha|)|partial\textasciicircum{}alpha P(xi)| squared. Weakness Q prec P means S\_Q(xi,1)<=C S\_P(xi,1) at every real center. Domination Q ll P means sup\_xi S\_\allowbreak{}Q(xi,1)/\allowbreak{}S\_\allowbreak{}P(xi,t) tends to zero as t tends to infinity. The denominator P is nonzero; the numerator may be zero. Degree bounds fix the constants and factorial comparison between ordinary coefficients and derivative coordinates. \end{standing}
+\begin{proposition}[Weakness of polynomial symbols is equivalent to the same comparison at every real center and every scale at least one]\label{ma:weakness-of-polynomial-symbols-is-equivalent-to-the-same-comparison-at-every-real-center-and-every-scale-at-least-one-an01}
+The comparison \(Q\prec P\) is equivalent to a uniform estimate
+\begin{equation*}
+S_Q(\xi,t)\leq C S_P(\xi,t)
+\qquad(\xi\in\mathbb R^n,\ t\geq1).
+\tag{5}
+\end{equation*}
+\end{proposition}
+\begin{proof}
+Set \(t=1\) for one implication. For the other, \(|Q(\eta)|\leq C S_P(\eta,1)\). Using (2) twice,
+\[
+\begin{aligned}
+S_Q(\xi,t)
+&\leq C_1\sup_{|h|\leq t}|Q(\xi+h)|\\
+&\leq C_2\sup_{|h|\leq t}S_P(\xi+h,1)\\
+&\leq C_3\sup_{|l|\leq t+1}|P(\xi+l)|\\
+&\leq C_4S_P(\xi,t+1)
+\leq C_4 2^m S_P(\xi,t).
+\end{aligned}
+\]
+The constants are independent of \(\xi,t\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}rescaled-\allowbreak{}symbols-\allowbreak{}and-\allowbreak{}stable-\allowbreak{}strength.\allowbreak{}md:\allowbreak{}37-\allowbreak{}41}
+\unituses{\ref{ma:rescaled-polynomial-derivative-norms-are-uniformly-equivalent-to-real-window-suprema-and-obey-exact-shift-and-scale-estimates-an01}}\end{unitnotes}
+
+\section{Polynomial localization examples}
+\begin{standing}P is a fixed nonzero complex polynomial of degree at most m. S\_P is the full derivative jet norm and T\_P is the normalized translate. Coefficient norms are finite-dimensional real norms on real and imaginary parts. Directions are nonzero and normalized to the real unit sphere. \end{standing}
+\begin{exercise}[An elliptic polynomial has one constant normalized localization in each direction with the exact complex principal phase]\label{ma:an-elliptic-polynomial-has-one-constant-normalized-localization-in-each-direction-with-the-exact-complex-principal-phase-an01}
+Compute \(\mathcal L_\theta(P)\) for \(P(\xi)=1+|\xi|^2\). More generally suppose the principal part \(P_m\) never vanishes at a nonzero real point. Find the directional localization.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} In the first case \(P(\eta+\xi)=|\eta|^2+2\eta\cdot\xi+|\xi|^2+1\), and \(S_P(\eta)/|\eta|^2\to1\), uniformly in the direction. Thus every normalized limit is the constant \(1\).
+
+For the general elliptic polynomial, compactness of the real unit sphere gives \(|P_m(\omega)|\geq c>0\). As \(\eta=r\omega\), the undifferentiated polynomial is \(r^mP_m(\omega)+O(r^{m-1})\), while all its nonzero derivatives are \(O(r^{m-1})\), uniformly in \(\omega\). Therefore \(S_P(r\omega)=r^m|P_m(\omega)|(1+O(r^{-1}))\). All nonconstant coefficients vanish after normalization, leaving the constant \(P_m(\theta)/|P_m(\theta)|\). This formula includes its complex phase and is unchanged by replacing \(\theta\) with a positive scalar multiple.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}symbols-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}259-\allowbreak{}259}
+\unituses{\ref{ma:every-directional-normalized-localization-set-and-the-joint-direction-polynomial-graph-are-nonempty-compact-and-all-localizations-arise-in-some-direction-an01}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}P is a fixed nonzero complex polynomial of degree at most m. S\_P is the full derivative jet norm and T\_P is the normalized translate. Coefficient norms are finite-dimensional real norms on real and imaginary parts. Directions are nonzero and normalized to the real unit sphere. \end{standing}
+\begin{exercise}[The product polynomial has a continuum of affine localizations and two constant limits along an axis]\label{ma:the-product-polynomial-has-a-continuum-of-affine-localizations-and-two-constant-limits-along-an-axis-an01}
+For \(P(\xi_1,\xi_2)=\xi_1\xi_2\), show that
+\begin{equation*}
+\begin{aligned}
+\mathcal L_{e_2}(P)
+&=\left\{\frac{a+\xi_1}{\sqrt{1+a^2}}:a\in\mathbb R\right\}\\
+&\quad\cup\{-1,1\}.
+\end{aligned}
+\tag{22}
+\end{equation*}
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} At a center \((u,v)\),
+\[
+S_P(u,v)^2=(1+u^2)(1+v^2).
+\]
+In direction \(e_2\), \(v\to+\infty\) and \(u/v\to0\). If \(u\to a\) along a subsequence, the constant coefficient tends to \(a/\sqrt{1+a^2}\), the \(\xi_1\) coefficient to \(1/\sqrt{1+a^2}\), and the other coefficients to zero. If \(|u|\to\infty\), take a subsequence with fixed sign. The constant coefficient tends to that sign and every other coefficient to zero. Any sequence has a subsequence of one of these two types, which exhausts its possible polynomial limits. Paths \((a,t)\), \((t,t^2)\), and \((-t,t^2)\) attain all the stated values. Each limit is independent of \(\xi_2\), as Theorem 5.1 requires.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}symbols-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}265-\allowbreak{}273}
+\unituses{\ref{ma:every-directional-normalized-localization-set-and-the-joint-direction-polynomial-graph-are-nonempty-compact-and-all-localizations-arise-in-some-direction-an01}}\end{unitnotes}
+\begin{standing}P is a nonzero complex polynomial on R\textasciicircum{}n with n>=1 and fixed finite degree. D=-i partial and the Fourier kernel is exp(-ix dot xi). Regular means local B\_infinity,S\_P membership, not global temperateness. Normalized localizations have unit jet norm. The carrier F\_P is the closure in the punctured cotangent space of the union of V\_Q times its associated nonzero direction. Closure of cones and strict cone inclusion refer to unit-sphere sections. The upper theorem concerns the fixed polynomial-\allowbreak{}averaging inverse; the lower theorem concerns every regular inverse. \end{standing}
+\begin{lemma}[The derivative symbol has a full horizontal-line carrier over vertical covectors and all covectors at the origin]\label{ma:the-derivative-symbol-has-a-full-horizontal-line-carrier-over-vertical-covectors-and-all-covectors-at-the-origin-an01}
+For the same symbol, the upper bound can be strictly larger than the wavefront of a regular inverse. Write \(e_1=(1,0)\), \(e_2=(0,1)\), and \(\mathbb R^*=\mathbb R\setminus\{0\}\). The precise sets are
+\begin{equation*}
+\begin{aligned}
+ \mathcal F_P
+  &=(\{0\}\times(\mathbb R^2\setminus\{0\}))
+       \cup((\mathbb R e_1)\times(\mathbb R^*e_2)),\\
+ \operatorname{WF}(E)
+  &=(\{0\}\times(\mathbb R^2\setminus\{0\}))
+       \cup(\{se_1:s>0\}\times(\mathbb R^*e_2)).
+\end{aligned}
+\tag{W1}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Here \(E\) is exactly (32). To compute the first set, a normalized localization in a direction with nonzero first component is a nonzero constant. In either vertical direction, the nonconstant limits are
+\[
+ \frac{a+\xi_1}{\sqrt{1+a^2}},\qquad a\in\mathbb R;
+\]
+the constant limits \(1\) and \(-1\) also occur. Indeed, at a center \((u,v)\) the derivative norm is \(\sqrt{1+u^2}\). If \(u\) has a finite subsequential limit, divide \(u+\xi_1\) by that norm; if \(|u|\) tends to infinity, only its sign remains. The active spaces are therefore the horizontal line and the zero space, giving the first equality in (W1).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wavefronts-\allowbreak{}of-\allowbreak{}regular-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}356-\allowbreak{}361}
+\unituses{\ref{ma:inactive-real-directions-are-exactly-polynomial-translation-invariant-directions-and-active-directions-span-the-real-and-imaginary-gradient-coefficients-an01}}\end{unitnotes}
+
+\section{Polynomial localizations}
+\begin{standing}P is a fixed nonzero complex polynomial of degree at most m. S\_P is the full derivative jet norm and T\_P is the normalized translate. Coefficient norms are finite-dimensional real norms on real and imaginary parts. Directions are nonzero and normalized to the real unit sphere. \end{standing}
+\begin{lemma}[Every directional normalized localization set and the joint direction-polynomial graph are nonempty compact and all localizations arise in some direction]\label{ma:every-directional-normalized-localization-set-and-the-joint-direction-polynomial-graph-are-nonempty-compact-and-all-localizations-arise-in-some-direction-an01}
+A \textbf{normalized localization} of \(P\) is a coefficient limit of \(T_P(\eta_j)\) along a sequence \(|\eta_j|\to\infty\). Denote the set of these limits by \(\mathcal L(P)\). For \(\theta\ne0\), let \(\mathcal L_\theta(P)\) consist of the limits for which
+\begin{equation*}
+\frac{\eta_j}{|\eta_j|}\longrightarrow\frac{\theta}{|\theta|}.
+\tag{2}
+\end{equation*}
+We also call any nonzero scalar multiple of a normalized localization a localization; statements involving a numerical normalization will always use the normalized set.
+
+Every \(\mathcal L_\theta(P)\) is a nonempty compact subset of the unit coefficient sphere. Indeed \(T_P(\eta)\) has norm one. A sequence \(\eta=r\theta\) has a coefficient-convergent subsequence. Closedness follows by a diagonal choice: if \(Q_j\in\mathcal L_\theta(P)\) tends to \(Q\), choose a center of length greater than \(j\) whose direction and normalized polynomial are within \(1/j\) of \(\theta/|\theta|\) and \(Q_j\). The resulting sequence tends to \(Q\). The same argument gives compactness of the joint graph
+\begin{equation*}
+\mathcal G_P=\{(\omega,Q):
+|\omega|=1,\ Q\in\mathcal L_\omega(P)\}.
+\tag{3}
+\end{equation*}
+It also proves that \(\mathcal L(P)\) is the union of the directional sets: extract a convergent subsequence of directions from any sequence defining a localization.
+\end{lemma}
+\begin{proof}
+Every \(\mathcal L_\theta(P)\) is a nonempty compact subset of the unit coefficient sphere. Indeed \(T_P(\eta)\) has norm one. A sequence \(\eta=r\theta\) has a coefficient-convergent subsequence. Closedness follows by a diagonal choice: if \(Q_j\in\mathcal L_\theta(P)\) tends to \(Q\), choose a center of length greater than \(j\) whose direction and normalized polynomial are within \(1/j\) of \(\theta/|\theta|\) and \(Q_j\). The resulting sequence tends to \(Q\). The same argument gives compactness of the joint graph
+\begin{equation*}
+\mathcal G_P=\{(\omega,Q):
+|\omega|=1,\ Q\in\mathcal L_\omega(P)\}.
+\tag{3}
+\end{equation*}
+It also proves that \(\mathcal L(P)\) is the union of the directional sets: extract a convergent subsequence of directions from any sequence defining a localization.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}symbols-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}22-\allowbreak{}35}
+\unituses{\ref{ma:the-full-derivative-norm-of-every-nonzero-bounded-degree-polynomial-is-a-uniformly-moderate-weight-an01}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}P is a fixed nonzero complex polynomial of degree at most m. S\_P is the full derivative jet norm and T\_P is the normalized translate. Coefficient norms are finite-dimensional real norms on real and imaginary parts. Directions are nonzero and normalized to the real unit sphere. \end{standing}
+\begin{theorem}[Normalized translated polynomials approach their joint directional localization graph at a uniform positive power rate]\label{ma:normalized-translated-polynomials-approach-their-joint-directional-localization-graph-at-a-uniform-positive-power-rate-an01}
+The compact graph \(\mathcal G_P\) in (3) is semialgebraic. There are constants \(C,b,R>0\), depending on \(P\), such that
+\begin{equation*}
+\begin{gathered}
+\operatorname{dist}\left(
+\left(\frac{\eta}{|\eta|},T_P(\eta)\right),\mathcal G_P\right)\\
+\leq C|\eta|^{-b},\qquad|\eta|\geq R.
+\end{gathered}
+\tag{17}
+\end{equation*}
+Distance uses the Euclidean norm of the direction and the coefficient norm of the polynomial.
+\end{theorem}
+\begin{proof}
+Membership of \((\omega,Q)\) in \(\mathcal G_P\) is equivalent to \(|\omega|=|Q|_J=1\) and the following condition: for every \(\epsilon>0\) and \(r>0\) there is \(\eta\) with \(|\eta|>r\), such that its normalized direction is within \(\epsilon\) of \(\omega\) and \(T_P(\eta)\) is within \(\epsilon\) of \(Q\). Introduce positive auxiliary variables for \(|\eta|\) and \(S_P(\eta)^{-1}\); squaring the inequalities expresses this using polynomial conditions and quantifiers. Lemma 2.1 proves semialgebraicity.
+
+Define
+\begin{equation*}
+h(r)=\max_{|\eta|=r}
+\operatorname{dist}\left(
+\left(\frac{\eta}{r},T_P(\eta)\right),
+\mathcal G_P\right).
+\tag{18}
+\end{equation*}
+The distance is a minimum over a fixed nonempty compact graph, so it and the attained maximum in (18) are semialgebraic by Lemma 2.1.
+
+We first prove \(h(r)\to0\). Otherwise choose \(r_j\to\infty\) and maximizing centers for which the distance is bounded below by a positive number. After taking a subsequence, their directions and unit-norm polynomials converge to a pair \((\omega,Q)\). By the definition of directional localization this pair belongs to \(\mathcal G_P\), contradicting the distance bound.
+
+Corollary 3.2 now gives \(h(r)\leq Cr^{-b}\), unless it is eventually zero, when any positive exponent works after increasing \(R\). This proves (17). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}symbols-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}193-\allowbreak{}202}
+\unituses{\ref{ma:every-directional-normalized-localization-set-and-the-joint-direction-polynomial-graph-are-nonempty-compact-and-all-localizations-arise-in-some-direction-an01}, \ref{ma:real-semialgebraic-sets-remain-semialgebraic-under-coordinate-projection-and-finite-quantification-an01}, \ref{ma:closures-and-attained-compact-fiber-minima-of-semialgebraic-data-are-semialgebraic-an01}, \ref{ma:nonnegative-semialgebraic-functions-with-zero-lower-limit-have-power-decay-and-positive-ones-have-an-inverse-power-lower-bound-an01}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+
+\section{Rescaled polynomial norms}
+\begin{standing}Complex coefficients and pairings are allowed. D=-i partial, forward Fourier phase exp(-ix dot xi), and inverse factor (2pi)\textasciicircum{}(-n). All derivative sums are finite. For a nonzero polynomial S\_P is the Euclidean norm of its full derivative vector; it is positive because a highest-order derivative is a nonzero constant. The center xi is real, t>0, and S\_P(xi,t) squared is the sum t\textasciicircum{}(2|alpha|)|partial\textasciicircum{}alpha P(xi)| squared. Weakness Q prec P means S\_Q(xi,1)<=C S\_P(xi,1) at every real center. Domination Q ll P means sup\_xi S\_\allowbreak{}Q(xi,1)/\allowbreak{}S\_\allowbreak{}P(xi,t) tends to zero as t tends to infinity. The denominator P is nonzero; the numerator may be zero. Degree bounds fix the constants and factorial comparison between ordinary coefficients and derivative coordinates. \end{standing}
+\begin{lemma}[Rescaled polynomial derivative norms are uniformly equivalent to real-window suprema and obey exact shift and scale estimates]\label{ma:rescaled-polynomial-derivative-norms-are-uniformly-equivalent-to-real-window-suprema-and-obey-exact-shift-and-scale-estimates-an01}
+For polynomials of degree at most \(m\), there are positive constants depending only on \(m,n\) such that
+\begin{equation*}
+c\,S_P(\xi,t)\leq\sup_{|h|\leq t}|P(\xi+h)|
+\leq C\,S_P(\xi,t).
+\tag{2}
+\end{equation*}
+Furthermore,
+\begin{equation*}
+S_P(\xi+h,t)\leq(1+C|h|/t)^m S_P(\xi,t).
+\tag{3}
+\end{equation*}
+For \(a\geq1\),
+\begin{equation*}
+S_P(\xi,t)\leq S_P(\xi,at)\leq a^mS_P(\xi,t).
+\tag{4}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The coefficient norm and the supremum on the real unit ball are norms on the same finite-dimensional polynomial space. Apply their equivalence to \(P(\xi+tz)\) to obtain (2). The derivative-vector shift estimate of the weighted-spaces lesson applies to this polynomial with shift \(h/t\), giving (3). Equation (4) follows term by term from (1). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}rescaled-\allowbreak{}symbols-\allowbreak{}and-\allowbreak{}stable-\allowbreak{}strength.\allowbreak{}md:\allowbreak{}18-\allowbreak{}32}
+\unituses{\ref{ma:finite-dimensional-norm-comparison}, \ref{ma:the-full-derivative-norm-of-every-nonzero-bounded-degree-polynomial-is-a-uniformly-moderate-weight-an01}}\end{unitnotes}

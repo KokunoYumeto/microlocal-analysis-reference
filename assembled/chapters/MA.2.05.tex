@@ -382,6 +382,36 @@ The order-\(r\) derivative differences of two admissible subtractions are polyno
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}estimates-\allowbreak{}and-\allowbreak{}weak-\allowbreak{}gradient-\allowbreak{}embeddings.\allowbreak{}md:\allowbreak{}398-\allowbreak{}408}
 \unituses{\ref{ma:a-global-lp-weak-gradient-determines-an-lq-function-modulo-one-scalar-an01}, \ref{ma:global-and-local-morrey-representatives-include-the-lipschitz-endpoint-an01}, \ref{ma:no-nonzero-polynomial-belongs-to-a-finite-global-lq-space-an01}, \ref{ma:a-polynomial-with-finite-global-sub-lipschitz-holder-seminorm-is-constant-an01}, \ref{ma:local-differentiation-and-multiplication-preserve-support-and-obey-the-full-product-rule-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
 
+\section{Moderate fourier weights}
+\begin{standing}Complex coefficients and pairings are allowed. D=-i partial, forward Fourier phase exp(-ix dot xi), and inverse factor (2pi)\textasciicircum{}(-n). All derivative sums are finite. For a nonzero polynomial S\_P is the Euclidean norm of its full derivative vector; it is positive because a highest-order derivative is a nonzero constant. A moderate weight here satisfies k(xi+h)<= (1+C|h|)\textasciicircum{}N k(xi), with a factor tending to one as h tends to zero; this is stronger than a fixed-prefactor convention. B\_p,k consists of tempered distributions whose Fourier transforms are functions with k times that transform in Lp. Its norm is (2pi)\textasciicircum{}(-n/p) times the Lp norm, with 1/infinity=0; equal Fourier functions are understood almost everywhere. \end{standing}
+\begin{lemma}[Moderate weights have continuous submultiplicative shift envelopes and are closed under the stated positive operations]\label{ma:moderate-weights-have-continuous-submultiplicative-shift-envelopes-and-are-closed-under-the-stated-positive-operations-an01}
+The function \(M_k\) is continuous, submultiplicative, and satisfies
+\[
+1\leq M_k(h)\leq(1+C|h|)^N,
+\qquad M_k(h+l)\leq M_k(h)M_k(l).
+\]
+If \(k_1,k_2\) are moderate, so are their sum, product, pointwise maximum and pointwise minimum. Every real power of a moderate weight is moderate. Reflection \(k^\vee(\xi)=k(-\xi)\) preserves moderation.
+\end{lemma}
+\begin{proof}
+Factor the ratio for a shift \(h+l\) through the point \(\xi+l\) to prove submultiplicativity. If \(M_k(h)<1\), iteration gives \(k(\xi+rh)\leq M_k(h)^r k(\xi)\) for positive integers \(r\), whereas the reverse moderate bound gives \(k(\xi+rh)\geq(1+Cr|h|)^{-N}k(\xi)\). An exponential decay cannot dominate that polynomial lower bound for every \(r\). Thus \(M_k(h)\geq1\). Finally
+\[
+M_k(h+l)\leq M_k(h)(1+C|l|)^N,
+\qquad M_k(h)\leq M_k(h+l)(1+C|l|)^N
+\]
+prove continuity. For a sum, maximum or minimum, apply a common shift bound to the two terms before combining them. For a product multiply their bounds. Reciprocal weights obey the same bound by reversing the shift; positive powers then give all real powers. Reflection simply replaces \(h\) by \(-h\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}weighted-\allowbreak{}fourier-\allowbreak{}spaces.\allowbreak{}md:\allowbreak{}28-\allowbreak{}33}
+\unituses{\ref{ma:uniform-differentiation-exponential-series}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}Complex coefficients and pairings are allowed. D=-i partial, forward Fourier phase exp(-ix dot xi), and inverse factor (2pi)\textasciicircum{}(-n). All derivative sums are finite. For a nonzero polynomial S\_P is the Euclidean norm of its full derivative vector; it is positive because a highest-order derivative is a nonzero constant. A moderate weight here satisfies k(xi+h)<= (1+C|h|)\textasciicircum{}N k(xi), with a factor tending to one as h tends to zero; this is stronger than a fixed-prefactor convention. B\_p,k consists of tempered distributions whose Fourier transforms are functions with k times that transform in Lp. Its norm is (2pi)\textasciicircum{}(-n/p) times the Lp norm, with 1/infinity=0; equal Fourier functions are understood almost everywhere. \end{standing}
+\begin{example}[Bracket powers separated-block products and one-sided bracket powers are moderate weights]\label{ma:bracket-powers-separated-block-products-and-one-sided-bracket-powers-are-moderate-weights-an01}
+The weights \(\langle\xi\rangle^s=(1+|\xi|^2)^{s/2}\), \(s\in\mathbb R\), are moderate because \(\langle\xi+h\rangle\leq(1+|h|)\langle\xi\rangle\). Products of these weights on separate groups of variables are moderate as well. Another example in one variable is \(k(\xi)=(1+\max(\xi,0))^s\), which need not be even.
+\end{example}
+\begin{proof}
+\textbf{Example 1.2.} The weights \(\langle\xi\rangle^s=(1+|\xi|^2)^{s/2}\), \(s\in\mathbb R\), are moderate because \(\langle\xi+h\rangle\leq(1+|h|)\langle\xi\rangle\). Products of these weights on separate groups of variables are moderate as well. Another example in one variable is \(k(\xi)=(1+\max(\xi,0))^s\), which need not be even.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}weighted-\allowbreak{}fourier-\allowbreak{}spaces.\allowbreak{}md:\allowbreak{}42-\allowbreak{}42}
+\unituses{\ref{ma:moderate-weights-have-continuous-submultiplicative-shift-envelopes-and-are-closed-under-the-stated-positive-operations-an01}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+
 \section{Morrey embeddings}
 \begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. The global assertion assumes n<p<=infinity, with gamma=1-n/p and gamma=1 at infinity. The local assertion is on arbitrary open X. Finite-p constants are not claimed to give a bounded global representative.\end{standing}
 \begin{theorem}[Global and local Morrey representatives include the Lipschitz endpoint]\label{ma:global-and-local-morrey-representatives-include-the-lipschitz-endpoint-an01}
@@ -475,6 +505,25 @@ For the stated \(h\), mollify on a slightly larger cube. Lemma 1.1 and different
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}lipschitz-\allowbreak{}graphs-\allowbreak{}and-\allowbreak{}surface-\allowbreak{}measures.\allowbreak{}md:\allowbreak{}106-\allowbreak{}115}
 \unituses{\ref{ma:lipschitz-functions-have-bounded-weak-partials}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:smooth-approximate-identities-lp}, \ref{ma:local-convolution-by-a-compactly-supported-distribution}, \ref{ma:strong-approximation-by-uniformly-integrable-shrinking-kernels}, \ref{ma:norm-and-local-approximation-by-varying-shrinking-kernels}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
 
+\section{Polynomial weights}
+\begin{standing}Complex coefficients and pairings are allowed. D=-i partial, forward Fourier phase exp(-ix dot xi), and inverse factor (2pi)\textasciicircum{}(-n). All derivative sums are finite. For a nonzero polynomial S\_P is the Euclidean norm of its full derivative vector; it is positive because a highest-order derivative is a nonzero constant. A moderate weight here satisfies k(xi+h)<= (1+C|h|)\textasciicircum{}N k(xi), with a factor tending to one as h tends to zero; this is stronger than a fixed-prefactor convention. B\_p,k consists of tempered distributions whose Fourier transforms are functions with k times that transform in Lp. Its norm is (2pi)\textasciicircum{}(-n/p) times the Lp norm, with 1/infinity=0; equal Fourier functions are understood almost everywhere. \end{standing}
+\begin{proposition}[The full derivative norm of every nonzero bounded-degree polynomial is a uniformly moderate weight]\label{ma:the-full-derivative-norm-of-every-nonzero-bounded-degree-polynomial-is-a-uniformly-moderate-weight-an01}
+If \(P\ne0\) is a polynomial of degree at most \(m\), then the derivative norm \(S_P\) is a moderate weight, with constants depending only on \(m\) and the dimension.
+\end{proposition}
+\begin{proof}
+Collect all derivatives \(\partial^\alpha P(\xi)\), \(|\alpha|\leq m\), in one vector \(J(\xi)\). Differentiation of this vector in any coordinate shifts its entries to derivatives of higher order, with derivatives of order above \(m\) interpreted as zero. Denote those fixed commuting shift matrices by \(T_j\). Their joint products of total degree greater than \(m\) vanish. Taylor's formula is therefore the finite identity
+\[
+J(\xi+h)=\sum_{r=0}^m\frac{(\sum_jh_jT_j)^r}{r!}J(\xi).
+\]
+Choose \(A\) depending only on the matrices so that \(\|\sum h_jT_j\|\leq A|h|\). Since \(1/r!\leq\binom mr\) for \(0\leq r\leq m\),
+\[
+|J(\xi+h)|\leq\sum_{r=0}^m\frac{(A|h|)^r}{r!}|J(\xi)|
+\leq(1+A|h|)^m|J(\xi)|.
+\]
+The norm of \(J\) is exactly \(S_P\). Positivity was proved in the preceding lesson. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}weighted-\allowbreak{}fourier-\allowbreak{}spaces.\allowbreak{}md:\allowbreak{}44-\allowbreak{}44}\end{unitnotes}
+
 \section{Sobolev convolution}
 \begin{standing}For the constant-\allowbreak{}coefficient results, X is Euclidean open, P is a nonzero polynomial with complex coefficients, D=-i partial, and the complex-linear transpose is P(-D). Compact distributions have full compact support unless the statement expressly uses the cutoff extension to compact singular support inside X. Singular-support convexity means a uniform compact K-prime for each compact image singularity set K. Empty singular sets have distance infinity and empty convex hull; d\_X is infinity on the whole space. Sobolev exponents are real, with H\textasciicircum{}s=B\_(2,<xi>\textasciicircum{}s) and complex-linear distribution pairings. The variable-\allowbreak{}coefficient results instead use a second-countable smooth manifold M without boundary, a positive smooth density dV, a finite-order smooth-coefficient operator P and its full formal transpose Q, including coefficient and density derivatives. For them VC1 is the compact singularity bound and VC2 is the separate assertion that compact distributions with smooth Q-image are smooth. \end{standing}
 \begin{lemma}[Fourier Cauchy–Schwarz bounds every derivative of a Sobolev distribution convolved with a test]\label{ma:fourier-cauchy-schwarz-bounds-every-derivative-of-a-sobolev-distribution-convolved-with-a-test-an01}
@@ -500,7 +549,7 @@ We estimate the right side with a Sobolev norm of \(\varphi\). Fourier Cauchy--S
 \end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}singular-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}distribution-\allowbreak{}data.\allowbreak{}md:\allowbreak{}167-\allowbreak{}175}
-\unituses{\ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \texttt{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}weighted-\allowbreak{}fourier-\allowbreak{}spaces\#\allowbreak{}8}, \ref{ma:holder-minkowski-euclidean-young}}\end{unitnotes}
+\unituses{\ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:moderate-weighted-fourier-spaces-are-banach-spaces-continuously-between-schwartz-space-and-its-strong-dual-and-have-compact-smooth-density-for-finite-exponents-an01}, \ref{ma:holder-minkowski-euclidean-young}}\end{unitnotes}
 
 \section{Sobolev embeddings}
 \begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. The dimension and exponent satisfy 1<p<n; the local Lp-representative lemma is the baseline step in the shared proof.\end{standing}
@@ -633,7 +682,7 @@ If a distribution \(v\) on \(Y\) has \(D^\alpha v\in H^s_{\mathrm{loc}}(Y)\) for
 For \(\chi\in C_c^\infty(Y)\), Leibniz's formula and the cutoff multiplier bound place every \(D^\alpha(\chi v)\) in \(H^s\). The elementary Fourier polynomial identity for \(\langle\xi\rangle^{2N}\) then places \(\chi v\) in \(H^{s+N}\) for every nonnegative integer \(N\). The Sobolev embeddings proved in the local regularity lesson give every order of continuous derivatives. Vary \(\chi\). \(\square\)
 \end{proof}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}singular-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}distribution-\allowbreak{}data.\allowbreak{}md:\allowbreak{}111-\allowbreak{}111}
-\unituses{\texttt{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}weighted-\allowbreak{}fourier-\allowbreak{}spaces\#\allowbreak{}9}, \texttt{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}local-\allowbreak{}regularity-\allowbreak{}and-\allowbreak{}compactness\#\allowbreak{}2}, \ref{ma:local-differentiation-and-multiplication-preserve-support-and-obey-the-full-product-rule-an01}}\end{unitnotes}
+\unituses{\ref{ma:schwartz-multiplication-is-bounded-on-every-moderate-weighted-fourier-lp-space-with-its-explicit-shift-envelope-norm-an01}, \texttt{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}local-\allowbreak{}regularity-\allowbreak{}and-\allowbreak{}compactness\#\allowbreak{}2}, \ref{ma:local-differentiation-and-multiplication-preserve-support-and-obey-the-full-product-rule-an01}}\end{unitnotes}
 \begin{standing}For the constant-\allowbreak{}coefficient results, X is Euclidean open, P is a nonzero polynomial with complex coefficients, D=-i partial, and the complex-linear transpose is P(-D). Compact distributions have full compact support unless the statement expressly uses the cutoff extension to compact singular support inside X. Singular-support convexity means a uniform compact K-prime for each compact image singularity set K. Empty singular sets have distance infinity and empty convex hull; d\_X is infinity on the whole space. Sobolev exponents are real, with H\textasciicircum{}s=B\_(2,<xi>\textasciicircum{}s) and complex-linear distribution pairings. The variable-\allowbreak{}coefficient results instead use a second-countable smooth manifold M without boundary, a positive smooth density dV, a finite-order smooth-coefficient operator P and its full formal transpose Q, including coefficient and density derivatives. For them VC1 is the compact singularity bound and VC2 is the separate assertion that compact distributions with smooth Q-image are smooth. \end{standing}
 \begin{lemma}[Every compactly supported distribution belongs to some negative Sobolev space]\label{ma:every-compactly-supported-distribution-belongs-to-some-negative-sobolev-space-an01}
 Every compact distribution belongs to \(H^{s_j}\) for some sufficiently negative \(s_j\). This follows from its polynomial Fourier growth and an integrable negative power of \(\langle\xi\rangle\). Set \(a_0=0\). Lemma 3.1 and \(x_j\in\operatorname{singsupp}\mu_j\) allow a multi-index \(\alpha_j\) such that
@@ -642,7 +691,7 @@ Every compact distribution belongs to \(H^{s_j}\) for some sufficiently negative
 Every compact distribution belongs to \(H^{s_j}\) for some sufficiently negative \(s_j\). This follows from its polynomial Fourier growth and an integrable negative power of \(\langle\xi\rangle\). Set \(a_0=0\). Lemma 3.1 and \(x_j\in\operatorname{singsupp}\mu_j\) allow a multi-index \(\alpha_j\) such that
 \end{proof}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}singular-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}distribution-\allowbreak{}data.\allowbreak{}md:\allowbreak{}143-\allowbreak{}143}
-\unituses{\ref{ma:compact-distribution-fourier-function}, \texttt{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}weighted-\allowbreak{}fourier-\allowbreak{}spaces\#\allowbreak{}8}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\unituses{\ref{ma:compact-distribution-fourier-function}, \ref{ma:moderate-weighted-fourier-spaces-are-banach-spaces-continuously-between-schwartz-space-and-its-strong-dual-and-have-compact-smooth-density-for-finite-exponents-an01}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
 
 \section{Weak gradient representatives}
 \begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. X is any open set; all coordinate weak derivatives have one common exponent 1<=p<=infinity. No prior assumption that u is a function is made.\end{standing}
@@ -670,6 +719,188 @@ For \(1<p<n\), necessarily \(n\ge2\), and
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}estimates-\allowbreak{}and-\allowbreak{}weak-\allowbreak{}gradient-\allowbreak{}embeddings.\allowbreak{}md:\allowbreak{}257-\allowbreak{}257}
 \unituses{\ref{ma:positive-laplacian-point-source}, \ref{ma:convolution-on-properly-summing-supports}, \ref{ma:convolution-with-a-regular-factor}, \ref{ma:singular-support-of-convolution-with-a-compact-factor}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}, \ref{ma:locally-integrable-functions-are-determined-almost-everywhere-by-tests}, \ref{ma:support-relative-pairings-extend-uniquely-to-smooth-and-finite-regularity-tests-an01}, \ref{ma:local-differentiation-and-multiplication-preserve-support-and-obey-the-full-product-rule-an01}, \ref{ma:every-compact-set-admits-a-finite-smooth-partition-subordinate-to-an-arbitrary-open-cover-an01}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:holder-minkowski-euclidean-young}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
+
+\section{Weighted fourier compactness}
+\begin{standing}All weights are positive moderate weights with the near-one shift convention of the weighted-spaces source;1<=p<=infinity.\allowbreak{} K is fixed and compact. Nonempty interior is required only in the necessary direction. Fourier normalization is exp(-ix dot xi), inverse(2pi)\textasciicircum{}(-n). \end{standing}
+\begin{theorem}[Fixed physical support makes a weaker weighted Fourier inclusion compact exactly when the weight ratio tends to zero]\label{ma:fixed-physical-support-makes-a-weaker-weighted-fourier-inclusion-compact-exactly-when-the-weight-ratio-tends-to-zero-an01}
+If
+\begin{equation*}
+\frac{k_1(\xi)}{k_2(\xi)}\longrightarrow0
+\quad\text{as }|\xi|\longrightarrow\infty,
+\tag{3}
+\end{equation*}
+then the inclusion \(B_{p,k_2}(K)\to B_{p,k_1}\) is compact. Conversely, if this inclusion is compact for one compact \(K\) with nonempty interior, then (3) holds. The theorem includes \(p=\infty\).
+\end{theorem}
+\begin{proof}
+Let \(u_l\) be bounded in \(B_{p,k_2}(K)\), and choose \(\psi\in C_c^\infty\) equal to one near \(K\). Since \(u_l=\psi u_l\),
+\[
+\widehat u_l=(2\pi)^{-n}\widehat\psi*\widehat u_l.
+\]
+Differentiate the smooth Schwartz kernel and apply Hölder. For every multiindex \(\beta\),
+\[
+|\partial^\beta\widehat u_l(\xi)|
+\leq(2\pi)^{-n}\|k_2\widehat u_l\|_p
+\left\|\frac{\partial^\beta\widehat\psi(\xi-\cdot)}{k_2(\cdot)}\right\|_{p'}.
+\]
+The last norm is uniformly bounded for \(\xi\) in any fixed ball, because \(1/k_2\) has polynomial growth and the kernel and all its derivatives are Schwartz. Thus the Fourier transforms are uniformly bounded and equicontinuous on every compact set. Arzelà--Ascoli and a diagonal selection give a subsequence converging uniformly on each compact frequency set.
+
+Given \(\delta>0\), choose a ball outside which \(k_1/k_2\leq\delta\). On the ball, uniform convergence and boundedness of \(k_1\) imply convergence in weighted \(L^p\), including the supremum norm. Off the ball, the norm of a difference is at most \(\delta\) times its bounded \(k_2\)-norm. The subsequence is therefore Cauchy in \(B_{p,k_1}\), which is complete. This proves compactness. \(\square\)
+
+\textbf{Proof of necessity.} Choose a nonzero \(\phi\in C_c^\infty(\operatorname{int}K)\). For any sequence \(|\eta_l|\to\infty\), put
+\(u_l=e^{i\eta_l\cdot x}\phi(x)/k_2(\eta_l)\).
+Equation (1) makes this a bounded sequence in \(B_{p,k_2}(K)\). It converges to zero in distributions: pairing with a test function produces the value of the rapidly decreasing Fourier transform of \(\phi\) times that test function at \(-\eta_l\), divided by a weight with a polynomial lower bound. Every convergent subsequence in \(B_{p,k_1}\) must therefore have limit zero. Compactness implies that the whole sequence tends to zero in that norm, since otherwise a subsequence bounded away from zero would have a convergent further subsequence. The lower bound in (1) gives
+\(c k_1(\eta_l)/k_2(\eta_l)\leq\|u_l\|_{p,k_1}\to0\).
+The original escaping sequence was arbitrary, so (3) follows. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}local-\allowbreak{}regularity-\allowbreak{}and-\allowbreak{}compactness.\allowbreak{}md:\allowbreak{}80-\allowbreak{}86}
+\unituses{\ref{ma:a-fixed-nonzero-compact-smooth-function-modulated-to-a-frequency-has-weighted-fourier-norm-uniformly-comparable-to-the-weight-there-an01}, \ref{ma:moderate-weighted-fourier-spaces-are-banach-spaces-continuously-between-schwartz-space-and-its-strong-dual-and-have-compact-smooth-density-for-finite-exponents-an01}, \ref{ma:schwartz-multiplication-is-bounded-on-every-moderate-weighted-fourier-lp-space-with-its-explicit-shift-envelope-norm-an01}, \ref{ma:a-bounded-equicontinuous-sequence-on-a-compact-metric-space-has-a-uniformly-convergent-continuous-subsequence-an01}, \ref{ma:each-fixed-support-smooth-test-space-and-the-full-test-space-have-countable-dense-subsets-an01}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:flat-function-euclidean-cutoffs}, \texttt{OA:\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools\#\allowbreak{}7}}\end{unitnotes}
+
+\section{Weighted fourier cutoffs}
+\begin{standing}Complex coefficients and pairings are allowed. D=-i partial, forward Fourier phase exp(-ix dot xi), and inverse factor (2pi)\textasciicircum{}(-n). All derivative sums are finite. For a nonzero polynomial S\_P is the Euclidean norm of its full derivative vector; it is positive because a highest-order derivative is a nonzero constant. A moderate weight here satisfies k(xi+h)<= (1+C|h|)\textasciicircum{}N k(xi), with a factor tending to one as h tends to zero; this is stronger than a fixed-prefactor convention. B\_p,k consists of tempered distributions whose Fourier transforms are functions with k times that transform in Lp. Its norm is (2pi)\textasciicircum{}(-n/p) times the Lp norm, with 1/infinity=0; equal Fourier functions are understood almost everywhere. \end{standing}
+\begin{theorem}[Schwartz multiplication is bounded on every moderate weighted Fourier Lp space with its explicit shift-envelope norm]\label{ma:schwartz-multiplication-is-bounded-on-every-moderate-weighted-fourier-lp-space-with-its-explicit-shift-envelope-norm-an01}
+For \(\chi\in\mathcal S\), multiplication by \(\chi\) is bounded on \(B_{p,k}\), and
+\[
+\|\chi u\|_{p,k}\leq A_k(\chi)\|u\|_{p,k},
+\qquad
+A_k(\chi)=(2\pi)^{-n}\int M_k(h)|\widehat\chi(h)|\,dh.
+\]
+\end{theorem}
+\begin{proof}
+The Fourier transform of a product is \((2\pi)^{-n}\widehat\chi*\widehat u\). The weighted pointwise bound is
+\[
+k(\xi)|\widehat{\chi u}(\xi)|
+\leq(2\pi)^{-n}\int
+M_k(\xi-\eta)|\widehat\chi(\xi-\eta)|
+k(\eta)|\widehat u(\eta)|\,d\eta.
+\]
+The kernel \(M_k|\widehat\chi|\) is integrable. The \(L^1*L^p\) inequality proves the claim, including \(p=1\) and \(p=\infty\). The product formula holds distributionally as well: the bound proves absolute integrability after pairing with a Schwartz function, which permits Fubini in that pairing. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}weighted-\allowbreak{}fourier-\allowbreak{}spaces.\allowbreak{}md:\allowbreak{}174-\allowbreak{}179}
+\unituses{\ref{ma:moderate-weights-have-continuous-submultiplicative-shift-envelopes-and-are-closed-under-the-stated-positive-operations-an01}, \ref{ma:euclidean-young-convolution-inequality}, \texttt{OA:\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools\#\allowbreak{}7}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
+
+\section{Weighted fourier foundations}
+\begin{standing}k is a positive moderate weight and1<=p<=infinity. Weighted Fourier functions are identified almost everywhere. Fourier and strong tempered-dual conventions are the ones at132–156. Density is asserted only for finite p. \end{standing}
+\begin{theorem}[Moderate weighted Fourier spaces are Banach spaces continuously between Schwartz space and its strong dual and have compact smooth density for finite exponents]\label{ma:moderate-weighted-fourier-spaces-are-banach-spaces-continuously-between-schwartz-space-and-its-strong-dual-and-have-compact-smooth-density-for-finite-exponents-an01}
+The space \(B_{p,k}\) is Banach, and both inclusions
+\[
+\mathcal S\longrightarrow B_{p,k}\longrightarrow\mathcal S'
+\]
+are continuous. If \(p<\infty\), compactly supported smooth functions are dense in \(B_{p,k}\).
+\end{theorem}
+\begin{proof}
+A measurable \(g\) with \(kg\in L^p\) defines a tempered distribution: for \(\psi\in\mathcal S\), Hölder's inequality gives
+\[
+\left|\int g\psi\right|\leq\|kg\|_p\|\psi/k\|_{p'}.
+\]
+The second factor is bounded by finitely many Schwartz seminorms because \(1/k\) has polynomial growth. Conversely \(k\) has polynomial growth, so the weighted norm of a Schwartz function is bounded by finitely many of its seminorms. Fourier inversion identifies \(B_{p,k}\) isometrically with the complete space of functions of weighted \(L^p\) norm. This proves completeness and the two continuous inclusions. The bound just given is uniform on bounded subsets of \(\mathcal S\), so it also proves continuity into the strong dual topology on \(\mathcal S'\).
+
+For finite \(p\), first truncate a weighted \(L^p\) function to compact frequency sets. On a fixed compact set \(k\) is bounded above and bounded away from zero, so approximation there by smooth compactly supported functions in ordinary \(L^p\) is also approximation in weighted \(L^p\). Their inverse transforms lie in \(\mathcal S\). Finally, if \(u\in\mathcal S\), multiplying it by a fixed smooth cutoff equal to one near zero, dilated to larger and larger balls, converges to \(u\) in every Schwartz seminorm. Hence it converges in \(B_{p,k}\). This proves the stated density. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}weighted-\allowbreak{}fourier-\allowbreak{}spaces.\allowbreak{}md:\allowbreak{}146-\allowbreak{}150}
+\unituses{\ref{ma:moderate-weights-have-continuous-submultiplicative-shift-envelopes-and-are-closed-under-the-stated-positive-operations-an01}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:flat-function-euclidean-cutoffs}, \texttt{OA:\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools\#\allowbreak{}7}, \texttt{ext:\allowbreak{}Lp completeness for1<=p<=infinity (exact OA statement home pending)}, \texttt{ext:\allowbreak{}compact smooth density in Euclidean Lp for finite p (exact OA statement home pending)}}\end{unitnotes}
+
+\section{Weighted fourier modulation}
+\begin{standing}All weights are positive moderate weights with the near-one shift convention of the weighted-spaces source;1<=p<=infinity.\allowbreak{} K is fixed and compact. Nonempty interior is required only in the necessary direction. Fourier normalization is exp(-ix dot xi), inverse(2pi)\textasciicircum{}(-n). \end{standing}
+\begin{lemma}[A fixed nonzero compact smooth function modulated to a frequency has weighted Fourier norm uniformly comparable to the weight there]\label{ma:a-fixed-nonzero-compact-smooth-function-modulated-to-a-frequency-has-weighted-fourier-norm-uniformly-comparable-to-the-weight-there-an01}
+Fix a nonzero \(\phi\in C_c^\infty(\mathbb R^n)\), and set \(\phi_\eta(x)=e^{i\eta\cdot x}\phi(x)\). The Fourier transform is \(\widehat\phi(\xi-\eta)\). For every moderate weight \(k\),
+\begin{equation*}
+c_{\phi,k,p}k(\eta)\leq\|\phi_\eta\|_{p,k}
+\leq C_{\phi,k,p}k(\eta),
+\tag{1}
+\end{equation*}
+where the constants are positive, finite, and independent of \(\eta\).
+\end{lemma}
+\begin{proof}
+To prove this, put \(h=\xi-\eta\) and use
+\[
+\frac{k(\eta)}{M_k(-h)}\leq k(\eta+h)\leq k(\eta)M_k(h).
+\]
+The upper constant is \((2\pi)^{-n/p}\|M_k\widehat\phi\|_p\); the lower constant is \((2\pi)^{-n/p}\|\widehat\phi/M_k(-\cdot)\|_p\). Both are finite because \(\widehat\phi\) is Schwartz and \(M_k\) has polynomial growth. The lower constant is nonzero because Fourier inversion shows \(\widehat\phi\ne0\). The same reasoning uses essential suprema when \(p=\infty\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}local-\allowbreak{}regularity-\allowbreak{}and-\allowbreak{}compactness.\allowbreak{}md:\allowbreak{}13-\allowbreak{}19}
+\unituses{\ref{ma:moderate-weights-have-continuous-submultiplicative-shift-envelopes-and-are-closed-under-the-stated-positive-operations-an01}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}}\end{unitnotes}
+
+\section{Weighted fourier multipliers}
+\begin{standing}D=-i partial, negative-\allowbreak{}exponential Fourier transform, complex-linear distribution pairings. A fixed maximum polynomial degree m is used, allowing drops of actual degree. Regular means local B\_infinity,S\_P membership; it does not imply global temperateness. The averaging radius rho is fixed before any epsilon>rho growth estimate. Coefficient smoothness is real smoothness. \end{standing}
+\begin{lemma}[Schwartz multiplication of an inverse Fourier coefficient bounded by a reciprocal moderate weight has the exact weighted supremum bound]\label{ma:schwartz-multiplication-of-an-inverse-fourier-coefficient-bounded-by-a-reciprocal-moderate-weight-has-the-exact-weighted-supremum-bound-an01}
+We shall use a simple Fourier estimate repeatedly. Suppose \(a\) is measurable and \(\sup_\xi k(\xi)|a(\xi)|\leq A\), and let \(g=\mathcal F^{-1}a\). For \(f\in\mathcal S\),
+\[
+\widehat{fg}(\eta)=(2\pi)^{-n}\int\widehat f(h)a(\eta-h)\,dh,
+\]
+so
+\begin{equation*}
+\|fg\|_{\infty,k}\leq
+A(2\pi)^{-n}\int M_k(h)|\widehat f(h)|\,dh.
+\tag{1}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Indeed \(k(\eta)/k(\eta-h)\leq M_k(h)\). Polynomial growth of \(M_k\) makes the integral finite. The formula first follows by testing against Schwartz functions and using absolute convergence; it then represents the Fourier transform by a bounded weighted function. In particular it applies when \(g\) is a tempered distribution rather than an ordinary function.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}regular-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}parameter-\allowbreak{}changes.\allowbreak{}md:\allowbreak{}25-\allowbreak{}32}
+\unituses{\ref{ma:schwartz-multiplication-is-bounded-on-every-moderate-weighted-fourier-lp-space-with-its-explicit-shift-envelope-norm-an01}}\end{unitnotes}
+
+\section{Weighted fourier spaces}
+\begin{standing}D=-i partial, Fourier phase is exp(-ix dot xi), and distribution pairings are complex-linear. Polynomial coefficients may be complex; P is nonzero. The coordinate split has 0<=j<n, so the double-prime block has positive dimension; j=0 means a scalar test on the zero-dimensional prime block. The prime test is fixed and compactly supported. Its output domain is X\_psi=\{x:x-(supp psi times \{0\}) is contained in X\}, which can extend beyond X; for psi=0 it is all of R\textasciicircum{}n. The weights are positive and moderate, and 1<=p<=infinity. S\_P and J\_P are the Euclidean norms of all and positive-order polynomial derivatives, respectively; nonzero constants have d\_P=infinity, S\_P=|P| and J\_P=0. Bounded-prime strip limits are uniform over every fixed bounded prime set. Quotients by P or P\_0 require the stated eventual nonvanishing; the exponents and constants may change between equivalent conditions. \end{standing}
+\begin{lemma}[A fixed partial smoothing multiplier gives any prescribed moderate polynomial gain in prime frequency]\label{ma:a-fixed-partial-smoothing-multiplier-gives-any-prescribed-moderate-polynomial-gain-in-prime-frequency-an01}
+Because \(\widehat\psi\) decreases faster than every power on real prime frequency space,
+\begin{equation*}
+\sup_\xi
+\frac{k_2(\xi)}{k_1(\xi)}
+|\widehat\psi(\xi')|<\infty.
+\tag{7}
+\end{equation*}
+Multiplication by this factor is bounded on weighted \(L^p\), including the supremum endpoint. The cutoff bound in \(B_{p,k_2}\) therefore gives
+\begin{equation*}
+\|\phi(u*'\psi)\|_{p,k_2}
+\leq C_{\phi,\psi}\|\chi u\|_{p,k_1}.
+\tag{8}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Because \(\widehat\psi\) decreases faster than every power on real prime frequency space,
+\begin{equation*}
+\sup_\xi
+\frac{k_2(\xi)}{k_1(\xi)}
+|\widehat\psi(\xi')|<\infty.
+\tag{7}
+\end{equation*}
+Multiplication by this factor is bounded on weighted \(L^p\), including the supremum endpoint. The cutoff bound in \(B_{p,k_2}\) therefore gives
+\begin{equation*}
+\|\phi(u*'\psi)\|_{p,k_2}
+\leq C_{\phi,\psi}\|\chi u\|_{p,k_1}.
+\tag{8}
+\end{equation*}
+This proves both local membership and continuity.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}partial-\allowbreak{}smoothing-\allowbreak{}and-\allowbreak{}polynomial-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}64-\allowbreak{}75}
+\unituses{\ref{ma:the-fourier-multiplier-of-the-prime-smoothing-kernel-is-the-prime-fourier-transform-alone-an01}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:schwartz-multiplication-is-bounded-on-every-moderate-weighted-fourier-lp-space-with-its-explicit-shift-envelope-norm-an01}}\end{unitnotes}
+\begin{standing}D=-i partial, Fourier phase is exp(-ix dot xi), and distribution pairings are complex-linear. Polynomial coefficients may be complex; P is nonzero. The coordinate split has 0<=j<n, so the double-prime block has positive dimension; j=0 means a scalar test on the zero-dimensional prime block. The prime test is fixed and compactly supported. Its output domain is X\_psi=\{x:x-(supp psi times \{0\}) is contained in X\}, which can extend beyond X; for psi=0 it is all of R\textasciicircum{}n. The weights are positive and moderate, and 1<=p<=infinity. S\_P and J\_P are the Euclidean norms of all and positive-order polynomial derivatives, respectively; nonzero constants have d\_P=infinity, S\_P=|P| and J\_P=0. Bounded-prime strip limits are uniform over every fixed bounded prime set. Quotients by P or P\_0 require the stated eventual nonvanishing; the exponents and constants may change between equivalent conditions. \end{standing}
+\begin{corollary}[Partial convolution supplies every fixed prime polynomial Fourier gain but no multiplier decay in the untouched frequency block]\label{ma:partial-convolution-supplies-every-fixed-prime-polynomial-fourier-gain-but-no-multiplier-decay-in-the-untouched-frequency-block-an01}
+Thus partial convolution provides every prescribed polynomial gain in \(\xi'\), while its Fourier multiplier supplies no decay in \(\xi''\).
+\end{corollary}
+\begin{proof}
+Because \(\widehat\psi\) decreases faster than every power on real prime frequency space,
+\begin{equation*}
+\sup_\xi
+\frac{k_2(\xi)}{k_1(\xi)}
+|\widehat\psi(\xi')|<\infty.
+\tag{7}
+\end{equation*}
+Multiplication by this factor is bounded on weighted \(L^p\), including the supremum endpoint. The cutoff bound in \(B_{p,k_2}\) therefore gives
+\begin{equation*}
+\|\phi(u*'\psi)\|_{p,k_2}
+\leq C_{\phi,\psi}\|\chi u\|_{p,k_1}.
+\tag{8}
+\end{equation*}
+This proves both local membership and continuity.
+
+For distributional continuity, pairing the output with a compact test means pairing \(u\) with that test convolved with the reflected compact kernel. All such source tests have compact support in \(X\), and the operation is continuous on each test-function support space. The transpose defines the continuous distribution map. Differentiation commutes with compact convolution by the distributional convolution identities; localization uses the same translated support set. \(\square\)
+
+Thus partial convolution provides every prescribed polynomial gain in \(\xi'\), while its Fourier multiplier supplies no decay in \(\xi''\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}partial-\allowbreak{}smoothing-\allowbreak{}and-\allowbreak{}polynomial-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}81-\allowbreak{}81}
+\unituses{\ref{ma:the-fourier-multiplier-of-the-prime-smoothing-kernel-is-the-prime-fourier-transform-alone-an01}, \ref{ma:a-fixed-partial-smoothing-multiplier-gives-any-prescribed-moderate-polynomial-gain-in-prime-frequency-an01}, \ref{ma:moderate-weights-have-continuous-submultiplicative-shift-envelopes-and-are-closed-under-the-stated-positive-operations-an01}}\end{unitnotes}
 
 \section{Worked embedding examples}
 \begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. \end{standing}
