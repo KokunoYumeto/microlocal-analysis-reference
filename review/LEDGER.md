@@ -155,3 +155,27 @@ The original closed-set normal-invariance gate was reduced by direct Nagumo1942 
 Full new source reviews include the tempered/convolution and approximation families, both oscillatory editions, wave-power and spacelike/null families, growth-free boundary/analytic-functional providers, and crossings/jumps/degenerate equations. The oscillatory clean stationary-phase resolver error is repaired, and the second edition points to the first after comparison of every mathematical passage and changed link. The actual positive-gain hypotheses, fiber-density power and dyadic endpoint distinction are recorded explicitly. Exact event-type amendments preserve the previous labels, outcomes and authors rather than relabeling whole classes automatically.
 
 The requested whole-proof derive-before-reading phase remains unstarted. All parts, chapters and absence audits remain open; all decisions remain proposed. The current task is continuing, not an INCOMPLETE final return. The scheduled checkpoint is a full immutable continuation archive only; no earlier archive, attached source tree or fetched-paper text is included. First formal progress review remains05:20:01UTC, with no stagnation review consumed.
+
+### Checkpoint04 persistence confirmed
+
+MA_REFERENCE_checkpoint_04.zip was saved with identifier libfile_1fb3f02042e88191b5b5961301b5c081. The archive is immutable. Returned identity metadata was applied to the local file. This receipt follows sealing and will be included in the next archive.
+
+### Fifth checkpoint interval — 2026-11-28T04:47:22.996635+01:00
+
+The aggregate now contains3,122 reviewed records (1,865 original,1,257 recovered;11 explicitly nonmathematical/navigation records),12,992 reviewed edges,3,299 adjudicated original edges and129 resolved original references. Remaining original queues:10,362 statements,22,509 edges,2,121 references. Structural validation has zero errors and zero warnings. Reading states:{"not-reported-read": 673, "full-source-read": 117, "partial-or-comparison-read": 44}.
+
+This interval added exact flow, complex-phase, finite-order phase, finite convex-geometry, compact-spectrum, Euler/rotation, functional-data, convex-sweep, compact-forcing and cosine-crossing reviews, with their newly recovered intermediate statements and explicit prerequisite editions. Eleven inherited flow units were replaced through guarded supersession, not double-counted. The OA Fréchet gap remains explicit after comparison of the actual Banach and sharper Fréchet scopes.
+
+Direct original-paper comparisons reduced the ODE, local nonnegative-gradient, Peano remainder-method and functional-extension historical gates. Each retains its remaining formulation/priority conditions. The Pesenson finite-grid normalization error is a documented external-source discrepancy, distinct from the independently verified lesson atom proof. Entire translation bounds retain negative support functions and prove finite-p integrability through bounded compact dual tests.
+
+All records remain proposed. No recursive derive-before-reading whole-proof certificate, chapter absence audit or completed part is claimed. The first formal progress review is still05:20:01UTC; no no-movement review has been consumed. Work continues after this immutable checkpoint.
+
+### Fifth checkpoint interval — 2026-11-28T04:49:47.781711+01:00
+
+The aggregate now contains3,124 reviewed records (1,867 original,1,257 recovered;11 explicitly nonmathematical/navigation records),13,015 reviewed edges,3,302 adjudicated original edges and130 resolved original references. Remaining original queues:10,360 statements,22,506 edges,2,120 references. Structural validation has zero errors and zero warnings. Reading states:{"not-reported-read": 672, "full-source-read": 118, "partial-or-comparison-read": 44}.
+
+This interval added exact flow, complex-phase, finite-order phase, finite convex-geometry, compact-spectrum, Euler/rotation, functional-data, convex-sweep, compact-forcing and cosine-crossing reviews, with their newly recovered intermediate statements and explicit prerequisite editions. Eleven inherited flow units were replaced through guarded supersession, not double-counted. The OA Fréchet gap remains explicit after comparison of the actual Banach and sharper Fréchet scopes.
+
+Direct original-paper comparisons reduced the ODE, local nonnegative-gradient, Peano remainder-method and functional-extension historical gates. Each retains its remaining formulation/priority conditions. The Pesenson finite-grid normalization error is a documented external-source discrepancy, distinct from the independently verified lesson atom proof. Entire translation bounds retain negative support functions and prove finite-p integrability through bounded compact dual tests.
+
+All records remain proposed. No recursive derive-before-reading whole-proof certificate, chapter absence audit or completed part is claimed. The first formal progress review is still05:20:01UTC; no no-movement review has been consumed. Work continues after this immutable checkpoint.

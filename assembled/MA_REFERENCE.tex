@@ -12,7 +12,9 @@
 \usepackage[export]{adjustbox}
 \usepackage{longtable,booktabs,array,calc}
 \providecommand{\pandocbounded}[1]{\adjustbox{max width=\linewidth}{#1}}
-\emergencystretch=3em
+\emergencystretch=0.4\linewidth
+\makeatletter\renewcommand{\@pnumwidth}{2.4em}\renewcommand{\@tocrmarg}{3.4em}
+\renewcommand*{\l@section}{\@dottedtocline{1}{1.5em}{3.3em}}\renewcommand*{\l@subsection}{\@dottedtocline{2}{4.8em}{4.2em}}\makeatother
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[chapter]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -28,8 +30,8 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newenvironment{chapterintro}{\par\itshape}{\par\medskip}
-\newenvironment{standing}{\par\smallskip\noindent\footnotesize\textbf{Standing assumptions.} }{\par}
-\newenvironment{unitnotes}{\par\footnotesize\noindent}{\par\medskip}
+\newenvironment{standing}{\par\smallskip\noindent\footnotesize\raggedright\textbf{Standing assumptions.} }{\par}
+\newenvironment{unitnotes}{\par\footnotesize\raggedright\noindent}{\par\medskip}
 \newcommand{\unitsource}[1]{\textbf{Source:} lesson #1.\ }
 \newcommand{\unitcredit}[1]{\textbf{Credit:} #1.\ }
 \newcommand{\unituses}[1]{\textbf{Uses:} #1.\ }
@@ -38,8 +40,10 @@
 \author{The lessons' own text, cut and organized (CC0 1.0)}
 \date{Working state of 28 November 2026}
 \begin{document}
+\frontmatter
 \maketitle
 \tableofcontents
+\mainmatter
 \part{Distributions and kernels}
 \input{chapters/MA.1.01}
 \input{chapters/MA.1.02}
@@ -64,11 +68,14 @@
 \input{chapters/MA.3.01}
 \input{chapters/MA.3.02}
 \input{chapters/MA.3.03}
+\input{chapters/MA.3.04}
 \input{chapters/MA.3.05}
 \part{Operators with constant coefficients}
 \input{chapters/MA.4.01}
+\input{chapters/MA.4.03}
 \input{chapters/MA.4.04}
 \input{chapters/MA.4.06}
+\input{chapters/MA.4.07}
 \input{chapters/MA.4.08}
 \part{Pseudodifferential operators and elliptic theory}
 \input{chapters/MA.5.01}

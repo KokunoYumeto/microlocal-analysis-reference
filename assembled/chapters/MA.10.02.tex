@@ -6,8 +6,19 @@
 Banach-space methods, duality and functional analysis are shared with OA Part 1. This chapter records verified pointers and explicitly marks providers whose precise OA match remains to be established.
 \end{chapterintro}
 
+\section{Continuous linear functionals}
+\begin{standing}The scalar field is real or complex as specified, and all complex functional pairings are linear with no conjugation. The seminorm extension requires no completeness, normability or Hausdorff property; continuity is asserted only when the controlling seminorm is continuous. Closed-subspace separation assumes a Hausdorff locally convex space. Fixed-support test spaces use every original derivative seminorm and allow arbitrary compact boundaries. The test topology is the finest locally convex topology making these inclusions continuous. Countable selections and scalar completeness are used. Compact metric spaces, empty sets, dimension zero and finite-component versions are treated as stated. \end{standing}
+\begin{exercise}[Range Hahn–Banach extension preserves a seminorm bound through both map and seminorm kernels]\label{ma:range-hahn-banach-extension-preserves-a-seminorm-bound-through-both-map-and-seminorm-kernels-an01}
+Let \(E=\mathcal D(X)\oplus\ell^1\), \(p(w,a)=q(w)+\|a\|_1\), and suppose a linear functional \(f\) on the range of a linear \(T\) has \(|f(Tv)|\le Cp(Tv)\). Show that the extension bound survives a nontrivial kernel of both \(T\) and \(p\), and identify the \(\ell^1\) term.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 1.} If \(Tv=Tv'\), the estimate for their difference gives \(f(T(v-v'))=0\); the range functional is well defined. If a range vector belongs to \(\ker p\), its value is zero. It therefore descends to the image of the range in \(E/\ker p\), with norm at most \(C\). Normed Hahn--Banach and pullback give \(|F(w,a)|\le C(q(w)+\|a\|_1)\). The coefficients \(c_j=F(0,e_j)\) satisfy \(|c_j|\le C\); finite sums and their \(\ell^1\) limits give \(F(0,a)=\sum_jc_ja_j\). This is a complex-linear sum with every scalar coefficient retained.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}continuous-\allowbreak{}functionals-\allowbreak{}and-\allowbreak{}test-\allowbreak{}families.\allowbreak{}md:\allowbreak{}146-\allowbreak{}146}
+\unituses{\texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}hahn-\allowbreak{}banach-\allowbreak{}baire-\allowbreak{}and-\allowbreak{}the-\allowbreak{}basic-\allowbreak{}theorems-\allowbreak{}on-\allowbreak{}banach-\allowbreak{}spaces\#\allowbreak{}3}, \texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}compact-\allowbreak{}and-\allowbreak{}trace-\allowbreak{}class-\allowbreak{}operators-\allowbreak{}the-\allowbreak{}predual-\allowbreak{}of-\allowbreak{}b-\allowbreak{}h-\allowbreak{}and-\allowbreak{}the-\allowbreak{}operator-\allowbreak{}topologies\#\allowbreak{}28}}\end{unitnotes}
+
 \section{Dominated linear extension}
-\begin{standing}The ambient space is R\textasciicircum{}n with n>=1. Distributions and pairings are complex linear, derivatives have the usual transpose signs, and E prime denotes compact support. The closed convex hull ch E is the closure of finite convex combinations. For nonempty bounded E, H\_E(xi)=sup(x dot xi); it can be negative and need not be even. From the convolution theorem onward ch(empty)=empty and empty+E=empty. Compact distributions use canonical support-relative pairings with arbitrary smooth functions. The reflection in the square-integral argument is the conjugate reflection tilde u(x)=overline(u(-x)); conjugation is essential for complex factors. H is finite, convex and positively homogeneous on a finite real vector space, L is real linear and dominated by H on V, and v is outside V.\end{standing}
+\begin{standing}The ambient space is R\textasciicircum{}n with n>=1. Distributions and pairings are complex linear, derivatives have the usual transpose signs, and E prime denotes compact support. The closed convex hull ch E is the closure of finite convex combinations. For nonempty bounded E, H\_E(xi)=sup(x dot xi); it can be negative and need not be even. From the convolution theorem onward ch(empty)=empty and empty+E=empty. Compact distributions use canonical support-relative pairings with arbitrary smooth functions. The reflection in the square-integral argument is the conjugate reflection tilde u(x)=overline(u(-\allowbreak{}x)); conjugation is essential for complex factors. H is finite, convex and positively homogeneous on a finite real vector space, L is real linear and dominated by H on V, and v is outside V.\end{standing}
 \begin{lemma}[A dominated linear functional extends across one finite dimensional direction]\label{ma:a-dominated-linear-functional-extends-across-one-finite-dimensional-direction-an01}
 We prove the required finite-dimensional linear extension directly. Suppose \(L\) is linear on a subspace \(V\) and \(L\le H\) there. For \(v\notin V\), a number \(c\) can be chosen between
 \[
@@ -34,7 +45,7 @@ Every quantity on the left is at most every quantity on the right: for \(m,k\in 
 \]
 Taking \(m=0\) or \(k=0\) also bounds both endpoints by finite numbers, so completeness of the reals supplies \(c\). Define \(\widetilde L(m+tv)=L(m)+tc\). If \(t>0\), use the upper bound for \(c\) with \(m/t\) to get \(\widetilde L(m+tv)\le H(m+tv)\). If \(t=-s<0\), use the lower bound with \(m/s\) and multiply by \(s\). The case \(t=0\) was assumed. This proves the extension step.
 \end{proof}
-\begin{unitnotes}\unitsource{AN-01/src/convex-supports-and-convolution-cancellation.md:30-40}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convex-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}convolution-\allowbreak{}cancellation.\allowbreak{}md:\allowbreak{}30-\allowbreak{}40}
 \unituses{\ref{ma:finite-sublinear-support-data-are-lipschitz-in-the-coordinate-norm-an01}, \ref{ma:real-completeness-and-field-uniqueness}, \ref{ma:complex-field-and-finite-bases}, \ref{ma:finite-coordinate-matrix-comparison}}\end{unitnotes}
 
 \section{Finite matrix identities}
@@ -53,8 +64,110 @@ Solving the same block equations gives
 \((G^{-1})_A=(B-ED^{-1}E^T)^{-1}\).
 This proves (R3); the empty-block cases follow directly.
 \end{proof}
-\begin{unitnotes}\unitsource{AN-01/src/keeping-zero-covectors-in-kernel-operations.md:413-416}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}keeping-\allowbreak{}zero-\allowbreak{}covectors-\allowbreak{}in-\allowbreak{}kernel-\allowbreak{}operations.\allowbreak{}md:\allowbreak{}413-\allowbreak{}416}
 \unituses{\ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
+
+\section{Frechet closed graph}
+\begin{standing}The spaces are real or complex Hausdorff locally convex vector spaces with their original countable separating seminorm families. Fréchet completeness means completeness in the displayed sum of truncated original seminorms, equivalently completeness for all of them. Maps are linear; open mapping requires continuity and surjectivity, while closed graph requires an everywhere-defined map and an actually closed graph. Products and closed subspaces retain the induced original seminorms. Baire is used only on an explicitly complete metric. Estimates allow null directions of finite seminorm maxima, zero spaces and arbitrary index sets. \end{standing}
+\begin{unit}[An everywhere-defined closed Fréchet graph is continuous with the sharp original-radius bound for each Banach-domain output seminorm]\label{ma:an-everywhere-defined-closed-fr-chet-graph-is-continuous-with-the-sharp-original-radius-bound-for-each-banach-domain-output-seminorm-an01}
+Let \(L:E\to F\) be an everywhere-defined linear map between Fréchet spaces, and suppose its graph \(G=\{(x,Lx):x\in E\}\) is closed in \(E\times F\). By Section 14.1 the product is Fréchet and its closed subspace \(G\) is Fréchet. Projection \(\pi_E:G\to E\) is continuous, linear and bijective. Section 14.4 makes its inverse continuous. Projection \(\pi_F:G\to F\) is continuous, so \(L=\pi_F\pi_E^{-1}\) is continuous. This proves the closed graph theorem for both Fréchet spaces and in particular for a Banach domain.
+
+If \(E\) is Banach, each target seminorm has an explicit form of bound: continuity gives \(r_i>0\) such that \(q_i(Lx)<1\) whenever \(\|x\|<r_i\). For nonzero \(x\) apply that bound to \(r_i x/(2\|x\|)\); for zero use linearity. Thus
+\begin{equation*}
+q_i(Lx)\leq(2/r_i)\|x\|\quad(x\in E).
+\tag{BF13}
+\end{equation*}
+There is a possibly different \(r_i\) for every target seminorm. A bounded operator into one chosen smooth norm alone does not replace these bounds for all derivative orders.
+
+\textbf{Editorial consequence for the original closed-graph radius.} Keep the original Banach domain, target seminorm \(q_i\) and \(r_i>0\) from (BF13). For \(x\ne0\) and \(0<\theta<1\), the actual vector \(\theta r_i x/\|x\|\) has norm less than \(r_i\). The same continuity estimate gives \(q_i(Lx)<\|x\|/(\theta r_i)\). Let \(\theta\uparrow1\); at zero use linearity. Thus
+\begin{equation*}
+q_i(Lx)\leq\frac{1}{r_i}\|x\|\quad(x\in E).
+\tag{BE8}
+\end{equation*}
+This strengthens the original \(2/r_i\) bound while keeping each actual \(r_i\), the domain norm and every target seminorm. In the distributional graph application below, it improves the same radius-based bounds after that graph is proved closed; it adds no smoothness hypothesis. No novelty is claimed.
+\end{unit}
+\begin{proof}
+Let \(L:E\to F\) be an everywhere-defined linear map between Fréchet spaces, and suppose its graph \(G=\{(x,Lx):x\in E\}\) is closed in \(E\times F\). By Section 14.1 the product is Fréchet and its closed subspace \(G\) is Fréchet. Projection \(\pi_E:G\to E\) is continuous, linear and bijective. Section 14.4 makes its inverse continuous. Projection \(\pi_F:G\to F\) is continuous, so \(L=\pi_F\pi_E^{-1}\) is continuous. This proves the closed graph theorem for both Fréchet spaces and in particular for a Banach domain.
+
+If \(E\) is Banach, each target seminorm has an explicit form of bound: continuity gives \(r_i>0\) such that \(q_i(Lx)<1\) whenever \(\|x\|<r_i\). For nonzero \(x\) apply that bound to \(r_i x/(2\|x\|)\); for zero use linearity. Thus
+\begin{equation*}
+q_i(Lx)\leq(2/r_i)\|x\|\quad(x\in E).
+\tag{BF13}
+\end{equation*}
+There is a possibly different \(r_i\) for every target seminorm. A bounded operator into one chosen smooth norm alone does not replace these bounds for all derivative orders.
+
+\textbf{Editorial consequence for the original closed-graph radius.} Keep the original Banach domain, target seminorm \(q_i\) and \(r_i>0\) from (BF13). For \(x\ne0\) and \(0<\theta<1\), the actual vector \(\theta r_i x/\|x\|\) has norm less than \(r_i\). The same continuity estimate gives \(q_i(Lx)<\|x\|/(\theta r_i)\). Let \(\theta\uparrow1\); at zero use linearity. Thus
+\begin{equation*}
+q_i(Lx)\leq\frac{1}{r_i}\|x\|\quad(x\in E).
+\tag{BE8}
+\end{equation*}
+This strengthens the original \(2/r_i\) bound while keeping each actual \(r_i\), the domain norm and every target seminorm. In the distributional graph application below, it improves the same radius-based bounds after that graph is proved closed; it adds no smoothness hypothesis. No novelty is claimed.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}485-\allowbreak{}499}
+\unituses{\ref{ma:countable-seminorm-metric}, \ref{ma:surjective-continuous-fr-chet-maps-are-open-with-a-correction-series-controlling-every-original-seminorm-an01}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}440-\allowbreak{}447}\end{unitnotes}
+
+\section{Frechet open mapping}
+\begin{standing}The spaces are real or complex Hausdorff locally convex vector spaces with their original countable separating seminorm families. Fréchet completeness means completeness in the displayed sum of truncated original seminorms, equivalently completeness for all of them. Maps are linear; open mapping requires continuity and surjectivity, while closed graph requires an everywhere-defined map and an actually closed graph. Products and closed subspaces retain the induced original seminorms. Baire is used only on an explicitly complete metric. Estimates allow null directions of finite seminorm maxima, zero spaces and arbitrary index sets. \end{standing}
+\begin{unit}[Surjective continuous Fréchet maps are open with a correction series controlling every original seminorm]\label{ma:surjective-continuous-fr-chet-maps-are-open-with-a-correction-series-controlling-every-original-seminorm-an01}
+Let \(T:E\to F\) be a continuous surjective linear map between Fréchet spaces, with original seminorms \(p_i\) on \(E\) and \(q_i\) on \(F\). First let \(V\) be any balanced convex open neighborhood of zero in \(E\). It contains a finite-seminorm neighborhood and therefore absorbs every vector: all conditions of that smaller neighborhood can be met by dividing by a sufficiently large positive integer. Thus \(F=\bigcup_{m\geq1}T(mV)\), and the closed sets \(\overline{T(mV)}\) cover \(F\). Baire shows that one has interior. Scalar multiplication by a nonzero integer is a homeomorphism by (BF1), so \(\overline{T(V)}\) has interior. Choose \(y_0\) and an open neighborhood \(W\) of zero with \(y_0+W\subset\overline{T(V)}\). In particular \(y_0\in\overline{T(V)}\). Approximating each of \(y_0+w\) and \(y_0\) by points of \(T(V)\) shows
+\begin{equation*}
+W\subset\overline{T(V)-T(V)}
+       \subset\overline{T(2V)},
+ \qquad \tfrac12W\subset\overline{T(V)}.
+\tag{BF10}
+\end{equation*}
+Here \(V-V\subset2V\) follows from balance and convexity, and the approximations can be taken in arbitrarily small metric neighborhoods. Thus the closure of the image of every such \(V\) contains a neighborhood of zero.
+
+We now remove the closure while controlling all seminorms. Given an open neighborhood \(U\) of zero in \(E\), choose a finite list of original constraints \(p_i(x)<a_i\), \(i\in J\), whose intersection lies in \(U\). For \(j\geq1\) take the balanced convex open neighborhood
+\begin{equation*}
+V_j=\{v:p_i(v)<a_i2^{-j-1}\ (i\in J),
+                 \ p_i(v)<2^{-j}\ (1\leq i\leq j)\}.
+\tag{BF11}
+\end{equation*}
+By (BF10), choose a balanced open neighborhood \(W_j\) of zero contained in \(\overline{T(V_j)}\), and shrink it also to satisfy \(q_i(w)<2^{-j}\) for \(1\leq i\leq j\). Let \(y\in W_1\) and \(r_0=y\). Since \(r_{j-1}\in W_j\subset\overline{T(V_j)}\), select \(v_j\in V_j\) with \(r_j=r_{j-1}-Tv_j\in W_{j+1}\). This is possible because \(r_{j-1}-W_{j+1}\) is an open neighborhood of \(r_{j-1}\). For every fixed \(i\), the tails of \(\sum_jv_j\) are Cauchy in \(p_i\): after \(j\geq i\), their seminorms are bounded by the tails of \(\sum_j2^{-j}\). Completeness gives an actual sum \(v\in E\). For \(i\in J\), continuity of \(p_i\) and the retained bounds give
+\begin{equation*}
+p_i(v)\leq\sum_{j\geq1}p_i(v_j)
+          \leq a_i\sum_{j\geq1}2^{-j-1}
+          =a_i/2<a_i,
+ \qquad
+ y-T\sum_{j=1}^Nv_j=r_N\longrightarrow0
+                      \text{ in every }q_i.
+\tag{BF12}
+\end{equation*}
+Thus \(v\in U\) and continuity gives \(Tv=y\). Hence \(W_1\subset T(U)\). Translating this conclusion proves that \(T\) is open on every open subset of \(E\). A continuous bijective linear map between Fréchet spaces consequently has a continuous inverse. The proof requires no countability of a basis of vectors and no normability; the countable seminorms and completeness are used exactly in the correction series. It makes no assertion about a linear right inverse for a noninjective map.
+\end{unit}
+\begin{proof}
+Let \(T:E\to F\) be a continuous surjective linear map between Fréchet spaces, with original seminorms \(p_i\) on \(E\) and \(q_i\) on \(F\). First let \(V\) be any balanced convex open neighborhood of zero in \(E\). It contains a finite-seminorm neighborhood and therefore absorbs every vector: all conditions of that smaller neighborhood can be met by dividing by a sufficiently large positive integer. Thus \(F=\bigcup_{m\geq1}T(mV)\), and the closed sets \(\overline{T(mV)}\) cover \(F\). Baire shows that one has interior. Scalar multiplication by a nonzero integer is a homeomorphism by (BF1), so \(\overline{T(V)}\) has interior. Choose \(y_0\) and an open neighborhood \(W\) of zero with \(y_0+W\subset\overline{T(V)}\). In particular \(y_0\in\overline{T(V)}\). Approximating each of \(y_0+w\) and \(y_0\) by points of \(T(V)\) shows
+\begin{equation*}
+W\subset\overline{T(V)-T(V)}
+       \subset\overline{T(2V)},
+ \qquad \tfrac12W\subset\overline{T(V)}.
+\tag{BF10}
+\end{equation*}
+Here \(V-V\subset2V\) follows from balance and convexity, and the approximations can be taken in arbitrarily small metric neighborhoods. Thus the closure of the image of every such \(V\) contains a neighborhood of zero.
+
+We now remove the closure while controlling all seminorms. Given an open neighborhood \(U\) of zero in \(E\), choose a finite list of original constraints \(p_i(x)<a_i\), \(i\in J\), whose intersection lies in \(U\). For \(j\geq1\) take the balanced convex open neighborhood
+\begin{equation*}
+V_j=\{v:p_i(v)<a_i2^{-j-1}\ (i\in J),
+                 \ p_i(v)<2^{-j}\ (1\leq i\leq j)\}.
+\tag{BF11}
+\end{equation*}
+By (BF10), choose a balanced open neighborhood \(W_j\) of zero contained in \(\overline{T(V_j)}\), and shrink it also to satisfy \(q_i(w)<2^{-j}\) for \(1\leq i\leq j\). Let \(y\in W_1\) and \(r_0=y\). Since \(r_{j-1}\in W_j\subset\overline{T(V_j)}\), select \(v_j\in V_j\) with \(r_j=r_{j-1}-Tv_j\in W_{j+1}\). This is possible because \(r_{j-1}-W_{j+1}\) is an open neighborhood of \(r_{j-1}\). For every fixed \(i\), the tails of \(\sum_jv_j\) are Cauchy in \(p_i\): after \(j\geq i\), their seminorms are bounded by the tails of \(\sum_j2^{-j}\). Completeness gives an actual sum \(v\in E\). For \(i\in J\), continuity of \(p_i\) and the retained bounds give
+\begin{equation*}
+p_i(v)\leq\sum_{j\geq1}p_i(v_j)
+          \leq a_i\sum_{j\geq1}2^{-j-1}
+          =a_i/2<a_i,
+ \qquad
+ y-T\sum_{j=1}^Nv_j=r_N\longrightarrow0
+                      \text{ in every }q_i.
+\tag{BF12}
+\end{equation*}
+Thus \(v\in U\) and continuity gives \(Tv=y\). Hence \(W_1\subset T(U)\). Translating this conclusion proves that \(T\) is open on every open subset of \(E\). A continuous bijective linear map between Fréchet spaces consequently has a continuous inverse. The proof requires no countability of a basis of vectors and no normability; the countable seminorms and completeness are used exactly in the correction series. It makes no assertion about a linear right inverse for a noninjective map.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}456-\allowbreak{}481}
+\unituses{\ref{ma:countable-seminorm-metric}, \texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}hahn-\allowbreak{}banach-\allowbreak{}baire-\allowbreak{}and-\allowbreak{}the-\allowbreak{}basic-\allowbreak{}theorems-\allowbreak{}on-\allowbreak{}banach-\allowbreak{}spaces\#\allowbreak{}5}, \ref{ma:real-completeness-and-field-uniqueness}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}411-\allowbreak{}436}\end{unitnotes}
 
 \section{Integration of vector values}
 \begin{standing}Euclidean space has completed Lebesgue measure and positive finite dimension. Functions in Lp are classes modulo almost-everywhere equality, represented by Borel functions when product measurability is used. Fourier transform is Ff(xi)=integral exp(-ix.xi)f(x)dx, inverse factor(2pi)\textasciicircum{}(-n), unitary map(2pi)\textasciicircum{}(-n/2)F, and D\_j=-i partial\_j. Distribution pairings are complex bilinear; Hilbert inner products are linear in the first argument. Norm approximation is restricted to1<=p<infinity; the separate uniform assertion requires bounded uniform continuity. Sobolev orders k,m are nonnegative integers.\end{standing}
@@ -64,8 +177,33 @@ The Hilbert-valued averages used to preserve symmetry can be constructed without
 \begin{proof}
 The Hilbert-valued averages used to preserve symmetry can be constructed without assuming an integration theorem for operator-valued functions. If \(F:\mathbb R^d\to H\) is continuous with compact support and \(H\) is a complete Hilbert space, subdivide a box containing the support into small boxes and form tagged Riemann sums. Uniform continuity on the large box bounds the norm difference of sums on a common refinement by its volume times the modulus of continuity. Hence the sums are Cauchy as the mesh tends to zero and define \(\int F\). The triangle inequality on the sums gives \(\|\int F\|\le\int\|F\|\). Pairing with any fixed vector commutes with the limit, so it commutes with this integral. Scalar continuous integrals here agree with their Lebesgue integrals: upper and lower simple sums differ by the same vanishing modulus bound. The same tagged step functions converge to \(F\) in the Bochner \(L^1\) norm, with error at most the box volume times that modulus, so this integral also equals the proved Banach-valued integral.
 \end{proof}
-\begin{unitnotes}\unitsource{AN-06/providers/analysis/euclidean-approximation-and-convolution.md:126-126}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}euclidean-\allowbreak{}approximation-\allowbreak{}and-\allowbreak{}convolution.\allowbreak{}md:\allowbreak{}126-\allowbreak{}126}
 \unituses{\ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:oriented-riemann-integral}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+
+\section{Locally convex gauges}
+\begin{standing}The scalar field is real or complex as specified, and all complex functional pairings are linear with no conjugation. The seminorm extension requires no completeness, normability or Hausdorff property; continuity is asserted only when the controlling seminorm is continuous. Closed-subspace separation assumes a Hausdorff locally convex space. Fixed-support test spaces use every original derivative seminorm and allow arbitrary compact boundaries. The test topology is the finest locally convex topology making these inclusions continuous. Countable selections and scalar completeness are used. Compact metric spaces, empty sets, dimension zero and finite-component versions are treated as stated. \end{standing}
+\begin{lemma}[The gauge of a balanced convex open zero-neighborhood is a continuous seminorm]\label{ma:the-gauge-of-a-balanced-convex-open-zero-neighborhood-is-a-continuous-seminorm-an01}
+Choose a balanced convex open neighborhood \(V\) of zero such that \((x+V)\cap M=\varnothing\). Such a neighborhood is contained in a sufficiently small neighborhood supplied by closedness and local convexity; balance ensures \(V=-V\). Its gauge is
+
+\begin{equation*}
+p(v)=\inf\{t>0:v\in tV\}.
+\tag{2}
+\end{equation*}
+
+It is finite because \(V\) is absorbing: continuity of \(t\mapsto tv\) at zero puts small multiples of each \(v\) in \(V\). Convexity proves \(p(v+w)\le p(v)+p(w)\) by choosing any admissible positive \(a,b\), writing \((v+w)/(a+b)\) as a convex combination of \(v/a,w/b\), and taking infima. Balance gives invariance under unit scalars; rescaling the defining set gives \(p(cv)=|c|p(v)\). Thus it is a seminorm. Also \(V=\{p<1\}\): if \(p(v)<1\), an admissible \(t<1\) and balance put \(v\in V\); if \(v\in V\), openness and continuity of real scalar multiplication give \((1+\varepsilon)v\in V\) for some \(\varepsilon>0\), so \(p(v)<1\). Rescaling gives \(\{p<a\}=aV\) for every \(a>0\), proving continuity of the gauge.
+\end{lemma}
+\begin{proof}
+Choose a balanced convex open neighborhood \(V\) of zero such that \((x+V)\cap M=\varnothing\). Such a neighborhood is contained in a sufficiently small neighborhood supplied by closedness and local convexity; balance ensures \(V=-V\). Its gauge is
+
+\begin{equation*}
+p(v)=\inf\{t>0:v\in tV\}.
+\tag{2}
+\end{equation*}
+
+It is finite because \(V\) is absorbing: continuity of \(t\mapsto tv\) at zero puts small multiples of each \(v\) in \(V\). Convexity proves \(p(v+w)\le p(v)+p(w)\) by choosing any admissible positive \(a,b\), writing \((v+w)/(a+b)\) as a convex combination of \(v/a,w/b\), and taking infima. Balance gives invariance under unit scalars; rescaling the defining set gives \(p(cv)=|c|p(v)\). Thus it is a seminorm. Also \(V=\{p<1\}\): if \(p(v)<1\), an admissible \(t<1\) and balance put \(v\in V\); if \(v\in V\), openness and continuity of real scalar multiplication give \((1+\varepsilon)v\in V\) for some \(\varepsilon>0\), so \(p(v)<1\). Rescaling gives \(\{p<a\}=aV\) for every \(a>0\), proving continuity of the gauge.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}continuous-\allowbreak{}functionals-\allowbreak{}and-\allowbreak{}test-\allowbreak{}families.\allowbreak{}md:\allowbreak{}26-\allowbreak{}33}
+\unituses{\texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}hahn-\allowbreak{}banach-\allowbreak{}baire-\allowbreak{}and-\allowbreak{}the-\allowbreak{}basic-\allowbreak{}theorems-\allowbreak{}on-\allowbreak{}banach-\allowbreak{}spaces\#\allowbreak{}16}}\end{unitnotes}
 
 \section{Lp interpolation foundations}
 \begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. In this unit and the following interpolation units, (X,mu) and (Y,nu) are arbitrary measure spaces. They need not be sigma-finite, semifinite, complete or Radon. Functions are measurable complex classes modulo null sets.\end{standing}
@@ -89,7 +227,7 @@ If either endpoint norm is zero, then \(h=0\) almost everywhere. Suppose both ar
 \]
 Taking the \(r\)-th root proves (S1). If \(r_0=\infty\) and \(r_1<\infty\), then \(r=r_1/\theta\). Bound the factor \(|h|^{r(1-\theta)}\) by \(\|h\|_\infty^{r(1-\theta)}\) and integrate the remaining \(|h|^{r\theta}=|h|^{r_1}\). This gives the same conclusion. Interchange the indices for the other mixed endpoint. If both are infinite, (S1) is equality. \(\square\)
 \end{proof}
-\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:636-644}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}estimates-\allowbreak{}and-\allowbreak{}weak-\allowbreak{}gradient-\allowbreak{}embeddings.\allowbreak{}md:\allowbreak{}636-\allowbreak{}644}
 \unituses{\ref{ma:holder-minkowski-euclidean-young}}\end{unitnotes}
 
 \section{Norm duality}
@@ -119,7 +257,7 @@ B_j=\{|x|\le j,\ |g(x)|\le j\},\qquad
 \]
 With \(J_j=\int_{B_j}|g|^r\), (E2) gives \(J_j\le A J_j^{1/r'}\). The integral is finite. Division when it is positive gives \(J_j^{1/r}\le A\); when it is zero this is immediate. Monotone convergence proves \(\|g\|_r\le A\). For \(r=1\), use \(h_j=\sigma1_{\{|x|\le j\}}\), whose supremum norm is at most one, and then monotone convergence. For \(r=\infty\) and \(c>0\), if \(\{|g|>c\}\) has positive measure, it has an intersection \(E\) of positive finite measure with some bounded ball. The function \(h=\sigma1_E/|E|\) has integral norm one, and (E2) gives \(c\le A\). Thus \(|g|\le A\) almost everywhere. These arguments also show that a finite supremum forces a finite norm, settling the infinite case. \(\square\)
 \end{proof}
-\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:37-43}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}estimates-\allowbreak{}and-\allowbreak{}weak-\allowbreak{}gradient-\allowbreak{}embeddings.\allowbreak{}md:\allowbreak{}37-\allowbreak{}43}
 \unituses{\ref{ma:euclidean-lebesgue-measure-construction}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:holder-minkowski-euclidean-young}, \ref{ma:lp-completeness-density-translations}, \ref{ma:smooth-approximate-identities-lp}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
 
 \section{OA provider matches still open}
@@ -147,9 +285,9 @@ Each set is closed because \(e\mapsto b(e,f)\) is continuous. Continuity in \(f\
 \]
 There are \(r\) and \(\varepsilon>0\) with \(\{p_r<\varepsilon\}\subset W\). For \(p_r(e)>0\), apply the preceding bound to \(\varepsilon e/(2p_r(e))\). For \(p_r(e)=0\), every positive multiple of \(e\) belongs to that seminorm ball; letting the multiple increase gives \(b(e,f)=0\). This proves (2.1), with \(C=4k/\varepsilon\). \(\square\)
 \end{proof}
-\begin{unitnotes}\unitsource{AN-01/src/distributions-as-kernels.md:64-68}
-\unituses{\texttt{OA:foundations-of-von-neumann-algebras/hahn-banach-baire-and-the-basic-theorems-on-banach-spaces\#5}}
-\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/distributions-as-kernels.md:56-60}\end{unitnotes}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}distributions-\allowbreak{}as-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}64-\allowbreak{}68}
+\unituses{\texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}hahn-\allowbreak{}banach-\allowbreak{}baire-\allowbreak{}and-\allowbreak{}the-\allowbreak{}basic-\allowbreak{}theorems-\allowbreak{}on-\allowbreak{}banach-\allowbreak{}spaces\#\allowbreak{}5}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}distributions-\allowbreak{}as-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}56-\allowbreak{}60}\end{unitnotes}
 \begin{standing}Real or complex locally convex/normed spaces as specified. Zorn maximality is an explicitly selected axiom. No completeness or closedness is assumed unless stated. Countable seminorm families separate points; compact supports lie inside the open Euclidean domain.\end{standing}
 \begin{unit}[A countable seminorm metric and Frechet completeness]\label{ma:countable-seminorm-metric}
 Let \(E\) be a real or complex vector space with a countable family of seminorms \(p_j\), \(j\geq1\), separating points: \(p_j(x)=0\) for every \(j\) implies \(x=0\). A seminorm has the triangle inequality and \(p_j(ax)=|a|p_j(x)\). Give \(E\) the topology whose neighborhoods of zero are finite intersections of sets \(p_j(x)<a_j\), with all \(a_j>0\). Translates are neighborhoods at other points. The separating property makes this topology Hausdorff: if \(p_j(x-y)>0\), disjoint sufficiently small translates of a \(p_j\)-ball separate \(x,y\). Each seminorm is continuous, since \(|p_j(x)-p_j(y)|\leq p_j(x-y)\). Addition is continuous by the triangle inequalities. Scalar multiplication is continuous by
@@ -189,9 +327,9 @@ A Fréchet space here means such a space complete for (BF2). The definition is u
 
 Finite products of Fréchet spaces are Fréchet: use all the coordinate seminorms and interleave their countable lists. A sequence Cauchy in each product seminorm is Cauchy in each factor, and its factor limits give a product limit. A closed subspace is Fréchet with the restricted seminorms, since an ambient limit remains in the closed subspace. These conclusions include zero spaces. Section 6 therefore applies to these spaces with their actual complete metrics.
 \end{proof}
-\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/functional-foundations-U008.md:60-76}
-\unitalso{elliptic-operators-and-boundary-problems/src/banach-foundation-bridges.md:362-378}\end{unitnotes}
-\begin{standing}X is an open subset of R\textasciicircum{}n, n>=1. Scalars and all distribution pairings are complex linear. D(X)=C\_c\textasciicircum{}infinity(X), D\_K consists of tests supported in compact K contained in X, and p\_\{K,m\}=max\_\{|alpha|<=m\} sup\_K |partial\textasciicircum{}alpha phi|. D(X) has the locally convex inductive-limit topology, characterized in the lesson by admissible fixed-support seminorms. Distributional derivatives act by (partial\textasciicircum{}alpha u)(phi)=(-1)\textasciicircum{}|alpha| u(partial\textasciicircum{}alpha phi). A locally finite complex Radon measure is interpreted consistently on relatively compact regions; it need not assign a finite complex value to all of X. B is the countable l\textasciicircum{}1 sum of C\_0(X), with norm sum\_alpha ||g\_alpha||\_infinity.\end{standing}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}functional-\allowbreak{}foundations-\allowbreak{}U008.\allowbreak{}md:\allowbreak{}60-\allowbreak{}76}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}325-\allowbreak{}341; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}362-\allowbreak{}378}\end{unitnotes}
+\begin{standing}X is an open subset of R\textasciicircum{}n, n>=1. Scalars and all distribution pairings are complex linear. D(X)=C\_\allowbreak{}c\textasciicircum{}infinity(X), D\_K consists of tests supported in compact K contained in X, and p\_\allowbreak{}\{K,m\}=max\_\allowbreak{}\{|alpha|<=m\} sup\_K |partial\textasciicircum{}alpha phi|. D(X) has the locally convex inductive-limit topology, characterized in the lesson by admissible fixed-support seminorms. Distributional derivatives act by (partial\textasciicircum{}alpha u)(phi)=(-\allowbreak{}1)\textasciicircum{}|alpha| u(partial\textasciicircum{}alpha phi). A locally finite complex Radon measure is interpreted consistently on relatively compact regions; it need not assign a finite complex value to all of X. B is the countable l\textasciicircum{}1 sum of C\_0(X), with norm sum\_alpha ||g\_\allowbreak{}alpha||\_\allowbreak{}infinity.\allowbreak{}\end{standing}
 \begin{corollary}[the exact dual norm for a summable array]\label{ma:summable-continuous-array-dual-norm}
 For the countable array space \(B\) used in Theorem 3.2, every bounded linear functional has a unique representation
 \begin{equation*}
@@ -210,9 +348,9 @@ Insert a function in just the \(\alpha\)-th coordinate. This inclusion is isomet
 \end{equation*}
 Thus the series defines a bounded linear functional with norm at most \(M\). Restricting to every coordinate gives the reverse inequality, and Lemma 3.1 gives uniqueness coordinate by coordinate. In particular a Hahn--Banach extension of norm at most one in Theorem 3.2 gives \(|\mu_\alpha|(X)\le1\) for every coordinate, with no summability requirement on those total variations. \(\square\)
 \end{proof}
-\begin{unitnotes}\unitsource{AN-01/src/order-positivity-and-limits.md:264-270}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}order-\allowbreak{}positivity-\allowbreak{}and-\allowbreak{}limits.\allowbreak{}md:\allowbreak{}264-\allowbreak{}270}
 \unituses{\ref{ma:complex-measure-norm-detected-by-smooth-tests}}\end{unitnotes}
-\begin{standing}The declared logical entry is ordinary set theory, natural-number arithmetic with induction, and countable choice. Real numbers are constructed as rational Cauchy sequences modulo null sequences and compared with the given complete ordered field. Euclidean dimensions may be zero; all norm comparisons state the positive-dimensional case separately. Complex numbers are real coordinate pairs, using the algebra provider for field operations. All compactness is open-cover compactness unless its equivalence with sequential compactness has been proved. Integrals in the calculus sections are proper oriented Riemann integrals; derivative statements include their specified domains and endpoint interpretations.\end{standing}
+\begin{standing}The declared logical entry is ordinary set theory, natural-number arithmetic with induction, and countable choice. Real numbers are constructed as rational Cauchy sequences modulo null sequences and compared with the given complete ordered field. Euclidean dimensions may be zero; all norm comparisons state the positive-\allowbreak{}dimensional case separately. Complex numbers are real coordinate pairs, using the algebra provider for field operations. All compactness is open-cover compactness unless its equivalence with sequential compactness has been proved. Integrals in the calculus sections are proper oriented Riemann integrals; derivative statements include their specified domains and endpoint interpretations.\end{standing}
 \begin{unit}[Finite-dimensional norm equivalence and positive-form compactness]\label{ma:finite-dimensional-norm-comparison}
 \par\noindent\textbf{12.9. Every original finite norm and positive quadratic form}\par 
 
@@ -313,9 +451,9 @@ Q(x)\le r^2
 \end{equation*}
 The full polynomial \(Q\) is continuous, so its sublevel set is closed and bounded and therefore compact. For \(r=0\) it is exactly \(\{0\}\); for negative \(r\), the literal set \(Q(x)\le r^2\) instead has the bound with \(|r|\), and no radius convention is silently changed. In dimension zero all these sets are the single empty-coordinate point. Unit-level sets are closed and bounded and hence compact; in dimension zero the unit level is empty. All determinant and volume comparisons in the receiving this lesson argument remain its original Gram comparisons, rather than consequences of changing its metric.
 \end{proof}
-\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/metric-foundation-bridges.md:347-395}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}metric-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}347-\allowbreak{}395}
 \unituses{\ref{ma:euclidean-norm-and-completeness}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-gram-residuals-and-projection}, \ref{ma:finite-inner-product-explicit-bounds}}
-\unitalso{constant-coefficient-equations-and-solvability/prerequisites/prerequisites/U011-free-foundations/metric-foundation-bridges.md:345-393; constant-coefficient-equations-and-solvability/prerequisites/src/metric-foundation-bridges.md:514-562; matrix-extension/src/metric-foundation-bridges.md:514-562}\end{unitnotes}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}metric-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}345-\allowbreak{}393; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}metric-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}514-\allowbreak{}562; matrix-\allowbreak{}extension/\allowbreak{}src/\allowbreak{}metric-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}514-\allowbreak{}562}\end{unitnotes}
 \begin{standing}c00 is the vector space of finitely supported complex scalar sequences, with p(a)=max|a\_j| and q(a)=sum|a\_j|. All sums defining the functionals are finite.\end{standing}
 \begin{exercise}[Coordinate tests do not replace all continuous functionals]\label{ma:coordinates-do-not-test-entire-continuous-dual}
 On the space \(c_{00}\) of finite scalar sequences, put \(p(a)=\max_j|a_j|\) and \(q(a)=\sum_j|a_j|\). Show that every coordinate functional is bounded for \(p\), but that the \(q\)-bounded functional \(\lambda(a)=\sum_j a_j\) is not. Explain why checking only coordinate functionals would not justify Theorem 6.1.
@@ -323,9 +461,10 @@ On the space \(c_{00}\) of finite scalar sequences, put \(p(a)=\max_j|a_j|\) and
 \begin{proof}
 \textbf{Solution 9.} The coordinate functional \(\lambda_j(a)=a_j\) satisfies \(|\lambda_j(a)|\le p(a)\). The sum functional is well-defined on finite sequences and satisfies \(|\lambda(a)|\le q(a)\), so it is \(q\)-bounded with norm one. On the sequence with its first \(N\) coordinates equal to one and all others zero, \(p(a)=1\), whereas \(q(a)=\lambda(a)=N\). Hence no \(p\)-bound for \(\lambda\), and no uniform inequality \(q\le A p\), exists. Theorem 6.1 requires bounds for the entire continuous dual, not just a family of individual coordinates.
 \end{proof}
-\begin{unitnotes}\unitsource{AN-01/src/compatible-jets-on-closed-sets.md:467-467}\end{unitnotes}
-\begin{standing}X is an open subset of R\textasciicircum{}n, n>=1. Scalars and all distribution pairings are complex linear. D(X)=C\_c\textasciicircum{}infinity(X), D\_K consists of tests supported in compact K contained in X, and p\_\{K,m\}=max\_\{|alpha|<=m\} sup\_K |partial\textasciicircum{}alpha phi|. D(X) has the locally convex inductive-limit topology, characterized in the lesson by admissible fixed-support seminorms. Distributional derivatives act by (partial\textasciicircum{}alpha u)(phi)=(-1)\textasciicircum{}|alpha| u(partial\textasciicircum{}alpha phi). A locally finite complex Radon measure is interpreted consistently on relatively compact regions; it need not assign a finite complex value to all of X. This particular example is on X=R (one real dimension).\end{standing}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}compatible-\allowbreak{}jets-\allowbreak{}on-\allowbreak{}closed-\allowbreak{}sets.\allowbreak{}md:\allowbreak{}467-\allowbreak{}467}\end{unitnotes}
+\begin{standing}X is an open subset of R\textasciicircum{}n, n>=1. Scalars and all distribution pairings are complex linear. D(X)=C\_\allowbreak{}c\textasciicircum{}infinity(X), D\_K consists of tests supported in compact K contained in X, and p\_\allowbreak{}\{K,m\}=max\_\allowbreak{}\{|alpha|<=m\} sup\_K |partial\textasciicircum{}alpha phi|. D(X) has the locally convex inductive-limit topology, characterized in the lesson by admissible fixed-support seminorms. Distributional derivatives act by (partial\textasciicircum{}alpha u)(phi)=(-\allowbreak{}1)\textasciicircum{}|alpha| u(partial\textasciicircum{}alpha phi). A locally finite complex Radon measure is interpreted consistently on relatively compact regions; it need not assign a finite complex value to all of X. This particular example is on X=R (one real dimension).\end{standing}
 \begin{exercise}[A supremum without a maximizer — intermediate]\label{ma:finite-measure-functional-norm-need-not-be-attained}
+\leavevmode
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \setcounter{enumi}{6}
@@ -349,10 +488,11 @@ Thus no function in the unit ball attains the norm. On the other hand choose \(0
 \end{equation*}
 Their pairings tend to two, giving a concrete maximizing sequence.
 \end{proof}
-\begin{unitnotes}\unitsource{AN-01/src/order-positivity-and-limits.md:393-393}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}order-\allowbreak{}positivity-\allowbreak{}and-\allowbreak{}limits.\allowbreak{}md:\allowbreak{}393-\allowbreak{}393}
 \unituses{\ref{ma:complex-measure-norm-detected-by-smooth-tests}, \ref{ma:smooth-cutoff-around-a-compact-set}}\end{unitnotes}
-\begin{standing}X is an open subset of R\textasciicircum{}n, n>=1. Scalars and all distribution pairings are complex linear. D(X)=C\_c\textasciicircum{}infinity(X), D\_K consists of tests supported in compact K contained in X, and p\_\{K,m\}=max\_\{|alpha|<=m\} sup\_K |partial\textasciicircum{}alpha phi|. D(X) has the locally convex inductive-limit topology, characterized in the lesson by admissible fixed-support seminorms. Distributional derivatives act by (partial\textasciicircum{}alpha u)(phi)=(-1)\textasciicircum{}|alpha| u(partial\textasciicircum{}alpha phi). A locally finite complex Radon measure is interpreted consistently on relatively compact regions; it need not assign a finite complex value to all of X. This particular example is on X=R (one real dimension).\end{standing}
+\begin{standing}X is an open subset of R\textasciicircum{}n, n>=1. Scalars and all distribution pairings are complex linear. D(X)=C\_\allowbreak{}c\textasciicircum{}infinity(X), D\_K consists of tests supported in compact K contained in X, and p\_\allowbreak{}\{K,m\}=max\_\allowbreak{}\{|alpha|<=m\} sup\_K |partial\textasciicircum{}alpha phi|. D(X) has the locally convex inductive-limit topology, characterized in the lesson by admissible fixed-support seminorms. Distributional derivatives act by (partial\textasciicircum{}alpha u)(phi)=(-\allowbreak{}1)\textasciicircum{}|alpha| u(partial\textasciicircum{}alpha phi). A locally finite complex Radon measure is interpreted consistently on relatively compact regions; it need not assign a finite complex value to all of X. This particular example is on X=R (one real dimension).\end{standing}
 \begin{exercise}[Uniform coordinate bounds are enough — intermediate]\label{ma:summable-array-duality-needs-uniform-coordinate-mass}
+\leavevmode
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \setcounter{enumi}{7}
@@ -364,35 +504,11 @@ Their pairings tend to two, giving a concrete maximizing sequence.
 \begin{proof}
 \textbf{Solution 8.} Each coordinate measure has variation one, so (V10) bounds \(L\) by the array norm. A single nonzero coordinate, containing a compact bump equal to one at its indicated integer and of supremum one, gives equality. Hence \(\|L\|=1\). The series of all coordinate variations diverges, but the input suprema form a summable series. Their product bound in (V10), not summability of the measure norms, is what makes the pairing converge.
 \end{proof}
-\begin{unitnotes}\unitsource{AN-01/src/order-positivity-and-limits.md:394-394}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}order-\allowbreak{}positivity-\allowbreak{}and-\allowbreak{}limits.\allowbreak{}md:\allowbreak{}394-\allowbreak{}394}
 \unituses{\ref{ma:summable-continuous-array-dual-norm}, \ref{ma:smooth-cutoff-around-a-compact-set}}\end{unitnotes}
 
-\section{Operator completeness}
-\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. The operators are bounded linear maps from the complete continuous-path space to itself. This row records the locally supplied proof; its likely duplicate in the shared Banach foundations remains to be compared.\end{standing}
-\begin{lemma}[Operator-norm limits on the complete continuous-path space]\label{ma:operator-norm-limits-on-the-complete-continuous-path-space-an01}
-If \(X\) is the complete continuous-path space proved in §17.1 and \(T_m:X\to X\) is Cauchy in operator norm, then \(T_mw\) is Cauchy for each \(w\in X\). Define \(Tw=\lim_mT_mw\). Linearity passes to the limit. Boundedness of the sequence gives \(\|Tw\|\le(\sup_m\|T_m\|)\|w\|\), and its uniform Cauchy bound gives
-
-\[
-\|T-T_m\|\le\sup_{l\ge m}\|T_l-T_m\|\to0.
-\]
-
-This proves the operator completeness used for the series in §17.2. The operator-completeness proof is an original AN-01 contribution under CC0 1.0.
-\end{lemma}
-\begin{proof}
-\textbf{Operator completeness.} If \(X\) is the complete continuous-path space proved in §17.1 and \(T_m:X\to X\) is Cauchy in operator norm, then \(T_mw\) is Cauchy for each \(w\in X\). Define \(Tw=\lim_mT_mw\). Linearity passes to the limit. Boundedness of the sequence gives \(\|Tw\|\le(\sup_m\|T_m\|)\|w\|\), and its uniform Cauchy bound gives
-
-\[
-\|T-T_m\|\le\sup_{l\ge m}\|T_l-T_m\|\to0.
-\]
-
-This proves the operator completeness used for the series in §17.2. The operator-completeness proof is an original AN-01 contribution under CC0 1.0.
-\end{proof}
-\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/smooth-parameter-flows-U072.md:7-13}
-\unitcredit{AN-03 course contributors, \emph{Geometric and microlocal calculus: smooth flows with all parameter derivatives} (2026)}
-\unituses{\ref{ma:local-ordinary-differential-equations-with-uniform-parameter-dependence-an01}}\end{unitnotes}
-
 \section{Operator interpolation}
-\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. T is complex linear on the entire intersection L\textasciicircum{}(p0)(X,mu) intersect L\textasciicircum{}(p1)(X,mu), with both endpoint bounds in the stated output classes. Measures are entirely arbitrary, 0<theta<1, and 1<=pj,qj<=infinity. Uniqueness of extension is asserted only when the interpolated input exponent is finite.\end{standing}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. T is complex linear on the entire intersection L\textasciicircum{}(p0)(X,mu) intersect L\textasciicircum{}(p1)(X,mu), with both endpoint bounds in the stated output classes. Measures are entirely arbitrary, 0<theta<1, and 1<=pj,qj<=infinity.\allowbreak{} Uniqueness of extension is asserted only when the interpolated input exponent is finite.\end{standing}
 \begin{theorem}[Riesz-Thorin interpolation holds with all endpoints on arbitrary measure spaces]\label{ma:riesz-thorin-interpolation-holds-with-all-endpoints-on-arbitrary-measure-spaces-an01}
 Let
 \[
@@ -479,8 +595,37 @@ Finally simple finite-measure-support functions are dense in all of \(L^p(X)\), 
 \caption{A segment joining the reciprocal exponent pairs one and zero to one half and one half, and the exact rank-one operator norm four to the power theta.}
 \end{figure}
 \end{proof}
-\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:660-683}
-\unituses{\ref{ma:lp-norms-are-logarithmically-convex-in-reciprocal-exponents-an01}, \ref{ma:finite-support-simple-functions-approximate-simultaneously-in-finite-and-infinity-norms-an01}, \texttt{OA:HA-LCA/the-plancherel-theorem\#16}, \texttt{OA:HA-LCA/the-plancherel-theorem\#1}, \ref{ma:holder-minkowski-euclidean-young}, \ref{ma:lp-completeness-density-translations}, \ref{ma:general-measure-completion-convergence}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}estimates-\allowbreak{}and-\allowbreak{}weak-\allowbreak{}gradient-\allowbreak{}embeddings.\allowbreak{}md:\allowbreak{}660-\allowbreak{}683}
+\unituses{\ref{ma:lp-norms-are-logarithmically-convex-in-reciprocal-exponents-an01}, \ref{ma:finite-support-simple-functions-approximate-simultaneously-in-finite-and-infinity-norms-an01}, \texttt{OA:\allowbreak{}HA-\allowbreak{}LCA/\allowbreak{}the-\allowbreak{}plancherel-\allowbreak{}theorem\#\allowbreak{}16}, \texttt{OA:\allowbreak{}HA-\allowbreak{}LCA/\allowbreak{}the-\allowbreak{}plancherel-\allowbreak{}theorem\#\allowbreak{}1}, \ref{ma:holder-minkowski-euclidean-young}, \ref{ma:lp-completeness-density-translations}, \ref{ma:general-measure-completion-convergence}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+
+\section{Separable function spaces}
+\begin{standing}The scalar field is real or complex as specified, and all complex functional pairings are linear with no conjugation. The seminorm extension requires no completeness, normability or Hausdorff property; continuity is asserted only when the controlling seminorm is continuous. Closed-subspace separation assumes a Hausdorff locally convex space. Fixed-support test spaces use every original derivative seminorm and allow arbitrary compact boundaries. The test topology is the finest locally convex topology making these inclusions continuous. Countable selections and scalar completeness are used. Compact metric spaces, empty sets, dimension zero and finite-component versions are treated as stated. \end{standing}
+\begin{lemma}[Continuous functions on a compact Euclidean set have a countable dense family and countable norm-topology basis]\label{ma:continuous-functions-on-a-compact-euclidean-set-have-a-countable-dense-family-and-countable-norm-topology-basis-an01}
+First prove the needed compact metric assertion. For nonempty compact \(K\), a countable dense set \(A=\{a_j\}\) can be chosen by taking one point from every rational-coordinate open box meeting \(K\). Those boxes form a countable basis; every relative neighborhood meets a chosen point. For \(C(K;\mathbb C)\), consider the following countable family: finite lists of \(a_j\)'s, a positive rational \(r\), and rational complex coefficients \(c_j\), restricted to lists for which the radius-\(r\) open balls cover \(K\), give
+
+\begin{equation*}
+g(x)=\frac{\sum_{j=1}^J c_j(r-|x-a_j|)_+}
+            {\sum_{j=1}^J (r-|x-a_j|)_+}.
+\tag{6}
+\end{equation*}
+
+Its denominator is positive on \(K\), so \(g\) is continuous. Given continuous \(f\) and \(\varepsilon>0\), uniform continuity supplies a sufficiently small positive rational \(r\) with \(|f(x)-f(y)|<\varepsilon/2\) for \(|x-y|<r\). Compactness and density of \(A\) give a finite radius-\(r/2\) cover with centers in \(A\). Choose \(|c_j-f(a_j)|<\varepsilon/2\). At each \(x\), only centers within distance \(r\) have positive weight; the normalized weights in (6) sum to one. Therefore \(|g(x)-f(x)|<\varepsilon\). This proves separability. Real coefficients give the real case. The empty \(K\) gives the zero space.
+\end{lemma}
+\begin{proof}
+First prove the needed compact metric assertion. For nonempty compact \(K\), a countable dense set \(A=\{a_j\}\) can be chosen by taking one point from every rational-coordinate open box meeting \(K\). Those boxes form a countable basis; every relative neighborhood meets a chosen point. For \(C(K;\mathbb C)\), consider the following countable family: finite lists of \(a_j\)'s, a positive rational \(r\), and rational complex coefficients \(c_j\), restricted to lists for which the radius-\(r\) open balls cover \(K\), give
+
+\begin{equation*}
+g(x)=\frac{\sum_{j=1}^J c_j(r-|x-a_j|)_+}
+            {\sum_{j=1}^J (r-|x-a_j|)_+}.
+\tag{6}
+\end{equation*}
+
+Its denominator is positive on \(K\), so \(g\) is continuous. Given continuous \(f\) and \(\varepsilon>0\), uniform continuity supplies a sufficiently small positive rational \(r\) with \(|f(x)-f(y)|<\varepsilon/2\) for \(|x-y|<r\). Compactness and density of \(A\) give a finite radius-\(r/2\) cover with centers in \(A\). Choose \(|c_j-f(a_j)|<\varepsilon/2\). At each \(x\), only centers within distance \(r\) have positive weight; the normalized weights in (6) sum to one. Therefore \(|g(x)-f(x)|<\varepsilon\). This proves separability. Real coefficients give the real case. The empty \(K\) gives the zero space.
+
+Open balls centered at this countable family with positive rational radii form a countable basis for the supremum topology of \(C(K)\): approximate a point in an open ball by a family member closely enough, and choose a smaller rational-radius ball containing that point and lying in the original ball. A countable product of such spaces is second countable, since finite-coordinate basic conditions from countable lists form a countable list. The map
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}continuous-\allowbreak{}functionals-\allowbreak{}and-\allowbreak{}test-\allowbreak{}families.\allowbreak{}md:\allowbreak{}82-\allowbreak{}90}
+\unituses{\ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:countable-euclidean-bases-local-finiteness}}\end{unitnotes}
 
 \section{Uniform boundedness}
 \begin{standing}Real or complex Frechet spaces use a countable family of separating seminorms and the topology of finite intersections of seminorm balls. Completeness is with respect to sum\_j2\textasciicircum{}-j min(1,p\_j(x-y)). A target may have a continuous seminorm q with nontrivial null directions. Family indices may be uncountable and the family may be empty. Each L\_t:E->F is linear and continuous, q is a fixed continuous seminorm on F, and sup\_t q(L\_t x)<infinity for each x. In the distribution application E=D\_K(Omega) and q=absolute value.\end{standing}
@@ -562,8 +707,9 @@ q(L_tx)\leq2m\max_{j\in J}\frac{p_j(x)}{a_j}
 \end{equation*}
 The original (BF8) remains valid. No seminorm, tolerance, null direction or target dependence is removed. The application to (BF9) keeps its same finite derivative order; for each chosen target seminorm the same argument keeps its own finite source list. This is a standard strengthening, not a common list for all target seminorms.
 \end{proof}
-\begin{unitnotes}\unitsource{elliptic-operators-and-boundary-problems/src/banach-foundation-bridges.md:416-452}
-\unituses{\texttt{OA:foundations-of-von-neumann-algebras/hahn-banach-baire-and-the-basic-theorems-on-banach-spaces\#5}, \ref{ma:countable-seminorm-metric}, \ref{ma:smooth-test-space-completeness}, \ref{ma:euclidean-compactness-equivalences}}\end{unitnotes}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}416-\allowbreak{}452}
+\unituses{\texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}hahn-\allowbreak{}banach-\allowbreak{}baire-\allowbreak{}and-\allowbreak{}the-\allowbreak{}basic-\allowbreak{}theorems-\allowbreak{}on-\allowbreak{}banach-\allowbreak{}spaces\#\allowbreak{}5}, \ref{ma:countable-seminorm-metric}, \ref{ma:smooth-test-space-completeness}, \ref{ma:euclidean-compactness-equivalences}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}379-\allowbreak{}407}\end{unitnotes}
 
 \section{Worked analytic examples}
 \begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. \end{standing}
@@ -578,7 +724,7 @@ On the real line let \(Tf=1_{[0,8]}\int_0^2f(x)\,dx\). Find its exact \(L^p\to L
 \end{equation*}
 The upper bound is attained by \(f=1_{[0,2]}\): its norm is \(2^{1/p}\), and its output is \(2\,1_{[0,8]}\). The same calculation includes both infinite endpoints. On the indicated segment \(1/p'=\theta/2\) and \(1/q=\theta/2\), so (S10) is \(16^{\theta/2}=4^\theta\). Its endpoint norms are 1 and 4, giving equality in (S4) at every parameter.
 \end{proof}
-\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:784-784}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}estimates-\allowbreak{}and-\allowbreak{}weak-\allowbreak{}gradient-\allowbreak{}embeddings.\allowbreak{}md:\allowbreak{}784-\allowbreak{}784}
 \unituses{\ref{ma:riesz-thorin-interpolation-holds-with-all-endpoints-on-arbitrary-measure-spaces-an01}, \ref{ma:holder-minkowski-euclidean-young}}\end{unitnotes}
 \begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. \end{standing}
 \begin{exercise}[Finite-measure output tests miss nonzero operators on a nonsemifinite space]\label{ma:finite-measure-output-tests-miss-nonzero-operators-on-a-nonsemifinite-space-an01}
@@ -589,5 +735,5 @@ Give a one-point measure space \(Y\) on which every nonzero set has infinite mea
 
 Take \(X=\{x_0\}\) with mass one, and \(Tf(y_0)=f(x_0)\). All input \(L^p(X)\) norms are the absolute value. Thus for any \(p_0,p_1\) and \(q_0=q_1=\infty\), both endpoint constants are one and the interpolated norm is one. Every pairing against a finite-measure-support simple output test is zero, even when \(Tf\ne0\). The countable-boundary-values argument (S9) instead controls the actual output representative and proves its infinity norm directly.
 \end{proof}
-\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:788-788}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}estimates-\allowbreak{}and-\allowbreak{}weak-\allowbreak{}gradient-\allowbreak{}embeddings.\allowbreak{}md:\allowbreak{}788-\allowbreak{}788}
 \unituses{\ref{ma:riesz-thorin-interpolation-holds-with-all-endpoints-on-arbitrary-measure-spaces-an01}, \ref{ma:general-measure-completion-convergence}}\end{unitnotes}
