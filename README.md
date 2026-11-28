@@ -11,11 +11,13 @@ results it rests on, and the original authors credited. Free to use, under CC0 1
 
 
 
+
+
 ## The assembled chapters (working state)
 
-[`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) (3335 pages) is the reference as far as the review
-has reached: 44 chapters with 4757 units, 4654 of them with their proofs, and 641
-restatements listed under the unit that is their home. It is the review's checkpoint 09 (28 November 2026), and it
+[`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) (4206 pages) is the reference as far as the review
+has reached: 46 chapters with 5992 units, 5865 of them with their proofs, and 746
+restatements listed under the unit that is their home. It is the review's checkpoint 11 (28 November 2026), and it
 grows as the review goes on.
 
 - **The text is the lessons' own.** Each unit is the CC0 lesson text at the lines the review cut for it, converted from

@@ -105,7 +105,7 @@ They are absolutely integrable: for small \(\epsilon\) both \(y\) and \(\chi(x)\
 \((h*\eta_\epsilon)(v)=\int h(v-\epsilon t)\eta(t)\,dt\);
 uniform continuity of \(h\) shows uniform convergence to \(h(v)\). The fixed compact \(\chi^{-1}(L)\) then shows that the second expression tends to \(\int_V\phi(\chi(x))J(x)\,dx\). This proves (3.0a) on \(C_c(W)\).
 
-The image under \(\chi\) of \(J(x)\,dx\) is a locally finite Radon measure: compact inverse images are compact, and the inner and outer approximations for the continuous weighted Lebesgue measure transfer under the homeomorphism. The uniqueness part of the proved positive Riesz theorem in U008 identifies it with Lebesgue measure on \(W\). Indicators, simple functions and monotone convergence give all nonnegative Borel \(b\); positive and negative parts give the integrable versions. This also extends to completed Lebesgue measures. A homeomorphism maps Borel sets to Borel sets, and the indicator identity says that a Borel set and its image are simultaneously null, since \(J>0\); every subset of a null Borel set is therefore carried to a null measurable set. \(\square\)
+The image under \(\chi\) of \(J(x)\,dx\) is a locally finite Radon measure: compact inverse images are compact, and the inner and outer approximations for the continuous weighted Lebesgue measure transfer under the homeomorphism. The uniqueness part of the proved positive Riesz theorem in U008 identifies it with Lebesgue measure on \(W\). Indicators, simple functions and monotone convergence give all nonnegative Borel \(b\); positive and negative parts give the integrable versions. This also extends to completed Lebesgue measures. A homeomorphism maps Borel sets to Borel sets, and the indicator identity says that a Borel set and its image are simultaneously null, since \(J>0\); every subset of a null Borel set is therefore carried to a null measurable set.
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}zero-\allowbreak{}hypersurfaces-\allowbreak{}as-\allowbreak{}curvature-\allowbreak{}measures.\allowbreak{}md:\allowbreak{}112-\allowbreak{}120}
 \unituses{\ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:positive-linear-forms-on-tests-are-radon-measures}}\end{unitnotes}
@@ -542,7 +542,112 @@ The endpoints do not require deletion of any contribution. On
 the newly added radius-zero and angle-\(2\pi\) sets lie on coordinate lines and have coordinate measure zero. Define the weighted integrand to be zero on the radius-zero line, including if \(f(0)=+\infty\). Its density there is zero. The extra angle is a copy of the positive horizontal ray, already null in the original plane. Therefore adding either endpoint changes neither integral. This accounts explicitly for the collapsed origin and duplicated ray rather than asserting that \(\Phi\) is injective on \(\overline D\).
 \end{proof}
 \begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}876-\allowbreak{}995}
-\unituses{\ref{ma:polar-coordinates-annular-sector-area}, \ref{ma:euclidean-lebesgue-measure-construction}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:general-measure-completion-convergence}, \ref{ma:dynkin-generation-measurable-sections}, \ref{ma:trigonometry-arctangent-circle-length}}\end{unitnotes}
+\unituses{\ref{ma:polar-coordinates-annular-sector-area}, \ref{ma:euclidean-lebesgue-measure-construction}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:general-measure-completion-convergence}, \ref{ma:dynkin-generation-measurable-sections}, \ref{ma:trigonometry-arctangent-circle-length}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}824-\allowbreak{}935}\end{unitnotes}
+
+\section{Compact derivative budgets}
+\begin{standing}Locally integrable real g; the trace sequence or family converges locally in L1 to g and weakly against C\_c to a signed Radon sigma. No positivity of sigma is required.\end{standing}
+\begin{lemma}[a local L1 boundary limit identifies any agreeing weak signed radon trace]\label{ma:a-local-L1-boundary-limit-identifies-any-agreeing-weak-signed-radon-trace}
+For each such test, (CN4.1) also makes the limit equal to \(\int g\phi\,dx\). Equality of all continuous compact pairings determines a Radon measure, so
+
+\begin{equation*}
+d\sigma(x)=g(x)\,dx,\qquad
+ d|\sigma|(x)=|g(x)|\,dx.
+\tag{CN5.2}
+\end{equation*}
+
+The variation assertion follows directly from the positive and negative parts of the real density; the sets where \(g\ge0\) and \(g<0\) realize its variation. The extended values at a locally finite zero set do not alter this measure.
+\end{lemma}
+\begin{proof}
+For each such test, (CN4.1) also makes the limit equal to \(\int g\phi\,dx\). Equality of all continuous compact pairings determines a Radon measure, so
+
+\begin{equation*}
+d\sigma(x)=g(x)\,dx,\qquad
+ d|\sigma|(x)=|g(x)|\,dx.
+\tag{CN5.2}
+\end{equation*}
+
+The variation assertion follows directly from the positive and negative parts of the real density; the sets where \(g\ge0\) and \(g<0\) realize its variation. The extended values at a locally finite zero set do not alter this measure.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}support-\allowbreak{}and-\allowbreak{}the-\allowbreak{}carleman-\allowbreak{}condition.\allowbreak{}md:\allowbreak{}362-\allowbreak{}369}
+\unituses{\ref{ma:all-continuous-compact-boundary-pairings-fix-the-signed-radon-trace}}\end{unitnotes}
+\begin{standing}Real locally integrable density g and its signed Radon measure; apply to g=log|F| after the trace has been identified.\end{standing}
+\begin{lemma}[the total variation of a real density is its absolute value density and comparable weights preserve finiteness]\label{ma:the-total-variation-of-a-real-density-is-its-absolute-value-density-and-comparable-weights-preserve-finiteness}
+\begin{equation*}
+d\sigma(x)=g(x)\,dx,\qquad
+ d|\sigma|(x)=|g(x)|\,dx.
+\tag{CN5.2}
+\end{equation*}
+
+The variation assertion follows directly from the positive and negative parts of the real density; the sets where \(g\ge0\) and \(g<0\) realize its variation. The extended values at a locally finite zero set do not alter this measure.
+
+Since
+\(1+x^2\le(1+|x|)^2\le2(1+x^2)\),
+the weighted variation in (CN5.1) gives
+
+\begin{equation*}
+\int_{\mathbb R}\frac{|\log|F(x)||}{1+x^2}\,dx<\infty,
+ \qquad
+ \int_{\mathbb R}\frac{\log|F(x)|}{1+x^2}\,dx>-\infty.
+\tag{CN5.3}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The variation assertion follows directly from the positive and negative parts of the real density; the sets where \(g\ge0\) and \(g<0\) realize its variation. The extended values at a locally finite zero set do not alter this measure.
+
+Since
+\(1+x^2\le(1+|x|)^2\le2(1+x^2)\),
+the weighted variation in (CN5.1) gives
+
+\begin{equation*}
+\int_{\mathbb R}\frac{|\log|F(x)||}{1+x^2}\,dx<\infty,
+ \qquad
+ \int_{\mathbb R}\frac{\log|F(x)|}{1+x^2}\,dx>-\infty.
+\tag{CN5.3}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}support-\allowbreak{}and-\allowbreak{}the-\allowbreak{}carleman-\allowbreak{}condition.\allowbreak{}md:\allowbreak{}365-\allowbreak{}378}\end{unitnotes}
+\begin{standing}Any positive thresholds M\_j>=M1 and T=sum log-plus(r/M\_j); ordering is sufficient for this lower-bound hypothesis but is not otherwise needed in this equality. Finite sequences are included.\end{standing}
+\begin{lemma}[nonnegative threshold loss integrals add to the reciprocal series before convergence is known]\label{ma:nonnegative-threshold-loss-integrals-add-to-the-reciprocal-series-before-convergence-is-known}
+Each summand of \(T\) is nonnegative. Tonelli applies before any conclusion about convergence of the sum. Since \(M_j\ge M_1\),
+
+\begin{equation*}
+\begin{aligned}
+ \int_{M_1}^{\infty}T(r)\frac{dr}{r^2}
+ &=\sum_{j\ge1}\int_{M_j}^{\infty}\log(r/M_j)\frac{dr}{r^2}\\
+ &=\sum_{j\ge1}\frac1{M_j}.
+ \end{aligned}
+\tag{CN7.3}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Each summand of \(T\) is nonnegative. Tonelli applies before any conclusion about convergence of the sum. Since \(M_j\ge M_1\),
+
+\begin{equation*}
+\begin{aligned}
+ \int_{M_1}^{\infty}T(r)\frac{dr}{r^2}
+ &=\sum_{j\ge1}\int_{M_j}^{\infty}\log(r/M_j)\frac{dr}{r^2}\\
+ &=\sum_{j\ge1}\frac1{M_j}.
+ \end{aligned}
+\tag{CN7.3}
+\end{equation*}
+
+To verify the last identity, integrate by parts. The boundary term
+\(-\log(r/M_j)/r\) vanishes at \(M_j\) and infinity; the remaining integral is \(\int_{M_j}^\infty r^{-2}dr=1/M_j\). Finiteness in (CN7.2) proves the theorem.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}support-\allowbreak{}and-\allowbreak{}the-\allowbreak{}carleman-\allowbreak{}condition.\allowbreak{}md:\allowbreak{}444-\allowbreak{}451}
+\unituses{\ref{ma:each-positive-threshold-has-the-exact-logarithmic-integral-one-over-threshold}, \texttt{OA:\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools\#\allowbreak{}3}}\end{unitnotes}
+
+\section{Corank geometry}
+\begin{standing}Real smooth homogeneous canonical relations in the product with second symplectic sign reversed; omega=d xi wedge dx and positive cotangent dilations. Ordinary S\_(1,0) FIOs, half-density kernels, finite-rank smooth bundles, nonzero individual covectors, compact localizations. \end{standing}
+\begin{lemma}[Arbitrary finite product measures have Tonelli and Fubini with the completed-product null-section extension]\label{ma:an-04-corank-geometry-and-sufficient-continuity-38-arbitrary-finite-product-measures-have-tonelli-and-fubini-with-the-completed-product-null-section-extension}
+The finite-product integration needed here also holds for arbitrary finite parameter measures. To see this directly, consider the product sigma-algebra. Measurable rectangles have measurable sections and measurable section measures. The sets with that property form a Dynkin class: complements subtract from the fixed finite total measure, and disjoint unions use monotone convergence. The generating-class proof M1 therefore gives the property for all product-measurable sets. Define the product measure of such a set \(E\) to be \(\int\nu(E_s)\,d\mu(s)\). Disjoint additivity and monotone convergence show countable additivity; on rectangles this is the product of the two measures. Reversing the factors gives another finite measure with the same rectangle values. Applying the same Dynkin-class argument to the sets on which they agree proves equality on the product sigma-algebra. Increasing simple approximation now proves Tonelli, and the integrable positive and negative parts give Fubini. A subset of a product null set has null sections outside a null set, since the section-measure integral is zero; completing the measures therefore gives the same almost-everywhere statements. This is the whole finite-product proof required here, without restricting the parameter sets to coordinate boxes.
+\end{lemma}
+\begin{proof}
+The finite-product integration needed here also holds for arbitrary finite parameter measures. To see this directly, consider the product sigma-algebra. Measurable rectangles have measurable sections and measurable section measures. The sets with that property form a Dynkin class: complements subtract from the fixed finite total measure, and disjoint unions use monotone convergence. The generating-class proof M1 therefore gives the property for all product-measurable sets. Define the product measure of such a set \(E\) to be \(\int\nu(E_s)\,d\mu(s)\). Disjoint additivity and monotone convergence show countable additivity; on rectangles this is the product of the two measures. Reversing the factors gives another finite measure with the same rectangle values. Applying the same Dynkin-class argument to the sets on which they agree proves equality on the product sigma-algebra. Increasing simple approximation now proves Tonelli, and the integrable positive and negative parts give Fubini. A subset of a product null set has null sections outside a null set, since the section-measure integral is zero; completing the measures therefore gives the same almost-everywhere statements. This is the whole finite-product proof required here, without restricting the parameter sets to coordinate boxes.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}corank-\allowbreak{}continuity/\allowbreak{}corank-\allowbreak{}geometry-\allowbreak{}and-\allowbreak{}sufficient-\allowbreak{}continuity.\allowbreak{}md:\allowbreak{}278-\allowbreak{}278}
+\unituses{\ref{ma:general-measure-completion-convergence}, \ref{ma:dynkin-generation-measurable-sections}, \ref{ma:sigma-finite-product-measure}, \ref{ma:sigma-finite-tonelli-fubini}}\end{unitnotes}
 
 \section{Curve geometry}
 \begin{standing}alpha:[a,b] to R\textasciicircum{}2 is an injective regular C\textasciicircum{}1 map on a compact nondegenerate interval, so alpha prime is nonzero, with one-sided endpoint derivatives. A finite collection of such arcs may meet only at endpoints. Surface measure on graph pieces uses sqrt(1+|gamma prime|\textasciicircum{}2) dx.\end{standing}
@@ -628,7 +733,7 @@ Choose compact smooth \(f_k\to f\) in \(L^1\), using the exact density theorem c
 For a fixed \(\delta>0\), the set where the left side exceeds \(\delta\) has measure at most
 \(2(3^d+1)\|f-f_k\|_1/\delta\), by (1.5) and the elementary integral bound
 \(|\{|a|>\delta/2\}|\leq2\|a\|_1/\delta\).
-Even without first checking measurability of that limsup set, the displayed inclusions bound its outer measure by the same quantity. Let \(k\to\infty\), then take positive rational \(\delta\). Completeness of Lebesgue measure makes the resulting exceptional set measurable and null. This proves (1.4) almost everywhere. For local \(f\), multiply by cutoffs equal to one on a countable increasing family of cubes. On their interiors sufficiently small averaging cubes are unaffected. Their null exceptional sets have null union. \(\square\)
+Even without first checking measurability of that limsup set, the displayed inclusions bound its outer measure by the same quantity. Let \(k\to\infty\), then take positive rational \(\delta\). Completeness of Lebesgue measure makes the resulting exceptional set measurable and null. This proves (1.4) almost everywhere. For local \(f\), multiply by cutoffs equal to one on a countable increasing family of cubes. On their interiors sufficiently small averaging cubes are unaffected. Their null exceptional sets have null union.
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}lipschitz-\allowbreak{}graphs-\allowbreak{}and-\allowbreak{}surface-\allowbreak{}measures.\allowbreak{}md:\allowbreak{}66-\allowbreak{}75}
 \unitcredit{Henri Lebesgue, \emph{Sur l’intégration des fonctions discontinues} (1910)}
@@ -786,7 +891,7 @@ For \(n=1\), take counting measure on \(S=\{-1,1\}\). Formula (A14) is the split
 If \(Q\) is a closed cube and \(\delta:Q\to(0,\infty)\) is any function, there is a finite subdivision of \(Q\) into closed dyadic cubes with disjoint interiors, with one tag \(x_R\in R\) per cube, such that \(R\subset B(x_R,\delta(x_R))\).
 \end{lemma}
 \begin{proof}
-Call a dyadic cube good if it admits such a finite partition. If all its \(2^n\) children are good, their finitely many partitions combine to make it good. If \(Q\) were bad, choose a bad child, then a bad child of that child, indefinitely. The resulting nested closed cubes have side lengths tending to zero. For each coordinate their nested intervals have a unique common point, obtained as the supremum of the left endpoints; it is no larger than every right endpoint, and their lengths tending to zero give uniqueness. Thus the cubes have a common point \(x\). A sufficiently small member has diameter less than \(\delta(x)\) and contains \(x\), so its one-cube partition with tag \(x\) is good. This contradiction proves the assertion. \(\square\)
+Call a dyadic cube good if it admits such a finite partition. If all its \(2^n\) children are good, their finitely many partitions combine to make it good. If \(Q\) were bad, choose a bad child, then a bad child of that child, indefinitely. The resulting nested closed cubes have side lengths tending to zero. For each coordinate their nested intervals have a unique common point, obtained as the supremum of the left endpoints; it is no larger than every right endpoint, and their lengths tending to zero give uniqueness. Thus the cubes have a common point \(x\). A sufficiently small member has diameter less than \(\delta(x)\) and contains \(x\), so its one-cube partition with tag \(x\) is good. This contradiction proves the assertion.
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}boundary-\allowbreak{}flux-\allowbreak{}and-\allowbreak{}weak-\allowbreak{}identities.\allowbreak{}md:\allowbreak{}343-\allowbreak{}343}
 \unitcredit{Pierre Cousin, \emph{Sur les fonctions de n variables complexes} (1895)}
@@ -932,10 +1037,102 @@ If \(f_\lambda\) and \(f\) are integrable and
 \end{equation*}
 This is the precise uniform-error result used in Theorem 9.1.1. It does
 not assume that an arbitrary pointwise limit can pass through an integral.
-\(\square\)
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261004-\allowbreak{}free-\allowbreak{}stationary-\allowbreak{}phase/\allowbreak{}integration-\allowbreak{}prerequisite-\allowbreak{}completions.\allowbreak{}md:\allowbreak{}290-\allowbreak{}323}
 \unituses{\ref{ma:oriented-riemann-integral}, \ref{ma:euclidean-norm-and-completeness}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+
+\section{Halfspace boundary measures}
+\begin{standing}Real Euclidean dimension n>=2; H=\{(z,t):t>0\}. The sphere area is s\_n, ordinary unnormalized surface measure. Delta=sum partial\_j\textasciicircum{}2, E\_2=log|x|/(2*pi), E\_\allowbreak{}n=-\allowbreak{}|x|\textasciicircum{}(2-\allowbreak{}n)/\allowbreak{}((n-\allowbreak{}2)*s\_\allowbreak{}n).\allowbreak{} Reflection is y*=(eta,-s), G=E(x-y)-E(x-y*), P=2*t/\allowbreak{}(s\_\allowbreak{}n*(|z-\allowbreak{}eta|\textasciicircum{}2+t\textasciicircum{}2)\textasciicircum{}(n/\allowbreak{}2)).\allowbreak{} Subharmonic means upper semicontinuous with values in [-\allowbreak{}infinity,infinity), satisfying every interior closed-ball sphere submean inequality. An identically minus-infinite component is permitted when the statement does not explicitly exclude it. A sequence of finite positive sphere measures with one common mass bound; for the GR application their masses are exactly s\_n*U(0).\end{standing}
+\begin{lemma}[bounded positive measures on the sphere have a weakly convergent subsequence]\label{ma:bounded-positive-measures-on-the-sphere-have-a-weakly-convergent-subsequence}
+We spell out the compact-measure limit. The continuous functions on the sphere have a countable uniformly dense family: extend \(f\) radially to an annulus, multiply by a continuous cutoff which is zero near the origin, and interpolate on progressively finer rational rectangular grids in a surrounding cube, approximating the nodal values by rationals. Uniform continuity bounds the interpolation error; restrictions of these countably many interpolants give the family. Along \(r_j\uparrow1\), successively extract convergent scalar integrals for that family, and take a diagonal subsequence. The common mass bounds every pairing by \(s_nU(0)\|f\|_\infty\), so the limiting values extend to a positive functional on all continuous sphere functions.
+
+To represent that functional, apply L131 NP3's open-set measure construction to \(\phi\mapsto L(\phi|_S)\) on \(C_c(\mathbb R^n)\). It is positive and bounded on every compact support. Its measure is supported on the sphere, since tests supported away from it pair to zero. A cutoff equal to one near the sphere gives total mass \(s_nU(0)\). Its restriction is the finite measure \(\lambda\). This proves weak convergence of the selected \(\lambda_r\).
+\end{lemma}
+\begin{proof}
+We spell out the compact-measure limit. The continuous functions on the sphere have a countable uniformly dense family: extend \(f\) radially to an annulus, multiply by a continuous cutoff which is zero near the origin, and interpolate on progressively finer rational rectangular grids in a surrounding cube, approximating the nodal values by rationals. Uniform continuity bounds the interpolation error; restrictions of these countably many interpolants give the family. Along \(r_j\uparrow1\), successively extract convergent scalar integrals for that family, and take a diagonal subsequence. The common mass bounds every pairing by \(s_nU(0)\|f\|_\infty\), so the limiting values extend to a positive functional on all continuous sphere functions.
+
+To represent that functional, apply L131 NP3's open-set measure construction to \(\phi\mapsto L(\phi|_S)\) on \(C_c(\mathbb R^n)\). It is positive and bounded on every compact support. Its measure is supported on the sphere, since tests supported away from it pair to zero. A cutoff equal to one near the sphere gives total mass \(s_nU(0)\). Its restriction is the finite measure \(\lambda\). This proves weak convergence of the selected \(\lambda_r\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}boundary-\allowbreak{}measures-\allowbreak{}and-\allowbreak{}green-\allowbreak{}potentials-\allowbreak{}in-\allowbreak{}a-\allowbreak{}half-\allowbreak{}space.\allowbreak{}md:\allowbreak{}440-\allowbreak{}442}
+\unituses{\ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:positive-linear-forms-on-tests-are-radon-measures}}\end{unitnotes}
+\begin{standing}Real Euclidean dimension n>=2; H=\{(z,t):t>0\}. The sphere area is s\_n, ordinary unnormalized surface measure. Delta=sum partial\_j\textasciicircum{}2, E\_2=log|x|/(2*pi), E\_\allowbreak{}n=-\allowbreak{}|x|\textasciicircum{}(2-\allowbreak{}n)/\allowbreak{}((n-\allowbreak{}2)*s\_\allowbreak{}n).\allowbreak{} Reflection is y*=(eta,-s), G=E(x-y)-E(x-y*), P=2*t/\allowbreak{}(s\_\allowbreak{}n*(|z-\allowbreak{}eta|\textasciicircum{}2+t\textasciicircum{}2)\textasciicircum{}(n/\allowbreak{}2)).\allowbreak{} Subharmonic means upper semicontinuous with values in [-\allowbreak{}infinity,infinity), satisfying every interior closed-ball sphere submean inequality. An identically minus-infinite component is permitted when the statement does not explicitly exclude it. Finite real C0 and positive weighted rho; total variations may be infinite before weighting.\end{standing}
+\begin{lemma}[the signed boundary measure has finite weighted variation and no positive singular part]\label{ma:the-signed-boundary-measure-has-finite-weighted-variation-and-no-positive-singular-part}
+\begin{equation*}
+\sigma=C_0\,d\eta-\rho.
+\tag{GR29}
+\end{equation*}
+
+This proves (GR6) and \(\sigma\le C_0\,d\eta\). Its weighted total variation is finite: \(|\sigma|\le |C_0|\,d\eta+\rho\), (GR28) controls \(\rho\), and \(\int(1+|\eta|)^{-n}d\eta<\infty\) in dimension \(n-1\). The estimate follows directly by polar integration, with radial tail \(r^{-2}\).
+\end{lemma}
+\begin{proof}
+This proves (GR6) and \(\sigma\le C_0\,d\eta\). Its weighted total variation is finite: \(|\sigma|\le |C_0|\,d\eta+\rho\), (GR28) controls \(\rho\), and \(\int(1+|\eta|)^{-n}d\eta<\infty\) in dimension \(n-1\). The estimate follows directly by polar integration, with radial tail \(r^{-2}\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}boundary-\allowbreak{}measures-\allowbreak{}and-\allowbreak{}green-\allowbreak{}potentials-\allowbreak{}in-\allowbreak{}a-\allowbreak{}half-\allowbreak{}space.\allowbreak{}md:\allowbreak{}545-\allowbreak{}549}
+\unituses{\ref{ma:the-kelvin-sphere-measure-has-an-exact-boundary-pushforward-and-height-atom}, \ref{ma:polar-integration-from-graph-surface-measure-and-flux}}\end{unitnotes}
+\begin{standing}Real Euclidean dimension n>=2; H=\{(z,t):t>0\}. The sphere area is s\_n, ordinary unnormalized surface measure. Delta=sum partial\_j\textasciicircum{}2, E\_2=log|x|/(2*pi), E\_\allowbreak{}n=-\allowbreak{}|x|\textasciicircum{}(2-\allowbreak{}n)/\allowbreak{}((n-\allowbreak{}2)*s\_\allowbreak{}n).\allowbreak{} Reflection is y*=(eta,-s), G=E(x-y)-E(x-y*), P=2*t/\allowbreak{}(s\_\allowbreak{}n*(|z-\allowbreak{}eta|\textasciicircum{}2+t\textasciicircum{}2)\textasciicircum{}(n/\allowbreak{}2)).\allowbreak{} Subharmonic means upper semicontinuous with values in [-\allowbreak{}infinity,infinity), satisfying every interior closed-ball sphere submean inequality. An identically minus-infinite component is permitted when the statement does not explicitly exclude it. Both candidate representations have their finite weighted masses and gamma is specified by the envelope limit.\end{standing}
+\begin{lemma}[all continuous compact boundary pairings fix the signed radon trace]\label{ma:all-continuous-compact-boundary-pairings-fix-the-signed-radon-trace}
+The height term contributes \(\gamma t\int\phi\to0\). Combining this with (GR32) proves (GR7). The representation already shows that every slice is locally integrable. Finally \(\mu=\Delta v\) is fixed, \(\gamma\) is fixed by (GR4), and (GR7) fixes every continuous compact pairing with \(\sigma\); these determine a Radon measure uniquely. This proves uniqueness and completes the theorem.
+\end{lemma}
+\begin{proof}
+The height term contributes \(\gamma t\int\phi\to0\). Combining this with (GR32) proves (GR7). The representation already shows that every slice is locally integrable. Finally \(\mu=\Delta v\) is fixed, \(\gamma\) is fixed by (GR4), and (GR7) fixes every continuous compact pairing with \(\sigma\); these determine a Radon measure uniquely. This proves uniqueness and completes the theorem.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}boundary-\allowbreak{}measures-\allowbreak{}and-\allowbreak{}green-\allowbreak{}potentials-\allowbreak{}in-\allowbreak{}a-\allowbreak{}half-\allowbreak{}space.\allowbreak{}md:\allowbreak{}604-\allowbreak{}604}
+\unituses{\ref{ma:positive-linear-forms-on-tests-are-radon-measures}}\end{unitnotes}
+
+\section{Hamilton geometry selected}
+\begin{standing}Real finite-dimensional symplectic geometry and smooth conic Lagrangian branches. For frequency normal forms, kernels are ordinary S\_(1,0) Lagrangian distributions, half densities, with nonzero individual X and Y covectors, compact localizations and interior conic supports. \end{standing}
+\begin{lemma}[A nonzero real polynomial has a Lebesgue-null zero set in every finite dimension]\label{ma:an-04-hamilton-fields-and-subprincipal-transport-16-a-nonzero-real-polynomial-has-a-lebesgue-null-zero-set-in-every-finite-dimension}
+Existence proves that this polynomial is not identically zero. A one-variable nonzero polynomial of degree \(d\) has at most \(d\) roots: for a root \(c\), each difference \(t^k-c^k\) is \((t-c)\sum_{j=0}^{k-1}t^{k-1-j}c^j\); dividing off this factor reduces the degree, and induction proves the bound. A finite set has measure zero by covering its points with intervals of arbitrarily small total length. A nonzero real polynomial in several variables has a null zero set: by induction on the number of variables, outside the null common zero set of a nonzero coefficient polynomial its one-variable slices have finitely many roots. Fubini on each bounded box, followed by their countable union, proves the assertion. This proves the lemma. ∎
+\end{lemma}
+\begin{proof}
+Existence proves that this polynomial is not identically zero. A one-variable nonzero polynomial of degree \(d\) has at most \(d\) roots: for a root \(c\), each difference \(t^k-c^k\) is \((t-c)\sum_{j=0}^{k-1}t^{k-1-j}c^j\); dividing off this factor reduces the degree, and induction proves the bound. A finite set has measure zero by covering its points with intervals of arbitrarily small total length. A nonzero real polynomial in several variables has a null zero set: by induction on the number of variables, outside the null common zero set of a nonzero coefficient polynomial its one-variable slices have finitely many roots. Fubini on each bounded box, followed by their countable union, proves the assertion. This proves the lemma.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}subprincipal-\allowbreak{}transport/\allowbreak{}hamilton-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}subprincipal-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}135-\allowbreak{}135}
+\unituses{\ref{ma:exact-linear-polynomial-division-identity}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:general-measure-completion-convergence}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
+\section{Integrability estimates}
+\begin{standing}n is a positive integer, bracket<xi>=(1+|xi|\textasciicircum{}2)\textasciicircum{}(1/\allowbreak{}2), and Lebesgue measure is the completed coordinate measure. A\_\allowbreak{}n\textasciicircum{}2=2\textasciicircum{}n+2\textasciicircum{}(2n)/\allowbreak{}(1-\allowbreak{}2\textasciicircum{}(-\allowbreak{}n)).\allowbreak{}\end{standing}
+\begin{lemma}[The integral of<xi>\textasciicircum{}(-2n) is at most2\textasciicircum{}n+2\textasciicircum{}(2n)/(1-2\textasciicircum{}(-n))]\label{ma:explicit-dyadic-shell-bound-for-negative-two-n-weight}
+On \(|\xi|\le1\), the integral of \(\langle\xi\rangle^{-2n}\) is at most the volume \(2^n\) of the enclosing cube. On the shell \(2^j<|\xi|\le2^{j+1}\), \(j\ge0\), this integrand is at most \(2^{-2nj}\), whereas the enclosing cube has volume \(2^{n(j+2)}\). Summing the geometric series gives
+
+\begin{equation*}
+\begin{gathered}
+\int_{\mathbb R^n}\langle\xi\rangle^{-2n}\,d\xi
+\\
+\le 2^n+2^{2n}\sum_{j=0}^{\infty}2^{-nj}=A_n^2.
+\end{gathered}
+\tag{3}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+On \(|\xi|\le1\), the integral of \(\langle\xi\rangle^{-2n}\) is at most the volume \(2^n\) of the enclosing cube. On the shell \(2^j<|\xi|\le2^{j+1}\), \(j\ge0\), this integrand is at most \(2^{-2nj}\), whereas the enclosing cube has volume \(2^{n(j+2)}\). Summing the geometric series gives
+
+\begin{equation*}
+\begin{gathered}
+\int_{\mathbb R^n}\langle\xi\rangle^{-2n}\,d\xi
+\\
+\le 2^n+2^{2n}\sum_{j=0}^{\infty}2^{-nj}=A_n^2.
+\end{gathered}
+\tag{3}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}fixed-\allowbreak{}support-\allowbreak{}derivatives-\allowbreak{}and-\allowbreak{}fourier-\allowbreak{}graphs.\allowbreak{}md:\allowbreak{}44-\allowbreak{}53}
+\unituses{\ref{ma:euclidean-lebesgue-measure-construction}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}Use d>=0 and completed Lebesgue measure on R\textasciicircum{}d; R\textasciicircum{}0 has mass1. Ff(xi)=integral exp(-i*x dot xi)f(x)dx, Gh(x)=(2pi)\textasciicircum{}(-\allowbreak{}d)integral exp(i*x dot xi)h(xi)dx, D=-i*partial and reflection Rf(x)=f(-x). Schwartz topology has all monomial seminorms sup|x\textasciicircum{}alpha partial\textasciicircum{}beta f|. Distributions are complex-linear on tests. Lp denotes classes modulo almost-everywhere equality for the original measure; L2 inner products are linear in the first argument. No pointwise inversion is asserted for arbitrary L2 classes.\end{standing}
+\begin{lemma}[The negative Fourier weight of exponent2s is integrable when2s exceeds the dimension]\label{ma:dyadic-shell-integrability-of-fourier-weights}
+When \(s>d/2\), Cauchy--Schwarz yields
+\[
+\|Fu\|_1\leq
+\|\langle\xi\rangle^{-s}\|_2
+\|\langle\xi\rangle^sFu\|_2.
+\]
+The first norm is finite: the integral inside the unit ball is bounded; the annulus \(2^k\leq|\xi|<2^{k+1}\) contributes at most a constant times \(2^{k(d-2s)}\), whose sum converges. This is the precise integer-derivative control used in the local multiplier estimate.
+\end{lemma}
+\begin{proof}
+The first norm is finite: the integral inside the unit ball is bounded; the annulus \(2^k\leq|\xi|<2^{k+1}\) contributes at most a constant times \(2^{k(d-2s)}\), whose sum converges. This is the precise integer-derivative control used in the local multiplier estimate.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}prerequisite-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}85-\allowbreak{}91}
+\unituses{\ref{ma:euclidean-lebesgue-measure-construction}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
 
 \section{Integral inequalities}
 \begin{standing}For Euclidean assertions n is a positive integer and the measure is completed Lebesgue measure constructed from coordinate-box covers. Lp functions are equivalence classes modulo almost-everywhere equality; representatives and exceptional measurable null sets are kept explicit. General-measure assertions use the specified sigma-algebra and require no sigma-finiteness unless stated. Product construction and Fubini use sigma-finite factors, and completed products have only almost-everywhere section assertions. Scalar calculus and cutoff providers are explicit dependencies.\end{standing}
@@ -1009,6 +1206,47 @@ If \(r=\infty\), then \(1/p+1/q=1\), so (LP6) proves (LP9) directly for each def
 \unituses{\ref{ma:positive-real-power-convexity}, \texttt{OA:\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools\#\allowbreak{}7}, \ref{ma:euclidean-young-convolution-inequality}}
 \unitalso{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}738-\allowbreak{}769; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}686-\allowbreak{}717; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}117-\allowbreak{}148}\end{unitnotes}
 
+\section{Integral norm estimates}
+\begin{standing}Use d>=0 and completed Lebesgue measure on R\textasciicircum{}d; R\textasciicircum{}0 has mass1. Ff(xi)=integral exp(-i*x dot xi)f(x)dx, Gh(x)=(2pi)\textasciicircum{}(-\allowbreak{}d)integral exp(i*x dot xi)h(xi)dx, D=-i*partial and reflection Rf(x)=f(-x). Schwartz topology has all monomial seminorms sup|x\textasciicircum{}alpha partial\textasciicircum{}beta f|. Distributions are complex-linear on tests. Lp denotes classes modulo almost-everywhere equality for the original measure; L2 inner products are linear in the first argument. No pointwise inversion is asserted for arbitrary L2 classes. On completed Lebesgue R\textasciicircum{}d take finite exponents a,c>=1, f in La intersect Lc, f\_j=1\_(|x|infty<=j and |f|<=j)*f. Choose rho nonnegative compact smooth with integral1 and rho\_\allowbreak{}epsilon=epsilon\textasciicircum{}(-\allowbreak{}d)rho(x/\allowbreak{}epsilon).\allowbreak{} For t=a or c set h\_\allowbreak{}z(x)=f\_\allowbreak{}j(x-\allowbreak{}epsilon*z)-\allowbreak{}f\_\allowbreak{}j(x) and M\_\allowbreak{}epsilon(x)=integral|rho(z)|*|h\_\allowbreak{}z(x)|dz; epsilon>0. All representatives and null-class changes use the actual affine/shear maps.\end{standing}
+\begin{lemma}[The translated bounded compact truncations satisfy the full integral triangle estimate in every finite Lp norm]\label{ma:scalar-integral-triangle-bound-for-translated-truncations}
+Fix an original finite exponent \(t\geq1\), the actual \(f_j\), and \(\varepsilon>0\). Put \(h_z(x)=f_j(x-\varepsilon z)-f_j(x)\) and \(M_\varepsilon(x)=\int|\rho(z)||h_z(x)|\,dz\). These are the original translated differences and their nonnegative integral envelope. The joint integrand is measurable for completed Lebesgue measure: first take a Borel representative of the given \(f_j\) class. Its coordinate compositions are Borel. Changing that representative on a null set \(N\) changes the composed functions only on the inverse images of \(N\times\mathbb R^d\) under the identity product map and the invertible shear \((x,z)\mapsto(x-\varepsilon z,z)\). Its inverse is \((w,z)\mapsto(w+\varepsilon z,z)\), its full block determinant is one, and completed product integration and affine substitution make both inverse images null. Thus the calculation respects the original completed classes. For each fixed \(x\), the section in \(z\) is also measurable by the invertible affine substitution \(z\mapsto x-\varepsilon z\).
+
+The original truncation gives \(|f_j|\leq j\) and support in \(Q_j=[-j,j]^d\). Consequently \(0\leq M_\varepsilon\leq2j\|\rho\|_1\), with support contained in the actual compact set \(Q_j\cup(Q_j+\varepsilon\operatorname{supp}\rho)\). It follows that \(M_\varepsilon\in L^t\). At \(t=1\), nonnegative Tonelli gives \(\|M_\varepsilon\|_1=\int|\rho(z)|\|h_z\|_1\,dz\). If \(t>1\), apply the proved scalar Hölder inequality with its actual conjugate exponent \(t'=t/(t-1)\). The full power satisfies \(\|M_\varepsilon^{t-1}\|_{t'}=\|M_\varepsilon\|_t^{t-1}\), since \((t-1)t'=t\). Nonnegative Tonelli then gives
+\begin{equation*}
+\begin{aligned}
+ \|M_\varepsilon\|_t^t
+ &=\int M_\varepsilon(x)^{t-1}
+              \left(\int|\rho(z)||h_z(x)|\,dz\right)dx\\
+ &=\int|\rho(z)|
+              \left(\int M_\varepsilon(x)^{t-1}|h_z(x)|\,dx\right)dz\\
+ &\leq\|M_\varepsilon\|_t^{t-1}
+                 \int|\rho(z)|\|h_z\|_t\,dz.
+ \end{aligned}
+\tag{FL3a}
+\end{equation*}
+The last integral is finite, because translation is an isometry and \(\|h_z\|_t\leq2\|f_j\|_t\). If \(\|M_\varepsilon\|_t>0\), division by its displayed positive power proves the integral triangle bound. If that norm is zero, the same bound is immediate without division. The exact difference formula (LP13), with both original scaling Jacobians retained, gives \(|\rho_\varepsilon*f_j-f_j|\leq M_\varepsilon\). Combining these two inequalities proves exactly (FL3), rather than replacing it by the weaker power-integral bound (LP14). Translation continuity makes \(\|h_z\|_t\to0\) for each fixed \(z\), and its original bound \(2|\rho(z)|\|f_j\|_t\) is integrable. Its dependence on \(z\) is continuous by that same translation theorem and the reverse norm inequality. Dominated convergence therefore proves the limit in (FL3) for each of the original exponents \(a,c\), without an infinite-dimensional integration theorem.
+\end{lemma}
+\begin{proof}
+\textbf{The full integral triangle estimate in (FL3).} Fix an original finite exponent \(t\geq1\), the actual \(f_j\), and \(\varepsilon>0\). Put \(h_z(x)=f_j(x-\varepsilon z)-f_j(x)\) and \(M_\varepsilon(x)=\int|\rho(z)||h_z(x)|\,dz\). These are the original translated differences and their nonnegative integral envelope. The joint integrand is measurable for completed Lebesgue measure: first take a Borel representative of the given \(f_j\) class. Its coordinate compositions are Borel. Changing that representative on a null set \(N\) changes the composed functions only on the inverse images of \(N\times\mathbb R^d\) under the identity product map and the invertible shear \((x,z)\mapsto(x-\varepsilon z,z)\). Its inverse is \((w,z)\mapsto(w+\varepsilon z,z)\), its full block determinant is one, and completed product integration and affine substitution make both inverse images null. Thus the calculation respects the original completed classes. For each fixed \(x\), the section in \(z\) is also measurable by the invertible affine substitution \(z\mapsto x-\varepsilon z\).
+
+The original truncation gives \(|f_j|\leq j\) and support in \(Q_j=[-j,j]^d\). Consequently \(0\leq M_\varepsilon\leq2j\|\rho\|_1\), with support contained in the actual compact set \(Q_j\cup(Q_j+\varepsilon\operatorname{supp}\rho)\). It follows that \(M_\varepsilon\in L^t\). At \(t=1\), nonnegative Tonelli gives \(\|M_\varepsilon\|_1=\int|\rho(z)|\|h_z\|_1\,dz\). If \(t>1\), apply the proved scalar Hölder inequality with its actual conjugate exponent \(t'=t/(t-1)\). The full power satisfies \(\|M_\varepsilon^{t-1}\|_{t'}=\|M_\varepsilon\|_t^{t-1}\), since \((t-1)t'=t\). Nonnegative Tonelli then gives
+\begin{equation*}
+\begin{aligned}
+ \|M_\varepsilon\|_t^t
+ &=\int M_\varepsilon(x)^{t-1}
+              \left(\int|\rho(z)||h_z(x)|\,dz\right)dx\\
+ &=\int|\rho(z)|
+              \left(\int M_\varepsilon(x)^{t-1}|h_z(x)|\,dx\right)dz\\
+ &\leq\|M_\varepsilon\|_t^{t-1}
+                 \int|\rho(z)|\|h_z\|_t\,dz.
+ \end{aligned}
+\tag{FL3a}
+\end{equation*}
+The last integral is finite, because translation is an isometry and \(\|h_z\|_t\leq2\|f_j\|_t\). If \(\|M_\varepsilon\|_t>0\), division by its displayed positive power proves the integral triangle bound. If that norm is zero, the same bound is immediate without division. The exact difference formula (LP13), with both original scaling Jacobians retained, gives \(|\rho_\varepsilon*f_j-f_j|\leq M_\varepsilon\). Combining these two inequalities proves exactly (FL3), rather than replacing it by the weaker power-integral bound (LP14). Translation continuity makes \(\|h_z\|_t\to0\) for each fixed \(z\), and its original bound \(2|\rho(z)|\|f_j\|_t\) is integrable. Its dependence on \(z\) is continuous by that same translation theorem and the reverse norm inequality. Dominated convergence therefore proves the limit in (FL3) for each of the original exponents \(a,c\), without an infinite-dimensional integration theorem.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}prerequisite-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}222-\allowbreak{}236}
+\unituses{\ref{ma:euclidean-convergence-fubini-affine-change}, \texttt{OA:\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools\#\allowbreak{}7}, \ref{ma:lp-translation-continuity-endpoint}}\end{unitnotes}
+
 \section{Integration estimates}
 \begin{standing}All pairings are complex bilinear (no conjugation). S(R\textasciicircum{}n) has increasing seminorms P\_\allowbreak{}N=max\_\allowbreak{}\{|alpha|<=N\} sup <x>\textasciicircum{}N|partial\textasciicircum{}alpha phi|, with <x>=(1+|x|\textasciicircum{}2)\textasciicircum{}(1/\allowbreak{}2).\allowbreak{} Fphi(xi)=integral exp(-\allowbreak{}ix.\allowbreak{}xi)phi(x)dx and Gphi(x)=(2pi)\textasciicircum{}(-\allowbreak{}n)integral exp(ix.\allowbreak{}xi)phi(xi)dx; distribution transforms are the corresponding test transposes. S-prime is the continuous dual. Weak topology tests individual Schwartz functions and strong topology is uniform on bounded Schwartz families. n is a positive integer unless the statement explicitly discusses dimension zero; support and local order are distributional.\end{standing}
 \begin{lemma}[The weight <x>\textasciicircum{}(-n-1) is integrable]\label{ma:euclidean-integrability-of-a-decaying-bracket-weight}
@@ -1048,6 +1286,322 @@ For \(0<c<ab\), direct integration of the positive quadrant gives
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}products-\allowbreak{}crossings-\allowbreak{}and-\allowbreak{}singular-\allowbreak{}limits.\allowbreak{}md:\allowbreak{}200-\allowbreak{}205}
 \unituses{\ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
 
+\section{Lebesgue duality}
+\begin{standing}Complex-linear functionals; the sesquilinear density convention is L(f)=integral f*conjugate(g), with inner products linear in the first argument. Equality of measurable functions means almost everywhere. 1<=p<infinity for full dual identification, and p-prime is conjugate, including infinity when p=1. No assertion about all functionals on L-infinity or B\_(infinity,k) is made. Q has finite measure; the conclusion is not inferred for a general functional on L-infinity.\end{standing}
+\begin{lemma}[indicator values of a continuous finite exponent functional form a complex measure]\label{ma:indicator-values-of-a-continuous-finite-exponent-functional-form-a-complex-measure}
+Define \(\nu(E)=L(1_E)\) for measurable \(E\subset Q\). It is finitely additive by linearity. If \(E_j\) are disjoint with union \(E\), the indicators of their finite unions tend to \(1_E\) in \(L^p\), since the measure of the omitted tail tends to zero by countable additivity and \(\mu(Q)<\infty\). Continuity gives countable additivity of \(\nu\).
+\end{lemma}
+\begin{proof}
+Define \(\nu(E)=L(1_E)\) for measurable \(E\subset Q\). It is finitely additive by linearity. If \(E_j\) are disjoint with union \(E\), the indicators of their finite unions tend to \(1_E\) in \(L^p\), since the measure of the omitted tail tends to zero by countable additivity and \(\mu(Q)<\infty\). Continuity gives countable additivity of \(\nu\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}lebesgue-\allowbreak{}duality-\allowbreak{}and-\allowbreak{}fourier-\allowbreak{}functionals.\allowbreak{}md:\allowbreak{}48-\allowbreak{}48}\end{unitnotes}
+\begin{standing}Complex-linear functionals; the sesquilinear density convention is L(f)=integral f*conjugate(g), with inner products linear in the first argument. Equality of measurable functions means almost everywhere. 1<=p<infinity for full dual identification, and p-prime is conjugate, including infinity when p=1. No assertion about all functionals on L-infinity or B\_(infinity,k) is made. b is integrable on the common finite box. This is the exact uniqueness input, not a density assumption.\end{standing}
+\begin{lemma}[integrable complex densities are determined by all measurable indicator integrals]\label{ma:integrable-complex-densities-are-determined-by-all-measurable-indicator-integrals}
+Two such densities agree almost everywhere on their common box. Their difference \(b\) is integrable there and has \(\int_E\bar b=0\) for every measurable \(E\) in the common box, by testing indicators. Real and imaginary level sets show \(b=0\) almost everywhere. Removing the countable union of these pairwise exceptional null sets gives a measurable global \(g\) with \(g|_{Q_j}=g_j\) almost everywhere. For finite \(p'\), monotone convergence of the integrals over the boxes gives \(\|g\|_{p'}\le C\). For \(p'=\infty\), remove the countably many exceptional sets for \(|g_j|\le C\); their boxes cover space, giving the same global bound.
+\end{lemma}
+\begin{proof}
+Two such densities agree almost everywhere on their common box. Their difference \(b\) is integrable there and has \(\int_E\bar b=0\) for every measurable \(E\) in the common box, by testing indicators. Real and imaginary level sets show \(b=0\) almost everywhere. Removing the countable union of these pairwise exceptional null sets gives a measurable global \(g\) with \(g|_{Q_j}=g_j\) almost everywhere. For finite \(p'\), monotone convergence of the integrals over the boxes gives \(\|g\|_{p'}\le C\). For \(p'=\infty\), remove the countably many exceptional sets for \(|g_j|\le C\); their boxes cover space, giving the same global bound.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}lebesgue-\allowbreak{}duality-\allowbreak{}and-\allowbreak{}fourier-\allowbreak{}functionals.\allowbreak{}md:\allowbreak{}164-\allowbreak{}164}\end{unitnotes}
+\begin{standing}Complex-linear functionals; the sesquilinear density convention is L(f)=integral f*conjugate(g), with inner products linear in the first argument. Equality of measurable functions means almost everywhere. 1<=p<infinity for full dual identification, and p-prime is conjugate, including infinity when p=1. No assertion about all functionals on L-infinity or B\_(infinity,k) is made. 1<=p<infinity on R\textasciicircum{}n.\end{standing}
+\begin{lemma}[bounded measurable functions of bounded support are dense in finite lebesgue Lp]\label{ma:bounded-measurable-functions-of-bounded-support-are-dense-in-finite-lebesgue-Lp}
+Bounded measurable functions with support in some \(Q_j\) are dense in \(L^p(\mathbb R^n)\): truncate the spatial support and then the modulus; dominated convergence applied to \(|f|^p\) proves the norm limit. On these bounded functions the representation is already proved. Hölder with the global \(g\) and continuity of \(L\) extend it to every \(f\). They also give \(\|L\|\le\|g\|_{p'}\). Together with the previous bound this proves equality; no separate attainment argument is necessary. Uniqueness follows on every \(Q_j\) from the indicator test just given, and hence on their union. In dimension zero, the Lebesgue convention is unit mass on the one-point space: every function is a scalar, \(L(z)=az\), and \(g=\bar a\) proves (11) for every displayed exponent. \(\square\)
+\end{lemma}
+\begin{proof}
+Bounded measurable functions with support in some \(Q_j\) are dense in \(L^p(\mathbb R^n)\): truncate the spatial support and then the modulus; dominated convergence applied to \(|f|^p\) proves the norm limit. On these bounded functions the representation is already proved. Hölder with the global \(g\) and continuity of \(L\) extend it to every \(f\). They also give \(\|L\|\le\|g\|_{p'}\). Together with the previous bound this proves equality; no separate attainment argument is necessary. Uniqueness follows on every \(Q_j\) from the indicator test just given, and hence on their union. In dimension zero, the Lebesgue convention is unit mass on the one-point space: every function is a scalar, \(L(z)=az\), and \(g=\bar a\) proves (11) for every displayed exponent.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}lebesgue-\allowbreak{}duality-\allowbreak{}and-\allowbreak{}fourier-\allowbreak{}functionals.\allowbreak{}md:\allowbreak{}166-\allowbreak{}166}
+\unituses{\texttt{OA:\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools\#\allowbreak{}4}}\end{unitnotes}
+\begin{standing}Complex-linear functionals; the sesquilinear density convention is L(f)=integral f*conjugate(g), with inner products linear in the first argument. Equality of measurable functions means almost everywhere. 1<=p<infinity for full dual identification, and p-prime is conjugate, including infinity when p=1. No assertion about all functionals on L-infinity or B\_(infinity,k) is made. eta is defined by finite measurable partitions; C=||L||.\end{standing}
+\begin{lemma}[finite partition variation is finite and absolutely continuous with an explicit bound]\label{ma:finite-partition-variation-is-finite-and-absolutely-continuous-with-an-explicit-bound}
+Define its variation by finite measurable partitions:
+
+\begin{equation*}
+\eta(E)=\sup_{E=\bigsqcup_{\ell=1}^r E_\ell}
+                      \sum_{\ell=1}^r|\nu(E_\ell)|.
+\tag{3}
+\end{equation*}
+
+For any such partition, choose unit scalars \(c_\ell\) with \(c_\ell\nu(E_\ell)=|\nu(E_\ell)|\); when the value is zero choose \(c_\ell=1\). The simple function \(a=\sum c_\ell1_{E_\ell}\) has modulus \(1_E\). Hence
+
+\begin{equation*}
+\begin{gathered}
+\sum_\ell|\nu(E_\ell)|=L(a)
+          \le C\mu(E)^{1/p},\\
+\qquad
+             0\le\eta(E)\le C\mu(E)^{1/p}.
+\end{gathered}
+\tag{4}
+\end{equation*}
+
+Here \(L(a)\) is the nonnegative real displayed sum, so the norm inequality applies to its modulus. In particular \(\eta(Q)<\infty\), and \(\eta\) vanishes on every Lebesgue null set.
+\end{lemma}
+\begin{proof}
+For any such partition, choose unit scalars \(c_\ell\) with \(c_\ell\nu(E_\ell)=|\nu(E_\ell)|\); when the value is zero choose \(c_\ell=1\). The simple function \(a=\sum c_\ell1_{E_\ell}\) has modulus \(1_E\). Hence
+
+\begin{equation*}
+\begin{gathered}
+\sum_\ell|\nu(E_\ell)|=L(a)
+          \le C\mu(E)^{1/p},\\
+\qquad
+             0\le\eta(E)\le C\mu(E)^{1/p}.
+\end{gathered}
+\tag{4}
+\end{equation*}
+
+Here \(L(a)\) is the nonnegative real displayed sum, so the norm inequality applies to its modulus. In particular \(\eta(Q)<\infty\), and \(\eta\) vanishes on every Lebesgue null set.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}lebesgue-\allowbreak{}duality-\allowbreak{}and-\allowbreak{}fourier-\allowbreak{}functionals.\allowbreak{}md:\allowbreak{}50-\allowbreak{}70}
+\unituses{\ref{ma:indicator-values-of-a-continuous-finite-exponent-functional-form-a-complex-measure}}\end{unitnotes}
+\begin{standing}Complex-linear functionals; the sesquilinear density convention is L(f)=integral f*conjugate(g), with inner products linear in the first argument. Equality of measurable functions means almost everywhere. 1<=p<infinity for full dual identification, and p-prime is conjugate, including infinity when p=1. No assertion about all functionals on L-infinity or B\_(infinity,k) is made. No pre-existing theorem about variation measures is assumed.\end{standing}
+\begin{lemma}[the finite partition variation is countably additive]\label{ma:the-finite-partition-variation-is-countably-additive}
+We verify countable additivity, rather than assuming a variation theorem. For disjoint \(A_j\) with union \(A\), partitions approximating \(\eta(A_j)\) for any finite list can be combined and supplemented by its remaining complement in \(A\). Taking the suprema gives \(\eta(A)\ge\sum_{j=1}^N\eta(A_j)\) for every \(N\). Conversely take any finite partition \(A=\bigsqcup_\ell B_\ell\). Countable additivity gives \(\nu(B_\ell)=\sum_j\nu(B_\ell\cap A_j)\). These sums are absolutely convergent: all finite partial sums of their absolute values are bounded by \(\eta(B_\ell)\), using the partition by those finitely many intersections and the remaining set. Thus
+
+\begin{equation*}
+\begin{gathered}
+\sum_\ell|\nu(B_\ell)|
+ \\
+\le\sum_j\sum_\ell|\nu(B_\ell\cap A_j)|
+ \\
+\le\sum_j\eta(A_j).
+\end{gathered}
+\tag{5}
+\end{equation*}
+
+Take the supremum over the finite partitions. The two inequalities prove countable additivity of \(\eta\). Set \(\lambda=\mu|_Q+\eta\), a finite positive measure on the same measurable sets.
+\end{lemma}
+\begin{proof}
+We verify countable additivity, rather than assuming a variation theorem. For disjoint \(A_j\) with union \(A\), partitions approximating \(\eta(A_j)\) for any finite list can be combined and supplemented by its remaining complement in \(A\). Taking the suprema gives \(\eta(A)\ge\sum_{j=1}^N\eta(A_j)\) for every \(N\). Conversely take any finite partition \(A=\bigsqcup_\ell B_\ell\). Countable additivity gives \(\nu(B_\ell)=\sum_j\nu(B_\ell\cap A_j)\). These sums are absolutely convergent: all finite partial sums of their absolute values are bounded by \(\eta(B_\ell)\), using the partition by those finitely many intersections and the remaining set. Thus
+
+\begin{equation*}
+\begin{gathered}
+\sum_\ell|\nu(B_\ell)|
+ \\
+\le\sum_j\sum_\ell|\nu(B_\ell\cap A_j)|
+ \\
+\le\sum_j\eta(A_j).
+\end{gathered}
+\tag{5}
+\end{equation*}
+
+Take the supremum over the finite partitions. The two inequalities prove countable additivity of \(\eta\). Set \(\lambda=\mu|_Q+\eta\), a finite positive measure on the same measurable sets.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}lebesgue-\allowbreak{}duality-\allowbreak{}and-\allowbreak{}fourier-\allowbreak{}functionals.\allowbreak{}md:\allowbreak{}72-\allowbreak{}85}
+\unituses{\ref{ma:indicator-values-of-a-continuous-finite-exponent-functional-form-a-complex-measure}, \ref{ma:finite-partition-variation-is-finite-and-absolutely-continuous-with-an-explicit-bound}}\end{unitnotes}
+\begin{standing}Complex-linear functionals; the sesquilinear density convention is L(f)=integral f*conjugate(g), with inner products linear in the first argument. Equality of measurable functions means almost everywhere. 1<=p<infinity for full dual identification, and p-prime is conjugate, including infinity when p=1. No assertion about all functionals on L-infinity or B\_(infinity,k) is made. v belongs to L2(lambda); the representation is initially tested on indicators.\end{standing}
+\begin{construction}[the variation bound gives a hilbert representation of the complex measure]\label{ma:the-variation-bound-gives-a-hilbert-representation-of-the-complex-measure}
+For measurable simple \(a=\sum a_\ell1_{E_\ell}\) on a disjoint partition, the preceding variation definition gives
+
+\begin{equation*}
+\begin{gathered}
+|L(a)|\le\sum_\ell|a_\ell|\eta(E_\ell)
+       \\
+=\int_Q|a|\,d\eta
+       \\
+\le\lambda(Q)^{1/2}\|a\|_{L^2(\lambda)}.
+\end{gathered}
+\tag{6}
+\end{equation*}
+
+This is independent of representatives modulo \(\lambda\)-null sets because both \(\mu\) and \(\eta\) then vanish on the altered sets. Simple functions are dense in \(L^2(\lambda)\): truncate a function's modulus, then round its bounded real and imaginary parts on a finite grid; dominated convergence gives the truncation limit, and the grid error is bounded by its mesh times \(\lambda(Q)^{1/2}\). Therefore (6) extends uniquely to a continuous functional on \(L^2(\lambda)\). Lemma 1.1 supplies \(v\in L^2(\lambda)\) with
+
+\begin{equation*}
+\nu(E)=\int_E\bar v\,d\lambda.
+\tag{7}
+\end{equation*}
+\end{construction}
+\begin{proof}
+For measurable simple \(a=\sum a_\ell1_{E_\ell}\) on a disjoint partition, the preceding variation definition gives
+
+\begin{equation*}
+\begin{gathered}
+|L(a)|\le\sum_\ell|a_\ell|\eta(E_\ell)
+       \\
+=\int_Q|a|\,d\eta
+       \\
+\le\lambda(Q)^{1/2}\|a\|_{L^2(\lambda)}.
+\end{gathered}
+\tag{6}
+\end{equation*}
+
+This is independent of representatives modulo \(\lambda\)-null sets because both \(\mu\) and \(\eta\) then vanish on the altered sets. Simple functions are dense in \(L^2(\lambda)\): truncate a function's modulus, then round its bounded real and imaginary parts on a finite grid; dominated convergence gives the truncation limit, and the grid error is bounded by its mesh times \(\lambda(Q)^{1/2}\). Therefore (6) extends uniquely to a continuous functional on \(L^2(\lambda)\). Lemma 1.1 supplies \(v\in L^2(\lambda)\) with
+
+\begin{equation*}
+\nu(E)=\int_E\bar v\,d\lambda.
+\tag{7}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}lebesgue-\allowbreak{}duality-\allowbreak{}and-\allowbreak{}fourier-\allowbreak{}functionals.\allowbreak{}md:\allowbreak{}87-\allowbreak{}105}
+\unituses{\ref{ma:finite-partition-variation-is-finite-and-absolutely-continuous-with-an-explicit-bound}, \ref{ma:the-finite-partition-variation-is-countably-additive}, \ref{ma:simple-tests-are-dense-in-the-finite-auxiliary-L2-space-and-allow-unique-extension}, \texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}hilbert-\allowbreak{}spaces-\allowbreak{}and-\allowbreak{}compact-\allowbreak{}operators\#\allowbreak{}5}, \ref{ma:l2-of-any-positive-measure-is-a-hilbert-space-with-its-integral-inner-product-an01}, \texttt{OA:\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools\#\allowbreak{}7}}\end{unitnotes}
+\begin{standing}Complex-linear functionals; the sesquilinear density convention is L(f)=integral f*conjugate(g), with inner products linear in the first argument. Equality of measurable functions means almost everywhere. 1<=p<infinity for full dual identification, and p-prime is conjugate, including infinity when p=1. No assertion about all functionals on L-infinity or B\_(infinity,k) is made. The complex Hilbert convention initially gives conjugate(w); after proving w real, mu(E)=integral\_E w d lambda with 0<=w<=1.\end{standing}
+\begin{lemma}[the reference measure has a real density between zero and one relative to lambda]\label{ma:the-reference-measure-has-a-real-density-between-zero-and-one-relative-to-lambda}
+Likewise \(a\mapsto\int_Q a\,d\mu\) on simple functions has bound \(\lambda(Q)^{1/2}\|a\|_{L^2(\lambda)}\), since \(\mu\le\lambda\). It extends and is represented by a \(w\in L^2(\lambda)\). Indicators give \(\mu(E)=\int_E\bar w\,d\lambda\). The imaginary part of \(w\) has integral zero over every measurable set; taking its positive and negative level sets shows it vanishes almost everywhere. Positivity and \(\mu(E)\le\lambda(E)\), again tested on level sets, give
+
+\begin{equation*}
+\begin{gathered}
+\mu(E)=\int_E w\,d\lambda,\\
+\qquad
+              0\le w\le1\quad\lambda\text{-almost everywhere}.
+\end{gathered}
+\tag{8}
+\end{equation*}
+
+All these level-set integrals exist because \(v,w\in L^1(\lambda)\) by finite-measure Hölder. For example, a set where \(w<-\varepsilon\) would have a negative integral if its measure were positive, contradicting \(\mu(E)\ge0\); use a countable union over positive rational \(\varepsilon\) to obtain \(w\ge0\). The other two assertions have the same explicit argument.
+\end{lemma}
+\begin{proof}
+Likewise \(a\mapsto\int_Q a\,d\mu\) on simple functions has bound \(\lambda(Q)^{1/2}\|a\|_{L^2(\lambda)}\), since \(\mu\le\lambda\). It extends and is represented by a \(w\in L^2(\lambda)\). Indicators give \(\mu(E)=\int_E\bar w\,d\lambda\). The imaginary part of \(w\) has integral zero over every measurable set; taking its positive and negative level sets shows it vanishes almost everywhere. Positivity and \(\mu(E)\le\lambda(E)\), again tested on level sets, give
+
+\begin{equation*}
+\begin{gathered}
+\mu(E)=\int_E w\,d\lambda,\\
+\qquad
+              0\le w\le1\quad\lambda\text{-almost everywhere}.
+\end{gathered}
+\tag{8}
+\end{equation*}
+
+All these level-set integrals exist because \(v,w\in L^1(\lambda)\) by finite-measure Hölder. For example, a set where \(w<-\varepsilon\) would have a negative integral if its measure were positive, contradicting \(\mu(E)\ge0\); use a countable union over positive rational \(\varepsilon\) to obtain \(w\ge0\). The other two assertions have the same explicit argument.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}lebesgue-\allowbreak{}duality-\allowbreak{}and-\allowbreak{}fourier-\allowbreak{}functionals.\allowbreak{}md:\allowbreak{}107-\allowbreak{}118}
+\unituses{\ref{ma:the-finite-partition-variation-is-countably-additive}, \ref{ma:simple-tests-are-dense-in-the-finite-auxiliary-L2-space-and-allow-unique-extension}, \texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}hilbert-\allowbreak{}spaces-\allowbreak{}and-\allowbreak{}compact-\allowbreak{}operators\#\allowbreak{}5}, \ref{ma:l2-of-any-positive-measure-is-a-hilbert-space-with-its-integral-inner-product-an01}, \texttt{OA:\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools\#\allowbreak{}7}}\end{unitnotes}
+\begin{standing}Complex-linear functionals; the sesquilinear density convention is L(f)=integral f*conjugate(g), with inner products linear in the first argument. Equality of measurable functions means almost everywhere. 1<=p<infinity for full dual identification, and p-prime is conjugate, including infinity when p=1. No assertion about all functionals on L-infinity or B\_(infinity,k) is made. This conclusion uses equivalence of mu and lambda, not merely mu<<lambda.\end{standing}
+\begin{lemma}[the auxiliary density is positive almost everywhere and division recovers the original density]\label{ma:the-auxiliary-density-is-positive-almost-everywhere-and-division-recovers-the-original-density}
+Let \(Z=\{w=0\}\). Equation (8) gives \(\mu(Z)=0\), and (4) gives \(\eta(Z)=0\). Thus \(\lambda(Z)=0\). Define \(g=v/w\) on \(\{w>0\}\), and \(g=0\) on \(Z\). The identity \(\int b\,d\mu=\int bw\,d\lambda\) for nonnegative measurable \(b\) follows first for simple functions from (8), then by increasing simple approximation and monotone convergence. Consequently
+
+\begin{equation*}
+\begin{gathered}
+\int_Q|g|\,d\mu=\int_{\{w>0\}}|v|\,d\lambda<\infty,\\
+\qquad
+ \nu(E)=\int_E\bar g\,d\mu.
+\end{gathered}
+\tag{9}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Let \(Z=\{w=0\}\). Equation (8) gives \(\mu(Z)=0\), and (4) gives \(\eta(Z)=0\). Thus \(\lambda(Z)=0\). Define \(g=v/w\) on \(\{w>0\}\), and \(g=0\) on \(Z\). The identity \(\int b\,d\mu=\int bw\,d\lambda\) for nonnegative measurable \(b\) follows first for simple functions from (8), then by increasing simple approximation and monotone convergence. Consequently
+
+\begin{equation*}
+\begin{gathered}
+\int_Q|g|\,d\mu=\int_{\{w>0\}}|v|\,d\lambda<\infty,\\
+\qquad
+ \nu(E)=\int_E\bar g\,d\mu.
+\end{gathered}
+\tag{9}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}lebesgue-\allowbreak{}duality-\allowbreak{}and-\allowbreak{}fourier-\allowbreak{}functionals.\allowbreak{}md:\allowbreak{}120-\allowbreak{}128}
+\unituses{\ref{ma:finite-partition-variation-is-finite-and-absolutely-continuous-with-an-explicit-bound}, \ref{ma:the-finite-partition-variation-is-countably-additive}, \ref{ma:the-variation-bound-gives-a-hilbert-representation-of-the-complex-measure}, \ref{ma:the-reference-measure-has-a-real-density-between-zero-and-one-relative-to-lambda}, \texttt{OA:\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools\#\allowbreak{}3}, \texttt{OA:\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools\#\allowbreak{}7}}\end{unitnotes}
+\begin{standing}Complex-linear functionals; the sesquilinear density convention is L(f)=integral f*conjugate(g), with inner products linear in the first argument. Equality of measurable functions means almost everywhere. 1<=p<infinity for full dual identification, and p-prime is conjugate, including infinity when p=1. No assertion about all functionals on L-infinity or B\_(infinity,k) is made. lambda=mu+eta with eta bounded by C*mu(E)\textasciicircum{}(1/p).\end{standing}
+\begin{exercise}[division by the hilbert density needs equivalence of the auxiliary measures]\label{ma:division-by-the-hilbert-density-needs-equivalence-of-the-auxiliary-measures}
+In the finite-set proof, can one divide the density \(v\) by \(w\) merely because \(\mu\) is absolutely continuous with respect to \(\lambda\)? Identify the extra argument actually used.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 1.} Absolute continuity alone permits \(w=0\) on a set of positive \(\lambda\)-measure. Here (4) gives \(\eta(E)=0\) whenever \(\mu(E)=0\). For \(Z=\{w=0\}\), (8) gives \(\mu(Z)=0\), so \(\eta(Z)=0\) too. Since \(\lambda=\mu+\eta\), \(\lambda(Z)=0\). Hence \(w>0\) almost everywhere for the very measure used in the Hilbert representations, and \(g=v/w\) is valid after its explicit zero definition on \(Z\). Its \(L^1(\mu)\) bound is the full change-of-density identity (9).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}lebesgue-\allowbreak{}duality-\allowbreak{}and-\allowbreak{}fourier-\allowbreak{}functionals.\allowbreak{}md:\allowbreak{}220-\allowbreak{}220}
+\unituses{\ref{ma:the-auxiliary-density-is-positive-almost-everywhere-and-division-recovers-the-original-density}}\end{unitnotes}
+\begin{standing}Complex-linear functionals; the sesquilinear density convention is L(f)=integral f*conjugate(g), with inner products linear in the first argument. Equality of measurable functions means almost everywhere. 1<=p<infinity for full dual identification, and p-prime is conjugate, including infinity when p=1. No assertion about all functionals on L-infinity or B\_(infinity,k) is made. This statement alone gives bounded tests, not yet all unbounded Lp inputs.\end{standing}
+\begin{lemma}[the indicator representation extends to every bounded measurable test]\label{ma:the-indicator-representation-extends-to-every-bounded-measurable-test}
+The equality for indicators extends by finite linear combinations to simple \(a\). Every bounded measurable \(a\) has uniformly convergent finite-grid simple approximants. Their \(L^p(\mu)\) differences tend to zero, while their representing integrals converge by the finite \(L^1\) bound in (9). This proves the stated representation for all bounded \(a\). If \(\mu(Q)=0\), \(L^p(Q)\) is the zero space, (4) gives \(\lambda(Q)=0\), and take \(g=0\) directly. \(\square\)
+\end{lemma}
+\begin{proof}
+The equality for indicators extends by finite linear combinations to simple \(a\). Every bounded measurable \(a\) has uniformly convergent finite-grid simple approximants. Their \(L^p(\mu)\) differences tend to zero, while their representing integrals converge by the finite \(L^1\) bound in (9). This proves the stated representation for all bounded \(a\). If \(\mu(Q)=0\), \(L^p(Q)\) is the zero space, (4) gives \(\lambda(Q)=0\), and take \(g=0\) directly.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}lebesgue-\allowbreak{}duality-\allowbreak{}and-\allowbreak{}fourier-\allowbreak{}functionals.\allowbreak{}md:\allowbreak{}131-\allowbreak{}131}
+\unituses{\ref{ma:the-auxiliary-density-is-positive-almost-everywhere-and-division-recovers-the-original-density}}\end{unitnotes}
+\begin{standing}Complex-linear functionals; the sesquilinear density convention is L(f)=integral f*conjugate(g), with inner products linear in the first argument. Equality of measurable functions means almost everywhere. 1<=p<infinity for full dual identification, and p-prime is conjugate, including infinity when p=1. No assertion about all functionals on L-infinity or B\_(infinity,k) is made. Q is Lebesgue measurable with finite measure, C=||L||, and bounded tests are understood on Q. No general Radon–Nikodym theorem is silently assumed.\end{standing}
+\begin{lemma}[a bounded finite exponent functional has an integrable density on every finite lebesgue set]\label{ma:a-bounded-finite-exponent-functional-has-an-integrable-density-on-every-finite-lebesgue-set}
+There is \(g\in L^1(Q)\) such that \(L(a)=\int_Q a\bar g\,d\mu\) for every bounded measurable \(a\).
+\end{lemma}
+\begin{proof}
+Define \(\nu(E)=L(1_E)\) for measurable \(E\subset Q\). It is finitely additive by linearity. If \(E_j\) are disjoint with union \(E\), the indicators of their finite unions tend to \(1_E\) in \(L^p\), since the measure of the omitted tail tends to zero by countable additivity and \(\mu(Q)<\infty\). Continuity gives countable additivity of \(\nu\).
+
+Define its variation by finite measurable partitions:
+
+\begin{equation*}
+\eta(E)=\sup_{E=\bigsqcup_{\ell=1}^r E_\ell}
+                      \sum_{\ell=1}^r|\nu(E_\ell)|.
+\tag{3}
+\end{equation*}
+
+For any such partition, choose unit scalars \(c_\ell\) with \(c_\ell\nu(E_\ell)=|\nu(E_\ell)|\); when the value is zero choose \(c_\ell=1\). The simple function \(a=\sum c_\ell1_{E_\ell}\) has modulus \(1_E\). Hence
+
+\begin{equation*}
+\begin{gathered}
+\sum_\ell|\nu(E_\ell)|=L(a)
+          \le C\mu(E)^{1/p},\\
+\qquad
+             0\le\eta(E)\le C\mu(E)^{1/p}.
+\end{gathered}
+\tag{4}
+\end{equation*}
+
+Here \(L(a)\) is the nonnegative real displayed sum, so the norm inequality applies to its modulus. In particular \(\eta(Q)<\infty\), and \(\eta\) vanishes on every Lebesgue null set.
+
+We verify countable additivity, rather than assuming a variation theorem. For disjoint \(A_j\) with union \(A\), partitions approximating \(\eta(A_j)\) for any finite list can be combined and supplemented by its remaining complement in \(A\). Taking the suprema gives \(\eta(A)\ge\sum_{j=1}^N\eta(A_j)\) for every \(N\). Conversely take any finite partition \(A=\bigsqcup_\ell B_\ell\). Countable additivity gives \(\nu(B_\ell)=\sum_j\nu(B_\ell\cap A_j)\). These sums are absolutely convergent: all finite partial sums of their absolute values are bounded by \(\eta(B_\ell)\), using the partition by those finitely many intersections and the remaining set. Thus
+
+\begin{equation*}
+\begin{gathered}
+\sum_\ell|\nu(B_\ell)|
+ \\
+\le\sum_j\sum_\ell|\nu(B_\ell\cap A_j)|
+ \\
+\le\sum_j\eta(A_j).
+\end{gathered}
+\tag{5}
+\end{equation*}
+
+Take the supremum over the finite partitions. The two inequalities prove countable additivity of \(\eta\). Set \(\lambda=\mu|_Q+\eta\), a finite positive measure on the same measurable sets.
+
+For measurable simple \(a=\sum a_\ell1_{E_\ell}\) on a disjoint partition, the preceding variation definition gives
+
+\begin{equation*}
+\begin{gathered}
+|L(a)|\le\sum_\ell|a_\ell|\eta(E_\ell)
+       \\
+=\int_Q|a|\,d\eta
+       \\
+\le\lambda(Q)^{1/2}\|a\|_{L^2(\lambda)}.
+\end{gathered}
+\tag{6}
+\end{equation*}
+
+This is independent of representatives modulo \(\lambda\)-null sets because both \(\mu\) and \(\eta\) then vanish on the altered sets. Simple functions are dense in \(L^2(\lambda)\): truncate a function's modulus, then round its bounded real and imaginary parts on a finite grid; dominated convergence gives the truncation limit, and the grid error is bounded by its mesh times \(\lambda(Q)^{1/2}\). Therefore (6) extends uniquely to a continuous functional on \(L^2(\lambda)\). Lemma 1.1 supplies \(v\in L^2(\lambda)\) with
+
+\begin{equation*}
+\nu(E)=\int_E\bar v\,d\lambda.
+\tag{7}
+\end{equation*}
+
+Likewise \(a\mapsto\int_Q a\,d\mu\) on simple functions has bound \(\lambda(Q)^{1/2}\|a\|_{L^2(\lambda)}\), since \(\mu\le\lambda\). It extends and is represented by a \(w\in L^2(\lambda)\). Indicators give \(\mu(E)=\int_E\bar w\,d\lambda\). The imaginary part of \(w\) has integral zero over every measurable set; taking its positive and negative level sets shows it vanishes almost everywhere. Positivity and \(\mu(E)\le\lambda(E)\), again tested on level sets, give
+
+\begin{equation*}
+\begin{gathered}
+\mu(E)=\int_E w\,d\lambda,\\
+\qquad
+              0\le w\le1\quad\lambda\text{-almost everywhere}.
+\end{gathered}
+\tag{8}
+\end{equation*}
+
+All these level-set integrals exist because \(v,w\in L^1(\lambda)\) by finite-measure Hölder. For example, a set where \(w<-\varepsilon\) would have a negative integral if its measure were positive, contradicting \(\mu(E)\ge0\); use a countable union over positive rational \(\varepsilon\) to obtain \(w\ge0\). The other two assertions have the same explicit argument.
+
+Let \(Z=\{w=0\}\). Equation (8) gives \(\mu(Z)=0\), and (4) gives \(\eta(Z)=0\). Thus \(\lambda(Z)=0\). Define \(g=v/w\) on \(\{w>0\}\), and \(g=0\) on \(Z\). The identity \(\int b\,d\mu=\int bw\,d\lambda\) for nonnegative measurable \(b\) follows first for simple functions from (8), then by increasing simple approximation and monotone convergence. Consequently
+
+\begin{equation*}
+\begin{gathered}
+\int_Q|g|\,d\mu=\int_{\{w>0\}}|v|\,d\lambda<\infty,\\
+\qquad
+ \nu(E)=\int_E\bar g\,d\mu.
+\end{gathered}
+\tag{9}
+\end{equation*}
+
+The equality for indicators extends by finite linear combinations to simple \(a\). Every bounded measurable \(a\) has uniformly convergent finite-grid simple approximants. Their \(L^p(\mu)\) differences tend to zero, while their representing integrals converge by the finite \(L^1\) bound in (9). This proves the stated representation for all bounded \(a\). If \(\mu(Q)=0\), \(L^p(Q)\) is the zero space, (4) gives \(\lambda(Q)=0\), and take \(g=0\) directly.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}lebesgue-\allowbreak{}duality-\allowbreak{}and-\allowbreak{}fourier-\allowbreak{}functionals.\allowbreak{}md:\allowbreak{}46-\allowbreak{}46}
+\unituses{\ref{ma:indicator-values-of-a-continuous-finite-exponent-functional-form-a-complex-measure}, \ref{ma:finite-partition-variation-is-finite-and-absolutely-continuous-with-an-explicit-bound}, \ref{ma:the-finite-partition-variation-is-countably-additive}, \ref{ma:the-variation-bound-gives-a-hilbert-representation-of-the-complex-measure}, \ref{ma:the-reference-measure-has-a-real-density-between-zero-and-one-relative-to-lambda}, \ref{ma:the-auxiliary-density-is-positive-almost-everywhere-and-division-recovers-the-original-density}, \ref{ma:the-indicator-representation-extends-to-every-bounded-measurable-test}}\end{unitnotes}
+
 \section{Local data exercises}
 \begin{standing}X is an open subset of R\textasciicircum{}n and distributions and test pairings are complex linear without conjugation. Tests are compact smooth functions with their usual fixed-support inductive-limit topology; bounded families have a common compact support and uniform bounds for each derivative. Weak convergence is convergence on every test and strong convergence is uniform convergence on bounded test families. partial\textasciicircum{}alpha u(phi)=(-\allowbreak{}1)\textasciicircum{}|alpha|u(partial\textasciicircum{}alpha phi). Order at most k means one nonnegative integer k works on every compact test support, with its constant allowed to vary. All compact intersections and compact supports are compact inside the indicated open domain, not merely bounded in the ambient Euclidean space. \end{standing}
 \begin{exercise}[The integral of a lattice partition is the volume of its fundamental cell]\label{ma:the-integral-of-a-lattice-partition-is-the-volume-of-its-fundamental-cell-an01}
@@ -1072,6 +1626,47 @@ The half-open cubes partition \(\mathbb R^n\); equivalently their closed version
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}local-\allowbreak{}data-\allowbreak{}and-\allowbreak{}compatible-\allowbreak{}products.\allowbreak{}md:\allowbreak{}308-\allowbreak{}308}
 \unituses{\ref{ma:a-compact-lattice-partition-fits-any-prescribed-neighborhood-of-the-fundamental-cube-an01}, \ref{ma:invertible-linear-changes-give-compact-partitions-for-every-full-lattice-an01}, \ref{ma:euclidean-lebesgue-measure-construction}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:signed-substitution-and-integration-by-parts}}\end{unitnotes}
+
+\section{Logarithmic profile providers}
+\begin{standing}Complex dimension n>=1; real dimension is 2n. PSH functions are upper semicontinuous with values in [-\allowbreak{}infinity,infinity), and may be identically -infinity. Proper means not identically -infinity on the connected domain under consideration. All locally integrable limits are identified by their canonical representatives, not arbitrary null-set modifications. Compact Fourier phase is exp(-i*x dot zeta), pairings are bilinear, L\_\allowbreak{}u(z,c)=log|F\_\allowbreak{}u(c+z log|c|)|/log|c| for real |c|>2. Collapsed means uniform convergence to -infinity on each complex parameter compact; proper means canonical local-L1 convergence. Every extraction preserves the given real frequency sequence by taking a subsequence. The sequence is already known to converge in local L1.\end{standing}
+\begin{lemma}[summable local L1 errors give an almost everywhere subsequence on an exhaustion]\label{ma:summable-local-L1-errors-give-an-almost-everywhere-subsequence-on-an-exhaustion}
+For completeness, the extraction needed for the almost-everywhere statement is elementary. Let \(Q_q\) be an increasing compact exhaustion of \(\Omega\), for example \(\overline{V_q}\). Choose strictly increasing indices \(m_q\) so that
+
+\begin{equation*}
+\int_{Q_q}|u_{m_q}-u|\,dx<2^{-q}.
+\tag{HC7.2}
+\end{equation*}
+
+For a fixed \(p\), Tonelli gives
+
+\begin{equation*}
+\int_{Q_p}\sum_{q\ge p}|u_{m_q}-u|\,dx
+\le\sum_{q\ge p}2^{-q}<\infty.
+\tag{HC7.3}
+\end{equation*}
+
+Consequently the summands tend to zero almost everywhere on \(Q_p\). Taking the countable union over \(p\) proves almost-everywhere convergence on \(\Omega\); \(u\) is finite almost everywhere because it is locally integrable. At these points the further subsequence gives \(\limsup_m u_m\ge u\), and (HC7.1) gives the reverse inequality. This proves (HC1.3).
+\end{lemma}
+\begin{proof}
+For completeness, the extraction needed for the almost-everywhere statement is elementary. Let \(Q_q\) be an increasing compact exhaustion of \(\Omega\), for example \(\overline{V_q}\). Choose strictly increasing indices \(m_q\) so that
+
+\begin{equation*}
+\int_{Q_q}|u_{m_q}-u|\,dx<2^{-q}.
+\tag{HC7.2}
+\end{equation*}
+
+For a fixed \(p\), Tonelli gives
+
+\begin{equation*}
+\int_{Q_p}\sum_{q\ge p}|u_{m_q}-u|\,dx
+\le\sum_{q\ge p}2^{-q}<\infty.
+\tag{HC7.3}
+\end{equation*}
+
+Consequently the summands tend to zero almost everywhere on \(Q_p\). Taking the countable union over \(p\) proves almost-everywhere convergence on \(\Omega\); \(u\) is finite almost everywhere because it is locally integrable. At these points the further subsequence gives \(\limsup_m u_m\ge u\), and (HC7.1) gives the reverse inequality. This proves (HC1.3).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}local-\allowbreak{}compactness-\allowbreak{}and-\allowbreak{}hartogs-\allowbreak{}bounds.\allowbreak{}md:\allowbreak{}471-\allowbreak{}486}
+\unituses{\ref{ma:bounded-open-distance-exhaustions-have-compact-nested-closures}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
 
 \section{Logarithms of regular levels}
 \begin{standing}Pairings are complex linear, distributional derivatives carry the usual minus sign, and the planar Laplacian is partial\_x squared plus partial\_y squared. In the concentration results Omega is an arbitrary open subset of R squared, g is real smooth and nonnegative, epsilon>0, T\_\allowbreak{}epsilon=epsilon/\allowbreak{}(g-\allowbreak{}i epsilon)\textasciicircum{}2, and Z=\{g=0\}. Hessians are real symmetric and the positive square root of their determinant is used. These assumptions are separate from the cutting-surface results: there Omega is open in R\textasciicircum{}n, n>=2, f and g are real smooth with nonzero gradients everywhere, Sigma=\{f=0\}, D=\{f>0\}, and dS is Euclidean graph surface measure. The boundary-limit statements assume log|g| locally integrable on Sigma; no independence of df and dg at common zeros is imposed. The finite-epsilon flux identity requires only the smooth regular-level assumptions and a real smooth V with Vg=1. The upper logarithm has argument in(0,pi), and its boundary expression is log|g|+i pi H(-g), defined almost everywhere. For polygon potentials n is a positive integer, s\_n=sum\_(j=0)\textasciicircum{}n z\textasciicircum{}j, and the n roots are all(n+1)st roots of unity except1. Values of logarithms at their isolated singularities do not affect the regular distributions. The radial differential operator E=x partial\_x+y partial\_y is distinguished from div(x times the distribution). Every radius R and quadratic coefficient a,b used below is positive. \end{standing}
@@ -1157,6 +1752,54 @@ The same supremum bound holds at \(p=\infty\), without a volume factor. For gene
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}178-\allowbreak{}185}
 \unituses{\ref{ma:euclidean-convergence-fubini-affine-change}, \texttt{OA:\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools\#\allowbreak{}7}, \ref{ma:compact-smooth-density-lp}, \ref{ma:fundamental-theorem-integrable-derivative}}
 \unitalso{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}euclidean-\allowbreak{}approximation-\allowbreak{}and-\allowbreak{}convolution.\allowbreak{}md:\allowbreak{}60-\allowbreak{}65}\end{unitnotes}
+\begin{standing}Use d>=0 and completed Lebesgue measure on R\textasciicircum{}d; R\textasciicircum{}0 has mass1. Ff(xi)=integral exp(-i*x dot xi)f(x)dx, Gh(x)=(2pi)\textasciicircum{}(-\allowbreak{}d)integral exp(i*x dot xi)h(xi)dx, D=-i*partial and reflection Rf(x)=f(-x). Schwartz topology has all monomial seminorms sup|x\textasciicircum{}alpha partial\textasciicircum{}beta f|. Distributions are complex-linear on tests. Lp denotes classes modulo almost-everywhere equality for the original measure; L2 inner products are linear in the first argument. No pointwise inversion is asserted for arbitrary L2 classes. On completed Lebesgue R\textasciicircum{}d take finite exponents a,c>=1, f in La intersect Lc, f\_j=1\_(|x|infty<=j and |f|<=j)*f. Choose rho nonnegative compact smooth with integral1 and rho\_\allowbreak{}epsilon=epsilon\textasciicircum{}(-\allowbreak{}d)rho(x/\allowbreak{}epsilon).\allowbreak{} For t=a or c set h\_\allowbreak{}z(x)=f\_\allowbreak{}j(x-\allowbreak{}epsilon*z)-\allowbreak{}f\_\allowbreak{}j(x) and M\_\allowbreak{}epsilon(x)=integral|rho(z)|*|h\_\allowbreak{}z(x)|dz; epsilon>0. All representatives and null-class changes use the actual affine/shear maps.\end{standing}
+\begin{lemma}[Every intersection of two finite Lp spaces has one compact smooth approximating sequence in both norms]\label{ma:one-compact-smooth-sequence-approximates-two-finite-lp-norms}
+For any finite exponents \(a,c\geq1\) and \(f\in L^a\cap L^c\), put
+\(f_j=1_{\{|x|_\infty\leq j,\ |f(x)|\leq j\}}f\).
+Dominated convergence of \(|f|^a\) and \(|f|^c\) proves convergence in both original norms. Each \(f_j\) is bounded and supported in its displayed coordinate cube. Fix the compact smooth nonnegative approximate identity \(\rho\), with \(\int\rho=1\), from Section 15.4 of the linked chapter. For
+\(\rho_\varepsilon(x)=\varepsilon^{-d}\rho(x/\varepsilon)\), the following norm-integral estimate follows from the scalar proof below:
+\begin{equation*}
+\|\rho_\varepsilon*f_j-f_j\|_t
+ \leq\int|\rho(z)|\,\|f_j(\,\cdot-\varepsilon z)-f_j\|_t\,dz
+ \longrightarrow0,\qquad t=a,c.
+\tag{FL3}
+\end{equation*}
+The completed-measure substitutions and Tonelli argument are proved in Section 15.1, the scalar Hölder inequality in Section 15.2, and translation continuity in Section 15.3. The original scaling identity is (LP13) in Section 15.4.
+\end{lemma}
+\begin{proof}
+For any finite exponents \(a,c\geq1\) and \(f\in L^a\cap L^c\), put
+\(f_j=1_{\{|x|_\infty\leq j,\ |f(x)|\leq j\}}f\).
+Dominated convergence of \(|f|^a\) and \(|f|^c\) proves convergence in both original norms. Each \(f_j\) is bounded and supported in its displayed coordinate cube. Fix the compact smooth nonnegative approximate identity \(\rho\), with \(\int\rho=1\), from Section 15.4 of the linked chapter. For
+\(\rho_\varepsilon(x)=\varepsilon^{-d}\rho(x/\varepsilon)\), the following norm-integral estimate follows from the scalar proof below:
+\begin{equation*}
+\|\rho_\varepsilon*f_j-f_j\|_t
+ \leq\int|\rho(z)|\,\|f_j(\,\cdot-\varepsilon z)-f_j\|_t\,dz
+ \longrightarrow0,\qquad t=a,c.
+\tag{FL3}
+\end{equation*}
+The completed-measure substitutions and Tonelli argument are proved in Section 15.1, the scalar Hölder inequality in Section 15.2, and translation continuity in Section 15.3. The original scaling identity is (LP13) in Section 15.4.
+
+\textbf{The full integral triangle estimate in (FL3).} Fix an original finite exponent \(t\geq1\), the actual \(f_j\), and \(\varepsilon>0\). Put \(h_z(x)=f_j(x-\varepsilon z)-f_j(x)\) and \(M_\varepsilon(x)=\int|\rho(z)||h_z(x)|\,dz\). These are the original translated differences and their nonnegative integral envelope. The joint integrand is measurable for completed Lebesgue measure: first take a Borel representative of the given \(f_j\) class. Its coordinate compositions are Borel. Changing that representative on a null set \(N\) changes the composed functions only on the inverse images of \(N\times\mathbb R^d\) under the identity product map and the invertible shear \((x,z)\mapsto(x-\varepsilon z,z)\). Its inverse is \((w,z)\mapsto(w+\varepsilon z,z)\), its full block determinant is one, and completed product integration and affine substitution make both inverse images null. Thus the calculation respects the original completed classes. For each fixed \(x\), the section in \(z\) is also measurable by the invertible affine substitution \(z\mapsto x-\varepsilon z\).
+
+The original truncation gives \(|f_j|\leq j\) and support in \(Q_j=[-j,j]^d\). Consequently \(0\leq M_\varepsilon\leq2j\|\rho\|_1\), with support contained in the actual compact set \(Q_j\cup(Q_j+\varepsilon\operatorname{supp}\rho)\). It follows that \(M_\varepsilon\in L^t\). At \(t=1\), nonnegative Tonelli gives \(\|M_\varepsilon\|_1=\int|\rho(z)|\|h_z\|_1\,dz\). If \(t>1\), apply the proved scalar Hölder inequality with its actual conjugate exponent \(t'=t/(t-1)\). The full power satisfies \(\|M_\varepsilon^{t-1}\|_{t'}=\|M_\varepsilon\|_t^{t-1}\), since \((t-1)t'=t\). Nonnegative Tonelli then gives
+\begin{equation*}
+\begin{aligned}
+ \|M_\varepsilon\|_t^t
+ &=\int M_\varepsilon(x)^{t-1}
+              \left(\int|\rho(z)||h_z(x)|\,dz\right)dx\\
+ &=\int|\rho(z)|
+              \left(\int M_\varepsilon(x)^{t-1}|h_z(x)|\,dx\right)dz\\
+ &\leq\|M_\varepsilon\|_t^{t-1}
+                 \int|\rho(z)|\|h_z\|_t\,dz.
+ \end{aligned}
+\tag{FL3a}
+\end{equation*}
+The last integral is finite, because translation is an isometry and \(\|h_z\|_t\leq2\|f_j\|_t\). If \(\|M_\varepsilon\|_t>0\), division by its displayed positive power proves the integral triangle bound. If that norm is zero, the same bound is immediate without division. The exact difference formula (LP13), with both original scaling Jacobians retained, gives \(|\rho_\varepsilon*f_j-f_j|\leq M_\varepsilon\). Combining these two inequalities proves exactly (FL3), rather than replacing it by the weaker power-integral bound (LP14). Translation continuity makes \(\|h_z\|_t\to0\) for each fixed \(z\), and its original bound \(2|\rho(z)|\|f_j\|_t\) is integrable. Its dependence on \(z\) is continuous by that same translation theorem and the reverse norm inequality. Dominated convergence therefore proves the limit in (FL3) for each of the original exponents \(a,c\), without an infinite-dimensional integration theorem.
+
+Its bound \(2|\rho(z)|\|f_j\|_t\) is integrable. Choose a positive \(\varepsilon_j<1/j\) making both errors at most \(1/j\). Then \(v_j=\rho_{\varepsilon_j}*f_j\) is compact smooth and tends to \(f\) in both norms. Differentiating this absolutely convergent convolution proves smoothness, and its support is contained in the sum of the two original compact supports. This constructs a single approximation, rather than assuming that two independently chosen approximations coincide.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}prerequisite-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}211-\allowbreak{}220}
+\unituses{\ref{ma:scalar-integral-triangle-bound-for-translated-truncations}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:smooth-approximate-identities-lp}, \ref{ma:lp-translation-continuity-endpoint}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:convolution-on-properly-summing-supports}}\end{unitnotes}
 \begin{standing}For Euclidean assertions n is a positive integer and the measure is completed Lebesgue measure constructed from coordinate-box covers. Lp functions are equivalence classes modulo almost-everywhere equality; representatives and exceptional measurable null sets are kept explicit. General-measure assertions use the specified sigma-algebra and require no sigma-finiteness unless stated. Product construction and Fubini use sigma-finite factors, and completed products have only almost-everywhere section assertions. Scalar calculus and cutoff providers are explicit dependencies.\end{standing}
 \begin{unit}[Lp completeness, smooth density and translation continuity]\label{ma:lp-completeness-density-translations}
 \par\noindent\textbf{15.3. Completeness and compact smooth density}\par 
@@ -1240,10 +1883,21 @@ Suppose \(h\) belongs to a finite list of spaces \(L^{r_j}(X,\mu)\), \(1\le r_j\
 \begin{proof}
 Choose a representative finite outside a null set and set it to zero there. Put \(E_k=\{1/k\le|h|\le k\}\). A finite exponent \(r_j\) gives \(\mu(E_k)\le k^{r_j}\|h\|_{r_j}^{r_j}<\infty\). For every finite exponent, dominated convergence gives \(h1_{E_k}\to h\) in its norm. If an infinity norm is present, take an essentially bounded representative. For \(k>\|h\|_\infty\), only values of modulus less than \(1/k\) are removed; hence the supremum-norm error is at most \(1/k\).
 
-Quantize the bounded complex values on \(E_k\) with a finite square grid of mesh \(\delta_k\), and set the approximation to zero off \(E_k\). The pointwise error is at most \(\sqrt2\delta_k\); each finite-norm error is at most \(\sqrt2\delta_k\mu(E_k)^{1/r_j}\), and the infinity-norm error is at most \(\sqrt2\delta_k\). Choose \(\delta_k\) so all these finitely many errors are at most \(1/k\). If \(\mu(E_k)=0\), choose the zero approximation. The triangle inequality proves every asserted convergence. This is approximation by measurable simple functions; it does not assert smooth or continuous density in \(L^\infty\). \(\square\)
+Quantize the bounded complex values on \(E_k\) with a finite square grid of mesh \(\delta_k\), and set the approximation to zero off \(E_k\). The pointwise error is at most \(\sqrt2\delta_k\); each finite-norm error is at most \(\sqrt2\delta_k\mu(E_k)^{1/r_j}\), and the infinity-norm error is at most \(\sqrt2\delta_k\). Choose \(\delta_k\) so all these finitely many errors are at most \(1/k\). If \(\mu(E_k)=0\), choose the zero approximation. The triangle inequality proves every asserted convergence. This is approximation by measurable simple functions; it does not assert smooth or continuous density in \(L^\infty\).
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}estimates-\allowbreak{}and-\allowbreak{}weak-\allowbreak{}gradient-\allowbreak{}embeddings.\allowbreak{}md:\allowbreak{}654-\allowbreak{}654}
 \unituses{\ref{ma:general-measure-completion-convergence}, \ref{ma:holder-minkowski-euclidean-young}}\end{unitnotes}
+
+\section{Lp limits}
+\begin{standing}On one measure space, a,c are finite and>=1, and the same measurable sequence f\_j converges in La to f and in Lc to g. All limits and norms use the same measure; conclusions are almost everywhere. No finiteness of total measure is required.\end{standing}
+\begin{lemma}[Two finite-Lp limits of the same sequence agree almost everywhere]\label{ma:two-finite-lp-limits-of-one-sequence-agree}
+The same simultaneous approximation identifies any two finite-exponent continuous extensions of an operator from Schwartz functions when both original norm bounds are available. For completeness, if functions converge in \(L^a\) and \(L^c\) to two limits, select a common subsequence with summable \(a\)-th and \(c\)-th powers of its errors. Chebyshev's integral inequality and the measure of the countable tail unions make both errors tend to zero almost everywhere; the limits must agree. This is the identification used for the multiplier below.
+\end{lemma}
+\begin{proof}
+The same simultaneous approximation identifies any two finite-exponent continuous extensions of an operator from Schwartz functions when both original norm bounds are available. For completeness, if functions converge in \(L^a\) and \(L^c\) to two limits, select a common subsequence with summable \(a\)-th and \(c\)-th powers of its errors. Chebyshev's integral inequality and the measure of the countable tail unions make both errors tend to zero almost everywhere; the limits must agree. This is the identification used for the multiplier below.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}prerequisite-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}249-\allowbreak{}249}
+\unituses{\ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:general-measure-completion-convergence}}\end{unitnotes}
 
 \section{Measurable representatives}
 \begin{standing}Use the Fourier kernel exp(-ix dot xi), inverse factor(2pi)\textasciicircum{}(-d), and complex-linear distribution pairings without conjugation. Fourier support means whole tempered-\allowbreak{}distribution support. Ordinary derivatives use the transpose minus sign. Every point evaluation of an integrable equivalence class uses the proved continuous representative when one is needed. phi(t)=(sin(t)/\allowbreak{}t)\textasciicircum{}2 with phi(0)=1; epsilon>0 and a=pi/epsilon in periodization statements. u is an L-infinity class on R or R2 with finite essential bound; the sample lattice is countable. The pointwise construction uses a chosen bounded measurable representative.\end{standing}
@@ -1685,7 +2339,7 @@ are positive, at most \(v\), and their signed complex combination is \(\nu\). Th
 Absolute integration may be interchanged between Lebesgue measure and a finite complex Radon measure. An \(L^1_{\rm loc}\) function whose regular distribution is zero vanishes almost everywhere. Every \(f\in L^1(\mathbb R)\) defines a finite complex Radon measure \(f\,dx\), with variation at most \(|f|\,dx\).
 \end{lemma}
 \begin{proof}
-For a nonnegative integrable Borel function \(q\), truncate its values and restrict to a bounded interval. The resulting measure is bounded by a constant times Lebesgue measure there. Compact inner and open outer approximation for Lebesgue sets, as proved in integration §§15.0 and15.3, therefore proves its Radon regularity. The total mass of the discarded part tends to zero by dominated convergence, so these same approximations, with that mass added to the error, prove regularity of \(q\,dx\). Apply this to the positive and negative real and imaginary parts of \(f\). For every finite Borel partition of a set \(A\), the integral triangle inequality gives a sum of moduli at most \(\int_A|f|\). Taking the supremum defining variation proves the bound. \(\square\)
+For a nonnegative integrable Borel function \(q\), truncate its values and restrict to a bounded interval. The resulting measure is bounded by a constant times Lebesgue measure there. Compact inner and open outer approximation for Lebesgue sets, as proved in integration §§15.0 and15.3, therefore proves its Radon regularity. The total mass of the discarded part tends to zero by dominated convergence, so these same approximations, with that mass added to the error, prove regularity of \(q\,dx\). Apply this to the positive and negative real and imaginary parts of \(f\). For every finite Borel partition of a set \(A\), the integral triangle inequality gives a sum of moduli at most \(\int_A|f|\). Taking the supremum defining variation proves the bound.
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}periodic-\allowbreak{}green-\allowbreak{}functions-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}11-\allowbreak{}11}
 \unituses{\texttt{OA:\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}haar-\allowbreak{}measure-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups\#\allowbreak{}4}, \ref{ma:euclidean-lebesgue-measure-construction}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
@@ -1711,7 +2365,7 @@ are positive, at most \(v\), and their signed complex combination is \(\nu\). Th
 
 \textbf{Proof of injectivity.} Let \(u\in L^1_{\rm loc}\) annihilate every compact smooth test. For a compact interval \(K\), choose a compact smooth cutoff \(\chi=1\) on a neighborhood of \(K\) and a compact smooth integral-one mollifier \(r_\varepsilon\). For sufficiently small \(\varepsilon\), at every \(x\in K\) the test \(r_\varepsilon(x-\cdot)\) is supported where \(\chi=1\). Thus \((\chi u)*r_\varepsilon(x)=0\). The exact \(L^1\) approximate-identity proof in integration §15.4 makes these convolutions tend to \(\chi u\) in \(L^1\); hence \(u=0\) almost everywhere on \(K\). Exhausting the line proves injectivity. A continuous function zero almost everywhere is zero everywhere: a nonzero value would give an interval on which its modulus is bounded below.
 
-\textbf{Proof for integrable densities.} For a nonnegative integrable Borel function \(q\), truncate its values and restrict to a bounded interval. The resulting measure is bounded by a constant times Lebesgue measure there. Compact inner and open outer approximation for Lebesgue sets, as proved in integration §§15.0 and15.3, therefore proves its Radon regularity. The total mass of the discarded part tends to zero by dominated convergence, so these same approximations, with that mass added to the error, prove regularity of \(q\,dx\). Apply this to the positive and negative real and imaginary parts of \(f\). For every finite Borel partition of a set \(A\), the integral triangle inequality gives a sum of moduli at most \(\int_A|f|\). Taking the supremum defining variation proves the bound. \(\square\)
+\textbf{Proof for integrable densities.} For a nonnegative integrable Borel function \(q\), truncate its values and restrict to a bounded interval. The resulting measure is bounded by a constant times Lebesgue measure there. Compact inner and open outer approximation for Lebesgue sets, as proved in integration §§15.0 and15.3, therefore proves its Radon regularity. The total mass of the discarded part tends to zero by dominated convergence, so these same approximations, with that mass added to the error, prove regularity of \(q\,dx\). Apply this to the positive and negative real and imaginary parts of \(f\). For every finite Borel partition of a set \(A\), the integral triangle inequality gives a sum of moduli at most \(\int_A|f|\). Taking the supremum defining variation proves the bound.
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}periodic-\allowbreak{}green-\allowbreak{}functions-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}11-\allowbreak{}11}
 \unituses{\ref{ma:absolute-fubini-for-lebesgue-measure-and-a-finite-complex-radon-measure}, \ref{ma:an-integrable-complex-density-is-a-finite-radon-measure-with-controlled-variation}, \ref{ma:locally-integrable-distributions-on-the-line-are-injective-up-to-null-sets}}\end{unitnotes}
@@ -1776,7 +2430,7 @@ The Fourier foundation proves \(\int_{\mathbb R^m}e^{-|x|^2}dx=\pi^{m/2}\). Appl
 
 For (3), split the sphere into the two graphs
 \(\omega_1=\pm\sqrt{1-|x'|^2}\), \(|x'|<1\). Their graph density is \((1-|x'|^2)^{-1/2}\). The omitted equator has zero area: on finitely many of the other graph charts it corresponds to a parameter coordinate hyperplane, which has measure zero. Apply (1) in dimension \(n-1\) to each graph integral. The substitution \(t=\sqrt{1-r^2}\), on truncated intervals, changes
-\(r^{n-2}(1-r^2)^{-1/2}dr\) into \(-(1-t^2)^{(n-3)/2}dt\). The exponent is greater than \(-1\), so the endpoint limits are absolutely integrable. This gives (3). The exponential series is uniformly absolutely convergent on compact \(z\)-sets and the sphere is finite, so (2) is entire. Reflection of the sphere gives evenness and real coefficients. \(\square\)
+\(r^{n-2}(1-r^2)^{-1/2}dr\) into \(-(1-t^2)^{(n-3)/2}dt\). The exponent is greater than \(-1\), so the endpoint limits are absolutely integrable. This gives (3). The exponential series is uniformly absolutely convergent on compact \(z\)-sets and the sphere is finite, so (2) is entire. Reflection of the sphere gives evenness and real coefficients.
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}continuing-\allowbreak{}the-\allowbreak{}spherical-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}13-\allowbreak{}39}
 \unituses{\ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:general-measure-completion-convergence}, \ref{ma:dynkin-generation-measurable-sections}, \ref{ma:smooth-approximate-identities-lp}, \ref{ma:lipschitz-boundary-measure-and-indicator-gradient}, \ref{ma:surface-measure-compatibility-and-indicator-gradient}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:complex-power-logarithmic-envelopes-and-parameter-holomorphy}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:uniform-differentiation-exponential-series}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
@@ -2391,7 +3045,7 @@ The first summand is absolutely integrable at zero. Substitution \(t=x^{-b}\) gi
        =\frac1b\int_{r^{-b}}^\infty t^{-a/b}|\cos t|\,dt.
 \tag{B13}
 \end{equation*}
-The last integral is finite when \(a/b>1\), by \(|\cos t|\le1\). Conversely, each sufficiently large period contains an interval of a fixed positive length on which \(|\cos t|\ge1/2\). The integrals there bound from below a positive constant times \(\sum_{n\ge n_0}n^{-a/b}\). Integral comparison proves divergence when \(a/b\le1\). Adding an integrable function cannot change absolute integrability of the other summand, by the triangle inequality in both directions. Apply Theorem 2. Nonvanishing of the derivative, for example on the vertical ray \(y<0\), makes the zero order exact. \(\square\)
+The last integral is finite when \(a/b>1\), by \(|\cos t|\le1\). Conversely, each sufficiently large period contains an interval of a fixed positive length on which \(|\cos t|\ge1/2\). The integrals there bound from below a positive constant times \(\sum_{n\ge n_0}n^{-a/b}\). Integral comparison proves divergence when \(a/b\le1\). Adding an integrable function cannot change absolute integrability of the other summand, by the triangle inequality in both directions. Apply Theorem 2. Nonvanishing of the derivative, for example on the vertical ray \(y<0\), makes the zero order exact.
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}boundary-\allowbreak{}derivatives-\allowbreak{}division-\allowbreak{}and-\allowbreak{}moving-\allowbreak{}jumps.\allowbreak{}md:\allowbreak{}124-\allowbreak{}130}
 \unituses{\ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:real-exponential-logarithm-powers}, \ref{ma:trigonometry-arctangent-circle-length}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}

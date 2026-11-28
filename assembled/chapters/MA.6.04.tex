@@ -1,0 +1,806 @@
+% MA MA.6.04: Fourier integral operators: composition, continuity. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Fourier integral operators: composition, continuity}
+\chaptermark{Fourier integral operators}
+\label{ma:MA.6.04}
+\begin{chapterintro}
+Composition and continuity of Fourier integral operators are the planned focus. The chapter combines the geometry of canonical relations with stationary phase and analytic estimates.
+\end{chapterintro}
+
+\section{Corank geometry}
+\begin{standing}Real smooth homogeneous canonical relations in the product with second symplectic sign reversed; omega=d xi wedge dx and positive cotangent dilations. Ordinary S\_(1,0) FIOs, half-density kernels, finite-rank smooth bundles, nonzero individual covectors, compact localizations. \end{standing}
+\begin{exercise}[The exact lifting operator has FIO order minus one quarter and norm equal to its compact factor norm]\label{ma:an-04-corank-geometry-and-sufficient-continuity-9-the-exact-lifting-operator-has-fio-order-minus-one-quarter-and-norm-equal-to-its-compact-factor-norm}
+Let \(Y=\mathbb R\), \(X=\mathbb R^2\), and \(Au(x_1,x_2)=h(x_2)u(x_1)\), with nonzero \(h\in C_c^\infty\). Find its relation, order, corank, proper support and exact \(L^2\) norm.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The kernel is \(h(x_2)\delta(x_1-y)\). With phase \((x_1-y)\eta\), the relation is
+\[
+\{(x_1,x_2,\eta,0;y=x_1,\eta):\eta\neq0\}.
+\]
+It has \(n=1,a=1,b=0\), hence corank one. The kernel ambient dimension is three and the amplitude order is zero; the FIO order is \(0-3/4+1/2=-1/4\). In the normalized kernel convention its amplitude is \((2\pi)^{1/4}h\), which makes (4.4) exactly the stated operator. Its support has \(y=x_1\) and \(x_2\in\operatorname{supp}h\), so both support projections are proper. Fubini gives \(\|Au\|_2^2=\|h\|_2^2\|u\|_2^2\), and the norm is \(\|h\|_2\). The critical order is \(-k/4=-1/4\); treating this as an order-zero graph between equal-dimensional spaces would give the wrong order.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}corank-\allowbreak{}continuity/\allowbreak{}corank-\allowbreak{}geometry-\allowbreak{}and-\allowbreak{}sufficient-\allowbreak{}continuity.\allowbreak{}md:\allowbreak{}324-\allowbreak{}324}
+\unituses{\ref{ma:an-04-corank-geometry-and-sufficient-continuity-26-the-partial-generating-phase-has-exact-amplitude-order-m-plus-one-quarter-of-the-corank-at-the-marked-point}, \ref{ma:euclidean-convergence-fubini-affine-change}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}corank-\allowbreak{}geometry-\allowbreak{}and-\allowbreak{}sufficient-\allowbreak{}continuity.\allowbreak{}md:\allowbreak{}314-\allowbreak{}314}\end{unitnotes}
+\begin{standing}Real smooth homogeneous canonical relations in the product with second symplectic sign reversed; omega=d xi wedge dx and positive cotangent dilations. Ordinary S\_(1,0) FIOs, half-density kernels, finite-rank smooth bundles, nonzero individual covectors, compact localizations. \end{standing}
+\begin{lemma}[Compact parameter families of normalized partial graph operators have a common finite-seminorm L2 bound]\label{ma:an-04-corank-geometry-and-sufficient-continuity-28-compact-parameter-families-of-normalized-partial-graph-operators-have-a-common-finite-seminorm-l2-bound}
+For fixed \((x'',y'')\), this is a graph operator in the \(n\) variables \(x',y'\), of order \(\mu\). The graph determinant stays uniformly nonzero on small compact parameter sets. Finite-seminorm estimates therefore give uniform graph bounds there whenever \(\mu\leq0\).
+\end{lemma}
+\begin{proof}
+Localize at \(c_0\) and write (4.4), with \(k_0=k(c_0)=a+b\). By (5.1), \(\mu=m+k_0/4\leq0\). The partial graph operators
+\[
+(T_{x'',y''}v)(x')=(2\pi)^{-n}
+\int e^{i\phi(x',x'',y'',\eta')}a(x',x'',y'',\eta')\widehat v(\eta')\,d\eta'
+\]
+have \(\|T_{x'',y''}\|_{2\to2}\leq M\) uniformly on the working compact parameter sets \(K_X''\), \(K_Y''\). This is exactly the finite-seminorm graph estimate, with a compact family of fixed phase/support data. Its uniformity follows from the actual frequency-change proof in the graph lesson, Section 3: after shrinking the joint base, angular and parameter patch, the mixed derivative matrices are uniformly close to one invertible matrix. The convex-cone injectivity bound, inverse derivative bounds and finitely many ordinary PDO amplitude estimates then have common constants. All phase and amplitude derivatives needed for those bounds are bounded on the same compact parameter set, as in W2. An order-\(\mu\leq0\) amplitude has the required order-zero bounds.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}corank-\allowbreak{}continuity/\allowbreak{}corank-\allowbreak{}geometry-\allowbreak{}and-\allowbreak{}sufficient-\allowbreak{}continuity.\allowbreak{}md:\allowbreak{}201-\allowbreak{}201}
+\unituses{\ref{ma:an-04-corank-geometry-and-sufficient-continuity-25-normalized-tangent-coordinates-give-a-homogeneous-partial-generating-function-with-invertible-mixed-hessian}, \ref{ma:an-04-graph-operators-continuity-and-egorov-24-an-injective-homogeneous-frequency-change-gives-a-uniform-finite-seminorm-graph-norm-bound}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}Real smooth homogeneous canonical relations in the product with second symplectic sign reversed; omega=d xi wedge dx and positive cotangent dilations. Ordinary S\_(1,0) FIOs, half-density kernels, finite-rank smooth bundles, nonzero individual covectors, compact localizations. \end{standing}
+\begin{lemma}[Fixed-norm modulated inputs prove the flat multiplier is unbounded for positive amplitude order]\label{ma:an-04-corank-geometry-and-sufficient-continuity-34-fixed-norm-modulated-inputs-prove-the-flat-multiplier-is-unbounded-for-positive-amplitude-order}
+\begin{equation*}
+Au=(2\pi)^{-k/4}h(x'')q(x')
+s_\mu(D_{x'})\left[\int\ell(y'')u(x',y'')\,dy''\right].
+\tag{6.2}
+\end{equation*}
+
+If \(\mu>0\), this localized operator is unbounded on \(L^2\). Choose \(v\in C_c^\infty\) with \(qv\neq0\), and \(w\in C_c^\infty\) with \(\int\ell w\neq0\). Use
+\[
+u_R(y',y'')=e^{iR\theta_0\cdot y'}v(y')w(y''),\qquad R\longrightarrow\infty.
+\]
+Its input norm is fixed. After demodulation and division by \(R^\mu\), the Fourier multiplier in (6.2) has coefficient
+\begin{equation*}
+R^{-\mu}s_\mu(\zeta+R\theta_0)\longrightarrow1
+\tag{6.3}
+\end{equation*}
+for every fixed \(\zeta\). For \(R\geq1\) it is bounded by \(C\langle\zeta\rangle^\mu\), since \(\langle\zeta+R\theta_0\rangle/R\leq C\langle\zeta\rangle\) and the cutoff is bounded. The rapid decrease of \(\widehat v\), dominated convergence and Plancherel therefore show that the demodulated output divided by \(R^\mu\) converges in \(L^2(dx'\,dx'')\) to
+\[
+(2\pi)^{-k/4}h(x'')q(x')v(x')\int\ell(y'')w(y'')\,dy'',
+\]
+which is nonzero. The output norm grows like a positive constant times \(R^\mu\). Thus the sufficient inequality \(m\leq-k/4\) is sharp for this flat family.
+\end{lemma}
+\begin{proof}
+\begin{equation*}
+Au=(2\pi)^{-k/4}h(x'')q(x')
+s_\mu(D_{x'})\left[\int\ell(y'')u(x',y'')\,dy''\right].
+\tag{6.2}
+\end{equation*}
+
+If \(\mu>0\), this localized operator is unbounded on \(L^2\). Choose \(v\in C_c^\infty\) with \(qv\neq0\), and \(w\in C_c^\infty\) with \(\int\ell w\neq0\). Use
+\[
+u_R(y',y'')=e^{iR\theta_0\cdot y'}v(y')w(y''),\qquad R\longrightarrow\infty.
+\]
+Its input norm is fixed. After demodulation and division by \(R^\mu\), the Fourier multiplier in (6.2) has coefficient
+\begin{equation*}
+R^{-\mu}s_\mu(\zeta+R\theta_0)\longrightarrow1
+\tag{6.3}
+\end{equation*}
+for every fixed \(\zeta\). For \(R\geq1\) it is bounded by \(C\langle\zeta\rangle^\mu\), since \(\langle\zeta+R\theta_0\rangle/R\leq C\langle\zeta\rangle\) and the cutoff is bounded. The rapid decrease of \(\widehat v\), dominated convergence and Plancherel therefore show that the demodulated output divided by \(R^\mu\) converges in \(L^2(dx'\,dx'')\) to
+\[
+(2\pi)^{-k/4}h(x'')q(x')v(x')\int\ell(y'')w(y'')\,dy'',
+\]
+which is nonzero. The output norm grows like a positive constant times \(R^\mu\). Thus the sufficient inequality \(m\leq-k/4\) is sharp for this flat family.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}corank-\allowbreak{}continuity/\allowbreak{}corank-\allowbreak{}geometry-\allowbreak{}and-\allowbreak{}sufficient-\allowbreak{}continuity.\allowbreak{}md:\allowbreak{}299-\allowbreak{}314}
+\unituses{\ref{ma:an-04-corank-geometry-and-sufficient-continuity-33-the-compact-flat-family-has-the-exact-factorized-multiplier-action-and-order}, \ref{ma:separated-frequencies-component-1}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
+\begin{standing}Real smooth homogeneous canonical relations in the product with second symplectic sign reversed; omega=d xi wedge dx and positive cotangent dilations. Ordinary S\_(1,0) FIOs, half-density kernels, finite-rank smooth bundles, nonzero individual covectors, compact localizations. \end{standing}
+\begin{unit}[The compact flat family realizes the sufficient threshold and is unbounded above it]\label{ma:an-04-corank-geometry-and-sufficient-continuity-7-the-compact-flat-family-realizes-the-sufficient-threshold-and-is-unbounded-above-it}
+Take \(n\geq1\), \(a,b\geq0\), and the flat relation
+\begin{equation*}
+C_{\mathrm{flat}}=\{(x',x'',\eta',0;
+y'=x',y'',\eta',0):\eta'\neq0\}.
+\tag{6.1}
+\end{equation*}
+It has \(k=a+b\). Its two individual radial vectors are excluded; the shared graph-frequency radial vector is nonzero. Choose smooth compact factors \(q(x')\), \(h(x'')\), \(\ell(y'')\), all nonzero, and an ordinary symbol \(s_\mu(\eta')=\langle\eta'\rangle^\mu\psi(\eta')\), where \(\psi\) is a smooth angular cutoff equal to one near a unit direction \(\theta_0\) at high frequency. The amplitude
+\[
+a=q(x')h(x'')\ell(y'')s_\mu(\eta')
+\]
+in (4.4) defines an FIO of order \(m=\mu-k/4\), modulo the harmless low-frequency convention. Its action is
+\begin{equation*}
+Au=(2\pi)^{-k/4}h(x'')q(x')
+s_\mu(D_{x'})\left[\int\ell(y'')u(x',y'')\,dy''\right].
+\tag{6.2}
+\end{equation*}
+
+If \(\mu>0\), this localized operator is unbounded on \(L^2\). Choose \(v\in C_c^\infty\) with \(qv\neq0\), and \(w\in C_c^\infty\) with \(\int\ell w\neq0\). Use
+\end{unit}
+\begin{proof}
+\begin{equation*}
+Au=(2\pi)^{-k/4}h(x'')q(x')
+s_\mu(D_{x'})\left[\int\ell(y'')u(x',y'')\,dy''\right].
+\tag{6.2}
+\end{equation*}
+
+If \(\mu>0\), this localized operator is unbounded on \(L^2\). Choose \(v\in C_c^\infty\) with \(qv\neq0\), and \(w\in C_c^\infty\) with \(\int\ell w\neq0\). Use
+\[
+u_R(y',y'')=e^{iR\theta_0\cdot y'}v(y')w(y''),\qquad R\longrightarrow\infty.
+\]
+Its input norm is fixed. After demodulation and division by \(R^\mu\), the Fourier multiplier in (6.2) has coefficient
+\begin{equation*}
+R^{-\mu}s_\mu(\zeta+R\theta_0)\longrightarrow1
+\tag{6.3}
+\end{equation*}
+for every fixed \(\zeta\). For \(R\geq1\) it is bounded by \(C\langle\zeta\rangle^\mu\), since \(\langle\zeta+R\theta_0\rangle/R\leq C\langle\zeta\rangle\) and the cutoff is bounded. The rapid decrease of \(\widehat v\), dominated convergence and Plancherel therefore show that the demodulated output divided by \(R^\mu\) converges in \(L^2(dx'\,dx'')\) to
+\[
+(2\pi)^{-k/4}h(x'')q(x')v(x')\int\ell(y'')w(y'')\,dy'',
+\]
+which is nonzero. The output norm grows like a positive constant times \(R^\mu\). Thus the sufficient inequality \(m\leq-k/4\) is sharp for this flat family.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}corank-\allowbreak{}continuity/\allowbreak{}corank-\allowbreak{}geometry-\allowbreak{}and-\allowbreak{}sufficient-\allowbreak{}continuity.\allowbreak{}md:\allowbreak{}284-\allowbreak{}301}
+\unituses{\ref{ma:an-04-corank-geometry-and-sufficient-continuity-33-the-compact-flat-family-has-the-exact-factorized-multiplier-action-and-order}, \ref{ma:an-04-corank-geometry-and-sufficient-continuity-34-fixed-norm-modulated-inputs-prove-the-flat-multiplier-is-unbounded-for-positive-amplitude-order}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}corank-\allowbreak{}geometry-\allowbreak{}and-\allowbreak{}sufficient-\allowbreak{}continuity.\allowbreak{}md:\allowbreak{}274-\allowbreak{}291}\end{unitnotes}
+\begin{standing}Real smooth homogeneous canonical relations in the product with second symplectic sign reversed; omega=d xi wedge dx and positive cotangent dilations. Ordinary S\_(1,0) FIOs, half-density kernels, finite-rank smooth bundles, nonzero individual covectors, compact localizations. \end{standing}
+\begin{lemma}[Continuous compact parameter graph families integrate with the exact square-root volume norm]\label{ma:an-04-corank-geometry-and-sufficient-continuity-30-continuous-compact-parameter-graph-families-integrate-with-the-exact-square-root-volume-norm}
+For smooth inputs the convergence just proved makes the parameter-dependent outputs continuous with common compact output support. Their parameter integrals can be formed by finite Riemann sums in \(L^2(dx')\): uniform continuity on the compact parameter boxes and the scalar integral estimate show that those sums are Cauchy, and completeness gives the integral. The triangle inequality holds first for the finite sums and then for their limits. Thus the triangle inequality in \(L^2(dx')\) and Cauchy--Schwarz in \(y''\) give
+\[
+\|Au(\cdot,x'')\|_{L^2(dx')}
+\leq (2\pi)^{-k_0/4}M
+\int_{K_Y''}\|u(\cdot,y'')\|_{L^2(dy')}\,dy''
+\leq (2\pi)^{-k_0/4}M |K_Y''|^{1/2}\|u\|_2.
+\]
+Integrating the square in \(x''\) yields
+\begin{equation*}
+\|Au\|_2\leq
+(2\pi)^{-k_0/4}M |K_X''|^{1/2}|K_Y''|^{1/2}\|u\|_2.
+\tag{5.3}
+\end{equation*}
+If a parameter space has dimension zero, its factor is one. Compact smooth density gives the bounded extension. The smooth localized remainder has a bounded integral norm.
+\end{lemma}
+\begin{proof}
+For smooth inputs the convergence just proved makes the parameter-dependent outputs continuous with common compact output support. Their parameter integrals can be formed by finite Riemann sums in \(L^2(dx')\): uniform continuity on the compact parameter boxes and the scalar integral estimate show that those sums are Cauchy, and completeness gives the integral. The triangle inequality holds first for the finite sums and then for their limits. Thus the triangle inequality in \(L^2(dx')\) and Cauchy--Schwarz in \(y''\) give
+\[
+\|Au(\cdot,x'')\|_{L^2(dx')}
+\leq (2\pi)^{-k_0/4}M
+\int_{K_Y''}\|u(\cdot,y'')\|_{L^2(dy')}\,dy''
+\leq (2\pi)^{-k_0/4}M |K_Y''|^{1/2}\|u\|_2.
+\]
+Integrating the square in \(x''\) yields
+\begin{equation*}
+\|Au\|_2\leq
+(2\pi)^{-k_0/4}M |K_X''|^{1/2}|K_Y''|^{1/2}\|u\|_2.
+\tag{5.3}
+\end{equation*}
+If a parameter space has dimension zero, its factor is one. Compact smooth density gives the bounded extension. The smooth localized remainder has a bounded integral norm.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}corank-\allowbreak{}continuity/\allowbreak{}corank-\allowbreak{}geometry-\allowbreak{}and-\allowbreak{}sufficient-\allowbreak{}continuity.\allowbreak{}md:\allowbreak{}242-\allowbreak{}255}
+\unituses{\ref{ma:an-04-corank-geometry-and-sufficient-continuity-27-the-partial-fourier-formula-is-the-actual-distributional-kernel-action-on-compact-smooth-tests}, \ref{ma:an-04-corank-geometry-and-sufficient-continuity-28-compact-parameter-families-of-normalized-partial-graph-operators-have-a-common-finite-seminorm-l2-bound}, \texttt{OA:\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools\#\allowbreak{}7}, \ref{ma:lp-completeness-density-translations}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}Real smooth homogeneous canonical relations in the product with second symplectic sign reversed; omega=d xi wedge dx and positive cotangent dilations. Ordinary S\_(1,0) FIOs, half-density kernels, finite-rank smooth bundles, nonzero individual covectors, compact localizations. \end{standing}
+\begin{exercise}[The same flat relation supports bounded and unbounded amplitudes of different FIO orders]\label{ma:an-04-corank-geometry-and-sufficient-continuity-14-the-same-flat-relation-supports-bounded-and-unbounded-amplitudes-of-different-fio-orders}
+In (6.2), choose \(a=b=1\) and amplitudes with \(\mu=0\) and \(\mu=1\). Give their FIO orders and compare their \(L^2\) behavior. Explain why the common canonical relation alone does not distinguish them.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Here \(k=2\), so \(m=\mu-1/2\). The orders are \(-1/2\) and \(+1/2\), respectively. For \(\mu=0\), the compactly localized order-zero graph multiplier and the two parameter factors give a bounded operator by (5.3). For \(\mu=1\), use the fixed-norm inputs \(e^{iR\theta_0\cdot y'}v(y')w(y'')\) with \(qv\neq0\) and \(\int\ell w\neq0\). The multiplier divided by \(R\) and demodulated converges to \(v\) in \(L^2\), since (6.3) tends to one and is bounded by \(C\langle\zeta\rangle\) against the rapidly decreasing \(\widehat v\). Thus the output norm divided by \(R\) has a positive limit, proving unboundedness. Both phases parametrize (6.1). Their different amplitude orders, and not a change of the relation, produce the different behavior.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}corank-\allowbreak{}continuity/\allowbreak{}corank-\allowbreak{}geometry-\allowbreak{}and-\allowbreak{}sufficient-\allowbreak{}continuity.\allowbreak{}md:\allowbreak{}376-\allowbreak{}376}
+\unituses{\ref{ma:an-04-corank-geometry-and-sufficient-continuity-30-continuous-compact-parameter-graph-families-integrate-with-the-exact-square-root-volume-norm}, \ref{ma:an-04-corank-geometry-and-sufficient-continuity-33-the-compact-flat-family-has-the-exact-factorized-multiplier-action-and-order}, \ref{ma:an-04-corank-geometry-and-sufficient-continuity-34-fixed-norm-modulated-inputs-prove-the-flat-multiplier-is-unbounded-for-positive-amplitude-order}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}corank-\allowbreak{}geometry-\allowbreak{}and-\allowbreak{}sufficient-\allowbreak{}continuity.\allowbreak{}md:\allowbreak{}366-\allowbreak{}366}\end{unitnotes}
+\begin{standing}Real smooth homogeneous canonical relations in the product with second symplectic sign reversed; omega=d xi wedge dx and positive cotangent dilations. Ordinary S\_(1,0) FIOs, half-density kernels, finite-rank smooth bundles, nonzero individual covectors, compact localizations. \end{standing}
+\begin{lemma}[Proper local graph conjugation and a finite normalized-relation cover restore the corank estimate]\label{ma:an-04-corank-geometry-and-sufficient-continuity-31-proper-local-graph-conjugation-and-a-finite-normalized-relation-cover-restore-the-corank-estimate}
+Quantize the two homogeneous coordinate changes by local elliptic order-zero graph FIOs \(F_1,F_2\), taking \(A\) to \(F_1AF_2\) in the model coordinates. The graph lesson gives proper microlocal inverses \(G_1,G_2\), with \(G_1F_1\) and \(F_2G_2\) equal to identity on smaller cones modulo smooth kernels. These four graph operators are locally \(L^2\) bounded. For a sufficiently small localized kernel piece, the composed operator \(G_1(F_1AF_2)G_2\) agrees with \(A\) modulo a smooth localized kernel: the error factors have wavefront excluded from the working cones, and the composition wavefront theorem applies. Proper local supports keep the compact sets needed by each norm estimate. Hence (5.3) gives boundedness for the original piece.
+
+For fixed compact input and output base supports, the full closed normalized relation is compact and avoids both covector axes. A finite cover by these pieces, and the residual smooth kernel, gives (5.2). Bundle matrices are handled componentwise with compact Hermitian norm equivalence, exactly as for graph continuity.
+\end{lemma}
+\begin{proof}
+\textbf{Restore the original coordinates.} Quantize the two homogeneous coordinate changes by local elliptic order-zero graph FIOs \(F_1,F_2\), taking \(A\) to \(F_1AF_2\) in the model coordinates. The graph lesson gives proper microlocal inverses \(G_1,G_2\), with \(G_1F_1\) and \(F_2G_2\) equal to identity on smaller cones modulo smooth kernels. These four graph operators are locally \(L^2\) bounded. For a sufficiently small localized kernel piece, the composed operator \(G_1(F_1AF_2)G_2\) agrees with \(A\) modulo a smooth localized kernel: the error factors have wavefront excluded from the working cones, and the composition wavefront theorem applies. Proper local supports keep the compact sets needed by each norm estimate. Hence (5.3) gives boundedness for the original piece.
+
+For fixed compact input and output base supports, the full closed normalized relation is compact and avoids both covector axes. A finite cover by these pieces, and the residual smooth kernel, gives (5.2). Bundle matrices are handled componentwise with compact Hermitian norm equivalence, exactly as for graph continuity.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}corank-\allowbreak{}continuity/\allowbreak{}corank-\allowbreak{}geometry-\allowbreak{}and-\allowbreak{}sufficient-\allowbreak{}continuity.\allowbreak{}md:\allowbreak{}257-\allowbreak{}259}
+\unituses{\ref{ma:an-04-corank-geometry-and-sufficient-continuity-30-continuous-compact-parameter-graph-families-integrate-with-the-exact-square-root-volume-norm}, \ref{ma:an-04-gaussian-lines-and-invariant-symbols-15-an-interior-graph-cone-symbol-section-is-realized-by-a-local-lagrangian-distribution}, \ref{ma:an-04-graph-operators-continuity-and-egorov-26-a-noncharacteristic-local-graph-point-has-inverse-fios-on-smaller-corresponding-cones}, \ref{ma:an-04-graph-operators-continuity-and-egorov-3-order-zero-graph-fios-are-locally-l2-bounded-with-a-finite-seminorm-estimate}, \ref{ma:an-04-graph-operators-continuity-and-egorov-29-compact-hermitian-norm-equivalence-reduces-local-bundle-graph-estimates-to-finitely-many-components}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}clean-\allowbreak{}FIO-\allowbreak{}composition:\allowbreak{}ordinary-\allowbreak{}graph-\allowbreak{}composition-\allowbreak{}and-\allowbreak{}adjoint}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}FIO-\allowbreak{}nonzero-\allowbreak{}covector-\allowbreak{}mapping:\allowbreak{}smooth-\allowbreak{}input-\allowbreak{}adjoint-\allowbreak{}and-\allowbreak{}smoothing-\allowbreak{}ideal}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}manifold-\allowbreak{}compact-\allowbreak{}exhaustions-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}partitions}, \ref{ma:euclidean-compactness-equivalences}}\end{unitnotes}
+\begin{standing}Real smooth homogeneous canonical relations in the product with second symplectic sign reversed; omega=d xi wedge dx and positive cotangent dilations. Ordinary S\_(1,0) FIOs, half-density kernels, finite-rank smooth bundles, nonzero individual covectors, compact localizations. Neither individual lifted radial vector is tangent at any point of the working relation; m<=-k(c)/4 at every such point. The relation is closed in the full punctured product cotangent bundle and avoids its individual covector axes.\end{standing}
+\begin{theorem}[The pointwise corank inequality gives local L2 continuity without constant rank]\label{ma:an-04-corank-geometry-and-sufficient-continuity-5-the-pointwise-corank-inequality-gives-local-l2-continuity-without-constant-rank}
+Let \(C\) be a homogeneous canonical relation with neither individual lifted radial vector tangent at any point. If
+\begin{equation*}
+m\leq-\frac{k(c)}4\quad\text{for every }c\in C,
+\tag{5.1}
+\end{equation*}
+then every ordinary \(A\in I^m(X\times Y,C';\Omega^{1/2}\otimes\operatorname{Hom}(F,E))\) is continuous
+\begin{equation*}
+A:L^2_{\mathrm{comp}}(Y)\longrightarrow L^2_{\mathrm{loc}}(X).
+\tag{5.2}
+\end{equation*}
+The ranks need not be constant.
+\end{theorem}
+\begin{proof}
+Localize at \(c_0\) and write (4.4), with \(k_0=k(c_0)=a+b\). By (5.1), \(\mu=m+k_0/4\leq0\). The partial graph operators
+\[
+(T_{x'',y''}v)(x')=(2\pi)^{-n}
+\int e^{i\phi(x',x'',y'',\eta')}a(x',x'',y'',\eta')\widehat v(\eta')\,d\eta'
+\]
+have \(\|T_{x'',y''}\|_{2\to2}\leq M\) uniformly on the working compact parameter sets \(K_X''\), \(K_Y''\). This is exactly the finite-seminorm graph estimate, with a compact family of fixed phase/support data. Its uniformity follows from the actual frequency-change proof in the graph lesson, Section 3: after shrinking the joint base, angular and parameter patch, the mixed derivative matrices are uniformly close to one invertible matrix. The convex-cone injectivity bound, inverse derivative bounds and finitely many ordinary PDO amplitude estimates then have common constants. All phase and amplitude derivatives needed for those bounds are bounded on the same compact parameter set, as in W2. An order-\(\mu\leq0\) amplitude has the required order-zero bounds.
+
+For smooth inputs the convergence just proved makes the parameter-dependent outputs continuous with common compact output support. Their parameter integrals can be formed by finite Riemann sums in \(L^2(dx')\): uniform continuity on the compact parameter boxes and the scalar integral estimate show that those sums are Cauchy, and completeness gives the integral. The triangle inequality holds first for the finite sums and then for their limits. Thus the triangle inequality in \(L^2(dx')\) and Cauchy--Schwarz in \(y''\) give
+\[
+\|Au(\cdot,x'')\|_{L^2(dx')}
+\leq (2\pi)^{-k_0/4}M
+\int_{K_Y''}\|u(\cdot,y'')\|_{L^2(dy')}\,dy''
+\leq (2\pi)^{-k_0/4}M |K_Y''|^{1/2}\|u\|_2.
+\]
+Integrating the square in \(x''\) yields
+\begin{equation*}
+\|Au\|_2\leq
+(2\pi)^{-k_0/4}M |K_X''|^{1/2}|K_Y''|^{1/2}\|u\|_2.
+\tag{5.3}
+\end{equation*}
+If a parameter space has dimension zero, its factor is one. Compact smooth density gives the bounded extension. The smooth localized remainder has a bounded integral norm.
+
+\textbf{Restore the original coordinates.} Quantize the two homogeneous coordinate changes by local elliptic order-zero graph FIOs \(F_1,F_2\), taking \(A\) to \(F_1AF_2\) in the model coordinates. The graph lesson gives proper microlocal inverses \(G_1,G_2\), with \(G_1F_1\) and \(F_2G_2\) equal to identity on smaller cones modulo smooth kernels. These four graph operators are locally \(L^2\) bounded. For a sufficiently small localized kernel piece, the composed operator \(G_1(F_1AF_2)G_2\) agrees with \(A\) modulo a smooth localized kernel: the error factors have wavefront excluded from the working cones, and the composition wavefront theorem applies. Proper local supports keep the compact sets needed by each norm estimate. Hence (5.3) gives boundedness for the original piece.
+
+For fixed compact input and output base supports, the full closed normalized relation is compact and avoids both covector axes. A finite cover by these pieces, and the residual smooth kernel, gives (5.2). Bundle matrices are handled componentwise with compact Hermitian norm equivalence, exactly as for graph continuity.
+
+At each chosen point, \(a,b,n\) are the dimensions in its tangent splitting. That splitting yields a valid parameter form on a neighborhood even if nearby ranks increase. The order in (4.3) uses the dimensions at the chosen point; (5.1) there already makes it nonpositive. No neighborhood of constant rank was used.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}corank-\allowbreak{}continuity/\allowbreak{}corank-\allowbreak{}geometry-\allowbreak{}and-\allowbreak{}sufficient-\allowbreak{}continuity.\allowbreak{}md:\allowbreak{}223-\allowbreak{}233}
+\unituses{\ref{ma:an-04-corank-geometry-and-sufficient-continuity-3-excluding-each-individual-radial-vector-yields-the-normalized-tangent-relation-with-a-nonzero-shared-frequency}, \ref{ma:an-04-corank-geometry-and-sufficient-continuity-26-the-partial-generating-phase-has-exact-amplitude-order-m-plus-one-quarter-of-the-corank-at-the-marked-point}, \ref{ma:an-04-corank-geometry-and-sufficient-continuity-27-the-partial-fourier-formula-is-the-actual-distributional-kernel-action-on-compact-smooth-tests}, \ref{ma:an-04-corank-geometry-and-sufficient-continuity-28-compact-parameter-families-of-normalized-partial-graph-operators-have-a-common-finite-seminorm-l2-bound}, \ref{ma:an-04-corank-geometry-and-sufficient-continuity-30-continuous-compact-parameter-graph-families-integrate-with-the-exact-square-root-volume-norm}, \ref{ma:an-04-corank-geometry-and-sufficient-continuity-31-proper-local-graph-conjugation-and-a-finite-normalized-relation-cover-restore-the-corank-estimate}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}corank-\allowbreak{}geometry-\allowbreak{}and-\allowbreak{}sufficient-\allowbreak{}continuity.\allowbreak{}md:\allowbreak{}223-\allowbreak{}233}\end{unitnotes}
+\begin{standing}Real smooth homogeneous canonical relations in the product with second symplectic sign reversed; omega=d xi wedge dx and positive cotangent dilations. Ordinary S\_(1,0) FIOs, half-density kernels, finite-rank smooth bundles, nonzero individual covectors, compact localizations. \end{standing}
+\begin{lemma}[Proper real-order elliptic reduction converts the uniform corank bound to the Sobolev shift]\label{ma:an-04-corank-geometry-and-sufficient-continuity-32-proper-real-order-elliptic-reduction-converts-the-uniform-corank-bound-to-the-sobolev-shift}
+Choose proper elliptic reducers of orders \(s\) on the input and \(s-m-k_*/4\) on the output, and an input parametrix of order \(-s\). The reduced FIO has order \(-k_*/4\), which is at most \(-k(c)/4\). Theorem 5.1 applies. The two localized smoothing errors and output elliptic reconstruction are handled exactly as in the graph Sobolev proof; those steps use proper PDOs and the smooth-input/adjoint mappings and do not require the relation to be a graph. They give (5.4), with compact smooth approximation in a common compact support for every real \(s\). ∎
+\end{lemma}
+\begin{proof}
+Choose proper elliptic reducers of orders \(s\) on the input and \(s-m-k_*/4\) on the output, and an input parametrix of order \(-s\). The reduced FIO has order \(-k_*/4\), which is at most \(-k(c)/4\). Theorem 5.1 applies. The two localized smoothing errors and output elliptic reconstruction are handled exactly as in the graph Sobolev proof; those steps use proper PDOs and the smooth-input/adjoint mappings and do not require the relation to be a graph. They give (5.4), with compact smooth approximation in a common compact support for every real \(s\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}corank-\allowbreak{}continuity/\allowbreak{}corank-\allowbreak{}geometry-\allowbreak{}and-\allowbreak{}sufficient-\allowbreak{}continuity.\allowbreak{}md:\allowbreak{}270-\allowbreak{}270}
+\unituses{\ref{ma:an-04-corank-geometry-and-sufficient-continuity-5-the-pointwise-corank-inequality-gives-local-l2-continuity-without-constant-rank}, \texttt{AN-\allowbreak{}04/\allowbreak{}fio-\allowbreak{}sobolev-\allowbreak{}mapping\#\allowbreak{}7}, \ref{ma:an-04-graph-operators-continuity-and-egorov-6-a-graph-fio-maps-every-real-sobolev-order-by-its-operator-order}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}clean-\allowbreak{}FIO-\allowbreak{}composition:\allowbreak{}ordinary-\allowbreak{}graph-\allowbreak{}composition-\allowbreak{}and-\allowbreak{}adjoint}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}FIO-\allowbreak{}nonzero-\allowbreak{}covector-\allowbreak{}mapping:\allowbreak{}smooth-\allowbreak{}input-\allowbreak{}adjoint-\allowbreak{}and-\allowbreak{}smoothing-\allowbreak{}ideal}}\end{unitnotes}
+\begin{standing}Real smooth homogeneous canonical relations in the product with second symplectic sign reversed; omega=d xi wedge dx and positive cotangent dilations. Ordinary S\_(1,0) FIOs, half-density kernels, finite-rank smooth bundles, nonzero individual covectors, compact localizations. k(c)<=k* on the working normalized relation, with the same individual radial exclusions.\end{standing}
+\begin{corollary}[An upper corank bound gives the all-real-order Sobolev shift]\label{ma:an-04-corank-geometry-and-sufficient-continuity-6-an-upper-corank-bound-gives-the-all-real-order-sobolev-shift}
+On the working relation suppose \(k(c)\leq k_*\), and retain the radial hypothesis. Then for every real \(s\),
+\begin{equation*}
+A:H^s_{\mathrm{comp}}(Y)\longrightarrow H^{s-m-k_*/4}_{\mathrm{loc}}(X).
+\tag{5.4}
+\end{equation*}
+The bound may be used on each fixed compact localization with a bound \(k_*\) for its normalized relation.
+\end{corollary}
+\begin{proof}
+Choose proper elliptic reducers of orders \(s\) on the input and \(s-m-k_*/4\) on the output, and an input parametrix of order \(-s\). The reduced FIO has order \(-k_*/4\), which is at most \(-k(c)/4\). Theorem 5.1 applies. The two localized smoothing errors and output elliptic reconstruction are handled exactly as in the graph Sobolev proof; those steps use proper PDOs and the smooth-input/adjoint mappings and do not require the relation to be a graph. They give (5.4), with compact smooth approximation in a common compact support for every real \(s\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}corank-\allowbreak{}continuity/\allowbreak{}corank-\allowbreak{}geometry-\allowbreak{}and-\allowbreak{}sufficient-\allowbreak{}continuity.\allowbreak{}md:\allowbreak{}263-\allowbreak{}268}
+\unituses{\ref{ma:an-04-corank-geometry-and-sufficient-continuity-32-proper-real-order-elliptic-reduction-converts-the-uniform-corank-bound-to-the-sobolev-shift}, \ref{ma:an-04-corank-geometry-and-sufficient-continuity-5-the-pointwise-corank-inequality-gives-local-l2-continuity-without-constant-rank}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}corank-\allowbreak{}geometry-\allowbreak{}and-\allowbreak{}sufficient-\allowbreak{}continuity.\allowbreak{}md:\allowbreak{}263-\allowbreak{}268}\end{unitnotes}
+\begin{standing}Real smooth homogeneous canonical relations in the product with second symplectic sign reversed; omega=d xi wedge dx and positive cotangent dilations. Ordinary S\_(1,0) FIOs, half-density kernels, finite-rank smooth bundles, nonzero individual covectors, compact localizations. \end{standing}
+\begin{exercise}[The upper corank three example loses five quarters of Sobolev order]\label{ma:an-04-corank-geometry-and-sufficient-continuity-15-the-upper-corank-three-example-loses-five-quarters-of-sobolev-order}
+On a localized relation with the radial hypothesis, suppose \(k(c)\leq3\), and let \(A\) have order \(m=1/2\). Give a Sobolev mapping valid for every real \(s\), and explain the order of the operator after elliptic reduction.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Corollary 5.2 gives \(H^s_{\mathrm{comp}}\to H^{s-5/4}_{\mathrm{loc}}\), because \(m+3/4=5/4\). Input and output reducers of orders \(s\) and \(s-5/4\), together with an input inverse of order \(-s\), make the reduced FIO order \((s-5/4)+1/2-s=-3/4\). This is at most \(-k(c)/4\) when \(k(c)\leq3\). Theorem 5.1 therefore applies even if the rank changes. Proper parametrix errors are smoothing on the fixed supports, and output elliptic reconstruction recovers the indicated Sobolev order.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}corank-\allowbreak{}continuity/\allowbreak{}corank-\allowbreak{}geometry-\allowbreak{}and-\allowbreak{}sufficient-\allowbreak{}continuity.\allowbreak{}md:\allowbreak{}380-\allowbreak{}380}
+\unituses{\ref{ma:an-04-corank-geometry-and-sufficient-continuity-6-an-upper-corank-bound-gives-the-all-real-order-sobolev-shift}, \ref{ma:an-04-corank-geometry-and-sufficient-continuity-5-the-pointwise-corank-inequality-gives-local-l2-continuity-without-constant-rank}, \ref{ma:an-04-corank-geometry-and-sufficient-continuity-32-proper-real-order-elliptic-reduction-converts-the-uniform-corank-bound-to-the-sobolev-shift}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}corank-\allowbreak{}geometry-\allowbreak{}and-\allowbreak{}sufficient-\allowbreak{}continuity.\allowbreak{}md:\allowbreak{}370-\allowbreak{}370}\end{unitnotes}
+
+\section{Geometry coordinate providers}
+\begin{standing}Ordinary S\_(1,0) symbols; D=-i partial; Fourier phase -y dot eta and inverse factor (2pi)\textasciicircum{}-n. Use half-density kernels, smooth finite-rank bundles and compact input/output localizations. The canonical relation is closed in the full punctured cotangent bundle and avoids both individual covector axes. \end{standing}
+\begin{proposition}[An input base change gives a nondegenerate mixed generating function for a canonical graph]\label{ma:an-04-graph-operators-continuity-and-egorov-2-an-input-base-change-gives-a-nondegenerate-mixed-generating-function-for-a-canonical-graph}
+Near any point of a homogeneous canonical graph, input base coordinates can be chosen, while keeping the output base coordinates fixed, so that
+\begin{equation*}
+C=\{(x,\phi_x(x,\eta);y=\phi_\eta(x,\eta),\eta)\},
+\qquad\det\phi_{x\eta}\neq0,
+\tag{2.1}
+\end{equation*}
+where \(\phi\) is homogeneous of degree one in \(\eta\).
+\end{proposition}
+\begin{proof}
+At the point, take the inverse image under \(\chi\) of the output vertical cotangent fiber. It is a conic Lagrangian in \(T^*Y\). The input covector is nonzero. The diagonal-complement lemma and the input-coordinate second-jet construction of the transport lesson therefore make its tangent plane transverse to the horizontal plane in the new input coordinates.
+
+A tangent vector to \(C\) with \(\delta x=0\) lies in this inverse image of the output vertical plane. If also \(\delta\eta=0\), the new transversality forces its input tangent vector to be zero, and the diffeomorphism forces its output vector to be zero. Thus projection from \(C\) to \((x,\eta)\) has injective differential. Both spaces have dimension \(2n\), so these are local coordinates on the graph.
+
+Write \(y=y(x,\eta)\), \(\xi=\xi(x,\eta)\). Homogeneity makes \(y\) degree zero and \(\xi\) degree one. The conic Lagrangian identity in the signed product is
+\[
+\xi\cdot dx-\eta\cdot dy=0\quad\text{on }C.
+\]
+Therefore \(\phi=\eta\cdot y(x,\eta)\) satisfies
+\[
+d\phi=\xi\cdot dx+y\cdot d\eta.
+\]
+It gives (2.1). Projection to \((x,\xi)\) is a diffeomorphism because \(C\) is a graph with a diffeomorphic inverse. Its expression in the new parameters is \((x,\eta)\mapsto(x,\phi_x)\), whose determinant is \(\det\phi_{x\eta}\). That determinant is nonzero.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}graph-\allowbreak{}egorov/\allowbreak{}graph-\allowbreak{}operators-\allowbreak{}continuity-\allowbreak{}and-\allowbreak{}egorov.\allowbreak{}md:\allowbreak{}37-\allowbreak{}43}
+\unituses{\ref{ma:an-04-hamilton-fields-and-subprincipal-transport-4-almost-every-real-diagonal-graph-is-transverse-to-a-fixed-lagrangian-plane}, \ref{ma:an-04-hamilton-fields-and-subprincipal-transport-18-a-quadratic-base-diffeomorphism-realizes-the-prescribed-horizontal-tangent-graph-at-a-nonzero-covector}, \ref{ma:an-04-phase-space-and-generating-families-31-the-liouville-one-form-vanishes-on-a-conic-lagrangian}, \ref{ma:higher-inverse-and-implicit-derivative-formulas}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}Ordinary S\_(1,0) symbols; D=-i partial; Fourier phase -y dot eta and inverse factor (2pi)\textasciicircum{}-n. Use half-density kernels, smooth finite-rank bundles and compact input/output localizations. The canonical relation is closed in the full punctured cotangent bundle and avoids both individual covector axes. The canonical transformation is a bijection of the entire punctured cotangent bundles, with a homogeneous smooth inverse. This global assertion is not applied to an arbitrary partial graph.\end{standing}
+\begin{lemma}[A global homogeneous canonical bijection has a proper closed base relation and a proper kernel representative]\label{ma:an-04-graph-operators-continuity-and-egorov-7-a-global-homogeneous-canonical-bijection-has-a-proper-closed-base-relation-and-a-proper-kernel-representative}
+The base projection of a global graph (6.1) is a closed relation with both base projections proper. Any distribution with wavefront contained in its twisted graph can consequently be replaced, modulo a smooth kernel, by one with proper base support.
+\end{lemma}
+\begin{proof}
+For input base points in a compact set, normalize input covectors to length one in finitely many charts. Their set is compact. Homogeneity makes the output base independent of the covector radius; continuity of \(\chi\) therefore confines it to a compact set. Apply \(\chi^{-1}\) for the other projection. For a convergent sequence of base pairs in this relation, normalize the input covectors and take a subsequence. Their output covectors are bounded and bounded away from zero on that compact set, since \(\chi\) is a homogeneous diffeomorphism. The limit yields a graph point over the limiting base pair. Thus the base relation is closed.
+
+We justify the proper cutoff as well. Choose compact exhaustions \(K_j\) of \(X\) and \(L_j\) of \(Y\), each lying inside the next interior. Properness lets us choose integers \(N(j)>j\), \(M(j)>j\) so that the relation avoids
+\[
+K_j\times(Y\setminus\operatorname{int}L_{N(j)}),
+\qquad
+(X\setminus\operatorname{int}K_{M(j)})\times L_j.
+\]
+The union of these closed forbidden sets is locally finite: on a fixed compact product the forbidden outside factor is absent for every sufficiently large \(j\). Its complement is an open neighborhood of the relation. The closure of this neighborhood has both projections proper; over \(K_j\), use the bound from \(K_{j+1}\) to include boundary points, and do the reverse for \(L_j\).
+
+A smooth partition subordinate to this neighborhood and the complement of the closed relation supplies a cutoff equal to one near the relation and supported in that proper neighborhood. Multiplying the kernel by it gives proper support. The difference is smooth, since its multiplier vanishes near the base projection of every permitted wavefront point.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}graph-\allowbreak{}egorov/\allowbreak{}graph-\allowbreak{}operators-\allowbreak{}continuity-\allowbreak{}and-\allowbreak{}egorov.\allowbreak{}md:\allowbreak{}235-\allowbreak{}235}
+\unituses{\ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:flat-function-euclidean-cutoffs}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}manifold-\allowbreak{}compact-\allowbreak{}exhaustions-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}partitions}}\end{unitnotes}
+\begin{standing}Ordinary S\_(1,0) symbols; D=-i partial; Fourier phase -y dot eta and inverse factor (2pi)\textasciicircum{}-n. Use half-density kernels, smooth finite-rank bundles and compact input/output localizations. The canonical relation is closed in the full punctured cotangent bundle and avoids both individual covector axes. The mixed graph phase has invertible phi\_xeta and an ordinary amplitude supported inside one compact-base interior angular patch.\end{standing}
+\begin{lemma}[Taylor expansion and frequency integration by parts remove the unused input-base amplitude]\label{ma:an-04-graph-operators-continuity-and-egorov-23-taylor-expansion-and-frequency-integration-by-parts-remove-the-unused-input-base-amplitude}
+\begin{equation*}
+K_A(x,y)=(2\pi)^{-n}\int e^{i\Phi}a(x,y,\eta)\,d\eta,
+\qquad a\in S^m.
+\tag{2.2}
+\end{equation*}
+The local phase converse supplies this form modulo a smooth kernel. In parameters \((x,\eta)\), its critical density is \(|dx\,d\eta|\), so its intrinsic symbol is the critical restriction
+\begin{equation*}
+a(x,\phi_\eta,\eta)|dx\,d\eta|^{1/2}
+\tag{2.3}
+\end{equation*}
+in the Maslov frame associated with \(\Phi\). On the other hand,
+\[
+v_C^{1/2}=|\det\phi_{x\eta}|^{1/2}|dx\,d\eta|^{1/2}.
+\]
+Hence the reduced graph symbol in this frame is
+\begin{equation*}
+\alpha=a(x,\phi_\eta,\eta)|\det\phi_{x\eta}|^{-1/2}.
+\tag{2.4}
+\end{equation*}
+
+The amplitude can be made independent of \(y\). Put \(a_0(x,\eta)=a(x,\phi_\eta,\eta)\). Taylor's integral formula expresses \(a-a_0\) as \(\sum_j(y_j-\phi_{\eta_j})a_j\), with \(a_j\in S^m\). In the oscillatory integral,
+\[
+(y_j-\phi_{\eta_j})e^{i\Phi}
+=-\frac1i\partial_{\eta_j}e^{i\Phi},
+\]
+so integration by parts replaces this term by \(D_{\eta_j}a_j\), of order \(m-1\). Derivatives of \(\phi_\eta\) cost one frequency order. Repeating and using the support-preserving asymptotic sum K1 gives \(b(x,\eta)\in S^m\) with
+\begin{equation*}
+(Au)(x)=(2\pi)^{-n}\int e^{i\phi(x,\eta)}b(x,\eta)\widehat u(\eta)\,d\eta
+\tag{2.5}
+\end{equation*}
+microlocally modulo a smooth kernel. All finite remainders have the stated lower orders. Base and angular supports remain in slightly enlarged compact interior sets. Remove a bounded-frequency piece into the smooth remainder, so the working amplitude vanishes near zero. This is a local normal form; base cutoffs equal to one on the working graph patch are retained when estimating operators.
+\end{lemma}
+\begin{proof}
+The amplitude can be made independent of \(y\). Put \(a_0(x,\eta)=a(x,\phi_\eta,\eta)\). Taylor's integral formula expresses \(a-a_0\) as \(\sum_j(y_j-\phi_{\eta_j})a_j\), with \(a_j\in S^m\). In the oscillatory integral,
+\[
+(y_j-\phi_{\eta_j})e^{i\Phi}
+=-\frac1i\partial_{\eta_j}e^{i\Phi},
+\]
+so integration by parts replaces this term by \(D_{\eta_j}a_j\), of order \(m-1\). Derivatives of \(\phi_\eta\) cost one frequency order. Repeating and using the support-preserving asymptotic sum K1 gives \(b(x,\eta)\in S^m\) with
+\begin{equation*}
+(Au)(x)=(2\pi)^{-n}\int e^{i\phi(x,\eta)}b(x,\eta)\widehat u(\eta)\,d\eta
+\tag{2.5}
+\end{equation*}
+microlocally modulo a smooth kernel. All finite remainders have the stated lower orders. Base and angular supports remain in slightly enlarged compact interior sets. Remove a bounded-frequency piece into the smooth remainder, so the working amplitude vanishes near zero. This is a local normal form; base cutoffs equal to one on the working graph patch are retained when estimating operators.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}graph-\allowbreak{}egorov/\allowbreak{}graph-\allowbreak{}operators-\allowbreak{}continuity-\allowbreak{}and-\allowbreak{}egorov.\allowbreak{}md:\allowbreak{}63-\allowbreak{}90}
+\unituses{\texttt{AN-\allowbreak{}04/\allowbreak{}intrinsic-\allowbreak{}lagrangian-\allowbreak{}regularity\#\allowbreak{}5}, \ref{ma:compact-integral-an04-10-compact-interval-integration-by-parts-gives-the-finite-integral-taylor-remainder-with-its-full-factorial}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}conic-\allowbreak{}parametrices-\allowbreak{}and-\allowbreak{}localization:\allowbreak{}K1-\allowbreak{}supported-\allowbreak{}symbol-\allowbreak{}sum}, \ref{ma:rapid-amplitude-produces-smooth-function}}\end{unitnotes}
+\begin{standing}Ordinary S\_(1,0) symbols; D=-i partial; Fourier phase -y dot eta and inverse factor (2pi)\textasciicircum{}-n. Use half-density kernels, smooth finite-rank bundles and compact input/output localizations. The canonical relation is closed in the full punctured cotangent bundle and avoids both individual covector axes. The output chart is small and convex; the angular cone is convex and the symbol support is strictly interior. Phase and support data are fixed, or range over a compact family with one common invertibility margin.\end{standing}
+\begin{lemma}[An injective homogeneous frequency change gives a uniform finite-seminorm graph norm bound]\label{ma:an-04-graph-operators-continuity-and-egorov-24-an-injective-homogeneous-frequency-change-gives-a-uniform-finite-seminorm-graph-norm-bound}
+For the left form (2.5), a direct calculation makes its finite-seminorm estimate particularly explicit. Cut the amplitude to a small compact output patch and an interior angular cone. First truncate frequency smoothly, writing \(b_R=h(\eta/R)b\), with real \(h\). These operators \(T_R\) have bounded-frequency \(L^2\) kernels, so their Hilbert adjoints and products already exist. Plancherel in the input variable gives their product kernel
+\begin{equation*}
+(T_RT_R^*)(x,x')=(2\pi)^{-n}\int
+e^{i(\phi(x,\eta)-\phi(x',\eta))}
+b_R(x,\eta)b_R(x',\eta)^*\,d\eta.
+\tag{3.5}
+\end{equation*}
+Use a small convex output chart and put
+\[
+F(x,x',\eta)=\int_0^1\phi_x(x'+t(x-x'),\eta)\,dt.
+\]
+Then the phase difference is \((x-x')\cdot F\). Take the angular cone to be convex and small around a fixed ray. Homogeneity and continuity allow the output chart and this cone to be chosen so that \(\|F_\eta-A\|<\varepsilon<\|A^{-1}\|^{-1}\) for one fixed invertible matrix \(A\), uniformly in \(x,x'\). Integrating the derivative along the segment between two frequencies in this convex cone gives \(|F(\eta)-F(\eta')|\ge(\|A^{-1}\|^{-1}-\varepsilon)|\eta-\eta'|\). Thus the frequency map is injective on the whole selected cone. The inverse theorem supplies its smooth inverse; homogeneity also gives uniform frequency comparability and all inverse derivative bounds on smaller closed angular sets. Hence \(\zeta=F(x,x',\eta)\) is a homogeneous frequency diffeomorphism onto its image. The amplitude has interior angular support, so its transformed zero extension across the edge of that image is smooth. Changing variables turns (3.5) into an ordinary order-zero PDO amplitude with phase \((x-x')\cdot\zeta\). Its coefficient is
+\begin{equation*}
+b_R(x,\eta)b_R(x',\eta)^*|\det F_\eta|^{-1},
+\tag{3.6}
+\end{equation*}
+evaluated at the inverse frequency map. Homogeneity and the chain rule give order-zero bounds uniformly in \(R\). A base derivative of the inverse frequency costs one frequency power, canceled by the frequency derivative of its symbol factor. Derivatives of the cutoff obey the same bounds on its transition annulus.
+
+The quantitative amplitude reduction O4 and the estimate B4 therefore bound \(\|T_RT_R^*\|\) by \(C p_{0,L}(b)^2\), for a finite \(L\) independent of \(R\). The Hilbert adjoint pairing gives \(\|T_R\|\leq C p_{0,L}(b)\). On Schwartz inputs the truncated integrals converge to (2.5), since the input Fourier transform decreases rapidly; their compact-output pointwise limit and the uniform bound give the same norm inequality for the limiting operator, followed by density. Thus
+\begin{equation*}
+\|T(b)\|_{2\to2}\leq C p_{0,L}(b)
+\tag{3.7}
+\end{equation*}
+on these fixed supports. Bounded input cutoffs preserve the estimate. This proof uses an actual frequency change and finitely many ordinary amplitude derivatives; it will control the norm of high-frequency tails in the compactness proof.
+\end{lemma}
+\begin{proof}
+For the left form (2.5), a direct calculation makes its finite-seminorm estimate particularly explicit. Cut the amplitude to a small compact output patch and an interior angular cone. First truncate frequency smoothly, writing \(b_R=h(\eta/R)b\), with real \(h\). These operators \(T_R\) have bounded-frequency \(L^2\) kernels, so their Hilbert adjoints and products already exist. Plancherel in the input variable gives their product kernel
+\begin{equation*}
+(T_RT_R^*)(x,x')=(2\pi)^{-n}\int
+e^{i(\phi(x,\eta)-\phi(x',\eta))}
+b_R(x,\eta)b_R(x',\eta)^*\,d\eta.
+\tag{3.5}
+\end{equation*}
+Use a small convex output chart and put
+\[
+F(x,x',\eta)=\int_0^1\phi_x(x'+t(x-x'),\eta)\,dt.
+\]
+Then the phase difference is \((x-x')\cdot F\). Take the angular cone to be convex and small around a fixed ray. Homogeneity and continuity allow the output chart and this cone to be chosen so that \(\|F_\eta-A\|<\varepsilon<\|A^{-1}\|^{-1}\) for one fixed invertible matrix \(A\), uniformly in \(x,x'\). Integrating the derivative along the segment between two frequencies in this convex cone gives \(|F(\eta)-F(\eta')|\ge(\|A^{-1}\|^{-1}-\varepsilon)|\eta-\eta'|\). Thus the frequency map is injective on the whole selected cone. The inverse theorem supplies its smooth inverse; homogeneity also gives uniform frequency comparability and all inverse derivative bounds on smaller closed angular sets. Hence \(\zeta=F(x,x',\eta)\) is a homogeneous frequency diffeomorphism onto its image. The amplitude has interior angular support, so its transformed zero extension across the edge of that image is smooth. Changing variables turns (3.5) into an ordinary order-zero PDO amplitude with phase \((x-x')\cdot\zeta\). Its coefficient is
+\begin{equation*}
+b_R(x,\eta)b_R(x',\eta)^*|\det F_\eta|^{-1},
+\tag{3.6}
+\end{equation*}
+evaluated at the inverse frequency map. Homogeneity and the chain rule give order-zero bounds uniformly in \(R\). A base derivative of the inverse frequency costs one frequency power, canceled by the frequency derivative of its symbol factor. Derivatives of the cutoff obey the same bounds on its transition annulus.
+
+The quantitative amplitude reduction O4 and the estimate B4 therefore bound \(\|T_RT_R^*\|\) by \(C p_{0,L}(b)^2\), for a finite \(L\) independent of \(R\). The Hilbert adjoint pairing gives \(\|T_R\|\leq C p_{0,L}(b)\). On Schwartz inputs the truncated integrals converge to (2.5), since the input Fourier transform decreases rapidly; their compact-output pointwise limit and the uniform bound give the same norm inequality for the limiting operator, followed by density. Thus
+\begin{equation*}
+\|T(b)\|_{2\to2}\leq C p_{0,L}(b)
+\tag{3.7}
+\end{equation*}
+on these fixed supports. Bounded input cutoffs preserve the estimate. This proof uses an actual frequency change and finitely many ordinary amplitude derivatives; it will control the norm of high-frequency tails in the compactness proof.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}graph-\allowbreak{}egorov/\allowbreak{}graph-\allowbreak{}operators-\allowbreak{}continuity-\allowbreak{}and-\allowbreak{}egorov.\allowbreak{}md:\allowbreak{}130-\allowbreak{}153}
+\unituses{\ref{ma:separated-frequencies-component-1}, \texttt{AN-\allowbreak{}04/\allowbreak{}compactness-\allowbreak{}and-\allowbreak{}essential-\allowbreak{}norms\#\allowbreak{}2}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}ordinary-\allowbreak{}operator-\allowbreak{}calculus:\allowbreak{}O4-\allowbreak{}quantitative-\allowbreak{}amplitude-\allowbreak{}reduction}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}dyadic-\allowbreak{}endpoint:\allowbreak{}B4-\allowbreak{}finite-\allowbreak{}seminorm-\allowbreak{}PDO-\allowbreak{}L2-\allowbreak{}bound}, \ref{ma:higher-inverse-and-implicit-derivative-formulas}, \ref{ma:all-ordered-derivatives-of-matrix-inversion}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}Ordinary S\_(1,0) symbols; D=-i partial; Fourier phase -y dot eta and inverse factor (2pi)\textasciicircum{}-n. Use half-density kernels, smooth finite-rank bundles and compact input/output localizations. The canonical relation is closed in the full punctured cotangent bundle and avoids both individual covector axes. \end{standing}
+\begin{lemma}[Dividing by symplectic graph half volume changes intrinsic order m+n/2 to m]\label{ma:an-04-graph-operators-continuity-and-egorov-27-dividing-by-symplectic-graph-half-volume-changes-intrinsic-order-m-n-2-to-m}
+Suppose \(C\) is the graph of a homogeneous canonical diffeomorphism \(\chi:U_Y\to U_X\) between open punctured cotangent cones. Then \(\dim X=\dim Y=n\). Either projection identifies the graph with a symplectic manifold, with common form
+\begin{equation*}
+\omega_C=\pi_X^*\omega_X=\pi_Y^*\omega_Y.
+\tag{1.1}
+\end{equation*}
+Its positive symplectic volume and half volume are
+\begin{equation*}
+v_C=\left|\frac{\omega_C^n}{n!}\right|,
+\qquad v_C^{1/2}.
+\tag{1.2}
+\end{equation*}
+Cotangent dilation pulls \(\omega_C\) back to \(t\omega_C\), so the half volume has degree \(n/2\). The intrinsic symbol of an order-\(m\) kernel on \(X\times Y\) has order \(m+n/2\). Consequently its \textbf{reduced graph symbol}
+\begin{equation*}
+\alpha=\sigma(A)/v_C^{1/2}
+\tag{1.3}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Suppose \(C\) is the graph of a homogeneous canonical diffeomorphism \(\chi:U_Y\to U_X\) between open punctured cotangent cones. Then \(\dim X=\dim Y=n\). Either projection identifies the graph with a symplectic manifold, with common form
+\begin{equation*}
+\omega_C=\pi_X^*\omega_X=\pi_Y^*\omega_Y.
+\tag{1.1}
+\end{equation*}
+Its positive symplectic volume and half volume are
+\begin{equation*}
+v_C=\left|\frac{\omega_C^n}{n!}\right|,
+\qquad v_C^{1/2}.
+\tag{1.2}
+\end{equation*}
+Cotangent dilation pulls \(\omega_C\) back to \(t\omega_C\), so the half volume has degree \(n/2\). The intrinsic symbol of an order-\(m\) kernel on \(X\times Y\) has order \(m+n/2\). Consequently its \textbf{reduced graph symbol}
+\begin{equation*}
+\alpha=\sigma(A)/v_C^{1/2}
+\tag{1.3}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}graph-\allowbreak{}egorov/\allowbreak{}graph-\allowbreak{}operators-\allowbreak{}continuity-\allowbreak{}and-\allowbreak{}egorov.\allowbreak{}md:\allowbreak{}13-\allowbreak{}27}
+\unituses{\ref{ma:an-04-phase-space-and-generating-families-26-symplectic-volume-fixes-orientation-and-its-associated-density-is-invariant}, \ref{ma:an-04-gaussian-lines-and-invariant-symbols-8-a-homogeneous-half-density-frame-contributes-its-exact-degree-to-an-ordinary-symbol}}\end{unitnotes}
+\begin{standing}Ordinary S\_(1,0) symbols; D=-i partial; Fourier phase -y dot eta and inverse factor (2pi)\textasciicircum{}-n. Use half-density kernels, smooth finite-rank bundles and compact input/output localizations. The canonical relation is closed in the full punctured cotangent bundle and avoids both individual covector axes. \end{standing}
+\begin{lemma}[A graph composition contracts the half volumes without excess and preserves matrix order]\label{ma:an-04-graph-operators-continuity-and-egorov-28-a-graph-composition-contracts-the-half-volumes-without-excess-and-preserves-matrix-order}
+has order \(m\), in the Maslov line and the lifted bundle \(\operatorname{Hom}(F,E)\), modulo one lower order. A local Maslov frame turns it into an ordinary matrix symbol. The half volume is canonical; choosing coordinate Lebesgue measures is unnecessary for (1.3).
+\end{lemma}
+\begin{proof}
+has order \(m\), in the Maslov line and the lifted bundle \(\operatorname{Hom}(F,E)\), modulo one lower order. A local Maslov frame turns it into an ordinary matrix symbol. The half volume is canonical; choosing coordinate Lebesgue measures is unnecessary for (1.3).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}graph-\allowbreak{}egorov/\allowbreak{}graph-\allowbreak{}operators-\allowbreak{}continuity-\allowbreak{}and-\allowbreak{}egorov.\allowbreak{}md:\allowbreak{}29-\allowbreak{}29}
+\unituses{\texttt{AN-\allowbreak{}04/\allowbreak{}reduction-\allowbreak{}and-\allowbreak{}linear-\allowbreak{}symbol-\allowbreak{}composition\#\allowbreak{}9}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}clean-\allowbreak{}FIO-\allowbreak{}composition:\allowbreak{}ordinary-\allowbreak{}graph-\allowbreak{}composition-\allowbreak{}and-\allowbreak{}adjoint}}\end{unitnotes}
+\begin{standing}Ordinary S\_(1,0) symbols; D=-i partial; Fourier phase -y dot eta and inverse factor (2pi)\textasciicircum{}-n. Use half-density kernels, smooth finite-rank bundles and compact input/output localizations. The canonical relation is closed in the full punctured cotangent bundle and avoids both individual covector axes. \end{standing}
+\begin{lemma}[Compact Hermitian norm equivalence reduces local bundle graph estimates to finitely many components]\label{ma:an-04-graph-operators-continuity-and-egorov-29-compact-hermitian-norm-equivalence-reduces-local-bundle-graph-estimates-to-finitely-many-components}
+When one factor of a clean composition is a graph, the matching fiber is a point and the excess is zero. The graph-factor density contraction proved in the linear-symbol lesson removes this half volume exactly. Thus reduced graph symbols compose by their ordered bundle maps and the canonical Maslov identification. The identity graph has unit reduced symbol. The inverse graph and the adjoint use the inverse and conjugated Maslov lines already identified in the adjoint theorem.
+
+For scalar half densities, \(\|u\|_2^2=\int|u|^2\) is intrinsic. For finite-rank bundles choose smooth Hermitian metrics. On each compact chart their norms are uniformly equivalent to component norms, so the local boundedness and compactness assertions below do not depend on that choice. Formal adjoints in these Hilbert spaces agree with the previously proved anti-dual adjoints after the metric identifications.
+\end{lemma}
+\begin{proof}
+For scalar half densities, \(\|u\|_2^2=\int|u|^2\) is intrinsic. For finite-rank bundles choose smooth Hermitian metrics. On each compact chart their norms are uniformly equivalent to component norms, so the local boundedness and compactness assertions below do not depend on that choice. Formal adjoints in these Hilbert spaces agree with the previously proved anti-dual adjoints after the metric identifications.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}graph-\allowbreak{}egorov/\allowbreak{}graph-\allowbreak{}operators-\allowbreak{}continuity-\allowbreak{}and-\allowbreak{}egorov.\allowbreak{}md:\allowbreak{}31-\allowbreak{}33}
+\unituses{\ref{ma:finite-dimensional-norm-comparison}}\end{unitnotes}
+\begin{standing}Ordinary S\_(1,0) symbols; D=-i partial; Fourier phase -y dot eta and inverse factor (2pi)\textasciicircum{}-n. Use half-density kernels, smooth finite-rank bundles and compact input/output localizations. The canonical relation is closed in the full punctured cotangent bundle and avoids both individual covector axes. \end{standing}
+\begin{unit}[The symplectic graph half volume gives reduced symbols and their ordered composition]\label{ma:an-04-graph-operators-continuity-and-egorov-1-the-symplectic-graph-half-volume-gives-reduced-symbols-and-their-ordered-composition}
+Suppose \(C\) is the graph of a homogeneous canonical diffeomorphism \(\chi:U_Y\to U_X\) between open punctured cotangent cones. Then \(\dim X=\dim Y=n\). Either projection identifies the graph with a symplectic manifold, with common form
+\begin{equation*}
+\omega_C=\pi_X^*\omega_X=\pi_Y^*\omega_Y.
+\tag{1.1}
+\end{equation*}
+Its positive symplectic volume and half volume are
+\begin{equation*}
+v_C=\left|\frac{\omega_C^n}{n!}\right|,
+\qquad v_C^{1/2}.
+\tag{1.2}
+\end{equation*}
+Cotangent dilation pulls \(\omega_C\) back to \(t\omega_C\), so the half volume has degree \(n/2\). The intrinsic symbol of an order-\(m\) kernel on \(X\times Y\) has order \(m+n/2\). Consequently its \textbf{reduced graph symbol}
+\begin{equation*}
+\alpha=\sigma(A)/v_C^{1/2}
+\tag{1.3}
+\end{equation*}
+has order \(m\), in the Maslov line and the lifted bundle \(\operatorname{Hom}(F,E)\), modulo one lower order. A local Maslov frame turns it into an ordinary matrix symbol. The half volume is canonical; choosing coordinate Lebesgue measures is unnecessary for (1.3).
+
+When one factor of a clean composition is a graph, the matching fiber is a point and the excess is zero. The graph-factor density contraction proved in the linear-symbol lesson removes this half volume exactly. Thus reduced graph symbols compose by their ordered bundle maps and the canonical Maslov identification. The identity graph has unit reduced symbol. The inverse graph and the adjoint use the inverse and conjugated Maslov lines already identified in the adjoint theorem.
+
+For scalar half densities, \(\|u\|_2^2=\int|u|^2\) is intrinsic. For finite-rank bundles choose smooth Hermitian metrics. On each compact chart their norms are uniformly equivalent to component norms, so the local boundedness and compactness assertions below do not depend on that choice. Formal adjoints in these Hilbert spaces agree with the previously proved anti-dual adjoints after the metric identifications.
+\end{unit}
+\begin{proof}
+Suppose \(C\) is the graph of a homogeneous canonical diffeomorphism \(\chi:U_Y\to U_X\) between open punctured cotangent cones. Then \(\dim X=\dim Y=n\). Either projection identifies the graph with a symplectic manifold, with common form
+\begin{equation*}
+\omega_C=\pi_X^*\omega_X=\pi_Y^*\omega_Y.
+\tag{1.1}
+\end{equation*}
+Its positive symplectic volume and half volume are
+\begin{equation*}
+v_C=\left|\frac{\omega_C^n}{n!}\right|,
+\qquad v_C^{1/2}.
+\tag{1.2}
+\end{equation*}
+Cotangent dilation pulls \(\omega_C\) back to \(t\omega_C\), so the half volume has degree \(n/2\). The intrinsic symbol of an order-\(m\) kernel on \(X\times Y\) has order \(m+n/2\). Consequently its \textbf{reduced graph symbol}
+\begin{equation*}
+\alpha=\sigma(A)/v_C^{1/2}
+\tag{1.3}
+\end{equation*}
+has order \(m\), in the Maslov line and the lifted bundle \(\operatorname{Hom}(F,E)\), modulo one lower order. A local Maslov frame turns it into an ordinary matrix symbol. The half volume is canonical; choosing coordinate Lebesgue measures is unnecessary for (1.3).
+
+When one factor of a clean composition is a graph, the matching fiber is a point and the excess is zero. The graph-factor density contraction proved in the linear-symbol lesson removes this half volume exactly. Thus reduced graph symbols compose by their ordered bundle maps and the canonical Maslov identification. The identity graph has unit reduced symbol. The inverse graph and the adjoint use the inverse and conjugated Maslov lines already identified in the adjoint theorem.
+
+For scalar half densities, \(\|u\|_2^2=\int|u|^2\) is intrinsic. For finite-rank bundles choose smooth Hermitian metrics. On each compact chart their norms are uniformly equivalent to component norms, so the local boundedness and compactness assertions below do not depend on that choice. Formal adjoints in these Hilbert spaces agree with the previously proved anti-dual adjoints after the metric identifications.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}graph-\allowbreak{}egorov/\allowbreak{}graph-\allowbreak{}operators-\allowbreak{}continuity-\allowbreak{}and-\allowbreak{}egorov.\allowbreak{}md:\allowbreak{}13-\allowbreak{}33}
+\unituses{\ref{ma:an-04-graph-operators-continuity-and-egorov-27-dividing-by-symplectic-graph-half-volume-changes-intrinsic-order-m-n-2-to-m}, \ref{ma:an-04-graph-operators-continuity-and-egorov-28-a-graph-composition-contracts-the-half-volumes-without-excess-and-preserves-matrix-order}, \ref{ma:an-04-graph-operators-continuity-and-egorov-29-compact-hermitian-norm-equivalence-reduces-local-bundle-graph-estimates-to-finitely-many-components}}\end{unitnotes}
+\begin{standing}Ordinary S\_(1,0) symbols; D=-i partial; Fourier phase -y dot eta and inverse factor (2pi)\textasciicircum{}-n. Use half-density kernels, smooth finite-rank bundles and compact input/output localizations. The canonical relation is closed in the full punctured cotangent bundle and avoids both individual covector axes. \end{standing}
+\begin{theorem}[Order-zero graph FIOs are locally L2 bounded with a finite-seminorm estimate]\label{ma:an-04-graph-operators-continuity-and-egorov-3-order-zero-graph-fios-are-locally-l2-bounded-with-a-finite-seminorm-estimate}
+If \(C\) is locally the graph of a homogeneous canonical transformation and \(A\in I^0(X\times Y,C';\Omega^{1/2}\otimes\operatorname{Hom}(F,E))\), then
+\begin{equation*}
+A:L^2_{\mathrm{comp}}(Y;\Omega^{1/2}\otimes F)
+\longrightarrow L^2_{\mathrm{loc}}(X;\Omega^{1/2}\otimes E)
+\tag{3.1}
+\end{equation*}
+is continuous. For a fixed phase patch and fixed compact support data, its localized operator norm is bounded by finitely many order-zero amplitude seminorms.
+\end{theorem}
+\begin{proof}
+Localize the kernel to a compact coordinate product and to a sufficiently small graph cone. Call the resulting operator \(T\). Both base support projections are now proper. Shrink the cone so that \(C^{-1}\circ C\) in this patch is the identity graph. Its matching fibers are points. The adjoint and composition theorems give
+\begin{equation*}
+T^*T\in\Psi^0(Y),
+\qquad\sigma(T^*T)=\alpha^*\alpha.
+\tag{3.2}
+\end{equation*}
+The identity-relation kernel class is exactly the pseudodifferential class: choose the phase \((y-z)\cdot\eta\) and apply the local converse, followed by the exact amplitude reduction O4. The compactly localized smooth remainder stays smooth.
+
+The exact B4 estimate at order and Sobolev exponent zero now gives \(\|T^*T\|_{2\to2}\leq C\). For compact smooth \(u\),
+\begin{equation*}
+\|Tu\|_2^2=(T^*Tu,u)\leq C\|u\|_2^2.
+\tag{3.3}
+\end{equation*}
+The pairing identity follows on these smooth inputs from the kernel adjoint; its outputs are compact smooth by the nonzero-covector mapping theorem. Thus no bounded extension of \(T\) has been assumed in using (3.3). Density gives its unique bounded \(L^2\) extension.
+
+The constants depend on finitely many amplitude seminorms. Indeed the composition construction is bilinear and has finite-seminorm estimates on fixed phase/support data. To recover the finitely many ordinary pseudodifferential symbol derivatives required by B4, perform its Fourier reduction to a finite order, and leave a sufficiently negative remainder. The finite coefficients and the absolutely integrable remainder use finitely many input derivatives. The latter remainder and the smooth kernel are controlled in the kernel norms used by the elementary integral estimate. This yields
+\begin{equation*}
+\|T\|_{2\to2}\leq C p_{0,L}(a)
+\tag{3.4}
+\end{equation*}
+for a finite \(L\) and the fixed working data. An infinite asymptotic-sum choice is unnecessary for this estimate.
+
+\textbf{Assembly.} For fixed compact input and output base supports, the closed normalized kernel relation is compact and contains no covector on either axis. Cover it by finitely many small graph cones and use a smooth phase partition. Each piece has the bound just proved. The residual kernel is smooth on the compact base product and has a bounded integral-operator norm by Cauchy--Schwarz. Sum these finitely many bounds. They prove (3.1), including finite-rank bundle coefficients by B4 applied to the finitely many matrix components and equivalence of local Hermitian norms.
+
+Several different graph branches may occur in the full relation. We have only applied (3.2) to each single graph patch. Cross-products between different patches need not have the identity relation, and no claim that the full \(A^*A\) is pseudodifferential is needed. ∎
+
+For the left form (2.5), a direct calculation makes its finite-seminorm estimate particularly explicit. Cut the amplitude to a small compact output patch and an interior angular cone. First truncate frequency smoothly, writing \(b_R=h(\eta/R)b\), with real \(h\). These operators \(T_R\) have bounded-frequency \(L^2\) kernels, so their Hilbert adjoints and products already exist. Plancherel in the input variable gives their product kernel
+\begin{equation*}
+(T_RT_R^*)(x,x')=(2\pi)^{-n}\int
+e^{i(\phi(x,\eta)-\phi(x',\eta))}
+b_R(x,\eta)b_R(x',\eta)^*\,d\eta.
+\tag{3.5}
+\end{equation*}
+Use a small convex output chart and put
+\[
+F(x,x',\eta)=\int_0^1\phi_x(x'+t(x-x'),\eta)\,dt.
+\]
+Then the phase difference is \((x-x')\cdot F\). Take the angular cone to be convex and small around a fixed ray. Homogeneity and continuity allow the output chart and this cone to be chosen so that \(\|F_\eta-A\|<\varepsilon<\|A^{-1}\|^{-1}\) for one fixed invertible matrix \(A\), uniformly in \(x,x'\). Integrating the derivative along the segment between two frequencies in this convex cone gives \(|F(\eta)-F(\eta')|\ge(\|A^{-1}\|^{-1}-\varepsilon)|\eta-\eta'|\). Thus the frequency map is injective on the whole selected cone. The inverse theorem supplies its smooth inverse; homogeneity also gives uniform frequency comparability and all inverse derivative bounds on smaller closed angular sets. Hence \(\zeta=F(x,x',\eta)\) is a homogeneous frequency diffeomorphism onto its image. The amplitude has interior angular support, so its transformed zero extension across the edge of that image is smooth. Changing variables turns (3.5) into an ordinary order-zero PDO amplitude with phase \((x-x')\cdot\zeta\). Its coefficient is
+\begin{equation*}
+b_R(x,\eta)b_R(x',\eta)^*|\det F_\eta|^{-1},
+\tag{3.6}
+\end{equation*}
+evaluated at the inverse frequency map. Homogeneity and the chain rule give order-zero bounds uniformly in \(R\). A base derivative of the inverse frequency costs one frequency power, canceled by the frequency derivative of its symbol factor. Derivatives of the cutoff obey the same bounds on its transition annulus.
+
+The quantitative amplitude reduction O4 and the estimate B4 therefore bound \(\|T_RT_R^*\|\) by \(C p_{0,L}(b)^2\), for a finite \(L\) independent of \(R\). The Hilbert adjoint pairing gives \(\|T_R\|\leq C p_{0,L}(b)\). On Schwartz inputs the truncated integrals converge to (2.5), since the input Fourier transform decreases rapidly; their compact-output pointwise limit and the uniform bound give the same norm inequality for the limiting operator, followed by density. Thus
+\begin{equation*}
+\|T(b)\|_{2\to2}\leq C p_{0,L}(b)
+\tag{3.7}
+\end{equation*}
+on these fixed supports. Bounded input cutoffs preserve the estimate. This proof uses an actual frequency change and finitely many ordinary amplitude derivatives; it will control the norm of high-frequency tails in the compactness proof.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}graph-\allowbreak{}egorov/\allowbreak{}graph-\allowbreak{}operators-\allowbreak{}continuity-\allowbreak{}and-\allowbreak{}egorov.\allowbreak{}md:\allowbreak{}94-\allowbreak{}100}
+\unituses{\ref{ma:an-04-graph-operators-continuity-and-egorov-2-an-input-base-change-gives-a-nondegenerate-mixed-generating-function-for-a-canonical-graph}, \ref{ma:an-04-graph-operators-continuity-and-egorov-23-taylor-expansion-and-frequency-integration-by-parts-remove-the-unused-input-base-amplitude}, \ref{ma:an-04-graph-operators-continuity-and-egorov-24-an-injective-homogeneous-frequency-change-gives-a-uniform-finite-seminorm-graph-norm-bound}, \ref{ma:an-04-graph-operators-continuity-and-egorov-29-compact-hermitian-norm-equivalence-reduces-local-bundle-graph-estimates-to-finitely-many-components}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}clean-\allowbreak{}FIO-\allowbreak{}composition:\allowbreak{}ordinary-\allowbreak{}graph-\allowbreak{}composition-\allowbreak{}and-\allowbreak{}adjoint}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}ordinary-\allowbreak{}operator-\allowbreak{}calculus:\allowbreak{}O4-\allowbreak{}quantitative-\allowbreak{}amplitude-\allowbreak{}reduction}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}dyadic-\allowbreak{}endpoint:\allowbreak{}B4-\allowbreak{}finite-\allowbreak{}seminorm-\allowbreak{}PDO-\allowbreak{}L2-\allowbreak{}bound}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}FIO-\allowbreak{}nonzero-\allowbreak{}covector-\allowbreak{}mapping:\allowbreak{}smooth-\allowbreak{}input-\allowbreak{}adjoint-\allowbreak{}and-\allowbreak{}smoothing-\allowbreak{}ideal}, \texttt{AN-\allowbreak{}04/\allowbreak{}compactness-\allowbreak{}and-\allowbreak{}essential-\allowbreak{}norms\#\allowbreak{}2}, \texttt{AN-\allowbreak{}04/\allowbreak{}fio-\allowbreak{}sobolev-\allowbreak{}mapping\#\allowbreak{}2}}\end{unitnotes}
+\begin{standing}Ordinary S\_(1,0) symbols; D=-i partial; Fourier phase -y dot eta and inverse factor (2pi)\textasciicircum{}-n. Use half-density kernels, smooth finite-rank bundles and compact input/output localizations. The canonical relation is closed in the full punctured cotangent bundle and avoids both individual covector axes. The graph is a homogeneous local canonical diffeomorphism near the selected point, and the reduced symbol has a symbol inverse of the opposite order. No global full-bundle bijection is needed.\end{standing}
+\begin{lemma}[A noncharacteristic local graph point has inverse FIOs on smaller corresponding cones]\label{ma:an-04-graph-operators-continuity-and-egorov-26-a-noncharacteristic-local-graph-point-has-inverse-fios-on-smaller-corresponding-cones}
+
+\end{lemma}
+\begin{proof}
+The graph composition theorem gives proper order-zero pseudodifferential operators
+\begin{equation*}
+P_X=AB_0,\qquad P_Y=B_0A,
+\tag{6.3}
+\end{equation*}
+with identity principal symbols. The global proper matrix parametrix proved in companion G0 supplies proper order-zero \(R_X,S_Y\) with \(P_XR_X-I\) and \(S_YP_Y-I\) smooth. Set
+\begin{equation*}
+B_R=B_0R_X,\qquad B_L=S_YB_0.
+\tag{6.4}
+\end{equation*}
+They have the order and relation in (6.2), with proper support. Their right and left inverse identities follow from (6.3). Moreover
+\begin{equation*}
+B_L-B_R
+=B_L(I-AB_R)+(B_LA-I)B_R.
+\tag{6.5}
+\end{equation*}
+Both terms have smooth kernels: smooth proper kernels form a two-sided ideal with proper FIOs, by the proved smooth-input and adjoint mappings. Thus either representative is a two-sided inverse modulo smooth kernels. This uses the exact conic construction K3 and the locally finite global patching in G0; it does not assume convergence of a bounded-operator Neumann series.
+
+For the local statement, extend the inverse symbol with interior cone cutoffs and use the conic PDO parametrix construction. The same identities hold on smaller cones because changes of extension and separated supports are microlocally smoothing. The graph carries these input cones diffeomorphically to output cones, so the left/right comparison applies there.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}graph-\allowbreak{}egorov/\allowbreak{}graph-\allowbreak{}operators-\allowbreak{}continuity-\allowbreak{}and-\allowbreak{}egorov.\allowbreak{}md:\allowbreak{}255-\allowbreak{}255}
+\unituses{\ref{ma:an-04-gaussian-lines-and-invariant-symbols-15-an-interior-graph-cone-symbol-section-is-realized-by-a-local-lagrangian-distribution}, \ref{ma:an-04-graph-operators-continuity-and-egorov-28-a-graph-composition-contracts-the-half-volumes-without-excess-and-preserves-matrix-order}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}conic-\allowbreak{}parametrices-\allowbreak{}and-\allowbreak{}localization:\allowbreak{}K3-\allowbreak{}K4-\allowbreak{}conic-\allowbreak{}matrix-\allowbreak{}parametrix}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}clean-\allowbreak{}FIO-\allowbreak{}composition:\allowbreak{}ordinary-\allowbreak{}graph-\allowbreak{}composition-\allowbreak{}and-\allowbreak{}adjoint}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}FIO-\allowbreak{}nonzero-\allowbreak{}covector-\allowbreak{}mapping:\allowbreak{}smooth-\allowbreak{}input-\allowbreak{}adjoint-\allowbreak{}and-\allowbreak{}smoothing-\allowbreak{}ideal}}\end{unitnotes}
+\begin{standing}Ordinary S\_(1,0) symbols; D=-i partial; Fourier phase -y dot eta and inverse factor (2pi)\textasciicircum{}-n. Use half-density kernels, smooth finite-rank bundles and compact input/output localizations. The canonical relation is closed in the full punctured cotangent bundle and avoids both individual covector axes. \end{standing}
+\begin{theorem}[A graph FIO maps every real Sobolev order by its operator order]\label{ma:an-04-graph-operators-continuity-and-egorov-6-a-graph-fio-maps-every-real-sobolev-order-by-its-operator-order}
+For \(A\in I^m\) with locally graph relation as above, and every real \(s\),
+\begin{equation*}
+A:H^s_{\mathrm{comp}}(Y)\longrightarrow H^{s-m}_{\mathrm{loc}}(X)
+\tag{5.1}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Fix input and output compact localizations. Choose proper elliptic order reducers \(B_Y\in\Psi^s(Y)\), \(B_X\in\Psi^{s-m}(X)\), and a proper parametrix \(C_Y\in\Psi^{-s}(Y)\) of \(B_Y\). These real-order constructions and their localized elliptic norm test are proved in W6 using B4 and K3--K4; the global inverse construction is also proved in companion G0. Arrange an output localization of \(B_X\) to the larger compact set needed for the chosen output cutoff. The graph calculus gives
+\[
+B_XAC_Y\in I^0.
+\]
+On compact smooth inputs the exact identity is
+\begin{equation*}
+B_XA=(B_XAC_Y)B_Y+B_XA(I-C_YB_Y).
+\tag{5.2}
+\end{equation*}
+The first term maps \(H^s\) to \(L^2\): B4 gives \(B_Y:H^s\to L^2\), with proper support keeping a common compact input set for the graph operator, and Theorem 3.1 treats the order-zero middle factor.
+
+The second term has a smooth kernel on the localized base product. The proper smoothing error \(I-C_YB_Y\) has compact output support relevant to the input support. The FIO smooth-input theorem and its adjoint version show that composing such a smooth kernel with \(A\) is smooth; differentiating compact smooth test families proves every derivative. It therefore maps the fixed compact \(H^s\) input space to every local smooth and Sobolev space. Thus (5.2) bounds \(B_XAu\) in \(L^2\).
+
+Use a proper local parametrix \(C_X\) of \(B_X\). On the smaller output set,
+\[
+Au=C_XB_XAu+R_XAu,
+\]
+where \(R_X\) is the localized smoothing error. The first term belongs to \(H^{s-m}\) by B4. The second has a smooth localized kernel when composed with \(A\), by the same adjoint smooth-input argument. These bounds prove (5.1) for smooth inputs. The compact smooth approximation proved in W6, using Fourier truncation and a fixed outer cutoff, converges in \(H^s\) with one common slightly larger compact support and gives the unique extension. Its distributional limit agrees with the original kernel action by the compact-distribution continuity of the mapping theorem. Local partitions prove the bundle and manifold assertions.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}graph-\allowbreak{}egorov/\allowbreak{}graph-\allowbreak{}operators-\allowbreak{}continuity-\allowbreak{}and-\allowbreak{}egorov.\allowbreak{}md:\allowbreak{}200-\allowbreak{}204}
+\unituses{\ref{ma:an-04-graph-operators-continuity-and-egorov-3-order-zero-graph-fios-are-locally-l2-bounded-with-a-finite-seminorm-estimate}, \texttt{AN-\allowbreak{}04/\allowbreak{}fio-\allowbreak{}sobolev-\allowbreak{}mapping\#\allowbreak{}7}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}dyadic-\allowbreak{}endpoint:\allowbreak{}B4-\allowbreak{}finite-\allowbreak{}seminorm-\allowbreak{}PDO-\allowbreak{}L2-\allowbreak{}bound}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}conic-\allowbreak{}parametrices-\allowbreak{}and-\allowbreak{}localization:\allowbreak{}K3-\allowbreak{}K4-\allowbreak{}conic-\allowbreak{}matrix-\allowbreak{}parametrix}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}clean-\allowbreak{}FIO-\allowbreak{}composition:\allowbreak{}ordinary-\allowbreak{}graph-\allowbreak{}composition-\allowbreak{}and-\allowbreak{}adjoint}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}FIO-\allowbreak{}nonzero-\allowbreak{}covector-\allowbreak{}mapping:\allowbreak{}smooth-\allowbreak{}input-\allowbreak{}adjoint-\allowbreak{}and-\allowbreak{}smoothing-\allowbreak{}ideal}, \texttt{AN-\allowbreak{}04/\allowbreak{}global-\allowbreak{}inverses-\allowbreak{}and-\allowbreak{}periodic-\allowbreak{}multipliers\#\allowbreak{}1}}\end{unitnotes}
+\begin{standing}Ordinary S\_(1,0) symbols; D=-i partial; Fourier phase -y dot eta and inverse factor (2pi)\textasciicircum{}-n. Use half-density kernels, smooth finite-rank bundles and compact input/output localizations. The canonical relation is closed in the full punctured cotangent bundle and avoids both individual covector axes. For the global clause the relation is the graph of a homogeneous bijection of full punctured bundles and A is proper elliptic. The local clause needs only one noncharacteristic graph point and the corresponding inverse-symbol estimates.\end{standing}
+\begin{theorem}[An elliptic graph FIO has proper two-sided parametrices globally and locally on smaller cones]\label{ma:an-04-graph-operators-continuity-and-egorov-8-an-elliptic-graph-fio-has-proper-two-sided-parametrices-globally-and-locally-on-smaller-cones}
+A proper elliptic \(A\in I^m(X\times Y,C';\Omega^{1/2}\otimes\operatorname{Hom}(F,E))\) has a proper
+\begin{equation*}
+B\in I^{-m}(Y\times X,(C^{-1})';\Omega^{1/2}\otimes\operatorname{Hom}(E,F))
+\tag{6.2}
+\end{equation*}
+such that \(AB-I\) and \(BA-I\) have smooth kernels. At a single noncharacteristic point the corresponding two identities hold microlocally on smaller input and output cones.
+\end{theorem}
+\begin{proof}
+The graph composition theorem gives proper order-zero pseudodifferential operators
+\begin{equation*}
+P_X=AB_0,\qquad P_Y=B_0A,
+\tag{6.3}
+\end{equation*}
+with identity principal symbols. The global proper matrix parametrix proved in companion G0 supplies proper order-zero \(R_X,S_Y\) with \(P_XR_X-I\) and \(S_YP_Y-I\) smooth. Set
+\begin{equation*}
+B_R=B_0R_X,\qquad B_L=S_YB_0.
+\tag{6.4}
+\end{equation*}
+They have the order and relation in (6.2), with proper support. Their right and left inverse identities follow from (6.3). Moreover
+\begin{equation*}
+B_L-B_R
+=B_L(I-AB_R)+(B_LA-I)B_R.
+\tag{6.5}
+\end{equation*}
+Both terms have smooth kernels: smooth proper kernels form a two-sided ideal with proper FIOs, by the proved smooth-input and adjoint mappings. Thus either representative is a two-sided inverse modulo smooth kernels. This uses the exact conic construction K3 and the locally finite global patching in G0; it does not assume convergence of a bounded-operator Neumann series.
+
+For the local statement, extend the inverse symbol with interior cone cutoffs and use the conic PDO parametrix construction. The same identities hold on smaller cones because changes of extension and separated supports are microlocally smoothing. The graph carries these input cones diffeomorphically to output cones, so the left/right comparison applies there.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}graph-\allowbreak{}egorov/\allowbreak{}graph-\allowbreak{}operators-\allowbreak{}continuity-\allowbreak{}and-\allowbreak{}egorov.\allowbreak{}md:\allowbreak{}249-\allowbreak{}255}
+\unituses{\texttt{AN-\allowbreak{}04/\allowbreak{}gaussian-\allowbreak{}lines-\allowbreak{}and-\allowbreak{}invariant-\allowbreak{}symbols\#\allowbreak{}9}, \ref{ma:an-04-graph-operators-continuity-and-egorov-28-a-graph-composition-contracts-the-half-volumes-without-excess-and-preserves-matrix-order}, \ref{ma:an-04-graph-operators-continuity-and-egorov-7-a-global-homogeneous-canonical-bijection-has-a-proper-closed-base-relation-and-a-proper-kernel-representative}, \texttt{AN-\allowbreak{}04/\allowbreak{}global-\allowbreak{}inverses-\allowbreak{}and-\allowbreak{}periodic-\allowbreak{}multipliers\#\allowbreak{}1}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}conic-\allowbreak{}parametrices-\allowbreak{}and-\allowbreak{}localization:\allowbreak{}K3-\allowbreak{}K4-\allowbreak{}conic-\allowbreak{}matrix-\allowbreak{}parametrix}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}clean-\allowbreak{}FIO-\allowbreak{}composition:\allowbreak{}ordinary-\allowbreak{}graph-\allowbreak{}composition-\allowbreak{}and-\allowbreak{}adjoint}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}FIO-\allowbreak{}nonzero-\allowbreak{}covector-\allowbreak{}mapping:\allowbreak{}smooth-\allowbreak{}input-\allowbreak{}adjoint-\allowbreak{}and-\allowbreak{}smoothing-\allowbreak{}ideal}, \ref{ma:an-04-graph-operators-continuity-and-egorov-26-a-noncharacteristic-local-graph-point-has-inverse-fios-on-smaller-corresponding-cones}}\end{unitnotes}
+
+\section{Homogeneous normal forms}
+\begin{standing}Real smooth symplectic manifolds, omega=d xi wedge dx, i\_Hf omega=-df and \{f,g\}=H\_f g. Manifolds are Hausdorff and second countable. Conic means positive dilation on a punctured neighborhood, with degree-one symplectic form and lambda=i\_R omega. Assertions are local germs unless explicitly about maximal leaves. Retain the smooth compact transverse factors of the preceding model. A zero factor gives the zero operator and no intrinsic minimal-order assertion.\end{standing}
+\begin{exercise}[A translated reduced graph gives an exact lifting and averaging operator of critical order minus one half]\label{ma:an-04-homogeneous-submanifold-normal-forms-16-a-translated-reduced-graph-gives-an-exact-lifting-and-averaging-operator-of-critical-order-minus-one-half}
+In two dimensions on each side, let
+\[
+C=\{(x_1,x_2;\eta,0;
+y_1=x_1-a,y_2;\eta,0):\eta\neq0\}.
+\]
+Find the corank, the canonical input change that flattens the relation, and the exact lifting/averaging operator with kernel \(h(x_2)\ell(y_2)\delta(x_1-y_1-a)\). Give its critical FIO order and norm.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} There is one shared cotangent pair and one kernel variable on each side, so \(k=2\). The reduced graph takes \((y_1,\eta)\) to \((y_1+a,\eta)\). The homogeneous canonical input change \(\widetilde y_1=y_1+a\), \(\widetilde\eta=\eta\), leaving \(y_2,\eta_2\) fixed, makes the shared graph identity. The operator is
+\[
+Au(x_1,x_2)=h(x_2)\int\ell(y_2)u(x_1-a,y_2)\,dy_2.
+\]
+Its partial amplitude has order zero, giving FIO order \(-k/4=-1/2\); the normalized amplitude includes \((2\pi)^{1/2}\) to produce this exact delta kernel. Translation is unitary and the averaging functional has norm \(\|\ell\|_2\), so the operator norm is \(\|h\|_2\|\ell\|_2\). Equality follows by taking the \(y_2\) factor proportional to \(\overline\ell\). The positive-corank threshold is attained by an actual bounded operator.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}submanifolds/\allowbreak{}homogeneous-\allowbreak{}submanifold-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}304-\allowbreak{}309}
+\unituses{\ref{ma:an-04-homogeneous-submanifold-normal-forms-42-the-reduced-canonical-graph-times-the-identity-on-the-extra-pairs-flattens-the-full-relation}, \ref{ma:an-04-corank-geometry-and-sufficient-continuity-26-the-partial-generating-phase-has-exact-amplitude-order-m-plus-one-quarter-of-the-corank-at-the-marked-point}, \texttt{OA:\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools\#\allowbreak{}7}, \ref{ma:euclidean-convergence-fubini-affine-change}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}homogeneous-\allowbreak{}submanifold-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}304-\allowbreak{}309}\end{unitnotes}
+\begin{standing}Real smooth symplectic manifolds, omega=d xi wedge dx, i\_Hf omega=-df and \{f,g\}=H\_f g. Manifolds are Hausdorff and second countable. Conic means positive dilation on a punctured neighborhood, with degree-one symplectic form and lambda=i\_R omega. Assertions are local germs unless explicitly about maximal leaves. \end{standing}
+\begin{lemma}[Interior base and angular cutoffs preserve the actual flat unboundedness witness and make its kernel compact]\label{ma:an-04-homogeneous-submanifold-normal-forms-43-interior-base-and-angular-cutoffs-preserve-the-actual-flat-unboundedness-witness-and-make-its-kernel-compact}
+Sufficiency is the corank-continuity theorem. For necessity, flatten the germ by Proposition 6.1. In flat coordinates the proved tensor model of the corank lesson has partial amplitude order \(\mu=m+k/4\). If \(\mu>0\), choose compact nonzero base factors and an angular multiplier equal to \(\langle\eta'\rangle^\mu\) near a shared direction. Its fixed-norm modulated inputs have output norms growing like \(R^\mu\). Add input and output base cutoffs equal to one on the tested supports. This makes the kernel support compact and preserves that lower bound.
+
+More explicitly, use the compact modulated input \(v(y')w(y'')e^{iR\omega\cdot y'}\) from the corank model. An input cutoff equal to one on its fixed support changes none of these inputs. After demodulation and division by \(R^\mu\), the output converges in \(L^2\) to the model's nonzero compactly supported product \(q(x')v(x')h(x'')\), times its nonzero averaging constant. Choose the output cutoff equal to one on that product's support. Multiplication by this bounded cutoff preserves the convergence and its nonzero limit. All base factors can be chosen inside arbitrarily small interior coordinate sets, and the angular multiplier can equal one near the chosen shared ray while being supported in the required smaller cone.
+
+The angular cutoff confines its wavefront to the small working graph cone, so it gives a localized unbounded operator \(\widetilde A\in I^m(C_{\mathrm{flat}}')\).
+\end{lemma}
+\begin{proof}
+Sufficiency is the corank-continuity theorem. For necessity, flatten the germ by Proposition 6.1. In flat coordinates the proved tensor model of the corank lesson has partial amplitude order \(\mu=m+k/4\). If \(\mu>0\), choose compact nonzero base factors and an angular multiplier equal to \(\langle\eta'\rangle^\mu\) near a shared direction. Its fixed-norm modulated inputs have output norms growing like \(R^\mu\). Add input and output base cutoffs equal to one on the tested supports. This makes the kernel support compact and preserves that lower bound.
+
+More explicitly, use the compact modulated input \(v(y')w(y'')e^{iR\omega\cdot y'}\) from the corank model. An input cutoff equal to one on its fixed support changes none of these inputs. After demodulation and division by \(R^\mu\), the output converges in \(L^2\) to the model's nonzero compactly supported product \(q(x')v(x')h(x'')\), times its nonzero averaging constant. Choose the output cutoff equal to one on that product's support. Multiplication by this bounded cutoff preserves the convergence and its nonzero limit. All base factors can be chosen inside arbitrarily small interior coordinate sets, and the angular multiplier can equal one near the chosen shared ray while being supported in the required smaller cone.
+
+The angular cutoff confines its wavefront to the small working graph cone, so it gives a localized unbounded operator \(\widetilde A\in I^m(C_{\mathrm{flat}}')\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}submanifolds/\allowbreak{}homogeneous-\allowbreak{}submanifold-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}250-\allowbreak{}254}
+\unituses{\ref{ma:an-04-corank-geometry-and-sufficient-continuity-33-the-compact-flat-family-has-the-exact-factorized-multiplier-action-and-order}, \ref{ma:an-04-corank-geometry-and-sufficient-continuity-34-fixed-norm-modulated-inputs-prove-the-flat-multiplier-is-unbounded-for-positive-amplitude-order}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:oscillatory-wavefront-critical-covector-inclusion}}\end{unitnotes}
+\begin{standing}Real smooth symplectic manifolds, omega=d xi wedge dx, i\_Hf omega=-df and \{f,g\}=H\_f g. Manifolds are Hausdorff and second countable. Conic means positive dilation on a punctured neighborhood, with degree-one symplectic form and lambda=i\_R omega. Assertions are local germs unless explicitly about maximal leaves. \end{standing}
+\begin{lemma}[Proper graph quantizers transport the flat unbounded operator while preserving compact kernel support]\label{ma:an-04-homogeneous-submanifold-normal-forms-44-proper-graph-quantizers-transport-the-flat-unbounded-operator-while-preserving-compact-kernel-support}
+Quantize the two full homogeneous canonical changes by proper elliptic order-zero graph operators \(U_X,U_Y\), from the original charts to the flat charts, with microlocal inverses \(V_X,V_Y\). Set
+\begin{equation*}
+A=V_X\widetilde A U_Y.
+\tag{6.3}
+\end{equation*}
+The graph-factor composition theorem gives order \(m\) and the original relation \(C\). Choose interior base and conic supports so that
+\begin{equation*}
+U_X A V_Y=\widetilde A+S,
+\tag{6.4}
+\end{equation*}
+where \(S\) has a smooth localized kernel. This follows from the two microlocal inverse identities and the wavefront composition theorem on the working cones. Proper supports keep common compact sets for all these operators. In particular the compact kernel support of \(\widetilde A\) and properness of each graph factor make the kernel support of \(V_X\widetilde A U_Y\) compact: over the two compact intermediate projections, properness gives compact sets of exterior base points. Local smooth inverse errors on these supports have bounded kernels. Additional interior cutoffs may be taken equal to one on those compact sets.
+
+If every localized original \(I^m(C')\) operator were bounded, \(A\) would be bounded. Both graph factors in (6.4) are locally bounded, and \(S\) is bounded on the fixed compact supports. Thus \(\widetilde A\) would be bounded, contradicting the actual modulated family. This forces \(\mu\leq0\), hence (6.2). Extension by zero from interior coordinate products realizes the same local counterexample on the original manifolds.
+\end{lemma}
+\begin{proof}
+Quantize the two full homogeneous canonical changes by proper elliptic order-zero graph operators \(U_X,U_Y\), from the original charts to the flat charts, with microlocal inverses \(V_X,V_Y\). Set
+\begin{equation*}
+A=V_X\widetilde A U_Y.
+\tag{6.3}
+\end{equation*}
+The graph-factor composition theorem gives order \(m\) and the original relation \(C\). Choose interior base and conic supports so that
+\begin{equation*}
+U_X A V_Y=\widetilde A+S,
+\tag{6.4}
+\end{equation*}
+where \(S\) has a smooth localized kernel. This follows from the two microlocal inverse identities and the wavefront composition theorem on the working cones. Proper supports keep common compact sets for all these operators. In particular the compact kernel support of \(\widetilde A\) and properness of each graph factor make the kernel support of \(V_X\widetilde A U_Y\) compact: over the two compact intermediate projections, properness gives compact sets of exterior base points. Local smooth inverse errors on these supports have bounded kernels. Additional interior cutoffs may be taken equal to one on those compact sets.
+
+If every localized original \(I^m(C')\) operator were bounded, \(A\) would be bounded. Both graph factors in (6.4) are locally bounded, and \(S\) is bounded on the fixed compact supports. Thus \(\widetilde A\) would be bounded, contradicting the actual modulated family. This forces \(\mu\leq0\), hence (6.2). Extension by zero from interior coordinate products realizes the same local counterexample on the original manifolds.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}submanifolds/\allowbreak{}homogeneous-\allowbreak{}submanifold-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}256-\allowbreak{}268}
+\unituses{\ref{ma:an-04-homogeneous-submanifold-normal-forms-8-separate-homogeneous-changes-flatten-a-constant-rank-canonical-relation}, \ref{ma:an-04-homogeneous-submanifold-normal-forms-43-interior-base-and-angular-cutoffs-preserve-the-actual-flat-unboundedness-witness-and-make-its-kernel-compact}, \ref{ma:an-04-gaussian-lines-and-invariant-symbols-15-an-interior-graph-cone-symbol-section-is-realized-by-a-local-lagrangian-distribution}, \ref{ma:an-04-graph-operators-continuity-and-egorov-26-a-noncharacteristic-local-graph-point-has-inverse-fios-on-smaller-corresponding-cones}, \ref{ma:an-04-graph-operators-continuity-and-egorov-3-order-zero-graph-fios-are-locally-l2-bounded-with-a-finite-seminorm-estimate}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}clean-\allowbreak{}FIO-\allowbreak{}composition:\allowbreak{}ordinary-\allowbreak{}graph-\allowbreak{}composition-\allowbreak{}and-\allowbreak{}adjoint}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}FIO-\allowbreak{}nonzero-\allowbreak{}covector-\allowbreak{}mapping:\allowbreak{}smooth-\allowbreak{}input-\allowbreak{}adjoint-\allowbreak{}and-\allowbreak{}smoothing-\allowbreak{}ideal}}\end{unitnotes}
+\begin{standing}Real smooth symplectic manifolds, omega=d xi wedge dx, i\_Hf omega=-df and \{f,g\}=H\_f g. Manifolds are Hausdorff and second countable. Conic means positive dilation on a punctured neighborhood, with degree-one symplectic form and lambda=i\_R omega. Assertions are local germs unless explicitly about maximal leaves. \end{standing}
+\begin{lemma}[Positive input and output bundle ranks allow the scalar sharpness obstruction in one matrix component]\label{ma:an-04-homogeneous-submanifold-normal-forms-45-positive-input-and-output-bundle-ranks-allow-the-scalar-sharpness-obstruction-in-one-matrix-component}
+For positive-rank bundles, place the scalar construction in one input/output frame component. Smooth compact metric equivalence and the elliptic frame identifications retain its lower bound. A zero-rank bundle has no such nonzero component, which is why the necessity statement explicitly excludes that trivial case. ∎
+\end{lemma}
+\begin{proof}
+For positive-rank bundles, place the scalar construction in one input/output frame component. Smooth compact metric equivalence and the elliptic frame identifications retain its lower bound. A zero-rank bundle has no such nonzero component, which is why the necessity statement explicitly excludes that trivial case.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}submanifolds/\allowbreak{}homogeneous-\allowbreak{}submanifold-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}270-\allowbreak{}270}
+\unituses{\ref{ma:an-04-homogeneous-submanifold-normal-forms-44-proper-graph-quantizers-transport-the-flat-unbounded-operator-while-preserving-compact-kernel-support}, \ref{ma:an-04-graph-operators-continuity-and-egorov-29-compact-hermitian-norm-equivalence-reduces-local-bundle-graph-estimates-to-finitely-many-components}}\end{unitnotes}
+\begin{standing}Real smooth symplectic manifolds, omega=d xi wedge dx, i\_Hf omega=-df and \{f,g\}=H\_f g. Manifolds are Hausdorff and second countable. Conic means positive dilation on a punctured neighborhood, with degree-one symplectic form and lambda=i\_R omega. Assertions are local germs unless explicitly about maximal leaves. Same constant-rank relation germ as Proposition6.1, ordinary scalar half-density operators or bundles of positive input and output ranks at the marked point.\end{standing}
+\begin{theorem}[The bound m at most minus one quarter of the constant corank is sharp for every localized operator in the class]\label{ma:an-04-homogeneous-submanifold-normal-forms-9-the-bound-m-at-most-minus-one-quarter-of-the-constant-corank-is-sharp-for-every-localized-operator-in-the-class}
+On this germ, every compactly localized ordinary scalar half-density operator in \(I^m(C')\) is \(L^2\) bounded if and only if
+\begin{equation*}
+m\leq-k/4.
+\tag{6.2}
+\end{equation*}
+The same sharp assertion holds for bundles whose two ranks are positive at the working point. It is a statement about \textbf{every} operator in the class, not a claim that every individual operator above the threshold is unbounded.
+\end{theorem}
+\begin{proof}
+Sufficiency is the corank-continuity theorem. For necessity, flatten the germ by Proposition 6.1. In flat coordinates the proved tensor model of the corank lesson has partial amplitude order \(\mu=m+k/4\). If \(\mu>0\), choose compact nonzero base factors and an angular multiplier equal to \(\langle\eta'\rangle^\mu\) near a shared direction. Its fixed-norm modulated inputs have output norms growing like \(R^\mu\). Add input and output base cutoffs equal to one on the tested supports. This makes the kernel support compact and preserves that lower bound.
+
+More explicitly, use the compact modulated input \(v(y')w(y'')e^{iR\omega\cdot y'}\) from the corank model. An input cutoff equal to one on its fixed support changes none of these inputs. After demodulation and division by \(R^\mu\), the output converges in \(L^2\) to the model's nonzero compactly supported product \(q(x')v(x')h(x'')\), times its nonzero averaging constant. Choose the output cutoff equal to one on that product's support. Multiplication by this bounded cutoff preserves the convergence and its nonzero limit. All base factors can be chosen inside arbitrarily small interior coordinate sets, and the angular multiplier can equal one near the chosen shared ray while being supported in the required smaller cone.
+
+The angular cutoff confines its wavefront to the small working graph cone, so it gives a localized unbounded operator \(\widetilde A\in I^m(C_{\mathrm{flat}}')\).
+
+Quantize the two full homogeneous canonical changes by proper elliptic order-zero graph operators \(U_X,U_Y\), from the original charts to the flat charts, with microlocal inverses \(V_X,V_Y\). Set
+\begin{equation*}
+A=V_X\widetilde A U_Y.
+\tag{6.3}
+\end{equation*}
+The graph-factor composition theorem gives order \(m\) and the original relation \(C\). Choose interior base and conic supports so that
+\begin{equation*}
+U_X A V_Y=\widetilde A+S,
+\tag{6.4}
+\end{equation*}
+where \(S\) has a smooth localized kernel. This follows from the two microlocal inverse identities and the wavefront composition theorem on the working cones. Proper supports keep common compact sets for all these operators. In particular the compact kernel support of \(\widetilde A\) and properness of each graph factor make the kernel support of \(V_X\widetilde A U_Y\) compact: over the two compact intermediate projections, properness gives compact sets of exterior base points. Local smooth inverse errors on these supports have bounded kernels. Additional interior cutoffs may be taken equal to one on those compact sets.
+
+If every localized original \(I^m(C')\) operator were bounded, \(A\) would be bounded. Both graph factors in (6.4) are locally bounded, and \(S\) is bounded on the fixed compact supports. Thus \(\widetilde A\) would be bounded, contradicting the actual modulated family. This forces \(\mu\leq0\), hence (6.2). Extension by zero from interior coordinate products realizes the same local counterexample on the original manifolds.
+
+For positive-rank bundles, place the scalar construction in one input/output frame component. Smooth compact metric equivalence and the elliptic frame identifications retain its lower bound. A zero-rank bundle has no such nonzero component, which is why the necessity statement explicitly excludes that trivial case.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}submanifolds/\allowbreak{}homogeneous-\allowbreak{}submanifold-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}243-\allowbreak{}248}
+\unituses{\ref{ma:an-04-corank-geometry-and-sufficient-continuity-5-the-pointwise-corank-inequality-gives-local-l2-continuity-without-constant-rank}, \ref{ma:an-04-homogeneous-submanifold-normal-forms-8-separate-homogeneous-changes-flatten-a-constant-rank-canonical-relation}, \ref{ma:an-04-homogeneous-submanifold-normal-forms-43-interior-base-and-angular-cutoffs-preserve-the-actual-flat-unboundedness-witness-and-make-its-kernel-compact}, \ref{ma:an-04-homogeneous-submanifold-normal-forms-44-proper-graph-quantizers-transport-the-flat-unbounded-operator-while-preserving-compact-kernel-support}, \ref{ma:an-04-homogeneous-submanifold-normal-forms-45-positive-input-and-output-bundle-ranks-allow-the-scalar-sharpness-obstruction-in-one-matrix-component}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}homogeneous-\allowbreak{}submanifold-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}243-\allowbreak{}248}\end{unitnotes}
+\begin{standing}Real smooth symplectic manifolds, omega=d xi wedge dx, i\_Hf omega=-df and \{f,g\}=H\_f g. Manifolds are Hausdorff and second countable. Conic means positive dilation on a punctured neighborhood, with degree-one symplectic form and lambda=i\_R omega. Assertions are local germs unless explicitly about maximal leaves. \end{standing}
+\begin{exercise}[A compact smooth kernel is a bounded member of every FIO order class and does not refute universal sharpness]\label{ma:an-04-homogeneous-submanifold-normal-forms-17-a-compact-smooth-kernel-is-a-bounded-member-of-every-fio-order-class-and-does-not-refute-universal-sharpness}
+If \(m>-k/4\), can a nonzero smooth compact kernel still define a bounded operator in \(I^m(C')\)? Explain why that does not contradict Theorem 6.2.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} A smooth compact kernel is smoothing, has empty wavefront set and belongs to the zero-symbol part of every FIO order class associated with \(C'\). It is Hilbert--Schmidt and therefore bounded, even for that declared order \(m\). The theorem states that \textbf{every} localized operator of order \(m\) is bounded exactly below the threshold. Above it the constructed positive-order flat multiplier supplies an unbounded member. It does not assert unboundedness of each member, and a bounded smoothing member does not establish a necessary geometric inequality for the whole class.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}submanifolds/\allowbreak{}homogeneous-\allowbreak{}submanifold-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}317-\allowbreak{}317}
+\unituses{\texttt{unresolved:\allowbreak{}OA:\allowbreak{}square-\allowbreak{}integrable-\allowbreak{}kernel-\allowbreak{}Hilbert-\allowbreak{}Schmidt-\allowbreak{}bound}, \texttt{unresolved:\allowbreak{}programme:\allowbreak{}FIO-\allowbreak{}nonzero-\allowbreak{}covector-\allowbreak{}mapping:\allowbreak{}smooth-\allowbreak{}input-\allowbreak{}adjoint-\allowbreak{}and-\allowbreak{}smoothing-\allowbreak{}ideal}, \ref{ma:an-04-homogeneous-submanifold-normal-forms-9-the-bound-m-at-most-minus-one-quarter-of-the-constant-corank-is-sharp-for-every-localized-operator-in-the-class}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}homogeneous-\allowbreak{}submanifold-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}317-\allowbreak{}317}\end{unitnotes}

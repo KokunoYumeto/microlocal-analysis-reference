@@ -22,7 +22,7 @@ Commutation of distributional derivatives gives \(\Delta=4\partial_z\partial_{\b
 \tag{2.2}
 \end{equation*}
 
-The complex derivative therefore exists at every point and equals \(h_x\), which is the asserted holomorphy. \(\square\)
+The complex derivative therefore exists at every point and equals \(h_x\), which is the asserted holomorphy.
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}cauchy-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}limits.\allowbreak{}md:\allowbreak{}245-\allowbreak{}245}
 \unituses{\ref{ma:commuting-distribution-derivatives-and-leibniz-cauchy}, \ref{ma:harmonic-distributions-are-smooth}, \ref{ma:regular-distributions-and-continuous-injectivity-cauchy}, \ref{ma:continuous-partials-and-higher-derivatives}}
@@ -169,11 +169,475 @@ For every derivative order, \(\kappa*\rho_\epsilon\to\kappa\) uniformly, by the 
  h(x)=u_y(\kappa(x-y)).
 \]
 
-The local kernel lemma makes this a smooth function. At the same time \(u_\epsilon\to u\) distributionally by (D5). Pairing the locally uniform limit with compact tests identifies \(u\) with \(h\) on \(V\). Since \(\Delta u=0\), the smooth function \(\Delta h\) has zero distribution and is therefore zero pointwise by the bump argument following (D1). Such balls cover \(X\), and their smooth representatives agree on overlaps by that same argument. They define the required smooth harmonic function on all of \(X\). \(\square\)
+The local kernel lemma makes this a smooth function. At the same time \(u_\epsilon\to u\) distributionally by (D5). Pairing the locally uniform limit with compact tests identifies \(u\) with \(h\) on \(V\). Since \(\Delta u=0\), the smooth function \(\Delta h\) has zero distribution and is therefore zero pointwise by the bump argument following (D1). Such balls cover \(X\), and their smooth representatives agree on overlaps by that same argument. They define the required smooth harmonic function on all of \(X\).
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}cauchy-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}limits.\allowbreak{}md:\allowbreak{}210-\allowbreak{}210}
 \unituses{\ref{ma:local-smoothing-of-distributions-preserves-harmonicity}, \ref{ma:radial-kernel-reproduction-of-harmonic-functions}, \ref{ma:distribution-pairing-compact-parameter-integral}, \ref{ma:finite-test-mollifier-approximation-cauchy}, \ref{ma:regular-distributions-and-continuous-injectivity-cauchy}}
 \unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}local-\allowbreak{}newtonian-\allowbreak{}potentials-\allowbreak{}and-\allowbreak{}subharmonic-\allowbreak{}regularity.\allowbreak{}md:\allowbreak{}394-\allowbreak{}394}\end{unitnotes}
+
+\section{Local elliptic estimates}
+\begin{standing}n,m>=1; 1<p<infinity; q is a homogeneous complex polynomial of degree m with q(xi) nonzero for every real xi nonzero. v belongs to W\textasciicircum{}(m,p)(R\textasciicircum{}n), A>0, and D=-i partial. Uniformity over q means an arbitrary fixed compact family of such elliptic polynomials.\end{standing}
+\begin{lemma}[Every homogeneous elliptic polynomial has a full finite-exponent derivative estimate uniform in the positive scale parameter]\label{ma:frozen-elliptic-estimate-has-an-arbitrary-positive-parameter}
+For a homogeneous elliptic \(q\) of degree \(m\),
+
+\begin{equation*}
+\sum_{|\alpha|\leq m} A^{m-|\alpha|}\|D^\alpha v\|_p
+\leq C\bigl(\|q(D)v\|_p+A^m\|v\|_p\bigr),\qquad A>0,\quad
+v\in W^{m,p}(\mathbb R^n).
+\tag{L13}
+\end{equation*}
+
+The constant is independent of \(A\). It can also be chosen uniformly when \(q\) ranges over a compact set of homogeneous elliptic polynomials of degree \(m\).
+\end{lemma}
+\begin{proof}
+At \(A=1\), the Fourier identity \(q b_0=1+\widehat\omega\) gives
+\begin{equation*}
+D^\alpha v=(D^\alpha F_0)*q(D)v-(D^\alpha\omega)*v.
+\tag{L14}
+\end{equation*}
+It holds first on Schwartz functions. Each first operator is bounded on \(L^p\) by the multiplier contract for top order, and by the \(L^1\) kernel estimate for lower orders. The second kernel is Schwartz. Smooth cutoff and mollification approximate any \(W^{m,p}\) function in that norm, so the identity and estimate extend to the stated domain. For \(w(y)=v(y/A)\), the derivative norm is
+\(\|D^\alpha w\|_p=A^{n/p-|\alpha|}\|D^\alpha v\|_p\),
+while homogeneity gives
+\(\|q(D)w\|_p=A^{n/p-m}\|q(D)v\|_p\).
+Apply the estimate at one and multiply by \(A^{m-n/p}\).
+
+Finally, a compact family of elliptic polynomials has a positive common minimum of \(|q(\theta)|\) on the unit sphere. Its coefficients are bounded. The reciprocal differentiation identity bounds every required derivative in (L3) uniformly; the integrations by parts and the multiplier theorem use only finitely many of these bounds. The same \(C\) therefore works for the family.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}155-\allowbreak{}163}
+\unituses{\texttt{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients\#\allowbreak{}2}, \texttt{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients\#\allowbreak{}25}, \ref{ma:holder-minkowski-euclidean-young}, \texttt{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges\#\allowbreak{}33}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}The dimension n and differential order m are positive integers, and 1<p<infinity. D=-i partial. P\_m is the nondivergence principal operator sum over |alpha|=m of a\_alpha(x)D\textasciicircum{}alpha, with complex coefficients. On a fixed compact neighborhood K contained in their domain, the coefficients are continuous and the symbol obeys |p\_m(x,xi)|>=c\_K |xi|\textasciicircum{}m for real xi. V is an arbitrary open subset of K and dV is its Euclidean distance to the complement. Derivative arrays retain every multiindex. Weak products additionally require local Lipschitz coefficients, and the statement of each row specifies whether the input is W\textasciicircum{}(m,p) or W\textasciicircum{}(m-1,p). The strong weighted estimates depend on the continuous modulus, not on a uniform Lipschitz bound.\end{standing}
+\begin{lemma}[Half-Lipschitz distance radii give uniform upper and lower overlap integrals over all ball centers]\label{ma:variable-radius-center-integrals-have-uniform-overlap}
+Choose a small number \(r_0>0\), to be fixed below, and put
+\begin{equation*}
+\rho(y)=\min(r_0,d_V(y)/2).
+\tag{L32}
+\end{equation*}
+The distance function is 1-Lipschitz, by the triangle inequality and taking an infimum. Thus \(\rho\) is \(1/2\)-Lipschitz. Every ball \(B(y,\rho(y))\) is contained in \(V\). The following two geometric bounds ensure uniform overlap when the centers, rather than a discrete covering, are integrated:
+\begin{equation*}
+\begin{array}{ll}
+|x-y|<\rho(y)&\Longrightarrow\quad
+       \rho(y)/2<\rho(x)<3\rho(y)/2,\\[2pt]
+|x-y|<2\rho(x)/5&\Longrightarrow\quad
+       4\rho(x)/5<\rho(y)<6\rho(x)/5
+       \quad\hbox{and}\quad |x-y|<\rho(y)/2.
+\end{array}
+\tag{L33}
+\end{equation*}
+They follow immediately by subtracting the two radii and using the Lipschitz bound. The second ball of centers lies in \(V\), since \(2\rho(x)/5<d_V(x)\). Writing \(v_n=|B_1|\), they imply
+\begin{equation*}
+\int_{\{y:x\in B(y,\rho(y))\}}\frac{dy}{\rho(y)^n}\leq3^n v_n,
+\qquad
+\int_{\{y:x\in B(y,\rho(y)/2)\}}\frac{dy}{\rho(y)^n}\geq3^{-n}v_n.
+\tag{L34}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The distance function is 1-Lipschitz, by the triangle inequality and taking an infimum. Thus \(\rho\) is \(1/2\)-Lipschitz. Every ball \(B(y,\rho(y))\) is contained in \(V\). The following two geometric bounds ensure uniform overlap when the centers, rather than a discrete covering, are integrated:
+\begin{equation*}
+\begin{array}{ll}
+|x-y|<\rho(y)&\Longrightarrow\quad
+       \rho(y)/2<\rho(x)<3\rho(y)/2,\\[2pt]
+|x-y|<2\rho(x)/5&\Longrightarrow\quad
+       4\rho(x)/5<\rho(y)<6\rho(x)/5
+       \quad\hbox{and}\quad |x-y|<\rho(y)/2.
+\end{array}
+\tag{L33}
+\end{equation*}
+They follow immediately by subtracting the two radii and using the Lipschitz bound. The second ball of centers lies in \(V\), since \(2\rho(x)/5<d_V(x)\). Writing \(v_n=|B_1|\), they imply
+\begin{equation*}
+\int_{\{y:x\in B(y,\rho(y))\}}\frac{dy}{\rho(y)^n}\leq3^n v_n,
+\qquad
+\int_{\{y:x\in B(y,\rho(y)/2)\}}\frac{dy}{\rho(y)^n}\geq3^{-n}v_n.
+\tag{L34}
+\end{equation*}
+For the upper bound, the centers lie in \(B(x,2\rho(x))\) and \(\rho(y)>2\rho(x)/3\). For the lower bound, integrate just over \(B(x,2\rho(x)/5)\), where \(\rho(y)<6\rho(x)/5\). The same estimates, with constants depending also on \(j,p\), hold if the integrands are multiplied by \(\rho(y)^{pj}\), after factoring out \(\rho(x)^{pj}\).
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}353-\allowbreak{}373}
+\unituses{\ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}1<p<infinity. On an open subset of R\textasciicircum{}n, v is locally Lp and a is locally Lipschitz. For the top-order extension m>=1 and u belongs locally to W\textasciicircum{}(m-1,p). D=-i partial and distributional pairings are bilinear.\end{standing}
+\begin{lemma}[Lipschitz coefficients multiply one distributional derivative of an Lp function and define top-order elliptic products independently of the chosen derivative]\label{ma:top-weak-products-with-lipschitz-coefficients-are-unambiguous}
+We now give the exact weak product used in the remainder of the lesson. If \(v\in L^p_{\rm loc}\) and \(a\) is Lipschitz, define
+\begin{equation*}
+aD_jv=D_j(av)-(D_ja)v
+\tag{L37}
+\end{equation*}
+as a distribution. The two products on the right are locally integrable. This definition agrees with the usual product for smooth \(v\), and depends continuously on \(v\) in \(L^p\) on compact sets, when tested against a fixed compactly supported smooth function.
+
+If \(u\in W^{m-1,p}_{\rm loc}\), choose \(j\) with \(\alpha_j>0\) and use (L37) with \(v=D^{\alpha-e_j}u\) to define \(aD^\alpha u\), \(|\alpha|=m\). This is independent of that choice: smooth approximation of \(u\) in \(W^{m-1,p}\) on a neighborhood of a test function's support makes each definition converge to the same classical product on the approximants. The continuous dependence just proved identifies the limits.
+\end{lemma}
+\begin{proof}
+We now give the exact weak product used in the remainder of the lesson. If \(v\in L^p_{\rm loc}\) and \(a\) is Lipschitz, define
+\begin{equation*}
+aD_jv=D_j(av)-(D_ja)v
+\tag{L37}
+\end{equation*}
+as a distribution. The two products on the right are locally integrable. This definition agrees with the usual product for smooth \(v\), and depends continuously on \(v\) in \(L^p\) on compact sets, when tested against a fixed compactly supported smooth function.
+
+If \(u\in W^{m-1,p}_{\rm loc}\), choose \(j\) with \(\alpha_j>0\) and use (L37) with \(v=D^{\alpha-e_j}u\) to define \(aD^\alpha u\), \(|\alpha|=m\). This is independent of that choice: smooth approximation of \(u\) in \(W^{m-1,p}\) on a neighborhood of a test function's support makes each definition converge to the same classical product on the approximants. The continuous dependence just proved identifies the limits.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}397-\allowbreak{}403}
+\unituses{\texttt{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges\#\allowbreak{}33}}\end{unitnotes}
+\begin{standing}The dimension n and differential order m are positive integers, and 1<p<infinity. D=-i partial. P\_m is the nondivergence principal operator sum over |alpha|=m of a\_alpha(x)D\textasciicircum{}alpha, with complex coefficients. On a fixed compact neighborhood K contained in their domain, the coefficients are continuous and the symbol obeys |p\_m(x,xi)|>=c\_K |xi|\textasciicircum{}m for real xi. V is an arbitrary open subset of K and dV is its Euclidean distance to the complement. Derivative arrays retain every multiindex. Weak products additionally require local Lipschitz coefficients, and the statement of each row specifies whether the input is W\textasciicircum{}(m,p) or W\textasciicircum{}(m-1,p). The strong weighted estimates depend on the continuous modulus, not on a uniform Lipschitz bound.\end{standing}
+\begin{lemma}[Interior superlevel sets of the distance function recover the original distance weights without boundary regularity]\label{ma:interior-distance-exhaustion-preserves-weighted-elliptic-norms}
+To pass to the full open set without imposing boundary regularity, put
+\(V_t=\{x\in V:d_V(x)>t\}\), \(t>0\). Its closure is compact in \(V\), since \(V\subset K\) is bounded. Local regularity and a finite compact cover imply \(u\in W^{m,p}(V_t)\). For \(x\in V_t\), its own distance function satisfies
+\begin{equation*}
+d_V(x)-t\leq d_{V_t}(x)\leq d_V(x).
+\tag{L43}
+\end{equation*}
+The first inequality follows because the ball of radius \(d_V(x)-t\) about \(x\) lies in \(V_t\), by the Lipschitz property of \(d_V\); the second follows from \(V_t\subset V\). Hence, as \(t\downarrow0\), the distances, extended by zero off \(V_t\), increase pointwise to \(d_V\). Apply (L30) on \(V_t\). Its constants are independent of \(t\). Monotone convergence for the derivative integrals, and dominated convergence for the \(u\) and \(P_mu\) integrals, give (L30) on \(V\). This also proves the asserted weighted integrability. \(\square\)
+\end{lemma}
+\begin{proof}
+To pass to the full open set without imposing boundary regularity, put
+\(V_t=\{x\in V:d_V(x)>t\}\), \(t>0\). Its closure is compact in \(V\), since \(V\subset K\) is bounded. Local regularity and a finite compact cover imply \(u\in W^{m,p}(V_t)\). For \(x\in V_t\), its own distance function satisfies
+\begin{equation*}
+d_V(x)-t\leq d_{V_t}(x)\leq d_V(x).
+\tag{L43}
+\end{equation*}
+The first inequality follows because the ball of radius \(d_V(x)-t\) about \(x\) lies in \(V_t\), by the Lipschitz property of \(d_V\); the second follows from \(V_t\subset V\). Hence, as \(t\downarrow0\), the distances, extended by zero off \(V_t\), increase pointwise to \(d_V\). Apply (L30) on \(V_t\). Its constants are independent of \(t\). Monotone convergence for the derivative integrals, and dominated convergence for the \(u\) and \(P_mu\) integrals, give (L30) on \(V\). This also proves the asserted weighted integrability.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}462-\allowbreak{}467}
+\unituses{\ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}r>0, m>=1, 1<=p<infinity and N is real. At each fixed scale s in \{3/\allowbreak{}4,9/\allowbreak{}10,11/\allowbreak{}10,13/\allowbreak{}10\}, the scaled derivative integral on 4sr/3<|x|<5sr/3 is bounded by C\_s (sr)\textasciicircum{}N for sufficiently small r. This is the geometric covering step, independent of the equation that supplies its premise.\end{standing}
+\begin{lemma}[Four fixed rescalings of a middle annulus recover every derivative bound on the original annulus]\label{ma:four-middle-annuli-cover-the-original-full-annulus}
+On \(M_r=\{4r/3<|x|<5r/3\}\) one has \(d\geq r/3\). Thus
+\begin{equation*}
+\int_{M_r}|r^j\nabla^j u|^p\,dx\leq C U^p=O(r^N),\qquad j\leq m.
+\tag{L47}
+\end{equation*}
+To obtain the original full annulus, not just its middle, use \(M_{s r}\) for
+\(s=3/4,9/10,11/10,13/10\). Their radial intervals overlap and cover \((r,2r)\): after dividing by \(r\), they are \((1,5/4)\), \((6/5,3/2)\), \((22/15,11/6)\), and \((26/15,13/6)\). Their associated larger annuli still lie in the coefficient neighborhood for small \(r\). Each application of (L47) has \((sr)^N=O(r^N)\), and \(r^j\) is a fixed multiple of \((sr)^j\). Summing these four bounds proves (L45). \(\square\)
+\end{lemma}
+\begin{proof}
+To obtain the original full annulus, not just its middle, use \(M_{s r}\) for
+\(s=3/4,9/10,11/10,13/10\). Their radial intervals overlap and cover \((r,2r)\): after dividing by \(r\), they are \((1,5/4)\), \((6/5,3/2)\), \((22/15,11/6)\), and \((26/15,13/6)\). Their associated larger annuli still lie in the coefficient neighborhood for small \(r\). Each application of (L47) has \((sr)^N=O(r^N)\), and \(r^j\) is a fixed multiple of \((sr)^j\). Summing these four bounds proves (L45).
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}494-\allowbreak{}500}\end{unitnotes}
+\begin{standing}1<p<infinity, v in Lp(R\textasciicircum{}n), a:R\textasciicircum{}n->C is globally Lipschitz with constant M, phi is compact smooth and need not have integral one, and phi\_\allowbreak{}epsilon(x)=epsilon\textasciicircum{}(-\allowbreak{}n)phi(x/\allowbreak{}epsilon).\allowbreak{} D=-i partial. The product a Dj v is defined by row51. No global boundedness of a is imposed.\end{standing}
+\begin{lemma}[A first-derivative mollifier commutator has a scale-independent Lipschitz bound and converges strongly in finite Lp]\label{ma:lipschitz-mollifier-commutator-converges-strongly-in-finite-lp}
+Suppose \(a:\mathbb R^n\to\mathbb C\) has Lipschitz constant \(M\), \(v\in L^p(\mathbb R^n)\), and \(\varphi\in C_c^\infty(\mathbb R^n)\). Put \(\varphi_\varepsilon(x)=\varepsilon^{-n}\varphi(x/\varepsilon)\). Then
+\begin{equation*}
+\begin{split}
+C_\varepsilon^a v&=(aD_jv)*\varphi_\varepsilon
+                     -a(D_jv*\varphi_\varepsilon),\\
+\|C_\varepsilon^a v\|_p
+&\leq M\|v\|_p\int_{\mathbb R^n}
+       \bigl(|\varphi(z)|+|z|\,|D_j\varphi(z)|\bigr)\,dz,
+\end{split}
+\tag{L38}
+\end{equation*}
+and \(C_\varepsilon^a v\to0\) in \(L^p\) for each fixed \(v\).
+\end{lemma}
+\begin{proof}
+Applying (L37), or integrating by parts first for smooth \(v\), gives
+\begin{equation*}
+\begin{split}
+C_\varepsilon^a v(x)
+={}&\int [a(x-y)-a(x)]v(x-y)D_j\varphi_\varepsilon(y)\,dy\\
+ &-\int (D_ja)(x-y)v(x-y)\varphi_\varepsilon(y)\,dy.
+\end{split}
+\tag{L39}
+\end{equation*}
+The right side makes sense for \(v\in L^p\). Its absolute value is bounded by convolution of \(M|v|\) with
+\(|y||D_j\varphi_\varepsilon(y)|+|\varphi_\varepsilon(y)|\).
+Young's inequality yields (L38), because changing \(y=\varepsilon z\) makes that kernel's \(L^1\) norm independent of \(\varepsilon\). Approximation in \(L^p\) proves that (L39) represents the distribution in (L38), using the continuity of the product (L37) on compact sets. No boundedness of \(a\) on all of \(\mathbb R^n\) is required; its at most linear growth also makes the original products legitimate distributions.
+
+For \(h\in C_c^\infty\), use the unintegrated expression
+\[
+C_\varepsilon^a h(x)=\int[a(x-y)-a(x)]D_jh(x-y)\varphi_\varepsilon(y)\,dy.
+\]
+Its \(L^p\) norm is at most
+\(\varepsilon M\|D_jh\|_p\int|z||\varphi(z)|\,dz\), which tends to zero. Given \(v\), approximate it by such an \(h\); (L38) bounds \(C_\varepsilon^a(v-h)\) uniformly in \(\varepsilon\). Let \(\varepsilon\downarrow0\) first, and then \(\|v-h\|_p\downarrow0\). This proves strong convergence.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}405-\allowbreak{}415}
+\unituses{\ref{ma:top-weak-products-with-lipschitz-coefficients-are-unambiguous}, \ref{ma:holder-minkowski-euclidean-young}, \ref{ma:lp-completeness-density-translations}}\end{unitnotes}
+\begin{standing}The dimension n and differential order m are positive integers, and 1<p<infinity. D=-i partial. P\_m is the nondivergence principal operator sum over |alpha|=m of a\_alpha(x)D\textasciicircum{}alpha, with complex coefficients. On a fixed compact neighborhood K contained in their domain, the coefficients are continuous and the symbol obeys |p\_m(x,xi)|>=c\_K |xi|\textasciicircum{}m for real xi. V is an arbitrary open subset of K and dV is its Euclidean distance to the complement. Derivative arrays retain every multiindex. Weak products additionally require local Lipschitz coefficients, and the statement of each row specifies whether the input is W\textasciicircum{}(m,p) or W\textasciicircum{}(m-1,p). The strong weighted estimates depend on the continuous modulus, not on a uniform Lipschitz bound.\end{standing}
+\begin{lemma}[Freezing on variable-radius balls and integrating their centers gives the full parameter-weighted derivative inequality]\label{ma:freezing-and-center-integration-retain-every-derivative-order}
+The frozen polynomials
+\(q_y(\xi)=\sum_{|\alpha|=m}a_\alpha(y)\xi^\alpha\), \(y\in K\), form a compact family satisfying (L29). Thus (L13) has a common constant. Let \(\eta\in C_c^\infty(B_1)\) equal one on \(B_{1/2}\). For a ball \(B(y,r)\subset V\), apply (L13) to \(\eta((x-y)/r)u(x)\), extended by zero, with \(A=M/r\). On \(B(y,r/2)\) its derivatives equal those of \(u\). Expanding the frozen operator gives three types of terms:
+\[
+q_y(D)(\eta_yu)=\eta_yP_mu+\eta_y(q_y(D)-P_m)u+[q_y(D),\eta_y]u.
+\]
+The middle term is at most \(\omega_a(r)|\nabla^m u|\), up to a fixed array constant, where \(\omega_a(r)\to0\) is a common modulus of continuity of the finitely many coefficients on \(K\). Every term in the last commutator contains a derivative of \(u\) of some order \(j<m\), multiplied by a coefficient bounded by \(Cr^{j-m}\). Taking \(p\)th powers, using the finite-sum inequality, and multiplying by \(r^{mp}\), gives
+\begin{equation*}
+\begin{split}
+\sum_{j=0}^m M^{p(m-j)}r^{pj}
+       \int_{B(y,r/2)}|\nabla^j u|^p
+\leq C\bigg(&\int_{B(y,r)}|r^mP_mu|^p
+ +\omega_a(r)^p\int_{B(y,r)}|r^m\nabla^m u|^p\\
+ &+\sum_{j<m}\int_{B(y,r)}|r^j\nabla^j u|^p
+ +M^{mp}\int_{B(y,r)}|u|^p\bigg).
+\end{split}
+\tag{L31}
+\end{equation*}
+All constants in this inequality are independent of \(M,r,y,V\).
+\end{lemma}
+\begin{proof}
+The frozen polynomials
+\(q_y(\xi)=\sum_{|\alpha|=m}a_\alpha(y)\xi^\alpha\), \(y\in K\), form a compact family satisfying (L29). Thus (L13) has a common constant. Let \(\eta\in C_c^\infty(B_1)\) equal one on \(B_{1/2}\). For a ball \(B(y,r)\subset V\), apply (L13) to \(\eta((x-y)/r)u(x)\), extended by zero, with \(A=M/r\). On \(B(y,r/2)\) its derivatives equal those of \(u\). Expanding the frozen operator gives three types of terms:
+\[
+q_y(D)(\eta_yu)=\eta_yP_mu+\eta_y(q_y(D)-P_m)u+[q_y(D),\eta_y]u.
+\]
+The middle term is at most \(\omega_a(r)|\nabla^m u|\), up to a fixed array constant, where \(\omega_a(r)\to0\) is a common modulus of continuity of the finitely many coefficients on \(K\). Every term in the last commutator contains a derivative of \(u\) of some order \(j<m\), multiplied by a coefficient bounded by \(Cr^{j-m}\). Taking \(p\)th powers, using the finite-sum inequality, and multiplying by \(r^{mp}\), gives
+\begin{equation*}
+\begin{split}
+\sum_{j=0}^m M^{p(m-j)}r^{pj}
+       \int_{B(y,r/2)}|\nabla^j u|^p
+\leq C\bigg(&\int_{B(y,r)}|r^mP_mu|^p
+ +\omega_a(r)^p\int_{B(y,r)}|r^m\nabla^m u|^p\\
+ &+\sum_{j<m}\int_{B(y,r)}|r^j\nabla^j u|^p
+ +M^{mp}\int_{B(y,r)}|u|^p\bigg).
+\end{split}
+\tag{L31}
+\end{equation*}
+All constants in this inequality are independent of \(M,r,y,V\).
+
+Choose a small number \(r_0>0\), to be fixed below, and put
+\begin{equation*}
+\rho(y)=\min(r_0,d_V(y)/2).
+\tag{L32}
+\end{equation*}
+The distance function is 1-Lipschitz, by the triangle inequality and taking an infimum. Thus \(\rho\) is \(1/2\)-Lipschitz. Every ball \(B(y,\rho(y))\) is contained in \(V\). The following two geometric bounds ensure uniform overlap when the centers, rather than a discrete covering, are integrated:
+\begin{equation*}
+\begin{array}{ll}
+|x-y|<\rho(y)&\Longrightarrow\quad
+       \rho(y)/2<\rho(x)<3\rho(y)/2,\\[2pt]
+|x-y|<2\rho(x)/5&\Longrightarrow\quad
+       4\rho(x)/5<\rho(y)<6\rho(x)/5
+       \quad\hbox{and}\quad |x-y|<\rho(y)/2.
+\end{array}
+\tag{L33}
+\end{equation*}
+They follow immediately by subtracting the two radii and using the Lipschitz bound. The second ball of centers lies in \(V\), since \(2\rho(x)/5<d_V(x)\). Writing \(v_n=|B_1|\), they imply
+\begin{equation*}
+\int_{\{y:x\in B(y,\rho(y))\}}\frac{dy}{\rho(y)^n}\leq3^n v_n,
+\qquad
+\int_{\{y:x\in B(y,\rho(y)/2)\}}\frac{dy}{\rho(y)^n}\geq3^{-n}v_n.
+\tag{L34}
+\end{equation*}
+For the upper bound, the centers lie in \(B(x,2\rho(x))\) and \(\rho(y)>2\rho(x)/3\). For the lower bound, integrate just over \(B(x,2\rho(x)/5)\), where \(\rho(y)<6\rho(x)/5\). The same estimates, with constants depending also on \(j,p\), hold if the integrands are multiplied by \(\rho(y)^{pj}\), after factoring out \(\rho(x)^{pj}\).
+
+Integrate (L31), with \(r=\rho(y)\), against \(dy/\rho(y)^n\). Tonelli and (L34) give
+\begin{equation*}
+\begin{split}
+\sum_{j=0}^m M^{p(m-j)}\|\rho^j\nabla^j u\|_p^p
+\leq C\bigg(&\|\rho^mP_mu\|_p^p
+ +\omega_a(r_0)^p\|\rho^m\nabla^m u\|_p^p\\
+ &+\sum_{j<m}\|\rho^j\nabla^j u\|_p^p+M^{mp}\|u\|_p^p\bigg).
+\end{split}
+\tag{L35}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}335-\allowbreak{}351}
+\unituses{\ref{ma:frozen-elliptic-estimate-has-an-arbitrary-positive-parameter}, \ref{ma:variable-radius-center-integrals-have-uniform-overlap}, \ref{ma:euclidean-convergence-fubini-affine-change}, \texttt{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges\#\allowbreak{}33}}\end{unitnotes}
+\begin{standing}The dimension n and differential order m are positive integers, and 1<p<infinity. D=-i partial. P\_m is the nondivergence principal operator sum over |alpha|=m of a\_alpha(x)D\textasciicircum{}alpha, with complex coefficients. On a fixed compact neighborhood K contained in their domain, the coefficients are continuous and the symbol obeys |p\_m(x,xi)|>=c\_K |xi|\textasciicircum{}m for real xi. V is an arbitrary open subset of K and dV is its Euclidean distance to the complement. Derivative arrays retain every multiindex. Weak products additionally require local Lipschitz coefficients, and the statement of each row specifies whether the input is W\textasciicircum{}(m,p) or W\textasciicircum{}(m-1,p). The strong weighted estimates depend on the continuous modulus, not on a uniform Lipschitz bound.\end{standing}
+\begin{lemma}[A fixed modulus absorption followed by parameter optimization gives every intermediate weighted derivative estimate]\label{ma:weighted-elliptic-parameter-optimization-includes-zero-input}
+First choose \(r_0\) so the coefficient of the highest-order term on the right is less than \(1/2\). Next choose \(M_0\geq1\) sufficiently large that the terms of all lower orders on the right can be absorbed by half of their terms on the left whenever \(M\geq M_0\). Indeed each corresponding left coefficient is at least \(M^p\). This proves, with \(F=\|\rho^mP_mu\|_p\) and \(U=\|u\|_p\),
+\begin{equation*}
+\|\rho^j\nabla^j u\|_p
+\leq C\bigl(M^{j-m}F+M^jU\bigr),\qquad M\geq M_0.
+\tag{L36}
+\end{equation*}
+
+If \(U>0\) and \(F>M_0^mU\), choose \(M=(F/U)^{1/m}\), obtaining
+\(C F^{j/m}U^{1-j/m}\). If \(F\leq M_0^mU\), choose \(M=M_0\), obtaining \(CU\). In both cases the bound is at most
+\(C(F+U)^{j/m}U^{1-j/m}\). Finally \(d_V\) is bounded above by a constant depending only on the bounded set \(K\); (L32) therefore gives \(c\,d_V\leq\rho\leq d_V/2\), with \(c>0\) depending only on \(K,r_0\). Replacing \(\rho\) by \(d_V\) proves (L30), with a constant independent of the shape, connectedness, or boundary regularity of \(V\). \(\square\)
+\end{lemma}
+\begin{proof}
+First choose \(r_0\) so the coefficient of the highest-order term on the right is less than \(1/2\). Next choose \(M_0\geq1\) sufficiently large that the terms of all lower orders on the right can be absorbed by half of their terms on the left whenever \(M\geq M_0\). Indeed each corresponding left coefficient is at least \(M^p\). This proves, with \(F=\|\rho^mP_mu\|_p\) and \(U=\|u\|_p\),
+\begin{equation*}
+\|\rho^j\nabla^j u\|_p
+\leq C\bigl(M^{j-m}F+M^jU\bigr),\qquad M\geq M_0.
+\tag{L36}
+\end{equation*}
+
+If \(U>0\) and \(F>M_0^mU\), choose \(M=(F/U)^{1/m}\), obtaining
+\(C F^{j/m}U^{1-j/m}\). If \(F\leq M_0^mU\), choose \(M=M_0\), obtaining \(CU\). In both cases the bound is at most
+\(C(F+U)^{j/m}U^{1-j/m}\). Finally \(d_V\) is bounded above by a constant depending only on the bounded set \(K\); (L32) therefore gives \(c\,d_V\leq\rho\leq d_V/2\), with \(c>0\) depending only on \(K,r_0\). Replacing \(\rho\) by \(d_V\) proves (L30), with a constant independent of the shape, connectedness, or boundary regularity of \(V\).
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}385-\allowbreak{}393}
+\unituses{\ref{ma:freezing-and-center-integration-retain-every-derivative-order}}\end{unitnotes}
+\begin{standing}The dimension n and differential order m are positive integers, and 1<p<infinity. D=-i partial. P\_m is the nondivergence principal operator sum over |alpha|=m of a\_alpha(x)D\textasciicircum{}alpha, with complex coefficients. On a fixed compact neighborhood K contained in their domain, the coefficients are continuous and the symbol obeys |p\_m(x,xi)|>=c\_K |xi|\textasciicircum{}m for real xi. V is an arbitrary open subset of K and dV is its Euclidean distance to the complement. Derivative arrays retain every multiindex. Weak products additionally require local Lipschitz coefficients, and the statement of each row specifies whether the input is W\textasciicircum{}(m,p) or W\textasciicircum{}(m-1,p). The strong weighted estimates depend on the continuous modulus, not on a uniform Lipschitz bound.\end{standing}
+\begin{theorem}[Continuous elliptic principal coefficients give distance-weighted interpolation estimates independent of the open subset geometry]\label{ma:distance-weighted-elliptic-estimate-is-uniform-over-open-subsets}
+In this part the operator is the principal part \(P_m\) alone. Fix a compact neighborhood \(K\) of zero, contained in the coefficient domain, on which the coefficients are continuous and
+\begin{equation*}
+\left|\sum_{|\alpha|=m}a_\alpha(x)\xi^\alpha\right|
+\geq c_K|\xi|^m\qquad(x\in K,\ \xi\in\mathbb R^n).
+\tag{L29}
+\end{equation*}
+Such a \(K\) is obtained by shrinking around an elliptic point, using continuity and compactness of the unit sphere. For any open \(V\subset K\), let
+\(d_V(x)=\operatorname{dist}(x,\mathbb R^n\setminus V)\).
+
+\textbf{Theorem.} There is a constant \(C\), depending on \(K,P_m,n,m,p\) but not on \(V\), such that, for \(u\in W^{m,p}(V)\) and \(0\leq j\leq m\),
+
+\begin{equation*}
+\|d_V^j\nabla^j u\|_{L^p(V)}
+\leq C\bigl(\|d_V^mP_mu\|_{L^p(V)}+\|u\|_{L^p(V)}\bigr)^{j/m}
+        \|u\|_{L^p(V)}^{1-j/m}.
+\tag{L30}
+\end{equation*}
+
+For \(j=m\) this is a linear estimate, and for \(j=0\) it is the identity bound. If \(u=0\) as an \(L^p\) function, every derivative is zero, and the assertion is interpreted accordingly. Lower-order terms are not included in \(P_m\) in (L30).
+\end{theorem}
+\begin{proof}
+The frozen polynomials
+\(q_y(\xi)=\sum_{|\alpha|=m}a_\alpha(y)\xi^\alpha\), \(y\in K\), form a compact family satisfying (L29). Thus (L13) has a common constant. Let \(\eta\in C_c^\infty(B_1)\) equal one on \(B_{1/2}\). For a ball \(B(y,r)\subset V\), apply (L13) to \(\eta((x-y)/r)u(x)\), extended by zero, with \(A=M/r\). On \(B(y,r/2)\) its derivatives equal those of \(u\). Expanding the frozen operator gives three types of terms:
+\[
+q_y(D)(\eta_yu)=\eta_yP_mu+\eta_y(q_y(D)-P_m)u+[q_y(D),\eta_y]u.
+\]
+The middle term is at most \(\omega_a(r)|\nabla^m u|\), up to a fixed array constant, where \(\omega_a(r)\to0\) is a common modulus of continuity of the finitely many coefficients on \(K\). Every term in the last commutator contains a derivative of \(u\) of some order \(j<m\), multiplied by a coefficient bounded by \(Cr^{j-m}\). Taking \(p\)th powers, using the finite-sum inequality, and multiplying by \(r^{mp}\), gives
+\begin{equation*}
+\begin{split}
+\sum_{j=0}^m M^{p(m-j)}r^{pj}
+       \int_{B(y,r/2)}|\nabla^j u|^p
+\leq C\bigg(&\int_{B(y,r)}|r^mP_mu|^p
+ +\omega_a(r)^p\int_{B(y,r)}|r^m\nabla^m u|^p\\
+ &+\sum_{j<m}\int_{B(y,r)}|r^j\nabla^j u|^p
+ +M^{mp}\int_{B(y,r)}|u|^p\bigg).
+\end{split}
+\tag{L31}
+\end{equation*}
+All constants in this inequality are independent of \(M,r,y,V\).
+
+Choose a small number \(r_0>0\), to be fixed below, and put
+\begin{equation*}
+\rho(y)=\min(r_0,d_V(y)/2).
+\tag{L32}
+\end{equation*}
+The distance function is 1-Lipschitz, by the triangle inequality and taking an infimum. Thus \(\rho\) is \(1/2\)-Lipschitz. Every ball \(B(y,\rho(y))\) is contained in \(V\). The following two geometric bounds ensure uniform overlap when the centers, rather than a discrete covering, are integrated:
+\begin{equation*}
+\begin{array}{ll}
+|x-y|<\rho(y)&\Longrightarrow\quad
+       \rho(y)/2<\rho(x)<3\rho(y)/2,\\[2pt]
+|x-y|<2\rho(x)/5&\Longrightarrow\quad
+       4\rho(x)/5<\rho(y)<6\rho(x)/5
+       \quad\hbox{and}\quad |x-y|<\rho(y)/2.
+\end{array}
+\tag{L33}
+\end{equation*}
+They follow immediately by subtracting the two radii and using the Lipschitz bound. The second ball of centers lies in \(V\), since \(2\rho(x)/5<d_V(x)\). Writing \(v_n=|B_1|\), they imply
+\begin{equation*}
+\int_{\{y:x\in B(y,\rho(y))\}}\frac{dy}{\rho(y)^n}\leq3^n v_n,
+\qquad
+\int_{\{y:x\in B(y,\rho(y)/2)\}}\frac{dy}{\rho(y)^n}\geq3^{-n}v_n.
+\tag{L34}
+\end{equation*}
+For the upper bound, the centers lie in \(B(x,2\rho(x))\) and \(\rho(y)>2\rho(x)/3\). For the lower bound, integrate just over \(B(x,2\rho(x)/5)\), where \(\rho(y)<6\rho(x)/5\). The same estimates, with constants depending also on \(j,p\), hold if the integrands are multiplied by \(\rho(y)^{pj}\), after factoring out \(\rho(x)^{pj}\).
+
+Integrate (L31), with \(r=\rho(y)\), against \(dy/\rho(y)^n\). Tonelli and (L34) give
+\begin{equation*}
+\begin{split}
+\sum_{j=0}^m M^{p(m-j)}\|\rho^j\nabla^j u\|_p^p
+\leq C\bigg(&\|\rho^mP_mu\|_p^p
+ +\omega_a(r_0)^p\|\rho^m\nabla^m u\|_p^p\\
+ &+\sum_{j<m}\|\rho^j\nabla^j u\|_p^p+M^{mp}\|u\|_p^p\bigg).
+\end{split}
+\tag{L35}
+\end{equation*}
+First choose \(r_0\) so the coefficient of the highest-order term on the right is less than \(1/2\). Next choose \(M_0\geq1\) sufficiently large that the terms of all lower orders on the right can be absorbed by half of their terms on the left whenever \(M\geq M_0\). Indeed each corresponding left coefficient is at least \(M^p\). This proves, with \(F=\|\rho^mP_mu\|_p\) and \(U=\|u\|_p\),
+\begin{equation*}
+\|\rho^j\nabla^j u\|_p
+\leq C\bigl(M^{j-m}F+M^jU\bigr),\qquad M\geq M_0.
+\tag{L36}
+\end{equation*}
+
+If \(U>0\) and \(F>M_0^mU\), choose \(M=(F/U)^{1/m}\), obtaining
+\(C F^{j/m}U^{1-j/m}\). If \(F\leq M_0^mU\), choose \(M=M_0\), obtaining \(CU\). In both cases the bound is at most
+\(C(F+U)^{j/m}U^{1-j/m}\). Finally \(d_V\) is bounded above by a constant depending only on the bounded set \(K\); (L32) therefore gives \(c\,d_V\leq\rho\leq d_V/2\), with \(c>0\) depending only on \(K,r_0\). Replacing \(\rho\) by \(d_V\) proves (L30), with a constant independent of the shape, connectedness, or boundary regularity of \(V\).
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}317-\allowbreak{}333}
+\unituses{\ref{ma:frozen-elliptic-estimate-has-an-arbitrary-positive-parameter}, \ref{ma:variable-radius-center-integrals-have-uniform-overlap}, \ref{ma:freezing-and-center-integration-retain-every-derivative-order}, \ref{ma:weighted-elliptic-parameter-optimization-includes-zero-input}, \texttt{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges\#\allowbreak{}33}}\end{unitnotes}
+\begin{standing}The dimension n and differential order m are positive integers, and 1<p<infinity. D=-i partial. P\_m is the nondivergence principal operator sum over |alpha|=m of a\_alpha(x)D\textasciicircum{}alpha, with complex coefficients. On a fixed compact neighborhood K contained in their domain, the coefficients are continuous and the symbol obeys |p\_m(x,xi)|>=c\_K |xi|\textasciicircum{}m for real xi. V is an arbitrary open subset of K and dV is its Euclidean distance to the complement. Derivative arrays retain every multiindex. Weak products additionally require local Lipschitz coefficients, and the statement of each row specifies whether the input is W\textasciicircum{}(m,p) or W\textasciicircum{}(m-1,p). The strong weighted estimates depend on the continuous modulus, not on a uniform Lipschitz bound.\end{standing}
+\begin{theorem}[A Lipschitz elliptic equation recovers local top derivatives and the same full-domain distance-weighted estimate]\label{ma:weak-elliptic-equation-recovers-highest-local-derivatives}
+Retain the fixed compact neighborhood and ellipticity of Section 6, and suppose that all coefficients of \(P_m\) are Lipschitz on a neighborhood of \(K\). Let \(V\subset K\) be open. If
+\begin{equation*}
+u\in W^{m-1,p}(V),\qquad P_mu\in L^p(V),
+\tag{L40}
+\end{equation*}
+where \(P_mu\) is defined by (L37), then \(u\in W^{m,p}_{\rm loc}(V)\), all the weighted derivatives in (L30) belong to \(L^p(V)\), and (L30) holds with the same type of constant. Global unweighted highest-derivative integrability up to \(\partial V\) is not asserted.
+\end{theorem}
+\begin{proof}
+Fix a ball \(B_0\) compactly contained in \(V\). Choose nested slightly larger balls inside \(V\), a cutoff \(\chi_0\) equal to one near \(\overline B_0\), and a cutoff \(\chi_1\) equal to one on an open neighborhood \(W\) of \(\operatorname{supp}\chi_0\). Take \(\overline W\subset V\). Set \(v=\chi_0u\), extend it by zero, and set \(b_\alpha=\chi_1a_\alpha\), extended by zero to \(\mathbb R^n\). These \(b_\alpha\) are globally Lipschitz and bounded. Product differentiation, justified by the smooth approximation used after (L37), gives
+\begin{equation*}
+P_mv=\chi_0P_mu+
+\sum_{|\alpha|=m}\sum_{\substack{\beta\leq\alpha\\|\beta|<m}}
+ \binom{\alpha}{\beta}a_\alpha(D^{\alpha-\beta}\chi_0)D^\beta u.
+\tag{L41}
+\end{equation*}
+Every term on the right is \(L^p\) and supported in \(V\); its zero extension is also \(\sum b_\alpha D^\alpha v\) on the whole space.
+
+Choose \(\varphi\in C_c^\infty\) of integral one and let \(v_\varepsilon=v*\varphi_\varepsilon\). For each top-order \(\alpha\), choose \(j\) as in (L37). Applying (L38) to \(D^{\alpha-e_j}v\in L^p\) shows
+\begin{equation*}
+\sum_{|\alpha|=m} b_\alpha D^\alpha v_\varepsilon
+=(P_mv)*\varphi_\varepsilon
+ -\sum_{|\alpha|=m}C_\varepsilon^{b_\alpha}(D^{\alpha-e_j}v)
+\longrightarrow P_mv\quad\hbox{in }L^p(\mathbb R^n).
+\tag{L42}
+\end{equation*}
+For small \(\varepsilon\), the support of \(v_\varepsilon\) is in \(W\), where \(b_\alpha=a_\alpha\). In particular, (L42) is convergence of \(P_mv_\varepsilon\) in \(L^p(W)\). Also \(v_\varepsilon\to v\) in \(L^p\). Apply (L30), with \(j=m\) and open set \(W\), to the smooth difference \(v_\varepsilon-v_\delta\). Its right side tends to zero. Since \(d_W\) has a positive lower bound on \(\overline B_0\), every highest derivative is Cauchy in \(L^p(B_0)\). Its limit is the corresponding distributional derivative of \(v=u\) there. This proves local \(W^{m,p}\) regularity.
+
+To pass to the full open set without imposing boundary regularity, put
+\(V_t=\{x\in V:d_V(x)>t\}\), \(t>0\). Its closure is compact in \(V\), since \(V\subset K\) is bounded. Local regularity and a finite compact cover imply \(u\in W^{m,p}(V_t)\). For \(x\in V_t\), its own distance function satisfies
+\begin{equation*}
+d_V(x)-t\leq d_{V_t}(x)\leq d_V(x).
+\tag{L43}
+\end{equation*}
+The first inequality follows because the ball of radius \(d_V(x)-t\) about \(x\) lies in \(V_t\), by the Lipschitz property of \(d_V\); the second follows from \(V_t\subset V\). Hence, as \(t\downarrow0\), the distances, extended by zero off \(V_t\), increase pointwise to \(d_V\). Apply (L30) on \(V_t\). Its constants are independent of \(t\). Monotone convergence for the derivative integrals, and dominated convergence for the \(u\) and \(P_mu\) integrals, give (L30) on \(V\). This also proves the asserted weighted integrability.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}438-\allowbreak{}442}
+\unituses{\ref{ma:distance-weighted-elliptic-estimate-is-uniform-over-open-subsets}, \ref{ma:lipschitz-mollifier-commutator-converges-strongly-in-finite-lp}, \ref{ma:top-weak-products-with-lipschitz-coefficients-are-unambiguous}, \ref{ma:interior-distance-exhaustion-preserves-weighted-elliptic-norms}, \ref{ma:lp-completeness-density-translations}, \ref{ma:smooth-approximate-identities-lp}, \texttt{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges\#\allowbreak{}33}}\end{unitnotes}
+\begin{standing}The dimension n and differential order m are positive integers, and 1<p<infinity. D=-i partial. P\_m is the nondivergence principal operator sum over |alpha|=m of a\_alpha(x)D\textasciicircum{}alpha, with complex coefficients. On a fixed compact neighborhood K contained in their domain, the coefficients are continuous and the symbol obeys |p\_m(x,xi)|>=c\_K |xi|\textasciicircum{}m for real xi. V is an arbitrary open subset of K and dV is its Euclidean distance to the complement. Derivative arrays retain every multiindex. Weak products additionally require local Lipschitz coefficients, and the statement of each row specifies whether the input is W\textasciicircum{}(m,p) or W\textasciicircum{}(m-1,p). The strong weighted estimates depend on the continuous modulus, not on a uniform Lipschitz bound.\end{standing}
+\begin{corollary}[A subcritical-order elliptic differential inequality transfers an annular decay exponent to all scaled derivatives]\label{ma:annular-elliptic-decay-propagates-to-every-scaled-derivative}
+Let \(P_m\) be elliptic with continuous principal coefficients on a fixed neighborhood of zero. Suppose \(u\in W^{m,p}_{\rm loc}(K^\circ\setminus\{0\})\), and for some real \(N\) and all sufficiently small \(r>0\),
+\begin{equation*}
+\int_{r<|x|<2r}|u|^p\,dx=O(r^N),\qquad
+|P_mu(x)|\leq C\sum_{|\alpha|<m}|x|^{|\alpha|-m}|D^\alpha u(x)|
+\quad\hbox{a.e. off zero}.
+\tag{L44}
+\end{equation*}
+
+\textbf{Corollary.} For every \(|\alpha|\leq m\),
+\begin{equation*}
+\int_{r<|x|<2r}|r^{|\alpha|}D^\alpha u|^p\,dx=O(r^N).
+\tag{L45}
+\end{equation*}
+The same conclusion holds when the principal coefficients are Lipschitz and the initial assumption is only \(u\in W^{m-1,p}_{\rm loc}\) off zero, with (L44) interpreted distributionally as in (L37). In that case the inequality in (L44) means that the distribution \(P_mu\) has the indicated locally \(L^p\) representative.
+\end{corollary}
+\begin{proof}
+On \(A_r=\{r<|x|<2r\}\), let \(d=d_{A_r}\), \(U=\|u\|_{L^p(A_r)}\), and
+\(S=\sum_{j<m}\|d^j\nabla^j u\|_{L^p(A_r)}\).
+The weak version is first legitimate on this annulus by Section 8; all lower derivatives and \(P_mu\) are \(L^p\) on it because its closure lies in the punctured neighborhood. The same is true in the original strong version. Since \(d\leq r\leq|x|\), (L44) implies
+\(F=\|d^mP_mu\|_p\leq C S\). Notice also that \(U\leq S\). Applying (L30) at every \(j<m\),
+\begin{equation*}
+S\leq C\sum_{j<m}S^{j/m}U^{1-j/m}
+\leq C S^{(m-1)/m}U^{1/m}.
+\tag{L46}
+\end{equation*}
+If \(S=0\), the desired bound is immediate. Otherwise divide by \(S^{(m-1)/m}\) and raise to the \(m\)th power, obtaining \(S\leq CU\). For \(m=1\), the sum is just \(S=U\), consistent with this calculation. The top-order case of (L30) then gives \(\|d^m\nabla^m u\|_p\leq C(F+U)\leq CU\).
+
+On \(M_r=\{4r/3<|x|<5r/3\}\) one has \(d\geq r/3\). Thus
+\begin{equation*}
+\int_{M_r}|r^j\nabla^j u|^p\,dx\leq C U^p=O(r^N),\qquad j\leq m.
+\tag{L47}
+\end{equation*}
+To obtain the original full annulus, not just its middle, use \(M_{s r}\) for
+\(s=3/4,9/10,11/10,13/10\). Their radial intervals overlap and cover \((r,2r)\): after dividing by \(r\), they are \((1,5/4)\), \((6/5,3/2)\), \((22/15,11/6)\), and \((26/15,13/6)\). Their associated larger annuli still lie in the coefficient neighborhood for small \(r\). Each application of (L47) has \((sr)^N=O(r^N)\), and \(r^j\) is a fixed multiple of \((sr)^j\). Summing these four bounds proves (L45).
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}471-\allowbreak{}482}
+\unituses{\ref{ma:distance-weighted-elliptic-estimate-is-uniform-over-open-subsets}, \ref{ma:weak-elliptic-equation-recovers-highest-local-derivatives}, \ref{ma:four-middle-annuli-cover-the-original-full-annulus}}\end{unitnotes}
+\begin{standing}The dimension n and differential order m are positive integers, and 1<p<infinity. D=-i partial. P\_m is the nondivergence principal operator sum over |alpha|=m of a\_alpha(x)D\textasciicircum{}alpha, with complex coefficients. On a fixed compact neighborhood K contained in their domain, the coefficients are continuous and the symbol obeys |p\_m(x,xi)|>=c\_K |xi|\textasciicircum{}m for real xi. V is an arbitrary open subset of K and dV is its Euclidean distance to the complement. Derivative arrays retain every multiindex. Weak products additionally require local Lipschitz coefficients, and the statement of each row specifies whether the input is W\textasciicircum{}(m,p) or W\textasciicircum{}(m-1,p). The strong weighted estimates depend on the continuous modulus, not on a uniform Lipschitz bound.\end{standing}
+\begin{corollary}[Under the elliptic lower-order inequality, infinite annular flatness is equivalent to ball flatness and flatness of every scaled or unscaled derivative]\label{ma:infinite-flatness-agrees-for-balls-annuli-and-all-elliptic-derivatives}
+Under the differential inequality in (L44), the condition that its annular integral be \(O(r^N)\) for every \(N>0\) is therefore equivalent to the same condition for every scaled derivative in (L45). It suffices to include orders below \(m\), because they include \(u\); the top-order bounds then follow. This is the infinite-order vanishing statement used later in unique continuation.
+
+The annular and ball formulations agree as well. If an annular bound holds for a positive exponent \(N\), split \(B_r\setminus\{0\}\) into the disjoint annuli of inner radii \(2^{-\nu-1}r\), \(\nu\geq0\). Their bounds sum to at most \(C r^N\sum_{\nu\geq0}2^{-(\nu+1)N}\). The value at the origin has no effect on the integral. Conversely, an annulus is contained in \(B_{2r}\). For an unweighted derivative of order \(j\), replace \(N\) in (L45) by \(N+pj\); this gives every desired positive decay exponent for that derivative as well. This argument establishes decay and integrability; a conclusion that the solution vanishes in a neighborhood requires a unique-continuation theorem in addition.
+\end{corollary}
+\begin{proof}
+Under the differential inequality in (L44), the condition that its annular integral be \(O(r^N)\) for every \(N>0\) is therefore equivalent to the same condition for every scaled derivative in (L45). It suffices to include orders below \(m\), because they include \(u\); the top-order bounds then follow. This is the infinite-order vanishing statement used later in unique continuation.
+
+The annular and ball formulations agree as well. If an annular bound holds for a positive exponent \(N\), split \(B_r\setminus\{0\}\) into the disjoint annuli of inner radii \(2^{-\nu-1}r\), \(\nu\geq0\). Their bounds sum to at most \(C r^N\sum_{\nu\geq0}2^{-(\nu+1)N}\). The value at the origin has no effect on the integral. Conversely, an annulus is contained in \(B_{2r}\). For an unweighted derivative of order \(j\), replace \(N\) in (L45) by \(N+pj\); this gives every desired positive decay exponent for that derivative as well. This argument establishes decay and integrability; a conclusion that the solution vanishes in a neighborhood requires a unique-continuation theorem in addition.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}502-\allowbreak{}504}
+\unituses{\ref{ma:annular-elliptic-decay-propagates-to-every-scaled-derivative}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
 
 \section{Regularity exercises}
 \begin{standing}X is an arbitrary open subset of R\textasciicircum{}n, n>=1. Tests are complex-valued members of D(X)=C\_\allowbreak{}c\textasciicircum{}infinity(X), and distributions are complex-linear without conjugation. For each compact K contained in X, a distribution obeys |u(phi)|<=C max\_\allowbreak{}\{|alpha|<=m\}||partial\textasciicircum{}alpha phi||\_infinity for tests supported in K. Derivatives act by (partial\_j u)(phi)=-\allowbreak{}u(partial\_\allowbreak{}j phi); (a u)(phi)=u(a phi) for smooth a. A locally integrable function acts by integration. Finite-regularity test norms use the largest supremum of derivatives through the indicated order, on a common compact support. For planar statements identify R\textasciicircum{}2 with C, z=x+iy, dA=dx dy, partial\_\allowbreak{}bar\_\allowbreak{}z=(partial\_\allowbreak{}x+i partial\_y)/2 and partial\_\allowbreak{}z=(partial\_\allowbreak{}x-\allowbreak{}i partial\_y)/2. Positive boundary orientation has the region to its left; outer circles are counterclockwise and inner circles clockwise. Relative C\textasciicircum{}1 boundary means boundary inside the ambient open X, with its graph surface measure. Holomorphic means complex differentiable at every point.\end{standing}
