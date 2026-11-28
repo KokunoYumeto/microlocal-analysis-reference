@@ -15,12 +15,18 @@ results it rests on, and the original authors credited. Free to use, under CC0 1
 
 
 
+
+
 ## The assembled chapters (working state)
 
 [`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) (3544 pages) is the reference as far as the review
 has reached: 46 chapters with 5992 units, 4026 of them with their proofs, and 746
 restatements listed under the unit that is their home. It is the review's checkpoint 11 (28 November 2026), and it
 grows as the review goes on.
+
+**The same units as web pages:** [kokunoyumeto.github.io/microlocal-analysis-reference](https://kokunoyumeto.github.io/microlocal-analysis-reference/), a page
+per section, each result with its proof, the results it uses and those that use it, the lesson lines it comes from, and
+search (built by `build_site.py` from the same cut; numbers as in the PDF).
 
 - **The text is the lessons' own.** Each unit is the CC0 lesson text at the lines the review cut for it, converted from
   Markdown to LaTeX by pandoc and not rewritten. Left out are only the lesson's own heading of a statement or proof
