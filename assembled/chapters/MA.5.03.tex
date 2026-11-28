@@ -1,0 +1,198 @@
+% MA MA.5.03: Ellipticity, parametrices, elliptic regularity. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Ellipticity, parametrices, elliptic regularity}
+\chaptermark{Ellipticity}
+\label{ma:MA.5.03}
+\begin{chapterintro}
+Ellipticity makes symbolic inverses possible up to regularizing errors. The planned chapter develops parametrices and local or global regularity consequences.
+\end{chapterintro}
+
+\section{Cauchy riemann regularity}
+\begin{standing}X is an arbitrary open subset of R\textasciicircum{}n, n>=1. Tests are complex-valued members of D(X)=C\_c\textasciicircum{}infinity(X), and distributions are complex-linear without conjugation. For each compact K contained in X, a distribution obeys |u(phi)|<=C max\_\{|alpha|<=m\}||partial\textasciicircum{}alpha phi||\_infinity for tests supported in K. Derivatives act by (partial\_j u)(phi)=-u(partial\_j phi); (a u)(phi)=u(a phi) for smooth a. A locally integrable function acts by integration. Finite-regularity test norms use the largest supremum of derivatives through the indicated order, on a common compact support. For planar statements identify R\textasciicircum{}2 with C, z=x+iy, dA=dx dy, partial\_bar\_z=(partial\_x+i partial\_y)/2 and partial\_z=(partial\_x-i partial\_y)/2. Positive boundary orientation has the region to its left; outer circles are counterclockwise and inner circles clockwise. Relative C\textasciicircum{}1 boundary means boundary inside the ambient open X, with its graph surface measure. Holomorphic means complex differentiable at every point.\end{standing}
+\begin{proposition}[Weak Cauchy–Riemann solutions are holomorphic]\label{ma:distributional-cauchy-riemann-regularity}
+If \(u\in\mathcal D'(X)\), \(X\subset\mathbb C\) open, and \(\partial_{\bar z}u=0\), then \(u\) is the distribution of a holomorphic function on \(X\).
+\end{proposition}
+\begin{proof}
+Commutation of distributional derivatives gives \(\Delta=4\partial_z\partial_{\bar z}\). Thus \(\Delta u=0\), and the harmonic distribution lemma provides a smooth representative \(h\). Its \(\partial_{\bar z}\) derivative is zero pointwise, since its distribution is zero. Equivalently, \(h_y=ih_x\). For a real increment pair \((a,b)\), differentiability yields
+
+\begin{equation*}
+\begin{aligned}
+ &h(z+a+ib)-h(z)\\
+ &\quad=h_x(z)(a+ib)+o(|a+ib|).
+ \end{aligned}
+\tag{2.2}
+\end{equation*}
+
+The complex derivative therefore exists at every point and equals \(h_x\), which is the asserted holomorphy. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/cauchy-kernels-and-boundary-limits.md:245-245}
+\unituses{\ref{ma:commuting-distribution-derivatives-and-leibniz-cauchy}, \ref{ma:harmonic-distributions-are-smooth}, \ref{ma:regular-distributions-and-continuous-injectivity-cauchy}, \ref{ma:continuous-partials-and-higher-derivatives}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/cauchy-kernels-and-boundary-limits.md:84-84}\end{unitnotes}
+
+\section{Harmonic mean values}
+\begin{standing}n>=1, a in R\textasciicircum{}n, R>0, and h is C\textasciicircum{}2 and harmonic on a neighborhood of the closed ball B(a,R). The unit sphere has graph surface measure dS and b\_n denotes unit-ball volume. All radii satisfy0<r<R.\end{standing}
+\begin{lemma}[Spherical and ball means of harmonic functions]\label{ma:harmonic-spherical-and-ball-means}
+Suppose \(h\) is \(C^2\) and harmonic on a neighborhood of \(\overline{B(a,R)}\). For \(0<r<R\), differentiate its unnormalized spherical mean:
+
+\begin{equation*}
+\begin{aligned}
+ M'(r)
+ &:=\frac d{dr}\int_S h(a+r\omega)\,dS(\omega)\\
+ &=\int_S\nabla h(a+r\omega)\cdot\omega\,dS(\omega)\\
+ &=r^{1-n}\int_{\partial B(a,r)}\partial_\nu h\,dS=0.
+ \end{aligned}
+\tag{R3}
+\end{equation*}
+
+Differentiation is justified by uniform convergence of the difference quotients on the compact sphere. The last equality is the divergence theorem for \(\nabla h\), again localized by a compact cutoff. Since \(h(a+r\omega)\to h(a)\) uniformly as \(r\downarrow0\), we get \(M(r)=n b_n h(a)\).
+
+For the ball mean put \(H(r)=\int_B h(a+ry)\,dy\). Differentiation under this compact integral and the divergence theorem for \(y\mapsto y h(a+ry)\) give
+
+\[
+ nH(r)+rH'(r)=M(r)=n b_n h(a).
+\]
+
+Consequently \((r^nH(r))'=n b_n h(a)r^{n-1}\). Integrate from \(\delta\) to \(r\), and let \(\delta\downarrow0\). The term \(\delta^nH(\delta)\) tends to zero because \(H\) is bounded near zero. The affine volume change of variables now proves
+
+\begin{equation*}
+\int_{B(a,r)}h(x)\,dx=|B(a,r)|h(a).
+\tag{R4}
+\end{equation*}
+
+These computations apply to complex \(h\), since the divergence theorem is complex linear. They also apply in dimension one, with the two endpoint normals \(-1,1\); no higher-dimensional polar-coordinate formula has been assumed.
+\end{lemma}
+\begin{proof}
+Suppose \(h\) is \(C^2\) and harmonic on a neighborhood of \(\overline{B(a,R)}\). For \(0<r<R\), differentiate its unnormalized spherical mean:
+
+\begin{equation*}
+\begin{aligned}
+ M'(r)
+ &:=\frac d{dr}\int_S h(a+r\omega)\,dS(\omega)\\
+ &=\int_S\nabla h(a+r\omega)\cdot\omega\,dS(\omega)\\
+ &=r^{1-n}\int_{\partial B(a,r)}\partial_\nu h\,dS=0.
+ \end{aligned}
+\tag{R3}
+\end{equation*}
+
+Differentiation is justified by uniform convergence of the difference quotients on the compact sphere. The last equality is the divergence theorem for \(\nabla h\), again localized by a compact cutoff. Since \(h(a+r\omega)\to h(a)\) uniformly as \(r\downarrow0\), we get \(M(r)=n b_n h(a)\).
+
+For the ball mean put \(H(r)=\int_B h(a+ry)\,dy\). Differentiation under this compact integral and the divergence theorem for \(y\mapsto y h(a+ry)\) give
+
+\[
+ nH(r)+rH'(r)=M(r)=n b_n h(a).
+\]
+
+Consequently \((r^nH(r))'=n b_n h(a)r^{n-1}\). Integrate from \(\delta\) to \(r\), and let \(\delta\downarrow0\). The term \(\delta^nH(\delta)\) tends to zero because \(H\) is bounded near zero. The affine volume change of variables now proves
+
+\begin{equation*}
+\int_{B(a,r)}h(x)\,dx=|B(a,r)|h(a).
+\tag{R4}
+\end{equation*}
+
+These computations apply to complex \(h\), since the divergence theorem is complex linear. They also apply in dimension one, with the two endpoint normals \(-1,1\); no higher-dimensional polar-coordinate formula has been assumed.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/cauchy-kernels-and-boundary-limits.md:162-189}
+\unituses{\ref{ma:sphere-measure-scaling-and-ball-normalization}, \ref{ma:surface-measure-compatibility-and-indicator-gradient}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}h is C\textasciicircum{}2 harmonic on a neighborhood of a closed ball centered at a in R\textasciicircum{}n, n>=1. The smooth radial kernel kappa is supported in a smaller closed radius-r ball and has integral1. It has profile q(s)=kappa(s e\_1), smooth on[0,infinity) and zero for s>=r.\end{standing}
+\begin{lemma}[Radial kernels reproduce harmonic functions]\label{ma:radial-kernel-reproduction-of-harmonic-functions}
+Let \(\kappa\) be any smooth radial kernel supported in \(\overline{B(0,r)}\) with integral one. Write \(\kappa(z)=q(|z|)\), where \(q\) is smooth on \([0,\infty)\) and zero at and beyond \(r\). The fundamental theorem gives
+
+\[
+ q(s)=\int_s^r-q'(t)\,dt\quad(0\le s\le r).
+\]
+
+Hence \(\kappa(z)=\int_0^r-q'(t)1_{\{|z|<t\}}\,dt\), with endpoint values irrelevant to integration. On the compact ball, \(h\) is bounded and \(q'\) is bounded, so Fubini applies even if the kernel is signed. Using (R4) on each centered ball gives
+
+\begin{equation*}
+\begin{aligned}
+ &\int\kappa(z)h(a-z)\,dz\\
+ &\quad=\int_0^r-q'(t)\,|B(0,t)|h(a)\,dt\\
+ &\quad=h(a)\int\kappa(z)\,dz=h(a).
+ \end{aligned}
+\tag{R5}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Let \(\kappa\) be any smooth radial kernel supported in \(\overline{B(0,r)}\) with integral one. Write \(\kappa(z)=q(|z|)\), where \(q\) is smooth on \([0,\infty)\) and zero at and beyond \(r\). The fundamental theorem gives
+
+\[
+ q(s)=\int_s^r-q'(t)\,dt\quad(0\le s\le r).
+\]
+
+Hence \(\kappa(z)=\int_0^r-q'(t)1_{\{|z|<t\}}\,dt\), with endpoint values irrelevant to integration. On the compact ball, \(h\) is bounded and \(q'\) is bounded, so Fubini applies even if the kernel is signed. Using (R4) on each centered ball gives
+
+\begin{equation*}
+\begin{aligned}
+ &\int\kappa(z)h(a-z)\,dz\\
+ &\quad=\int_0^r-q'(t)\,|B(0,t)|h(a)\,dt\\
+ &\quad=h(a)\int\kappa(z)\,dz=h(a).
+ \end{aligned}
+\tag{R5}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/cauchy-kernels-and-boundary-limits.md:191-206}
+\unituses{\ref{ma:harmonic-spherical-and-ball-means}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+
+\section{Harmonic regularity}
+\begin{standing}X is an arbitrary open subset of R\textasciicircum{}n, n>=1. Tests are complex-valued members of D(X)=C\_c\textasciicircum{}infinity(X), and distributions are complex-linear without conjugation. For each compact K contained in X, a distribution obeys |u(phi)|<=C max\_\{|alpha|<=m\}||partial\textasciicircum{}alpha phi||\_infinity for tests supported in K. Derivatives act by (partial\_j u)(phi)=-u(partial\_j phi); (a u)(phi)=u(a phi) for smooth a. A locally integrable function acts by integration. Finite-regularity test norms use the largest supremum of derivatives through the indicated order, on a common compact support.\end{standing}
+\begin{lemma}[Harmonic distributions are smooth harmonic functions]\label{ma:harmonic-distributions-are-smooth}
+If \(u\in\mathcal D'(X)\) on an arbitrary open \(X\subset\mathbb R^n\), \(n\ge1\), and \(\Delta u=0\), then \(u\) is represented by a smooth harmonic function on \(X\).
+\end{lemma}
+\begin{proof}
+Choose a ball \(V\) and \(r>0\) such that its closed \(3r\)-neighborhood lies compactly in \(X\). For \(0<\epsilon<r\), the local kernel lemma gives a smooth harmonic \(u_\epsilon\) on a neighborhood of the closed \(r\)-neighborhood of \(V\). Fix one smooth radial unit-mass kernel \(\kappa\) supported in radius \(r\). By (R5),
+
+\begin{equation*}
+\begin{gathered}
+ u_\epsilon(x)=\int\kappa(x-z)u_\epsilon(z)\,dz,\\
+ x\in V.
+ \end{gathered}
+\tag{R6}
+\end{equation*}
+
+All input supports stay in one compact subset of \(X\). The interchange (D4), followed by an ordinary substitution, writes the right side as
+
+\[
+ u_y\bigl((\kappa*\rho_\epsilon)(x-y)\bigr).
+\]
+
+Here ordinary convolution means
+
+\[
+ \begin{aligned}
+ &(\kappa*\rho_\epsilon)(w)\\
+ &\quad=\int\kappa(w-t)\rho_\epsilon(t)\,dt.
+ \end{aligned}
+\]
+
+For every derivative order, \(\kappa*\rho_\epsilon\to\kappa\) uniformly, by the same compact-kernel test approximation proved after (D5). Applying (D1), including any additional output derivatives, shows that (R6) converges uniformly with every derivative on compact subsets of \(V\) to
+
+\[
+ h(x)=u_y(\kappa(x-y)).
+\]
+
+The local kernel lemma makes this a smooth function. At the same time \(u_\epsilon\to u\) distributionally by (D5). Pairing the locally uniform limit with compact tests identifies \(u\) with \(h\) on \(V\). Since \(\Delta u=0\), the smooth function \(\Delta h\) has zero distribution and is therefore zero pointwise by the bump argument following (D1). Such balls cover \(X\), and their smooth representatives agree on overlaps by that same argument. They define the required smooth harmonic function on all of \(X\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/cauchy-kernels-and-boundary-limits.md:210-210}
+\unituses{\ref{ma:local-smoothing-of-distributions-preserves-harmonicity}, \ref{ma:radial-kernel-reproduction-of-harmonic-functions}, \ref{ma:distribution-pairing-compact-parameter-integral}, \ref{ma:finite-test-mollifier-approximation-cauchy}, \ref{ma:regular-distributions-and-continuous-injectivity-cauchy}}
+\unitalso{constant-coefficient-equations-and-solvability/src/local-newtonian-potentials-and-subharmonic-regularity.md:394-394}\end{unitnotes}
+
+\section{Regularity exercises}
+\begin{standing}X is an arbitrary open subset of R\textasciicircum{}n, n>=1. Tests are complex-valued members of D(X)=C\_c\textasciicircum{}infinity(X), and distributions are complex-linear without conjugation. For each compact K contained in X, a distribution obeys |u(phi)|<=C max\_\{|alpha|<=m\}||partial\textasciicircum{}alpha phi||\_infinity for tests supported in K. Derivatives act by (partial\_j u)(phi)=-u(partial\_j phi); (a u)(phi)=u(a phi) for smooth a. A locally integrable function acts by integration. Finite-regularity test norms use the largest supremum of derivatives through the indicated order, on a common compact support. For planar statements identify R\textasciicircum{}2 with C, z=x+iy, dA=dx dy, partial\_bar\_z=(partial\_x+i partial\_y)/2 and partial\_z=(partial\_x-i partial\_y)/2. Positive boundary orientation has the region to its left; outer circles are counterclockwise and inner circles clockwise. Relative C\textasciicircum{}1 boundary means boundary inside the ambient open X, with its graph surface measure. Holomorphic means complex differentiable at every point.\end{standing}
+\begin{exercise}[Exercise: weak regularity, Cauchy estimates and affine distributions]\label{ma:holomorphic-regularity-and-affine-distributions-exercise}
+Explain why everywhere complex differentiability gives a smooth function, specifying the pointwise-to-weak and regularity steps. Verify the symbol and proper-support facts in (2.1), and derive \(|h^{(j)}(a)|\le j!M/R^j\). As a dimension-one check on the harmonic distribution lemma, prove that a distribution \(u\) on an open interval satisfying \(u''=0\) has the form \(u(x)=\alpha+\beta x\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution 5.} Complex differentiability makes \(h\) continuous and real differentiable, with \(h_y=ih_x\) pointwise. The boundary-flux lesson's Theorem 4.1 supplies the weak equation using coefficients \(1/2,i/2\). Proposition 2.1 then applies the harmonic distribution lemma to obtain a smooth representative; continuity identifies it with \(h\). Substituting \(D=-i\partial\) gives the symbol \((i\xi_x-\xi_y)/2\), whose squared magnitude is \((\xi_x^2+\xi_y^2)/4\). Its kernel is the indicated derivative of the diagonal distribution. Either projection over a compact set has compact inverse image in that closed diagonal support, proving properness. Formula (2.4) gives \(|c_j|\le MR^{-j}\) and \(h^{(j)}(a)=j!c_j\), which proves the bound.
+
+In dimension one, the harmonic distribution lemma makes \(u\) a smooth function on the interval. Its second derivative is zero pointwise. The mean value theorem applied to its first derivative, and then the fundamental theorem applied to the function, give \(u'\equiv\beta\) and \(u(x)=\alpha+\beta x\). Both constants may be complex. This argument uses connectedness of the interval, as required for a single pair of constants.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/cauchy-kernels-and-boundary-limits.md:527-527}
+\unituses{\ref{ma:everywhere-pointwise-first-order-equations-are-weak}, \ref{ma:distributional-cauchy-riemann-regularity}, \ref{ma:cauchy-laplacian-symbols-and-proper-diagonal-kernels}, \ref{ma:cauchy-circle-formula-series-and-estimates}, \ref{ma:harmonic-distributions-are-smooth}, \ref{ma:rolle-and-mean-value}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
+\begin{standing}X is an arbitrary open subset of R\textasciicircum{}n, n>=1. Tests are complex-valued members of D(X)=C\_c\textasciicircum{}infinity(X), and distributions are complex-linear without conjugation. For each compact K contained in X, a distribution obeys |u(phi)|<=C max\_\{|alpha|<=m\}||partial\textasciicircum{}alpha phi||\_infinity for tests supported in K. Derivatives act by (partial\_j u)(phi)=-u(partial\_j phi); (a u)(phi)=u(a phi) for smooth a. A locally integrable function acts by integration. Finite-regularity test norms use the largest supremum of derivatives through the indicated order, on a common compact support. For planar statements identify R\textasciicircum{}2 with C, z=x+iy, dA=dx dy, partial\_bar\_z=(partial\_x+i partial\_y)/2 and partial\_z=(partial\_x-i partial\_y)/2. Positive boundary orientation has the region to its left; outer circles are counterclockwise and inner circles clockwise. Relative C\textasciicircum{}1 boundary means boundary inside the ambient open X, with its graph surface measure. Holomorphic means complex differentiable at every point.\end{standing}
+\begin{exercise}[Exercise: holomorphic regularity and derivative estimates, earlier variant]\label{ma:holomorphic-regularity-exercise-an02-variant}
+Suppose \(h\) is complex differentiable everywhere on an open \(X\). State the two separate results that make \(h\) a smooth weak Cauchy--Riemann solution, and check the ellipticity and properness hypotheses. Derive the estimate \(|h^{(j)}(a)|\leq j!M/R^j\) for a closed disk in \(X\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution 5.} Complex differentiability implies continuity, real differentiability and the pointwise equation \((h_x+ih_y)/2=0\). The pointwise-to-weak theorem with constant coefficients gives that equation distributionally. Proposition 2.1 then makes its distribution smooth. Its continuous representative is \(h\) itself. Formula (2.1) gives a nonzero principal symbol with magnitude \(|\xi|/2\), and the diagonal kernel of a differential operator is proper on \(X\). Cauchy's formula and the circle coefficient calculation in (2.4) give \(|c_j|\leq M/R^j\) and \(h^{(j)}(a)=j!c_j\), which prove the estimate.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/prerequisites/src/cauchy-kernels-and-boundary-limits.md:337-337}
+\unituses{\ref{ma:everywhere-pointwise-first-order-equations-are-weak}, \ref{ma:distributional-cauchy-riemann-regularity}, \ref{ma:complex-differentiability-implies-power-series}, \ref{ma:cauchy-laplacian-symbols-and-proper-diagonal-kernels}}\end{unitnotes}

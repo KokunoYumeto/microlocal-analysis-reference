@@ -1,0 +1,157 @@
+# Work ledger — MA reference
+
+Run: MA-20261127-01. Model: GPT-6 Astra Pro. Effort setting: not disclosed by the runtime.
+Start: 2026-11-27 23:12 Europe/Berlin (22:12 UTC).
+
+## Governing evidence and completion rule
+
+The supplied prompt and archive are the entire prior state. No prior conversation was used.
+The archive was extracted once into `MA_REFERENCE/`. Source lessons remain unchanged.
+The actual skeleton has ten parts and 65 chapters; older prose in SCHEME and the old sweep report is stale.
+Public snapshot: `471edfef56441179ec875d5e49cbd0c7e1207a39`.
+
+Only decisions supported by reading the actual statements and proofs enter the reviewed tables.
+Machine inventory, queues, candidate matches and unreviewed edges are not mathematical judgments.
+All output remains proposed; no MA tags are minted.
+No complete-reference claim is permitted until every requested acceptance condition is met.
+
+## Status gates at start
+
+| Scope | State | Gate |
+|---|---|---|
+| Part 1, chapters 1.01–1.10 | In progress | Read and adjudicate every candidate statement, then discover missed results and reconcile duplicates |
+| Parts 2–10 | Not started | Part 1 editorial pass first |
+| Whole-reference proof-check pass | Not started | Editorial units and dependencies must first be assembled |
+| OA overlap | In progress where encountered in Part 1 | Exact statement match and appropriate OA home; record limits of supplied OA evidence |
+| Coverage gaps | Not certified | Absence requires full coverage review, not an empty keyword chapter |
+
+## Parallel ownership within Part 1
+
+- Root: distributions-as-kernels, inventory, integration, cross-file validation.
+- Positivity: order-positivity-and-limits and editions; then jets-supported distributions.
+- Convolution: convolution-as-addition-of-supports and editions; then tensors and parameters.
+- Homogeneous distributions: finite-parts-of-singular-powers and complex-powers-at-a-boundary.
+
+Targeted checks arising during editorial review are recorded as such. They do not stand in for the later complete proof/dependency audit.
+
+## Time gates
+
+First checkpoint due at approximately 23:57 Europe/Berlin (22:57 UTC); later checkpoints every 45 minutes.
+No checkpoint is made before the 45-minute interval. First progress-gate review due at approximately 02:12 Europe/Berlin on 2026-11-28 (01:12 UTC).
+Checkpoint names are monotone and never overwritten. Checkpoints and final output exclude source files.
+
+## Session events
+
+- 23:12: Archive unpacked once; scheme, skeleton and sweep report read.
+- Initial census: the data contain 12,227 statement records, 23,380 sweep edges, 2,428 resolver edges and 2,250 unresolved-reference records.
+- Delegation remains within Part 1. Inherited chapter positions are evidence to challenge, not placements accepted by script.
+
+### First 45-minute interval: editorial review and reductions
+
+Recorded at the first scheduled checkpoint, 2026-11-27 23:57 Europe/Berlin. Exact program invocation times and outputs are in logs/COMMANDS.jsonl; reading reports use calendar-day precision where exact times were not captured.
+
+- Reviewed the distribution/kernel foundations, order and positivity, point-supported jets, convolution and tensor products, finite parts and boundary powers, Cauchy kernels, boundary flux, regular level sets, smooth parameter flows, smooth-kernel criteria, functional foundations, Hermite prerequisites and metric prerequisites. Current aggregate counts are in COUNTS.json and REPORT.md, and the source-by-source reading coverage is in SOURCE_STATUS.tsv. Additional analytic or geometric statements encountered as Part 1 dependencies are placed in their proper later chapter; this does not mark those parts reviewed.
+- Recovered missed results as distinct units. Exact source-body comparisons established repeated metric prerequisite units, while proof differences and stronger statements were preserved. The canonical bounded-test continuity criterion is AN-01/order-positivity-and-limits#22.
+- Refuted the older convolution associativity statement when an empty support envelope hides an undefined intermediate convolution. The newer nonempty-envelope formulation supplies the repair. Refuted the older dimension-free Euclidean mollifier estimate; the newer square-root-of-dimension bound is valid, and the sharper coordinate norm coefficient is recorded.
+- Corrected multiple resolver citations that bound a printed section number to the wrong statement ordinal, including the Fourier rectangle expansion needed in the kernel proof. Explanatory citations are distinguished from proof dependencies.
+- Verified selected primary-source passages: Schwartz's 1952 smooth-kernel theorem, Peetre's corrected 1960 locality theorem, and Schur's 1911 discrete L2 estimate. Credits are restricted to what the inspected primary passages establish. Unsupported modern/general-dimensional priority claims remain open. A provisional verbal identification of Schwartz 1945 passages was challenged and retracted before any false credit entered the unit tables.
+- Functional-analytic homes are linked to OA only where the actual provider statement is verified; unresolved exact OA homes remain explicit. The Schwartz-space kernel theorem is stronger than the weak Hermite-series formulation, so the two statements were not blindly merged.
+- A workspace disk-space failure interrupted task-created intermediate writes. Downloaded source material was moved to a task-specific temporary directory, affected writes were regenerated, and all subsequent structural validations passed. Attached sources were not changed. Failed primary-source access attempts and alternatives are recorded in the agent source and issue ledgers.
+- No part or chapter is certified complete. Every reviewed row remains proposed with open acceptance gates. The prescribed full derive-before-reading proof pass has not begun; targeted checks and duplicate comparisons are labelled only by the actual check type. No gap is certified merely from an empty or unreviewed chapter.
+
+### Gates after the first interval
+
+| Scope | Current state | Strongest reduction and next gate |
+|---|---|---|
+| Part 1 editorial review | In progress; many concrete units and dependencies adjudicated | Finish the unread Part 1 lessons, then resolve cross-file and OA duplicate/dependency frontiers and original-credit questions |
+| Parts 2–10 | Main editorial passes not started | Only individually read prerequisite/overlap units are present; complete Part 1 first |
+| Whole-reference full proof pass | Not started | Assemble the editorial reference; then independently derive and compare every proof with its dependencies |
+| Coverage gaps | No absence certified | Read the chapter coverage before adding a missing standard result |
+| Input edges and unresolved references | Mixed adjudicated and pending | Complete explicit accounting queues; no unreviewed edge is silently accepted |
+
+The first checkpoint contains the entire current deliverable set and supporting programs/logs, excludes original source copies and earlier archives, and is a continuation point rather than a final return.
+
+### Checkpoint 01 and immediate integration repair
+
+- Checkpoint 01 was created at 22:57 UTC and persistently saved as MA_REFERENCE_checkpoint_01.zip, file ID libfile_3f2147e200408191a112557cf900abd4. It will never be replaced or renamed. Next scheduled checkpoint: 23:42:30 UTC (00:42:30 Europe/Berlin on 28 November).
+- The final pre-checkpoint consolidation failed on a new batch's explicit `credit: "unknown"` sentinel, because the consolidator expected a list. The checkpoint contains the last valid aggregate of 671 units and all newer batch files, including the 15-unit wavefront comparison and 24-unit tensor-bounds batch, as well as the exact failed-command log. No batch was lost. The integration code was immediately repaired after sealing to normalize this no-credit sentinel to an empty credit list with an explicit unresolved-credit status. Rebuilding from the batch files is the next action; the earlier checkpoint remains immutable.
+
+### Integration repair and continued Part 1 work — 28 November, 00:18 Europe/Berlin
+
+The consolidation has now been rebuilt successfully after credit normalization. At this review point it contains 1,019 reviewed units (766 swept records and253 recovered results),4,080 proposed edges,853 adjudicated input edges and50 resolved reference records. Structural validation has no errors or warnings. These counts do not certify any whole-proof event or finished part.
+
+The current reading ledger reports40 full-source reads and19 partial/comparison reads among834 lessons. The newly adjudicated foundations separate Euclidean Fubini from the later general sigma-finite product construction; forward receiver citations were removed from the dependency graph. The Whitney batch adds39 units, including the full support jet norm, one distribution defeating every finite jet-value bound on infinitely many compact components, and the complete-dual/Baire criterion. Three general functional-analysis components point to verified broader OA providers with their specialization scope retained. Whitney1934 printed64–71 was inspected for the original compatibility and finite-order construction, without assigning the exact modern norm constants to an unverified historical statement.
+
+Active scopes: root is reading and adjudicating cone boundary values; positivity is reviewing Lipschitz graphs, then complex-line positivity and zero hypersurfaces; convolution is finishing convex support/cancellation, then weak-gradient convolution estimates; homogeneous is finishing angular extensions, then causal complex integration and radial sources. Every newly encountered later-part foundation remains an individual prerequisite review, not a claim that its part has been completed.
+
+- During the second interval, free workspace space was approaching the known allocation limit. The already extracted73MB input tree was copied to a task-specific temporary location, all856 files were byte-hash verified, and an atomic path exchange retained the original MA_REFERENCE pathname. This is a relocation, not another extraction. Input content, the attached ZIP and every earlier checkpoint remain unchanged. The exact command and verification output are logged.
+
+### Second scheduled checkpoint interval — 2026-11-28T00:42:14+01:00
+
+The validated aggregate currently has 1,304 reviewed units, comprising 925 swept records and 379 recovered results, with 11,302 swept records still awaiting review. It contains 5,428 proposed edges, 1,224 input-edge decisions and 67 resolved reference records. The exact full accounting is in RECORD_STATUS.tsv, EDGE_ACCOUNTING.tsv and REFERENCE_STATUS.jsonl. Validation reports no structural errors.
+
+Reading coverage currently reports 51 full-source and 17 partial/comparison reads of 834 lesson files. These counts describe reading and editorial decisions, not completed parts or independent whole-proof checks.
+
+New mathematical reductions in this interval include full-source cone-boundary analysis, explicit real-cube holomorphic uniqueness for the Gaussian transform, the matrix-dependent determinant branch at invertible semidefinite boundary matrices, two differently scoped Gaussian concentration proofs, and the entire odd hyperbola collapse with its even-family logarithmic counterterm. The Gaussian transform, moment formula and smooth uniform estimate now have separate intermediate unit keys, so their compound proofs do not hide circular prerequisite assumptions. Exact symbolic algebra checked the nondiagonal Gaussian second/fourth moments and the oscillatory cross example.
+
+The real spectral prerequisite has a verified broader OA provider: NCG-FOLIATIONS/characteristic-classes-and-the-weil-homomorphism#7, full public statement and proof read with an inventory-matching hash. Its real self-adjoint component is the shared home; its machine OA.10.04 placement is proposed for correction to OA.1.03. Positivity lower bounds are separated from the spectral assertion. Other agent batches advance Lipschitz measure geometry, complex-line positivity, convex convolution support, weak-gradient embeddings and causal complex integration; their exact saved state and primary-source scope are documented in their unit, source and issue files.
+
+The odd-collapse source calls Proposition1.2 a distribution criterion, but the actual linked proposition is finite-Ck extension. Its citation label resolves to that extension theorem while the actual proof depends on the fixed-support estimate definition and topology criterion. This discrepancy is preserved rather than silently changing the cited theorem. Similar stale section ordinals in the spectral provider have been corrected to actual compactness, Gram and differentiation inputs.
+
+Remaining gates: finish the unread Part1 coverage; trace exact cross-course duplicates and OA homes; establish precise original attributions; then audit absence before writing gaps and complete chapter outlines. The prescribed full derive-before-reading proof pass remains unstarted, and no part, chapter or gap-absence review is certified complete. All rows remain proposed. The three-hour progress gate is due 2026-11-28T01:12:00Z (02:12 Europe/Berlin); it has not yet been reached.
+
+Checkpoint02 is due at23:42:30UTC (00:42:30 Europe/Berlin on28 November). The archive is created only after that scheduled time, contains all current deliverables and work documentation, and excludes sources and earlier archives. Its save result is appended separately after persistence succeeds.
+
+### Second scheduled checkpoint interval — 2026-11-28T00:43:48+01:00
+
+The validated aggregate currently has 1,358 reviewed units, comprising 965 swept records and 393 recovered results, with 11,262 swept records still awaiting review. It contains 5,670 proposed edges, 1,391 input-edge decisions and 72 resolved reference records. The exact full accounting is in RECORD_STATUS.tsv, EDGE_ACCOUNTING.tsv and REFERENCE_STATUS.jsonl. Validation reports no structural errors.
+
+Reading coverage currently reports 52 full-source and 18 partial/comparison reads of 834 lesson files. These counts describe reading and editorial decisions, not completed parts or independent whole-proof checks.
+
+New mathematical reductions in this interval include full-source cone-boundary analysis, explicit real-cube holomorphic uniqueness for the Gaussian transform, the matrix-dependent determinant branch at invertible semidefinite boundary matrices, two differently scoped Gaussian concentration proofs, and the entire odd hyperbola collapse with its even-family logarithmic counterterm. The Gaussian transform, moment formula and smooth uniform estimate now have separate intermediate unit keys, so their compound proofs do not hide circular prerequisite assumptions. Exact symbolic algebra checked the nondiagonal Gaussian second/fourth moments and the oscillatory cross example.
+
+The real spectral prerequisite has a verified broader OA provider: NCG-FOLIATIONS/characteristic-classes-and-the-weil-homomorphism#7, full public statement and proof read with an inventory-matching hash. Its real self-adjoint component is the shared home; its machine OA.10.04 placement is proposed for correction to OA.1.03. Positivity lower bounds are separated from the spectral assertion. Other agent batches advance Lipschitz measure geometry, complex-line positivity, convex convolution support, weak-gradient embeddings and causal complex integration; their exact saved state and primary-source scope are documented in their unit, source and issue files.
+
+The odd-collapse source calls Proposition1.2 a distribution criterion, but the actual linked proposition is finite-Ck extension. Its citation label resolves to that extension theorem while the actual proof depends on the fixed-support estimate definition and topology criterion. This discrepancy is preserved rather than silently changing the cited theorem. Similar stale section ordinals in the spectral provider have been corrected to actual compactness, Gram and differentiation inputs.
+
+Remaining gates: finish the unread Part1 coverage; trace exact cross-course duplicates and OA homes; establish precise original attributions; then audit absence before writing gaps and complete chapter outlines. The prescribed full derive-before-reading proof pass remains unstarted, and no part, chapter or gap-absence review is certified complete. All rows remain proposed. The three-hour progress gate is due 2026-11-28T01:12:00Z (02:12 Europe/Berlin); it has not yet been reached.
+
+Checkpoint02 is due at23:42:30UTC (00:42:30 Europe/Berlin on28 November). The archive is created only after that scheduled time, contains all current deliverables and work documentation, and excludes sources and earlier archives. Its save result is appended separately after persistence succeeds.
+
+### Checkpoint 02 persistence confirmed
+
+MA_REFERENCE_checkpoint_02.zip was created at 2026-11-27T23:43:49.369277+00:00 and persistently saved with identifier libfile_36881ad9f4dc8191a6e6164f67a7b160. Its digest is ce8db0a512dd51b91c8e9b199421058f7bf523ea95c1a29f79c1c037ee4d26d8. Returned version attributes were applied to the local file in the same tool transaction. The archive is immutable. Final consolidation of the incoming interpolation batch required correcting two missing OA namespace prefixes and attaching its external-provider checks to the actual MA interpolation proof; the final validation then passed. The scheduled packaging consequently completed shortly after the nominal interval. To avoid an early next checkpoint, checkpoint03 is not before 2026-11-28T00:28:49.369277+00:00 (2026-11-28T01:28:49.369277+01:00 locally),45minutes after this archive creation.
+
+### Third checkpoint interval — 2026-11-28T01:30:50+01:00
+
+Validated aggregate: 1,912 reviewed units (1,283 swept, 629 recovered), 10,944 original records still unreviewed; 8,083 proposed edges and 2,202 adjudicated input edges, leaving 23,606. There are 95 resolved original reference rows and 2,155 pending. The exact row states remain in RECORD_STATUS.tsv, EDGE_ACCOUNTING.tsv and REFERENCE_STATUS.jsonl. Structural validation has zero errors and 0 listed warnings. Reading reports cover 73 entire sources and 18 selected/comparison sources out of834. All units remain proposed; these are editorial/local-check states, not final proof certifications.
+
+The quadratic-cone dependency gate has been reduced by a full1013-line audit of every signature, source coefficient, vertex classification, moving-map limit and Fourier normalization. The punctured limiting calculation is separated from the homogeneous Schwartz-extension argument that rules out omitted vertex terms in a global Fourier identity. Controlled cutoffs, growth-sequence Fourier criteria, compact conic localization, analytic-coordinate pullback, and the finite analytic transpose construction now have exact proof units. The admissible growth-sequence hypotheses and full noncharacteristic regularity theorem were matched to Hörmander1971 through its published translation, including Theorem5.4 and its explicit Sato priority qualification. This is a precise source comparison, not the later required derive-before-reading proof certification.
+
+The support-uniqueness dependency gate is now narrowed to identified exact line-boundary and kernel-operation providers. The full support-normal and closed-set-motion lessons were read, including their16 solutions. Proper analytic-weighted marginals, compact Fourier injectivity and product-test detection are separated. C1 supporting differentials are handled by rescaled nearest normals rather than assumed C2 witnesses. Hamiltonian transport proves moving-base membership before using it; its uniform witness-family argument is retained for the dimension bound. The missing supporting-quadratics prerequisite was located in the cited available AN03 support-continuation source59–68 and446–450; no unavailable file was claimed read. The complete150-line inverse/implicit-map prerequisite now supplies the exact smooth calculus inputs, with C1 regularity separated from the higher-order bootstrap.
+
+Incoming agent work closes further editorial rows for complex quadratic powers, radial endpoint providers, causal sources, ordinary and analytic pullback, subharmonic potentials and convergence, and prescribed normal jets. Their primary-source records preserve scope: Riesz’s normalized continuation is not automatically a Fourier-transform formula; a contemporaneous Baouendi–Goulaouic report verifies the model’s nonanalytic solution but not the lesson’s exact Laplace integral or added uniqueness claim. The report’s1927 bibliography misprint is explicitly corrected by its original erratum. Exact external or lesson refutations and their corrected conclusions remain in CHECK_EVENTS.tsv and the local audit files; they do not mark an entire unrelated theorem refuted.
+
+Current main gate remains Part1 editorial coverage, cross-source/OA deduplication, original attribution, and exact dependency closure. The chapter outlines are provisional and no absence audit has yet established a gap. Later-part units are dependency adjuncts, not a claim to have advanced the ordered editorial pass beyond Part1. The prescribed whole-proof derive-before-reading pass remains unstarted: 0 full-standard certifications,0 completed parts,0 certified chapters. No final INCOMPLETE return is being made while work continues.
+
+Checkpoint03 must be created no earlier than2026-11-28T00:28:49.369277Z (01:28:49.369277 Europe/Berlin),45minutes after the actual creation of02. Its immutable archive will contain all deliverables and documentation, excluding source copies, paper extracts and earlier archives. The three-hour progress review remains due2026-11-28T01:12:00Z (02:12 Europe/Berlin); it has not yet been reached. No stagnation-stop review has been consumed.
+
+### Continuation restored — 2026-11-28 03:20:01 Europe/Berlin (02:20:01 UTC)
+
+Run MA-20261128-02; GPT-6 Astra Pro; effort not disclosed by runtime. The attached continuation archive was extracted once, its source members relocated into MA_REFERENCE/, and checkpoint03 restored into work/. The source snapshot is unchanged. Only the supplied files establish prior state.
+
+Baseline: 1,912 reviewed units, 1,283 reviewed original records, 629 recovered results, 8,083 reviewed edges, 2,202 adjudicated original edges and 95 resolved original reference rows. All 12,227 original records remain accounted for. No part, chapter, absence audit, or full prescribed proof check is certified complete.
+
+The continuation's first checkpoint is 04, due no earlier than 2026-11-28 03:05:01 UTC (04:05:01 Europe/Berlin), 45 minutes after actual continuation start. The first three-hour progress review is due 05:20:01 UTC (06:20:01 Europe/Berlin), then hourly. Earlier checkpoints remain immutable. Checkpoint03's creation time is recovered from its packaging metadata; an absent save receipt is not fabricated.
+
+Ownership: continuation_kernel finishes zero-covector kernel operations and holomorphic wedge/line-boundary providers; continuation_homogeneous finishes wave powers and Euler/homogeneous providers; continuation_positivity reviews products/crossings and related Part 1 lessons; root resolves support-uniqueness dependencies and historical scope, reviews residual Part 1 sources, integrates, validates, and preserves checkpoints. Sources fetched from the literature stay outside work/ and every deliverable ZIP.
+
+### Fourth checkpoint interval — 2026-11-28T04:04:42.428721+01:00
+
+The continuation aggregate has 2,617 reviewed unit records (1,659 swept and 958 recovered), 11,074 reviewed edges, 2,921 adjudicated original edges and 125 resolved original references. Remaining originals: 10,568 statements, 22,887 edges, 2,125 references. Validation reports 0 structural errors and 0 warnings. Reading states: {"not-reported-read": 709, "full-source-read": 101, "partial-or-comparison-read": 24}. These are editorial and local-check transitions, not finished units under the full acceptance standard.
+
+The original closed-set normal-invariance gate was reduced by direct Nagumo1942 and Bony1969 comparison; the exact two-sided formulation is credited to Bony’s Theorem2.1 with a documented equivalence of normal notions. The one-sided and cotangent-flow scopes remain separate. The former Hörmander FIOI access barrier was removed by a public original scan; exact cutoff and wavefront formulations now have verified pages and statement numbers. Goursat1884 was found to retain derivative continuity, narrowing the stronger triangle-credit gate to the1900 original. Other primary comparisons are scoped in each agent’s sources and open-issue files.
+
+Full new source reviews include the tempered/convolution and approximation families, both oscillatory editions, wave-power and spacelike/null families, growth-free boundary/analytic-functional providers, and crossings/jumps/degenerate equations. The oscillatory clean stationary-phase resolver error is repaired, and the second edition points to the first after comparison of every mathematical passage and changed link. The actual positive-gain hypotheses, fiber-density power and dyadic endpoint distinction are recorded explicitly. Exact event-type amendments preserve the previous labels, outcomes and authors rather than relabeling whole classes automatically.
+
+The requested whole-proof derive-before-reading phase remains unstarted. All parts, chapters and absence audits remain open; all decisions remain proposed. The current task is continuing, not an INCOMPLETE final return. The scheduled checkpoint is a full immutable continuation archive only; no earlier archive, attached source tree or fetched-paper text is included. First formal progress review remains05:20:01UTC, with no stagnation review consumed.

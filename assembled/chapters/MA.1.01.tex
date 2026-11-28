@@ -1,0 +1,1408 @@
+% MA MA.1.01: Test functions, distributions, local structure, order. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Test functions, distributions, local structure, order}
+\chaptermark{Test functions}
+\label{ma:MA.1.01}
+\begin{chapterintro}
+This chapter establishes the test-function spaces and the meaning of a distribution. Its local estimates, finite-order bounds and localization arguments supply the control needed for operations on distributions throughout Part 1.
+\end{chapterintro}
+
+\section{Test spaces and their topology}
+\begin{standing}X is an open subset of R\textasciicircum{}n, n>=1. Scalars and all distribution pairings are complex linear. D(X)=C\_c\textasciicircum{}infinity(X), D\_K consists of tests supported in compact K contained in X, and p\_\{K,m\}=max\_\{|alpha|<=m\} sup\_K |partial\textasciicircum{}alpha phi|. D(X) has the locally convex inductive-limit topology, characterized in the lesson by admissible fixed-support seminorms. Distributional derivatives act by (partial\textasciicircum{}alpha u)(phi)=(-1)\textasciicircum{}|alpha| u(partial\textasciicircum{}alpha phi). A locally finite complex Radon measure is interpreted consistently on relatively compact regions; it need not assign a finite complex value to all of X.\end{standing}
+\begin{lemma}[smooth cutoff around a compact set]\label{ma:smooth-cutoff-around-a-compact-set}
+Then \(0\le b\le1\), \(b=1\) on a neighborhood of \(K\), and \(b\) has compact support in \(U\). If \(K\) is empty, use zero.
+\end{lemma}
+\begin{proof}
+The scalar prerequisite, Section 13.10, gives a smooth function between zero and one which equals one on a specified closed ball and vanishes outside any specified larger concentric ball. If \(K\subset U\subset X\), with \(K\) compact and \(U\) open, cover \(K\) by finitely many inner balls whose larger closed balls lie in \(U\). Such balls exist by openness, and a finite subcover exists by compactness. For their cutoffs \(b_1,\ldots,b_N\), put
+
+\begin{equation*}
+b=1-\prod_{j=1}^N(1-b_j).
+\tag{M1}
+\end{equation*}
+
+Then \(0\le b\le1\), \(b=1\) on a neighborhood of \(K\), and \(b\) has compact support in \(U\). If \(K\) is empty, use zero.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/positive-measure-foundations-U008.md:16-16}
+\unituses{\ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
+\begin{standing}Real or complex locally convex/normed spaces as specified. Zorn maximality is an explicitly selected axiom. No completeness or closedness is assumed unless stated. Countable seminorm families separate points; compact supports lie inside the open Euclidean domain.\end{standing}
+\begin{unit}[Completeness of fixed-support and local smooth spaces]\label{ma:smooth-test-space-completeness}
+Let \(\Omega\subset\mathbb R^n\) be open and let \(K\subset\Omega\) be compact. Define
+\begin{equation*}
+\mathcal D_K(\Omega)
+   =\{f\in C^\infty(\Omega):\operatorname{supp}f\subset K\},
+ \qquad
+ p_N(f)=\max_{|\alpha|\leq N}\sup_{x\in\Omega}
+                                      |\partial^\alpha f(x)|,
+ \quad N=0,1,2,\ldots .
+\tag{BF3}
+\end{equation*}
+These are finite seminorms, in fact norms on this vector space, and \(p_0\) separates points. A function supported in \(K\) extends by zero to a smooth function on \(\mathbb R^n\): near every point outside \(K\) the extension is zero, and near a point of \(K\) it agrees with its smooth expression inside \(\Omega\). Its derivatives also vanish outside \(K\). No regularity of the boundary of \(K\) is required.
+
+If \(f_l\) is Cauchy for every \(p_N\), each \(\partial^\alpha f_l\) converges uniformly on \(\mathbb R^n\) to a continuous function \(g_\alpha\). Scalar completeness gives the pointwise limit; the uniform Cauchy estimate gives uniform convergence, and the usual three-term estimate proves continuity of the limit. Each \(g_\alpha\) vanishes off \(K\). On a coordinate segment the scalar fundamental theorem gives, for every \(l\),
+\begin{equation*}
+\partial^\alpha f_l(x+h e_i)-\partial^\alpha f_l(x)
+   =\int_0^h\partial^{\alpha+e_i}f_l(x+t e_i)\,dt.
+\tag{BF4}
+\end{equation*}
+Uniform convergence passes through this integral, with error at most \(|h|\sup|\partial^{\alpha+e_i}f_l-g_{\alpha+e_i}|\). Hence (BF4) holds with the corresponding \(g\)'s. Dividing by \(h\) and using continuity shows \(\partial_i g_\alpha=g_{\alpha+e_i}\). Continuous coordinate partial derivatives give a full derivative: telescope the change along the finitely many coordinate segments and bound the differences of these continuous partial derivatives. Repeating this argument shows that \(g_0\) is smooth and \(\partial^\alpha g_0=g_\alpha\) for every \(\alpha\). It is supported in \(K\), and the original uniform estimates give \(p_N(f_l-g_0)\to0\). Thus \(\mathcal D_K(\Omega)\) is Fréchet for its exact smooth topology, including \(K=\varnothing\) and compact sets with empty interior.
+
+The space \(C^\infty(\Omega)\) is also Fréchet. For nonempty \(\Omega\), choose
+\begin{equation*}
+K_j=\{x\in\Omega:|x|\leq j,
+          \operatorname{dist}(x,\mathbb R^n\setminus\Omega)\geq1/j\},
+ \qquad
+ q_j(f)=\max_{|\alpha|\leq j}\sup_{x\in K_j}
+                                           |\partial^\alpha f(x)|,
+ \quad j\geq1.
+\tag{BF5}
+\end{equation*}
+When \(\Omega=\mathbb R^n\), omit the distance condition; a supremum over an empty \(K_j\) is defined as zero. Each \(K_j\) is compact, \(K_j\subset\operatorname{int}K_{j+1}\), and the interiors cover \(\Omega\). Every compact subset of \(\Omega\) lies in some such interior: its coordinate norm has a finite maximum and its distance to the closed complement has a positive minimum. Consequently the \(q_j\)'s separate points and give exactly uniform convergence of every derivative on each compact subset. A Cauchy sequence has continuous derivative limits on each \(K_j\); the limits agree on overlaps. Apply (BF4) on sufficiently small coordinate segments in an interior \(K_j\) to prove that the common limit is smooth. The original \(q_j\)-estimates give convergence for every \(j\), proving completeness. For empty \(\Omega\), the space consists of the single zero function and is complete. Finite-component smooth sections in a fixed chart use finite products; the same proof covers their topology.
+\end{unit}
+\begin{proof}
+These are finite seminorms, in fact norms on this vector space, and \(p_0\) separates points. A function supported in \(K\) extends by zero to a smooth function on \(\mathbb R^n\): near every point outside \(K\) the extension is zero, and near a point of \(K\) it agrees with its smooth expression inside \(\Omega\). Its derivatives also vanish outside \(K\). No regularity of the boundary of \(K\) is required.
+
+If \(f_l\) is Cauchy for every \(p_N\), each \(\partial^\alpha f_l\) converges uniformly on \(\mathbb R^n\) to a continuous function \(g_\alpha\). Scalar completeness gives the pointwise limit; the uniform Cauchy estimate gives uniform convergence, and the usual three-term estimate proves continuity of the limit. Each \(g_\alpha\) vanishes off \(K\). On a coordinate segment the scalar fundamental theorem gives, for every \(l\),
+\begin{equation*}
+\partial^\alpha f_l(x+h e_i)-\partial^\alpha f_l(x)
+   =\int_0^h\partial^{\alpha+e_i}f_l(x+t e_i)\,dt.
+\tag{BF4}
+\end{equation*}
+Uniform convergence passes through this integral, with error at most \(|h|\sup|\partial^{\alpha+e_i}f_l-g_{\alpha+e_i}|\). Hence (BF4) holds with the corresponding \(g\)'s. Dividing by \(h\) and using continuity shows \(\partial_i g_\alpha=g_{\alpha+e_i}\). Continuous coordinate partial derivatives give a full derivative: telescope the change along the finitely many coordinate segments and bound the differences of these continuous partial derivatives. Repeating this argument shows that \(g_0\) is smooth and \(\partial^\alpha g_0=g_\alpha\) for every \(\alpha\). It is supported in \(K\), and the original uniform estimates give \(p_N(f_l-g_0)\to0\). Thus \(\mathcal D_K(\Omega)\) is Fréchet for its exact smooth topology, including \(K=\varnothing\) and compact sets with empty interior.
+
+The space \(C^\infty(\Omega)\) is also Fréchet. For nonempty \(\Omega\), choose
+\begin{equation*}
+K_j=\{x\in\Omega:|x|\leq j,
+          \operatorname{dist}(x,\mathbb R^n\setminus\Omega)\geq1/j\},
+ \qquad
+ q_j(f)=\max_{|\alpha|\leq j}\sup_{x\in K_j}
+                                           |\partial^\alpha f(x)|,
+ \quad j\geq1.
+\tag{BF5}
+\end{equation*}
+When \(\Omega=\mathbb R^n\), omit the distance condition; a supremum over an empty \(K_j\) is defined as zero. Each \(K_j\) is compact, \(K_j\subset\operatorname{int}K_{j+1}\), and the interiors cover \(\Omega\). Every compact subset of \(\Omega\) lies in some such interior: its coordinate norm has a finite maximum and its distance to the closed complement has a positive minimum. Consequently the \(q_j\)'s separate points and give exactly uniform convergence of every derivative on each compact subset. A Cauchy sequence has continuous derivative limits on each \(K_j\); the limits agree on overlaps. Apply (BF4) on sufficiently small coordinate segments in an interior \(K_j\) to prove that the common limit is smooth. The original \(q_j\)-estimates give convergence for every \(j\), proving completeness. For empty \(\Omega\), the space consists of the single zero function and is complete. Finite-component smooth sections in a fixed chart use finite products; the same proof covers their topology.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/functional-foundations-U008.md:80-110}
+\unituses{\ref{ma:countable-seminorm-metric}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:fundamental-theorem-integrable-derivative}}
+\unitalso{elliptic-operators-and-boundary-problems/src/banach-foundation-bridges.md:382-412}\end{unitnotes}
+\begin{standing}U and V are open Euclidean sets of positive dimensions. E(V)=C-infinity(V), with p\_(M,r)(f)=max\_(|beta|<=r) sup\_M |partial\textasciicircum{}beta f| for compact M inside V. E-prime is its continuous complex-linear dual, identified with compactly supported distributions. E-prime\_b has seminorms q\_B(u)=sup\_(f in B)|u(f)| for sets B bounded in every local smooth seminorm; B need not have common support. Weak convergence in E-prime tests every smooth function. Distribution pairing is bilinear, with partial\_t delta\_y(f)=-partial f(y). |z| is the Euclidean norm unless specified. All estimates are local on the compact sets stated; no global bound or proper support of a smooth kernel is assumed.\end{standing}
+\begin{lemma}[Bounded smooth families are totally bounded in each finite-order seminorm]\label{ma:bounded-smooth-families-finite-order-nets}
+For bounded \(B\), here is a direct proof that it is totally bounded in \(p_{M,r}\). Cover \(M\) by finitely many closed coordinate boxes whose slightly larger boxes lie in \(V\). Bounds through order \(r+1\) on this finite compact union give a common constant \(L\) such that every derivative through order \(r\) changes by at most \(L|y-z|\) within any one box, using the segment formula and the finite-coordinate norm estimate. Their values are also uniformly bounded.
+
+Given \(\varepsilon>0\), put a finite grid of mesh at most \(\varepsilon/(6(1+L))\) in each box, meaning every point is within that distance of a grid point. Such a grid is obtained by subdividing each coordinate interval sufficiently finely. Divide the bounded real and imaginary parts of all derivative values at all these finitely many grid points into finitely many bins of diameter at most \(\varepsilon/3\) in \(\mathbb C\). There are only finitely many combined bin patterns. Choose one representative from each nonempty pattern attained by a member of \(B\). If \(f\) and its representative have the same pattern, their derivative values at a grid point differ by at most \(\varepsilon/3\). At any point of a box, the two moves to that grid point add at most \(2L\varepsilon/(6(1+L))\). Thus \(p_{M,r}\) of their difference is less than \(\varepsilon\). This is a finite net with centers in \(B\), including the empty-family case. No compactness theorem for function spaces is left as a prerequisite.
+\end{lemma}
+\begin{proof}
+For bounded \(B\), here is a direct proof that it is totally bounded in \(p_{M,r}\). Cover \(M\) by finitely many closed coordinate boxes whose slightly larger boxes lie in \(V\). Bounds through order \(r+1\) on this finite compact union give a common constant \(L\) such that every derivative through order \(r\) changes by at most \(L|y-z|\) within any one box, using the segment formula and the finite-coordinate norm estimate. Their values are also uniformly bounded.
+
+Given \(\varepsilon>0\), put a finite grid of mesh at most \(\varepsilon/(6(1+L))\) in each box, meaning every point is within that distance of a grid point. Such a grid is obtained by subdividing each coordinate interval sufficiently finely. Divide the bounded real and imaginary parts of all derivative values at all these finitely many grid points into finitely many bins of diameter at most \(\varepsilon/3\) in \(\mathbb C\). There are only finitely many combined bin patterns. Choose one representative from each nonempty pattern attained by a member of \(B\). If \(f\) and its representative have the same pattern, their derivative values at a grid point differ by at most \(\varepsilon/3\). At any point of a box, the two moves to that grid point add at most \(2L\varepsilon/(6(1+L))\). Thus \(p_{M,r}\) of their difference is less than \(\varepsilon\). This is a finite net with centers in \(B\), including the empty-family case. No compactness theorem for function spaces is left as a prerequisite.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/when-a-kernel-is-smooth.md:83-85}
+\unituses{\ref{ma:integral-taylor-formulas-on-compact-neighborhoods}, \ref{ma:euclidean-bounded-subsequence}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:countable-euclidean-bases-local-finiteness}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/when-a-kernel-is-smooth.md:55-55}\end{unitnotes}
+\begin{standing}X is an open subset of R\textasciicircum{}n, n>=1. Scalars and all distribution pairings are complex linear. D(X)=C\_c\textasciicircum{}infinity(X), D\_K consists of tests supported in compact K contained in X, and p\_\{K,m\}=max\_\{|alpha|<=m\} sup\_K |partial\textasciicircum{}alpha phi|. D(X) has the locally convex inductive-limit topology, characterized in the lesson by admissible fixed-support seminorms. Distributional derivatives act by (partial\textasciicircum{}alpha u)(phi)=(-1)\textasciicircum{}|alpha| u(partial\textasciicircum{}alpha phi). A locally finite complex Radon measure is interpreted consistently on relatively compact regions; it need not assign a finite complex value to all of X.\end{standing}
+\begin{proposition}[test topology and local finite order continuity]\label{ma:test-topology-and-local-finite-order-continuity}
+Call a seminorm \(q\) on \(\mathcal D(X)\) admissible if its restriction to each \(\mathcal D_K\) is bounded by some \(C p_{K,m}\). A seminorm is nonnegative, absolutely homogeneous and subadditive. Give \(\mathcal D(X)\) the locally convex topology generated by all admissible seminorms: a zero neighborhood specifies finitely many inequalities \(q_i(\phi)<\varepsilon_i\). This is the test-function inductive-limit topology. Indeed the inclusions of the fixed-support spaces are continuous, and every locally convex topology with that property has continuous seminorms satisfying these finite-order bounds. To see the bound on a fixed-support space, continuity supplies a finite intersection of derivative-seminorm balls; since these seminorms increase with order, it contains \(p_{K,m}<\delta\). Rescaling proves a multiple of \(p_{K,m}\) bounds the given seminorm. The same argument shows that (1.2) is exactly continuity of a linear form for this topology.
+\end{proposition}
+\begin{proof}
+\textbf{The test topology and its bounded families.} Call a seminorm \(q\) on \(\mathcal D(X)\) admissible if its restriction to each \(\mathcal D_K\) is bounded by some \(C p_{K,m}\). A seminorm is nonnegative, absolutely homogeneous and subadditive. Give \(\mathcal D(X)\) the locally convex topology generated by all admissible seminorms: a zero neighborhood specifies finitely many inequalities \(q_i(\phi)<\varepsilon_i\). This is the test-function inductive-limit topology. Indeed the inclusions of the fixed-support spaces are continuous, and every locally convex topology with that property has continuous seminorms satisfying these finite-order bounds. To see the bound on a fixed-support space, continuity supplies a finite intersection of derivative-seminorm balls; since these seminorms increase with order, it contains \(p_{K,m}<\delta\). Rescaling proves a multiple of \(p_{K,m}\) bounds the given seminorm. The same argument shows that (1.2) is exactly continuity of a linear form for this topology.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/order-positivity-and-limits.md:31-31}
+\unitcredit{Laurent Schwartz, \emph{Généralisation de la notion de fonction, de dérivation, de transformation de Fourier et applications mathématiques et physiques} (1945)}\end{unitnotes}
+\begin{standing}U and V are open subsets of finite-dimensional Euclidean spaces. D(U)=C\_c\textasciicircum{}infinity(U) has the locally convex inductive-limit topology of the fixed-support Frechet spaces D\_L(U). p\_\{L,r\} is the maximum of suprema of derivatives through order r. Pairings are complex bilinear, with no conjugation on the test. Supports are relative to the indicated open set.\end{standing}
+\begin{lemma}[The locally convex inductive-limit mapping property]\label{ma:test-space-linear-mapping-property}
+Give the test space \(\mathcal D(U)=C_c^\infty(U)\) the topology generated by \textbf{all} seminorms whose restriction to every \(\mathcal D_L(U)\) is continuous. This is a locally convex topology: finite intersections of seminorm balls are convex neighborhoods, and the triangle and homogeneity inequalities prove continuity of addition and scalar multiplication. Evaluation seminorms separate points. Each inclusion \(\mathcal D_L(U)\to\mathcal D(U)\) is continuous by construction.
+
+Here is its linear mapping property. A linear map \(A:\mathcal D(U)\to E\), where the topology of \(E\) is given by seminorms \(q\), is continuous if and only if every restriction \(A|_{\mathcal D_L(U)}\) is continuous. One direction follows by composing with the inclusions. Conversely, each \(q\circ A\) is then one of the defining seminorms, so the inverse image of every finite intersection of target seminorm balls is open. An exhaustion by compact sets with nested interiors gives the same test-space topology: every compact \(L\) is contained in one member of the exhaustion, and the inclusion between the two fixed-support spaces preserves the derivative seminorms. This is the locally convex inductive-limit topology. A distribution is a continuous complex-linear functional on this space. We use the bilinear convention \(\langle u,\psi\rangle\), with no conjugation of \(\psi\).
+\end{lemma}
+\begin{proof}
+Give the test space \(\mathcal D(U)=C_c^\infty(U)\) the topology generated by \textbf{all} seminorms whose restriction to every \(\mathcal D_L(U)\) is continuous. This is a locally convex topology: finite intersections of seminorm balls are convex neighborhoods, and the triangle and homogeneity inequalities prove continuity of addition and scalar multiplication. Evaluation seminorms separate points. Each inclusion \(\mathcal D_L(U)\to\mathcal D(U)\) is continuous by construction.
+
+Here is its linear mapping property. A linear map \(A:\mathcal D(U)\to E\), where the topology of \(E\) is given by seminorms \(q\), is continuous if and only if every restriction \(A|_{\mathcal D_L(U)}\) is continuous. One direction follows by composing with the inclusions. Conversely, each \(q\circ A\) is then one of the defining seminorms, so the inverse image of every finite intersection of target seminorm balls is open. An exhaustion by compact sets with nested interiors gives the same test-space topology: every compact \(L\) is contained in one member of the exhaustion, and the inclusion between the two fixed-support spaces preserves the derivative seminorms. This is the locally convex inductive-limit topology. A distribution is a continuous complex-linear functional on this space. We use the bilinear convention \(\langle u,\psi\rangle\), with no conjugation of \(\psi\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/distributions-as-kernels.md:27-29}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/distributions-as-kernels.md:21-21}\end{unitnotes}
+\begin{standing}U and V are open subsets of finite-dimensional Euclidean spaces. D(U)=C\_c\textasciicircum{}infinity(U) has the locally convex inductive-limit topology of the fixed-support Frechet spaces D\_L(U). p\_\{L,r\} is the maximum of suprema of derivatives through order r. Pairings are complex bilinear, with no conjugation on the test. Supports are relative to the indicated open set.\end{standing}
+\begin{definition}[Weak and strong distribution dual topologies]\label{ma:weak-strong-distribution-duals}
+The weak dual topology on \(\mathcal D'(U)\) tests each fixed \(\psi\). The strong dual topology uses
+\[
+q_B(u)=\sup_{\psi\in B}|\langle u,\psi\rangle|,
+\]
+where \(B\) runs over bounded subsets of \(\mathcal D(U)\). A subset of a locally convex space is bounded when every continuous seminorm is bounded on it.
+
+These are different definitions of topology. The continuity equivalence proved below concerns this particular class of operators; it does not assert equality of the two dual topologies.
+\end{definition}
+\begin{unitnotes}\unitsource{AN-01/src/distributions-as-kernels.md:38-44}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/distributions-as-kernels.md:30-36}\end{unitnotes}
+\begin{standing}X is an open subset of R\textasciicircum{}n, n>=1. Scalars and all distribution pairings are complex linear. D(X)=C\_c\textasciicircum{}infinity(X), D\_K consists of tests supported in compact K contained in X, and p\_\{K,m\}=max\_\{|alpha|<=m\} sup\_K |partial\textasciicircum{}alpha phi|. D(X) has the locally convex inductive-limit topology, characterized in the lesson by admissible fixed-support seminorms. Distributional derivatives act by (partial\textasciicircum{}alpha u)(phi)=(-1)\textasciicircum{}|alpha| u(partial\textasciicircum{}alpha phi). A locally finite complex Radon measure is interpreted consistently on relatively compact regions; it need not assign a finite complex value to all of X.\end{standing}
+\begin{lemma}[finite smooth partition on a compact set]\label{ma:finite-smooth-partition-on-a-compact-set}
+Each \(h_j\) is smooth, nonnegative and compactly supported in \(U_j\). The telescoping identity \(\sum_jh_j=1-\prod_j(1-g_j)\) shows that this sum is at most one everywhere and equals one on a neighborhood of \(K\).
+\end{lemma}
+\begin{proof}
+We also need a partition for a finite open cover \(K\subset U_1\cup\cdots\cup U_N\). Choose the preceding finite collection of ball cutoffs, each assigned to one \(U_j\), with inner balls covering \(K\). For each \(j\), combine its assigned cutoffs by (M1), calling the result \(g_j\), and use zero if there are none. Define
+
+\begin{equation*}
+h_j=g_j\prod_{i<j}(1-g_i).
+\tag{M2}
+\end{equation*}
+
+Each \(h_j\) is smooth, nonnegative and compactly supported in \(U_j\). The telescoping identity \(\sum_jh_j=1-\prod_j(1-g_j)\) shows that this sum is at most one everywhere and equals one on a neighborhood of \(K\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/positive-measure-foundations-U008.md:25-25}
+\unituses{\ref{ma:smooth-cutoff-around-a-compact-set}}\end{unitnotes}
+\begin{standing}X is an open subset of R\textasciicircum{}n, n>=1. Scalars and all distribution pairings are complex linear. D(X)=C\_c\textasciicircum{}infinity(X), D\_K consists of tests supported in compact K contained in X, and p\_\{K,m\}=max\_\{|alpha|<=m\} sup\_K |partial\textasciicircum{}alpha phi|. D(X) has the locally convex inductive-limit topology, characterized in the lesson by admissible fixed-support seminorms. Distributional derivatives act by (partial\textasciicircum{}alpha u)(phi)=(-1)\textasciicircum{}|alpha| u(partial\textasciicircum{}alpha phi). A locally finite complex Radon measure is interpreted consistently on relatively compact regions; it need not assign a finite complex value to all of X.\end{standing}
+\begin{lemma}[smooth exhaustion of open euclidean sets]\label{ma:smooth-exhaustion-of-open-euclidean-sets}
+For later exhaustions we may take
+
+\begin{equation*}
+K_j=\{x\in X:|x|\le j,\ 
+       \operatorname{dist}(x,\mathbb R^n\setminus X)\ge1/j\}.
+\tag{M3}
+\end{equation*}
+
+When \(X=\mathbb R^n\), omit the distance condition. Distance to a nonempty closed set is continuous: the triangle inequality bounds the difference of two distances by the distance between the points. Thus \(K_j\) is compact, \(K_j\subset\operatorname{int}K_{j+1}\), and these interiors exhaust \(X\). Every compact subset of \(X\) is in one such interior, since its norm is bounded and its distance to the complement has a positive minimum. Choosing \(b_j=1\) near \(K_j\), supported in \(\operatorname{int}K_{j+1}\), the functions \(1-\prod_{i\le j}(1-b_i)\) increase to one. Applying the same construction to any open \(U\subset X\) gives compact smooth cutoffs increasing pointwise to \(1_U\), extended by zero outside \(U\).
+\end{lemma}
+\begin{proof}
+For later exhaustions we may take
+
+\begin{equation*}
+K_j=\{x\in X:|x|\le j,\ 
+       \operatorname{dist}(x,\mathbb R^n\setminus X)\ge1/j\}.
+\tag{M3}
+\end{equation*}
+
+When \(X=\mathbb R^n\), omit the distance condition. Distance to a nonempty closed set is continuous: the triangle inequality bounds the difference of two distances by the distance between the points. Thus \(K_j\) is compact, \(K_j\subset\operatorname{int}K_{j+1}\), and these interiors exhaust \(X\). Every compact subset of \(X\) is in one such interior, since its norm is bounded and its distance to the complement has a positive minimum. Choosing \(b_j=1\) near \(K_j\), supported in \(\operatorname{int}K_{j+1}\), the functions \(1-\prod_{i\le j}(1-b_i)\) increase to one. Applying the same construction to any open \(U\subset X\) gives compact smooth cutoffs increasing pointwise to \(1_U\), extended by zero outside \(U\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/positive-measure-foundations-U008.md:27-35}
+\unituses{\ref{ma:smooth-cutoff-around-a-compact-set}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}U and V are open Euclidean sets of positive dimensions. E(V)=C-infinity(V), with p\_(M,r)(f)=max\_(|beta|<=r) sup\_M |partial\textasciicircum{}beta f| for compact M inside V. E-prime is its continuous complex-linear dual, identified with compactly supported distributions. E-prime\_b has seminorms q\_B(u)=sup\_(f in B)|u(f)| for sets B bounded in every local smooth seminorm; B need not have common support. Weak convergence in E-prime tests every smooth function. Distribution pairing is bilinear, with partial\_t delta\_y(f)=-partial f(y). |z| is the Euclidean norm unless specified. All estimates are local on the compact sets stated; no global bound or proper support of a smooth kernel is assumed.\end{standing}
+\begin{definition}[Smooth spaces and the strong and weak compact-distribution duals]\label{ma:smooth-space-strong-dual-definitions}
+For an open \(V\subset\mathbb R^n\), put \(\mathcal E(V)=C^\infty(V)\), with seminorms
+\[
+p_{M,r}(f)=\max_{|\beta|\le r}\sup_{y\in M}|\partial^\beta f(y)|,
+\qquad M\Subset V.
+\]
+An exhaustion by compact sets and the increasing derivative orders make this a Fréchet space. Its continuous dual is \(\mathcal E'(V)\). We give this dual its strong topology, whose seminorms are
+\[
+q_B(u)=\sup_{f\in B}|\langle u,f\rangle|
+\]
+for bounded \(B\subset\mathcal E(V)\). Boundedness means uniform bounds for each smooth seminorm, on each compact set; it does not require a common support for the functions in \(B\).
+\end{definition}
+\begin{unitnotes}\unitsource{AN-01/src/when-a-kernel-is-smooth.md:13-22}
+\unituses{\ref{ma:smooth-test-space-completeness}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/when-a-kernel-is-smooth.md:11-20}\end{unitnotes}
+\begin{standing}Open sets are Euclidean; all scalars and pairings are complex linear, with ordinary partial derivatives and (partial\textasciicircum{}alpha u)(phi)=(-1)\textasciicircum{}|alpha|u(partial\textasciicircum{}alpha phi). D(X)=C\_c\textasciicircum{}infinity(X) has its fixed-support inductive-limit topology. Order <=k means that the same nonnegative integer k controls derivatives on every fixed compact test support; constants may vary with the compact. Compact distributions act on arbitrary smooth functions by a cutoff near their support. Strong dual seminorms are q\_B(u)=sup\_\{phi in B\}|u(phi)| for bounded test families B. In plane statements (t,z) belongs to R\textasciicircum{}d times R\textasciicircum{}n, d>=1,n>=0; multi-indices in t are normal indices. Finite normal degree, compact support, and a locally finite but globally unbounded normal degree are distinct hypotheses.\end{standing}
+\begin{lemma}[compact smooth mollification preserves support control and finite jets]\label{ma:compact-smooth-mollification-preserves-support-control-and-finite-jets}
+We first supply the approximation assertion. If \(f\in C_c^k(\mathbb R^N)\), choose a nonnegative smooth integral-one \(\rho\) supported in the unit ball and put \(f_\varepsilon=f*\rho_\varepsilon\). Such a \(\rho\) is obtained from the scalar foundation's nonzero nonnegative bump by dividing by its positive integral. The support of \(f_\varepsilon\) lies in \(\operatorname{supp}f+\overline{B(0,\varepsilon)}\). Writing the convolution as \(\int f(z)\rho_\varepsilon(x-z)\,dz\), every \(x\)-derivative exists by taking difference quotients under the integral: the segment formula bounds their remainders uniformly on the fixed compact integration region by an integrable constant times the increment. Iteration proves smoothness. The same reasoning applies to a bounded measurable function with compact support, which will be used for an indicator below.
+
+In the alternative expression \(\int f(x-\varepsilon w)\rho(w)\,dw\), derivatives through order \(k\) may instead be taken on \(f\). Uniform continuity of each compactly supported derivative gives
+\[
+\begin{gathered}
+\|\partial^\gamma f_\varepsilon-\partial^\gamma f\|_\infty\\
+\le \sup_{|h|\le\varepsilon}
+       \|\partial^\gamma f(\cdot-h)-\partial^\gamma f\|_\infty\\
+\longrightarrow0,\qquad |\gamma|\le k.
+\end{gathered}
+\]
+For a compactly supported \(C^k\) function on an open set, zero extension is \(C^k\), and sufficiently small \(\varepsilon\) keeps all supports in one compact subset of that open set. For a function specified only near a compact set, multiply it first by a smooth cutoff supported in that neighborhood. These statements also show that a function vanishing near a fixed compact set can be approximated with every approximant still vanishing on a smaller neighborhood.
+\end{lemma}
+\begin{proof}
+We first supply the approximation assertion. If \(f\in C_c^k(\mathbb R^N)\), choose a nonnegative smooth integral-one \(\rho\) supported in the unit ball and put \(f_\varepsilon=f*\rho_\varepsilon\). Such a \(\rho\) is obtained from the scalar foundation's nonzero nonnegative bump by dividing by its positive integral. The support of \(f_\varepsilon\) lies in \(\operatorname{supp}f+\overline{B(0,\varepsilon)}\). Writing the convolution as \(\int f(z)\rho_\varepsilon(x-z)\,dz\), every \(x\)-derivative exists by taking difference quotients under the integral: the segment formula bounds their remainders uniformly on the fixed compact integration region by an integrable constant times the increment. Iteration proves smoothness. The same reasoning applies to a bounded measurable function with compact support, which will be used for an indicator below.
+
+In the alternative expression \(\int f(x-\varepsilon w)\rho(w)\,dw\), derivatives through order \(k\) may instead be taken on \(f\). Uniform continuity of each compactly supported derivative gives
+\[
+\begin{gathered}
+\|\partial^\gamma f_\varepsilon-\partial^\gamma f\|_\infty\\
+\le \sup_{|h|\le\varepsilon}
+       \|\partial^\gamma f(\cdot-h)-\partial^\gamma f\|_\infty\\
+\longrightarrow0,\qquad |\gamma|\le k.
+\end{gathered}
+\]
+For a compactly supported \(C^k\) function on an open set, zero extension is \(C^k\), and sufficiently small \(\varepsilon\) keeps all supports in one compact subset of that open set. For a function specified only near a compact set, multiply it first by a smooth cutoff supported in that neighborhood. These statements also show that a function vanishing near a fixed compact set can be approximated with every approximant still vanishing on a smaller neighborhood.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/jets-supported-distributions-and-local-operators.md:20-31}
+\unituses{\ref{ma:smooth-cutoff-around-a-compact-set}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}U and V are open subsets of finite-dimensional Euclidean spaces. D(U)=C\_c\textasciicircum{}infinity(U) has the locally convex inductive-limit topology of the fixed-support Frechet spaces D\_L(U). p\_\{L,r\} is the maximum of suprema of derivatives through order r. Pairings are complex bilinear, with no conjugation on the test. Supports are relative to the indicated open set.\end{standing}
+\begin{lemma}[Completeness of fixed-support smooth test spaces]\label{ma:fixed-support-test-space-completeness}
+Let \(U\subset\mathbb R^m\) and \(V\subset\mathbb R^n\) be open. For a compact set \(L\subset U\), write
+\[
+\begin{gathered}
+\mathcal D_L(U)=
+\{\psi\in C^\infty(U):\operatorname{supp}\psi\subset L\},\\
+p_{L,r}(\psi)=\max_{|\alpha|\le r}\sup_U|\partial^\alpha\psi|.
+\end{gathered}
+\]
+These increasing seminorms give \(\mathcal D_L(U)\) its Fréchet topology. Completeness follows by taking uniform limits of every derivative and using the fundamental theorem of calculus to identify successive derivatives. The limit still vanishes outside \(L\).
+\end{lemma}
+\begin{proof}
+These increasing seminorms give \(\mathcal D_L(U)\) its Fréchet topology. Completeness follows by taking uniform limits of every derivative and using the fundamental theorem of calculus to identify successive derivatives. The limit still vanishes outside \(L\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/distributions-as-kernels.md:17-25}
+\unituses{\ref{ma:countable-seminorm-metric}, \ref{ma:smooth-test-space-completeness}, \ref{ma:fundamental-theorem-integrable-derivative}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/distributions-as-kernels.md:13-19}\end{unitnotes}
+\begin{standing}X is an open subset of R\textasciicircum{}n, n>=1. Scalars and all distribution pairings are complex linear. D(X)=C\_c\textasciicircum{}infinity(X), D\_K consists of tests supported in compact K contained in X, and p\_\{K,m\}=max\_\{|alpha|<=m\} sup\_K |partial\textasciicircum{}alpha phi|. D(X) has the locally convex inductive-limit topology, characterized in the lesson by admissible fixed-support seminorms. Distributional derivatives act by (partial\textasciicircum{}alpha u)(phi)=(-1)\textasciicircum{}|alpha| u(partial\textasciicircum{}alpha phi). A locally finite complex Radon measure is interpreted consistently on relatively compact regions; it need not assign a finite complex value to all of X.\end{standing}
+\begin{lemma}[bounded test families share compact support and derivative bounds]\label{ma:bounded-test-families-share-compact-support-and-derivative-bounds}
+A family \(\mathcal B\) is bounded in this topology exactly when \(\sup_{\phi\in\mathcal B}q(\phi)<\infty\) for every admissible \(q\). This is equivalent to the usual definition by absorption in every zero neighborhood: a common scalar multiple of a neighborhood controls its finitely many defining seminorms, in either direction. We prove the useful concrete characterization:
+
+\begin{equation*}
+\begin{gathered}
+ \mathcal B\text{ is bounded}\quad\Longleftrightarrow\quad
+ \mathcal B\subset\mathcal D_K\text{ for some compact }K,\\
+ \sup_{\phi\in\mathcal B}p_{K,m}(\phi)<\infty
+                  \quad\text{for every }m.
+ \end{gathered}
+\tag{T1}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Choose a compact exhaustion \(K_j\subset\operatorname{int}K_{j+1}\) as in (M3) of the measure prerequisite. If no one compact contains all supports, choose \(\phi_j\in\mathcal B\) and \(x_j\notin K_j\) with \(\phi_j(x_j)\ne0\). Such a nonzero point exists outside the closed \(K_j\) whenever the support is not contained in it. The points \(x_j\) escape every compact set. Put
+
+\begin{equation*}
+q(\phi)=\sup_{j\ge1}\frac{j|\phi(x_j)|}{|\phi_j(x_j)|}.
+\tag{T2}
+\end{equation*}
+
+For each compact support only finitely many terms can be nonzero, so this is a finite seminorm on every test. On \(\mathcal D_K\) it is bounded by a finite constant times \(p_{K,0}\). It is therefore admissible, but \(q(\phi_j)\ge j\), contradicting boundedness. Hence a common compact exists. The global supremum seminorm of derivatives through any fixed degree is also admissible, proving the remaining bounds in (T1). Conversely those bounds control every admissible seminorm by its fixed-support estimate, proving (T1).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/order-positivity-and-limits.md:33-43}
+\unituses{\ref{ma:smooth-exhaustion-of-open-euclidean-sets}}
+\unitalso{AN-01/src/distributions-as-kernels.md:46-46; constant-coefficient-equations-and-solvability/prerequisites/src/distributions-as-kernels.md:38-38}\end{unitnotes}
+\begin{standing}Open sets are Euclidean; all scalars and pairings are complex linear, with ordinary partial derivatives and (partial\textasciicircum{}alpha u)(phi)=(-1)\textasciicircum{}|alpha|u(partial\textasciicircum{}alpha phi). D(X)=C\_c\textasciicircum{}infinity(X) has its fixed-support inductive-limit topology. Order <=k means that the same nonnegative integer k controls derivatives on every fixed compact test support; constants may vary with the compact. Compact distributions act on arbitrary smooth functions by a cutoff near their support. Strong dual seminorms are q\_B(u)=sup\_\{phi in B\}|u(phi)| for bounded test families B. In plane statements (t,z) belongs to R\textasciicircum{}d times R\textasciicircum{}n, d>=1,n>=0; multi-indices in t are normal indices. Finite normal degree, compact support, and a locally finite but globally unbounded normal degree are distinct hypotheses. Here F is a nonempty compact Euclidean set, F\_a=\{x:dist(x,F)<a\}, and rho is a fixed nonnegative compact smooth unit-integral mollifier supported in the unit ball. The support conclusion is closure(F\_(3epsilon)), not an unqualified smaller open neighborhood. Constants C\_beta may depend on rho and beta but not epsilon.\end{standing}
+\begin{lemma}[shrinking neighborhood cutoffs with scaled derivative bounds]\label{ma:shrinking-neighborhood-cutoffs-with-scaled-derivative-bounds}
+The zero distribution is immediate. First assume \(u\ne0\) has compact support \(F\) in Euclidean space. A compact distribution on an open set can be put in this form by pairing a global test with its restriction multiplied by a fixed cutoff equal to one near \(F\). Multiplication by that cutoff preserves order and support. Functions used near \(F\) can likewise be extended after a cutoff. For \(\varepsilon>0\), write \(F_a\) for the open \(a\)-neighborhood of \(F\). Take a nonnegative smooth mollifier \(\rho\) of integral one supported in the unit ball, and put
+\[
+\chi_\varepsilon=\mathbf1_{F_{2\varepsilon}}*\rho_\varepsilon.
+\]
+For small \(\varepsilon\), this is a compact smooth function supported in a fixed neighborhood of \(F\). It equals one on \(F_\varepsilon\), is supported in \(\overline{F_{3\varepsilon}}\), and satisfies
+\begin{equation*}
+|\partial^\beta\chi_\varepsilon|\le C_\beta\varepsilon^{-|\beta|}.
+\tag{1.3}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+These estimates follow by differentiating the mollifier and taking its \(L^1\) norm; the indicator is bounded by one.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/jets-supported-distributions-and-local-operators.md:45-52}
+\unituses{\ref{ma:compact-smooth-mollification-preserves-support-control-and-finite-jets}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:euclidean-convergence-fubini-affine-change}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/jets-supported-distributions-and-local-operators.md:28-36}\end{unitnotes}
+\begin{standing}X is an open subset of R\textasciicircum{}n, n>=1. Scalars and all distribution pairings are complex linear. D(X)=C\_c\textasciicircum{}infinity(X), D\_K consists of tests supported in compact K contained in X, and p\_\{K,m\}=max\_\{|alpha|<=m\} sup\_K |partial\textasciicircum{}alpha phi|. D(X) has the locally convex inductive-limit topology, characterized in the lesson by admissible fixed-support seminorms. Distributional derivatives act by (partial\textasciicircum{}alpha u)(phi)=(-1)\textasciicircum{}|alpha| u(partial\textasciicircum{}alpha phi). A locally finite complex Radon measure is interpreted consistently on relatively compact regions; it need not assign a finite complex value to all of X.\end{standing}
+\begin{lemma}[convergent test sequences share compact support]\label{ma:convergent-test-sequences-share-compact-support}
+It follows as well that \(\phi_j\to0\) in this topology exactly when all supports lie in one compact and every derivative tends uniformly to zero. A convergent sequence is bounded, since each of its seminorm values is a bounded scalar sequence; apply (T1), then the admissible global derivative seminorms. The converse follows from the fixed-support bound for each admissible seminorm.
+\end{lemma}
+\begin{proof}
+It follows as well that \(\phi_j\to0\) in this topology exactly when all supports lie in one compact and every derivative tends uniformly to zero. A convergent sequence is bounded, since each of its seminorm values is a bounded scalar sequence; apply (T1), then the admissible global derivative seminorms. The converse follows from the fixed-support bound for each admissible seminorm.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/order-positivity-and-limits.md:54-54}
+\unitcredit{Laurent Schwartz, \emph{Généralisation de la notion de fonction, de dérivation, de transformation de Fourier et applications mathématiques et physiques} (1945)}
+\unituses{\ref{ma:bounded-test-families-share-compact-support-and-derivative-bounds}}\end{unitnotes}
+\begin{standing}X is an open subset of R\textasciicircum{}n, n>=1. Scalars and all distribution pairings are complex linear. D(X)=C\_c\textasciicircum{}infinity(X), D\_K consists of tests supported in compact K contained in X, and p\_\{K,m\}=max\_\{|alpha|<=m\} sup\_K |partial\textasciicircum{}alpha phi|. D(X) has the locally convex inductive-limit topology, characterized in the lesson by admissible fixed-support seminorms. Distributional derivatives act by (partial\textasciicircum{}alpha u)(phi)=(-1)\textasciicircum{}|alpha| u(partial\textasciicircum{}alpha phi). A locally finite complex Radon measure is interpreted consistently on relatively compact regions; it need not assign a finite complex value to all of X.\end{standing}
+\begin{proposition}[the sequential test]\label{ma:distributions-sequential-continuity}
+A linear form is a distribution if and only if it sends every sequence tending to zero in \(\mathcal D(X)\) to a scalar sequence tending to zero.
+\end{proposition}
+\begin{proof}
+The forward direction follows from (1.2) and the characterization just proved. If (1.2) fails on some fixed \(K\), for every \(j\ge1\) choose \(\phi_j\in\mathcal D_K\) with \(|u(\phi_j)|>j p_{K,j}(\phi_j)\). The value is nonzero. The tests \(\psi_j=\phi_j/u(\phi_j)\) have \(u(\psi_j)=1\) and \(p_{K,j}(\psi_j)<1/j\). Their derivatives of every fixed order tend uniformly to zero, while their values under \(u\) do not. This contradicts sequential continuity. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/order-positivity-and-limits.md:56-56}
+\unitcredit{Laurent Schwartz, \emph{Généralisation de la notion de fonction, de dérivation, de transformation de Fourier et applications mathématiques et physiques} (1945)}
+\unituses{\ref{ma:convergent-test-sequences-share-compact-support}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/order-positivity-and-limits.md:29-31}\end{unitnotes}
+
+\section{Distributions and finite-order estimates}
+\begin{standing}X is an open subset of R\textasciicircum{}n, n>=1. Scalars and all distribution pairings are complex linear. D(X)=C\_c\textasciicircum{}infinity(X), D\_K consists of tests supported in compact K contained in X, and p\_\{K,m\}=max\_\{|alpha|<=m\} sup\_K |partial\textasciicircum{}alpha phi|. D(X) has the locally convex inductive-limit topology, characterized in the lesson by admissible fixed-support seminorms. Distributional derivatives act by (partial\textasciicircum{}alpha u)(phi)=(-1)\textasciicircum{}|alpha| u(partial\textasciicircum{}alpha phi). A locally finite complex Radon measure is interpreted consistently on relatively compact regions; it need not assign a finite complex value to all of X.\end{standing}
+\begin{proposition}[finite differentiability]\label{ma:finite-order-extension-to-finitely-differentiable-tests}
+An order-at-most-\(k\) distribution extends uniquely to \(C_c^k(X)\), continuously for the \(C^k\) norm on each common compact support. If a test's support is inside the interior of \(K\), the estimate (1.2) retains its original constant \(C_K\). At the boundary of \(K\), an estimate on a larger compact neighborhood suffices.
+\end{proposition}
+\begin{proof}
+A function \(f\in C_c^k(X)\) extends by zero to a \(C^k\) function on \(\mathbb R^n\). Choose a nonnegative smooth compact bump \(\rho\) of integral one, using the proved cutoff and integration construction, and put \(\rho_\varepsilon(x)=\varepsilon^{-n}\rho(x/\varepsilon)\). Its convolution with \(f\) is smooth: differentiating the smooth kernel under its compact integral is justified by uniform convergence of its difference quotients. For \(|\alpha|\le k\), ordinary integration by parts on a box containing the support also gives
+
+\begin{equation*}
+\partial^\alpha(f*\rho_\varepsilon)(x)
+     =\int\rho(z)\,\partial^\alpha f(x-\varepsilon z)\,dz.
+\tag{1.3}
+\end{equation*}
+
+Uniform continuity of each compactly supported derivative makes this converge uniformly to \(\partial^\alpha f\). All approximants have support in one compact neighborhood \(K_1\Subset X\). Bound (1.2) makes their values under \(u\) a Cauchy family. Define the extension by its limit. Two such approximating families have a common larger compact support and their difference tends to zero in \(C^k\), so the limit is independent of the approximation. This also proves linearity and uniqueness, and passing the estimate to the limit proves continuity. When \(\operatorname{supp}f\subset\operatorname{int}K\), small convolutions remain in \(K\), retaining \(C_K\). For tests supported merely in \(K\), use one fixed larger neighborhood \(K_1\) for the whole family. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/order-positivity-and-limits.md:60-60}
+\unituses{\ref{ma:smooth-cutoff-around-a-compact-set}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:euclidean-convergence-fubini-affine-change}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/order-positivity-and-limits.md:41-43}\end{unitnotes}
+\begin{standing}X is an open subset of R\textasciicircum{}n, n>=1. Scalars and all distribution pairings are complex linear. D(X)=C\_c\textasciicircum{}infinity(X), D\_K consists of tests supported in compact K contained in X, and p\_\{K,m\}=max\_\{|alpha|<=m\} sup\_K |partial\textasciicircum{}alpha phi|. D(X) has the locally convex inductive-limit topology, characterized in the lesson by admissible fixed-support seminorms. Distributional derivatives act by (partial\textasciicircum{}alpha u)(phi)=(-1)\textasciicircum{}|alpha| u(partial\textasciicircum{}alpha phi). A locally finite complex Radon measure is interpreted consistently on relatively compact regions; it need not assign a finite complex value to all of X.\end{standing}
+\begin{theorem}[locally finite derivative weights]\label{ma:distribution-estimates-by-locally-finite-derivative-weights}
+A linear form \(u\) is a distribution if and only if there are continuous nonnegative functions \(\rho_\alpha\) on \(X\) such that only finitely many are nonzero on each compact set and
+
+\begin{equation*}
+|u(\phi)|\le\sum_\alpha
+          \|\rho_\alpha\partial^\alpha\phi\|_\infty.
+\tag{2.1}
+\end{equation*}
+
+Every test sees a finite sum. The weights can vanish for all \(|\alpha|>k\) exactly when \(u\) has order at most \(k\).
+\end{theorem}
+\begin{proof}
+First construct the partition needed for the forward direction. For the exhaustion \(K_j\) above choose \(0\le b_j\le1\), equal to one near \(K_j\) and compactly supported in \(\operatorname{int}K_{j+1}\), using (M1). Put
+
+\begin{equation*}
+\psi_j=b_j\prod_{i<j}(1-b_i),\qquad j\ge1.
+\tag{P1}
+\end{equation*}
+
+These smooth functions are nonnegative and compactly supported. Their partial sums are \(1-\prod_{j\le N}(1-b_j)\). Near any compact set some \(b_J=1\); all subsequent \(\psi_j\) vanish there and the partial sum is one. Thus \(\sum_j\psi_j=1\), and their supports form a locally finite family.
+
+Write \(L_j=\operatorname{supp}\psi_j\) and choose \(C_j\ge1,m_j\) for (1.2) on \(L_j\). For \(|\beta|\le m_j\), define
+
+\begin{equation*}
+A_{j,\beta}
+ =\sum_{\substack{|\alpha|\le m_j\\\beta\le\alpha}}
+       \binom\alpha\beta\,
+                  |\partial^{\alpha-\beta}\psi_j|,
+\tag{2.2}
+\end{equation*}
+
+and set it to zero otherwise. The relation \(\beta\le\alpha\) is coordinatewise, and \(\binom\alpha\beta\) is the product of the scalar binomial coefficients. Repeated one-coordinate product differentiation gives the multi-index product formula; induction uses the ordinary adjacent-binomial identity. Consequently
+
+\[
+ p_{L_j,m_j}(\psi_j\phi)
+       \le\sum_\beta\|A_{j,\beta}\partial^\beta\phi\|_\infty.
+\]
+
+Each \(A_{j,\beta}\) is continuous, nonnegative and supported in \(L_j\). Define
+
+\begin{equation*}
+\rho_\beta=\sum_{j\ge1}2^j C_j A_{j,\beta}.
+\tag{2.3}
+\end{equation*}
+
+Local finiteness makes these continuous. On a compact set only finitely many \(L_j\) occur, and their finitely many derivative orders leave only finitely many nonzero \(\rho_\beta\). Since \(C_jA_{j,\beta}\le2^{-j}\rho_\beta\), the finite partition of a test gives
+
+\[
+ \begin{aligned}
+ |u(\phi)|&\le\sum_j|u(\psi_j\phi)|\\
+ &\le\sum_j2^{-j}\sum_\beta
+                    \|\rho_\beta\partial^\beta\phi\|_\infty\\
+ &\le\sum_\beta\|\rho_\beta\partial^\beta\phi\|_\infty.
+ \end{aligned}
+\]
+
+If the order is at most \(k\), choose every \(m_j=k\), making all higher-degree weights zero. Conversely, on any compact \(K\), finitely many bounded weights occur in (2.1), giving (1.2); if their degrees are at most \(k\), that estimate has order \(k\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/order-positivity-and-limits.md:108-116}
+\unituses{\ref{ma:smooth-cutoff-around-a-compact-set}, \ref{ma:smooth-exhaustion-of-open-euclidean-sets}, \ref{ma:finite-coordinate-product-and-chain-rules}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/order-positivity-and-limits.md:62-73}\end{unitnotes}
+\begin{standing}X is an arbitrary open subset of R\textasciicircum{}n, n>=1. Tests are complex-valued members of D(X)=C\_c\textasciicircum{}infinity(X), and distributions are complex-linear without conjugation. For each compact K contained in X, a distribution obeys |u(phi)|<=C max\_\{|alpha|<=m\}||partial\textasciicircum{}alpha phi||\_infinity for tests supported in K. Derivatives act by (partial\_j u)(phi)=-u(partial\_j phi); (a u)(phi)=u(a phi) for smooth a. A locally integrable function acts by integration. Finite-regularity test norms use the largest supremum of derivatives through the indicated order, on a common compact support.\end{standing}
+\begin{lemma}[Regular distributions and uniqueness of continuous representatives]\label{ma:regular-distributions-and-continuous-injectivity-cauchy}
+Here a multi-index is a tuple of nonnegative integers, \(|\alpha|\) is their sum, and \(\partial^\alpha\) is the corresponding iterated partial derivative. We define \((\partial_j u)(\phi)=-u(\partial_j\phi)\) and \((a u)(\phi)=u(a\phi)\) for a smooth multiplier \(a\). The finite product rule and (D1) show that these are distributions. Locally integrable functions define distributions by integration against the test, without conjugation. Two continuous functions with the same distribution are equal: if their difference is nonzero at a point, multiplying by a constant complex phase makes its real part positive nearby, and pairing with a nonnegative bump supported there gives a contradiction.
+\end{lemma}
+\begin{proof}
+Here a multi-index is a tuple of nonnegative integers, \(|\alpha|\) is their sum, and \(\partial^\alpha\) is the corresponding iterated partial derivative. We define \((\partial_j u)(\phi)=-u(\partial_j\phi)\) and \((a u)(\phi)=u(a\phi)\) for a smooth multiplier \(a\). The finite product rule and (D1) show that these are distributions. Locally integrable functions define distributions by integration against the test, without conjugation. Two continuous functions with the same distribution are equal: if their difference is nonzero at a point, multiplying by a constant complex phase makes its real part positive nearby, and pairing with a nonnegative bump supported there gives a contradiction.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/cauchy-kernels-and-boundary-limits.md:21-21}
+\unituses{\ref{ma:cauchy-lesson-finite-order-distribution-definition}, \ref{ma:flat-function-euclidean-cutoffs}}
+\unitalso{AN-01/src/holomorphic-boundaries-in-convex-cones.md:209-209; AN-01/src/derivative-growth-and-finite-order-localization.md:255-255; constant-coefficient-equations-and-solvability/prerequisites/src/holomorphic-boundaries-in-convex-cones.md:168-168}\end{unitnotes}
+\begin{standing}All spaces are over the complex numbers and distributional pairings are complex-linear, with no conjugation. D(X)=C\_c\textasciicircum{}infinity(X), for an open Euclidean set X, has the usual locally convex inductive-limit topology; D'(X) is its continuous linear dual. A bounded test family has one common compact support and uniform bounds on every derivative. Weak convergence is convergence on each test; strong convergence is uniform convergence on every bounded test family. Multi-indices have nonnegative integer entries. E' denotes compactly supported distributions. Translation is (tau\_p u)(phi)=u(phi(.+p)), so tau\_p f(x)=f(x-p).\end{standing}
+\begin{corollary}[Locally integrable functions are determined almost everywhere by tests]\label{ma:locally-integrable-functions-are-determined-almost-everywhere-by-tests}
+If \(f,g\in L^1_{\rm loc}(X)\) have equal integrals against every test in \(C_c^\infty(X)\), then \(f=g\) almost everywhere on \(X\).
+\end{corollary}
+\begin{proof}
+Put \(w=f-g\). Choose nonnegative normalized compact smooth kernels with radii tending to zero. For \(x\) in a fixed compact \(K\Subset X\) and a sufficiently small radius, \(y\mapsto\rho_\lambda(x-y)\) is a test in \(X\). Its pairing with \(w\) is zero by hypothesis. Thus \(w*\rho_\lambda=0\) on \(K\). The local \(p=1\) conclusion of Theorem 5.4 yields \(\|w\|_{L^1(K)}=0\). Exhaust \(X\) by countably many compact subsets; the union of the corresponding null sets is null. This proves the assertion. If both functions are continuous, they agree everywhere by B0, or because a nonzero continuous difference would have nonzero magnitude on a ball of positive measure. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-as-addition-of-supports.md:508-508}
+\unituses{\ref{ma:norm-and-local-approximation-by-varying-shrinking-kernels}, \ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:countable-euclidean-bases-local-finiteness}, \ref{ma:euclidean-lebesgue-measure-construction}}
+\unitalso{AN-01/src/positive-derivatives-and-canonical-representatives.md:11-13; AN-01/src/boundary-flux-and-weak-identities.md:327-327; constant-coefficient-equations-and-solvability/prerequisites/src/boundary-flux-and-weak-identities.md:327-327; AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:255-255}\end{unitnotes}
+\begin{standing}U and V are open subsets of finite-dimensional Euclidean spaces. D(U)=C\_c\textasciicircum{}infinity(U) has the locally convex inductive-limit topology of the fixed-support Frechet spaces D\_L(U). p\_\{L,r\} is the maximum of suprema of derivatives through order r. Pairings are complex bilinear, with no conjugation on the test. Supports are relative to the indicated open set.\end{standing}
+\begin{lemma}[Distributions and compact-support finite-order estimates]\label{ma:distributions-local-finite-order-characterization}
+Thus \(u\in\mathcal D'(U)\) exactly when, for every \(L\), there are \(C_L\) and \(r_L\) such that
+\[
+|\langle u,\psi\rangle|\le C_Lp_{L,r_L}(\psi)
+\quad(\psi\in\mathcal D_L(U)).
+\]
+The order and constant may vary with \(L\).
+\end{lemma}
+\begin{proof}
+Here is its linear mapping property. A linear map \(A:\mathcal D(U)\to E\), where the topology of \(E\) is given by seminorms \(q\), is continuous if and only if every restriction \(A|_{\mathcal D_L(U)}\) is continuous. One direction follows by composing with the inclusions. Conversely, each \(q\circ A\) is then one of the defining seminorms, so the inverse image of every finite intersection of target seminorm balls is open. An exhaustion by compact sets with nested interiors gives the same test-space topology: every compact \(L\) is contained in one member of the exhaustion, and the inclusion between the two fixed-support spaces preserves the derivative seminorms. This is the locally convex inductive-limit topology. A distribution is a continuous complex-linear functional on this space. We use the bilinear convention \(\langle u,\psi\rangle\), with no conjugation of \(\psi\).
+
+Thus \(u\in\mathcal D'(U)\) exactly when, for every \(L\), there are \(C_L\) and \(r_L\) such that
+\[
+|\langle u,\psi\rangle|\le C_Lp_{L,r_L}(\psi)
+\quad(\psi\in\mathcal D_L(U)).
+\]
+The order and constant may vary with \(L\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/distributions-as-kernels.md:31-36}
+\unituses{\ref{ma:test-space-linear-mapping-property}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/distributions-as-kernels.md:23-28}\end{unitnotes}
+\begin{standing}All distributions and pairings are complex linear. Unless another dimension is specified, the domain is the whole real line. E=x partial\_x, a is any complex number, q is a positive integer, Z(a,q)=ker(E-a)\textasciicircum{}q in D-prime(R), and Z(a,0)=\{0\}. Dilation on R\textasciicircum{}n is (D\_tu)(phi)=t\textasciicircum{}(-n)u(phi(./t)) for t>0; t\textasciicircum{}a=exp(a log t) with the real logarithm. Reflection is Ru(phi)=u(phi(-.)); distributional derivatives carry the usual minus sign. U\_b=x-plus\textasciicircum{}b is a meromorphic family with no value assigned at its negative-integer poles; F\_k denotes its constant Laurent coefficient, S\_k the symmetric finite part, and B\_plus/minus the entire boundary-value families. Order at most k uses the same nonnegative integer k on every compact support, with its constant allowed to depend on that support. Exact order is the least such integer. Nonzero is required in every exact-order classification. The definition is for an already defined distribution on a Euclidean open set; it distinguishes a uniform derivative degree from the general local finite-order continuity criterion.\end{standing}
+\begin{definition}[global finite order and exact order of a distribution]\label{ma:global-finite-order-and-exact-order-of-a-distribution}
+Order at most \(k\) means that on each fixed compact test support \(K\), \(|u(\phi)|\le C_K\|\phi\|_{C^k}\). Exact order is the smallest such nonnegative integer.
+\end{definition}
+\begin{unitnotes}\unitsource{AN-01/src/euler-equations-and-singularity-order.md:208-208}\end{unitnotes}
+\begin{standing}All pairings are complex bilinear (no conjugation). S(R\textasciicircum{}n) has increasing seminorms P\_N=max\_\{|alpha|<=N\} sup <x>\textasciicircum{}N|partial\textasciicircum{}alpha phi|, with <x>=(1+|x|\textasciicircum{}2)\textasciicircum{}(1/2). Fphi(xi)=integral exp(-ix.xi)phi(x)dx and Gphi(x)=(2pi)\textasciicircum{}(-n)integral exp(ix.xi)phi(xi)dx; distribution transforms are the corresponding test transposes. S-prime is the continuous dual. Weak topology tests individual Schwartz functions and strong topology is uniform on bounded Schwartz families. n is a positive integer unless the statement explicitly discusses dimension zero; support and local order are distributional.\end{standing}
+\begin{lemma}[Compact smooth tests determine a locally integrable function almost everywhere]\label{ma:locally-integrable-functions-detected-by-smooth-tests-mollifier-proof}
+We justify the passage from distributional equality to equality of functions. If \(u\in L^1_{\mathrm{loc}}\) annihilates every compact smooth test, choose any compact smooth \(\eta\). Then \(\eta u\in L^1\). For a fixed compact smooth mollifier \(r\) of integral one, every value
+\[
+             (r_\varepsilon*(\eta u))(x)
+                  =\int u(y)\eta(y)r_\varepsilon(x-y)\,dy
+\]
+is zero, because the factor multiplying \(u\) is a compact smooth test. The complete \(L^1\) approximate-identity proof in integration §15.4 gives \(r_\varepsilon*(\eta u)\to\eta u\) in \(L^1\). Thus \(\eta u=0\) almost everywhere. Choose cutoffs equal to one on successively larger balls and take the countable union of the null exceptional sets. This proves \(u=0\) almost everywhere. Apply it to \(f-h\), which is locally integrable because \(h\) is continuous. If both representatives are continuous, a nonzero difference at any point persists on a ball of positive measure, contradicting almost-everywhere equality. \(\square\)
+\end{lemma}
+\begin{proof}
+We justify the passage from distributional equality to equality of functions. If \(u\in L^1_{\mathrm{loc}}\) annihilates every compact smooth test, choose any compact smooth \(\eta\). Then \(\eta u\in L^1\). For a fixed compact smooth mollifier \(r\) of integral one, every value
+\[
+             (r_\varepsilon*(\eta u))(x)
+                  =\int u(y)\eta(y)r_\varepsilon(x-y)\,dy
+\]
+is zero, because the factor multiplying \(u\) is a compact smooth test. The complete \(L^1\) approximate-identity proof in integration §15.4 gives \(r_\varepsilon*(\eta u)\to\eta u\) in \(L^1\). Thus \(\eta u=0\) almost everywhere. Choose cutoffs equal to one on successively larger balls and take the countable union of the null exceptional sets. This proves \(u=0\) almost everywhere. Apply it to \(f-h\), which is locally integrable because \(h\) is continuous. If both representatives are continuous, a nonzero difference at any point persists on a ball of positive measure, contradicting almost-everywhere equality. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/tempered-growth-and-spectral-cutoffs.md:267-272}
+\unituses{\ref{ma:smooth-approximate-identities-lp}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
+\begin{standing}Open sets are Euclidean; all scalars and pairings are complex linear, with ordinary partial derivatives and (partial\textasciicircum{}alpha u)(phi)=(-1)\textasciicircum{}|alpha|u(partial\textasciicircum{}alpha phi). D(X)=C\_c\textasciicircum{}infinity(X) has its fixed-support inductive-limit topology. Order <=k means that the same nonnegative integer k controls derivatives on every fixed compact test support; constants may vary with the compact. Compact distributions act on arbitrary smooth functions by a cutoff near their support. Strong dual seminorms are q\_B(u)=sup\_\{phi in B\}|u(phi)| for bounded test families B. In plane statements (t,z) belongs to R\textasciicircum{}d times R\textasciicircum{}n, d>=1,n>=0; multi-indices in t are normal indices. Finite normal degree, compact support, and a locally finite but globally unbounded normal degree are distinct hypotheses. In the noncompact-function conclusion u must be compactly supported; otherwise f is compactly supported.\end{standing}
+\begin{lemma}[finite order pairings extend to c k functions]\label{ma:finite-order-pairings-extend-to-c-k-functions}
+An order-at-most-\(k\) distribution acts on compactly supported \(C^k\) functions. To define the pairing, approximate such a function by smooth ones, with one common compact support and uniform convergence of derivatives through order \(k\). Convolution after a slightly larger cutoff supplies these approximations. The order bound makes their pairings Cauchy and makes the limit independent of the approximation. For a compact distribution the same construction acts on arbitrary \(C^k\) functions, by a cutoff near its support.
+\end{lemma}
+\begin{proof}
+An order-at-most-\(k\) distribution acts on compactly supported \(C^k\) functions. To define the pairing, approximate such a function by smooth ones, with one common compact support and uniform convergence of derivatives through order \(k\). Convolution after a slightly larger cutoff supplies these approximations. The order bound makes their pairings Cauchy and makes the limit independent of the approximation. For a compact distribution the same construction acts on arbitrary \(C^k\) functions, by a cutoff near its support.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/jets-supported-distributions-and-local-operators.md:33-33}
+\unituses{\ref{ma:compact-smooth-mollification-preserves-support-control-and-finite-jets}, \ref{ma:finite-order-extension-to-finitely-differentiable-tests}, \ref{ma:localization-gluing-and-support-relative-pairings}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/jets-supported-distributions-and-local-operators.md:18-18}\end{unitnotes}
+\begin{standing}U and V are open subsets of finite-dimensional Euclidean spaces. D(U)=C\_c\textasciicircum{}infinity(U) has the locally convex inductive-limit topology of the fixed-support Frechet spaces D\_L(U). p\_\{L,r\} is the maximum of suprema of derivatives through order r. Pairings are complex bilinear, with no conjugation on the test. Supports are relative to the indicated open set.\end{standing}
+\begin{lemma}[Locally integrable functions define distributions]\label{ma:locally-integrable-distribution}
+This is again continuous: differentiation preserves a fixed support and increases its required derivative seminorm by one. A locally integrable function defines a distribution by integration, since its pairing with a test supported in \(L\) is bounded by its \(L^1(L)\) norm times \(p_{L,0}\).
+\end{lemma}
+\begin{proof}
+This is again continuous: differentiation preserves a fixed support and increases its required derivative seminorm by one. A locally integrable function defines a distribution by integration, since its pairing with a test supported in \(L\) is bounded by its \(L^1(L)\) norm times \(p_{L,0}\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/distributions-as-kernels.md:124-124}
+\unituses{\ref{ma:distributions-local-finite-order-characterization}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+
+\section{Weak duality}
+\begin{standing}All spaces are over the complex numbers and distributional pairings are complex-linear, with no conjugation. D(X)=C\_c\textasciicircum{}infinity(X), for an open Euclidean set X, has the usual locally convex inductive-limit topology; D'(X) is its continuous linear dual. A bounded test family has one common compact support and uniform bounds on every derivative. Weak convergence is convergence on each test; strong convergence is uniform convergence on every bounded test family. Multi-indices have nonnegative integer entries. E' denotes compactly supported distributions. Translation is (tau\_p u)(phi)=u(phi(.+p)), so tau\_p f(x)=f(x-p).\end{standing}
+\begin{definition}[Basic neighborhoods in the weak distribution topology]\label{ma:basic-neighborhoods-in-the-weak-distribution-topology}
+A basic weak neighborhood of \(T\in\mathcal D'(X)\) specifies finitely many tests \(\phi_1,\ldots,\phi_m\) and positive tolerances \(\varepsilon_i\), and consists of the distributions \(S\) satisfying
+\begin{equation*}
+|(S-T)(\phi_i)|<\varepsilon_i\quad(1\le i\le m).
+\tag{W1}
+\end{equation*}
+Pairings remain complex linear. The empty list imposes no condition.
+\end{definition}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-as-addition-of-supports.md:521-526}\end{unitnotes}
+\begin{standing}All spaces are over the complex numbers and distributional pairings are complex-linear, with no conjugation. D(X)=C\_c\textasciicircum{}infinity(X), for an open Euclidean set X, has the usual locally convex inductive-limit topology; D'(X) is its continuous linear dual. A bounded test family has one common compact support and uniform bounds on every derivative. Weak convergence is convergence on each test; strong convergence is uniform convergence on every bounded test family. Multi-indices have nonnegative integer entries. E' denotes compactly supported distributions. Translation is (tau\_p u)(phi)=u(phi(.+p)), so tau\_p f(x)=f(x-p).\end{standing}
+\begin{proposition}[Continuous dual of the weak distribution topology]\label{ma:continuous-dual-of-the-weak-distribution-topology}
+A complex-linear map \(\Lambda:\mathcal D'(X)\to\mathbb C\) is continuous for the weak topology if and only if there is a unique \(\psi\in\mathcal D(X)\) such that
+\begin{equation*}
+\Lambda(T)=T(\psi)\qquad(T\in\mathcal D'(X)).
+\tag{W2}
+\end{equation*}
+\end{proposition}
+\begin{proof}
+Evaluation on a fixed test is continuous by (W1). Conversely, continuity at zero supplies a basic neighborhood on which \(|\Lambda(T)|<1\). Define the linear map
+\begin{equation*}
+E(T)=(T(\phi_1),\ldots,T(\phi_m)).
+\tag{W3}
+\end{equation*}
+If \(E(T)=0\), every scalar multiple of \(T\) is in that neighborhood. Linearity and the bound force \(\Lambda(T)=0\). Thus \(\Lambda\) induces a well-defined linear functional \(\ell\) on the subspace \(E(\mathcal D'(X))\subset\mathbb C^m\). Choose a basis of that subspace, extend it to a basis of \(\mathbb C^m\), and extend \(\ell\) by assigning zero to the additional basis vectors. This finite basis construction terminates after at most \(m\) independent choices. In coordinate form the extension is \(\ell(z)=\sum_i c_i z_i\). Hence \(\psi=\sum_i c_i\phi_i\) gives (W2). If the list is empty, the same scaling argument gives \(\Lambda=0\) and we take \(\psi=0\).
+
+For uniqueness, the point mass \(\delta_x\) is a distribution for every \(x\in X\), since \(|\delta_x(\phi)|\le\sup|\phi|\). Two representing tests therefore have equal values at every \(x\). If \(X\) is empty all the spaces are zero and the conclusion still holds. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-as-addition-of-supports.md:528-532}
+\unituses{\ref{ma:basic-neighborhoods-in-the-weak-distribution-topology}}\end{unitnotes}
+\begin{standing}All spaces are over the complex numbers and distributional pairings are complex-linear, with no conjugation. D(X)=C\_c\textasciicircum{}infinity(X), for an open Euclidean set X, has the usual locally convex inductive-limit topology; D'(X) is its continuous linear dual. A bounded test family has one common compact support and uniform bounds on every derivative. Weak convergence is convergence on each test; strong convergence is uniform convergence on every bounded test family. Multi-indices have nonnegative integer entries. E' denotes compactly supported distributions. Translation is (tau\_p u)(phi)=u(phi(.+p)), so tau\_p f(x)=f(x-p).\end{standing}
+\begin{proposition}[Exact smooth interpolation of finitely many test measurements]\label{ma:exact-smooth-interpolation-of-finitely-many-test-measurements}
+Given \(T\in\mathcal D'(X)\) and finitely many \(\phi_i\in\mathcal D(X)\), there is \(f\in\mathcal D(X)\) with
+\begin{equation*}
+\int_X f(x)\phi_i(x)\,dx=T(\phi_i)\quad\text{for every }i.
+\tag{W4}
+\end{equation*}
+The support of \(f\) can be contained in the union of the test supports. Consequently the distributions defined by compact smooth functions are weakly dense in \(\mathcal D'(X)\).
+\end{proposition}
+\begin{proof}
+Choose a basis \(\psi_1,\ldots,\psi_r\) from the finite span of the \(\phi_i\). For \(r=0\), take \(f=0\). Otherwise define
+\begin{equation*}
+G_{ij}=\int_X\psi_i\overline{\psi_j},\qquad
+ q_i=T(\psi_i),\qquad Ga=q,\qquad
+ f=\sum_{j=1}^r a_j\overline{\psi_j}.
+\tag{W5}
+\end{equation*}
+All these integrals are over one compact set. The Hermitian matrix \(G\) is positive definite: for \(c\ne0\),
+\begin{equation*}
+c^*Gc=\int_X\left|\sum_i\overline{c_i}\psi_i\right|^2>0.
+\tag{W6}
+\end{equation*}
+Independence makes the smooth function inside the modulus nonzero somewhere; continuity gives a ball where its squared modulus has a positive lower bound. That ball has positive volume. If \(Gc=0\), (W6) would force \(c=0\). Thus the columns are independent and form a basis of \(\mathbb C^r\), so \(Ga=q\) has a unique solution. This uses only finite-dimensional basis extension, not an infinite-dimensional representation theorem.
+
+Formula (W5) gives a compact smooth \(f\), supported in the union of the \(\psi_i\) supports, and \(\int f\psi_i=(Ga)_i=q_i\). Every original test is a linear combination of this basis, so (W4) follows. The basis may be selected from the original tests, giving the asserted support inclusion. Every neighborhood (W1) consequently contains a regular distribution with exactly the same listed values as \(T\). This proves weak density. Corollary 5.3 supplies the stronger sequential approximation with control of all bounded test families. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-as-addition-of-supports.md:543-548}
+\unituses{\ref{ma:basic-neighborhoods-in-the-weak-distribution-topology}, \ref{ma:localization-gluing-and-support-relative-pairings}}\end{unitnotes}
+
+\section{Localization}
+\begin{standing}The declared logical entry is ordinary set theory, natural-number arithmetic with induction, and countable choice. Real numbers are constructed as rational Cauchy sequences modulo null sequences and compared with the given complete ordered field. Euclidean dimensions may be zero; all norm comparisons state the positive-dimensional case separately. Complex numbers are real coordinate pairs, using the algebra provider for field operations. All compactness is open-cover compactness unless its equivalence with sequential compactness has been proved. Integrals in the calculus sections are proper oriented Riemann integrals; derivative statements include their specified domains and endpoint interpretations.\end{standing}
+\begin{unit}[Flat functions and compact Euclidean cutoff construction]\label{ma:flat-function-euclidean-cutoffs}
+\par\noindent\textbf{13.10. The actual smooth cutoff with all endpoint constants}\par 
+
+Keep the function from this lesson:
+
+\begin{equation*}
+\eta(s)=\begin{cases}0,&s\le0,\\ E(-1/s),&s>0.\end{cases}
+ \qquad
+ \chi(s)=\frac{\eta(3/2-s)}
+               {\eta(3/2-s)+\eta(s-1)}.
+\tag{OC38}
+\end{equation*}
+
+For \(s>0\), chain and product differentiation give
+
+\begin{equation*}
+\eta^{(r)}(s)=E(-1/s)P_r(1/s),\qquad
+ P_0(u)=1,\quad
+ P_{r+1}(u)=u^2[P_r(u)-P_r'(u)].
+\tag{OC39}
+\end{equation*}
+
+This exact recursion retains every polynomial coefficient, sign and power. If \(u>0\) and \(m\ge0\) is an integer, the positive series gives \(E(u)\ge u^{m+1}/(m+1)!\), whence
+
+\begin{equation*}
+0\le u^mE(-u)
+ \le\frac{(m+1)!}{u}\longrightarrow0
+ \quad(u\longrightarrow+\infty).
+\tag{OC40}
+\end{equation*}
+
+Every term of \(P_r(u)\), and of \(uP_r(u)\), therefore tends to zero after multiplication by \(E(-u)\). It follows first that \(\eta\) is continuous at zero. Inductively, extend the positive-side \(r\)-th derivative by zero for \(s\le0\). It is continuous at zero, and its derivative there is the limit of \(E(-1/s)P_r(1/s)/s\), which is zero by the just-proved estimate. Its derivative away from zero is precisely the next recursion. This proves \(\eta\in C^\infty(\mathbb R)\) and every derivative zero at the original endpoint.
+
+The denominator in \(\chi\) is strictly positive for every real \(s\). Otherwise both terms would vanish, requiring simultaneously \(s\ge3/2\) and \(s\le1\). The full reciprocal and product rules show that \(\chi\) is smooth, with \(0\le\chi\le1\), \(\chi=1\) for \(s\le1\), and \(\chi=0\) for \(s\ge3/2\). The function \(\chi\) itself is not asserted to have compact support on the whole real line: its negative half-line is one. On \([0,\infty)\) its support is exactly \([0,3/2]\).
+
+The actual Euclidean cutoff is \(\theta(x)=\chi(\sum_{j=1}^d x_j^2)\). The inner function is a polynomial in every original coordinate. The proved full chain rules therefore make \(\theta\) smooth; it equals one when \(\sum_jx_j^2\le1\) and vanishes when \(\sum_jx_j^2\ge3/2\). Its support is the full closed ball \(\sum_jx_j^2\le3/2\), compact by the proved original topology. Every derivative is continuous on that support and zero outside it; compact extrema give its actual finite derivative bounds. In dimension zero the entire space is a point, the value is one and its support is compact; no nonexistent coordinate derivative is assigned.
+
+For any specified original center \(x_0\) and radii \(0\le r<R\), the map
+\begin{equation*}
+x\longmapsto
+ \chi\left(1+\frac{\sum_{j=1}^d(x_j-x_{0j})^2-r^2}{2(R^2-r^2)}\right)
+\tag{OC41}
+\end{equation*}
+retains every translation, square and denominator. It equals one on the closed radius-\(r\) ball. Its nonzero set is exactly the open radius-\(R\) ball, because the full cutoff is positive precisely when its scalar input is below \(3/2\). Its support is therefore the full closed radius-\(R\) ball, including the outer sphere where the value itself is zero. In dimension zero the domain is its single point and these sets have that same one-point meaning. This is a proved coordinate construction, not a change to the original cutoff in (OC38). For an open domain and any one of its points, choose an outer ball whose closure lies inside that domain; the construction gives the required local compact cutoff.
+
+For a locally finite family of supports, every point has a neighborhood meeting only finitely many of them. All other functions and all their derivatives vanish on that neighborhood. Its full sum and every derivative are therefore the corresponding finite sums there. The same argument applies to a compact set by its finite neighborhood subcover. No interchange of an uncontrolled infinite derivative sum is asserted.
+\end{unit}
+\begin{proof}
+For \(s>0\), chain and product differentiation give
+
+\begin{equation*}
+\eta^{(r)}(s)=E(-1/s)P_r(1/s),\qquad
+ P_0(u)=1,\quad
+ P_{r+1}(u)=u^2[P_r(u)-P_r'(u)].
+\tag{OC39}
+\end{equation*}
+
+This exact recursion retains every polynomial coefficient, sign and power. If \(u>0\) and \(m\ge0\) is an integer, the positive series gives \(E(u)\ge u^{m+1}/(m+1)!\), whence
+
+\begin{equation*}
+0\le u^mE(-u)
+ \le\frac{(m+1)!}{u}\longrightarrow0
+ \quad(u\longrightarrow+\infty).
+\tag{OC40}
+\end{equation*}
+
+Every term of \(P_r(u)\), and of \(uP_r(u)\), therefore tends to zero after multiplication by \(E(-u)\). It follows first that \(\eta\) is continuous at zero. Inductively, extend the positive-side \(r\)-th derivative by zero for \(s\le0\). It is continuous at zero, and its derivative there is the limit of \(E(-1/s)P_r(1/s)/s\), which is zero by the just-proved estimate. Its derivative away from zero is precisely the next recursion. This proves \(\eta\in C^\infty(\mathbb R)\) and every derivative zero at the original endpoint.
+
+The denominator in \(\chi\) is strictly positive for every real \(s\). Otherwise both terms would vanish, requiring simultaneously \(s\ge3/2\) and \(s\le1\). The full reciprocal and product rules show that \(\chi\) is smooth, with \(0\le\chi\le1\), \(\chi=1\) for \(s\le1\), and \(\chi=0\) for \(s\ge3/2\). The function \(\chi\) itself is not asserted to have compact support on the whole real line: its negative half-line is one. On \([0,\infty)\) its support is exactly \([0,3/2]\).
+
+The actual Euclidean cutoff is \(\theta(x)=\chi(\sum_{j=1}^d x_j^2)\). The inner function is a polynomial in every original coordinate. The proved full chain rules therefore make \(\theta\) smooth; it equals one when \(\sum_jx_j^2\le1\) and vanishes when \(\sum_jx_j^2\ge3/2\). Its support is the full closed ball \(\sum_jx_j^2\le3/2\), compact by the proved original topology. Every derivative is continuous on that support and zero outside it; compact extrema give its actual finite derivative bounds. In dimension zero the entire space is a point, the value is one and its support is compact; no nonexistent coordinate derivative is assigned.
+
+For any specified original center \(x_0\) and radii \(0\le r<R\), the map
+\begin{equation*}
+x\longmapsto
+ \chi\left(1+\frac{\sum_{j=1}^d(x_j-x_{0j})^2-r^2}{2(R^2-r^2)}\right)
+\tag{OC41}
+\end{equation*}
+retains every translation, square and denominator. It equals one on the closed radius-\(r\) ball. Its nonzero set is exactly the open radius-\(R\) ball, because the full cutoff is positive precisely when its scalar input is below \(3/2\). Its support is therefore the full closed radius-\(R\) ball, including the outer sphere where the value itself is zero. In dimension zero the domain is its single point and these sets have that same one-point meaning. This is a proved coordinate construction, not a change to the original cutoff in (OC38). For an open domain and any one of its points, choose an outer ball whose closure lies inside that domain; the construction gives the required local compact cutoff.
+
+For a locally finite family of supports, every point has a neighborhood meeting only finitely many of them. All other functions and all their derivatives vanish on that neighborhood. Its full sum and every derivative are therefore the corresponding finite sums there. The same argument applies to a compact set by its finite neighborhood subcover. No interchange of an uncontrolled infinite derivative sum is asserted.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/metric-foundation-bridges.md:844-888}
+\unituses{\ref{ma:euclidean-norm-and-completeness}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:countable-euclidean-bases-local-finiteness}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:uniform-differentiation-exponential-series}, \ref{ma:real-exponential-logarithm-powers}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/prerequisites/U011-free-foundations/metric-foundation-bridges.md:836-880; constant-coefficient-equations-and-solvability/prerequisites/src/metric-foundation-bridges.md:1143-1187; matrix-extension/src/metric-foundation-bridges.md:1143-1187}\end{unitnotes}
+\begin{standing}F is a nonempty compact subset of R\textasciicircum{}n, n>=1; k is a nonnegative integer. Jets have continuous complex scalar components f\_alpha on F for |alpha|<=k. P\_a is their degree-k Taylor polynomial. Normalized remainders are (f\_alpha(a)-partial\textasciicircum{}alpha P\_b(a))/|a-b|\textasciicircum{}(k-|alpha|), with diagonal value zero; Whitney compatibility requires continuity on F times F. The full norm sums component suprema and normalized-remainder suprema. C\textasciicircum{}k norms use all derivatives through k. A compact order-at-most-k distribution acts on arbitrary C\textasciicircum{}k functions by its cutoff-independent extension. All pairings are complex bilinear. The ambient distance and gradient norm are Euclidean. Empty suprema are zero; finite sets and k=0 are included. The fixed-set constructions may use choices independent of the jet; the recursive component selection uses the axiom of choice and recursion supplied by the functional foundation.\end{standing}
+\begin{lemma}[A smooth partition at the distance scale of a compact set]\label{ma:whitney-distance-partition}
+There is a countable locally finite smooth partition \(1=\sum_Q\psi_Q\) on \(\Omega\), with \(0\le\psi_Q\le1\), and points \(a_Q\in F\), such that:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  At each point at most \(N_n\) functions have nonzero support there.
+\item
+  Each support is compact in \(\Omega\), its diameter is at most twice its distance from \(F\), and
+  \begin{equation*}
+|\partial^\beta\psi_Q(x)|\le C_{n,\beta}d(x)^{-|\beta|}.
+\tag{2.1}
+\end{equation*}
+\item
+  If \(x\in\operatorname{supp}\psi_Q\), then
+  \begin{equation*}
+|x-a_Q|\le C_n d(x).
+\tag{2.2}
+\end{equation*}
+\end{enumerate}
+
+The constants depend on dimension and derivative order, not on a smoothness assumption about \(F\).
+\end{lemma}
+\begin{proof}
+Use the usual dyadic grid of cubes, with side lengths \(2^j\), \(j\in\mathbb Z\). Select maximal cubes \(Q\) satisfying
+
+\begin{equation*}
+4\operatorname{diam}Q\le\operatorname{dist}(Q,F).
+\tag{2.3}
+\end{equation*}
+
+Distances and diameters here refer to the closed cube. Every point \(x\in\Omega\) is contained in sufficiently small admissible cubes: for a cube containing \(x\), the triangle inequality gives \(\operatorname{dist}(Q,F)\ge d(x)-\operatorname{diam}Q\), so \(5\operatorname{diam}Q\le d(x)\) suffices. The chain of parents cannot remain admissible forever: a fixed point of \(F\) bounds the distance of any parent containing \(x\) from \(F\), while its diameter tends to infinity. Hence every small admissible cube is contained in a maximal one. Maximal dyadic cubes have disjoint interiors and their closed cubes cover \(\Omega\).
+
+Let \(D_Q=\operatorname{diam}Q=\sqrt n\,\ell_Q\), where \(\ell_Q\) is the side length. Its parent has diameter \(2D_Q\) and fails (2.3). A point of the parent is at distance at most \(2D_Q\) from a point of \(Q\). Thus
+
+\begin{equation*}
+4D_Q\le\operatorname{dist}(Q,F)<10D_Q.
+\tag{2.4}
+\end{equation*}
+
+Let \(Q^*\) be the concentric cube with side length \(9\ell_Q/8\). Every point of \(Q^*\) lies at distance at most \(D_Q/16\) from \(Q\). Consequently, on \(Q^*\),
+
+\begin{equation*}
+\frac{63}{16}D_Q\le d(x)<\frac{177}{16}D_Q.
+\tag{2.5}
+\end{equation*}
+
+The upper bound uses the diameter of \(Q\) in addition to (2.4). In particular \(Q^*\) stays away from \(F\), and its diameter \(9D_Q/8\) is less than twice its distance from \(F\).
+
+If several enlarged cubes contain one point \(x\), (2.5) makes all their side lengths comparable to \(d(x)\). Their disjoint original interiors lie in a ball about \(x\) of radius at most a dimensional constant times \(d(x)\), and each has volume at least a dimensional constant times \(d(x)^n\). Comparing volumes bounds their number by an integer \(N_n\). The same estimates prove local finiteness: on a compact subset of \(\Omega\), \(d\) has a positive minimum and a finite maximum, so only finitely many dyadic scales and cube centers can occur.
+
+Choose one nonnegative smooth bump \(\eta\), equal to one on \([-1/2,1/2]^n\), supported in \((-9/16,9/16)^n\), and at most one. For the center \(c_Q\), set
+
+\[
+\eta_Q(x)=\eta((x-c_Q)/\ell_Q),\qquad
+S(x)=\sum_Q\eta_Q(x),\qquad
+\psi_Q(x)=\frac{\eta_Q(x)}{S(x)}.
+\]
+
+The original cubes cover \(\Omega\), so \(1\le S\le N_n\). Derivatives of \(\eta_Q\) have bounds \(C_\beta\ell_Q^{-|\beta|}\). At each point, the overlap and scale estimates give \(|\partial^\beta S|\le C_{n,\beta}d^{-|\beta|}\). For the reciprocal, differentiate \(S(1/S)=1\). For a nonzero multi-index \(\beta\), this gives
+\[
+\begin{gathered}
+S\,\partial^\beta(1/S)=\\
+-\sum_{0<\gamma\le\beta}\binom{\beta}{\gamma}
+       (\partial^\gamma S)\partial^{\beta-\gamma}(1/S).
+\end{gathered}
+\]
+Starting with \(|1/S|\le1\), induction on \(|\beta|\) bounds every right-hand product by a constant times \(d^{-|\beta|}\); division by \(S\ge1\) proves the same bound for the next reciprocal derivative. The product rule proves (2.1). These quotients are a nonnegative smooth partition, with supports contained in \(Q^*\), so they satisfy the stated diameter and overlap properties.
+
+For each center \(c_Q\), choose a nearest point \(a_Q\in F\), once and for all. Such a point exists by compactness. Equations (2.4)--(2.5), and the diameter of \(Q^*\), bound \(|x-a_Q|\) by a dimensional constant times \(D_Q\), hence by a constant times \(d(x)\). This proves (2.2). All choices depend on \(F\), not on the jet to be extended. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/compatible-jets-on-closed-sets.md:63-77}
+\unitcredit{Hassler Whitney, \emph{Analytic extensions of differentiable functions defined in closed sets} (1934); PartII §§8–10,pp67–69}
+\unituses{\ref{ma:compact-set-distance-lipschitz-attained}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:countable-euclidean-bases-local-finiteness}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:euclidean-lebesgue-measure-construction}, \ref{ma:zorn-choice-and-baire-recursion}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/compatible-jets-on-closed-sets.md:59-73}\end{unitnotes}
+\begin{standing}X is open in Euclidean space; the given cover is open in X. Partition functions are nonnegative smooth functions; supports and local finiteness are relative to X.\end{standing}
+\begin{lemma}[A locally finite smooth partition with compact supports]\label{ma:smooth-partition-on-euclidean-open-sets}
+Every open cover of an open subset \(X\) of Euclidean space has a countable smooth partition of unity whose supports are compact subsets of members of the cover and form a locally finite family in \(X\).
+\end{lemma}
+\begin{proof}
+Put
+
+\[
+ \begin{gathered}
+ K_m=\{x\in X:|x|\le m,\ d(x)\ge1/m\},\\
+ d(x)=\operatorname{dist}(x,\mathbb R^n\setminus X),\qquad m\ge1,
+ \end{gathered}
+\]
+
+using infinite distance when \(X=\mathbb R^n\), and set \(K_m=\varnothing\) for \(m\le0\). Each \(K_m\) is compact, \(K_m\subset\operatorname{int}K_{m+1}\), and their interiors exhaust \(X\). Distance to a nonempty closed set is continuous because the triangle inequality gives \(|d(x)-d(y)|\le|x-y|\); this also justifies closedness in this formula.
+
+The compact layer \(L_m=K_m\setminus\operatorname{int}K_{m-1}\) lies in the open set \(\operatorname{int}K_{m+1}\setminus K_{m-2}\). Around each of its points choose concentric balls \(B\subset2B\) with \(\overline{2B}\) inside that open set and inside one member of the given cover. Finitely many of the smaller balls cover \(L_m\). Take a smooth nonnegative bump equal to one on each smaller ball and supported in its corresponding larger ball; the exact radial bump construction is in the stated cutoff prerequisite.
+
+The resulting countable family of supports is locally finite. In fact a point has a neighbourhood inside some \(\operatorname{int}K_N\), and every layer with \(m\ge N+2\) has its selected supports outside \(K_{m-2}\supset K_N\); the finitely many earlier layers contribute only finitely many balls. At least one bump is positive at each point: choose the smallest \(m\) for which the point belongs to \(K_m\), and use its layer. The locally finite sum \(s\) of all bumps is therefore positive and smooth. Dividing each bump by \(s\) gives the required partition, with its original support unchanged. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/distributions-as-kernels.md:101-101}
+\unituses{\ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
+
+\section{Local structure}
+\begin{standing}X is an open subset of R\textasciicircum{}n, n>=1. Scalars and all distribution pairings are complex linear. D(X)=C\_c\textasciicircum{}infinity(X), D\_K consists of tests supported in compact K contained in X, and p\_\{K,m\}=max\_\{|alpha|<=m\} sup\_K |partial\textasciicircum{}alpha phi|. D(X) has the locally convex inductive-limit topology, characterized in the lesson by admissible fixed-support seminorms. Distributional derivatives act by (partial\textasciicircum{}alpha u)(phi)=(-1)\textasciicircum{}|alpha| u(partial\textasciicircum{}alpha phi). A locally finite complex Radon measure is interpreted consistently on relatively compact regions; it need not assign a finite complex value to all of X.\end{standing}
+\begin{theorem}[measure-derivative representation]\label{ma:distributions-as-locally-finite-derivatives-of-measures}
+Each \(u\in\mathcal D'(X)\) has a representation
+
+\begin{equation*}
+\begin{aligned}
+ u(\phi)&=\sum_\alpha\int_X\partial^\alpha\phi\,d\nu_\alpha,\\
+ u&=\sum_\alpha(-1)^{|\alpha|}\partial^\alpha\nu_\alpha.
+ \end{aligned}
+\tag{3.2}
+\end{equation*}
+
+Each \(\nu_\alpha\) is a locally finite complex Radon measure, and each compact subset of \(X\) has a neighborhood meeting only finitely many of their supports. If \(u\) has order at most \(k\), the measures can be zero for \(|\alpha|>k\). Conversely any such finite-degree representation has order at most \(k\). The representing family need not be unique.
+\end{theorem}
+\begin{proof}
+Take the weights of Theorem 2.1. Use the normed space
+
+\[
+ B=\left\{(g_\alpha):g_\alpha\in C_0(X),\
+                 \sum_\alpha\|g_\alpha\|_\infty<\infty\right\},
+ \qquad \|g\|_B=\sum_\alpha\|g_\alpha\|_\infty.
+\]
+
+The scalar triangle inequalities prove the norm properties by summing their finite partial sums and taking increasing limits. Finite-coordinate truncations are dense, since the tails of the convergent nonnegative series tend to zero. Completeness of \(B\) is not needed.
+
+Map a test to \(J\phi=(\rho_\alpha\partial^\alpha\phi)_\alpha\). Each component is continuous with compact support, and only finitely many components occur. Estimate (2.1) makes \(F(J\phi)=u(\phi)\) a well-defined linear functional of norm at most one on \(J\mathcal D(X)\): a zero value of \(J\phi\) forces \(u(\phi)=0\). Extend \(F\) to \(L\) on \(B\) by the included Hahn--Banach proof. Each coordinate restriction has norm at most one, so Lemma 3.1 represents it by a finite complex measure \(\mu_\alpha\) of variation at most one. Density of finite-coordinate truncations gives
+
+\[
+ L(g)=\sum_\alpha\int g_\alpha\,d\mu_\alpha.
+\]
+
+The series is absolutely convergent, bounded by \(\sum_\alpha\|g_\alpha\|_\infty\). Put \(\nu_\alpha=\rho_\alpha\mu_\alpha\). The continuous-weight proof (M12) makes this a locally finite complex Radon measure supported in \(\operatorname{supp}\rho_\alpha\). For compact \(K\), take a larger compact neighborhood \(K_1\Subset X\). All but finitely many weights vanish on \(K_1\), so the corresponding measure supports miss \(\operatorname{int}K_1\). This proves the neighborhood version of local finiteness. Applying the last display to \(J\phi\) proves the first equality of (3.2).
+
+The distributional derivative is defined by \((\partial^\alpha v)(\phi)=(-1)^{|\alpha|}v(\partial^\alpha\phi)\). A finite-order estimate for the right side shows this is again a distribution. This convention gives the second equality of (3.2). If the order is at most \(k\), the higher weights, and hence their measures, are zero. Conversely, a finite-degree representation satisfies on \(\mathcal D_K\)
+
+\[
+ |u(\phi)|\le
+  \left(\sum_{|\alpha|\le k}|\nu_\alpha|(K)\right)p_{K,k}(\phi).
+\]
+
+The sum is finite. Without a degree bound, the assumed locally finite family still leaves finitely many orders on each compact neighborhood, so the same argument gives a distribution. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/order-positivity-and-limits.md:220-230}
+\unituses{\ref{ma:distribution-estimates-by-locally-finite-derivative-weights}, \ref{ma:complex-measure-norm-detected-by-smooth-tests}, \texttt{OA:foundations-of-von-neumann-algebras/hahn-banach-baire-and-the-basic-theorems-on-banach-spaces\#3}, \ref{ma:nonnegative-continuous-weights-preserve-euclidean-radon-measures}, \ref{ma:support-of-continuously-weighted-complex-measures}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/order-positivity-and-limits.md:164-178}\end{unitnotes}
+\begin{standing}X is an open subset of R\textasciicircum{}n, n>=1. Scalars and all distribution pairings are complex linear. D(X)=C\_c\textasciicircum{}infinity(X), D\_K consists of tests supported in compact K contained in X, and p\_\{K,m\}=max\_\{|alpha|<=m\} sup\_K |partial\textasciicircum{}alpha phi|. D(X) has the locally convex inductive-limit topology, characterized in the lesson by admissible fixed-support seminorms. Distributional derivatives act by (partial\textasciicircum{}alpha u)(phi)=(-1)\textasciicircum{}|alpha| u(partial\textasciicircum{}alpha phi). A locally finite complex Radon measure is interpreted consistently on relatively compact regions; it need not assign a finite complex value to all of X. This particular example is on X=R (one real dimension).\end{standing}
+\begin{exercise}[Two representations of zero — intermediate]\label{ma:nonuniqueness-of-measure-derivative-representations}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  \textbf{Two representations of zero --- intermediate.} Express the derivative of \(h\in C_c^\infty(\mathbb R)\) in the first form of (3.2). Then use a nonzero \(h\) and \(h'\) to construct a nonzero measure family representing the zero distribution, and check the signs.
+\end{enumerate}
+\end{exercise}
+\begin{proof}
+\textbf{Solution 4.} Ordinary integration by parts gives \((\partial h)(\phi)=-\int h\phi'\,dx\). Thus the first form of (3.2) uses \(\nu_1=-h\,dx\), with other measures zero. The second form has \(-\partial\nu_1=\partial(h\,dx)\), preserving the sign. To represent zero, use \(\nu_0=h'\,dx\), \(\nu_1=h\,dx\), and all other measures zero. Their first-form pairing is \(\int h'\phi+\int h\phi'=0\). These compact measures form a nonzero family when \(h\ne0\), whereas the all-zero family represents the same distribution. If desired, their Radon character follows by splitting the real and imaginary continuous densities into positive and negative parts and applying (M12) to Lebesgue measure.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/order-positivity-and-limits.md:388-388}
+\unituses{\ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:nonnegative-continuous-weights-preserve-euclidean-radon-measures}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/order-positivity-and-limits.md:321-321}\end{unitnotes}
+
+\section{Bounded distribution families}
+\begin{standing}I is an open interval and K is an arbitrary compact subset of I, possibly empty or with empty interior. E\_K\textasciicircum{}k consists of complex C\textasciicircum{}k functions on R supported in K, with p\_k=max\_(0<=j<=k)||partial\textasciicircum{}j psi||\_infinity. E\_K\textasciicircum{}infinity has the increasing norms p\_r and their countable seminorm topology. Families may have any index set. Scalar pairings are complex-linear. The family(T\_a) consists of continuous linear forms on either E\_K\textasciicircum{}k or E\_K\textasciicircum{}infinity, and sup\_a|T\_a psi| is finite for every fixed psi.\end{standing}
+\begin{lemma}[Pointwise bounded test functionals have one common local derivative norm]\label{ma:pointwise-bounded-test-functionals-have-common-finite-order}
+The smooth space \(E_K^\infty\), with all \(p_r\), is complete for its seminorm metric by the full proof in that same foundation, Sections 14.1--14.2. Suppose a family \((T_a)\) of continuous linear forms on either space is pointwise bounded. The closed sets
+\(A_m=\{\psi:\sup_a|T_a\psi|\le m\}\), \(m\ge1\), cover it. Baire's complete-metric theorem, proved in Section 6 of the supplied foundation, gives an interior point and a neighborhood \(p_r(h)<\delta\) whose translate is in some \(A_m\); here \(r=k\) in the finite space. Subtract the value at the interior point to obtain \(|T_a h|\le2m\) on that neighborhood. Rescaling a nonzero test by \(\delta/(2p_r(\psi))\) gives
+
+\begin{equation*}
+|T_a\psi|\le M p_r(\psi),\qquad M=4m/\delta.
+\tag{F2}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The smooth space \(E_K^\infty\), with all \(p_r\), is complete for its seminorm metric by the full proof in that same foundation, Sections 14.1--14.2. Suppose a family \((T_a)\) of continuous linear forms on either space is pointwise bounded. The closed sets
+\(A_m=\{\psi:\sup_a|T_a\psi|\le m\}\), \(m\ge1\), cover it. Baire's complete-metric theorem, proved in Section 6 of the supplied foundation, gives an interior point and a neighborhood \(p_r(h)<\delta\) whose translate is in some \(A_m\); here \(r=k\) in the finite space. Subtract the value at the interior point to obtain \(|T_a h|\le2m\) on that neighborhood. Rescaling a nonzero test by \(\delta/(2p_r(\psi))\) gives
+
+\begin{equation*}
+|T_a\psi|\le M p_r(\psi),\qquad M=4m/\delta.
+\tag{F2}
+\end{equation*}
+
+The zero test is immediate. The family may be indexed by all positive heights; countability of its index set was never needed. Pointwise limits inherit this bound. If \(T_t\psi\to b(\psi)\) on fixed tests and \(p_r(\psi_t-\psi)\to0\), the same bound gives convergence on the moving tests by splitting off \(T_t(\psi_t-\psi)\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/gluing-holomorphic-sides.md:319-326}
+\unituses{\ref{ma:fixed-support-finite-differentiability-test-space-is-banach}, \ref{ma:countable-seminorm-metric}, \ref{ma:smooth-test-space-completeness}, \texttt{OA:foundations-of-von-neumann-algebras/hahn-banach-baire-and-the-basic-theorems-on-banach-spaces\#5}}\end{unitnotes}
+\begin{standing}I is an open interval and K is an arbitrary compact subset of I, possibly empty or with empty interior. E\_K\textasciicircum{}k consists of complex C\textasciicircum{}k functions on R supported in K, with p\_k=max\_(0<=j<=k)||partial\textasciicircum{}j psi||\_infinity. E\_K\textasciicircum{}infinity has the increasing norms p\_r and their countable seminorm topology. Families may have any index set. Scalar pairings are complex-linear. The family T\_t has one common bound |T\_t psi|<=M p\_r(psi), and converges on every fixed test to b. The moving tests and their limit are supported in the same K and converge in p\_r.\end{standing}
+\begin{lemma}[A common family bound passes limits to moving tests]\label{ma:common-family-bound-passes-limits-on-moving-tests}
+The zero test is immediate. The family may be indexed by all positive heights; countability of its index set was never needed. Pointwise limits inherit this bound. If \(T_t\psi\to b(\psi)\) on fixed tests and \(p_r(\psi_t-\psi)\to0\), the same bound gives convergence on the moving tests by splitting off \(T_t(\psi_t-\psi)\).
+\end{lemma}
+\begin{proof}
+The zero test is immediate. The family may be indexed by all positive heights; countability of its index set was never needed. Pointwise limits inherit this bound. If \(T_t\psi\to b(\psi)\) on fixed tests and \(p_r(\psi_t-\psi)\to0\), the same bound gives convergence on the moving tests by splitting off \(T_t(\psi_t-\psi)\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/gluing-holomorphic-sides.md:327-327}
+\unituses{\ref{ma:pointwise-bounded-test-functionals-have-common-finite-order}}\end{unitnotes}
+
+\section{Compact test partitions}
+\begin{standing}X is an arbitrary open subset of R\textasciicircum{}n; pairings are complex linear and derivatives use the distributional sign. Locally finite coefficient supports mean each point has a neighborhood meeting only finitely many supports. Finite order on X means one integer k works on every compact test support, with a compact-dependent constant. Compact distributions extend uniquely by zero and act on noncompact smooth functions after a cutoff equal to one near their support. \end{standing}
+\begin{unit}[Every open Euclidean set has a nonnegative locally finite compact smooth partition]\label{ma:every-open-euclidean-set-has-a-nonnegative-locally-finite-compact-smooth-partition-an01}
+Choose \(0\le\chi_j\le1\), compactly supported in \(\operatorname{int}L_{j+1}\), equal to one near \(L_j\); if \(L_j=\varnothing\), take \(\chi_j=0\). These cutoffs come from the proved finite compact-cutoff construction. Set
+\[
+ \psi_j=\chi_j\prod_{i<j}(1-\chi_i).
+\]
+The finite telescoping identity gives \(\sum_{j=1}^N\psi_j=1-\prod_{j=1}^N(1-\chi_j)\). Every point has a neighborhood on which some \(\chi_N=1\); on that neighborhood all \(\psi_j\) with \(j>N\) vanish and the sum equals one. Thus \(\sum_j\psi_j=1\), the functions are nonnegative with compact supports in \(X\), and those supports form a locally finite family. This proves the precise partition needed below, without an unproved partition theorem.
+\end{unit}
+\begin{proof}
+\textbf{B0 (a locally finite compact partition).} Choose \(0\le\chi_j\le1\), compactly supported in \(\operatorname{int}L_{j+1}\), equal to one near \(L_j\); if \(L_j=\varnothing\), take \(\chi_j=0\). These cutoffs come from the proved finite compact-cutoff construction. Set
+\[
+ \psi_j=\chi_j\prod_{i<j}(1-\chi_i).
+\]
+The finite telescoping identity gives \(\sum_{j=1}^N\psi_j=1-\prod_{j=1}^N(1-\chi_j)\). Every point has a neighborhood on which some \(\chi_N=1\); on that neighborhood all \(\psi_j\) with \(j>N\) vanish and the sum equals one. Thus \(\sum_j\psi_j=1\), the functions are nonnegative with compact supports in \(X\), and those supports form a locally finite family. This proves the precise partition needed below, without an unproved partition theorem.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/fundamental-solutions-continuation-and-approximation.md:18-22}
+\unituses{\ref{ma:every-compact-set-admits-a-finite-smooth-partition-subordinate-to-an-arbitrary-open-cover-an01}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+
+\section{Continuous distribution primitives}
+\begin{standing}X is an arbitrary open subset of R\textasciicircum{}n; pairings are complex linear and derivatives use the distributional sign. Locally finite coefficient supports mean each point has a neighborhood meeting only finitely many supports. Finite order on X means one integer k works on every compact test support, with a compact-dependent constant. Compact distributions extend uniquely by zero and act on noncompact smooth functions after a cutoff equal to one near their support. \end{standing}
+\begin{theorem}[Every distribution is a locally finite sum of derivatives of continuous coefficients]\label{ma:every-distribution-is-a-locally-finite-sum-of-derivatives-of-continuous-coefficients-an01}
+Every \(f\in\mathcal D'(X)\) has continuous functions \(f_\alpha\) on \(X\) such that
+\begin{equation*}
+f(\varphi)=\sum_\alpha\int_X
+                    f_\alpha\,\partial^\alpha\varphi\,dx,
+                    \qquad\varphi\in\mathcal D(X),
+\tag{6.2}
+\end{equation*}
+and \(\{\operatorname{supp}f_\alpha\}\) is locally finite. If \(f\) has compact support, one can use finitely many coefficients, all compactly supported in \(X\).
+\end{theorem}
+\begin{proof}
+Let \(g\) first be compactly supported with order at most \(k\) on the whole space. Choose an integer \(m>k\), and put
+\begin{equation*}
+A_m(x)=\prod_{r=1}^n\frac{(x_r)_+^m}{m!},\qquad
+ Q_m=(\partial_1\cdots\partial_n)^{m+1}.
+\tag{6.3}
+\end{equation*}
+Tensor products and (6.1) give \(Q_mA_m=\delta_0\). The function \(A_m\) is \(C^{m-1}\), in particular \(C^k\). U008, Proposition 1.2, extends an order-\(k\) distribution continuously to \(C_c^k\) tests. Thus
+\(a(x)=g_y(A_m(x-y))\), with a fixed cutoff near \(\operatorname{supp}g\), is well defined. On each compact \(x\)-set its kernel tests depend continuously on \(x\) in the \(C^k\) norm, by uniform continuity of the finitely many derivatives on a larger compact set. Hence \(a\) is continuous. U021, Theorem 2.1, identifies this function with the distributional convolution \(A_m*g\). Differentiating that proper convolution gives
+\begin{equation*}
+Q_ma=g.
+\tag{6.4}
+\end{equation*}
+
+For general \(f\), use the locally finite partition \(\{\psi_j\}\) of B0. Choose \(\chi_j\in\mathcal D(X)\) equal to one near \(\operatorname{supp}\psi_j\), and extend \(g_j=\chi_jf\) compactly to the whole space. Let \(k_j\) be an order bound, choose \(m_j>k_j\), and form \(a_j=A_{m_j}*g_j\). Write
+\(\lambda_j=(m_j+1,\ldots,m_j+1)\), \(\sigma_j=(-1)^{|\lambda_j|}\).
+Only finitely many \(\psi_j\)'s meet a given compact test. Therefore (6.4) and the product rule give
+\begin{equation*}
+\begin{aligned}
+ f(\varphi)
+ &=\sum_jg_j(\psi_j\varphi)
+ =\sum_j\sigma_j\int a_j\,
+                   \partial^{\lambda_j}(\psi_j\varphi)\,dx\\
+ &=\sum_\alpha\int f_\alpha\,\partial^\alpha\varphi\,dx,
+ \end{aligned}
+\tag{6.5}
+\end{equation*}
+where
+\begin{equation*}
+f_\alpha=\sum_{j:\alpha\le\lambda_j}
+          \sigma_j\binom{\lambda_j}{\alpha}
+                a_j\,\partial^{\lambda_j-\alpha}\psi_j.
+\tag{6.6}
+\end{equation*}
+Each summand is continuous and supported in \(\operatorname{supp}\psi_j\). Near each point only finitely many of those supports occur, and each of their finitely many \(\lambda_j\)'s allows only finitely many \(\alpha\). Thus (6.6) defines continuous functions and a locally finite family of their supports. It also justifies every interchange in (6.5). In distribution notation (6.2) means \(\sum_\alpha(-1)^{|\alpha|}\partial^\alpha f_\alpha\), with precisely these signs.
+
+If \(f\) is compact, choose a single compact cutoff \(\psi=1\) near its support, extend \(f\) by zero, and use one \(m>k\) and \(a=A_m*f\). The identity \(f(\varphi)=f(\psi\varphi)\) and the same finite product expansion give only finitely many coefficients, all supported in \(\operatorname{supp}\psi\Subset X\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/fundamental-solutions-continuation-and-approximation.md:258-264}
+\unitcredit{Laurent Schwartz, \emph{Generalisation de la notion de fonction, de derivation, de transformation de Fourier et applications mathematiques et physiques} (1945)}
+\unituses{\ref{ma:every-open-euclidean-set-has-a-nonnegative-locally-finite-compact-smooth-partition-an01}, \ref{ma:repeated-derivatives-of-a-positive-part-monomial-give-a-point-mass-an01}, \ref{ma:finite-order-extension-to-finitely-differentiable-tests}, \ref{ma:convolution-on-properly-summing-supports}, \ref{ma:convolution-with-a-regular-factor}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}, \ref{ma:existence-iterated-evaluation-and-support-of-tensor-distributions}, \ref{ma:derivatives-separated-multipliers-and-associativity-of-tensors}, \ref{ma:support-relative-pairings-extend-uniquely-to-smooth-and-finite-regularity-tests-an01}, \ref{ma:local-differentiation-and-multiplication-preserve-support-and-obey-the-full-product-rule-an01}, \ref{ma:every-compact-set-admits-a-finite-smooth-partition-subordinate-to-an-arbitrary-open-cover-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}X is an arbitrary open subset of R\textasciicircum{}n; pairings are complex linear and derivatives use the distributional sign. Locally finite coefficient supports mean each point has a neighborhood meeting only finitely many supports. Finite order on X means one integer k works on every compact test support, with a compact-dependent constant. Compact distributions extend uniquely by zero and act on noncompact smooth functions after a cutoff equal to one near their support. \end{standing}
+\begin{proposition}[Finite global order is equivalent to finitely many coefficients of any prescribed finite regularity]\label{ma:finite-global-order-is-equivalent-to-finitely-many-coefficients-of-any-prescribed-finite-regularity-an01}
+Fix an integer \(r\ge0\). Every distribution on \(X\) has a representation (6.2) with \(f_\alpha\in C^r(X)\) and a locally finite family of supports. Such a representation can use only finitely many multi-indices if and only if the distribution has finite order on \(X\).
+
+More precisely, if \(f\) has order at most \(k\), the coefficients can be chosen with
+\begin{equation*}
+f(\varphi)=
+ \sum_{0\le\alpha_i\le k+r+2}
+       \int_X f_\alpha\,\partial^\alpha\varphi\,dx,
+ \qquad f_\alpha\in C^r(X).
+\tag{P2}
+\end{equation*}
+Thus at most \((k+r+3)^n\) coefficients suffice in this construction. No optimality of this multidimensional count is asserted. If \(f\) has compact support, all coefficients may in addition have compact support in any prescribed open neighborhood of that support inside \(X\).
+\end{proposition}
+\begin{proof}
+Use B0's locally finite partition \(\psi_j\) and the compact cutoffs \(\chi_j=1\) near \(\operatorname{supp}\psi_j\). Each compact distribution \(g_j=\chi_jf\), extended by zero, has some finite order \(k_j\) on the whole space. If (P1) holds, all these orders can be chosen equal to \(k\). Indeed the product rule on the fixed compact support of \(\chi_j\) gives
+\begin{equation*}
+|g_j(\theta)|=|f(\chi_j\theta)|
+       \le C_j\max_{|\beta|\le k}\sup_{\mathbb R^n}
+                                  |\partial^\beta\theta|.
+\tag{P3}
+\end{equation*}
+Every derivative of \(\chi_j\theta\) uses at most \(k\) derivatives of \(\theta\). Only the constant changes with \(j\).
+
+Choose \(m_j=k_j+r+1\), and use the kernels and differential operators of (6.3). Then
+\begin{equation*}
+a_j=A_{m_j}*g_j\in C^r(\mathbb R^n),\qquad
+ Q_{m_j}a_j=g_j,\qquad
+ \lambda_j=(k_j+r+2,\ldots,k_j+r+2).
+\tag{P4}
+\end{equation*}
+For the regularity, \(x_+^{m_j}\) is \(C^{m_j-1}\): its derivatives through order \(m_j-1\) have matching zero limits at the origin. The product \(A_{m_j}\) is consequently \(C^{k_j+r}\). The finite-regularity part of U021, Theorem 2.1, applies to this kernel and the compact order-\(k_j\) factor. Its proof differentiates the kernel pairing in the \(C^{k_j}\) test norm and identifies it with distributional convolution. Differentiating that convolution and using \(Q_{m_j}A_{m_j}=\delta_0\) proves the second identity in (P4).
+
+Now take exactly the product expansion (6.5)--(6.6), with these \(a_j,\lambda_j\). Each coefficient is a sum of \(C^r\) functions supported in the locally finite family \(\operatorname{supp}\psi_j\). On a neighborhood of every point only finitely many terms occur, so differentiation through order \(r\) is termwise and the coefficient is \(C^r\). On that same neighborhood only finitely many \(\lambda_j\)'s occur; hence only finitely many coefficient supports can meet a smaller neighborhood. This proves the locally finite assertion with the exact integration-by-parts signs of (6.6).
+
+If \(k_j=k\) for all \(j\), then \(\lambda_j=(k+r+2,\ldots,k+r+2)\) is fixed. There are just the multi-indices in (P2), regardless of the number of partition pieces. The coefficient sums remain locally finite, although their supports need not be compact. This proves (P2). For compact \(f\), choose a single \(\psi=1\) near its support, with compact support in the prescribed neighborhood, and use the last paragraph of Theorem 6.1 with \(m=k+r+1\). Every coefficient is supported in \(\operatorname{supp}\psi\).
+
+Conversely, suppose (6.2) uses a finite set \(A\) of multi-indices and continuous coefficients. For nonempty \(A\), put \(M=\max_{\alpha\in A}|\alpha|\). On any compact \(K\Subset X\),
+\begin{equation*}
+|f(\varphi)|\le
+ \left(\sum_{\alpha\in A}\int_K|f_\alpha(x)|\,dx\right)
+       \max_{|\beta|\le M}\sup_K|\partial^\beta\varphi|.
+\tag{P5}
+\end{equation*}
+The integrals are finite because the coefficients are continuous on a compact set. The same \(M\) works for every \(K\), proving finite order. An empty family represents zero, which has order at most zero. This proves the equivalence. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/fundamental-solutions-continuation-and-approximation.md:310-320}
+\unituses{\ref{ma:every-open-euclidean-set-has-a-nonnegative-locally-finite-compact-smooth-partition-an01}, \ref{ma:every-distribution-is-a-locally-finite-sum-of-derivatives-of-continuous-coefficients-an01}, \ref{ma:repeated-derivatives-of-a-positive-part-monomial-give-a-point-mass-an01}, \ref{ma:finite-order-extension-to-finitely-differentiable-tests}, \ref{ma:convolution-with-a-regular-factor}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}, \ref{ma:support-relative-pairings-extend-uniquely-to-smooth-and-finite-regularity-tests-an01}, \ref{ma:local-differentiation-and-multiplication-preserve-support-and-obey-the-full-product-rule-an01}, \ref{ma:every-compact-set-admits-a-finite-smooth-partition-subordinate-to-an-arbitrary-open-cover-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+
+\section{Distribution definitions}
+\begin{standing}X is an arbitrary open subset of R\textasciicircum{}n, n>=1. Tests are complex-valued members of D(X)=C\_c\textasciicircum{}infinity(X), and distributions are complex-linear without conjugation. For each compact K contained in X, a distribution obeys |u(phi)|<=C max\_\{|alpha|<=m\}||partial\textasciicircum{}alpha phi||\_infinity for tests supported in K. Derivatives act by (partial\_j u)(phi)=-u(partial\_j phi); (a u)(phi)=u(a phi) for smooth a. A locally integrable function acts by integration. Finite-regularity test norms use the largest supremum of derivatives through the indicated order, on a common compact support.\end{standing}
+\begin{definition}[Definition: complex-linear distributions by local finite-order estimates]\label{ma:cauchy-lesson-finite-order-distribution-definition}
+We use complex-linear distributions. Concretely, a distribution \(u\) on an open \(X\subset\mathbb R^n\) is a linear functional on \(C_c^\infty(X)\) with this property: for every compact \(K\Subset X\), there are an integer \(m\ge0\) and a constant \(C\) such that
+
+\begin{equation*}
+\begin{gathered}
+ |u(\phi)|\le C\max_{|\alpha|\le m}\|\partial^\alpha\phi\|_\infty,\\
+ \operatorname{supp}\phi\subset K.
+ \end{gathered}
+\tag{D1}
+\end{equation*}
+\end{definition}
+\begin{unitnotes}\unitsource{AN-01/src/cauchy-kernels-and-boundary-limits.md:11-19}\end{unitnotes}
+
+\section{Distribution order}
+\begin{standing}Distributional pairings are complex-linear, without conjugation, and partial\textasciicircum{}alpha u(phi)=(-1)\textasciicircum{}|alpha|u(partial\textasciicircum{}alpha phi). Test functions are compact smooth on Euclidean open sets with the usual test-function topology. Global order at most r means the same nonnegative integer r controls every compact support, with the constant allowed to depend on that support. Exact order is the least such r, if one exists; the source assigns order zero to the zero distribution. Lp spaces and measurable kernels use completed Lebesgue measure and almost-everywhere equivalence classes. The kernel convention is K(psi(x)phi(y))=<T phi,psi>. \end{standing}
+\begin{definition}[Global finite order and its exact-order convention]\label{ma:global-finite-order-and-its-exact-order-convention-an01}
+For an integer \(r\ge0\), a distribution has order at most \(r\) if every compact test support \(L\) has a constant \(C_L\) such that
+\[
+|u(\phi)|\le C_L\max_{|\alpha|\le r}\|\partial^\alpha\phi\|_\infty,
+\qquad \operatorname{supp}\phi\subset L.
+\]
+The same \(r\) must work for all supports; only the constants vary. The exact order is the least such nonnegative integer, when one exists. We assign zero distribution order zero.
+\end{definition}
+\begin{unitnotes}\unitsource{AN-01/src/tensor-order-and-integral-kernel-bounds.md:156-161}\end{unitnotes}
+
+\section{Exact distribution order}
+\begin{standing}Tests are arbitrary complex-valued compactly supported smooth functions and distribution pairings are complex linear, without conjugation. Ordinary derivatives act by partial\_j u(phi)=-u(partial\_j phi), so delta\_a\textasciicircum{}(j)(phi)=(-1)\textasciicircum{}j phi\textasciicircum{}(j)(a). Order at most m means one nonnegative derivative degree m works on every compact test support, with constants allowed to depend on that support. Use \#5 with g of order at most k>=0 and one finite integer M>=1 bounding every zero multiplicity. The bound is a derivative degree uniform over compact subsets, with constants allowed to vary with the compact support.\end{standing}
+\begin{corollary}[bounded zero multiplicities give a sharp uniform order increase for smooth division]\label{ma:bounded-zero-multiplicities-give-a-sharp-uniform-order-increase-for-smooth-division}
+Suppose the hypotheses of Theorem 5 hold, \(g\) has order at most \(k\) on \(I\), and every zero multiplicity is at most one fixed integer \(M\ge1\). Every solution produced in (J20) has order at most \(k+M\). This bound is sharp in general.
+\end{corollary}
+\begin{proof}
+On each \(V_a\), multiplication by the smooth \(1/G_a\) preserves the order \(k\), by the finite product rule. Theorem 3 gives \(v_a\) order at most \(k+m_a\le k+M\). The smooth term and the cutoffs in (J22) do not increase those derivative degrees. Each compact support meets finitely many terms, so their maximum required degree is at most \(k+M\), though its constant depends on the support. The homogeneous jets in (J20) have degree at most \(M-1\), and obey the same bound.
+
+For sharpness take \(F=(x-a)^M\), \(g=\delta_a^{(k)}\). Formula (J17) forces a nonzero coefficient of \(\delta_a^{(k+M)}\), while all ambiguities have degree below \(M\). Put \(q=k+M\ge1\), and choose a compact \(\eta\) equal to \(x^q/q!\) near zero. The tests \(h^{q-1}\eta((x-a)/h)\) have bounded derivatives through \(q-1\), all their lower jets at \(a\) vanish, and their \(q\)-th derivatives equal \(h^{-1}\). Thus no solution has order at most \(q-1\). The upper bound is \(q\), proving sharpness. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/jumps-jets-and-smooth-division.md:237-237}
+\unituses{\ref{ma:a-smooth-interval-multiplier-divides-every-distribution-exactly-when-it-has-no-flat-zero}, \ref{ma:coordinate-power-division-on-an-interval-has-finite-jet-ambiguity-and-a-controlled-order-increase}, \ref{ma:coordinate-power-division-of-a-point-derivative-has-an-exact-signed-factorial-coefficient}, \ref{ma:local-differentiation-and-multiplication-preserve-support-and-obey-the-full-product-rule-an01}, \ref{ma:exact-order-of-locally-finite-point-jets}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
+\begin{standing}Tests are arbitrary complex-valued compactly supported smooth functions and distribution pairings are complex linear, without conjugation. Ordinary derivatives act by partial\_j u(phi)=-u(partial\_j phi), so delta\_a\textasciicircum{}(j)(phi)=(-1)\textasciicircum{}j phi\textasciicircum{}(j)(a). Order at most m means one nonnegative derivative degree m works on every compact test support, with constants allowed to depend on that support. V is\#18 on R² and c is arbitrary complex; order is measured on one fixed compact support for each counterexample family.\end{standing}
+\begin{exercise}[every point adjusted axis finite part has exact order one]\label{ma:every-point-adjusted-axis-finite-part-has-exact-order-one}
+Prove that \(V+c\delta_{(0,0)}\) has exact distributional order one for every complex \(c\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Formula (P16) gives order at most one on every fixed support rectangle. Choose even compact smooth \(0\le\eta,\theta\le1\), both equal to one near zero, with \(\eta=1\) on \([-1,1]\) and \(\theta=0\) outside \([-2,2]\). For \(0<r<1/4\), put
+\(\phi_r(x,y)=\eta(x)\eta(y)(1-\theta(x/r)\theta(y/r))\).
+These tests have a common compact support, supremum at most one, and value zero at the origin. On either axis the trace is \(\eta(t)(1-\theta(t/r))\). Each positive half-axis integral from \(2r\) to \(1\) equals \(\log(1/(2r))\). The transition interval contributes a bounded amount by \(t=rs\), and the outer cutoff contributes a constant. Hence
+\begin{equation*}
+(V+c\delta_{(0,0)})(\phi_r)=4\log(1/r)+O(1).
+\tag{P34}
+\end{equation*}
+This is unbounded while the zeroth-order seminorm stays bounded, so order zero is impossible.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/products-crossings-and-singular-limits.md:385-385}
+\unituses{\ref{ma:the-two-axis-finite-part-is-independent-of-its-support-rectangle}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}Tests are arbitrary complex-valued compactly supported smooth functions and distribution pairings are complex linear, without conjugation. Ordinary derivatives act by partial\_j u(phi)=-u(partial\_j phi), so delta\_a\textasciicircum{}(j)(phi)=(-1)\textasciicircum{}j phi\textasciicircum{}(j)(a). Order at most m means one nonnegative derivative degree m works on every compact test support, with constants allowed to depend on that support. The domain is R and cos²(x)u-prime=0. Order at most 0 means a sup-norm estimate on each fixed compact support. A continuous representative means one continuous function on all of R inducing that distribution.\end{standing}
+\begin{exercise}[the periodic double zero differential kernel has order zero and only constant continuous representatives]\label{ma:the-periodic-double-zero-differential-kernel-has-order-zero-and-only-constant-continuous-representatives}
+Prove that every solution of \(\cos^2x\,u'=0\) has distributional order at most zero. Determine those represented by continuous functions.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} In (D24), the component function is locally bounded and only finitely many point masses meet any compact set. Its pairing is therefore bounded by a compact-dependent constant times the sup norm of the test. This proves order at most zero even when the coefficient sequences are unbounded.
+
+If a continuous function represents the distribution, each point coefficient must vanish. After subtracting the bounded component function, a nonzero point coefficient would be represented near its isolated point by a locally integrable function. Tests with value one at that point, bounded by one and supported in shrinking intervals, have point-mass pairing equal to that nonzero coefficient but locally integrable pairing tending to zero by dominated convergence. This is impossible. The function is constant on each component, and continuity at every endpoint makes adjacent constants equal. Since the intervals form one chain, the function is one constant on the line. Conversely every constant solves the equation.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/equations-across-degenerate-points.md:389-389}
+\unituses{\ref{ma:a-nonflat-smooth-coefficient-times-a-derivative-has-exactly-piecewise-constants-and-lower-point-jets}, \ref{ma:locally-integrable-distributions-cannot-live-on-a-discrete-set}, \ref{ma:exact-order-of-locally-finite-point-jets}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:locally-integrable-functions-are-determined-almost-everywhere-by-tests}}\end{unitnotes}
+\begin{standing}Tests are arbitrary complex-valued compactly supported smooth functions and distribution pairings are complex linear, without conjugation. Ordinary derivatives act by partial\_j u(phi)=-u(partial\_j phi), so delta\_a\textasciicircum{}(j)(phi)=(-1)\textasciicircum{}j phi\textasciicircum{}(j)(a). Order at most m means one nonnegative derivative degree m works on every compact test support, with constants allowed to depend on that support. P is the one-dimensional symmetric principal value with complex-linear test pairing.\end{standing}
+\begin{proposition}[the principal value of one over x has exact order one]\label{ma:the-principal-value-of-one-over-x-has-exact-order-one}
+In particular \(P\) has order at most one. Its order is exactly one: its nonzero punctured restriction \(1/x\) is homogeneous of degree \(-1\), and Euler equations and the order of singularities, Lemma 4.1, proves by disjoint annular tests that an order \(k\) extension must satisfy \(k-1+1>0\).
+\end{proposition}
+\begin{proof}
+In particular \(P\) has order at most one. Its order is exactly one: its nonzero punctured restriction \(1/x\) is homogeneous of degree \(-1\), and Euler equations and the order of singularities, Lemma 4.1, proves by disjoint annular tests that an order \(k\) extension must satisfy \(k-1+1>0\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/reciprocal-scaling-and-pole-cancellation.md:30-30}
+\unituses{\ref{ma:principal-value-inverse-coordinate}, \ref{ma:a-nonzero-punctured-homogeneous-distribution-obeys-a-strict-order-bound}}\end{unitnotes}
+\begin{standing}Tests are arbitrary complex-valued compactly supported smooth functions and distribution pairings are complex linear, without conjugation. Ordinary derivatives act by partial\_j u(phi)=-u(partial\_j phi), so delta\_a\textasciicircum{}(j)(phi)=(-1)\textasciicircum{}j phi\textasciicircum{}(j)(a). Order at most m means one nonnegative derivative degree m works on every compact test support, with constants allowed to depend on that support. n>=1 is an integer and P=pv(1/x). A nonzero scalar representation ofD\textasciicircum{}nP has the same exact order; each order estimate is on a fixed compact support.\end{standing}
+\begin{exercise}[the nth principal value derivative has exact order n plus one]\label{ma:the-nth-principal-value-derivative-has-exact-order-n-plus-one}
+Show that every nonzero representation of \(D^nP\) in Theorem 3 has exact distributional order \(n+1\), despite its absolutely convergent integral formula.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Differentiating the order-one estimate for \(P\) gives an upper bound \(n+1\). Off zero \(D^nP=(-1)^nn!x^{-n-1}\), which is nonzero and homogeneous of degree \(-n-1\). U019, Lemma 4.1, applied in dimension one forces \(k-n-1+1>0\) for any order \(k\), so \(k\ge n+1\). The absolute convergence concerns the canceled numerator of each test; it does not give an estimate using only its undifferentiated supremum norm.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/reciprocal-scaling-and-pole-cancellation.md:318-318}
+\unituses{\ref{ma:parity-moment-cancellation-characterizes-convergent-difference-formulas-for-every-principal-value-derivative}, \ref{ma:the-principal-value-of-one-over-x-has-exact-order-one}, \ref{ma:a-nonzero-punctured-homogeneous-distribution-obeys-a-strict-order-bound}, \ref{ma:distributional-derivative-continuity}}\end{unitnotes}
+
+\section{Extension obstructions}
+\begin{standing}Tests are arbitrary complex-valued compactly supported smooth functions and distribution pairings are complex linear, without conjugation. Ordinary derivatives act by partial\_j u(phi)=-u(partial\_j phi), so delta\_a\textasciicircum{}(j)(phi)=(-1)\textasciicircum{}j phi\textasciicircum{}(j)(a). Order at most m means one nonnegative derivative degree m works on every compact test support, with constants allowed to depend on that support. p>=1 is an integer and c>0. Extension means a distribution on an open neighborhood of 0 restricting to the given regular distribution on its positive side. Flatness means every derivative of the zero extension vanishes at 0.\end{standing}
+\begin{lemma}[a positive singular exponential has no distribution extension and its decaying counterpart is flat]\label{ma:a-positive-singular-exponential-has-no-distribution-extension-and-its-decaying-counterpart-is-flat}
+Let \(p\ge1\) be an integer and \(c>0\). The function \(e^{c/t^p}\) on \(t>0\) has no distributional extension to a neighborhood of zero. The function \(e^{-c/t^p}\) on \(t>0\), extended by zero for \(t\le0\), is smooth and flat at zero. The same assertions hold on a left half-line after reflection.
+\end{lemma}
+\begin{proof}
+For a putative extension \(v\), choose a fixed compact neighborhood of zero and a finite-order estimate
+\(|v(\phi)|\le C p_N(\phi)\) there. Fix a nonnegative, nonzero
+\(\eta\in C_c^\infty((1,2))\), and put \(\phi_h(t)=\eta(t/h)\).
+Its support lies strictly to the right of zero, and hence
+\begin{equation*}
+\begin{split}
+ v(\phi_h)&=h\int_1^2e^{c/(hs)^p}\eta(s)\,ds\\
+          &\ge h e^{c/(2h)^p}\int_1^2\eta(s)\,ds,
+ \qquad
+ p_N(\phi_h)\le C_\eta h^{-N}\quad(0<h\le1).
+ \end{split}
+\tag{D11}
+\end{equation*}
+The exponential lower bound exceeds every inverse power of \(h\). To see this directly, put \(z=c/(2h)^p\) and use \(e^z\ge z^M/M!\), choosing \(M\) so large that \(pM>N+1\). This contradicts the fixed-order upper bound. A nonzero complex constant multiple is excluded as well, by taking the modulus of its pairing; the integral in (D11) is positive. Point-supported terms pair to zero with every \(\phi_h\).
+
+Each derivative of \(e^{-c/t^p}\) on \(t>0\) is a polynomial in \(1/t\) times that exponential. For every \(q\ge0\),
+\begin{equation*}
+t^{-q}e^{-c/t^p}\longrightarrow0
+                                      \quad(t\downarrow0).
+\tag{D12}
+\end{equation*}
+The same power-series bound, with a sufficiently large exponent, proves this limit. It applies also after one further division by \(t\), so the zero-extended derivatives have difference quotient zero at zero. Induction proves smoothness of the extension and vanishing of every derivative there. Reflection transfers both conclusions to the other side. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/equations-across-degenerate-points.md:127-127}
+\unituses{\ref{ma:test-topology-and-local-finite-order-continuity}, \ref{ma:uniform-differentiation-exponential-series}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:signed-substitution-and-integration-by-parts}}\end{unitnotes}
+
+\section{Gluing distributions}
+\begin{standing}X is an open subset of R\textasciicircum{}n and distributions and test pairings are complex linear without conjugation. Tests are compact smooth functions with their usual fixed-support inductive-limit topology; bounded families have a common compact support and uniform bounds for each derivative. Weak convergence is convergence on every test and strong convergence is uniform convergence on bounded test families. partial\textasciicircum{}alpha u(phi)=(-1)\textasciicircum{}|alpha|u(partial\textasciicircum{}alpha phi). Order at most k means one nonnegative integer k works on every compact test support, with its constant allowed to vary. All compact intersections and compact supports are compact inside the indicated open domain, not merely bounded in the ambient Euclidean space. \end{standing}
+\begin{theorem}[Compatible local distributions glue with a common order bound and local weak limits]\label{ma:compatible-local-distributions-glue-with-a-common-order-bound-and-local-weak-limits-an01}
+Let \(X=\bigcup_{i\in I}X_i\) be an arbitrary open cover, and let \(u_i\in\mathcal D'(X_i)\). Suppose their restrictions agree on every overlap:
+
+\begin{equation*}
+u_i|_{X_i\cap X_j}=u_j|_{X_i\cap X_j}.
+\tag{2.1}
+\end{equation*}
+
+There is a unique \(u\in\mathcal D'(X)\) with \(u|_{X_i}=u_i\). If every \(u_i\) has order at most the same integer \(k\), then \(u\) has order at most \(k\).
+
+Moreover, if a sequence \(v_r\in\mathcal D'(X)\) has a weak distributional limit on each \(X_i\), it has a weak distributional limit on \(X\), whose restrictions are those local limits.
+\end{theorem}
+\begin{proof}
+Given a test \(\phi\), use the finite partition fact to write
+
+\[
+\phi=\sum_{l=1}^N\phi_l,\qquad
+\phi_l\in\mathcal D(X_{i(l)}),
+\]
+
+and propose \(u(\phi)=\sum_l u_{i(l)}(\phi_l)\). This definition is independent of the decomposition. It suffices to prove that a finite decomposition of zero gives zero total pairing. If \(\sum_l\phi_l=0\), choose a second finite partition \(\theta_s\) equal to one near the compact union of their supports, with \(\theta_s\) supported in \(X_{j(s)}\). Then \(\theta_s\phi_l\) is a test in both open sets, so compatibility gives
+
+\begin{equation*}
+\begin{aligned}
+\sum_l u_{i(l)}(\phi_l)
+&=\sum_{l,s}u_{i(l)}(\theta_s\phi_l)\\
+&=\sum_s u_{j(s)}\left(\theta_s\sum_l\phi_l\right)=0.
+\end{aligned}
+\tag{2.2}
+\end{equation*}
+
+All these sums are finite. Comparing two decompositions through their difference proves independence, and combining decompositions proves linearity.
+
+To prove continuity, fix compact \(K\subset X\) and fix one finite partition \(\chi_l\) equal to one near \(K\), subordinate to the cover. For every \(\phi\in\mathcal D_K\),
+
+\begin{equation*}
+u(\phi)=\sum_l u_{i(l)}(\chi_l\phi).
+\tag{2.3}
+\end{equation*}
+
+The supports \(K\cap\operatorname{supp}\chi_l\) are compact subsets of the corresponding \(X_{i(l)}\). Choose their local order bounds. The product rule bounds the finitely many needed derivatives of \(\chi_l\phi\) by a constant times the derivatives of \(\phi\) through their maximum order. This proves a finite estimate for \(u\) on \(K\). If the local orders are all at most \(k\), that maximum can be \(k\); derivatives of the fixed cutoffs do not raise the derivative degree of \(\phi\).
+
+For a test supported in \(X_i\), the decomposition consisting of that test alone proves the correct restriction. Uniqueness follows by applying Theorem 1.1 to the difference of two proposed extensions.
+
+\textbf{Proof of the limit assertion.} Local limits agree on overlaps because every overlap test has the same scalar limit from either side. Glue them to \(u\). For a fixed global test, (2.3) expresses \(v_r(\phi)\) as finitely many local pairings, each converging to its corresponding \(u_i(\chi_l\phi)\). Their sum is \(u(\phi)\). Alternatively their scalar limits define a distribution by Order, positivity and distributional limits, Theorem 5.1. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/local-data-and-compatible-products.md:89-98}
+\unituses{\ref{ma:a-distribution-is-determined-by-all-of-its-local-restrictions-an01}, \ref{ma:restriction-is-defined-by-zero-extension-and-composes-correctly-an01}, \ref{ma:every-compact-set-admits-a-finite-smooth-partition-subordinate-to-an-arbitrary-open-cover-an01}, \ref{ma:test-topology-and-local-finite-order-continuity}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}}\end{unitnotes}
+
+\section{Restriction and support}
+\begin{standing}X is an open subset of R\textasciicircum{}n and distributions and test pairings are complex linear without conjugation. Tests are compact smooth functions with their usual fixed-support inductive-limit topology; bounded families have a common compact support and uniform bounds for each derivative. Weak convergence is convergence on every test and strong convergence is uniform convergence on bounded test families. partial\textasciicircum{}alpha u(phi)=(-1)\textasciicircum{}|alpha|u(partial\textasciicircum{}alpha phi). Order at most k means one nonnegative integer k works on every compact test support, with its constant allowed to vary. All compact intersections and compact supports are compact inside the indicated open domain, not merely bounded in the ambient Euclidean space. \end{standing}
+\begin{lemma}[Restriction is defined by zero extension and composes correctly]\label{ma:restriction-is-defined-by-zero-extension-and-composes-correctly-an01}
+Let \(V\subset X\subset\mathbb R^n\) be open. Extending \(\phi\in C_c^\infty(V)\) by zero gives a smooth compactly supported function on \(X\): its support has positive distance from the complement of \(V\). Define
+
+\begin{equation*}
+(u|_V)(\phi)=u(\phi),\qquad u\in\mathcal D'(X).
+\tag{1.1}
+\end{equation*}
+
+The local distribution estimate on its support proves that this is a distribution on \(V\). Restrictions compose, and restriction to \(X\) is the identity.
+\end{lemma}
+\begin{proof}
+Let \(V\subset X\subset\mathbb R^n\) be open. Extending \(\phi\in C_c^\infty(V)\) by zero gives a smooth compactly supported function on \(X\): its support has positive distance from the complement of \(V\). Define
+
+\begin{equation*}
+(u|_V)(\phi)=u(\phi),\qquad u\in\mathcal D'(X).
+\tag{1.1}
+\end{equation*}
+
+The local distribution estimate on its support proves that this is a distribution on \(V\). Restrictions compose, and restriction to \(X\) is the identity.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/local-data-and-compatible-products.md:13-20}
+\unituses{\ref{ma:test-topology-and-local-finite-order-continuity}, \ref{ma:euclidean-compactness-equivalences}}\end{unitnotes}
+\begin{standing}X is an open subset of R\textasciicircum{}n and distributions and test pairings are complex linear without conjugation. Tests are compact smooth functions with their usual fixed-support inductive-limit topology; bounded families have a common compact support and uniform bounds for each derivative. Weak convergence is convergence on every test and strong convergence is uniform convergence on bounded test families. partial\textasciicircum{}alpha u(phi)=(-1)\textasciicircum{}|alpha|u(partial\textasciicircum{}alpha phi). Order at most k means one nonnegative integer k works on every compact test support, with its constant allowed to vary. All compact intersections and compact supports are compact inside the indicated open domain, not merely bounded in the ambient Euclidean space. \end{standing}
+\begin{theorem}[A distribution is determined by all of its local restrictions]\label{ma:a-distribution-is-determined-by-all-of-its-local-restrictions-an01}
+If every point of \(X\) has an open neighborhood on which \(u\) restricts to zero, then \(u=0\).
+\end{theorem}
+\begin{proof}
+For \(\phi\in\mathcal D(X)\), apply the finite partition fact to \(K=\operatorname{supp}\phi\) and neighborhoods on which \(u=0\). Then \(\phi=\sum_l\chi_l\phi\), a finite sum of tests in those neighborhoods, and every pairing \(u(\chi_l\phi)\) is zero. Hence \(u(\phi)=0\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/local-data-and-compatible-products.md:39-39}
+\unituses{\ref{ma:restriction-is-defined-by-zero-extension-and-composes-correctly-an01}, \ref{ma:every-compact-set-admits-a-finite-smooth-partition-subordinate-to-an-arbitrary-open-cover-an01}}\end{unitnotes}
+
+\section{Test function density}
+\begin{standing}All test pairings are complex linear; real distributions take real values on real tests. The Laplacian is the positive sum of coordinate second derivatives. Real subharmonic functions are the canonical upper-semicontinuous representatives valued in[-infinity,infinity), with sphere probability submeans and no component identically minus infinity. The real dimension d and complex dimension n are positive integers. In C\textasciicircum{}n, z\_j=x\_j+i y\_j, partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, and L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark for constant w in C\textasciicircum{}n. Proper plurisubharmonic means the complex-line submean property, with no ambient component identically minus infinity; individual line components may be identically minus infinity. Every closed ball mentioned lies wholly inside the open domain. Sphere and circle means use probability measure. The radial smoothing profile is fixed, nonnegative, smooth, supported in the unit ball and has integral one. Positive Laplacians are locally finite Radon measures. B\_r(a) is the open ball, so its boundary mass is excluded. C\_m=pi\textasciicircum{}(m/2)/Gamma(1+m/2), C\_0=1, and Theta(u,r,a)=Delta u(B\_r(a))/(2 pi C\_(2n-2) r\textasciicircum{}(2n-2)). An increasing density here means nondecreasing. Measures converge vaguely on compact continuous tests, not on arbitrary Borel sets. All holomorphic functions are defined on the stated open complex domains; zero functions on a component are excluded where explicitly required. Real continuous functions compactly supported in V\_m are approximated uniformly by a countable family of real smooth tests supported in V\_(m+1). The family depends on fixed exhaustion cutoffs and one fixed smoothing profile.\end{standing}
+\begin{lemma}[countably many compact smooth tests are uniformly dense locally]\label{ma:countably-many-compact-smooth-tests-are-uniformly-dense-locally}
+Use the compact exhaustion from the integration foundations to choose open relatively compact \(V_m\) with \(\overline V_m\subset V_{m+1}\) and union \(X\). We first construct a countable uniformly dense family of smooth tests, allowing approximation of functions supported in \(V_m\) by tests supported in \(\overline V_{m+1}\).
+
+Extend such a continuous function by zero. On the grid \(h\mathbb Z^d\), \(h=1/l\), use the continuous hats
+\begin{equation*}
+\lambda_{h,k}(x)=\prod_{\nu=1}^d(1-|x_\nu/h-k_\nu|)_+ .
+\tag{2.5a}
+\end{equation*}
+They sum to one, since in each coordinate at most two adjacent hats are nonzero and sum to one. The interpolant with vertex values \(f(hk)\) differs uniformly from \(f\) by at most its modulus of continuity at \(\sqrt d\,h\). Only finitely many vertex values are nonzero. Replace them by rational real values, adding an arbitrarily small error. All finite rational arrays over these grids form a countable set.
+
+Choose a fixed smooth cutoff \(\chi_m=1\) on \(\overline V_m\), supported in \(V_{m+1}\). Multiplication by \(\chi_m\), chosen between zero and one, preserves the error bound. Convolve with a fixed smooth bump at rational positive radii smaller than the distance of its support from \(V_{m+1}^c\). The resulting tests stay in \(V_{m+1}\) and approximate uniformly by uniform continuity. These choices form a countable family; real functions suffice, since complex tests split into real and imaginary parts.
+\end{lemma}
+\begin{proof}
+Use the compact exhaustion from the integration foundations to choose open relatively compact \(V_m\) with \(\overline V_m\subset V_{m+1}\) and union \(X\). We first construct a countable uniformly dense family of smooth tests, allowing approximation of functions supported in \(V_m\) by tests supported in \(\overline V_{m+1}\).
+
+Extend such a continuous function by zero. On the grid \(h\mathbb Z^d\), \(h=1/l\), use the continuous hats
+\begin{equation*}
+\lambda_{h,k}(x)=\prod_{\nu=1}^d(1-|x_\nu/h-k_\nu|)_+ .
+\tag{2.5a}
+\end{equation*}
+They sum to one, since in each coordinate at most two adjacent hats are nonzero and sum to one. The interpolant with vertex values \(f(hk)\) differs uniformly from \(f\) by at most its modulus of continuity at \(\sqrt d\,h\). Only finitely many vertex values are nonzero. Replace them by rational real values, adding an arbitrarily small error. All finite rational arrays over these grids form a countable set.
+
+Choose a fixed smooth cutoff \(\chi_m=1\) on \(\overline V_m\), supported in \(V_{m+1}\). Multiplication by \(\chi_m\), chosen between zero and one, preserves the error bound. Convolve with a fixed smooth bump at rational positive radii smaller than the distance of its support from \(V_{m+1}^c\). The resulting tests stay in \(V_{m+1}\) and approximate uniformly by uniform continuity. These choices form a countable family; real functions suffice, since complex tests split into real and imaginary parts.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/compactness-and-complex-line-positivity.md:95-104}
+\unituses{\ref{ma:smooth-exhaustion-of-open-euclidean-sets}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:countable-euclidean-bases-local-finiteness}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:compact-smooth-mollification-preserves-support-control-and-finite-jets}}\end{unitnotes}
+
+\section{Test function division}
+\begin{standing}Tests are arbitrary complex-valued compactly supported smooth functions and distribution pairings are complex linear, without conjugation. Ordinary derivatives act by partial\_j u(phi)=-u(partial\_j phi), so delta\_a\textasciicircum{}(j)(phi)=(-1)\textasciicircum{}j phi\textasciicircum{}(j)(a). Order at most m means one nonnegative derivative degree m works on every compact test support, with constants allowed to depend on that support. I is an open interval, a belongs to I, m>=1, and chi is a fixed compact smooth cutoff in I equal to 1 near a. Q uses the exact cutoff Taylor subtraction in (J13). Input tests have one fixed compact support K.\end{standing}
+\begin{construction}[a compact taylor quotient is a continuous test right inverse to coordinate power multiplication]\label{ma:a-compact-taylor-quotient-is-a-continuous-test-right-inverse-to-coordinate-power-multiplication}
+Fix \(\chi\in\mathcal D(I)\), equal to one near \(a\), and set
+\begin{equation*}
+Q_{a,m}\phi(x)
+   =\frac{\phi(x)-\chi(x)
+           \sum_{j=0}^{m-1}\phi^{(j)}(a)(x-a)^j/j!}{(x-a)^m}
+                          \quad(x\ne a).
+\tag{J13}
+\end{equation*}
+Near \(a\), Taylor's formula extends this smoothly by
+\begin{equation*}
+Q_{a,m}\phi(x)=\frac1{(m-1)!}
+       \int_0^1(1-s)^{m-1}\phi^{(m)}(a+s(x-a))\,ds .
+\tag{J14}
+\end{equation*}
+For each fixed input support \(K\Subset I\), its support is contained in the fixed compact set \(K\cup\operatorname{supp}\chi\). Near \(a\), differentiating (J14) \(r\) times inserts \(s^r\phi^{(m+r)}\), giving a bound by a constant times \(p_{m+r}(\phi)\). On the complement of a smaller neighborhood of \(a\), the denominator is separated from zero on the relevant compact set; the finite product rule applied to (J13) gives the same type of bound. Consequently
+\begin{equation*}
+p_r(Q_{a,m}\phi)\le C_{K,r,m,\chi}p_{r+m}(\phi).
+\tag{J15}
+\end{equation*}
+These bounds also cover the values \(\phi^{(j)}(a)\); they vanish if \(a\) is outside the support. All segments used near \(a\) remain in \(I\).
+\end{construction}
+\begin{proof}
+Near \(a\), Taylor's formula extends this smoothly by
+\begin{equation*}
+Q_{a,m}\phi(x)=\frac1{(m-1)!}
+       \int_0^1(1-s)^{m-1}\phi^{(m)}(a+s(x-a))\,ds .
+\tag{J14}
+\end{equation*}
+For each fixed input support \(K\Subset I\), its support is contained in the fixed compact set \(K\cup\operatorname{supp}\chi\). Near \(a\), differentiating (J14) \(r\) times inserts \(s^r\phi^{(m+r)}\), giving a bound by a constant times \(p_{m+r}(\phi)\). On the complement of a smaller neighborhood of \(a\), the denominator is separated from zero on the relevant compact set; the finite product rule applied to (J13) gives the same type of bound. Consequently
+\begin{equation*}
+p_r(Q_{a,m}\phi)\le C_{K,r,m,\chi}p_{r+m}(\phi).
+\tag{J15}
+\end{equation*}
+These bounds also cover the values \(\phi^{(j)}(a)\); they vanish if \(a\) is outside the support. All segments used near \(a\) remain in \(I\).
+
+Define \(u_*(\phi)=g(Q_{a,m}\phi)\). Fixed-support continuity follows from (J15) and the distribution estimate for \(g\) on \(K\cup\operatorname{supp}\chi\). The first \(m\) jets of \((x-a)^m\phi\) vanish at \(a\), so \(Q_{a,m}((x-a)^m\phi)=\phi\). This proves (J11). If \(g\) has order at most \(k\), use \(r=k\) in (J15) to obtain order at most \(k+m\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/jumps-jets-and-smooth-division.md:115-134}
+\unituses{\ref{ma:taylor-integral-remainder-on-the-line}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:parameter-differentiation-with-locally-uniform-test-supports}}\end{unitnotes}
+\begin{standing}Tests are arbitrary complex-valued compactly supported smooth functions and distribution pairings are complex linear, without conjugation. Ordinary derivatives act by partial\_j u(phi)=-u(partial\_j phi), so delta\_a\textasciicircum{}(j)(phi)=(-1)\textasciicircum{}j phi\textasciicircum{}(j)(a). Order at most m means one nonnegative derivative degree m works on every compact test support, with constants allowed to depend on that support. n>=1; r\_j reflects only coordinate j, O\_j=(I-r\_j\textasciicircum{}*)/2 and E\_j=(I+r\_j\textasciicircum{}*)/2.\end{standing}
+\begin{definition}[coordinate parity projections commute and isolate the fully odd part]\label{ma:coordinate-parity-projections-commute-and-isolate-the-fully-odd-part}
+For an integer \(n\ge1\) and \(x\in\mathbb R^n\), let \(r_jx\) reverse its \(j\)-th coordinate, and define
+\begin{equation*}
+p(x)=x_1\cdots x_n,\qquad
+ O_j\phi(x)=\frac{\phi(x)-\phi(r_jx)}2,\qquad
+ E_j=I-O_j,\qquad \phi_{\mathrm o}=O_1\cdots O_n\phi .
+\tag{P1}
+\end{equation*}
+The operators for distinct coordinates commute. The function \(\phi_{\mathrm o}\) is odd in every coordinate.
+\end{definition}
+\begin{proof}
+The operators for distinct coordinates commute. The function \(\phi_{\mathrm o}\) is odd in every coordinate.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/products-crossings-and-singular-limits.md:13-20}
+\unituses{\ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}Tests are arbitrary complex-valued compactly supported smooth functions and distribution pairings are complex linear, without conjugation. Ordinary derivatives act by partial\_j u(phi)=-u(partial\_j phi), so delta\_a\textasciicircum{}(j)(phi)=(-1)\textasciicircum{}j phi\textasciicircum{}(j)(a). Order at most m means one nonnegative derivative degree m works on every compact test support, with constants allowed to depend on that support. n>=1 and p(x)=x\_1...x\_n on R\textasciicircum{}n; h\_phi denotes the smooth quotient of the fully odd part. The support box is symmetric about every coordinate plane.\end{standing}
+\begin{lemma}[fully odd tests divide smoothly by the coordinate product]\label{ma:fully-odd-tests-divide-smoothly-by-the-coordinate-product}
+There is a unique smooth function \(h_\phi\) with \(\phi_{\mathrm o}=p h_\phi\). It has compact support. If \(\phi\) is supported in \([-R,R]^n\), so is \(h_\phi\), and
+\begin{equation*}
+\begin{split}
+ h_\phi(x)&=\int_{[0,1]^n}
+  (\partial_1\cdots\partial_n\phi_{\mathrm o})
+                     (t_1x_1,\ldots,t_nx_n)\,dt,\\
+ \|h_\phi\|_\infty&\le
+                         \|\partial_1\cdots\partial_n\phi\|_\infty .
+ \end{split}
+\tag{P2}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The fundamental theorem gives \(g(x_j)=x_j\int_0^1g'(t x_j)\,dt\) whenever \(g(0)=0\). Apply it successively in the \(n\) coordinates of \(\phi_{\mathrm o}\). Oddness gives the required zero in each coordinate, and differentiation in another coordinate preserves it. Differentiation under this compact parameter integral proves smoothness of \(h_\phi\). The mixed derivative of \(\phi_{\mathrm o}\) is an average, with signs, of the corresponding derivatives of \(\phi\), so its supremum is no larger.
+
+Off the coordinate hyperplanes the quotient is \(\phi_{\mathrm o}/p\), and is zero outside the reflected support box. By continuity it is zero there on the hyperplanes as well. This proves compact support. That same dense complement proves uniqueness of a continuous quotient. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/products-crossings-and-singular-limits.md:22-32}
+\unituses{\ref{ma:coordinate-parity-projections-commute-and-isolate-the-fully-odd-part}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:parameter-differentiation-with-locally-uniform-test-supports}}\end{unitnotes}
+
+\section{Test functions}
+\begin{standing}X is open in R\textasciicircum{}n, n>=1. Pairings are complex linear; ordinary derivatives contain no factor1/i. Fourier transform uses exp(-ix dot xi), inverse uses(2pi)\textasciicircum{}-n exp(ix dot xi). L is positive and nondecreasing, L0=1, k<=Lk and L(k+1)<=Q Lk for one Q>=1. C\textasciicircum{}L means that on each compact set all derivatives of order k obey A(BLk)\textasciicircum{}k, with constants independent of k and the degree-zero expression equal to1. A bounded compact-distribution sequence means strong-dual boundedness in the dual of C-infinity(X).\end{standing}
+\begin{theorem}[Compact cutoffs have simultaneous fixed-order bounds and a growing derivative budget]\label{ma:controlled-smooth-cutoff-sequences}
+Given a compact set \(K\subset X\), there are a compact \(K_1\subset X\), an open neighborhood \(V\) of \(K\), and functions \(\chi_N\in C_c^\infty(X)\), \(N\ge1\), such that
+
+\begin{equation*}
+\begin{gathered}
+ 0\le\chi_N\le1,\qquad \chi_N=1\text{ on }V,
+ \qquad \operatorname{supp}\chi_N\subset K_1,\\
+ \|\partial^{\alpha+\beta}\chi_N\|_\infty
+       \le C_\alpha(BN)^{|\beta|}
+       \quad(|\beta|\le N).
+ \end{gathered}
+\tag{9}
+\end{equation*}
+
+Here \(B\) is independent of \(N,\alpha,\beta\); \(C_\alpha\) may depend on \(\alpha\), but not on \(N,\beta\).
+\end{theorem}
+\begin{proof}
+The empty compact set permits \(\chi_N=0\), so assume \(K\ne\varnothing\). Using finitely many of the scalar foundation's ball cutoffs, choose a smooth compactly supported \(h\), with \(0\le h\le1\), equal to one on a neighborhood of \(K\). Explicitly, if \(b_j\) are cutoffs equal to one on balls covering \(K\), take \(h=1-\prod_j(1-b_j)\). Its support lies in the finite union of their outer closed balls, all inside \(X\).
+
+Choose \(\delta>0\) so small that the closed \(2\delta\)-neighborhood of \(K\) lies where \(h=1\), and the closed \(\delta\)-neighborhood of \(\operatorname{supp}h\) is compactly inside \(X\). Existence follows from compactness and positive distance to the relevant closed complements. Let \(\rho\ge0\) be a smooth function supported in the unit ball with integral one. A nonzero nonnegative ball cutoff divided by its positive integral supplies it after rescaling. Set
+
+\begin{equation*}
+\rho_t(x)=t^{-n}\rho(x/t),\qquad
+ \chi_N=h*\underbrace{\rho_{\delta/N}*\cdots*
+                      \rho_{\delta/N}}_{N\text{ factors}}.
+\tag{10}
+\end{equation*}
+
+All convolutions here are ordinary compact integrals. Fubini proves associativity. Positivity and integral one preserve the interval \([0,1]\). Every total displacement in (10) has length at most \(\delta\). Consequently \(\chi_N=1\) on the open \(\delta\)-neighborhood of \(K\), and its support lies in the compact closed \(\delta\)-neighborhood of \(\operatorname{supp}h\). These are fixed choices of \(V,K_1\).
+
+Differentiation under the integral and integration by parts permit placing a derivative on any selected smooth factor. Write the \(|\beta|\) coordinate differentiations in any order, and put each on a different one of the \(N\) mollifier factors. Put all \(\alpha\) derivatives on \(h\). No multinomial expansion is involved in this identity. For integrable \(g\), direct integration gives \(\|f*g\|_\infty\le\|f\|_\infty\|g\|_1\). Also
+
+\begin{equation*}
+\|\rho_{\delta/N}\|_1=1,
+ \qquad
+ \|\partial_j\rho_{\delta/N}\|_1
+       =(N/\delta)\|\partial_j\rho\|_1.
+\tag{11}
+\end{equation*}
+
+Apply the convolution bound successively. Equation (9) follows with \(C_\alpha=\|\partial^\alpha h\|_\infty\) and \(B\ge\delta^{-1}\max_j\|\partial_j\rho\|_1\). The differentiated integrals are smooth by compact domination. This also justifies every redistribution of derivatives used above. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/derivative-growth-and-finite-order-localization.md:118-131}
+\unituses{\ref{ma:euclidean-compactness-equivalences}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:distributing-derivatives-among-convolution-factors}}
+\unitalso{AN-01/src/holomorphic-boundaries-and-analytic-directions.md:61-73}\end{unitnotes}
+\begin{standing}X is open in R\textasciicircum{}n, n>=1. Fourier transform uses exp(-ix dot xi) and inverse factor(2pi)\textasciicircum{}-n. Pairings are complex bilinear. L is positive nondecreasing with L0=1, k<=Lk and L(k+1)<=Q Lk. Frequency cones are positive-scaling-invariant subsets of nonzero real covectors; angular closure means closure on the unit sphere. L-regularity uses a strongly bounded E-prime sequence with one compact support and uniform finite order, equal to u on one fixed neighborhood and satisfying A(B L\_N/|xi|)\textasciicircum{}N on one open cone. A controlled amplitude has one compact support and, for each fixed alpha, bounds C\_alpha(B\_alpha L\_N)\textasciicircum{}|beta| for derivatives alpha+beta with|beta|<=N. Ordinary smooth wavefront instead uses one fixed cutoff and arbitrary rapid-decay powers.\end{standing}
+\begin{lemma}[A finite smooth partition can be regularized into controlled partitions with an unchanged exact sum]\label{ma:controlled-finite-partition}
+We need a partition that keeps the derivative estimates. Choose finitely many nonnegative smooth bumps supported compactly in the \(U_j\), with positive sum near \(K\), and normalize that sum after multiplying by a compact cutoff \(\theta=1\) near \(K\). This gives finitely many \(h_j\in C_c^\infty(U_j)\) with \(\sum_jh_j=1\) near \(K\). Multiple bumps assigned to the same \(U_j\) may be added. The normalization is extended by zero outside the open set where the denominator is positive; the compact support of \(\theta\) inside that set makes the extension smooth. This is the finite partition construction proved in B0 of the convolution lesson.
+
+Choose \(\delta>0\) smaller than all distances from \(\operatorname{supp}h_j\) to the complement of \(U_j\), and sufficiently small that the closed \(2\delta\)-neighborhood of \(K\) lies where \(\sum_jh_j=1\). With the normalized bump \(\rho\) used in the preceding lesson, set
+
+\begin{equation*}
+r_N=\underbrace{\rho_{\delta/N}*\cdots*
+                       \rho_{\delta/N}}_{N\text{ factors}},
+ \qquad h_{N,j}=h_j*r_N.
+\tag{19}
+\end{equation*}
+
+The total displacement is at most \(\delta\), so \(h_{N,j}\) remains supported compactly in \(U_j\), and \(\sum_jh_{N,j}=1\) on a fixed neighborhood of \(K\). The derivative-distribution argument of Theorem 4 in the preceding lesson, applied to \(h_j\) in place of its initial cutoff, gives (5) for each \(h_{N,j}\). The same \(r_N\) for every \(j\) is what preserves the sum exactly.
+\end{lemma}
+\begin{proof}
+We need a partition that keeps the derivative estimates. Choose finitely many nonnegative smooth bumps supported compactly in the \(U_j\), with positive sum near \(K\), and normalize that sum after multiplying by a compact cutoff \(\theta=1\) near \(K\). This gives finitely many \(h_j\in C_c^\infty(U_j)\) with \(\sum_jh_j=1\) near \(K\). Multiple bumps assigned to the same \(U_j\) may be added. The normalization is extended by zero outside the open set where the denominator is positive; the compact support of \(\theta\) inside that set makes the extension smooth. This is the finite partition construction proved in B0 of the convolution lesson.
+
+Choose \(\delta>0\) smaller than all distances from \(\operatorname{supp}h_j\) to the complement of \(U_j\), and sufficiently small that the closed \(2\delta\)-neighborhood of \(K\) lies where \(\sum_jh_j=1\). With the normalized bump \(\rho\) used in the preceding lesson, set
+
+\begin{equation*}
+r_N=\underbrace{\rho_{\delta/N}*\cdots*
+                       \rho_{\delta/N}}_{N\text{ factors}},
+ \qquad h_{N,j}=h_j*r_N.
+\tag{19}
+\end{equation*}
+
+The total displacement is at most \(\delta\), so \(h_{N,j}\) remains supported compactly in \(U_j\), and \(\sum_jh_{N,j}=1\) on a fixed neighborhood of \(K\). The derivative-distribution argument of Theorem 4 in the preceding lesson, applied to \(h_j\) in place of its initial cutoff, gives (5) for each \(h_{N,j}\). The same \(r_N\) for every \(j\) is what preserves the sum exactly.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/cones-and-derivative-growth-wavefronts.md:221-232}
+\unituses{\ref{ma:every-compact-set-admits-a-finite-smooth-partition-subordinate-to-an-arbitrary-open-cover-an01}, \ref{ma:distributing-derivatives-among-convolution-factors}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:euclidean-compactness-equivalences}}\end{unitnotes}
+\begin{standing}n>=1 is an integer. Distribution and Fourier-transpose pairings are complex bilinear. Delta is the point mass at the origin and Delta\_x=sum partial\_j\textasciicircum{}2 is the positive-sign differential expression, with Fourier symbol -|xi|\textasciicircum{}2. Fourier transform uses exp(-i x dot xi), inverse uses (2 pi)\textasciicircum{}-n exp(i x dot xi). B and A are complex symmetric invertible matrices whose entrywise real parts are positive semidefinite; strict positivity is specified when required. g is the matrix-domain square root of the determinant, positive on real positive definite matrices, extended from that domain to its invertible semidefinite boundary. It is not the scalar principal square root of det. t>0. N(h)=||h||\_1+||h||\_infinity. Fixed-B estimates do not assert a uniform constant in B. All compact tests are supported in Euclidean space; compact C\textasciicircum{}k tests are extended by zero.\end{standing}
+\begin{lemma}[A fixed-cutoff Hadamard decomposition controls derivative L1 and supremum norms]\label{ma:support-independent-hadamard-test-decomposition}
+When \(j=0\), the modulus of the exponential is at most one, so the \(L^1\) norm proves the assertion. Suppose \(j\ge1\). Choose once and for all a smooth cutoff \(\chi\) equal to one on the half unit ball and supported in the unit ball. Define
+\begin{equation*}
+\psi_l(x)=\chi(x)\int_0^1\partial_l\phi(sx)\,ds
+              +(1-\chi(x))\frac{x_l}{|x|^2}\phi(x).
+\tag{5.2}
+\end{equation*}
+The last term is zero near zero and is continued there as zero. The segment fundamental theorem and \(\phi(0)=0\) give
+\(\sum_lx_l\int_0^1\partial_l\phi(sx)\,ds=\phi(x)\).
+Also \(\sum_lx_l^2/|x|^2=1\) off zero. Thus \(\phi=\sum_lx_l\psi_l\), including at zero.
+
+These functions are compact \(C^{2j-1}\). Differentiation under the finite integral is justified by uniform continuity of the derivatives on its compact parameter sets, and gives \(s^{|\alpha|}\partial^{\alpha+e_l}\phi(sx)\). Near zero this shows \(\partial^\alpha\psi_l(0)=0\) whenever \(|\alpha|<2j-1\). On the fixed unit ball, every derivative through order \(2j-1\) is bounded by finitely many sup norms of \(\phi\) through order \(2j\). The corresponding \(L^1\) bounds multiply these sup bounds by the fixed ball volume.
+
+For the second term, all derivatives of \((1-\chi)x_l/|x|^2\) are bounded globally: on the fixed transition annulus they are continuous; outside it, repeated quotient differentiation gives smooth homogeneous functions of degrees \(-1-|\alpha|\), bounded by their sphere maxima times the indicated decreasing radial powers. The product rule therefore bounds its \(L^1\) and sup norms by the respective norms of the derivatives of \(\phi\). Consequently
+\begin{equation*}
+\sum_l\sum_{|\alpha|\le2j-1}N(\partial^\alpha\psi_l)
+      \le C_{j,n}\sum_{|\alpha|\le2j}N(\partial^\alpha\phi),
+\tag{5.3}
+\end{equation*}
+with no support-radius constant.
+\end{lemma}
+\begin{proof}
+When \(j=0\), the modulus of the exponential is at most one, so the \(L^1\) norm proves the assertion. Suppose \(j\ge1\). Choose once and for all a smooth cutoff \(\chi\) equal to one on the half unit ball and supported in the unit ball. Define
+\begin{equation*}
+\psi_l(x)=\chi(x)\int_0^1\partial_l\phi(sx)\,ds
+              +(1-\chi(x))\frac{x_l}{|x|^2}\phi(x).
+\tag{5.2}
+\end{equation*}
+The last term is zero near zero and is continued there as zero. The segment fundamental theorem and \(\phi(0)=0\) give
+\(\sum_lx_l\int_0^1\partial_l\phi(sx)\,ds=\phi(x)\).
+Also \(\sum_lx_l^2/|x|^2=1\) off zero. Thus \(\phi=\sum_lx_l\psi_l\), including at zero.
+
+These functions are compact \(C^{2j-1}\). Differentiation under the finite integral is justified by uniform continuity of the derivatives on its compact parameter sets, and gives \(s^{|\alpha|}\partial^{\alpha+e_l}\phi(sx)\). Near zero this shows \(\partial^\alpha\psi_l(0)=0\) whenever \(|\alpha|<2j-1\). On the fixed unit ball, every derivative through order \(2j-1\) is bounded by finitely many sup norms of \(\phi\) through order \(2j\). The corresponding \(L^1\) bounds multiply these sup bounds by the fixed ball volume.
+
+For the second term, all derivatives of \((1-\chi)x_l/|x|^2\) are bounded globally: on the fixed transition annulus they are continuous; outside it, repeated quotient differentiation gives smooth homogeneous functions of degrees \(-1-|\alpha|\), bounded by their sphere maxima times the indicated decreasing radial powers. The product rule therefore bounds its \(L^1\) and sup norms by the respective norms of the derivatives of \(\phi\). Consequently
+\begin{equation*}
+\sum_l\sum_{|\alpha|\le2j-1}N(\partial^\alpha\psi_l)
+      \le C_{j,n}\sum_{|\alpha|\le2j}N(\partial^\alpha\phi),
+\tag{5.3}
+\end{equation*}
+with no support-radius constant.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/point-sources-and-complex-gaussian-kernels.md:425-443}
+\unituses{\ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}X is open in R\textasciicircum{}n, n>=1. Pairings are complex linear; ordinary derivatives contain no factor1/i. Fourier transform uses exp(-ix dot xi), inverse uses(2pi)\textasciicircum{}-n exp(ix dot xi). L is positive and nondecreasing, L0=1, k<=Lk and L(k+1)<=Q Lk for one Q>=1. C\textasciicircum{}L means that on each compact set all derivatives of order k obey A(BLk)\textasciicircum{}k, with constants independent of k and the degree-zero expression equal to1. A bounded compact-distribution sequence means strong-dual boundedness in the dual of C-infinity(X).\end{standing}
+\begin{exercise}[Growing-order cutoff bounds alone do not establish boundedness of test families]\label{ma:fixed-order-cutoff-control}
+Explain why \(\|\partial^\beta\chi_N\|_\infty\le C(BN)^{|\beta|}\), \(|\beta|\le N\), alone does not prove that \((\chi_N)\) is bounded in \(C_c^\infty\). Identify the additional estimate in Theorem 4 that does prove this.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} For fixed positive \(|\beta|\), the displayed upper bound grows with \(N\). It therefore supplies no uniform bound for that derivative. In (9), instead take \(\alpha=\beta\) and the second multi-index equal to zero. This gives \(\|\partial^\beta\chi_N\|_\infty\le C_\beta\) for every \(N\). Together with the common compact support, these are precisely the bounded-test-family conditions proved in the earlier distribution lesson. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/derivative-growth-and-finite-order-localization.md:279-279}
+\unituses{\ref{ma:controlled-smooth-cutoff-sequences}, \ref{ma:bounded-test-families-share-compact-support-and-derivative-bounds}}\end{unitnotes}
+
+\section{Test spaces}
+\begin{standing}I is an open interval and K is an arbitrary compact subset of I, possibly empty or with empty interior. E\_K\textasciicircum{}k consists of complex C\textasciicircum{}k functions on R supported in K, with p\_k=max\_(0<=j<=k)||partial\textasciicircum{}j psi||\_infinity. E\_K\textasciicircum{}infinity has the increasing norms p\_r and their countable seminorm topology. Families may have any index set. Scalar pairings are complex-linear.\end{standing}
+\begin{lemma}[Fixed-support C\textasciicircum{}k test spaces are complete in the original derivative norm]\label{ma:fixed-support-finite-differentiability-test-space-is-banach}
+For compact \(K\subset I\), let \(E_K^k\) be the complex \(C^k\) functions on \(\mathbb R\) supported in \(K\), with norm \(p_k(\psi)=\max_{0\le j\le k}\|\psi^{(j)}\|_\infty\). This is complete. Indeed, a norm-Cauchy sequence has uniform continuous limits \(g_j\) of its derivatives, all zero outside \(K\). For \(j<k\), pass to the limit in
+
+\begin{equation*}
+\psi_l^{(j)}(x+h)-\psi_l^{(j)}(x)
+      =\int_0^h\psi_l^{(j+1)}(x+s)\,ds.
+\tag{F1}
+\end{equation*}
+
+The error is at most \(|h|\) times the uniform derivative error. Dividing the limiting identity by \(h\) and using continuity proves \(g_j'=g_{j+1}\). Thus \(g_0\in E_K^k\), with convergence in the original norm. For \(k=0\), uniform convergence alone proves the assertion. Scalar completeness and the three-term continuity estimate justify the continuous uniform limits, as in the supplied functional foundation.
+\end{lemma}
+\begin{proof}
+\textbf{Finite-support completeness and the family estimate.} For compact \(K\subset I\), let \(E_K^k\) be the complex \(C^k\) functions on \(\mathbb R\) supported in \(K\), with norm \(p_k(\psi)=\max_{0\le j\le k}\|\psi^{(j)}\|_\infty\). This is complete. Indeed, a norm-Cauchy sequence has uniform continuous limits \(g_j\) of its derivatives, all zero outside \(K\). For \(j<k\), pass to the limit in
+
+\begin{equation*}
+\psi_l^{(j)}(x+h)-\psi_l^{(j)}(x)
+      =\int_0^h\psi_l^{(j+1)}(x+s)\,ds.
+\tag{F1}
+\end{equation*}
+
+The error is at most \(|h|\) times the uniform derivative error. Dividing the limiting identity by \(h\) and using continuity proves \(g_j'=g_{j+1}\). Thus \(g_0\in E_K^k\), with convergence in the original norm. For \(k=0\), uniform convergence alone proves the assertion. Scalar completeness and the three-term continuity estimate justify the continuous uniform limits, as in the supplied functional foundation.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/gluing-holomorphic-sides.md:309-317}
+\unituses{\ref{ma:real-completeness-and-field-uniqueness}, \ref{ma:uniform-differentiation-exponential-series}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}

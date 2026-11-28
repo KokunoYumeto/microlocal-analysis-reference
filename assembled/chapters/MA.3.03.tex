@@ -1,0 +1,1517 @@
+% MA MA.3.03: Holomorphic boundary values and wedges. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Holomorphic boundary values and wedges}
+\chaptermark{Holomorphic boundary values and wedges}
+\label{ma:MA.3.03}
+\begin{chapterintro}
+Holomorphic functions on wedges can define distributional or analytic boundary values. The planned chapter studies these representations and the geometric restrictions they impose on singular directions.
+\end{chapterintro}
+
+\section{Analytic boundary cones}
+\begin{standing}X is an arbitrary open subset of R\textasciicircum{}n, n>=1. Distribution pairings are complex linear. Fourier transformation uses exp(-i x dot xi), so at imaginary height y the exponential has modulus exp(y dot xi). Gamma is a nonempty open convex cone invariant under all positive dilations; its closure may contain lines. A proper cone here means Gamma is not R\textasciicircum{}n, equivalently 0 is not in Gamma. Holomorphic means jointly continuous and complex differentiable on coordinate slices; the polydisk theorem supplies smoothness, Cauchy–Riemann equations and local power series. For the full-cone theorem f is holomorphic on x in X, y in Gamma, |y|<gamma, with gamma>0. On each slightly enlarged compact real support there are m>=0 an integer, C and a positive permitted height with |f(x+i y)|<=C|y|\textasciicircum{}-m uniformly in all sufficiently small directions of Gamma. The positive dual consists of xi with Y dot xi>=0 for every Y in Gamma. Frequency covectors are nonzero. Analytic wavefront witnesses are sequences bounded in the strong dual of C\textasciicircum{}infinity, with one compact support and one uniform finite-order bound; they equal the distribution on a fixed neighborhood and satisfy A(B(N+1)/|xi|)\textasciicircum{}N on an open frequency cone. All displayed convergence on a fixed cone is a full neighborhood limit, not only a fixed-ray limit. The explicit witness is v\_N=chi\_(N+m)u, N>=1, on Omega\_(Y,c)=\{xi nonzero:Y dot xi<-c|xi|\}, with c>0 fixed. Constants may depend on the support, Y and c, but not on N or xi.\end{standing}
+\begin{theorem}[holomorphic boundaries have analytic wavefront in the positive dual cone]\label{ma:holomorphic-boundaries-have-analytic-wavefront-in-the-positive-dual-cone}
+The boundary distribution in (4) satisfies
+
+\begin{equation*}
+\operatorname{WF}_A(u)
+       \subset X\times(\Gamma^*\setminus\{0\}).
+\tag{10}
+\end{equation*}
+
+More explicitly, fix a compact cutoff region as above, a nonzero \(Y\in\Gamma\) of sufficiently small length, and \(c>0\). On the cone
+
+\begin{equation*}
+\Omega_{Y,c}=\{\xi\ne0:Y\cdot\xi<-c|\xi|\},
+\tag{11}
+\end{equation*}
+
+the single bounded compact sequence \(v_N=\chi_{N+m}u\), \(N\ge1\), has an estimate
+
+\begin{equation*}
+|\widehat v_N(\xi)|
+      \le A\left(\frac{DN}{|\xi|}\right)^N.
+\tag{12}
+\end{equation*}
+
+Its members equal \(u\) on the same smaller real neighborhood. The constants may depend on that neighborhood, \(Y\) and \(c\), and are independent of \(N,\xi\).
+\end{theorem}
+\begin{proof}
+Write \(b=\sum_j|Y_j|\). Expanding the directional derivative as a product of finite sums and using (6) gives
+
+\begin{equation*}
+\|D_Y^j\chi_q\|_\infty
+       \le C_0(Bbq)^j\quad(0\le j\le q).
+\tag{13}
+\end{equation*}
+
+Consequently
+\(\|P_q(\cdot,1)\|_\infty\le C_0e^{Bbq}\). Also
+
+\begin{equation*}
+\frac{\|D_Y^q\chi_q\|_\infty}{(q-1)!}
+ \le C_0 q(Bb)^q\frac{q^q}{q!}
+ \le C_0 q(eBb)^q
+ \le C_0 E^q
+\tag{14}
+\end{equation*}
+
+for a fixed \(E\ge1\) after enlargement. The middle inequality follows directly from the nonnegative exponential series at \(q\): its \(q\)-th term is \(q^q/q!\), at most \(e^q\). The last uses \(q\le2^q\), proved by induction. Thus both the top test polynomial and the derivative coefficient in (8) cost only a fixed exponential in \(q\).
+
+Put \(a=-Y\cdot\xi>0\). The modulus of the exponential in (8) is \(e^{-ta}\), and (3) gives \(|f(x+itY)|\le C|Y|^{-m}t^{-m}\). A fixed box containing \(K\) bounds its real integration volume. Hence (8), (13) and (14) imply
+
+\begin{equation*}
+|\widehat{\chi_qu}(\xi)|
+   \le C_1 E_1^q
+       \left(e^{-a}+\int_0^1t^{q-m-1}e^{-at}\,dt\right).
+\tag{15}
+\end{equation*}
+
+Now take \(q=N+m\). Two elementary bounds give the exact decay power:
+
+\begin{equation*}
+e^{-a}\le N!a^{-N},\qquad
+ \int_0^1t^{N-1}e^{-at}\,dt
+       \le (N-1)!a^{-N}.
+\tag{16}
+\end{equation*}
+
+For the first, use the \(N\)-th term of \(e^a\). For the second, substitute \(s=at\), extend the nonnegative integral to infinity, and integrate by parts repeatedly. Starting with \(\int_0^\infty e^{-s}\,ds=1\) gives \(\int_0^\infty s^{N-1}e^{-s}\,ds=(N-1)!\). The end terms vanish: the exponential series, using a power larger than the fixed polynomial degree, bounds each polynomial times \(e^{-s}\) by a quantity tending to zero. These steps also prove convergence of the improper integrals.
+
+On (11), \(a>c|\xi|\). Since \(m\) is fixed and \(N!\le N^N\), (15)--(16) give (12), including arbitrarily small nonzero frequencies. No optimization of \(N\) depending on \(\xi\) is needed.
+
+The boundary theorem bounds \(u\)'s pairings on tests supported in \(K\) by their derivatives through order \(m+1\). The fixed-derivative bounds in the second line of (6), and Leibniz' rule through that order, therefore give one compact finite-order estimate for every \(\chi_{N+m}u\). Lemma 5 of the derivative-growth lesson makes this a bounded sequence in \(\mathcal E'(X)\). Each cutoff is one on the same smaller neighborhood. Estimate (12) is an analytic witness estimate, since \(N\le N+1\), the analytic scale.
+
+Finally, if \(\xi_0\notin\Gamma^*\), definition (5) supplies \(Y\in\Gamma\) with \(Y\cdot\xi_0<0\). Such a vector is nonzero. A positive rescaling puts its length below \(\gamma_K\). Choose \(c>0\) smaller than \(-Y\cdot\xi_0/|\xi_0|\); then (11) is an open cone containing \(\xi_0\). The construction at any \(x_0\in X\) excludes \((x_0,\xi_0)\) from the analytic wavefront set. This proves (10). The argument also covers the full-space cone, whose dual is \(\{0\}\); in that case the empty wavefront set agrees with the ordinary analytic trace already supplied by the polydisk proof. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-boundaries-and-analytic-directions.md:121-144}
+\unituses{\ref{ma:imaginary-segment-cancellation-gives-the-exact-boundary-fourier-identity}, \ref{ma:the-positive-dual-of-an-open-convex-cone-is-closed-and-conic}, \ref{ma:local-radial-cone-growth-boundaries}, \ref{ma:controlled-smooth-cutoff-sequences}, \ref{ma:exponential-decay-and-its-integer-moments-give-factorial-bounds}, \ref{ma:bounded-compact-distribution-sequences}, \ref{ma:derivative-growth-wavefront-definition}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+
+\section{Angular growth examples}
+\begin{standing}n>=1; all distribution pairings are complex linear. Fourier transformation uses exp(-i x dot xi). Analytic wavefront witnesses have one compact support, one uniform finite-order bound and one common neighborhood on which they equal the distribution. The analytic scale is L\_N=N+1; positive conicity concerns nonzero real covectors. Holomorphic functions are jointly continuous and complex differentiable on each coordinate slice, so the earlier polydisk result supplies smoothness and power series. Here n=2, f=1/z1, Gamma is the positive quadrant and the strict-cone definition is the angular one in\#14.\end{standing}
+\begin{exercise}[a coordinate pole has strict cone growth without whole quadrant growth]\label{ma:a-coordinate-pole-has-strict-cone-growth-without-whole-quadrant-growth}
+For \(f(z)=1/z_1\) and \(\Gamma=\{y_1>0,y_2>0\}\), prove (B2) on every strict cone. Show that no polynomial radial bound holds on the whole quadrant, even at real base zero. Identify the boundary using (18)--(19).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} On the compact set \(\overline V\cap S^1\), the first coordinate has a positive minimum \(c_V\). Thus
+\begin{equation*}
+|f(x+iy)|\le y_1^{-1}\le c_V^{-1}|y|^{-1}.
+\tag{B8}
+\end{equation*}
+There is no dependence on the real base here. In the whole quadrant take
+\(y(t)=(e^{-1/t^2},t)\), \(t>0\). Then
+\(|f(iy(t))|=e^{1/t^2}\) and \(|y(t)|\ge t\).
+A bound \(C|y|^{-m}\) would imply \(e^{1/t^2}\le Ct^{-m}\), which fails: a term of the exponential series with integer degree greater than \(m/2\) already makes \(t^me^{1/t^2}\) unbounded. The boundary is
+\begin{equation*}
+u(\phi)=\operatorname{pv}(1/s)\left(\int_{\mathbb R}\phi(s,t)\,dt\right)
+                  -i\pi\int_{\mathbb R}\phi(0,t)\,dt.
+\tag{B9}
+\end{equation*}
+The tangential integral is a compact smooth test, as proved in (18). Formula (19) reduces the limit to the one-variable pole formula. This example actually has that boundary along every approach with \(y_1>0\), because (19) depends only on \(y_1\); that additional fact is stronger than the strict-cone convergence guaranteed by Theorem 3. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-boundaries-and-analytic-directions.md:338-338}
+\unituses{\ref{ma:every-upper-linear-pole-has-exactly-the-positive-conormal-analytic-ray}, \ref{ma:strict-subcones-and-locally-polynomial-holomorphic-wedges}, \ref{ma:simple-pole-boundary-values-and-jump}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+
+\section{Angular wavefront localization}
+\begin{standing}The dimension n is at least one. Distributions and Fourier transforms are complex-linear, with forward phase exp(-i x dot xi) and inverse factor (2pi)\textasciicircum{}(-n). The tube T is \{|Im z|<1\}; sigma is ordinary Euclidean area on S\textasciicircum{}(n-1), with mass one at each point of S\textasciicircum{}0. I(xi)=integral\_S exp(-omega dot xi) d sigma, and m\_y(xi)=exp(-y dot xi)/I(xi). A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. All limits on the closed imaginary ball are tested in the Schwartz-distribution topology specified in the source, with common finite seminorm bounds. \end{standing}
+\begin{theorem}[Angular boundary integration restricts analytic singular covectors to the opposite supported rays]\label{ma:angular-boundary-integration-restricts-analytic-singular-covectors-to-the-opposite-supported-rays-an01}
+For the analytic wavefront convention of the earlier lessons,
+
+\begin{equation*}
+\operatorname{WF}_A(u_\mu)
+ \subset\{(x,\xi):\xi\ne0,
+                         -\xi/|\xi|\in E\}.
+\tag{20}
+\end{equation*}
+
+In particular, \(\operatorname{WF}_A(B_\omega)\) is contained in the single negative ray \(\{(x,-t\omega):t>0\}\).
+\end{theorem}
+\begin{proof}
+First suppose an open convex cone \(\Gamma\) and \(c>0\) obey
+\(\omega\cdot\eta<-c|\eta|\) for every \(\omega\in E\), \(\eta\in\Gamma\). Decrease \(c\) below one. If \(\eta\in\Gamma\) and \(0<|\eta|<c\), then
+
+\begin{equation*}
+|\omega+\eta|^2<1-c|\eta|,
+ \qquad 1-|\omega+\eta|>\tfrac c2|\eta|.
+\tag{21}
+\end{equation*}
+
+Indeed the square is \(1+2\omega\cdot\eta+|\eta|^2\), and \(1-s=(1-s^2)/(1+s)\) with \(0\le s<1\) gives the second bound. Consequently
+
+\begin{equation*}
+H(z)=\int_E U(z+i\omega)\,d\mu(\omega)
+\tag{22}
+\end{equation*}
+
+is holomorphic for \(\operatorname{Im}z\in\Gamma\), \(|\operatorname{Im}z|<c\), and satisfies
+\(|H(x+i\eta)|\le C' (1+|x|)^A|\eta|^{-B}\).
+On compact subsets the imaginary points stay a positive distance from the sphere, and Cauchy estimates justify differentiation under this finite-measure integral. The boundary of (22) is (19): for any fixed compact real test, continuity of \(B_y(\phi)\) on the compact closed ball makes \(B_{\omega+\eta}(\phi)\to B_\omega(\phi)\) uniformly over \(\omega\in E\); their common bound also justifies the real and sphere integrations. The analytic dual-cone theorem therefore places the wavefront of (19) in \(\Gamma^*\setminus\{0\}\).
+
+Now fix a unit covector \(\nu\) with \(-\nu\notin E\). For each \(\omega\in E\), put \(v_\omega=-(\omega+\nu)\). Then
+
+\begin{equation*}
+\omega\cdot v_\omega=\nu\cdot v_\omega
+            =-(1+\omega\cdot\nu)<0.
+\tag{23}
+\end{equation*}
+
+Strictness holds because equality for unit vectors would give \(\omega=-\nu\). Choose a small spherical neighborhood of \(\omega\) whose closure retains the first strict inequality for this fixed \(v_\omega\). Compactness gives finitely many such neighborhoods covering \(E\). Assign points to the first neighborhood containing them; these disjoint Borel pieces partition \(E\). Restrict \(\mu\) to these pieces, obtaining \(\mu_j\); their supports lie in the corresponding closed neighborhoods.
+
+For each support \(E_j\), compactness and strict negativity permit a \(c_j>0\) such that the cone
+\(\Gamma_j=\{\eta:\omega'\cdot\eta<-c_j|\eta|\text{ for every }\omega'\in E_j\}\)
+contains its chosen \(v_j\). This cone is open because the maximum over compact \(E_j\) is continuous; it is convex and conic by the triangle inequality and homogeneity. Since \(\nu\cdot v_j<0\), \(\nu\notin\Gamma_j^*\). The preceding paragraph excludes \((x,\nu)\) from each \(\operatorname{WF}_A(u_{\mu_j})\). The finite-sum wavefront inclusion from the earlier lesson excludes it from their sum (19). Positive conicity proves (20) for every nonzero \(\xi\). For a point mass at \(\omega\), the support is \(\{\omega\}\), giving the last assertion. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-decompositions-of-tempered-distributions.md:217-226}
+\unituses{\ref{ma:every-tempered-distribution-has-a-normalized-spherical-tube-representation-with-a-closed-ball-boundary-family-an01}, \ref{ma:a-finite-complex-angular-measure-integrates-the-spherical-boundary-family-into-a-tempered-distribution-an01}, \ref{ma:holomorphic-boundaries-have-analytic-wavefront-in-the-positive-dual-cone}, \ref{ma:growth-wavefront-under-algebra-and-differentiation}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:general-measure-completion-convergence}, \ref{ma:polydisk-cauchy-power-series}}\end{unitnotes}
+
+\section{Boundary derivative regularity}
+\begin{standing}The dimension n is at least one. Distributions and Fourier transforms are complex-linear, with forward phase exp(-i x dot xi) and inverse factor (2pi)\textasciicircum{}(-n). The tube T is \{|Im z|<1\}; sigma is ordinary Euclidean area on S\textasciicircum{}(n-1), with mass one at each point of S\textasciicircum{}0. I(xi)=integral\_S exp(-omega dot xi) d sigma, and m\_y(xi)=exp(-y dot xi)/I(xi). A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. All limits on the closed imaginary ball are tested in the Schwartz-distribution topology specified in the source, with common finite seminorm bounds. \end{standing}
+\begin{proposition}[Uniform derivative bounds at one spherical boundary point exclude its opposite growth-class wavefront direction]\label{ma:uniform-derivative-bounds-at-one-spherical-boundary-point-exclude-its-opposite-growth-class-wavefront-direction-an01}
+Say that \(U\) is \(C^L\) at \(x_0+i\omega_0\) if some complex ball about that point and constants \(P,Q>0\) satisfy
+
+\begin{equation*}
+|\partial_x^\alpha U(z)|\le P(Q L_{|\alpha|})^{|\alpha|}
+ \quad\text{inside that ball and }T,
+\tag{24}
+\end{equation*}
+
+with the zeroth order bounded by \(P\). Then
+
+\begin{equation*}
+\operatorname{WF}_L(u_\mu)
+ \subset\{(x,\xi):\xi\ne0,\ -\xi/|\xi|\in E,
+                \ U\text{ is not }C^L\text{ at }x-i\xi/|\xi|\}.
+\tag{25}
+\end{equation*}
+\end{proposition}
+\begin{proof}
+First take a smaller complex ball concentric with the one in (24). The intersection of the original ball and \(T\) is convex. For each fixed \(\alpha\), Cauchy--Riemann identifies imaginary derivatives of \(\partial_x^\alpha U\) with \(i\) times its next real derivatives. The finite bounds in (24) at order \(|\alpha|+1\) therefore give a Lipschitz bound along every segment in this intersection. Thus \(\partial_x^\alpha U\) has a unique continuous extension to its closure, preserving its order-\(|\alpha|\) bound. Existence follows by taking an interior sequence to a boundary point, the Lipschitz bound makes its values Cauchy, and the same bound makes the limit independent of the sequence.
+
+For \(x\) near \(x_0\) and \(\omega\) in a sufficiently small closed spherical cap about \(\omega_0\), these extensions give functions \(b_\omega(x)\). To check their derivatives, apply the real fundamental theorem along a small coordinate segment at height \(r\omega\), \(r<1\), and pass uniformly to the limit as \(r\uparrow1\). It gives the same fundamental theorem with the extended first derivative. Repeating for each \(\alpha\) proves that \(b_\omega\) is smooth with exactly the derivatives and bounds in (24). Uniform convergence on compact real sets identifies its distribution with \(B_\omega\) there. Integrating over any measure supported in this cap gives a \(C^L\) function with bound (24) multiplied by the measure's total variation.
+
+If \(\omega_0=-\xi/|\xi|\) and (24) holds, restrict \(\mu\) first to a small open cap about \(\omega_0\) whose closure has this regularity. Its contribution is \(C^L\) near \(x_0\), hence has no \(L\)-wavefront there by the projection theorem. The remaining measure has support outside that cap, so (20) excludes the direction \(\xi\) for its contribution, and hence excludes its \(L\)-wavefront there. The finite-sum rule proves the exclusion for \(u_\mu\). If \(-\xi/|\xi|\notin E\), (20) already provides it. These are precisely the two exclusions in (25). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-decompositions-of-tempered-distributions.md:264-279}
+\unituses{\ref{ma:every-tempered-distribution-has-a-normalized-spherical-tube-representation-with-a-closed-ball-boundary-family-an01}, \ref{ma:angular-boundary-integration-restricts-analytic-singular-covectors-to-the-opposite-supported-rays-an01}, \ref{ma:growth-wavefront-singular-support-projection}, \ref{ma:growth-wavefront-scale-comparison}, \ref{ma:growth-wavefront-under-algebra-and-differentiation}, \ref{ma:regular-distributions-and-continuous-injectivity-cauchy}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
+
+\section{Common wedge examples}
+\begin{standing}n>=1; all distribution pairings are complex linear. Fourier transformation uses exp(-i x dot xi). Analytic wavefront witnesses have one compact support, one uniform finite-order bound and one common neighborhood on which they equal the distribution. The analytic scale is L\_N=N+1; positive conicity concerns nonzero real covectors. Holomorphic functions are jointly continuous and complex differentiable on each coordinate slice, so the earlier polydisk result supplies smoothness and power series. X is open in R\textasciicircum{}n and Gamma is a nonempty open convex cone. For proper Gamma, one holomorphic function has the local wedge property of\#14 on every relatively compact real neighborhood and every strict subcone; no uniform whole-cone growth bound is assumed. For Gamma=R\textasciicircum{}n there is an actual complex neighborhood with ordinary trace. Here n=2 and the two imaginary cones are the upper and lower right quadrants. Their boundary distributions are assumed equal; neither analytic continuation nor equality of the holomorphic functions is an additional premise.\end{standing}
+\begin{exercise}[two adjacent wedges restrict a common boundary to one normal ray]\label{ma:two-adjacent-wedges-restrict-a-common-boundary-to-one-normal-ray}
+Suppose two local wedges over \(X\subset\mathbb R^2\), with cones
+\(\Gamma_1=\{y_1>0,y_2>0\}\) and
+\(\Gamma_2=\{y_1>0,y_2<0\}\), satisfy Theorem 3 and have the same boundary \(u\). Determine the resulting analytic-wavefront bound. Give an example attaining its allowed directions.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Their duals are respectively
+\(\{\xi_1\ge0,\xi_2\ge0\}\) and
+\(\{\xi_1\ge0,\xi_2\le0\}\). To verify either equality, nonnegative coordinate products give sufficiency; a coordinate with the wrong sign is exposed by increasing the corresponding allowed coordinate of \(y\) while holding the other fixed. Apply (B4) twice and intersect. The result is
+\begin{equation*}
+\operatorname{WF}_A(u)\subset
+                  \{(x,t e_1):x\in X,\ t>0\}.
+\tag{B10}
+\end{equation*}
+The same holomorphic function \(1/z_1\) works in both wedges, with the strict-cone bounds just proved. Its common boundary (B9) has, by (17), exactly all positive \(e_1\) covectors over the line \(x_1=0\), and none over the other points. Thus a common boundary on these two wedges need not be analytic; their cones are not opposites. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-boundaries-and-analytic-directions.md:356-358}
+\unituses{\ref{ma:local-wedges-with-strict-cone-growth-have-one-distributional-boundary}, \ref{ma:a-coordinate-pole-has-strict-cone-growth-without-whole-quadrant-growth}, \ref{ma:every-upper-linear-pole-has-exactly-the-positive-conormal-analytic-ray}, \ref{ma:the-positive-dual-of-an-open-convex-cone-is-closed-and-conic}}\end{unitnotes}
+
+\section{Dual cone examples}
+\begin{standing}X is an arbitrary open subset of R\textasciicircum{}n, n>=1. Distribution pairings are complex linear. Fourier transformation uses exp(-i x dot xi), so at imaginary height y the exponential has modulus exp(y dot xi). Gamma is a nonempty open convex cone invariant under all positive dilations; its closure may contain lines. A proper cone here means Gamma is not R\textasciicircum{}n, equivalently 0 is not in Gamma. Holomorphic means jointly continuous and complex differentiable on coordinate slices; the polydisk theorem supplies smoothness, Cauchy–Riemann equations and local power series. For the full-cone theorem f is holomorphic on x in X, y in Gamma, |y|<gamma, with gamma>0. On each slightly enlarged compact real support there are m>=0 an integer, C and a positive permitted height with |f(x+i y)|<=C|y|\textasciicircum{}-m uniformly in all sufficiently small directions of Gamma. The positive dual consists of xi with Y dot xi>=0 for every Y in Gamma. Frequency covectors are nonzero. Analytic wavefront witnesses are sequences bounded in the strong dual of C\textasciicircum{}infinity, with one compact support and one uniform finite-order bound; they equal the distribution on a fixed neighborhood and satisfy A(B(N+1)/|xi|)\textasciicircum{}N on an open frequency cone. All displayed convergence on a fixed cone is a full neighborhood limit, not only a fixed-ray limit. \end{standing}
+\begin{exercise}[quadrant half space and full space have explicit positive duals]\label{ma:quadrant-half-space-and-full-space-have-explicit-positive-duals}
+Compute the duals of the positive quadrant in \(\mathbb R^2\), the half-space cone \(\{y_n>0\}\), and \(\mathbb R^n\). State the respective restrictions given by (10).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} For the quadrant, a vector with both coordinates nonnegative has nonnegative pairing with every positive vector. If one coordinate is negative, make that positive coordinate of \(Y\) large and hold the other fixed to obtain a negative pairing. Thus the dual is the closed positive quadrant. For \(y_n>0\), unrestricted tangential coordinates force every dual vector's tangential components to be zero: choose a sufficiently large tangential coordinate with opposite sign otherwise. The remaining condition is \(\xi_n\ge0\). Its dual is therefore \(\{t e_n:t\ge0\}\). Finally, nonnegativity against both \(Y\) and \(-Y\) for all \(Y\in\mathbb R^n\) forces every component to vanish, so the full-space dual is \(\{0\}\). Remove zero from each dual in (10): the restrictions are respectively the nonzero closed quadrant, the positive normal ray, and the empty set. Each conclusion requires the actual radial growth hypothesis on its stated cone. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-boundaries-and-analytic-directions.md:318-318}
+\unituses{\ref{ma:the-positive-dual-of-an-open-convex-cone-is-closed-and-conic}, \ref{ma:holomorphic-boundaries-have-analytic-wavefront-in-the-positive-dual-cone}}\end{unitnotes}
+
+\section{Exact spherical boundary characterization}
+\begin{standing}The dimension n is at least one. Fourier transform uses exp(-i x dot xi) with inverse factor (2pi)\textasciicircum{}(-n), with complex-linear distribution pairings. U is the normalized spherical tube representation of the tempered distribution u; its boundary family B\_omega has ordinary Euclidean sphere average u. The growth sequence is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. Boundary L-regularity requires bounds A(B L\_k)\textasciicircum{}k for every real derivative of order k on one fixed complex ball intersected with |Im z|<1. Smooth boundary regularity permits separate constants C\_alpha on one common ball. Cauchy–Riemann equations identify imaginary derivatives with real derivatives. \end{standing}
+\begin{theorem}[A wavefront-regular direction gives matching derivative bounds at the opposite spherical boundary point]\label{ma:a-wavefront-regular-direction-gives-matching-derivative-bounds-at-the-opposite-spherical-boundary-point-an01}
+For \(u\in\mathcal S'\), \(x_0\in\mathbb R^n\), \(\theta\in S^{n-1}\), and every admissible \(L\),
+
+\begin{equation*}
+(x_0,\theta)\notin\operatorname{WF}_L(u)
+ \quad\Longrightarrow\quad
+ U\text{ is }L\text{-regular at }x_0-i\theta.
+\tag{5}
+\end{equation*}
+
+The analogous implication holds for the ordinary smooth wavefront and smooth boundary regularity.
+\end{theorem}
+\begin{proof}
+The definition gives compact distributions \(u_N\), all equal to \(u\) on a ball \(B(x_0,r)\), with one compact support and one finite-order bound. There are an open cone \(\Gamma\) about \(\theta\), constants \(C,B\ge1\), and an integer \(M\ge0\), such that
+
+\begin{equation*}
+|\widehat u_N(\xi)|\le C(1+|\xi|)^M\quad(\xi\in\mathbb R^n),
+ \qquad
+ |\widehat u_N(\xi)|\le C(BL_N/|\xi|)^N\quad(\xi\in\Gamma).
+\tag{6}
+\end{equation*}
+
+Set \(v_N=u-u_N\). The finite-order bound and compact support imply a common finite Schwartz-seminorm bound for \(u_N\); adding the fixed bound for \(u\) gives one for \(v_N\). Every \(v_N\) vanishes on \(B(x_0,r)\). The uniform off-support theorem, Corollary 8 of the preceding lesson, therefore extends the representations \(V_N\) of \(v_N\) holomorphically to one full neighborhood of \(p=x_0-i\theta\), with common bounds on smaller compact sets. Polydisk Cauchy on a fixed smaller ball gives
+
+\begin{equation*}
+|\partial_x^\alpha V_N(z)|\le C_0 H^k k!
+                 \le C_0H^k L_k^k
+ \quad(k=|\alpha|),
+\tag{7}
+\end{equation*}
+
+uniformly in \(N\); for \(k=0\) read both rightmost factors as one. The last inequality uses \(k!\le k^k\le L_k^k\).
+
+The representation of \(u_N\) is the ordinary absolutely convergent integral
+
+\begin{equation*}
+U_N(x+iy)=(2\pi)^{-n}\int
+       e^{ix\cdot\xi-y\cdot\xi}\frac{\widehat u_N(\xi)}{I(\xi)}\,d\xi.
+\tag{8}
+\end{equation*}
+
+Indeed the Fourier transform of a compact distribution is its smooth polynomially bounded transform, by F5. On compact subsets of \(T\), the reciprocal estimate \(I(\xi)^{-1}\le C(1+|\xi|)^a e^{-|\xi|}\) makes every differentiated integrand integrable. Thus differentiation and (2) give \(U=U_N+V_N\) and
+
+\begin{equation*}
+|\partial_x^\alpha U_N(x+iy)|
+ \le C\int e^{-|\xi|-y\cdot\xi}
+        |\xi|^k(1+|\xi|)^a|\widehat u_N(\xi)|\,d\xi.
+\tag{9}
+\end{equation*}
+
+Because \(\theta\) is an interior direction of \(\Gamma\), compactness of the complementary unit directions gives \(\delta>0\) such that \(\theta\cdot\xi\le(1-2\delta)|\xi|\) outside \(\Gamma\). For \(|y+\theta|<\delta\),
+
+\begin{equation*}
+-|\xi|-y\cdot\xi\le-\delta|\xi|
+                  \quad(\xi\notin\Gamma).
+\tag{10}
+\end{equation*}
+
+If the complementary directions are empty there is no such integral. Otherwise choose an integer \(b\ge M+a\). Polar integration bounds the complementary part of (9) by
+\(C\int_0^\infty e^{-\delta t}t^{k+n-1}(1+t)^b\,dt\).
+Expanding the integer power and integrating by parts gives a sum of
+\((k+n+j-1)!\delta^{-k-n-j}\), \(0\le j\le b\). Each is at most \(C_1D^k L_k^k\): for a fixed integer \(h\ge n+b\), use
+\((k+h)!\le(k+h)^{k+h}\le L_{k+h}^{k+h}\), then the fixed-shift Lemma 1 of the growth lesson. All constants are independent of \(N,k,x,y\).
+
+Inside \(\Gamma\), \(|y|<1\) gives \(e^{-|\xi|-y\cdot\xi}\le1\). Choose once and for all an integer
+
+\begin{equation*}
+d>M+a+n+1,\qquad N=k+d.
+\tag{11}
+\end{equation*}
+
+On \(|\xi|\le L_N\), the first bound in (6), polar integration and \(L_N\ge1\) give
+
+\begin{equation*}
+C\int_0^{L_N}t^{k+n-1}(1+t)^{M+a}\,dt
+       \le C_2 L_N^{k+M+a+n}\le C_2 L_N^N.
+\tag{12}
+\end{equation*}
+
+On \(|\xi|>L_N\), the second bound in (6) gives
+
+\begin{equation*}
+\begin{aligned}
+ C_3 B^N L_N^N\int_{L_N}^\infty t^{k+a+n-1-N}\,dt
+ &=\frac{C_3 B^N}{d-a-n}L_N^{k+a+n}\\
+ &\le C_4 B^N L_N^N.
+ \end{aligned}
+\tag{13}
+\end{equation*}
+
+The denominator is positive and fixed. The fixed-shift lemma gives
+\(B^{k+d}L_{k+d}^{k+d}\le C_5D_1^kL_k^k\), including \(k=0\). Combining (7), (9)--(13) proves (4) on one sufficiently small ball about \(p\). Although the auxiliary \(U_N\) depends on \(k\), their sum with \(V_N\) is always the same function \(U\). This is why choosing \(N=k+d\) is legitimate. \(\square\)
+
+\textbf{Proof for smooth regularity.} Take one compact smooth cutoff \(\chi=1\) near \(x_0\) such that \(\widehat{\chi u}\) decreases faster than every inverse power on a fixed \(\Gamma\). Write \(u=\chi u+(u-\chi u)\). The second representation is holomorphic on a full neighborhood of \(p\), by the same off-support theorem. In (9) use the polynomial bound of the one compact distribution outside \(\Gamma\), where (10) applies. For a derivative of order \(k\), choose a decay power \(q>k+a+n\) inside \(\Gamma\); the integral of \(t^{k+n-1}(1+t)^{a-q}\) is finite. The real and angular neighborhoods used here are independent of \(k\). This gives all the fixed-order bounds required for smooth boundary regularity. No estimate uniform in \(k\) is asserted in this case. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/boundary-regularity-and-conic-decomposition.md:49-58}
+\unituses{\ref{ma:uniformly-bounded-distributions-vanishing-on-a-ball-have-uniformly-holomorphic-spherical-remainders-there-an01}, \ref{ma:a-spherical-cap-gives-the-exact-polynomial-loss-in-the-exponential-denominator-an01}, \ref{ma:closed-ball-spherical-multipliers-act-continuously-on-schwartz-space-with-uniform-seminorm-bounds-an01}, \ref{ma:every-tempered-distribution-has-a-normalized-spherical-tube-representation-with-a-closed-ball-boundary-family-an01}, \ref{ma:growth-wavefront-local-transfer}, \ref{ma:compact-growth-wavefront-localization}, \ref{ma:compact-wavefront-frequency-projection}, \ref{ma:growth-scale-fixed-shifts}, \ref{ma:controlled-smooth-cutoff-sequences}, \ref{ma:polydisk-cauchy-power-series}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:polar-integration-with-euclidean-area-gives-the-exact-spherical-slice-and-gamma-normalization-an01}}\end{unitnotes}
+\begin{standing}The dimension n is at least one. Fourier transform uses exp(-i x dot xi) with inverse factor (2pi)\textasciicircum{}(-n), with complex-linear distribution pairings. U is the normalized spherical tube representation of the tempered distribution u; its boundary family B\_omega has ordinary Euclidean sphere average u. The growth sequence is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. Boundary L-regularity requires bounds A(B L\_k)\textasciicircum{}k for every real derivative of order k on one fixed complex ball intersected with |Im z|<1. Smooth boundary regularity permits separate constants C\_alpha on one common ball. Cauchy–Riemann equations identify imaginary derivatives with real derivatives. \end{standing}
+\begin{lemma}[All-order bounds on one spherical boundary ball give the smooth angular wavefront estimate]\label{ma:all-order-bounds-on-one-spherical-boundary-ball-give-the-smooth-angular-wavefront-estimate-an01}
+Replacing \(L\)-regular by smooth in (15) gives the same inclusion for \(\operatorname{WF}(u_\mu)\).
+\end{lemma}
+\begin{proof}
+If \(-\xi/|\xi|\notin E\), the earlier analytic angular bound excludes \((x,\xi)\) from \(\operatorname{WF}_A(u_\mu)\), hence from \(\operatorname{WF}(u_\mu)\) by the proved class comparison.
+
+Suppose instead that \(U\) is smooth at \(x_0+i\omega_0\), where \(\omega_0=-\xi/|\xi|\). Take a smaller ball inside the ball of all-order bounds. Its intersection with \(T\) is convex. The bound on derivatives of order \(|\alpha|+1\), together with the Cauchy--Riemann equations, makes \(\partial_x^\alpha U\) Lipschitz there. Its values therefore extend uniquely and continuously to the closure: interior approximations are Cauchy by that bound, and any two approximations have the same limit. Each derivative retains its original bound. For real \(x\) near \(x_0\) and \(\omega\) in a small closed spherical cap about \(\omega_0\), denote the extended value of \(U(x+i\omega)\) by \(b_\omega(x)\).
+
+At height \(r\omega\), \(r<1\), apply the fundamental theorem along a small real coordinate segment. Passing to \(r\uparrow1\) uniformly on that segment gives the same identity with the extended first derivative. Repeating for every \(\alpha\) proves that \(b_\omega\) is smooth with these derivatives and their common bounds. Uniform convergence on compact real sets identifies this function with the distributional boundary \(B_\omega\) there. Choose an open cap \(O\) about \(\omega_0\) whose closure is such a cap. Split \(\mu=1_O\mu+1_{S^{n-1}\setminus O}\mu\). Dominated convergence against the finite total variation measure makes the first contribution smooth near \(x_0\). The second measure's support avoids \(\omega_0\), so its contribution is analytically regular in the direction \(\xi\).
+
+For completeness, the smooth sum rule needed in this last step follows directly from the Fourier cutoff argument already used in the conic lesson. If \(v,w\) are both smooth-wavefront regular at \((x_0,\xi)\), select their two compact cutoff witnesses and a new cutoff supported where both original cutoffs are one. Multiplication preserves rapid decay on a smaller cone by the convolution estimate: for compact \(f\),
+
+\begin{equation*}
+\widehat{bf}(\zeta)=(2\pi)^{-n}
+       \int\widehat b(\zeta-\eta)\widehat f(\eta)\,d\eta.
+\tag{16}
+\end{equation*}
+
+On the cone of rapid decay, distribute any output weight using
+\(1+|\zeta|\le(1+|\zeta-\eta|)(1+|\eta|)\) and take both decay exponents greater than the output exponent plus \(n+1\). Off that cone, separated unit directions give \(|\zeta-\eta|\ge c(|\zeta|+|\eta|)\); a cutoff decay exponent greater than the output exponent plus the polynomial order of \(\widehat f\) plus \(n+1\) is integrable. Formula (16) follows by Fourier inversion of the test in the compact distribution's finite-order norm. This proves the claimed preservation and makes the sum of the two new transforms rapidly decreasing. A smooth function has no smooth wavefront because its compact cutoff has rapidly decreasing transform. The analytic-to-smooth inclusion proved in the conic lesson applies to the other summand. Thus the two contributions above have no smooth wavefront at \((x_0,\xi)\), proving the lemma. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/boundary-regularity-and-conic-decomposition.md:160-160}
+\unituses{\ref{ma:every-tempered-distribution-has-a-normalized-spherical-tube-representation-with-a-closed-ball-boundary-family-an01}, \ref{ma:angular-boundary-integration-restricts-analytic-singular-covectors-to-the-opposite-supported-rays-an01}, \ref{ma:a-finite-complex-angular-measure-integrates-the-spherical-boundary-family-into-a-tempered-distribution-an01}, \ref{ma:growth-wavefront-scale-comparison}, \ref{ma:smooth-wavefront-localization-survives-a-smaller-cutoff-and-finite-sums-an01}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}The dimension n is at least one. Fourier transform uses exp(-i x dot xi) with inverse factor (2pi)\textasciicircum{}(-n), with complex-linear distribution pairings. U is the normalized spherical tube representation of the tempered distribution u; its boundary family B\_omega has ordinary Euclidean sphere average u. The growth sequence is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. Boundary L-regularity requires bounds A(B L\_k)\textasciicircum{}k for every real derivative of order k on one fixed complex ball intersected with |Im z|<1. Smooth boundary regularity permits separate constants C\_alpha on one common ball. Cauchy–Riemann equations identify imaginary derivatives with real derivatives. \end{standing}
+\begin{lemma}[Analytic derivative bounds at a spherical boundary point are equivalent to a full local holomorphic extension]\label{ma:analytic-derivative-bounds-at-a-spherical-boundary-point-are-equivalent-to-a-full-local-holomorphic-extension-an01}
+For \(\operatorname{WF}_A\), absence of the covector is equivalent to holomorphic continuation of \(U\) to a full complex neighborhood of \(x-i\theta\).
+\end{lemma}
+\begin{proof}
+It remains to justify the analytic continuation statement. For \(L_k=k+1\), the factorial comparison in Proposition 3 of the growth lesson converts (4) to
+
+\begin{equation*}
+|\partial_x^\alpha U(z)|\le A H^k k!,\qquad k=|\alpha|,
+\tag{18}
+\end{equation*}
+
+on one ball intersected with \(T\). The preceding Lipschitz argument extends every derivative continuously to the boundary point \(p\). Form the series
+
+\begin{equation*}
+F(p+h)=\sum_{\alpha\ge0}
+       \frac{\partial_x^\alpha U(p)}{\alpha!}h^\alpha.
+\tag{19}
+\end{equation*}
+
+The sum of absolute values at degree \(k\) is at most \(A(H|h|_1)^k\), by the multinomial identity. Consequently (19) converges normally when \(H|h|_1<1\), defines a holomorphic function there, and may be differentiated termwise on smaller polydisks. To see the last assertion without a convergence shortcut, a derivative of fixed multi-order introduces at most a fixed power of the degree and a fixed power of the inverse smaller radius; a geometric series times that degree power converges.
+
+Choose interior points \(p_j\to p\). For any fixed \(z\in T\) sufficiently close to \(p\), the segment from \(p_j\) to \(z\) lies in the original ball intersected with \(T\) for all large \(j\), by convexity. Apply the integral Taylor formula along this complex segment, using holomorphy to identify its derivatives. The remainder after degrees below \(m\) is bounded by
+\(A(H|z-p_j|_1)^m\), exactly as in the real Taylor estimate. Shrink the neighborhood of \(p\) so that this ratio is less than a fixed number below one for all large \(j\). First let \(j\to\infty\) in the finite Taylor polynomial and its remainder bound, and then let \(m\to\infty\). This proves \(F(z)=U(z)\) throughout the intersection with a smaller neighborhood. Thus (19) is the required extension. Conversely a holomorphic extension is bounded on a compact polydisk about \(p\); the proved Cauchy derivative estimate on a smaller polydisk gives \(C H^k\alpha!\le C H^k k!\le C H^k(k+1)^k\). This is (4) and completes both directions. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/boundary-regularity-and-conic-decomposition.md:191-191}
+\unituses{\ref{ma:analytic-and-gevrey-derivative-characterization}, \ref{ma:uniform-derivative-bounds-at-one-spherical-boundary-point-exclude-its-opposite-growth-class-wavefront-direction-an01}, \ref{ma:integral-taylor-formulas-on-compact-neighborhoods}, \ref{ma:polydisk-cauchy-power-series}, \ref{ma:uniform-differentiation-exponential-series}}\end{unitnotes}
+\begin{standing}The dimension n is at least one. Fourier transform uses exp(-i x dot xi) with inverse factor (2pi)\textasciicircum{}(-n), with complex-linear distribution pairings. U is the normalized spherical tube representation of the tempered distribution u; its boundary family B\_omega has ordinary Euclidean sphere average u. The growth sequence is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. Boundary L-regularity requires bounds A(B L\_k)\textasciicircum{}k for every real derivative of order k on one fixed complex ball intersected with |Im z|<1. Smooth boundary regularity permits separate constants C\_alpha on one common ball. Cauchy–Riemann equations identify imaginary derivatives with real derivatives. \end{standing}
+\begin{theorem}[The spherical boundary regularity locus is exactly the complement of each wavefront class]\label{ma:the-spherical-boundary-regularity-locus-is-exactly-the-complement-of-each-wavefront-class-an01}
+For all \(u\in\mathcal S'(\mathbb R^n)\) and admissible \(L\),
+
+\begin{equation*}
+\begin{aligned}
+ \operatorname{WF}_L(u)\cap(\mathbb R^n\times S^{n-1})
+   &=\{(x,\theta):U\text{ is not }L\text{-regular at }x-i\theta\},\\
+ \operatorname{WF}(u)\cap(\mathbb R^n\times S^{n-1})
+   &=\{(x,\theta):U\text{ is not smooth at }x-i\theta\}.
+ \end{aligned}
+\tag{17}
+\end{equation*}
+
+For \(\operatorname{WF}_A\), absence of the covector is equivalent to holomorphic continuation of \(U\) to a full complex neighborhood of \(x-i\theta\).
+\end{theorem}
+\begin{proof}
+Theorem 1 proves the forward regularity implications. In (15) take \(\mu=\sigma\) and use the exact average (3); this proves the reverse implication for every \(L\). Lemma 2 with the same average proves the reverse implication for smooth regularity.
+
+It remains to justify the analytic continuation statement. For \(L_k=k+1\), the factorial comparison in Proposition 3 of the growth lesson converts (4) to
+
+\begin{equation*}
+|\partial_x^\alpha U(z)|\le A H^k k!,\qquad k=|\alpha|,
+\tag{18}
+\end{equation*}
+
+on one ball intersected with \(T\). The preceding Lipschitz argument extends every derivative continuously to the boundary point \(p\). Form the series
+
+\begin{equation*}
+F(p+h)=\sum_{\alpha\ge0}
+       \frac{\partial_x^\alpha U(p)}{\alpha!}h^\alpha.
+\tag{19}
+\end{equation*}
+
+The sum of absolute values at degree \(k\) is at most \(A(H|h|_1)^k\), by the multinomial identity. Consequently (19) converges normally when \(H|h|_1<1\), defines a holomorphic function there, and may be differentiated termwise on smaller polydisks. To see the last assertion without a convergence shortcut, a derivative of fixed multi-order introduces at most a fixed power of the degree and a fixed power of the inverse smaller radius; a geometric series times that degree power converges.
+
+Choose interior points \(p_j\to p\). For any fixed \(z\in T\) sufficiently close to \(p\), the segment from \(p_j\) to \(z\) lies in the original ball intersected with \(T\) for all large \(j\), by convexity. Apply the integral Taylor formula along this complex segment, using holomorphy to identify its derivatives. The remainder after degrees below \(m\) is bounded by
+\(A(H|z-p_j|_1)^m\), exactly as in the real Taylor estimate. Shrink the neighborhood of \(p\) so that this ratio is less than a fixed number below one for all large \(j\). First let \(j\to\infty\) in the finite Taylor polynomial and its remainder bound, and then let \(m\to\infty\). This proves \(F(z)=U(z)\) throughout the intersection with a smaller neighborhood. Thus (19) is the required extension. Conversely a holomorphic extension is bounded on a compact polydisk about \(p\); the proved Cauchy derivative estimate on a smaller polydisk gives \(C H^k\alpha!\le C H^k k!\le C H^k(k+1)^k\). This is (4) and completes both directions. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/boundary-regularity-and-conic-decomposition.md:179-191}
+\unituses{\ref{ma:a-wavefront-regular-direction-gives-matching-derivative-bounds-at-the-opposite-spherical-boundary-point-an01}, \ref{ma:all-order-bounds-on-one-spherical-boundary-ball-give-the-smooth-angular-wavefront-estimate-an01}, \ref{ma:analytic-derivative-bounds-at-a-spherical-boundary-point-are-equivalent-to-a-full-local-holomorphic-extension-an01}, \ref{ma:every-tempered-distribution-has-a-normalized-spherical-tube-representation-with-a-closed-ball-boundary-family-an01}, \ref{ma:angular-boundary-integration-restricts-analytic-singular-covectors-to-the-opposite-supported-rays-an01}, \ref{ma:uniform-derivative-bounds-at-one-spherical-boundary-point-exclude-its-opposite-growth-class-wavefront-direction-an01}, \ref{ma:analytic-and-gevrey-derivative-characterization}}\end{unitnotes}
+
+\section{Holomorphic wedge construction}
+\begin{standing}The dimension n is at least one and all distribution pairings are complex-linear. Fourier transform uses exp(-i x dot xi). Gamma is a nonempty open convex cone invariant under positive scaling, with the full space allowed; Gamma-star consists of covectors having nonnegative pairing with every vector of Gamma. Gamma\_1 is a nonempty open convex cone whose nonzero closed directions lie inside Gamma. In dimension one Gamma\_1 may equal Gamma. Real localization sets X\_1 have compact closure in X. A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. Spherical representations use ordinary area, boundary values B\_omega at x+i omega, and the opposite-point direction x-i theta. \end{standing}
+\begin{lemma}[Compact angular integration of regular spherical traces preserves the same local regularity class]\label{ma:compact-angular-integration-of-regular-spherical-traces-preserves-the-same-local-regularity-class-an01}
+Suppose \(K\subset\mathbb R^n\) and \(E\subset S^{n-1}\) are compact, and \(V\) is \(L\)-regular at every \(x-i\theta\) with \(x\in K\), \(\theta\in E\), in the sense of the preceding boundary-characterization lesson. Then
+
+\begin{equation*}
+g=\int_E B_{-\theta}\,d\sigma(\theta)
+\tag{5}
+\end{equation*}
+
+is represented by a \(C^L\) function on a neighborhood of \(K\), with one pair of derivative constants there. The same statement holds for smooth regularity, with a constant for each derivative order. More generally, (5) can use any finite measure supported on \(E\).
+\end{lemma}
+\begin{proof}
+Each regularity ball gives, on a smaller real neighborhood and smaller closed angular cap, smooth boundary representatives with exactly its derivative bounds. This is the proved Lipschitz trace argument in Proposition 6 of the spherical representation lesson; for smooth bounds it is Lemma 2 of the boundary-characterization lesson. These representatives agree on overlaps, because they represent the same distribution and are continuous. To check that assertion directly, a nonzero continuous difference has, after multiplication by a constant phase, positive real part on a small ball, so integration against a nonnegative bump cannot be zero.
+
+Choose finitely many of the smaller product neighborhoods covering \(K\times E\). Their union contains \(O\times E\) for some open real neighborhood \(O\) of \(K\). For otherwise there would be points \(x_j\) tending to \(K\) and \(\theta_j\in E\) outside that union; compactness gives a subsequence tending to a point of \(K\times E\), contradicting openness. Shrink \(O\) if necessary. The maximum of the finitely many constants gives common bounds for the glued representatives and all their derivatives on \(O\times E\); in the smooth case take a maximum separately at each order. Integrating against the finite total variation measure gives those same derivative bounds times its mass. Difference quotients pass through the integral by the fundamental theorem along a short coordinate segment and the common next-derivative bound. Repeating for each order proves the claimed smoothness and bounds, while pairing with compact real tests identifies the function with (5). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/from-wavefront-cones-to-holomorphic-wedges.md:54-61}
+\unituses{\ref{ma:uniform-derivative-bounds-at-one-spherical-boundary-point-exclude-its-opposite-growth-class-wavefront-direction-an01}, \ref{ma:all-order-bounds-on-one-spherical-boundary-ball-give-the-smooth-angular-wavefront-estimate-an01}, \ref{ma:regular-distributions-and-continuous-injectivity-cauchy}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}The dimension n is at least one and all distribution pairings are complex-linear. Fourier transform uses exp(-i x dot xi). Gamma is a nonempty open convex cone invariant under positive scaling, with the full space allowed; Gamma-star consists of covectors having nonnegative pairing with every vector of Gamma. Gamma\_1 is a nonempty open convex cone whose nonzero closed directions lie inside Gamma. In dimension one Gamma\_1 may equal Gamma. Real localization sets X\_1 have compact closure in X. A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. Spherical representations use ordinary area, boundary values B\_omega at x+i omega, and the opposite-point direction x-i theta. \end{standing}
+\begin{theorem}[A dual-cone wavefront bound gives a polynomial-growth holomorphic wedge modulo a regular function]\label{ma:a-dual-cone-wavefront-bound-gives-a-polynomial-growth-holomorphic-wedge-modulo-a-regular-function-an01}
+Suppose \(u\in\mathcal D'(X)\) and
+
+\begin{equation*}
+\operatorname{WF}_L(u)\subset
+                 X\times(\Gamma^*\setminus\{0\}).
+\tag{6}
+\end{equation*}
+
+For every \(X_1\Subset X\) and \(\Gamma_1\) as in (2), there are \(\gamma>0\), an integer \(N\ge0\), a constant \(C_1\), and a holomorphic function on the wedge
+
+\begin{equation*}
+W=\{x+iy:x\in X_1,\ y\in\Gamma_1,\ 0<|y|<\gamma\}
+\tag{7}
+\end{equation*}
+
+such that
+
+\begin{equation*}
+|F(x+iy)|\le C_1|y|^{-N},\qquad
+ u|_{X_1}=bF+g,\quad g\in C^L(X_1).
+\tag{8}
+\end{equation*}
+
+Here \(bF\) is the distributional limit as \(y\to0\) within \(\Gamma_1\), with every compact smooth real test. The remainder can be taken \(C^L\) on a neighborhood of \(\overline{X_1}\). Replacing \(\operatorname{WF}_L\) and \(C^L\) by ordinary smooth wavefront and \(C^\infty\) gives the corresponding smooth theorem.
+\end{theorem}
+\begin{proof}
+Choose a compact smooth cutoff \(\chi\) in \(X\), equal to one on a neighborhood of \(\overline{X_1}\). Extend \(v=\chi u\) by zero to \(\mathbb R^n\). It is a compact distribution, hence tempered. On an open real neighborhood \(O\) of \(\overline{X_1}\) with closure still inside \(\{\chi=1\}\), its local wavefront is that of \(u\). This is the controlled localization and restriction result already proved in the conic lesson and Exercise 5 of the boundary-characterization lesson. Only this local equality is used; multiplying by a general smooth cutoff is not asserted to preserve analytic regularity everywhere.
+
+If \(D=\Gamma^*\cap S^{n-1}\) is empty, (6) and the projection theorem make \(u\) regular in the required class on \(X\). Take \(F=0\) and \(g=u\) on the smaller set. In the smooth case, the smooth projection proof follows from a finite angular cover, the compact-cutoff convolution estimate and Fourier inversion, as in the earlier lesson. This handles the empty dual without a strict separation argument.
+
+Otherwise use Lemma 1 to obtain \(M,m\). The compact set \(E=S^{n-1}\setminus M\) contains no allowed wavefront direction. The exact boundary characterization therefore makes \(V\) regular at every \(x-i\theta\) for \(x\in\overline O\), \(\theta\in E\). Lemma 2 proves that
+
+\begin{equation*}
+g=\int_E B_{-\theta}\,d\sigma(\theta),\qquad
+ h=\int_M B_{-\theta}\,d\sigma(\theta),\qquad v=g+h
+\tag{9}
+\end{equation*}
+
+has the asserted regular remainder near \(\overline{X_1}\). The integrals in (9) are distributions on the whole real space; the regularity statement for \(g\) is on that neighborhood.
+
+Set
+
+\begin{equation*}
+F(z)=\int_M V(z-i\theta)\,d\sigma(\theta).
+\tag{10}
+\end{equation*}
+
+For \(y\in\Gamma_1\), \(0<|y|<m\), (3) gives
+
+\begin{equation*}
+\begin{aligned}
+ |y-\theta|^2&=1-2y\cdot\theta+|y|^2
+                      \le1-m|y|,\\
+ 1-|y-\theta|&=\frac{1-|y-\theta|^2}{1+|y-\theta|}
+                      \ge\frac m2|y|,
+                \qquad\theta\in\overline M.
+ \end{aligned}
+\tag{11}
+\end{equation*}
+
+Thus every integrand in (10) lies inside the unit tube. On compact subsets of this wedge it remains a common positive distance from the sphere. The polynomial bound (4) and polydisk Cauchy therefore justify differentiation under the finite sphere integral and prove holomorphy. Since \(X_1\) is bounded, (4) and (11) give (8) with \(N=B\), after enlarging the constant and choosing \(0<\gamma<\min(m,1)\).
+
+To identify the boundary, fix \(\phi\in C_c^\infty(X_1)\). Closed-ball continuity in (4), applied to this test, is uniform on the compact closed ball. Since \((y-\theta)-(-\theta)=y\), it gives
+
+\begin{equation*}
+\sup_{\theta\in\overline M}
+   \left|V(\,\cdot+i(y-\theta))(\phi)-B_{-\theta}(\phi)\right|
+                \longrightarrow0.
+\tag{12}
+\end{equation*}
+
+The common seminorm bound permits integration over \(M\). Consequently \(bF=h\) on \(X_1\). Equation (9) and \(v=u\) there prove (8), for every approach in the stated cone. The same construction and Lemma 2 with fixed-order constants prove the smooth version. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/from-wavefront-cones-to-holomorphic-wedges.md:71-94}
+\unituses{\ref{ma:a-strict-inner-cone-has-a-uniform-positive-pairing-margin-with-a-neighborhood-of-the-dual-sphere-an01}, \ref{ma:compact-angular-integration-of-regular-spherical-traces-preserves-the-same-local-regularity-class-an01}, \ref{ma:the-spherical-boundary-regularity-locus-is-exactly-the-complement-of-each-wavefront-class-an01}, \ref{ma:local-compact-extensions-give-a-cutoff-independent-spherical-test-of-wavefront-regularity-an01}, \ref{ma:every-tempered-distribution-has-a-normalized-spherical-tube-representation-with-a-closed-ball-boundary-family-an01}, \ref{ma:a-finite-complex-angular-measure-integrates-the-spherical-boundary-family-into-a-tempered-distribution-an01}, \ref{ma:growth-wavefront-local-transfer}, \ref{ma:growth-wavefront-singular-support-projection}, \ref{ma:controlled-smooth-cutoff-sequences}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:polydisk-cauchy-power-series}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}The dimension n is at least one and all distribution pairings are complex-linear. Fourier transform uses exp(-i x dot xi). Gamma is a nonempty open convex cone invariant under positive scaling, with the full space allowed; Gamma-star consists of covectors having nonnegative pairing with every vector of Gamma. Gamma\_1 is a nonempty open convex cone whose nonzero closed directions lie inside Gamma. In dimension one Gamma\_1 may equal Gamma. Real localization sets X\_1 have compact closure in X. A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. Spherical representations use ordinary area, boundary values B\_omega at x+i omega, and the opposite-point direction x-i theta. \end{standing}
+\begin{corollary}[An analytic remainder can be absorbed to give an exact holomorphic wedge boundary]\label{ma:an-analytic-remainder-can-be-absorbed-to-give-an-exact-holomorphic-wedge-boundary-an01}
+Under (6) with \(\operatorname{WF}_A\), \(F\) in Theorem 3 can be chosen with
+
+\begin{equation*}
+bF=u|_{X_1}.
+\tag{13}
+\end{equation*}
+\end{corollary}
+\begin{proof}
+The remainder \(g\) is analytic on a neighborhood of \(\overline{X_1}\). Apply Lemma 4 to that compact set, and replace \(F\) by \(F+G\), shrinking \(\gamma\) if necessary. The boundary of \(G\) is its ordinary real trace, uniformly on each compact test support. Thus (8) becomes (13). Boundedness of \(G\) on the smaller tube preserves the polynomial estimate, also when \(N=0\), since \(\gamma\le1\). This includes the empty-dual case. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/from-wavefront-cones-to-holomorphic-wedges.md:153-158}
+\unituses{\ref{ma:a-dual-cone-wavefront-bound-gives-a-polynomial-growth-holomorphic-wedge-modulo-a-regular-function-an01}, \ref{ma:a-real-analytic-function-near-a-compact-set-extends-to-a-uniform-bounded-smaller-complex-tube-an01}}\end{unitnotes}
+
+\section{Local spherical regularity tests}
+\begin{standing}The dimension n is at least one. Fourier transform uses exp(-i x dot xi) with inverse factor (2pi)\textasciicircum{}(-n), with complex-linear distribution pairings. U is the normalized spherical tube representation of the tempered distribution u; its boundary family B\_omega has ordinary Euclidean sphere average u. The growth sequence is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. Boundary L-regularity requires bounds A(B L\_k)\textasciicircum{}k for every real derivative of order k on one fixed complex ball intersected with |Im z|<1. Smooth boundary regularity permits separate constants C\_alpha on one common ball. Cauchy–Riemann equations identify imaginary derivatives with real derivatives. \end{standing}
+\begin{exercise}[Local compact extensions give a cutoff-independent spherical test of wavefront regularity]\label{ma:local-compact-extensions-give-a-cutoff-independent-spherical-test-of-wavefront-regularity-an01}
+Let \(u\in\mathcal D'(X)\), where \(X\) is any open subset of \(\mathbb R^n\), and let \(x_0\in X\). Choose \(\chi\in C_c^\infty(X)\) equal to one near \(x_0\), extend \(\chi u\) by zero, and form its tube function. Show that Theorem 3 tests the wavefront of \(u\) at \(x_0\), independently of \(\chi\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The compact distribution \(\chi u\) is tempered by its finite-order bound. Near \(x_0\) it agrees with \(u\). The definition of \(L\)-regularity is unchanged on restricting to a smaller neighborhood: a witness equal to one distribution there is a witness for the other. Compact supports can be placed inside that neighborhood using the controlled localization Theorem 3 of the conic lesson. This proves the local equality of their \(L\)-wavefront sets. The smooth version follows from the cutoff transfer (16). Thus Theorem 3 applies to the original local wavefront. If \(\chi_1,\chi_2\) are two choices, their compactly supported difference \((\chi_1-\chi_2)u\) vanishes on a fixed neighborhood of \(x_0\). Its tube function extends holomorphically near every \(x_0-i\theta\), by the off-support theorem. Adding this function preserves (4), smooth bounds, and existence of holomorphic extension in both directions, after shrinking the neighborhood. This also proves independence directly at the boundary. No global extension of \(u\) and no identification of \(X\) with Euclidean space is required. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/boundary-regularity-and-conic-decomposition.md:298-298}
+\unituses{\ref{ma:growth-wavefront-local-transfer}, \ref{ma:compact-wavefront-frequency-projection}, \ref{ma:controlled-smooth-cutoff-sequences}, \ref{ma:the-spherical-boundary-regularity-locus-is-exactly-the-complement-of-each-wavefront-class-an01}, \ref{ma:uniformly-bounded-distributions-vanishing-on-a-ball-have-uniformly-holomorphic-spherical-remainders-there-an01}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
+
+\section{Local wedge boundaries}
+\begin{standing}n>=1; all distribution pairings are complex linear. Fourier transformation uses exp(-i x dot xi). Analytic wavefront witnesses have one compact support, one uniform finite-order bound and one common neighborhood on which they equal the distribution. The analytic scale is L\_N=N+1; positive conicity concerns nonzero real covectors. Holomorphic functions are jointly continuous and complex differentiable on each coordinate slice, so the earlier polydisk result supplies smoothness and power series. X is open in R\textasciicircum{}n and Gamma is a nonempty open convex cone. For proper Gamma, one holomorphic function has the local wedge property of\#14 on every relatively compact real neighborhood and every strict subcone; no uniform whole-cone growth bound is assumed. For Gamma=R\textasciicircum{}n there is an actual complex neighborhood with ordinary trace. Replace the global full-cone growth assumption by the exact local wedge definition\#14: for each relatively compact real U and strict V one has a possibly different height, nonnegative integer m and constant. The conclusion is uniform within each fixed V only.\end{standing}
+\begin{theorem}[local wedges with strict cone growth have one distributional boundary]\label{ma:local-wedges-with-strict-cone-growth-have-one-distributional-boundary}
+Under (B1)--(B2) there is a unique \(u\in\mathcal D'(X)\) such that, for every \(U,V\) as above and every \(\phi\in C_c^\infty(U)\),
+\begin{equation*}
+u(\phi)=\lim_{\substack{y\in V\\|y|\to0}}
+                       \int_U f(x+iy)\phi(x)\,dx.
+\tag{B3}
+\end{equation*}
+On a fixed compact test support, the slices in a fixed \(V\) have a uniform bound by the derivatives through order \(m+1\), with \(m\) from (B2). The same limit holds for tests converging in that seminorm with common compact support. Moreover,
+\begin{equation*}
+\operatorname{WF}_A(u)\subset X\times(\Gamma^*\setminus\{0\}).
+\tag{B4}
+\end{equation*}
+The convergence asserted in (B3) is uniform in the direction of approach within each fixed \(V\). No one growth bound over the whole of \(\Gamma\) is part of the hypothesis.
+\end{theorem}
+\begin{proof}
+For fixed \(U,V\), Theorem 2.1 and Corollary 2.2 of the cone-boundary lesson apply on \(T_V(U,\epsilon)\). They give a boundary \(u_{U,V}\), the stated finite-order bound and the moving-test limit.
+
+We verify that these local boundaries agree even for disjoint cones \(V\). Given two vectors \(Y,Z\in\Gamma\), the segment \(K=[Y,Z]\) is a compact subset of \(\Gamma\), and it avoids zero. Choose \(\delta>0\) so that
+\(K+\overline{B(0,\delta)}\subset\Gamma\). This set is compact and still avoids zero. Define
+\begin{equation*}
+W=\{t(sY+(1-s)Z+w):
+                  t>0,\ 0\le s\le1,\ |w|<\delta\}.
+\tag{B5}
+\end{equation*}
+It is the positive cone on the open convex set \(K+B(0,\delta)\), hence is open and convex: a positive sum is its total coefficient times a convex combination in that set. Its closed unit directions lie in \(\Gamma\). Indeed normalize any convergent sequence of its nonzero vectors; the normalized bases lie in the compact set of normalizations of \(K+\overline{B(0,\delta)}\), all of which belong to \(\Gamma\). Thus \(W\) is strictly inside \(\Gamma\) and contains both \(Y,Z\).
+
+For any two strict cones \(V_1,V_2\), take \(Y\in V_1\), \(Z\in V_2\) and use (B5). The boundary from \(V_1\) agrees with the boundary from \(W\) by evaluating both limits along the ray \(tY\). The boundary from \(V_2\) agrees with it along \(tZ\). The heights may be shortened to their common positive minimum; this does not change either limit. Therefore \(u_{U,V}\) is independent of \(V\).
+
+The same ray comparison on test supports proves agreement when the real neighborhoods overlap. The complete local gluing theorem in Local data and compatible products, Theorem 2.1, supplies \(u\) on \(X\). Equivalently, a finite test partition defines its value, and agreement on overlaps makes that value independent of the partition. Every compact support has an open neighborhood compactly inside \(X\), so one such neighborhood and one cone give its finite-order continuity bound. This proves that the glued object is a distribution. It also proves uniqueness and all the limits and bounds claimed in (B3), including the moving-test assertion.
+
+\textbf{Proof: excluding the forbidden frequencies.} If \(\xi_0\notin\Gamma^*\), choose \(Y\in\Gamma\) with \(Y\cdot\xi_0<0\). Choose a strict cone \(V\) about \(Y\). On every relatively compact real neighborhood, (B2) is precisely the uniform hypothesis needed for Theorem 2, now applied with \(V\) in place of \(\Gamma\). Since \(\xi_0\notin V^*\), that theorem excludes \((x_0,\xi_0)\). Its actual boundary is the glued \(u\), by (B3). This proves (B4) at every \(x_0\). When \(\Gamma=\mathbb R^n\), the polydisk power-series proof gives an analytic ordinary trace, the dual is \(\{0\}\), and all the asserted conclusions follow directly. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-boundaries-and-analytic-directions.md:266-277}
+\unituses{\ref{ma:holomorphic-boundaries-have-analytic-wavefront-in-the-positive-dual-cone}, \ref{ma:the-positive-dual-of-an-open-convex-cone-is-closed-and-conic}, \ref{ma:strict-subcones-and-locally-polynomial-holomorphic-wedges}, \ref{ma:two-directions-of-a-proper-open-cone-share-a-strict-convex-subcone}, \ref{ma:holomorphic-full-cone-boundary}, \ref{ma:moving-tests-full-cone-boundary}, \ref{ma:polydisk-cauchy-power-series}, \ref{ma:full-space-cone-ordinary-trace}, \ref{ma:compatible-local-distributions-glue-with-a-common-order-bound-and-local-weak-limits-an01}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+
+\section{Local wedge definitions}
+\begin{standing}X is open in R\textasciicircum{}n, n>=1, Gamma is a nonempty open convex cone, and all heights are positive. Holomorphic means the coordinate convention stated in the lesson. This is a definition for a proper nonempty open convex cone plus the separately stated full-space convention; no boundary-existence proof is claimed in this unit.\end{standing}
+\begin{definition}[strict subcones and locally polynomial holomorphic wedges]\label{ma:strict-subcones-and-locally-polynomial-holomorphic-wedges}
+Suppose first that \(\Gamma\ne\mathbb R^n\). Call a nonempty open convex cone \(V\) \emph{strictly inside} \(\Gamma\) when
+\begin{equation*}
+\overline V\cap S^{n-1}\subset\Gamma.
+\tag{B1}
+\end{equation*}
+The left side is compact, so this condition includes a positive angular separation from the complement of \(\Gamma\). In particular a sufficiently small cone about any \(Y\in\Gamma\) has this property.
+
+Let \(f\) be one holomorphic function on an open subset of \(\mathbb C^n\) with the following local wedge property. For every open \(U\) with compact closure in \(X\), and every such \(V\), there are \(\epsilon>0\), an integer \(m\ge0\) and \(C<\infty\) for which \(f\) is defined throughout \(T_V(U,\epsilon)\) and
+\begin{equation*}
+|f(x+iy)|\le C|y|^{-m}
+ \quad(x\in U,\ y\in V,\ 0<|y|<\epsilon).
+\tag{B2}
+\end{equation*}
+All three quantities may depend on \(U,V\). The same \(f\) is used on overlaps. For the full-space cone \(\Gamma=\mathbb R^n\), use the separate convention that \(f\) is holomorphic on a complex neighborhood of \(X\), with its ordinary trace.
+\end{definition}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-boundaries-and-analytic-directions.md:251-264}\end{unitnotes}
+
+\section{Opposite wedge boundaries}
+\begin{standing}X is an arbitrary open subset of R\textasciicircum{}n, n>=1. Distribution pairings are complex linear. Fourier transformation uses exp(-i x dot xi), so at imaginary height y the exponential has modulus exp(y dot xi). Gamma is a nonempty open convex cone invariant under all positive dilations; its closure may contain lines. A proper cone here means Gamma is not R\textasciicircum{}n, equivalently 0 is not in Gamma. Holomorphic means jointly continuous and complex differentiable on coordinate slices; the polydisk theorem supplies smoothness, Cauchy–Riemann equations and local power series. For the full-cone theorem f is holomorphic on x in X, y in Gamma, |y|<gamma, with gamma>0. On each slightly enlarged compact real support there are m>=0 an integer, C and a positive permitted height with |f(x+i y)|<=C|y|\textasciicircum{}-m uniformly in all sufficiently small directions of Gamma. The positive dual consists of xi with Y dot xi>=0 for every Y in Gamma. Frequency covectors are nonzero. Analytic wavefront witnesses are sequences bounded in the strong dual of C\textasciicircum{}infinity, with one compact support and one uniform finite-order bound; they equal the distribution on a fixed neighborhood and satisfy A(B(N+1)/|xi|)\textasciicircum{}N on an open frequency cone. All displayed convergence on a fixed cone is a full neighborhood limit, not only a fixed-ray limit. \end{standing}
+\begin{exercise}[a common boundary from opposite open cones is real analytic]\label{ma:a-common-boundary-from-opposite-open-cones-is-real-analytic}
+Suppose \(f_+\) and \(f_-\) satisfy the theorem on the cones \(\Gamma\) and \(-\Gamma\), over the same real base, and have the same boundary distribution \(u\). Prove that \(u\) is real analytic throughout that base.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Theorem 2 places \(\operatorname{WF}_A(u)\) in the intersection of the two nonzero dual cones. A vector in \(\Gamma^*\cap(-\Gamma)^*\) has zero pairing with every \(Y\in\Gamma\). Since \(\Gamma\) is open, choose \(Y_0\in\Gamma\) and small \(h>0\) with \(Y_0+he_j\in\Gamma\) for each coordinate vector. Subtracting their zero pairings gives \(h\xi_j=0\) for every \(j\); thus \(\xi=0\). The nonzero intersection is empty. The analytic wavefront projection theorem now gives empty analytic singular support, so \(u\) is real analytic. This proves a statement about the common boundary; no larger holomorphic continuation domain has been presumed. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-boundaries-and-analytic-directions.md:322-322}
+\unituses{\ref{ma:holomorphic-boundaries-have-analytic-wavefront-in-the-positive-dual-cone}, \ref{ma:the-positive-dual-of-an-open-convex-cone-is-closed-and-conic}, \ref{ma:growth-wavefront-singular-support-projection}}\end{unitnotes}
+
+\section{Pole wavefront examples}
+\begin{standing}n>=1; all distribution pairings are complex linear. Fourier transformation uses exp(-i x dot xi). Analytic wavefront witnesses have one compact support, one uniform finite-order bound and one common neighborhood on which they equal the distribution. The analytic scale is L\_N=N+1; positive conicity concerns nonzero real covectors. Holomorphic functions are jointly continuous and complex differentiable on each coordinate slice, so the earlier polydisk result supplies smoothness and power series. Here X=R; the upper and lower simple-pole boundary distributions and the symmetric principal value are exactly those of the earlier Cauchy formula, with upper value pv(1/x)-i pi delta\_0.\end{standing}
+\begin{exercise}[the lower pole and principal value have negative and both analytic rays]\label{ma:the-lower-pole-and-principal-value-have-negative-and-both-analytic-rays}
+Compute the analytic wavefront sets of \((x-i0)^{-1}\) and \(\operatorname{pv}(1/x)\). Explain why adding the upper and lower poles has different directional behavior from either summand alone.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Complex conjugation of the upper pole gives the lower pole, because it conjugates the functions at positive height and their distributional limits. Conjugation reflects wavefront covectors by Exercise 2 of the preceding wavefront lesson. Formula (17) therefore gives only the negative ray over zero for \((x-i0)^{-1}\). The pole formulas give
+\((x+i0)^{-1}+(x-i0)^{-1}=2\operatorname{pv}(1/x)\). Away from zero, this principal value is the analytic function \(1/x\). At zero it has no continuous representative, by the unbounded restriction away from zero used above. It is real, so the preceding conjugation argument makes its analytic wavefront set symmetric. Projection provides at least one direction; symmetry and conicity provide both. Thus \(\operatorname{WF}_A(\operatorname{pv}(1/x))=\{(0,\xi):\xi\ne0\}\). The sum gathers the two possible orientations, consistently with the wavefront inclusion for sums. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-boundaries-and-analytic-directions.md:333-333}
+\unituses{\ref{ma:every-upper-linear-pole-has-exactly-the-positive-conormal-analytic-ray}, \ref{ma:simple-pole-boundary-values-and-jump}, \ref{ma:growth-wavefront-singular-support-projection}, \ref{ma:growth-wavefront-under-algebra-and-differentiation}, \ref{ma:wavefront-conjugation-reflects-covectors}, \ref{ma:derivative-growth-wavefront-definition}, \ref{ma:locally-integrable-functions-are-determined-almost-everywhere-by-tests}}\end{unitnotes}
+
+\section{Regular remainder counterexamples}
+\begin{standing}n>=1; all distribution pairings are complex linear. Fourier transformation uses exp(-i x dot xi). Analytic wavefront witnesses have one compact support, one uniform finite-order bound and one common neighborhood on which they equal the distribution. The analytic scale is L\_N=N+1; positive conicity concerns nonzero real covectors. Holomorphic functions are jointly continuous and complex differentiable on each coordinate slice, so the earlier polydisk result supplies smoothness and power series. Here h=exp(-1/x²) for x>0 and0 for x<=0. The comparison boundary is the zero holomorphic function on the upper half-plane.\end{standing}
+\begin{exercise}[a smooth flat remainder creates both analytic directions]\label{ma:a-smooth-flat-remainder-creates-both-analytic-directions}
+On \(\mathbb R\), set \(h(x)=e^{-1/x^2}\) for \(x>0\) and \(h(x)=0\) for \(x\le0\). Prove that it is smooth, that it is not analytic at zero, and that its analytic wavefront over zero consists of both nonzero directions. Use the zero holomorphic function on the upper half-plane to explain the last sentence of Corollary 4.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} On the positive half-line every derivative is a polynomial in \(1/x\) times \(e^{-1/x^2}\), by induction with the product and chain rules. For every \(q\ge0\),
+\(x^{-q}e^{-1/x^2}\to0\): writing \(s=1/x^2\), use \(e^s\ge s^k/k!\) with an integer \(k>q/2\). The same bound with one extra inverse power makes each difference quotient at zero tend to zero. Induction therefore extends all derivatives continuously across zero, with \(h^{(j)}(0)=0\). The function is smooth.
+
+If it were analytic at zero, its convergent Taylor series there would be zero and would make it vanish on a neighborhood, contradicting \(h(x)>0\) for \(x>0\). The analytic-wavefront projection theorem consequently gives at least one analytic singular direction over zero. Since \(h\) is real, the conjugation identity reflects that direction; positive conicity then supplies both rays. Its smooth wavefront is empty. For \(f=0\) on the upper half-plane the boundary is zero and the allowed nonzero dual cone is the positive ray. Adding \(h\) produces a negative analytic direction as well, although (B6) remains valid with both smooth wavefronts empty. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-boundaries-and-analytic-directions.md:370-370}
+\unituses{\ref{ma:growth-wavefront-singular-support-projection}, \ref{ma:wavefront-conjugation-reflects-covectors}, \ref{ma:derivative-growth-wavefront-definition}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+
+\section{Regular remainders}
+\begin{standing}n>=1; all distribution pairings are complex linear. Fourier transformation uses exp(-i x dot xi). Analytic wavefront witnesses have one compact support, one uniform finite-order bound and one common neighborhood on which they equal the distribution. The analytic scale is L\_N=N+1; positive conicity concerns nonzero real covectors. Holomorphic functions are jointly continuous and complex differentiable on each coordinate slice, so the earlier polydisk result supplies smoothness and power series. X is open in R\textasciicircum{}n and Gamma is a nonempty open convex cone. For proper Gamma, one holomorphic function has the local wedge property of\#14 on every relatively compact real neighborhood and every strict subcone; no uniform whole-cone growth bound is assumed. For Gamma=R\textasciicircum{}n there is an actual complex neighborhood with ordinary trace. The base boundary is that of\#3. Smooth-wavefront invariance holds for arbitrary smooth h; analytic-wavefront invariance requires real-analytic h. The final noninvariance assertion has its proof later in\#11.\end{standing}
+\begin{corollary}[smooth and analytic remainders preserve the corresponding wavefront]\label{ma:smooth-and-analytic-remainders-preserve-the-corresponding-wavefront}
+For the boundary \(u\) of Theorem 3 and any \(h\in C^\infty(X)\),
+\begin{equation*}
+\operatorname{WF}(u+h)=\operatorname{WF}(u)
+        \subset X\times(\Gamma^*\setminus\{0\}).
+\tag{B6}
+\end{equation*}
+If \(h\) is real analytic, then also
+\begin{equation*}
+\operatorname{WF}_A(u+h)=\operatorname{WF}_A(u).
+\tag{B7}
+\end{equation*}
+A merely smooth \(h\) need not preserve (B4).
+\end{corollary}
+\begin{proof}
+A localized smooth function has rapidly decreasing Fourier transform, by repeated integration by parts. Adding it preserves rapid decay in both directions of the implication, since \(u=(u+h)-h\). This proves the equality in (B6) directly from the smooth-wavefront definition. The inclusion follows from (B4) and the proved comparison \(\operatorname{WF}\subset\operatorname{WF}_A\). For analytic \(h\), the analytic projection theorem gives empty analytic wavefront; applying the finite-sum inclusion first to \(u+h\) and then to \(u=(u+h)-h\) gives (B7). Exercise 7 proves the failure for a merely smooth remainder. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-boundaries-and-analytic-directions.md:296-307}
+\unituses{\ref{ma:local-wedges-with-strict-cone-growth-have-one-distributional-boundary}, \ref{ma:a-smooth-flat-remainder-creates-both-analytic-directions}, \ref{ma:growth-wavefront-singular-support-projection}, \ref{ma:growth-wavefront-scale-comparison}, \ref{ma:growth-wavefront-under-algebra-and-differentiation}, \ref{ma:derivative-growth-wavefront-definition}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}}\end{unitnotes}
+
+\section{Scalar boundaries}
+\begin{standing}Pairings are complex bilinear and Fourier transform uses exp(-ix dot xi), inverse(2pi)\textasciicircum{}-n. For the quadratic results n>=2,A is real symmetric invertible,Q(x)=x\textasciicircum{}T A x,B(xi)=xi\textasciicircum{}T A\textasciicircum{}-1 xi,P\_A=sum(A\textasciicircum{}-1)\_jk partial\_j partial\_k,d\_A=sqrt(|det A|),and(p,q) is its positive/negative signature. For n>=3 alpha=1-n/2; U\_plus/minus is the unique global homogeneous extension of degree2-n of Q\textasciicircum{}*(s plus/minus i0)\textasciicircum{}alpha from punctured space, and V\_plus/minus is the same extension of Q\textasciicircum{}*chi\_plus/minus\textasciicircum{}alpha, with chi\_plus\textasciicircum{}beta=s\_+\textasciicircum{}beta/Gamma(beta+1) and chi\_minus\textasciicircum{}beta=chi\_plus\textasciicircum{}beta(-s), understood as entire distributions. In n2,U\_plus/minus=log|Q| plus/minus i pi H(-Q),V\_plus=H(Q),V\_minus=H(-Q). c\_n=(2-n)|S\textasciicircum{}(n-1)| for n>=3 and c\_2=4pi. C\_plus/minus are nonvertex covectors(x,tau dQ(x)),Q(x)=0,plus/minus tau>0; C includes both signs. V is the full punctured vertex fibre; N is its subset B(xi)=0. For derivative-growth assertions L0=1,k<=Lk<=L(k+1)<=C Lk. Submersion pullbacks use scalar distribution pullbacks with their full absolute Jacobians.\end{standing}
+\begin{lemma}[Scalar powers and logarithms satisfy the analytic boundary theorem hypotheses and are analytic off zero]\label{ma:analyticity-and-growth-of-scalar-boundary-functions}
+For real \(\alpha<0\), choose the holomorphic branch \(z^\alpha=\exp(\alpha\operatorname{Log}z)\) in the upper half-plane, with argument between zero and \(\pi\). At \(z=s+it\), \(t>0\),
+\begin{equation*}
+|z^\alpha|=|z|^\alpha\le t^\alpha.
+\tag{B2}
+\end{equation*}
+On \(0<t<1\), this is bounded by \(t^{-m}\) for any integer \(m\ge-\alpha\). The boundary-power construction identifies its boundary as \(b_+^\alpha\). The dual of the positive imaginary ray is the nonnegative frequency ray in our Fourier convention. The cited boundary theorem therefore excludes all negative analytic directions.
+
+The same theorem applies to the upper logarithm. On a bounded real interval and \(0<t<1\), its argument is bounded by \(\pi\), its positive logarithmic part is bounded, and its negative logarithmic part is at most \(|\log t|\). Consequently
+\begin{equation*}
+|\operatorname{Log}(s+it)|\le C+|\log t|
+                             \le C'(1+t^{-1}).
+\tag{B3}
+\end{equation*}
+The last inequality follows, for example, from
+\(-\log t=\int_t^1v^{-1}\,dv\le t^{-1}\).
+The boundary is \(\ell_+\), by the earlier logarithmic limit. Thus it too has no negative analytic direction.
+
+Both boundary functions are real analytic away from zero, including on the negative real half-line: near each nonzero real point their chosen branch has a holomorphic extension to a small disk avoiding zero. One can construct that local branch by the convergent logarithm series about the point, choosing its constant to match the upper value. The local analytic-function criterion therefore excludes every covector away from zero. Lemma 1 and (B1) force the positive ray at zero. This proves the upper-sign equalities. The lower branches satisfy the same polynomial bounds on the lower half-plane, whose imaginary cone has nonpositive dual; the same argument, with Lemma 1's lower ray, proves their equalities.
+\end{lemma}
+\begin{proof}
+For real \(\alpha<0\), choose the holomorphic branch \(z^\alpha=\exp(\alpha\operatorname{Log}z)\) in the upper half-plane, with argument between zero and \(\pi\). At \(z=s+it\), \(t>0\),
+\begin{equation*}
+|z^\alpha|=|z|^\alpha\le t^\alpha.
+\tag{B2}
+\end{equation*}
+On \(0<t<1\), this is bounded by \(t^{-m}\) for any integer \(m\ge-\alpha\). The boundary-power construction identifies its boundary as \(b_+^\alpha\). The dual of the positive imaginary ray is the nonnegative frequency ray in our Fourier convention. The cited boundary theorem therefore excludes all negative analytic directions.
+
+The same theorem applies to the upper logarithm. On a bounded real interval and \(0<t<1\), its argument is bounded by \(\pi\), its positive logarithmic part is bounded, and its negative logarithmic part is at most \(|\log t|\). Consequently
+\begin{equation*}
+|\operatorname{Log}(s+it)|\le C+|\log t|
+                             \le C'(1+t^{-1}).
+\tag{B3}
+\end{equation*}
+The last inequality follows, for example, from
+\(-\log t=\int_t^1v^{-1}\,dv\le t^{-1}\).
+The boundary is \(\ell_+\), by the earlier logarithmic limit. Thus it too has no negative analytic direction.
+
+Both boundary functions are real analytic away from zero, including on the negative real half-line: near each nonzero real point their chosen branch has a holomorphic extension to a small disk avoiding zero. One can construct that local branch by the convergent logarithm series about the point, choosing its constant to match the upper value. The local analytic-function criterion therefore excludes every covector away from zero. Lemma 1 and (B1) force the positive ray at zero. This proves the upper-sign equalities. The lower branches satisfy the same polynomial bounds on the lower half-plane, whose imaginary cone has nonpositive dual; the same argument, with Lemma 1's lower ray, proves their equalities.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/quadratic-cones-point-sources-and-vertex-directions.md:498-515}
+\unituses{\ref{ma:local-holomorphic-logarithm}, \ref{ma:principal-logarithm-on-the-slit-plane}, \ref{ma:real-exponential-logarithm-powers}, \ref{ma:holomorphic-boundaries-have-analytic-wavefront-in-the-positive-dual-cone}}\end{unitnotes}
+
+\section{Sharp pole orientation}
+\begin{standing}n>=1; all distribution pairings are complex linear. Fourier transformation uses exp(-i x dot xi). Analytic wavefront witnesses have one compact support, one uniform finite-order bound and one common neighborhood on which they equal the distribution. The analytic scale is L\_N=N+1; positive conicity concerns nonzero real covectors. Holomorphic functions are jointly continuous and complex differentiable on each coordinate slice, so the earlier polydisk result supplies smoothness and power series. Here the base is all R\textasciicircum{}n, a is a fixed nonzero real vector, k>=1 is an integer, and f(z)=(a dot z)\textasciicircum{}-k on a dot Im z>0. The theorem does not claim one radial bound over that entire half-space; its analytic estimate uses narrower cones.\end{standing}
+\begin{theorem}[every upper linear pole has exactly the positive conormal analytic ray]\label{ma:every-upper-linear-pole-has-exactly-the-positive-conormal-analytic-ray}
+Let \(a\in\mathbb R^n\setminus\{0\}\) and let \(k\ge1\) be an integer. The holomorphic function
+\(F(z)=(a\cdot z)^{-k}\) is defined wherever \(a\cdot\operatorname{Im}z>0\). We will calculate the analytic wavefront set of its upper boundary distribution \(u_{a,k}\):
+
+\begin{equation*}
+\operatorname{WF}_A(u_{a,k})
+   =\{(x,ta):a\cdot x=0,\ t>0\}.
+\tag{17}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+First identify the distribution without assuming a general pullback theorem. Choose an index \(j\) with \(a_j\ne0\). Use the real coordinates \(s=a\cdot x\) and \(t=(x_l)_{l\ne j}\). Then
+\(x_j=(s-\sum_{l\ne j}a_lt_l)/a_j\), and the absolute Jacobian for \(dx\) is \(|a_j|^{-1}\,ds\,dt\). For \(\phi\in C_c^\infty(\mathbb R^n)\), define
+
+\begin{equation*}
+\psi(s)=|a_j|^{-1}\int_{\mathbb R^{n-1}}
+                       \phi(x(s,t))\,dt.
+\tag{18}
+\end{equation*}
+
+The transformed support is compact. A single compact integration box in \(t\) suffices, and each \(s\)-derivative can be passed under that integral by uniform difference quotients. Thus \(\psi\) is a smooth compact test. In dimension one, (18) means \(\psi(s)=|a_1|^{-1}\phi(s/a_1)\), with no tangential integral. At a height \(y\) with \(a\cdot y>0\), the affine integration rule gives
+
+\begin{equation*}
+\int (a\cdot(x+iy))^{-k}\phi(x)\,dx
+       =\int (s+i(a\cdot y))^{-k}\psi(s)\,ds.
+\tag{19}
+\end{equation*}
+
+The proved one-variable upper-pole limit makes the right side tend to \((s+i0)^{-k}(\psi)\). This defines \(u_{a,k}\) and shows that every approach cone within the positive half-space gives the same boundary whenever its limit is considered.
+
+For any \(Y\) with \(a\cdot Y>0\), choose
+\(0<\delta<a\cdot Y/|Y|\). The cone
+
+\begin{equation*}
+\Gamma_\delta=\{y:a\cdot y>\delta|y|\}
+\tag{20}
+\end{equation*}
+
+is open, nonempty and convex: for positive combinations the strict linear inequalities add, and the triangle inequality bounds the norm of the combination. It contains \(Y\). On this cone,
+\(|F(x+iy)|\le\delta^{-k}|y|^{-k}\), so Theorem 2 applies. Consequently every \(\xi\) for which some such \(Y\) has \(Y\cdot\xi<0\) is excluded.
+
+The only nonzero covectors not excluded this way are positive multiples of \(a\). To verify this directly, write
+\(\xi=\lambda a+\xi_\perp\), with \(a\cdot\xi_\perp=0\). If \(\xi_\perp\ne0\), choose \(Y=a-T\xi_\perp\). Then \(a\cdot Y=|a|^2>0\), whereas
+\(\xi\cdot Y=\lambda|a|^2-T|\xi_\perp|^2<0\) for sufficiently large \(T\). If \(\xi_\perp=0\) and \(\xi\) is not a positive multiple, its nonzero coefficient \(\lambda\) is negative and \(Y=a\) works. This proves the upper inclusion in (17) in the frequency variable.
+
+At a point with \(a\cdot x\ne0\), the boundary equals the ordinary analytic function \((a\cdot x)^{-k}\). The equality follows from uniform convergence on compact sets separated from the zero hyperplane. Analyticity follows by expanding the reciprocal in its convergent geometric series near a nonzero denominator and taking its \(k\)-th power; finite products preserve real analyticity by the derivative-growth lesson. The projection theorem therefore excludes all covectors there.
+
+At a point \(x_0\) on the hyperplane, \(u_{a,k}\) cannot be represented by a continuous function in any neighborhood. If such a representative existed, uniqueness of continuous distributional representatives would identify it with \((a\cdot x)^{-k}\) off the hyperplane. Along \(x=x_0+ra\), this has modulus \((|r||a|^2)^{-k}\), unbounded as \(r\to0\), contradicting continuity near \(x_0\). In particular the boundary is not analytic there. Projection supplies at least one analytic singular covector over \(x_0\). The already proved restriction to the positive ray, and positive conicity, supply the entire ray. This proves equality in (17).
+
+For \(n=1\), \(a=1\) and \(k=1\), the earlier pole formula is
+\(u_{1,1}=\operatorname{pv}(1/x)-i\pi\delta_0\). Its analytic singular direction is positive. The negative sign in its concentrated term and the positive Fourier direction are compatible; they refer to different parts of the same Fourier convention.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-boundaries-and-analytic-directions.md:197-203}
+\unituses{\ref{ma:holomorphic-boundaries-have-analytic-wavefront-in-the-positive-dual-cone}, \ref{ma:simple-pole-boundary-values-and-jump}, \ref{ma:higher-pole-boundary-values-finite-tests}, \ref{ma:growth-wavefront-singular-support-projection}, \ref{ma:derivative-growth-wavefront-definition}, \ref{ma:derivative-growth-algebra}, \ref{ma:analytic-and-gevrey-derivative-characterization}, \ref{ma:locally-integrable-functions-are-determined-almost-everywhere-by-tests}, \ref{ma:differentiation-and-integration-of-distributional-parameters}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+
+\section{Spherical boundary examples}
+\begin{standing}The dimension n is at least one. Fourier transform uses exp(-i x dot xi) with inverse factor (2pi)\textasciicircum{}(-n), with complex-linear distribution pairings. U is the normalized spherical tube representation of the tempered distribution u; its boundary family B\_omega has ordinary Euclidean sphere average u. The growth sequence is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. Boundary L-regularity requires bounds A(B L\_k)\textasciicircum{}k for every real derivative of order k on one fixed complex ball intersected with |Im z|<1. Smooth boundary regularity permits separate constants C\_alpha on one common ball. Cauchy–Riemann equations identify imaginary derivatives with real derivatives. \end{standing}
+\begin{exercise}[The point-mass spherical kernel is irregular at every imaginary boundary direction over its support point]\label{ma:the-point-mass-spherical-kernel-is-irregular-at-every-imaginary-boundary-direction-over-its-support-point-an01}
+Prove directly that \(\operatorname{WF}(\delta_0)=\{0\}\times(\mathbb R^n\setminus\{0\})\), and deduce the corresponding statement for every \(\operatorname{WF}_L\). Describe what this says about the boundary regularity of \(K\), the tube function of \(\delta_0\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} At a nonzero base point choose a cutoff supported away from the origin; its product with \(\delta_0\) is zero, giving witnesses in every class. At the origin any cutoff equal to one nearby leaves \(\delta_0\) unchanged. Its Fourier transform is the constant one, which is not rapidly decreasing along any nonempty frequency cone. This proves the smooth assertion. The class sandwich \(\operatorname{WF}\subset\operatorname{WF}_L\subset\operatorname{WF}_A\), together with the zero witnesses away from the origin, gives the same exact set for every \(L\). By Theorem 3 the kernel is not smooth at any \(-i\theta\), and is not \(L\)-regular there for any admissible \(L\). At \(x-i\theta\) with \(x\ne0\), it extends holomorphically to a full neighborhood. This latter statement also follows from the off-support theorem applied to \(\delta_0\) and a small ball about \(x\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/boundary-regularity-and-conic-decomposition.md:294-294}
+\unituses{\ref{ma:dirac-wavefront-at-every-growth-scale}, \ref{ma:growth-wavefront-scale-comparison}, \ref{ma:the-spherical-boundary-regularity-locus-is-exactly-the-complement-of-each-wavefront-class-an01}, \ref{ma:uniformly-bounded-distributions-vanishing-on-a-ball-have-uniformly-holomorphic-spherical-remainders-there-an01}, \ref{ma:the-normalized-spherical-fourier-kernel-is-schwartz-on-each-interior-horizontal-slice-and-averages-to-a-point-mass-an01}}\end{unitnotes}
+\begin{standing}The dimension n is at least one. Distributions and Fourier transforms are complex-linear, with forward phase exp(-i x dot xi) and inverse factor (2pi)\textasciicircum{}(-n). The tube T is \{|Im z|<1\}; sigma is ordinary Euclidean area on S\textasciicircum{}(n-1), with mass one at each point of S\textasciicircum{}0. I(xi)=integral\_S exp(-omega dot xi) d sigma, and m\_y(xi)=exp(-y dot xi)/I(xi). A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. All limits on the closed imaginary ball are tested in the Schwartz-distribution topology specified in the source, with common finite seminorm bounds. \end{standing}
+\begin{exercise}[Arbitrary Borel angular partitions give exact sums even when their boundaries have positive area]\label{ma:arbitrary-borel-angular-partitions-give-exact-sums-even-when-their-boundaries-have-positive-area-an01}
+Let \(E_1,\ldots,E_N\) be a Borel partition of the unit sphere. Define \(u_j=\int_{E_j}B_\omega\,d\sigma\). Prove that \(u=\sum_j u_j\), and give a valid directional bound even when the partition boundaries have positive area.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Finite additivity of the integrals on Schwartz tests and (12) give the exact sum. Put \(\mu_j=1_{E_j}\sigma\). This is a finite positive measure whose support is contained in \(\overline{E_j}\), regardless of the measure of the partition boundary. Theorem 5 gives
+\(\operatorname{WF}_A(u_j)\subset\{(x,\xi):\xi\ne0,-\xi/|\xi|\in\operatorname{supp}\mu_j\}\), and hence the weaker valid bound using \(\overline{E_j}\). No null-boundary assumption was used. Formula (25) also excludes any such point at which the common tube function has the specified \(C^L\) boundary regularity. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-decompositions-of-tempered-distributions.md:327-327}
+\unituses{\ref{ma:every-tempered-distribution-has-a-normalized-spherical-tube-representation-with-a-closed-ball-boundary-family-an01}, \ref{ma:angular-boundary-integration-restricts-analytic-singular-covectors-to-the-opposite-supported-rays-an01}, \ref{ma:uniform-derivative-bounds-at-one-spherical-boundary-point-exclude-its-opposite-growth-class-wavefront-direction-an01}, \ref{ma:a-finite-complex-angular-measure-integrates-the-spherical-boundary-family-into-a-tempered-distribution-an01}, \ref{ma:general-measure-completion-convergence}}\end{unitnotes}
+\begin{standing}The dimension n is at least one. Distributions and Fourier transforms are complex-linear, with forward phase exp(-i x dot xi) and inverse factor (2pi)\textasciicircum{}(-n). The tube T is \{|Im z|<1\}; sigma is ordinary Euclidean area on S\textasciicircum{}(n-1), with mass one at each point of S\textasciicircum{}0. I(xi)=integral\_S exp(-omega dot xi) d sigma, and m\_y(xi)=exp(-y dot xi)/I(xi). A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. All limits on the closed imaginary ball are tested in the Schwartz-distribution topology specified in the source, with common finite seminorm bounds. \end{standing}
+\begin{exercise}[A nonzero zero-average sphere family cannot be the boundary family of a polynomial-growth tube function]\label{ma:a-nonzero-zero-average-sphere-family-cannot-be-the-boundary-family-of-a-polynomial-growth-tube-function-an01}
+A spherical family of tempered distributions can have zero average without vanishing. Give an example in every dimension, and prove that it cannot be the boundary family of a polynomial-growth holomorphic tube function unless it is zero.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Choose any nonzero \(h\in\mathcal S'\) and set \(H_\omega=\omega_1h\). Reflection in the first coordinate preserves surface measure and changes the sign of \(\omega_1\); hence \(\int_S\omega_1\,d\sigma=0\). The family is continuous, has a common finite seminorm bound, and its average is zero, but \(H_{e_1}=h\ne0\). If it were the boundary family of such a holomorphic tube function, Theorem 4 would identify that function with (9) for \(v=0\), which is identically zero. Its boundary family would then be zero too, a contradiction. In dimension one the same example is the pair \((h,-h)\). The uniqueness assertion concerns a single holomorphic tube function, rather than all possible families with the same average. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-decompositions-of-tempered-distributions.md:332-332}
+\unituses{\ref{ma:every-polynomial-growth-holomorphic-tube-function-is-recovered-from-its-spherical-boundary-average-an01}, \ref{ma:lipschitz-boundary-measure-and-indicator-gradient}}\end{unitnotes}
+\begin{standing}The dimension n is at least one. Distributions and Fourier transforms are complex-linear, with forward phase exp(-i x dot xi) and inverse factor (2pi)\textasciicircum{}(-n). The tube T is \{|Im z|<1\}; sigma is ordinary Euclidean area on S\textasciicircum{}(n-1), with mass one at each point of S\textasciicircum{}0. I(xi)=integral\_S exp(-omega dot xi) d sigma, and m\_y(xi)=exp(-y dot xi)/I(xi). A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. All limits on the closed imaginary ball are tested in the Schwartz-distribution topology specified in the source, with common finite seminorm bounds. \end{standing}
+\begin{example}[In one dimension the two spherical boundary multipliers are complementary logistic functions]\label{ma:in-one-dimension-the-two-spherical-boundary-multipliers-are-complementary-logistic-functions-an01}
+In dimension one, the sphere consists of two points, and
+
+\begin{equation*}
+\begin{gathered}
+ I(\xi)=2\cosh\xi,\qquad m_{+1}+m_{-1}=1,\\
+ m_{+1}(\xi)=\frac1{1+e^{2\xi}},\qquad
+ m_{-1}(\xi)=\frac1{1+e^{-2\xi}}.
+ \end{gathered}
+\tag{26}
+\end{equation*}
+
+Thus \(u=B_{+1}+B_{-1}\). The top boundary can carry only negative analytic directions, and the bottom boundary only positive ones. The smooth multipliers overlap near zero; they are not characteristic functions of half-lines.
+\end{example}
+\begin{proof}
+\begin{equation*}
+\begin{gathered}
+ I(\xi)=2\cosh\xi,\qquad m_{+1}+m_{-1}=1,\\
+ m_{+1}(\xi)=\frac1{1+e^{2\xi}},\qquad
+ m_{-1}(\xi)=\frac1{1+e^{-2\xi}}.
+ \end{gathered}
+\tag{26}
+\end{equation*}
+
+Thus \(u=B_{+1}+B_{-1}\). The top boundary can carry only negative analytic directions, and the bottom boundary only positive ones. The smooth multipliers overlap near zero; they are not characteristic functions of half-lines.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-decompositions-of-tempered-distributions.md:289-300}
+\unituses{\ref{ma:every-tempered-distribution-has-a-normalized-spherical-tube-representation-with-a-closed-ball-boundary-family-an01}, \ref{ma:angular-boundary-integration-restricts-analytic-singular-covectors-to-the-opposite-supported-rays-an01}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}The dimension n is at least one. Distributions and Fourier transforms are complex-linear, with forward phase exp(-i x dot xi) and inverse factor (2pi)\textasciicircum{}(-n). The tube T is \{|Im z|<1\}; sigma is ordinary Euclidean area on S\textasciicircum{}(n-1), with mass one at each point of S\textasciicircum{}0. I(xi)=integral\_S exp(-omega dot xi) d sigma, and m\_y(xi)=exp(-y dot xi)/I(xi). A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. All limits on the closed imaginary ball are tested in the Schwartz-distribution topology specified in the source, with common finite seminorm bounds. \end{standing}
+\begin{example}[A plane wave is represented by its complex exponential divided by the spherical denominator]\label{ma:a-plane-wave-is-represented-by-its-complex-exponential-divided-by-the-spherical-denominator-an01}
+For a plane wave \(u(x)=e^{ix\cdot\lambda}\), \(\lambda\in\mathbb R^n\), the representation is equally explicit:
+
+\begin{equation*}
+U(z)=\frac{e^{iz\cdot\lambda}}{I(\lambda)},\qquad
+ B_\omega(x)=e^{ix\cdot\lambda}
+                         \frac{e^{-\omega\cdot\lambda}}{I(\lambda)}.
+\tag{27}
+\end{equation*}
+\end{example}
+\begin{proof}
+Indeed F4 inversion on tests gives \(\widehat u=(2\pi)^n\delta_\lambda\), and substitution in (9) proves (27). Integrating the boundary coefficient gives one by (2). These individual plane-wave boundaries are analytic, so the ray bound in Theorem 5 need not be attained for every distribution.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-decompositions-of-tempered-distributions.md:306-312}
+\unituses{\ref{ma:every-tempered-distribution-has-a-normalized-spherical-tube-representation-with-a-closed-ball-boundary-family-an01}, \ref{ma:angular-boundary-integration-restricts-analytic-singular-covectors-to-the-opposite-supported-rays-an01}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:growth-wavefront-singular-support-projection}}\end{unitnotes}
+\begin{standing}The dimension n is at least one. Distributions and Fourier transforms are complex-linear, with forward phase exp(-i x dot xi) and inverse factor (2pi)\textasciicircum{}(-n). The tube T is \{|Im z|<1\}; sigma is ordinary Euclidean area on S\textasciicircum{}(n-1), with mass one at each point of S\textasciicircum{}0. I(xi)=integral\_S exp(-omega dot xi) d sigma, and m\_y(xi)=exp(-y dot xi)/I(xi). A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. All limits on the closed imaginary ball are tested in the Schwartz-distribution topology specified in the source, with common finite seminorm bounds. \end{standing}
+\begin{exercise}[The spherical representation divides a constant by the ordinary sphere area]\label{ma:the-spherical-representation-divides-a-constant-by-the-ordinary-sphere-area-an01}
+Compute the tube function and every boundary value when \(u=1\), in all dimensions. Explain the normalization in dimension one.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} In (27), set \(\lambda=0\). Then \(I(0)=\sigma(S)\) and \(U=B_\omega=1/\sigma(S)\). Its sphere average is exactly one. In dimension one, \(\sigma(S^0)=2\), so each boundary contributes \(1/2\). Replacing surface measure by a probability measure while retaining this \(I\) would give the wrong normalization; both definitions would have to change together. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-decompositions-of-tempered-distributions.md:319-319}
+\unituses{\ref{ma:a-plane-wave-is-represented-by-its-complex-exponential-divided-by-the-spherical-denominator-an01}, \ref{ma:the-spherical-exponential-integral-is-smooth-positive-radial-and-even-an01}}\end{unitnotes}
+\begin{standing}The dimension n is at least one. Distributions and Fourier transforms are complex-linear, with forward phase exp(-i x dot xi) and inverse factor (2pi)\textasciicircum{}(-n). The tube T is \{|Im z|<1\}; sigma is ordinary Euclidean area on S\textasciicircum{}(n-1), with mass one at each point of S\textasciicircum{}0. I(xi)=integral\_S exp(-omega dot xi) d sigma, and m\_y(xi)=exp(-y dot xi)/I(xi). A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. All limits on the closed imaginary ball are tested in the Schwartz-distribution topology specified in the source, with common finite seminorm bounds. \end{standing}
+\begin{exercise}[Changing the tube radius changes the Fourier denominator and the surface-area normalization separately]\label{ma:changing-the-tube-radius-changes-the-fourier-denominator-and-the-surface-area-normalization-separately-an01}
+For \(R>0\), average boundary values at \(iR\omega\) using the same unit-sphere measure \(d\sigma(\omega)\). Find the multiplier and the representation of a plane wave. Distinguish this convention from integration with Euclidean area measure on the radius-\(R\) sphere.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Replace (2) by \(I_R(\xi)=I(R\xi)\), and use \(m_y^R=e^{-y\cdot\xi}/I(R\xi)\) for \(|y|\le R\). The estimates follow by scaling the frequency variable in Lemmas 1--2; their constants may depend on \(R\). Formula (9) on \(|y|<R\) and the same averaging calculation give \(U(z)=e^{iz\cdot\lambda}/I(R\lambda)\) for the plane wave. The boundary average with the specified unit-sphere measure is one times that wave. The graph density shows that dilation by \(R\) multiplies surface measure by \(R^{n-1}\): the parameter Jacobian contributes \(R^{n-1}\), while the graph slope is unchanged. Thus averaging with the actual area measure on the larger sphere requires the denominator \(R^{n-1}I(R\xi)\). In dimension one that factor is \(R^0=1\), consistent with two unit point masses. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-decompositions-of-tempered-distributions.md:323-323}
+\unituses{\ref{ma:a-spherical-cap-gives-the-exact-polynomial-loss-in-the-exponential-denominator-an01}, \ref{ma:closed-ball-spherical-multipliers-act-continuously-on-schwartz-space-with-uniform-seminorm-bounds-an01}, \ref{ma:every-tempered-distribution-has-a-normalized-spherical-tube-representation-with-a-closed-ball-boundary-family-an01}, \ref{ma:a-plane-wave-is-represented-by-its-complex-exponential-divided-by-the-spherical-denominator-an01}, \ref{ma:lipschitz-boundary-measure-and-indicator-gradient}}\end{unitnotes}
+\begin{standing}The dimension n is at least one. Distributions and Fourier transforms are complex-linear, with forward phase exp(-i x dot xi) and inverse factor (2pi)\textasciicircum{}(-n). The tube T is \{|Im z|<1\}; sigma is ordinary Euclidean area on S\textasciicircum{}(n-1), with mass one at each point of S\textasciicircum{}0. I(xi)=integral\_S exp(-omega dot xi) d sigma, and m\_y(xi)=exp(-y dot xi)/I(xi). A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. All limits on the closed imaginary ball are tested in the Schwartz-distribution topology specified in the source, with common finite seminorm bounds. \end{standing}
+\begin{exercise}[The inward-cone construction excludes exactly every direction except the opposite sphere ray]\label{ma:the-inward-cone-construction-excludes-exactly-every-direction-except-the-opposite-sphere-ray-an01}
+For a point measure at \(\omega\), show directly that every unit covector \(\nu\ne-\omega\) is excluded by an inward cone. Explain why this construction fails exactly at \(\nu=-\omega\), and verify the statement for \(\omega=(3/5,4/5)\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Take \(v=-(\omega+\nu)\). Equation (23) makes both \(\omega\cdot v\) and \(\nu\cdot v\) negative. A small open cone around \(v\) retains a bound \(\omega\cdot\eta<-c|\eta|\); (21) places the shifted imaginary points inside the unit ball, while \(\nu\cdot v<0\) excludes \(\nu\) from that cone's positive dual. The analytic boundary theorem therefore excludes \(\nu\). If \(\nu=-\omega\), any inward vector with \(\omega\cdot v<0\) instead has \(\nu\cdot v>0\), so this exclusion is impossible. For the given point the remaining possible unit direction is \((-3/5,-4/5)\), and all its positive multiples form the possible singular ray. This is an upper bound; for instance the plane wave in (27) has no singular direction at all. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-decompositions-of-tempered-distributions.md:336-336}
+\unituses{\ref{ma:angular-boundary-integration-restricts-analytic-singular-covectors-to-the-opposite-supported-rays-an01}, \ref{ma:a-plane-wave-is-represented-by-its-complex-exponential-divided-by-the-spherical-denominator-an01}, \ref{ma:holomorphic-boundaries-have-analytic-wavefront-in-the-positive-dual-cone}}\end{unitnotes}
+
+\section{Spherical kernel}
+\begin{standing}The dimension n is at least one. Distributions and Fourier transforms are complex-linear, with forward phase exp(-i x dot xi) and inverse factor (2pi)\textasciicircum{}(-n). The tube T is \{|Im z|<1\}; sigma is ordinary Euclidean area on S\textasciicircum{}(n-1), with mass one at each point of S\textasciicircum{}0. I(xi)=integral\_S exp(-omega dot xi) d sigma, and m\_y(xi)=exp(-y dot xi)/I(xi). A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. All limits on the closed imaginary ball are tested in the Schwartz-distribution topology specified in the source, with common finite seminorm bounds. \end{standing}
+\begin{construction}[The normalized spherical Fourier kernel is Schwartz on each interior horizontal slice and averages to a point mass]\label{ma:the-normalized-spherical-fourier-kernel-is-schwartz-on-each-interior-horizontal-slice-and-averages-to-a-point-mass-an01}
+For \(u=\delta_0\), formula (9) gives the ordinary absolutely convergent integral
+
+\begin{equation*}
+K(z)=(2\pi)^{-n}\int_{\mathbb R^n}
+                   \frac{e^{iz\cdot\xi}}{I(\xi)}\,d\xi,
+ \qquad z\in T.
+\tag{14}
+\end{equation*}
+
+Every slice \(K(\,·+iy)\) is Schwartz, by Fourier inversion and Lemma 2. Its sphere average at the distributional boundary is \(\delta_0\). Formula (14) defines the kernel only on the displayed tube here; continuation of that kernel beyond the tube is a separate question.
+\end{construction}
+\begin{proof}
+For \(u=\delta_0\), formula (9) gives the ordinary absolutely convergent integral
+
+\begin{equation*}
+K(z)=(2\pi)^{-n}\int_{\mathbb R^n}
+                   \frac{e^{iz\cdot\xi}}{I(\xi)}\,d\xi,
+ \qquad z\in T.
+\tag{14}
+\end{equation*}
+
+Every slice \(K(\,·+iy)\) is Schwartz, by Fourier inversion and Lemma 2. Its sphere average at the distributional boundary is \(\delta_0\). Formula (14) defines the kernel only on the displayed tube here; continuation of that kernel beyond the tube is a separate question.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-decompositions-of-tempered-distributions.md:144-153}
+\unitcredit{Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators I: Distribution Theory and Fourier Analysis} (1983)}
+\unituses{\ref{ma:closed-ball-spherical-multipliers-act-continuously-on-schwartz-space-with-uniform-seminorm-bounds-an01}, \ref{ma:every-tempered-distribution-has-a-normalized-spherical-tube-representation-with-a-closed-ball-boundary-family-an01}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
+
+\section{Spherical kernel continuation}
+\begin{standing}The dimension n is at least one. The bilinear square z dot z is sum z\_j\textasciicircum{}2, whereas |z|\textasciicircum{}2 is sum |z\_j|\textasciicircum{}2. The measure sigma\_m on S\textasciicircum{}(m-1) is ordinary Euclidean surface area, with area A\_m and A\_1=2. The spherical kernel has inverse Fourier normalization (2pi)\textasciicircum{}(-n), denominator I(xi)=integral exp(-omega dot xi) d sigma\_n and initial tube |Im z|<1. All complex powers use the specified holomorphic logarithm on their stated domain. Closed cones exclude zero in directional assertions. \end{standing}
+\begin{lemma}[Rotated radial integrals glue the scalar kernel through overlapping tilted strips]\label{ma:rotated-radial-integrals-glue-the-scalar-kernel-through-overlapping-tilted-strips-an01}
+Polar integration and rotation invariance, first for real \(z\), identify the scalar radial function
+
+\begin{equation*}
+K_0(w)=(2\pi)^{-n}\int_0^\infty
+               \frac{I_0(i\rho w)}{I_0(\rho)}\rho^{n-1}\,d\rho,
+ \qquad |\operatorname{Im}w|<1.
+\tag{16}
+\end{equation*}
+
+Estimates (8) and (13) imply local uniform integrability and the same for each fixed derivative, using Cauchy estimates on a slightly larger compact set of \(w\)'s. Thus (16) is holomorphic and even in its strip.
+
+For real \(s\), rotate the radial contour to \(\zeta=(1+is)\rho\). This gives a holomorphic function
+
+\begin{equation*}
+\begin{aligned}
+ K_s(w)&=(2\pi)^{-n}(1+is)^n
+    \int_0^\infty
+      \frac{I_0(i(1+is)\rho w)}{I_0((1+is)\rho)}\rho^{n-1}\,d\rho,\\
+ Z_s&=\{w:|\operatorname{Im}w+s\operatorname{Re}w|<1\}.
+ \end{aligned}
+\tag{17}
+\end{equation*}
+
+The denominator is nonzero by Lemma 2. On each compact subset of \(Z_s\), (8) and (13) give an exponential \(e^{-c\rho}\) times a fixed polynomial; near zero the integrand is \(O(\rho^{n-1})\). These bounds justify the integral, its parameter derivatives and holomorphy.
+
+To verify equality with (16), first take \(w=it\), \(|t|<1\). On the sector between the positive ray and the rotated ray, the integrand
+\end{lemma}
+\begin{proof}
+Polar integration and rotation invariance, first for real \(z\), identify the scalar radial function
+
+\begin{equation*}
+K_0(w)=(2\pi)^{-n}\int_0^\infty
+               \frac{I_0(i\rho w)}{I_0(\rho)}\rho^{n-1}\,d\rho,
+ \qquad |\operatorname{Im}w|<1.
+\tag{16}
+\end{equation*}
+
+Estimates (8) and (13) imply local uniform integrability and the same for each fixed derivative, using Cauchy estimates on a slightly larger compact set of \(w\)'s. Thus (16) is holomorphic and even in its strip.
+
+For real \(s\), rotate the radial contour to \(\zeta=(1+is)\rho\). This gives a holomorphic function
+
+\begin{equation*}
+\begin{aligned}
+ K_s(w)&=(2\pi)^{-n}(1+is)^n
+    \int_0^\infty
+      \frac{I_0(i(1+is)\rho w)}{I_0((1+is)\rho)}\rho^{n-1}\,d\rho,\\
+ Z_s&=\{w:|\operatorname{Im}w+s\operatorname{Re}w|<1\}.
+ \end{aligned}
+\tag{17}
+\end{equation*}
+
+The denominator is nonzero by Lemma 2. On each compact subset of \(Z_s\), (8) and (13) give an exponential \(e^{-c\rho}\) times a fixed polynomial; near zero the integrand is \(O(\rho^{n-1})\). These bounds justify the integral, its parameter derivatives and holomorphy.
+
+To verify equality with (16), first take \(w=it\), \(|t|<1\). On the sector between the positive ray and the rotated ray, the integrand
+\(I_0(i\zeta w)\zeta^{n-1}/I_0(\zeta)\) is holomorphic away from zero and bounded by a polynomial times \(e^{-(1-|t|)\operatorname{Re}\zeta}\). The sector has angle strictly less than \(\pi/2\), so its large circular arc tends to zero. The small arc tends to zero as its radius to the power \(n\). Complex Green on the intervening annular sector proves the rotation, including its Jacobian \((1+is)^n\). Thus all the functions in (17) agree with (16) on the interval \(w=it\), \(|t|<1\). Any intersection \(Z_s\cap Z_{s'}\) is convex and contains that interval. The identity principle makes the functions agree throughout each intersection.
+
+The union of the strips is
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/continuing-the-spherical-kernel.md:185-210}
+\unituses{\ref{ma:the-normalized-spherical-fourier-kernel-is-schwartz-on-each-interior-horizontal-slice-and-averages-to-a-point-mass-an01}, \ref{ma:polar-integration-with-euclidean-area-gives-the-exact-spherical-slice-and-gamma-normalization-an01}, \ref{ma:every-zero-of-the-spherical-exponential-integral-is-nonzero-and-purely-imaginary-an01}, \ref{ma:endpoint-contour-rotation-gives-a-global-spherical-bound-and-an-exact-sector-asymptotic-an01}, \ref{ma:every-closed-right-sector-has-a-matching-lower-bound-for-the-spherical-denominator-an01}, \ref{ma:oriented-complex-green-and-indicator-formulas}, \ref{ma:green-formulas-with-finitely-many-planar-corners}, \ref{ma:holomorphic-identity-principle-on-connected-open-sets}, \ref{ma:right-half-plane-logarithm}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}The dimension n is at least one. The bilinear square z dot z is sum z\_j\textasciicircum{}2, whereas |z|\textasciicircum{}2 is sum |z\_j|\textasciicircum{}2. The measure sigma\_m on S\textasciicircum{}(m-1) is ordinary Euclidean surface area, with area A\_m and A\_1=2. The spherical kernel has inverse Fourier normalization (2pi)\textasciicircum{}(-n), denominator I(xi)=integral exp(-omega dot xi) d sigma\_n and initial tube |Im z|<1. All complex powers use the specified holomorphic logarithm on their stated domain. Closed cones exclude zero in directional assertions. \end{standing}
+\begin{theorem}[The spherical Fourier kernel continues to the bilinear-square cut domain]\label{ma:the-spherical-fourier-kernel-continues-to-the-bilinear-square-cut-domain-an01}
+This function extends holomorphically to the connected open set
+
+\begin{equation*}
+Q=\{z\in\mathbb C^n:z\cdot z\notin(-\infty,-1]\}.
+\tag{15}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Polar integration and rotation invariance, first for real \(z\), identify the scalar radial function
+
+\begin{equation*}
+K_0(w)=(2\pi)^{-n}\int_0^\infty
+               \frac{I_0(i\rho w)}{I_0(\rho)}\rho^{n-1}\,d\rho,
+ \qquad |\operatorname{Im}w|<1.
+\tag{16}
+\end{equation*}
+
+Estimates (8) and (13) imply local uniform integrability and the same for each fixed derivative, using Cauchy estimates on a slightly larger compact set of \(w\)'s. Thus (16) is holomorphic and even in its strip.
+
+For real \(s\), rotate the radial contour to \(\zeta=(1+is)\rho\). This gives a holomorphic function
+
+\begin{equation*}
+\begin{aligned}
+ K_s(w)&=(2\pi)^{-n}(1+is)^n
+    \int_0^\infty
+      \frac{I_0(i(1+is)\rho w)}{I_0((1+is)\rho)}\rho^{n-1}\,d\rho,\\
+ Z_s&=\{w:|\operatorname{Im}w+s\operatorname{Re}w|<1\}.
+ \end{aligned}
+\tag{17}
+\end{equation*}
+
+The denominator is nonzero by Lemma 2. On each compact subset of \(Z_s\), (8) and (13) give an exponential \(e^{-c\rho}\) times a fixed polynomial; near zero the integrand is \(O(\rho^{n-1})\). These bounds justify the integral, its parameter derivatives and holomorphy.
+
+To verify equality with (16), first take \(w=it\), \(|t|<1\). On the sector between the positive ray and the rotated ray, the integrand
+\(I_0(i\zeta w)\zeta^{n-1}/I_0(\zeta)\) is holomorphic away from zero and bounded by a polynomial times \(e^{-(1-|t|)\operatorname{Re}\zeta}\). The sector has angle strictly less than \(\pi/2\), so its large circular arc tends to zero. The small arc tends to zero as its radius to the power \(n\). Complex Green on the intervening annular sector proves the rotation, including its Jacobian \((1+is)^n\). Thus all the functions in (17) agree with (16) on the interval \(w=it\), \(|t|<1\). Any intersection \(Z_s\cap Z_{s'}\) is convex and contains that interval. The identity principle makes the functions agree throughout each intersection.
+
+The union of the strips is
+
+\begin{equation*}
+D=\mathbb C\setminus\{it:t\in\mathbb R,\ |t|\ge1\}.
+\tag{18}
+\end{equation*}
+
+Indeed, for \(\operatorname{Re}w\ne0\), choose \(s=-\operatorname{Im}w/\operatorname{Re}w\); on the imaginary axis the condition in (17) is exactly \(|\operatorname{Im}w|<1\). We have therefore continued the even function \(K_0\) to \(D\).
+
+An even holomorphic function on this symmetric domain gives a holomorphic function \(H(q)=K_0(\sqrt q)\) on \(\mathbb C\setminus(-\infty,-1]\). At \(q\ne0\), either local square root works because \(K_0\) is even. Such local roots follow from the convergent local logarithm at a nonzero point, proved in the gamma foundation. At zero, the even Taylor series \(K_0(w)=\sum c_jw^{2j}\) becomes \(H(q)=\sum c_jq^j\). Consequently \(H(z\cdot z)\) is holomorphic on (15).
+
+On real \(z\), the polar calculation gives \(K(z)=H(z\cdot z)\). Both functions are holomorphic on the unit tube: if \(|\operatorname{Im}z|<1\), then \(\operatorname{Re}(z\cdot z)>-1\), so the tube lies in \(Q\). Equality on real neighborhoods implies equality on complex polydisks, by iterating the one-variable power-series identity in each coordinate; connectedness of the tube then propagates it. Thus this is an extension of the original kernel. Finally \(Q\) is star-shaped about zero: \((tz)\cdot(tz)=t^2(z\cdot z)\) avoids the removed ray for \(0\le t\le1\). In particular it is connected. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/continuing-the-spherical-kernel.md:178-183}
+\unituses{\ref{ma:the-normalized-spherical-fourier-kernel-is-schwartz-on-each-interior-horizontal-slice-and-averages-to-a-point-mass-an01}, \ref{ma:rotated-radial-integrals-glue-the-scalar-kernel-through-overlapping-tilted-strips-an01}, \ref{ma:even-holomorphic-scalar-kernels-descend-through-the-complex-square-map-an01}, \ref{ma:every-zero-of-the-spherical-exponential-integral-is-nonzero-and-purely-imaginary-an01}, \ref{ma:holomorphic-identity-principle-on-connected-open-sets}, \ref{ma:several-variable-holomorphic-identity}}\end{unitnotes}
+
+\section{Spherical kernel estimates}
+\begin{standing}The dimension n is at least one. The bilinear square z dot z is sum z\_j\textasciicircum{}2, whereas |z|\textasciicircum{}2 is sum |z\_j|\textasciicircum{}2. The measure sigma\_m on S\textasciicircum{}(m-1) is ordinary Euclidean surface area, with area A\_m and A\_1=2. The spherical kernel has inverse Fourier normalization (2pi)\textasciicircum{}(-n), denominator I(xi)=integral exp(-omega dot xi) d sigma\_n and initial tube |Im z|<1. All complex powers use the specified holomorphic logarithm on their stated domain. Closed cones exclude zero in directional assertions. \end{standing}
+\begin{lemma}[The spherical kernel decays exponentially on real space and is bounded on strict scalar sectors]\label{ma:the-spherical-kernel-decays-exponentially-on-real-space-and-is-bounded-on-strict-scalar-sectors-an01}
+There are \(c,C>0\) such that \(|K(x)|\le Ce^{-c|x|}\) for real \(x\). For each \(\theta<\pi/2\), \(K_0\) is bounded on \(\{w:|\arg w|\le\theta\}\).
+\end{lemma}
+\begin{proof}
+The entire spherical exponential in several variables is
+\(I(\zeta)=\int e^{-\omega\cdot\zeta}d\sigma_n\). Evenness gives an entire scalar function \(J\) with \(I_0(w)=J(w^2)\). Rotation invariance proves \(I(\xi)=J(\xi\cdot\xi)\) for real \(\xi\); the iterated one-variable identity argument extends this to all complex \(\zeta\).
+
+Choose \(\delta>0\) so that \(I_0\) has no zero on \(|w|\le2\delta\), possible since \(I_0(0)>0\). If \(\zeta=\xi+i\eta\) and \(|\eta|\le\delta\), a zero of \(I(\zeta)\) would, by Lemma 2, require
+\(\zeta\cdot\zeta=|\xi|^2-|\eta|^2+2i\xi\cdot\eta\) to be strictly negative real. A square root would then have modulus at most \(|\eta|\le\delta\), contradicting the choice. Thus there are no zeros in this closed frequency tube.
+
+For large \(\rho=|\xi|\), choose the root \(w=\sqrt{\zeta\cdot\zeta}\) with positive real part. The elementary difference-of-squares identity gives
+\(|w-\rho|\le2\delta+\delta^2/\rho\), since \(|w+\rho|\ge\rho\). Hence \(w\) stays in a fixed narrow sector and \(\operatorname{Re}w\ge\rho-3\delta\), after increasing the lower cutoff on \(\rho\). The asymptotic (9), followed by a minimum on the remaining compact set, gives
+
+\begin{equation*}
+|I(\xi+i\eta)^{-1}|\le C(1+|\xi|)^a e^{-|\xi|}
+ \quad(|\eta|\le\delta).
+\tag{19}
+\end{equation*}
+
+Shift each real integration coordinate in (14) to height \(\eta_j\). At every intermediate step the imaginary vector has length at most \(\delta\). On the vertical faces at real coordinate \(\pm R\), (19) is exponentially integrable in the remaining real coordinates, with integral tending to zero as \(R\to\infty\); polynomial factors are dominated by half the exponential. The phase for a fixed real \(x\) has modulus at most \(e^{\delta|x|}\). Thus complex Green on rectangles and successive absolutely convergent integrations justify the shift. It yields
+
+\begin{equation*}
+K(x)e^{x\cdot\eta}
+    =(2\pi)^{-n}\int_{\mathbb R^n}
+                  \frac{e^{ix\cdot\xi}}{I(\xi+i\eta)}\,d\xi.
+\tag{20}
+\end{equation*}
+
+The right side is bounded by a constant independent of real \(x\) and \(|\eta|\le\delta\), by (19) and (1). For \(x\ne0\), choose \(\eta=\delta x/|x|\); at zero use the same bound. This proves the exponential estimate.
+
+\textbf{Proof of the sector bound.} Fix \(|\arg w|\le\theta<\pi/2\), \(|w|\ge1\). Use the permitted ray with argument \(-\arg w\) in (17), and rescale it to \(\zeta=\overline w\,r\). Pointwise this gives
+
+\begin{equation*}
+K_0(w)=(2\pi)^{-n}(\overline w)^n
+        \int_0^\infty
+        \frac{I_0(ir|w|^2)}{I_0(r\overline w)}r^{n-1}\,dr.
+\tag{21}
+\end{equation*}
+
+This pointwise representation is used only for estimates; the conjugate parameter is not a claim of holomorphic dependence of its individual factors. Equations (8) and (13) give
+
+\begin{equation*}
+|K_0(w)|\le C_\theta |w|^n\int_0^\infty
+ e^{-r\operatorname{Re}w}
+ \left(\frac{1+r|w|}{1+r|w|^2}\right)^a r^{n-1}\,dr
+ \le C_\theta\frac{|w|^n}{(\operatorname{Re}w)^n}.
+\tag{22}
+\end{equation*}
+
+The last integral is \((n-1)!(\operatorname{Re}w)^{-n}\), with its constant absorbed. The quotient is at most \((\cos\theta)^{-n}\). The remaining compact sector portion, including zero, lies in \(D\) and has a finite maximum. This proves the boundedness claim. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/continuing-the-spherical-kernel.md:232-232}
+\unituses{\ref{ma:polar-integration-with-euclidean-area-gives-the-exact-spherical-slice-and-gamma-normalization-an01}, \ref{ma:every-zero-of-the-spherical-exponential-integral-is-nonzero-and-purely-imaginary-an01}, \ref{ma:endpoint-contour-rotation-gives-a-global-spherical-bound-and-an-exact-sector-asymptotic-an01}, \ref{ma:the-spherical-fourier-kernel-continues-to-the-bilinear-square-cut-domain-an01}, \ref{ma:every-closed-right-sector-has-a-matching-lower-bound-for-the-spherical-denominator-an01}, \ref{ma:oriented-complex-green-and-indicator-formulas}, \ref{ma:green-formulas-with-finitely-many-planar-corners}, \ref{ma:cauchy-circle-formula-series-and-estimates}, \ref{ma:several-variable-holomorphic-identity}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:gamma-reciprocal-product-poles-and-residues}}\end{unitnotes}
+\begin{standing}The dimension n is at least one. The bilinear square z dot z is sum z\_j\textasciicircum{}2, whereas |z|\textasciicircum{}2 is sum |z\_j|\textasciicircum{}2. The measure sigma\_m on S\textasciicircum{}(m-1) is ordinary Euclidean surface area, with area A\_m and A\_1=2. The spherical kernel has inverse Fourier normalization (2pi)\textasciicircum{}(-n), denominator I(xi)=integral exp(-omega dot xi) d sigma\_n and initial tube |Im z|<1. All complex powers use the specified holomorphic logarithm on their stated domain. Closed cones exclude zero in directional assertions. \end{standing}
+\begin{theorem}[The spherical kernel has the exact leading boundary blow-up coefficient]\label{ma:the-spherical-kernel-has-the-exact-leading-boundary-blow-up-coefficient-an01}
+For \(x,y\in\mathbb R^n\), \(|y|<1\),
+
+\begin{equation*}
+|K(x+iy)|\le K(iy),\qquad
+ K(iy)=\frac{(n-1)!}{(2\pi)^n}
+            (1-|y|)^{-n}\bigl(1+O(1-|y|)\bigr)
+ \quad(|y|\uparrow1).
+\tag{26}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+The first inequality follows by taking absolute values in (14): \(I_0(|\xi|)>0\) and \(e^{-y\cdot\xi}>0\). Set \(t=|y|\). Polar integration gives
+
+\begin{equation*}
+K(iy)=(2\pi)^{-n}\int_0^\infty
+                       \frac{I_0(t\rho)}{I_0(\rho)}\rho^{n-1}\,d\rho.
+\tag{27}
+\end{equation*}
+
+For \(1/2\le t<1\), (9) on the positive axis, together with the compact lower bound in (13), yields
+\(I_0(t\rho)/I_0(\rho)=t^{-a}e^{-(1-t)\rho}(1+O((1+\rho)^{-1}))\), uniformly in \(t,\rho\ge0\). On bounded \(\rho\) this notation means a bounded error, which is enough for the integral. If \(n\ge2\) and \(\delta=1-t\), its error integral is bounded by
+\(C\int_0^\infty e^{-\delta\rho}\rho^{n-2}d\rho=C(n-2)!\delta^{-(n-1)}\).
+The main integral is \((n-1)!\delta^{-n}\). Since \(t^{-a}=1+O(\delta)\), this proves (26).
+
+For \(n=1\), use the exact formula
+\(I_0(t\rho)/I_0(\rho)=e^{-\delta\rho}(1+e^{-2t\rho})/(1+e^{-2\rho})\).
+Its difference from \(e^{-\delta\rho}\) is bounded by \(2e^{-\delta\rho}e^{-\rho}\) for \(t\ge1/2\), with a bounded integral. The main integral is \(\delta^{-1}\), so the relative error is \(O(\delta)\), as required. This separate calculation avoids an unjustified logarithmic error estimate at the dimension-one endpoint. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/continuing-the-spherical-kernel.md:326-334}
+\unituses{\ref{ma:polar-integration-with-euclidean-area-gives-the-exact-spherical-slice-and-gamma-normalization-an01}, \ref{ma:endpoint-contour-rotation-gives-a-global-spherical-bound-and-an-exact-sector-asymptotic-an01}, \ref{ma:the-normalized-spherical-fourier-kernel-is-schwartz-on-each-interior-horizontal-slice-and-averages-to-a-point-mass-an01}, \ref{ma:gamma-reciprocal-product-poles-and-residues}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}The dimension n is at least one. The bilinear square z dot z is sum z\_j\textasciicircum{}2, whereas |z|\textasciicircum{}2 is sum |z\_j|\textasciicircum{}2. The measure sigma\_m on S\textasciicircum{}(m-1) is ordinary Euclidean surface area, with area A\_m and A\_1=2. The spherical kernel has inverse Fourier normalization (2pi)\textasciicircum{}(-n), denominator I(xi)=integral exp(-omega dot xi) d sigma\_n and initial tube |Im z|<1. All complex powers use the specified holomorphic logarithm on their stated domain. Closed cones exclude zero in directional assertions. \end{standing}
+\begin{theorem}[The continued spherical kernel and all derivatives decay exponentially on separated complex cones]\label{ma:the-continued-spherical-kernel-and-all-derivatives-decay-exponentially-on-separated-complex-cones-an01}
+Let \(\Lambda\) be a closed cone in \(\mathbb C^n\) such that
+\(z\cdot z\notin(-\infty,0]\) for every \(z\in\Lambda\setminus\{0\}\). Then there are \(c,C>0\) with
+
+\begin{equation*}
+|K(z)|\le Ce^{-c|z|}\quad(z\in\Lambda).
+\tag{23}
+\end{equation*}
+
+For every fixed multiindex, its holomorphic derivative has an exponential bound too. More quantitatively, for some \(b,c,C>0\),
+
+\begin{equation*}
+|\partial_z^\alpha K(z)|
+       \le C\alpha!(b|z|)^{-|\alpha|}e^{-c|z|}
+ \quad(z\in\Lambda,\ |z|\ge1).
+\tag{24}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+We give the sector argument explicitly. Let \(f=K_0\), choose
+\(0\le\theta_0<\theta_1<\pi/2\), and use Lemma 5 to bound \(f\) on the sector \(0\le\arg w\le\theta_1\). On the positive axis it has a bound \(Ce^{-cw}\). Set
+\(\alpha_0=c(1+i\cot\theta_1)\) and \(g(w)=f(w)e^{\alpha_0w}\). On both boundary rays \(|g|\le M\): the real part of \(\alpha_0w\) equals \(cw\) on the positive axis and equals zero on the other ray. Inside the sector \(|g(w)|\le M'e^{C'|w|}\).
+
+For \(\epsilon>0\), multiply by
+\(\exp(-\epsilon e^{-i\theta_1}w^2)\). Throughout the sector,
+\(\operatorname{Re}(e^{-i\theta_1}w^2)\ge |w|^2\cos\theta_1>0\), so the multiplier has modulus at most one on the boundary rays and dominates the preceding growth on a sufficiently large circular arc. The maximum-modulus principle on the truncated sector bounds the product by \(M\), after letting its radius increase. The vertex is harmless: one may remove a small circle, where continuity bounds its values by \(|g(0)|+o(1)\le M+o(1)\), and let that radius decrease.
+
+For completeness, the maximum principle used here follows from the disk power series already supplied: at an interior modulus maximum, a first nonzero positive-degree Taylor term can be given the phase of the nonzero constant term by choosing the direction of a small increment, and then increases the modulus, a contradiction. If the constant term is zero, a maximum of modulus zero forces local zero; if every positive-degree term vanishes, the function is locally constant. The identity principle gives the constant case on the connected domain. Applying this to the maximum on the compact truncated region proves the boundary maximum assertion.
+
+Letting \(\epsilon\downarrow0\) now gives
+
+\begin{equation*}
+|K_0(re^{it})|
+  \le M\exp\left(-cr\frac{\sin(\theta_1-t)}{\sin\theta_1}\right)
+  \le M e^{-c_0r}
+ \quad(0\le t\le\theta_0),
+\tag{25}
+\end{equation*}
+
+where \(c_0=c\sin(\theta_1-\theta_0)/\sin\theta_1>0\). Conjugation gives the lower sector: (16) is real on the real axis, so its power series and analytic continuation satisfy \(K_0(\overline w)=\overline{K_0(w)}\).
+
+On the compact set \(\Lambda\cap\{|z|=1\}\), the continuous quantity \(z\cdot z\) stays a positive distance from \((-\infty,0]\). If this set is empty there is nothing to prove. Otherwise its square root with positive real part lies in some sector \(|\arg w|\le\theta_0<\pi/2\), and its modulus has a positive minimum. Homogeneity therefore gives \(|w|\ge d|z|\) for the roots at all nonzero points of the cone. Theorem 4 and (25) imply (23).
+
+Enlarge this compact set of directions slightly while retaining a positive separation from the same ray. A complex ball of radius \(b_0|z|\) about any nonzero point of \(\Lambda\), for a sufficiently small fixed \(b_0\), stays in those enlarged directions and has norm at least \(|z|/2\). The bound (23) holds there with fixed constants. A polydisk of coordinate radius \(b_0|z|/\sqrt n\) fits in that ball. The polydisk Cauchy estimate gives (24), after renaming constants. Each fixed derivative then has exponential decrease for \(|z|\ge1\); continuity handles the compact part of the cone. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/continuing-the-spherical-kernel.md:281-295}
+\unituses{\ref{ma:the-spherical-kernel-decays-exponentially-on-real-space-and-is-bounded-on-strict-scalar-sectors-an01}, \ref{ma:the-spherical-fourier-kernel-continues-to-the-bilinear-square-cut-domain-an01}, \ref{ma:a-bounded-sector-holomorphic-function-with-real-axis-exponential-decay-decays-on-every-smaller-sector-an01}, \ref{ma:polydisk-cauchy-power-series}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+
+\section{Spherical kernel examples}
+\begin{standing}The dimension n is at least one. The bilinear square z dot z is sum z\_j\textasciicircum{}2, whereas |z|\textasciicircum{}2 is sum |z\_j|\textasciicircum{}2. The measure sigma\_m on S\textasciicircum{}(m-1) is ordinary Euclidean surface area, with area A\_m and A\_1=2. The spherical kernel has inverse Fourier normalization (2pi)\textasciicircum{}(-n), denominator I(xi)=integral exp(-omega dot xi) d sigma\_n and initial tube |Im z|<1. All complex powers use the specified holomorphic logarithm on their stated domain. Closed cones exclude zero in directional assertions. \end{standing}
+\begin{exercise}[In three dimensions the spherical denominator is four pi times sinh(z) divided by z]\label{ma:in-three-dimensions-the-spherical-denominator-is-four-pi-times-sinh-z-divided-by-z-an01}
+Compute \(I_0\) when \(n=3\), including its value at zero and the coefficient in (9). Compare the leading boundary coefficient in (26).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Formula (1) gives \(A_2=2\pi\), and the weight in (3) is one. For \(z\ne0\), ordinary integration gives
+\(I_0(z)=2\pi(e^z-e^{-z})/z=4\pi\sinh z/z\).
+The power series removes the apparent singularity at zero and gives \(I_0(0)=4\pi=A_3\). In a closed right-half-plane sector its leading term is \(2\pi e^z/z\), exactly \((2\pi)^a e^z z^{-a}\) with \(a=1\). The kernel boundary coefficient is \(2!/(2\pi)^3=1/(4\pi^3)\); the different constants concern the spherical exponential and its inverse-Fourier kernel respectively. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/continuing-the-spherical-kernel.md:385-385}
+\unituses{\ref{ma:polar-integration-with-euclidean-area-gives-the-exact-spherical-slice-and-gamma-normalization-an01}, \ref{ma:endpoint-contour-rotation-gives-a-global-spherical-bound-and-an-exact-sector-asymptotic-an01}, \ref{ma:the-spherical-kernel-has-the-exact-leading-boundary-blow-up-coefficient-an01}, \ref{ma:gamma-reciprocal-product-poles-and-residues}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}The dimension n is at least one. The bilinear square z dot z is sum z\_j\textasciicircum{}2, whereas |z|\textasciicircum{}2 is sum |z\_j|\textasciicircum{}2. The measure sigma\_m on S\textasciicircum{}(m-1) is ordinary Euclidean surface area, with area A\_m and A\_1=2. The spherical kernel has inverse Fourier normalization (2pi)\textasciicircum{}(-n), denominator I(xi)=integral exp(-omega dot xi) d sigma\_n and initial tube |Im z|<1. All complex powers use the specified holomorphic logarithm on their stated domain. Closed cones exclude zero in directional assertions. \end{standing}
+\begin{exercise}[A tilted scalar strip reaches every nonimaginary point and exactly the uncut imaginary segment]\label{ma:a-tilted-scalar-strip-reaches-every-nonimaginary-point-and-exactly-the-uncut-imaginary-segment-an01}
+For \(w=u+iv\), \(u\ne0\), find a strip in (17) containing it. Decide whether \(3i/2\), \(i\), and \(i/2\) belong to any such strip. Explain what the assertion says about maximal continuation.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Choose \(s=-v/u\); then \(v+su=0\), so the point is strictly inside \(Z_s\). On the imaginary axis the expression is \(v\), independently of \(s\). Thus \(3i/2\) and \(i\) belong to none of these strips, while \(i/2\) belongs to all of them. This determines their union \(D\). It does not assert that \(D\), or its corresponding domain \(Q\), is the largest possible domain of continuation in every dimension. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/continuing-the-spherical-kernel.md:391-391}
+\unituses{\ref{ma:rotated-radial-integrals-glue-the-scalar-kernel-through-overlapping-tilted-strips-an01}}\end{unitnotes}
+\begin{standing}The dimension n is at least one. The bilinear square z dot z is sum z\_j\textasciicircum{}2, whereas |z|\textasciicircum{}2 is sum |z\_j|\textasciicircum{}2. The measure sigma\_m on S\textasciicircum{}(m-1) is ordinary Euclidean surface area, with area A\_m and A\_1=2. The spherical kernel has inverse Fourier normalization (2pi)\textasciicircum{}(-n), denominator I(xi)=integral exp(-omega dot xi) d sigma\_n and initial tube |Im z|<1. All complex powers use the specified holomorphic logarithm on their stated domain. Closed cones exclude zero in directional assertions. \end{standing}
+\begin{exercise}[The one-dimensional spherical kernel is the reciprocal of four cosh(pi z divided by two)]\label{ma:the-one-dimensional-spherical-kernel-is-the-reciprocal-of-four-cosh-pi-z-divided-by-two-an01}
+Prove, with the Fourier normalization in (14), that
+
+\begin{equation*}
+K_0(w)=\frac{1}{4\cosh(\pi w/2)}\quad(w\in D)
+\tag{30}
+\end{equation*}
+
+when \(n=1\). Verify both the real exponential rate and the leading boundary coefficient.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} For real \(x\), integrate \(e^{ix\zeta}/\cosh\zeta\) around the rectangle with vertices \(-R,R,R+i\pi,-R+i\pi\). Its only pole in the interior is \(i\pi/2\), with coefficient \(e^{-\pi x/2}/i\) in front of \((\zeta-i\pi/2)^{-1}\). This follows by differentiating \(\cosh\) at that point; its zero is simple. The zeros in this strip follow directly from \(e^{2\zeta}=-1\), the modulus of the exponential, and the sine/cosine parameterization proved in the scalar foundation. Remove a small disk around the pole and apply complex Green. The small counterclockwise circle integral tends to \(2\pi e^{-\pi x/2}\), because the holomorphic remainder is bounded and its circle length tends to zero.
+
+The vertical sides tend to zero as \(R\to\infty\): \(|\cosh(\pm R+it)|\ge(e^R-e^{-R})/2\), whereas the numerator is bounded by \(e^{\pi|x|}\). The top integrand is \(-e^{-\pi x}\) times the bottom integrand, and its orientation is reversed. Therefore, with \(J(x)=\int_{\mathbb R}e^{ix\xi}/\cosh\xi\,d\xi\),
+\((1+e^{-\pi x})J(x)=2\pi e^{-\pi x/2}\), so \(J(x)=\pi/\cosh(\pi x/2)\). Since \(I_0(\xi)=2\cosh\xi\), (14) gives \(K_0(x)=J(x)/(4\pi)\), proving (30) on the real axis. Both sides are holomorphic on the connected domain \(D\); the poles of the displayed expression lie at the excluded odd imaginary integers. The identity principle proves (30) throughout \(D\).
+
+On the real axis its asymptotic is \(\tfrac12 e^{-\pi|x|/2}(1+O(e^{-\pi|x|}))\). At \(w=it\), \(t\uparrow1\), it is \(1/(4\cos(\pi t/2))\). The sine power series at zero gives \(\cos(\pi t/2)=\tfrac\pi2(1-t)(1+O((1-t)^2))\), so the leading term is \(1/[2\pi(1-t)]\), exactly (26) for \(n=1\). This example also continues across portions of the removed rays between its isolated poles, confirming the distinction in Exercise 3. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/continuing-the-spherical-kernel.md:395-402}
+\unituses{\ref{ma:polar-integration-with-euclidean-area-gives-the-exact-spherical-slice-and-gamma-normalization-an01}, \ref{ma:the-spherical-fourier-kernel-continues-to-the-bilinear-square-cut-domain-an01}, \ref{ma:oriented-complex-green-and-indicator-formulas}, \ref{ma:green-formulas-with-finitely-many-planar-corners}, \ref{ma:cauchy-circle-formula-series-and-estimates}, \ref{ma:holomorphic-identity-principle-on-connected-open-sets}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}The dimension n is at least one. The bilinear square z dot z is sum z\_j\textasciicircum{}2, whereas |z|\textasciicircum{}2 is sum |z\_j|\textasciicircum{}2. The measure sigma\_m on S\textasciicircum{}(m-1) is ordinary Euclidean surface area, with area A\_m and A\_1=2. The spherical kernel has inverse Fourier normalization (2pi)\textasciicircum{}(-n), denominator I(xi)=integral exp(-omega dot xi) d sigma\_n and initial tube |Im z|<1. All complex powers use the specified holomorphic logarithm on their stated domain. Closed cones exclude zero in directional assertions. \end{standing}
+\begin{exercise}[A separated point source gives an analytic boundary kernel but no amplitude-uniform bound without a common distribution estimate]\label{ma:a-separated-point-source-gives-an-analytic-boundary-kernel-but-no-amplitude-uniform-bound-without-a-common-distribution-estimate-an01}
+Take \(v=\delta_{t_0}\), with \(t_0\ne x_0\). Prove directly that its represented function continues near \(x_0-i\omega_0\), for every unit \(\omega_0\), and explain why the family hypothesis in Corollary 8 matters for uniformity.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The transpose computation in Corollary 8 gives the function \(K(z-t_0)\). At \(z=x_0-i\omega_0\), the real part of its bilinear square is \(|x_0-t_0|^2-1>-1\). It is therefore in \(Q\), and openness gives a complex continuation neighborhood. For a family of separated point masses \(a_j\delta_{t_j}\), a common support gap controls this geometric neighborhood, but does not by itself bound the pairings: arbitrarily growing coefficients \(a_j\) at one fixed point violate a common finite-seminorm bound. Corollary 8 includes that bound precisely to obtain a uniform holomorphic estimate, rather than just individual continuations. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/continuing-the-spherical-kernel.md:411-411}
+\unituses{\ref{ma:uniformly-bounded-distributions-vanishing-on-a-ball-have-uniformly-holomorphic-spherical-remainders-there-an01}, \ref{ma:the-spherical-fourier-representation-equals-a-tempered-pairing-against-the-translated-kernel-an01}, \ref{ma:the-spherical-fourier-kernel-continues-to-the-bilinear-square-cut-domain-an01}}\end{unitnotes}
+
+\section{Spherical kernel localization}
+\begin{standing}The dimension n is at least one. The bilinear square z dot z is sum z\_j\textasciicircum{}2, whereas |z|\textasciicircum{}2 is sum |z\_j|\textasciicircum{}2. The measure sigma\_m on S\textasciicircum{}(m-1) is ordinary Euclidean surface area, with area A\_m and A\_1=2. The spherical kernel has inverse Fourier normalization (2pi)\textasciicircum{}(-n), denominator I(xi)=integral exp(-omega dot xi) d sigma\_n and initial tube |Im z|<1. All complex powers use the specified holomorphic logarithm on their stated domain. Closed cones exclude zero in directional assertions. \end{standing}
+\begin{lemma}[The spherical Fourier representation equals a tempered pairing against the translated kernel]\label{ma:the-spherical-fourier-representation-equals-a-tempered-pairing-against-the-translated-kernel-an01}
+On the original tube, Fourier inversion gives the exact identity
+\(\mathcal F_\xi[e^{ix\cdot\xi}m_y(\xi)](t)=(2\pi)^nK(x+iy-t)\).
+The transpose convention therefore identifies the original represented function with \(v_j(K(z-\,·))\). Its difference from (29) tests \(v_j\) against \((1-\chi)K(z-\,·)\), a smooth compact function supported inside \(B(x_0,r)\), so it vanishes. Thus (29) is the asserted continuation. The common finite seminorm bound for \(v_j\) gives its common supremum bound; applying the polydisk Cauchy estimate on two nested neighborhoods gives \(C\alpha!h^{-|\alpha|}\). \(\square\)
+\end{lemma}
+\begin{proof}
+On the original tube, Fourier inversion gives the exact identity
+\(\mathcal F_\xi[e^{ix\cdot\xi}m_y(\xi)](t)=(2\pi)^nK(x+iy-t)\).
+The transpose convention therefore identifies the original represented function with \(v_j(K(z-\,·))\). Its difference from (29) tests \(v_j\) against \((1-\chi)K(z-\,·)\), a smooth compact function supported inside \(B(x_0,r)\), so it vanishes. Thus (29) is the asserted continuation. The common finite seminorm bound for \(v_j\) gives its common supremum bound; applying the polydisk Cauchy estimate on two nested neighborhoods gives \(C\alpha!h^{-|\alpha|}\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/continuing-the-spherical-kernel.md:375-377}
+\unituses{\ref{ma:every-tempered-distribution-has-a-normalized-spherical-tube-representation-with-a-closed-ball-boundary-family-an01}, \ref{ma:the-normalized-spherical-fourier-kernel-is-schwartz-on-each-interior-horizontal-slice-and-averages-to-a-point-mass-an01}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
+\begin{standing}The dimension n is at least one. The bilinear square z dot z is sum z\_j\textasciicircum{}2, whereas |z|\textasciicircum{}2 is sum |z\_j|\textasciicircum{}2. The measure sigma\_m on S\textasciicircum{}(m-1) is ordinary Euclidean surface area, with area A\_m and A\_1=2. The spherical kernel has inverse Fourier normalization (2pi)\textasciicircum{}(-n), denominator I(xi)=integral exp(-omega dot xi) d sigma\_n and initial tube |Im z|<1. All complex powers use the specified holomorphic logarithm on their stated domain. Closed cones exclude zero in directional assertions. \end{standing}
+\begin{corollary}[Uniformly bounded distributions vanishing on a ball have uniformly holomorphic spherical remainders there]\label{ma:uniformly-bounded-distributions-vanishing-on-a-ball-have-uniformly-holomorphic-spherical-remainders-there-an01}
+Fix \(x_0\in\mathbb R^n\), \(r>0\), and \(\omega_0\in S^{n-1}\). Suppose a family \(v_j\in\mathcal S'\) vanishes on \(B(x_0,r)\) and satisfies one common finite Schwartz-seminorm bound. The functions constructed from \(v_j\) by the preceding spherical representation extend holomorphically to one complex neighborhood of \(x_0-i\omega_0\), with a common bound there. On a smaller neighborhood, their derivatives have a common estimate \(C\alpha!h^{-|\alpha|}\).
+\end{corollary}
+\begin{proof}
+Choose a smooth \(\chi\) that is zero on \(|t-x_0|\le r/2\) and one on \(|t-x_0|\ge3r/4\). If
+\(|x-x_0|<r/4\), \(|y|^2<1+r^2/32\), and \(\chi(t)\ne0\), then
+
+\begin{equation*}
+\operatorname{Re}((x+iy-t)\cdot(x+iy-t))
+       >-1+r^2/32.
+\tag{28}
+\end{equation*}
+
+Thus \(K(z-t)\) is holomorphic there by (15). Take a small complex ball about \(x_0-i\omega_0\) whose closure satisfies these strict inequalities, and a slightly larger ball satisfying them too. For large real \(|t|\), the vectors \(z-t\), uniformly for \(z\) in the larger ball, lie in a closed cone close to the real directions, separated from the forbidden square ray. Theorems 6 and the polydisk Cauchy estimate give exponential decay in \(|t|\) for every fixed derivative, uniformly in \(z\). On bounded \(t\) with \(\chi\ne0\), compactness inside \(Q\) gives the corresponding finite derivative bounds. Consequently
+
+\begin{equation*}
+F_j(z)=v_j\bigl(\chi(t)K(z-t)\bigr)
+\tag{29}
+\end{equation*}
+
+is well defined and uniformly bounded. The test in (29) is defined to be zero where \(\chi\) vanishes near the inner ball; on the transition region (28) applies. It is Schwartz in \(t\), with all needed seminorms locally uniform in \(z\). Taylor remainders in a complex parameter, bounded by the next derivative in these seminorms, justify holomorphic differentiation under the continuous pairing, as in Theorem 3 of the preceding lesson.
+
+On the original tube, Fourier inversion gives the exact identity
+\(\mathcal F_\xi[e^{ix\cdot\xi}m_y(\xi)](t)=(2\pi)^nK(x+iy-t)\).
+The transpose convention therefore identifies the original represented function with \(v_j(K(z-\,·))\). Its difference from (29) tests \(v_j\) against \((1-\chi)K(z-\,·)\), a smooth compact function supported inside \(B(x_0,r)\), so it vanishes. Thus (29) is the asserted continuation. The common finite seminorm bound for \(v_j\) gives its common supremum bound; applying the polydisk Cauchy estimate on two nested neighborhoods gives \(C\alpha!h^{-|\alpha|}\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/continuing-the-spherical-kernel.md:355-355}
+\unituses{\ref{ma:the-spherical-fourier-kernel-continues-to-the-bilinear-square-cut-domain-an01}, \ref{ma:the-continued-spherical-kernel-and-all-derivatives-decay-exponentially-on-separated-complex-cones-an01}, \ref{ma:the-spherical-fourier-representation-equals-a-tempered-pairing-against-the-translated-kernel-an01}, \ref{ma:every-tempered-distribution-has-a-normalized-spherical-tube-representation-with-a-closed-ball-boundary-family-an01}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:polydisk-cauchy-power-series}}\end{unitnotes}
+
+\section{Spherical tube representation}
+\begin{standing}The dimension n is at least one. Distributions and Fourier transforms are complex-linear, with forward phase exp(-i x dot xi) and inverse factor (2pi)\textasciicircum{}(-n). The tube T is \{|Im z|<1\}; sigma is ordinary Euclidean area on S\textasciicircum{}(n-1), with mass one at each point of S\textasciicircum{}0. I(xi)=integral\_S exp(-omega dot xi) d sigma, and m\_y(xi)=exp(-y dot xi)/I(xi). A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. All limits on the closed imaginary ball are tested in the Schwartz-distribution topology specified in the source, with common finite seminorm bounds. \end{standing}
+\begin{theorem}[Every tempered distribution has a normalized spherical tube representation with a closed-ball boundary family]\label{ma:every-tempered-distribution-has-a-normalized-spherical-tube-representation-with-a-closed-ball-boundary-family-an01}
+For every \(u\in\mathcal S'(\mathbb R^n)\), the formula
+
+\begin{equation*}
+U(x+iy)=(2\pi)^{-n}
+       \widehat u\bigl(e^{ix\cdot\xi}m_y(\xi)\bigr),\qquad |y|<1,
+\tag{9}
+\end{equation*}
+
+defines a holomorphic function in \(T\). There exist nonnegative integers \(A,B\) and a constant \(C\) such that
+
+\begin{equation*}
+|U(x+iy)|\le C(1+|x|)^A(1-|y|)^{-B}.
+\tag{10}
+\end{equation*}
+
+Its slices have a continuous extension to the closed imaginary ball, as tempered distributions:
+
+\begin{equation*}
+B_y=\mathcal F^{-1}(m_y\widehat u),\quad |y|\le1,
+ \qquad B_y=U(\,·+iy)\quad(|y|<1).
+\tag{11}
+\end{equation*}
+
+Continuity means convergence on every Schwartz test; the family has one finite Schwartz-seminorm bound. In particular, every approach inside the ball to \(\omega\in S\) has boundary \(B_\omega\), and
+
+\begin{equation*}
+u(\phi)=\int_S B_\omega(\phi)\,d\sigma(\omega)
+ \qquad(\phi\in\mathcal S).
+\tag{12}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+The argument of \(\widehat u\) in (9) is Schwartz by Lemma 2. Its dependence on \(x,y\) is smooth in every Schwartz seminorm on compact subsets of \(T\). To justify this assertion explicitly, differentiate its elementary exponential. A finite Taylor remainder in a parameter is bounded by the next one or two parameter derivatives on a compact neighborhood; Lemma 2 bounds these in every requested seminorm. The remainders therefore tend to zero in that seminorm. Continuity of the tempered pairing permits all those derivatives in (9). They give
+\(\partial_{y_j}U=i\partial_{x_j}U\). Smoothness and the one-variable Cauchy--Riemann theorem make \(U\) holomorphic in each coordinate; the polydisk argument gives joint holomorphy and local power series.
+
+Choose an integer \(M\) so the defining bound for \(\widehat u\) is at most a constant times
+\(\max_{|\beta|\le M}\sup_\xi(1+|\xi|)^M|\partial_\xi^\beta\psi(\xi)|\).
+The product rule in (9) gives at most \((1+|x|)^M\) times finitely many expressions \((1+|\xi|)^{M+a}e^{-\delta|\xi|}\). The last part of Lemma 2 bounds these by \(C\delta^{-B}\) for a sufficiently large integer \(B\). Thus (10) holds with \(A=M\).
+
+To identify the slice, integrate (9) against \(\phi(x)\in\mathcal S\). This exchange with a tempered pairing is justified in its actual finite seminorms: after any fixed \(\xi\)-derivative, the integrand is bounded in each required weighted supremum by \(C(1+|x|)^N|\phi(x)|\), which is integrable by F1. Truncate to boxes, approximate by finite Riemann sums in each of those seminorms, and let the boxes increase. The stated integrable majorant controls the tails and permits the continuous linear functional to pass to the limit. The resulting Schwartz function is
+\(m_y(\xi)(2\pi)^{-n}\int e^{ix\cdot\xi}\phi(x)\,dx=m_y\mathcal F^{-1}\phi\).
+By the transposed inverse convention in F5, this is exactly the pairing in (11). Lemma 2, the finite bound for \(\widehat u\), and continuity of the inverse Fourier transform on tests prove the stated closed-ball continuity and common bound.
+
+Finally,
+
+\begin{equation*}
+\int_S m_\omega(\xi)\,d\sigma(\omega)=1.
+\tag{13}
+\end{equation*}
+
+Multiplying by a Schwartz test, this equality holds with all its derivatives and in every Schwartz seminorm. Indeed (8) supplies a common polynomial bound for each derivative and the sphere has finite measure; compact-frequency differentiation and weighted tail estimates justify the integral in those seminorms. Applying \(\widehat u\), then the inverse Fourier transform, gives (12), with exactly the unnormalized surface measure used in (2). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-decompositions-of-tempered-distributions.md:93-121}
+\unituses{\ref{ma:closed-ball-spherical-multipliers-act-continuously-on-schwartz-space-with-uniform-seminorm-bounds-an01}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:polydisk-cauchy-power-series}, \ref{ma:uniform-differentiation-exponential-series}}\end{unitnotes}
+\begin{standing}The dimension n is at least one. Distributions and Fourier transforms are complex-linear, with forward phase exp(-i x dot xi) and inverse factor (2pi)\textasciicircum{}(-n). The tube T is \{|Im z|<1\}; sigma is ordinary Euclidean area on S\textasciicircum{}(n-1), with mass one at each point of S\textasciicircum{}0. I(xi)=integral\_S exp(-omega dot xi) d sigma, and m\_y(xi)=exp(-y dot xi)/I(xi). A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. All limits on the closed imaginary ball are tested in the Schwartz-distribution topology specified in the source, with common finite seminorm bounds. \end{standing}
+\begin{definition}[The spherical exponential integral is smooth positive radial and even]\label{ma:the-spherical-exponential-integral-is-smooth-positive-radial-and-even-an01}
+Define a positive smooth function on real frequency space by
+
+\begin{equation*}
+I(\xi)=\int_S e^{-\omega\cdot\xi}\,d\sigma(\omega),
+ \qquad a=\frac{n-1}{2}.
+\tag{2}
+\end{equation*}
+
+Compactness of the sphere permits every fixed derivative under the integral, by uniform difference quotients on compact frequency sets. Rotation invariance makes \(I\) radial and even. No complex continuation or zero statement about \(I\) is needed below.
+\end{definition}
+\begin{proof}
+Define a positive smooth function on real frequency space by
+
+\begin{equation*}
+I(\xi)=\int_S e^{-\omega\cdot\xi}\,d\sigma(\omega),
+ \qquad a=\frac{n-1}{2}.
+\tag{2}
+\end{equation*}
+
+Compactness of the sphere permits every fixed derivative under the integral, by uniform difference quotients on compact frequency sets. Rotation invariance makes \(I\) radial and even. No complex continuation or zero statement about \(I\) is needed below.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-decompositions-of-tempered-distributions.md:21-29}
+\unituses{\ref{ma:lipschitz-boundary-measure-and-indicator-gradient}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:uniform-differentiation-exponential-series}}\end{unitnotes}
+\begin{standing}The dimension n is at least one. Distributions and Fourier transforms are complex-linear, with forward phase exp(-i x dot xi) and inverse factor (2pi)\textasciicircum{}(-n). The tube T is \{|Im z|<1\}; sigma is ordinary Euclidean area on S\textasciicircum{}(n-1), with mass one at each point of S\textasciicircum{}0. I(xi)=integral\_S exp(-omega dot xi) d sigma, and m\_y(xi)=exp(-y dot xi)/I(xi). A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. All limits on the closed imaginary ball are tested in the Schwartz-distribution topology specified in the source, with common finite seminorm bounds. \end{standing}
+\begin{lemma}[Polynomial-growth holomorphic tube slices extend continuously as tempered distributions to the closed imaginary ball]\label{ma:polynomial-growth-holomorphic-tube-slices-extend-continuously-as-tempered-distributions-to-the-closed-imaginary-ball-an01}
+Suppose \(V\) is holomorphic on \(T\) and satisfies (10) for some nonnegative integers \(A,B\). Its slices extend continuously on Schwartz tests to \(|y|\le1\), with one finite seminorm bound. Let \(V_\omega\) denote the boundary distributions, and set
+
+\begin{equation*}
+v(\phi)=\int_S V_\omega(\phi)\,d\sigma(\omega).
+\tag{15}
+\end{equation*}
+
+Then \(v\) is tempered and \(V\) is exactly the function (9) constructed from \(v\). In particular, a holomorphic function with this growth is uniquely determined by its spherical boundary average.
+\end{lemma}
+\begin{proof}
+Put \(q=B+1\), \(D_\theta=\theta\cdot\partial_x\), and \(|\theta|=1\). For \(0\le r<1\), Taylor's formula in the real parameter \(r\), with its integral remainder, gives
+
+\begin{equation*}
+\begin{aligned}
+ V_{r\theta}(\phi)
+ ={}&\sum_{j=0}^{q-1}\frac{(-ir)^j}{j!}
+                              V_0(D_\theta^j\phi)\\
+ &+\frac{(-i)^q r^q}{(q-1)!}
+       \int_0^1(1-t)^{q-1}V_{rt\theta}(D_\theta^q\phi)\,dt.
+ \end{aligned}
+\tag{16}
+\end{equation*}
+
+Here \(V_y(\phi)=\int V(x+iy)\phi(x)\,dx\) at interior heights. To justify its parameter derivatives, a polydisk of radius less than a fixed multiple of \(1-|y|\) and the Cauchy estimates from the earlier polydisk proof bound every fixed derivative of \(V\) by \(C_y(1+|x|)^A\), uniformly on compact sets of heights. Thus differentiation under the real integral is permitted. Cauchy--Riemann and integration by parts give
+\(\frac{d^j}{dr^j}V_{r\theta}(\phi)=(-i)^jV_{r\theta}(D_\theta^j\phi)\).
+For noncompact Schwartz tests, integration by parts follows first with large compact cutoffs and then by the rapid tails of \(\phi\), its derivatives, and the polynomial derivative bounds just established. This proves (16) with its sign and factorial.
+
+The remainder is dominated, uniformly in \(r<1\) and \(\theta\in S\), by a constant times
+
+\begin{equation*}
+(1-t)^{q-1-B}
+    \sum_{|\alpha|=q}\int(1+|x|)^A|\partial^\alpha\phi(x)|\,dx.
+\tag{17}
+\end{equation*}
+
+The exponent is zero. We used \(1-rt\ge1-t\) and the finite multinomial expansion of \(D_\theta^q\), whose coefficient absolute sum is at most \(n^q\). The integrals in (17), and the finite terms in (16), are bounded by finitely many Schwartz seminorms using F1. Dominated convergence therefore defines (16) at \(r=1\) and proves continuity jointly in \(r,\theta\) for each test. At \(r=0\), the positive-degree terms and the factor \(r^q\) vanish, uniformly in \(\theta\), so the resulting extension is continuous on the whole closed ball. Its same estimate gives a common finite seminorm bound. Hence (15) is tempered. This argument proves all approaches to the sphere, not only one fixed radius.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-decompositions-of-tempered-distributions.md:157-164}
+\unituses{\ref{ma:integral-taylor-formulas-on-compact-neighborhoods}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}The dimension n is at least one. Distributions and Fourier transforms are complex-linear, with forward phase exp(-i x dot xi) and inverse factor (2pi)\textasciicircum{}(-n). The tube T is \{|Im z|<1\}; sigma is ordinary Euclidean area on S\textasciicircum{}(n-1), with mass one at each point of S\textasciicircum{}0. I(xi)=integral\_S exp(-omega dot xi) d sigma, and m\_y(xi)=exp(-y dot xi)/I(xi). A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. All limits on the closed imaginary ball are tested in the Schwartz-distribution topology specified in the source, with common finite seminorm bounds. \end{standing}
+\begin{lemma}[A spherical cap gives the exact polynomial loss in the exponential denominator]\label{ma:a-spherical-cap-gives-the-exact-polynomial-loss-in-the-exponential-denominator-an01}
+There are positive constants \(c,C\), depending only on dimension, such that
+
+\begin{equation*}
+c e^{|\xi|}(1+|\xi|)^{-a}\le I(\xi)\le C e^{|\xi|}.
+\tag{3}
+\end{equation*}
+
+For every fixed multiindex \(\alpha\),
+
+\begin{equation*}
+|\partial^\alpha I(\xi)|\le I(\xi),\qquad
+ |\partial^\alpha(I^{-1})(\xi)|\le C_\alpha I(\xi)^{-1}.
+\tag{4}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The upper estimate is immediate from \(-\omega\cdot\xi\le|\xi|\). If \(n=1\), then \(I(\xi)=e^\xi+e^{-\xi}\), so (3) holds with \(a=0\). Suppose \(n>1\), put \(\rho=|\xi|\), and rotate so that \(\xi=\rho e_1\). The sphere near \(-e_1\) has the graph
+\(\omega(t)=(-\sqrt{1-|t|^2},t)\), for \(t\in\mathbb R^{n-1}\), \(|t|<1/2\). Its graph-area density is \((1-|t|^2)^{-1/2}\ge1\), by differentiating the graph and using the stated density formula. Set \(r=1/(2\sqrt{1+\rho})\). On \(|t|<r\), the elementary inequality \(\sqrt{1-s}\ge1-s\), \(0\le s\le1\), gives
+
+\begin{equation*}
+-\omega(t)\cdot\xi\ge\rho-\rho r^2\ge\rho-\tfrac14.
+\tag{5}
+\end{equation*}
+
+The parameter ball has volume \(v_{n-1}r^{n-1}\), by linear scaling. Its constant \(v_{n-1}\) is finite and positive because the unit ball lies in a finite cube and contains a positive-volume cube. Integrating only this cap proves the lower bound, including \(\rho=0\).
+
+Differentiating (2) inserts \((-\omega)^\alpha\), whose absolute value is at most one. This proves the first inequality in (4). Let \(J=I^{-1}\). For \(|\alpha|>0\), differentiate \(IJ=1\) and isolate the term with no derivative on \(I\):
+
+\begin{equation*}
+I\partial^\alpha J
+   =-\sum_{0<\beta\le\alpha}\binom\alpha\beta
+                   (\partial^\beta I)(\partial^{\alpha-\beta}J).
+\tag{6}
+\end{equation*}
+
+Induction on \(|\alpha|\), starting with \(J=1/I\), bounds the right side by a fixed constant. Dividing by positive \(I\) proves the second assertion. Constants here may depend on the fixed derivative order; no all-order analytic estimate has been asserted. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-decompositions-of-tempered-distributions.md:31-43}
+\unituses{\ref{ma:the-spherical-exponential-integral-is-smooth-positive-radial-and-even-an01}, \ref{ma:lipschitz-boundary-measure-and-indicator-gradient}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}The dimension n is at least one. Distributions and Fourier transforms are complex-linear, with forward phase exp(-i x dot xi) and inverse factor (2pi)\textasciicircum{}(-n). The tube T is \{|Im z|<1\}; sigma is ordinary Euclidean area on S\textasciicircum{}(n-1), with mass one at each point of S\textasciicircum{}0. I(xi)=integral\_S exp(-omega dot xi) d sigma, and m\_y(xi)=exp(-y dot xi)/I(xi). A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. All limits on the closed imaginary ball are tested in the Schwartz-distribution topology specified in the source, with common finite seminorm bounds. \end{standing}
+\begin{lemma}[Compact-frequency transport fixes the spherical-average normalization of a polynomial-growth tube function]\label{ma:compact-frequency-transport-fixes-the-spherical-average-normalization-of-a-polynomial-growth-tube-function-an01}
+Let \(W_y=\mathcal F V_y\). Cauchy--Riemann gives
+\(\partial_{y_j}W_y=-\xi_jW_y\) at interior heights. For a compactly supported smooth frequency test \(\psi\) and a fixed interior vector \(y\), differentiate
+\(W_{ty}(e^{t y\cdot\xi}\psi)\), \(0\le t\le1\). The two terms cancel. Thus, as distributions on compact frequency tests,
+
+\begin{equation*}
+W_y=e^{-y\cdot\xi}W_0.
+\tag{18}
+\end{equation*}
+
+The closed-ball convergence just proved extends (18) to \(y=\omega\). All exponentials in this argument multiply compact tests, so no exponentially growing multiplier on the whole Schwartz space is being assumed. Integrating on the sphere yields
+\(\widehat v=I W_0\) on compact tests. Multiplication by the positive smooth reciprocal gives \(W_0=I^{-1}\widehat v\) there. The right side is tempered by Lemma 2 at \(y=0\). Both sides therefore agree on all Schwartz tests, because the compact-test density in F1 makes restriction to compact tests injective. Applying (18) again shows
+\(W_y=m_y\widehat v\), first on compact tests and then on Schwartz tests. Fourier inversion and Theorem 3 identify each interior slice with (9). Both slice functions are continuous; equality as distributions is pointwise equality, by the bump-test argument proved in the cone-boundary lesson. This proves the theorem and uniqueness. \(\square\)
+\end{lemma}
+\begin{proof}
+Let \(W_y=\mathcal F V_y\). Cauchy--Riemann gives
+\(\partial_{y_j}W_y=-\xi_jW_y\) at interior heights. For a compactly supported smooth frequency test \(\psi\) and a fixed interior vector \(y\), differentiate
+\(W_{ty}(e^{t y\cdot\xi}\psi)\), \(0\le t\le1\). The two terms cancel. Thus, as distributions on compact frequency tests,
+
+\begin{equation*}
+W_y=e^{-y\cdot\xi}W_0.
+\tag{18}
+\end{equation*}
+
+The closed-ball convergence just proved extends (18) to \(y=\omega\). All exponentials in this argument multiply compact tests, so no exponentially growing multiplier on the whole Schwartz space is being assumed. Integrating on the sphere yields
+\(\widehat v=I W_0\) on compact tests. Multiplication by the positive smooth reciprocal gives \(W_0=I^{-1}\widehat v\) there. The right side is tempered by Lemma 2 at \(y=0\). Both sides therefore agree on all Schwartz tests, because the compact-test density in F1 makes restriction to compact tests injective. Applying (18) again shows
+\(W_y=m_y\widehat v\), first on compact tests and then on Schwartz tests. Fourier inversion and Theorem 3 identify each interior slice with (9). Both slice functions are continuous; equality as distributions is pointwise equality, by the bump-test argument proved in the cone-boundary lesson. This proves the theorem and uniqueness. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-decompositions-of-tempered-distributions.md:193-204}
+\unituses{\ref{ma:polynomial-growth-holomorphic-tube-slices-extend-continuously-as-tempered-distributions-to-the-closed-imaginary-ball-an01}, \ref{ma:closed-ball-spherical-multipliers-act-continuously-on-schwartz-space-with-uniform-seminorm-bounds-an01}, \ref{ma:every-tempered-distribution-has-a-normalized-spherical-tube-representation-with-a-closed-ball-boundary-family-an01}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}The dimension n is at least one. Distributions and Fourier transforms are complex-linear, with forward phase exp(-i x dot xi) and inverse factor (2pi)\textasciicircum{}(-n). The tube T is \{|Im z|<1\}; sigma is ordinary Euclidean area on S\textasciicircum{}(n-1), with mass one at each point of S\textasciicircum{}0. I(xi)=integral\_S exp(-omega dot xi) d sigma, and m\_y(xi)=exp(-y dot xi)/I(xi). A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. All limits on the closed imaginary ball are tested in the Schwartz-distribution topology specified in the source, with common finite seminorm bounds. \end{standing}
+\begin{theorem}[Every polynomial-growth holomorphic tube function is recovered from its spherical boundary average]\label{ma:every-polynomial-growth-holomorphic-tube-function-is-recovered-from-its-spherical-boundary-average-an01}
+Suppose \(V\) is holomorphic on \(T\) and satisfies (10) for some nonnegative integers \(A,B\). Its slices extend continuously on Schwartz tests to \(|y|\le1\), with one finite seminorm bound. Let \(V_\omega\) denote the boundary distributions, and set
+
+\begin{equation*}
+v(\phi)=\int_S V_\omega(\phi)\,d\sigma(\omega).
+\tag{15}
+\end{equation*}
+
+Then \(v\) is tempered and \(V\) is exactly the function (9) constructed from \(v\). In particular, a holomorphic function with this growth is uniquely determined by its spherical boundary average.
+\end{theorem}
+\begin{proof}
+Put \(q=B+1\), \(D_\theta=\theta\cdot\partial_x\), and \(|\theta|=1\). For \(0\le r<1\), Taylor's formula in the real parameter \(r\), with its integral remainder, gives
+
+\begin{equation*}
+\begin{aligned}
+ V_{r\theta}(\phi)
+ ={}&\sum_{j=0}^{q-1}\frac{(-ir)^j}{j!}
+                              V_0(D_\theta^j\phi)\\
+ &+\frac{(-i)^q r^q}{(q-1)!}
+       \int_0^1(1-t)^{q-1}V_{rt\theta}(D_\theta^q\phi)\,dt.
+ \end{aligned}
+\tag{16}
+\end{equation*}
+
+Here \(V_y(\phi)=\int V(x+iy)\phi(x)\,dx\) at interior heights. To justify its parameter derivatives, a polydisk of radius less than a fixed multiple of \(1-|y|\) and the Cauchy estimates from the earlier polydisk proof bound every fixed derivative of \(V\) by \(C_y(1+|x|)^A\), uniformly on compact sets of heights. Thus differentiation under the real integral is permitted. Cauchy--Riemann and integration by parts give
+\(\frac{d^j}{dr^j}V_{r\theta}(\phi)=(-i)^jV_{r\theta}(D_\theta^j\phi)\).
+For noncompact Schwartz tests, integration by parts follows first with large compact cutoffs and then by the rapid tails of \(\phi\), its derivatives, and the polynomial derivative bounds just established. This proves (16) with its sign and factorial.
+
+The remainder is dominated, uniformly in \(r<1\) and \(\theta\in S\), by a constant times
+
+\begin{equation*}
+(1-t)^{q-1-B}
+    \sum_{|\alpha|=q}\int(1+|x|)^A|\partial^\alpha\phi(x)|\,dx.
+\tag{17}
+\end{equation*}
+
+The exponent is zero. We used \(1-rt\ge1-t\) and the finite multinomial expansion of \(D_\theta^q\), whose coefficient absolute sum is at most \(n^q\). The integrals in (17), and the finite terms in (16), are bounded by finitely many Schwartz seminorms using F1. Dominated convergence therefore defines (16) at \(r=1\) and proves continuity jointly in \(r,\theta\) for each test. At \(r=0\), the positive-degree terms and the factor \(r^q\) vanish, uniformly in \(\theta\), so the resulting extension is continuous on the whole closed ball. Its same estimate gives a common finite seminorm bound. Hence (15) is tempered. This argument proves all approaches to the sphere, not only one fixed radius.
+
+\textbf{Proof of the normalization.} Let \(W_y=\mathcal F V_y\). Cauchy--Riemann gives
+\(\partial_{y_j}W_y=-\xi_jW_y\) at interior heights. For a compactly supported smooth frequency test \(\psi\) and a fixed interior vector \(y\), differentiate
+\(W_{ty}(e^{t y\cdot\xi}\psi)\), \(0\le t\le1\). The two terms cancel. Thus, as distributions on compact frequency tests,
+
+\begin{equation*}
+W_y=e^{-y\cdot\xi}W_0.
+\tag{18}
+\end{equation*}
+
+The closed-ball convergence just proved extends (18) to \(y=\omega\). All exponentials in this argument multiply compact tests, so no exponentially growing multiplier on the whole Schwartz space is being assumed. Integrating on the sphere yields
+\(\widehat v=I W_0\) on compact tests. Multiplication by the positive smooth reciprocal gives \(W_0=I^{-1}\widehat v\) there. The right side is tempered by Lemma 2 at \(y=0\). Both sides therefore agree on all Schwartz tests, because the compact-test density in F1 makes restriction to compact tests injective. Applying (18) again shows
+\(W_y=m_y\widehat v\), first on compact tests and then on Schwartz tests. Fourier inversion and Theorem 3 identify each interior slice with (9). Both slice functions are continuous; equality as distributions is pointwise equality, by the bump-test argument proved in the cone-boundary lesson. This proves the theorem and uniqueness. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/holomorphic-decompositions-of-tempered-distributions.md:157-164}
+\unituses{\ref{ma:polynomial-growth-holomorphic-tube-slices-extend-continuously-as-tempered-distributions-to-the-closed-imaginary-ball-an01}, \ref{ma:compact-frequency-transport-fixes-the-spherical-average-normalization-of-a-polynomial-growth-tube-function-an01}, \ref{ma:closed-ball-spherical-multipliers-act-continuously-on-schwartz-space-with-uniform-seminorm-bounds-an01}, \ref{ma:every-tempered-distribution-has-a-normalized-spherical-tube-representation-with-a-closed-ball-boundary-family-an01}}\end{unitnotes}
+
+\section{Wedge examples}
+\begin{standing}The dimension n is at least one and all distribution pairings are complex-linear. Fourier transform uses exp(-i x dot xi). Gamma is a nonempty open convex cone invariant under positive scaling, with the full space allowed; Gamma-star consists of covectors having nonnegative pairing with every vector of Gamma. Gamma\_1 is a nonempty open convex cone whose nonzero closed directions lie inside Gamma. In dimension one Gamma\_1 may equal Gamma. Real localization sets X\_1 have compact closure in X. A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. Spherical representations use ordinary area, boundary values B\_omega at x+i omega, and the opposite-point direction x-i theta. \end{standing}
+\begin{exercise}[A quadrant and a strict angular subcone have an explicit positive pairing margin]\label{ma:a-quadrant-and-a-strict-angular-subcone-have-an-explicit-positive-pairing-margin-an01}
+Verify the three panels of the figure. Prove (11) with \(m=(\sqrt6-\sqrt2)/4\) for those particular cones and arc.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The dual of the open positive quadrant is its closed positive quadrant, as proved in Exercise 1 of the forward dual-cone lesson. Thus the directions of \(D\) lie between \(0\) and \(\pi/2\). For \(\theta\) in the closure of the displayed \(M\) and \(v\) in the closed unit directions of \(\Gamma_1\), their angle difference is at most \(5\pi/12\). Their inner product is at least its cosine, \((\sqrt6-\sqrt2)/4>0\), by the elementary cosine subtraction formula. Scaling gives (3). For \(0<|y|<m\), expanding \(|y-\theta|^2\) then gives (11). In the third panel \(|y|=m/2\), \(\theta=(1,0)\), so \(y-\theta=(-1+m/(2\sqrt2),m/(2\sqrt2))\), and (11) places it strictly inside the disk. The argument uses closed endpoints for the bound even though \(M\) and \(\Gamma_1\) themselves are open. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/from-wavefront-cones-to-holomorphic-wedges.md:229-229}
+\unituses{\ref{ma:a-strict-inner-cone-has-a-uniform-positive-pairing-margin-with-a-neighborhood-of-the-dual-sphere-an01}, \ref{ma:quadrant-half-space-and-full-space-have-explicit-positive-duals}, \ref{ma:trigonometry-arctangent-circle-length}}\end{unitnotes}
+\begin{standing}The dimension n is at least one and all distribution pairings are complex-linear. Fourier transform uses exp(-i x dot xi). Gamma is a nonempty open convex cone invariant under positive scaling, with the full space allowed; Gamma-star consists of covectors having nonnegative pairing with every vector of Gamma. Gamma\_1 is a nonempty open convex cone whose nonzero closed directions lie inside Gamma. In dimension one Gamma\_1 may equal Gamma. Real localization sets X\_1 have compact closure in X. A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. Spherical representations use ordinary area, boundary values B\_omega at x+i omega, and the opposite-point direction x-i theta. \end{standing}
+\begin{exercise}[Approaching a quadrant wall destroys every uniform polynomial radial bound for a coordinate pole]\label{ma:approaching-a-quadrant-wall-destroys-every-uniform-polynomial-radial-bound-for-a-coordinate-pole-an01}
+Let \(F(z_1,z_2)=1/z_1\) where \(y_1,y_2>0\). Show that this holomorphic function has no uniform bound \(|F(x+iy)|\le C|y|^{-N}\) near \(x=0\) on the whole positive quadrant, for any fixed \(C,N\). Explain why smaller angular cones avoid this failure.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Put \(x=0\), \(y=(e^{-1/t^2},t)\), with \(t\downarrow0\). Then \(|F(iy)|=e^{1/t^2}\), while \(|y|\ge t\), so \(C|y|^{-N}\le Ct^{-N}\). Choose an integer \(k>N/2\); the exponential series gives \(e^{1/t^2}\ge t^{-2k}/k!\), which eventually exceeds \(Ct^{-N}\). On any closed set of unit directions strictly inside the quadrant, the first coordinate has a positive minimum \(c\), so \(|z_1|\ge y_1\ge c|y|\) and the bound holds with \(N=1\). This explains the angular margin in this example; it is not a claim that every possible boundary representation fails on a larger cone. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/from-wavefront-cones-to-holomorphic-wedges.md:233-233}
+\unituses{\ref{ma:real-exponential-logarithm-powers}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}The dimension n is at least one and all distribution pairings are complex-linear. Fourier transform uses exp(-i x dot xi). Gamma is a nonempty open convex cone invariant under positive scaling, with the full space allowed; Gamma-star consists of covectors having nonnegative pairing with every vector of Gamma. Gamma\_1 is a nonempty open convex cone whose nonzero closed directions lie inside Gamma. In dimension one Gamma\_1 may equal Gamma. Real localization sets X\_1 have compact closure in X. A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. Spherical representations use ordinary area, boundary values B\_omega at x+i omega, and the opposite-point direction x-i theta. \end{standing}
+\begin{exercise}[A one-sided analytic pole singularity can have support equal to the entire line]\label{ma:a-one-sided-analytic-pole-singularity-can-have-support-equal-to-the-entire-line-an01}
+The upper pole \((x+i0)^{-1}\) has only the positive analytic direction at zero. Explain why this does not contradict Theorem 7.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The exact boundary is \(\operatorname{pv}(1/x)-i\pi\delta_0\), and its single positive analytic ray is proved in the forward dual-cone lesson. On every interval avoiding zero it is the nonzero function \(1/x\); hence it is not zero as a distribution on any such interval. Every neighborhood of zero contains a smaller interval avoiding zero, so it is not zero there either. Thus its support is the whole line, with no relative boundary point. Its singular support is \(\{0\}\), a different set. Theorem 7 applies to the boundary of support. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/from-wavefront-cones-to-holomorphic-wedges.md:237-237}
+\unituses{\ref{ma:simple-pole-boundary-values-and-jump}, \ref{ma:every-upper-linear-pole-has-exactly-the-positive-conormal-analytic-ray}, \ref{ma:growth-wavefront-singular-support-projection}}\end{unitnotes}

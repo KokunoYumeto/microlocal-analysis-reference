@@ -1,0 +1,1195 @@
+% MA MA.4.04: Hyperbolicity, the Cauchy problem, lower-order terms. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Hyperbolicity, the Cauchy problem, lower-order terms}
+\chaptermark{Hyperbolicity}
+\label{ma:MA.4.04}
+\begin{chapterintro}
+Hyperbolic operators and the Cauchy problem are the planned focus. The chapter tracks propagation and the influence of lower-order terms on existence, uniqueness and estimates.
+\end{chapterintro}
+
+\section{Complex wave kernels and light fronts}
+\begin{standing}Spacetime is R\_t times R\_z\textasciicircum{}d, d>=1, Box=partial\_t\textasciicircum{}2-Delta\_z, Cplus=\{t>=|z|\}, Cminus=-Cplus. Fourier transformation in z uses exp(-iz dot xi), with inverse coefficient(2pi)\textasciicircum{}(-d). All distribution pairings are complex bilinear. R\_lambda is the globally continued normalized Riesz family, Box R\_(lambda+1)=R\_lambda and R0=delta. The earlier AN03 E\_j equals j!R\_(j+1); the present source has no j! in its potential series. Strong distribution dependence means uniformity on bounded test families. Kappa is an arbitrary complex number and L\_kappa=Box+kappa. No spatial growth assumption is imposed on arbitrary Dprime data.\end{standing}
+\begin{lemma}[Rotation invariance and the Fourier growth bound fill the light-front sphere]\label{ma:rotation-invariant-wave-support-reaches-every-point-on-its-radius}
+Fix \(t\ne0\). Spatial rotations preserve this multiplier, so Fourier injectivity makes \(S_\kappa(t)\), and hence its support, invariant under all orthogonal transformations. Suppose its support lay in a ball of radius \(r<|t|\). The elementary compact-distribution Fourier estimate would imply, for some \(N,C\) and \(r<r'<|t|\),
+\begin{equation*}
+\begin{gathered}
+|\widehat{S_\kappa(t)}(i\rho e_1)|
+\leq C(1+\rho)^N e^{r'\rho},\\
+\rho\geq1.
+\end{gathered}
+\tag{15}
+\end{equation*}
+To recall the estimate, choose a smooth cutoff equal to one near the support and supported in the ball of radius \(r'\). Apply the finite-order estimate for the compact distribution to that cutoff times \(e^{\rho z_1}\). Every derivative is bounded by a fixed polynomial in \(\rho\) times \(e^{r'\rho}\), which gives (15).
+
+Its compactly supported Fourier transform is entire in the complex spatial frequency. The right side of (12) is entire there too, with \(|\xi|^2\) replaced by \(\xi\cdot\xi\). Equality on real frequency space extends by successive one-variable identity theorems. At \(\xi=i\rho e_1\), choose
+\begin{equation*}
+\begin{gathered}
+a_\rho=(\rho^2-\kappa)^{1/2}
+=\rho+O(\rho^{-1}),\\
+\operatorname{Re}a_\rho>0.
+\end{gathered}
+\tag{16}
+\end{equation*}
+The binomial series near one justifies this choice for large \(\rho\), even when \(\kappa\) is complex. Then
+\begin{equation*}
+\begin{aligned}
+|s(t,-\rho^2+\kappa)|
+&=\left|\frac{\sinh(ta_\rho)}{a_\rho}\right|\\
+&\sim\frac{e^{|t|\rho}}{2\rho}.
+\end{aligned}
+\tag{17}
+\end{equation*}
+Indeed the exponentially decreasing term in the hyperbolic sine is negligible, \(\operatorname{Re}a_\rho=\rho+O(\rho^{-1})\), and \(|a_\rho|/\rho\to1\). This contradicts (15).
+
+The spatial support is compact. It therefore attains the maximal radius \(|t|\); if that radius were smaller, the preceding argument would apply. Rotation invariance now puts the entire sphere \(|z|=|t|\) in that support.
+
+Finally suppose \(F_\kappa\) vanished in a spacetime neighborhood of \((t_0,z_0)\) with \(t_0\ne0\) and \(|z_0|=|t_0|\). For each spatial test supported in a sufficiently small neighborhood of \(z_0\), its smooth pairing with \(S_\kappa(t)\) would be zero on an interval about \(t_0\), by testing also in time. Its value at \(t_0\) would be zero, contradicting the sphere statement. The vertex belongs to the spacetime support by closure. \(\square\)
+\end{lemma}
+\begin{proof}
+Fix \(t\ne0\). Spatial rotations preserve this multiplier, so Fourier injectivity makes \(S_\kappa(t)\), and hence its support, invariant under all orthogonal transformations. Suppose its support lay in a ball of radius \(r<|t|\). The elementary compact-distribution Fourier estimate would imply, for some \(N,C\) and \(r<r'<|t|\),
+\begin{equation*}
+\begin{gathered}
+|\widehat{S_\kappa(t)}(i\rho e_1)|
+\leq C(1+\rho)^N e^{r'\rho},\\
+\rho\geq1.
+\end{gathered}
+\tag{15}
+\end{equation*}
+To recall the estimate, choose a smooth cutoff equal to one near the support and supported in the ball of radius \(r'\). Apply the finite-order estimate for the compact distribution to that cutoff times \(e^{\rho z_1}\). Every derivative is bounded by a fixed polynomial in \(\rho\) times \(e^{r'\rho}\), which gives (15).
+
+Its compactly supported Fourier transform is entire in the complex spatial frequency. The right side of (12) is entire there too, with \(|\xi|^2\) replaced by \(\xi\cdot\xi\). Equality on real frequency space extends by successive one-variable identity theorems. At \(\xi=i\rho e_1\), choose
+\begin{equation*}
+\begin{gathered}
+a_\rho=(\rho^2-\kappa)^{1/2}
+=\rho+O(\rho^{-1}),\\
+\operatorname{Re}a_\rho>0.
+\end{gathered}
+\tag{16}
+\end{equation*}
+The binomial series near one justifies this choice for large \(\rho\), even when \(\kappa\) is complex. Then
+\begin{equation*}
+\begin{aligned}
+|s(t,-\rho^2+\kappa)|
+&=\left|\frac{\sinh(ta_\rho)}{a_\rho}\right|\\
+&\sim\frac{e^{|t|\rho}}{2\rho}.
+\end{aligned}
+\tag{17}
+\end{equation*}
+Indeed the exponentially decreasing term in the hyperbolic sine is negligible, \(\operatorname{Re}a_\rho=\rho+O(\rho^{-1})\), and \(|a_\rho|/\rho\to1\). This contradicts (15).
+
+The spatial support is compact. It therefore attains the maximal radius \(|t|\); if that radius were smaller, the preceding argument would apply. Rotation invariance now puts the entire sphere \(|z|=|t|\) in that support.
+
+Finally suppose \(F_\kappa\) vanished in a spacetime neighborhood of \((t_0,z_0)\) with \(t_0\ne0\) and \(|z_0|=|t_0|\). For each spatial test supported in a sufficiently small neighborhood of \(z_0\), its smooth pairing with \(S_\kappa(t)\) would be zero on an interval about \(t_0\), by testing also in time. Its value at \(t_0\) would be zero, contradicting the sphere statement. The vertex belongs to the spacetime support by closure. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/wave-kernels-with-complex-coefficients.md:142-175}
+\unituses{\ref{ma:complex-mass-wave-multiplier-is-entire-without-a-root-choice}, \ref{ma:compact-distribution-entire-transform-has-its-support-radius-bound}, \ref{ma:imaginary-wave-frequencies-detect-the-exact-front-radius}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:localization-gluing-and-support-relative-pairings}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_z\textasciicircum{}d, d>=1, Box=partial\_t\textasciicircum{}2-Delta\_z, Cplus=\{t>=|z|\}, Cminus=-Cplus. Fourier transformation in z uses exp(-iz dot xi), with inverse coefficient(2pi)\textasciicircum{}(-d). All distribution pairings are complex bilinear. R\_lambda is the globally continued normalized Riesz family, Box R\_(lambda+1)=R\_lambda and R0=delta. The earlier AN03 E\_j equals j!R\_(j+1); the present source has no j! in its potential series. Strong distribution dependence means uniformity on bounded test families. Kappa is an arbitrary complex number and L\_kappa=Box+kappa. No spatial growth assumption is imposed on arbitrary Dprime data. Write D=-i partial, G=diag(-1,1,...,1), q(zeta)=zeta\textasciicircum{}T G zeta, P(zeta)=q(zeta)+b\textasciicircum{}T zeta+c for b in C\textasciicircum{}(d+1), c in C; transpose is algebraic. Alpha=-G b/2, kappa=c-b\textasciicircum{}T G b/4.\end{standing}
+\begin{lemma}[Completing the Lorentz square is valid for complex coefficients]\label{ma:complex-lorentz-polynomial-is-completed-by-an-algebraic-square}
+Distributional differentiation obeys
+\[
+D(e^{ix\cdot\alpha}v)
+=e^{ix\cdot\alpha}(D+\alpha)v.
+\]
+Expanding \(P(\zeta+\alpha)\), its linear term is \(2G\alpha+b=0\), and its constant term is precisely \(\kappa\). Therefore
+\begin{equation*}
+P(D)(e^{ix\cdot\alpha}v)
+=e^{ix\cdot\alpha}L_\kappa v.
+\tag{21}
+\end{equation*}
+The multiplying function equals one at the origin and never vanishes anywhere. It preserves support, since its reciprocal is smooth. Equations (6), (14) and Theorem 3.1 prove all claims. Complex exponential growth causes no difficulty for distributions on compact test supports. \(\square\)
+\end{lemma}
+\begin{proof}
+Distributional differentiation obeys
+\[
+D(e^{ix\cdot\alpha}v)
+=e^{ix\cdot\alpha}(D+\alpha)v.
+\]
+Expanding \(P(\zeta+\alpha)\), its linear term is \(2G\alpha+b=0\), and its constant term is precisely \(\kappa\). Therefore
+\begin{equation*}
+P(D)(e^{ix\cdot\alpha}v)
+=e^{ix\cdot\alpha}L_\kappa v.
+\tag{21}
+\end{equation*}
+The multiplying function equals one at the origin and never vanishes anywhere. It preserves support, since its reciprocal is smooth. Equations (6), (14) and Theorem 3.1 prove all claims. Complex exponential growth causes no difficulty for distributions on compact test supports. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/wave-kernels-with-complex-coefficients.md:205-216}
+\unituses{\ref{ma:nowhere-zero-smooth-multipliers-preserve-distribution-support}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:localization-gluing-and-support-relative-pairings}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_z\textasciicircum{}d, d>=1, Box=partial\_t\textasciicircum{}2-Delta\_z, Cplus=\{t>=|z|\}, Cminus=-Cplus. Fourier transformation in z uses exp(-iz dot xi), with inverse coefficient(2pi)\textasciicircum{}(-d). All distribution pairings are complex bilinear. R\_lambda is the globally continued normalized Riesz family, Box R\_(lambda+1)=R\_lambda and R0=delta. The earlier AN03 E\_j equals j!R\_(j+1); the present source has no j! in its potential series. Strong distribution dependence means uniformity on bounded test families. Kappa is an arbitrary complex number and L\_kappa=Box+kappa. No spatial growth assumption is imposed on arbitrary Dprime data.\end{standing}
+\begin{theorem}[The odd homogeneous wave kernel contains every light-front point]\label{ma:every-complex-mass-wave-has-the-entire-light-front-in-support}
+We have
+\begin{equation*}
+\begin{gathered}
+L_\kappa F_\kappa=0,\\
+\operatorname{supp}F_\kappa\subset C_+\cup C_-.
+\end{gathered}
+\tag{14}
+\end{equation*}
+Every point of the light cone \(\{(t,z):t^2=|z|^2\}\), including its vertex, belongs to \(\operatorname{supp}F_\kappa\).
+\end{theorem}
+\begin{proof}
+The equation and inclusion follow from (6) and (13). Write \(S_\kappa(t)\) for the spatial distribution at time \(t\). It is supported in the closed ball \(|z|\leq |t|\), and its Fourier transform is \(s(t,|\xi|^2+\kappa)\) for every real \(t\).
+
+Fix \(t\ne0\). Spatial rotations preserve this multiplier, so Fourier injectivity makes \(S_\kappa(t)\), and hence its support, invariant under all orthogonal transformations. Suppose its support lay in a ball of radius \(r<|t|\). The elementary compact-distribution Fourier estimate would imply, for some \(N,C\) and \(r<r'<|t|\),
+\begin{equation*}
+\begin{gathered}
+|\widehat{S_\kappa(t)}(i\rho e_1)|
+\leq C(1+\rho)^N e^{r'\rho},\\
+\rho\geq1.
+\end{gathered}
+\tag{15}
+\end{equation*}
+To recall the estimate, choose a smooth cutoff equal to one near the support and supported in the ball of radius \(r'\). Apply the finite-order estimate for the compact distribution to that cutoff times \(e^{\rho z_1}\). Every derivative is bounded by a fixed polynomial in \(\rho\) times \(e^{r'\rho}\), which gives (15).
+
+Its compactly supported Fourier transform is entire in the complex spatial frequency. The right side of (12) is entire there too, with \(|\xi|^2\) replaced by \(\xi\cdot\xi\). Equality on real frequency space extends by successive one-variable identity theorems. At \(\xi=i\rho e_1\), choose
+\begin{equation*}
+\begin{gathered}
+a_\rho=(\rho^2-\kappa)^{1/2}
+=\rho+O(\rho^{-1}),\\
+\operatorname{Re}a_\rho>0.
+\end{gathered}
+\tag{16}
+\end{equation*}
+The binomial series near one justifies this choice for large \(\rho\), even when \(\kappa\) is complex. Then
+\begin{equation*}
+\begin{aligned}
+|s(t,-\rho^2+\kappa)|
+&=\left|\frac{\sinh(ta_\rho)}{a_\rho}\right|\\
+&\sim\frac{e^{|t|\rho}}{2\rho}.
+\end{aligned}
+\tag{17}
+\end{equation*}
+Indeed the exponentially decreasing term in the hyperbolic sine is negligible, \(\operatorname{Re}a_\rho=\rho+O(\rho^{-1})\), and \(|a_\rho|/\rho\to1\). This contradicts (15).
+
+The spatial support is compact. It therefore attains the maximal radius \(|t|\); if that radius were smaller, the preceding argument would apply. Rotation invariance now puts the entire sphere \(|z|=|t|\) in that support.
+
+Finally suppose \(F_\kappa\) vanished in a spacetime neighborhood of \((t_0,z_0)\) with \(t_0\ne0\) and \(|z_0|=|t_0|\). For each spatial test supported in a sufficiently small neighborhood of \(z_0\), its smooth pairing with \(S_\kappa(t)\) would be zero on an interval about \(t_0\), by testing also in time. Its value at \(t_0\) would be zero, contradicting the sphere statement. The vertex belongs to the spacetime support by closure. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/wave-kernels-with-complex-coefficients.md:130-138}
+\unituses{\ref{ma:odd-massive-wave-extension-is-smooth-and-homogeneous}, \ref{ma:complex-mass-wave-multiplier-is-entire-without-a-root-choice}, \ref{ma:compact-distribution-entire-transform-has-its-support-radius-bound}, \ref{ma:imaginary-wave-frequencies-detect-the-exact-front-radius}, \ref{ma:rotation-invariant-wave-support-reaches-every-point-on-its-radius}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:localization-gluing-and-support-relative-pairings}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_z\textasciicircum{}d, d>=1, Box=partial\_t\textasciicircum{}2-Delta\_z, Cplus=\{t>=|z|\}, Cminus=-Cplus. Fourier transformation in z uses exp(-iz dot xi), with inverse coefficient(2pi)\textasciicircum{}(-d). All distribution pairings are complex bilinear. R\_lambda is the globally continued normalized Riesz family, Box R\_(lambda+1)=R\_lambda and R0=delta. The earlier AN03 E\_j equals j!R\_(j+1); the present source has no j! in its potential series. Strong distribution dependence means uniformity on bounded test families. Kappa is an arbitrary complex number and L\_kappa=Box+kappa. No spatial growth assumption is imposed on arbitrary Dprime data. Write D=-i partial, G=diag(-1,1,...,1), q(zeta)=zeta\textasciicircum{}T G zeta, P(zeta)=q(zeta)+b\textasciicircum{}T zeta+c for b in C\textasciicircum{}(d+1), c in C; transpose is algebraic. Alpha=-G b/2, kappa=c-b\textasciicircum{}T G b/4.\end{standing}
+\begin{theorem}[A complex exponential removes the Lorentz first-order coefficients]\label{ma:lorentz-complex-gauge-preserves-the-homogeneous-light-front}
+Set
+\begin{equation*}
+\alpha=-\tfrac12Gb,\qquad
+\kappa=c-\tfrac14b^TGb.
+\tag{19}
+\end{equation*}
+Then
+\begin{equation*}
+E_P^\pm=e^{ix\cdot\alpha}E_\kappa^\pm,\qquad
+F_P=e^{ix\cdot\alpha}F_\kappa
+\tag{20}
+\end{equation*}
+satisfy \(P(D)E_P^\pm=\delta\), \(P(D)F_P=0\). Their supports equal the respective supports before multiplication. In particular \(F_P\) is supported in the double cone and contains the entire light cone in its support.
+\end{theorem}
+\begin{proof}
+Distributional differentiation obeys
+\[
+D(e^{ix\cdot\alpha}v)
+=e^{ix\cdot\alpha}(D+\alpha)v.
+\]
+Expanding \(P(\zeta+\alpha)\), its linear term is \(2G\alpha+b=0\), and its constant term is precisely \(\kappa\). Therefore
+\begin{equation*}
+P(D)(e^{ix\cdot\alpha}v)
+=e^{ix\cdot\alpha}L_\kappa v.
+\tag{21}
+\end{equation*}
+The multiplying function equals one at the origin and never vanishes anywhere. It preserves support, since its reciprocal is smooth. Equations (6), (14) and Theorem 3.1 prove all claims. Complex exponential growth causes no difficulty for distributions on compact test supports. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/wave-kernels-with-complex-coefficients.md:191-203}
+\unituses{\ref{ma:complex-wave-series-converges-with-all-strong-time-derivatives}, \ref{ma:every-complex-mass-wave-has-the-entire-light-front-in-support}, \ref{ma:complex-lorentz-polynomial-is-completed-by-an-algebraic-square}, \ref{ma:nowhere-zero-smooth-multipliers-preserve-distribution-support}, \ref{ma:linear-distribution-pullback-with-every-derivative-and-delta-jacobian}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_z\textasciicircum{}d, d>=1, Box=partial\_t\textasciicircum{}2-Delta\_z, Cplus=\{t>=|z|\}, Cminus=-Cplus. Fourier transformation in z uses exp(-iz dot xi), with inverse coefficient(2pi)\textasciicircum{}(-d). All distribution pairings are complex bilinear. R\_lambda is the globally continued normalized Riesz family, Box R\_(lambda+1)=R\_lambda and R0=delta. The earlier AN03 E\_j equals j!R\_(j+1); the present source has no j! in its potential series. Strong distribution dependence means uniformity on bounded test families. Kappa is an arbitrary complex number and L\_kappa=Box+kappa. No spatial growth assumption is imposed on arbitrary Dprime data. Write D=-i partial, G=diag(-1,1,...,1), q(zeta)=zeta\textasciicircum{}T G zeta, P(zeta)=q(zeta)+b\textasciicircum{}T zeta+c for b in C\textasciicircum{}(d+1), c in C; transpose is algebraic. Alpha=-G b/2, kappa=c-b\textasciicircum{}T G b/4. Hplus=\{t>=0\}; f is any distribution supported in Hplus.\end{standing}
+\begin{theorem}[Causal distributional forcing has a unique half-space-supported solution]\label{ma:every-lorentz-complex-operator-has-a-unique-half-space-solution}
+For each \(f\in\mathcal D'(\mathbb R^{d+1})\) supported in \(H_+=\{t\geq0\}\), there is a unique solution \(u\) supported in \(H_+\) of \(P(D)u=f\). It is
+\begin{equation*}
+u=E_P^+*f.
+\tag{22}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Addition is proper on \(C_+\times H_+\). To check it, let the sum lie in a compact set whose time coordinate is at most \(T\). If the first point is \((s,y)\in C_+\), then \(0\leq s\leq T\), \(|y|\leq s\leq T\). The first point is bounded, and the second is bounded by subtracting it from the compact sum. The inverse image is closed, so it is compact. This proves that the convolution in (22) exists. Its support lies in \(H_+\), and differentiation under the distributional convolution gives \(P(D)u=f\).
+
+If \(P(D)v=0\) and \(\operatorname{supp}v\subset H_+\), the same properness permits \(E_P^+*v\). Commuting a constant differential operator with this convolution gives
+\begin{equation*}
+\begin{aligned}
+v&=(P(D)E_P^+)*v\\
+&=E_P^+*(P(D)v)=0.
+\end{aligned}
+\tag{23}
+\end{equation*}
+For clarity, this differentiation rule follows by applying the tensor product to a test of the sum variable, with a cutoff equal to one near the compact part of the two supports over that test. Integration by parts differentiates the test in either variable; derivatives of the cutoff are supported away from that part and pair to zero. This also shows why properness was essential. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/wave-kernels-with-complex-coefficients.md:222-226}
+\unituses{\ref{ma:lorentz-complex-gauge-preserves-the-homogeneous-light-front}, \ref{ma:proper-addition-between-a-forward-cone-and-the-time-half-space}, \ref{ma:convolution-on-properly-summing-supports}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_z\textasciicircum{}d, d>=1, Box=partial\_t\textasciicircum{}2-Delta\_z, Cplus=\{t>=|z|\}, Cminus=-Cplus. Fourier transformation in z uses exp(-iz dot xi), with inverse coefficient(2pi)\textasciicircum{}(-d). All distribution pairings are complex bilinear. R\_lambda is the globally continued normalized Riesz family, Box R\_(lambda+1)=R\_lambda and R0=delta. The earlier AN03 E\_j equals j!R\_(j+1); the present source has no j! in its potential series. Strong distribution dependence means uniformity on bounded test families. Kappa is an arbitrary complex number and L\_kappa=Box+kappa. No spatial growth assumption is imposed on arbitrary Dprime data. Write D=-i partial, G=diag(-1,1,...,1), q(zeta)=zeta\textasciicircum{}T G zeta, P(zeta)=q(zeta)+b\textasciicircum{}T zeta+c for b in C\textasciicircum{}(d+1), c in C; transpose is algebraic. Alpha=-G b/2, kappa=c-b\textasciicircum{}T G b/4.\end{standing}
+\begin{lemma}[The formal transpose has the opposite gauge and the same scalar potential]\label{ma:formal-transpose-reverses-the-complex-wave-gauge}
+The formal transpose \(P^t=P(-D)\) has linear coefficient \(-b\), the same constant \(\kappa\), and gauge vector \(-\alpha\). Thus every assertion applies to the transpose as well.
+\end{lemma}
+\begin{proof}
+The formal transpose \(P^t=P(-D)\) has linear coefficient \(-b\), the same constant \(\kappa\), and gauge vector \(-\alpha\). Thus every assertion applies to the transpose as well.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/wave-kernels-with-complex-coefficients.md:218-218}
+\unituses{\ref{ma:complex-lorentz-polynomial-is-completed-by-an-algebraic-square}, \ref{ma:lorentz-complex-gauge-preserves-the-homogeneous-light-front}}\end{unitnotes}
+
+\section{Flat wave cauchy}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. n=1; data have the regularity needed for the displayed integrals and C2 solution.\end{standing}
+\begin{exercise}[Exercise: the one-dimensional Cauchy formula has source coefficient c over two]\label{ma:one-dimensional-wave-formula-keeps-the-source-speed-factor}
+Derive the formula for the one-dimensional Cauchy problem from (7) and (14). Retain the normalization for \(W_c\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The initial-velocity term is
+\[
+\frac1{2c}\int_{x-ct}^{x+ct}u_1(y)\,dy.
+\]
+Differentiating \(c^{-2}E_c(t)*u_0\) gives
+\(\tfrac12[u_0(x-ct)+u_0(x+ct)]\), by differentiation of its moving endpoints. The source convolution is the integral over the wedge. Together,
+\[
+\begin{aligned}
+u(t,x)&=\tfrac12[u_0(x-ct)+u_0(x+ct)]\\
+&\quad+\frac1{2c}\int_{x-ct}^{x+ct}u_1(y)\,dy\\
+&\quad+\frac c2\int_0^t
+\int_{x-c(t-s)}^{x+c(t-s)}f(s,y)\,dy\,ds.
+\end{aligned}
+\]
+For constant source \(h\), the last term equals
+\(\frac c2\int_0^t2c(t-s)h\,ds=c^2ht^2/2\), agreeing with Exercise 1. Initial values at interior points of the interval contribute in one dimension.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/flat-wave-cauchy-and-kirchhoff.md:346-346}
+\unituses{\ref{ma:wave-cauchy-uniqueness-from-exact-zero-extension-jumps}, \ref{ma:the-one-dimensional-causal-wave-and-its-gradient-are-measures}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. n=3,t>=0, and u is a C2 solution with continuous source and sufficient initial traces for the displayed derivatives.\end{standing}
+\begin{lemma}[The three-dimensional Kirchhoff formula retains its complete forcing and initial terms]\label{ma:full-speed-kirchhoff-formula-with-forcing}
+For \(n=3\), (3) becomes a measure on the cone. The speed change gives
+\begin{equation*}
+\langle E_c,\phi\rangle=
+\frac1{4\pi}\int_{\mathbb R^3}
+\frac{\phi(|y|/c,y)}{|y|}\,dy.
+\tag{23}
+\end{equation*}
+For \(t>0\), polar integration yields
+\begin{equation*}
+(E_c(t)*g)(x)=c^2t\,A_{ct}g(x),
+\tag{24}
+\end{equation*}
+where the spherical average is
+\[
+A_rg(x)=\frac1{4\pi}\int_{S^2}g(x+r\omega)\,d\omega.
+\]
+Reflection of the sphere changes the convolution displacement from minus to plus. Insert (23)--(24) into (7). The initial-value delta derivative differentiates (24) in time, and each initial-data factor \(c^{-2}\) cancels its \(c^2\). For a compact expression of the full formula, write
+\(f_{t,x}(y)=f(t-|y|/c,x-y)\) and \(z_\omega=x+ct\omega\).
+We obtain
+\begin{equation*}
+\begin{aligned}
+u(t,x)&=\frac1{4\pi}\int_{|y|\leq ct}
+\frac{f_{t,x}(y)}{|y|}\,dy\\
+&\quad+\frac1{4\pi}\int_{S^2}
+\bigl[u_0(z_\omega)+t u_1(z_\omega)\\
+&\qquad+ct\,\omega\cdot\nabla u_0(z_\omega)\bigr]\,d\omega.
+\end{aligned}
+\tag{25}
+\end{equation*}
+This formula holds for every solution in Theorem 4, and hence for every \(C^2\) solution for which the displayed terms are defined, by the same jump representation.
+\end{lemma}
+\begin{proof}
+For \(n=3\), (3) becomes a measure on the cone. The speed change gives
+\begin{equation*}
+\langle E_c,\phi\rangle=
+\frac1{4\pi}\int_{\mathbb R^3}
+\frac{\phi(|y|/c,y)}{|y|}\,dy.
+\tag{23}
+\end{equation*}
+For \(t>0\), polar integration yields
+\begin{equation*}
+(E_c(t)*g)(x)=c^2t\,A_{ct}g(x),
+\tag{24}
+\end{equation*}
+where the spherical average is
+\[
+A_rg(x)=\frac1{4\pi}\int_{S^2}g(x+r\omega)\,d\omega.
+\]
+Reflection of the sphere changes the convolution displacement from minus to plus. Insert (23)--(24) into (7). The initial-value delta derivative differentiates (24) in time, and each initial-data factor \(c^{-2}\) cancels its \(c^2\). For a compact expression of the full formula, write
+\(f_{t,x}(y)=f(t-|y|/c,x-y)\) and \(z_\omega=x+ct\omega\).
+We obtain
+\begin{equation*}
+\begin{aligned}
+u(t,x)&=\frac1{4\pi}\int_{|y|\leq ct}
+\frac{f_{t,x}(y)}{|y|}\,dy\\
+&\quad+\frac1{4\pi}\int_{S^2}
+\bigl[u_0(z_\omega)+t u_1(z_\omega)\\
+&\qquad+ct\,\omega\cdot\nabla u_0(z_\omega)\bigr]\,d\omega.
+\end{aligned}
+\tag{25}
+\end{equation*}
+This formula holds for every solution in Theorem 4, and hence for every \(C^2\) solution for which the displayed terms are defined, by the same jump representation.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/flat-wave-cauchy-and-kirchhoff.md:260-289}
+\unituses{\ref{ma:wave-cauchy-uniqueness-from-exact-zero-extension-jumps}, \ref{ma:positive-speed-wave-rescaling-fixes-the-source-and-traces}, \ref{ma:three-dimensional-wave-speed-fundamental-measure}, \ref{ma:three-dimensional-wave-slice-gives-the-kirchhoff-spherical-mean}, \ref{ma:sphere-area-and-circle-second-moment-from-independent-gaussian}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. M>=2,f in C\textasciicircum{}(M-2)(H),u0 in C\textasciicircum{}M,u1 in C\textasciicircum{}(M-1), and0<=j<=M-2.\end{standing}
+\begin{lemma}[The flat wave recursion has exactly the needed descending data regularities]\label{ma:flat-wave-equation-prescribes-a-compatible-finite-normal-recursion}
+Put \(M=k+v+2\), so \(M\geq3\). Set \(g_0=u_0\), \(g_1=u_1\), and define recursively
+\begin{equation*}
+\begin{gathered}
+g_{j+2}=c^2\bigl(\partial_t^jf(0,x)+\Delta g_j\bigr),\\
+0\leq j\leq M-2.
+\end{gathered}
+\tag{21}
+\end{equation*}
+Induction gives \(g_j\in C^{M-j}\): both terms defining \(g_{j+2}\) have regularity \(C^{M-j-2}\). Lemma 3 produces \(v_*\in C^M\) with these normal jets.
+\end{lemma}
+\begin{proof}
+Put \(M=k+v+2\), so \(M\geq3\). Set \(g_0=u_0\), \(g_1=u_1\), and define recursively
+\begin{equation*}
+\begin{gathered}
+g_{j+2}=c^2\bigl(\partial_t^jf(0,x)+\Delta g_j\bigr),\\
+0\leq j\leq M-2.
+\end{gathered}
+\tag{21}
+\end{equation*}
+Induction gives \(g_j\in C^{M-j}\): both terms defining \(g_{j+2}\) have regularity \(C^{M-j-2}\). Lemma 3 produces \(v_*\in C^M\) with these normal jets.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/flat-wave-cauchy-and-kirchhoff.md:230-238}
+\unituses{\ref{ma:continuous-partials-and-higher-derivatives}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. k>=2; v is an integer with v>=(n-3)/2; f in C\textasciicircum{}(k+v)(H),u0 in C\textasciicircum{}(k+v+2),u1 in C\textasciicircum{}(k+v+1).\end{standing}
+\begin{theorem}[Causal convolution solves the finitely smooth wave Cauchy problem]\label{ma:classical-wave-existence-at-the-integer-order-endpoint}
+Let \(k\geq2\), and let \(v\) be an integer satisfying
+\begin{equation*}
+v\geq(n-3)/2.
+\tag{19}
+\end{equation*}
+If
+\begin{equation*}
+\begin{aligned}
+f&\in C^{k+v}(H),\\
+u_0&\in C^{k+v+2}(\mathbb R^n),\\
+u_1&\in C^{k+v+1}(\mathbb R^n),
+\end{aligned}
+\tag{20}
+\end{equation*}
+then there is a \(C^k(H)\) solution of \(W_cu=f\) with initial traces \(u_0,u_1\). It is unique among all \(C^2(H)\) solutions with these data.
+\end{theorem}
+\begin{proof}
+Put \(M=k+v+2\), so \(M\geq3\). Set \(g_0=u_0\), \(g_1=u_1\), and define recursively
+\begin{equation*}
+\begin{gathered}
+g_{j+2}=c^2\bigl(\partial_t^jf(0,x)+\Delta g_j\bigr),\\
+0\leq j\leq M-2.
+\end{gathered}
+\tag{21}
+\end{equation*}
+Induction gives \(g_j\in C^{M-j}\): both terms defining \(g_{j+2}\) have regularity \(C^{M-j-2}\). Lemma 3 produces \(v_*\in C^M\) with these normal jets.
+
+On \(H\), the residual \(h=f-W_cv_*\) belongs to \(C^{M-2}\), and (21) gives \(\partial_t^jh(0,x)=0\) for \(j\leq M-2\). Differentiating these identities spatially shows that every mixed boundary jet of total order at most \(M-2\) vanishes. Extension by zero gives
+\begin{equation*}
+\begin{gathered}
+F\in C^{M-2}(\mathbb R^{n+1}),\\
+\operatorname{supp}F\subset H.
+\end{gathered}
+\tag{22}
+\end{equation*}
+One can verify this last regularity by joining the derivatives on the two sides, whose boundary traces all agree, and integrating along coordinate lines to identify them as classical derivatives.
+
+Set \(w=E_c*F\). Proper addition makes this convolution legitimate and gives \(W_cw=F\). For \(v\geq0\), Lemma 2 bounds the kernel order by \(v\). On a compact output neighborhood, properness gives a common compact pairing region. Differentiating through order \(k\) puts those derivatives on \(F\); they remain \(C^v\). Translated cutoff pairings vary continuously in that norm, so all distributional derivatives of \(w\) through order \(k\) are continuous.
+
+In the remaining case \(n=1,v=-1\), \(F\) is \(C^{k-1}\). In a derivative of total order \(k\), put one derivative on \(E_c\) and the other \(k-1\) on \(F\). The former is a measure by Lemma 2, so again the compact translated pairing is continuous. Lower derivatives use the measure \(E_c\) itself. A distribution whose derivatives through order \(k\) are continuous has a \(C^k\) representative: locally mollify, pass to the uniform limits of these derivatives on smaller compact sets, and use the fundamental theorem of calculus along coordinate lines. Thus \(w\in C^k\) in every case.
+
+Its support is in \(H\), so its value and first derivatives vanish at the initial plane. Therefore \(u=v_*+w\), restricted to \(H\), solves the equation with the required traces. Theorem 1 gives uniqueness. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/flat-wave-cauchy-and-kirchhoff.md:214-228}
+\unituses{\ref{ma:flat-wave-equation-prescribes-a-compatible-finite-normal-recursion}, \ref{ma:finite-normal-jets-extend-over-a-noncompact-plane}, \ref{ma:vanishing-complete-boundary-jet-allows-smooth-zero-extension}, \ref{ma:wave-kernel-order-includes-the-vertex}, \ref{ma:finite-order-proper-convolution-transfers-source-regularity}, \ref{ma:a-measure-derivative-recovers-the-one-dimensional-endpoint}, \ref{ma:continuous-weak-derivatives-give-classical-finite-smoothness}, \ref{ma:wave-cauchy-uniqueness-from-exact-zero-extension-jumps}, \ref{ma:proper-addition-between-a-forward-cone-and-the-time-half-space}, \ref{ma:convolution-on-properly-summing-supports}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs.\end{standing}
+\begin{exercise}[Exercise: a polynomial wave fixes the delta and delta-prime coefficients]\label{ma:constant-source-wave-check-fixes-both-boundary-coefficients}
+Let \(a,b,h\) be constants and set \(u(t,x)=a+bt+c^2ht^2/2\) for \(t\geq0\). Compute \(W_cu\) and \(W_c(1_Hu)\). Check the initial terms in (25).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The spatial Laplacian is zero, and \(c^{-2}u_{tt}=h\). Formula (6) gives
+\[
+W_c(1_Hu)=1_Hh+c^{-2}b\delta(t)
++c^{-2}a\delta'(t).
+\]
+In (25) the initial sphere integral is \(a+bt\). The source integral is
+\[
+\frac{h}{4\pi}4\pi\int_0^{ct}r\,dr
+=\frac{c^2ht^2}{2}.
+\]
+Their sum is the given solution. An extra copy of the \(\delta\) coefficient would give the wrong velocity term.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/flat-wave-cauchy-and-kirchhoff.md:303-303}
+\unituses{\ref{ma:zero-extension-of-c2-wave-solutions-has-exact-initial-jump-terms}, \ref{ma:full-speed-kirchhoff-formula-with-forcing}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. n=3,t>=0,f=0, and both initial data are supported in the closed ball of radius R.\end{standing}
+\begin{exercise}[Exercise: compact data vanish outside the cone and behind the three-dimensional front]\label{ma:compact-three-dimensional-wave-data-leave-a-hollow-region}
+In three dimensions let \(f=0\), and suppose both initial data are supported in \(\{|y|\leq R\}\). Prove that \(u(t,x)=0\) whenever \(ct>|x|+R\). Also prove vanishing when \(|x|>ct+R\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} If \(ct>|x|+R\), every sampled point satisfies
+\[
+|x+ct\omega|\geq ct-|x|>R.
+\]
+Both data and the gradient of \(u_0\) vanish there, so every term in the homogeneous sphere integral is zero. If \(|x|>ct+R\), use
+\(|x+ct\omega|\geq|x|-ct>R\).
+This gives the usual outer propagation bound and the additional inner disappearance. The latter uses the three-dimensional sphere formula and zero source.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/flat-wave-cauchy-and-kirchhoff.md:330-330}
+\unituses{\ref{ma:full-speed-kirchhoff-formula-with-forcing}, \ref{ma:euclidean-norm-and-completeness}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. n=3, f in C\textasciicircum{}k(H), and t>=0 is bounded locally.\end{standing}
+\begin{lemma}[The forcing cone integral is Ck up to the initial time and has zero first jet]\label{ma:fixed-ball-forcing-formula-shows-regularity-at-initial-time}
+At \(t=0\) the sphere average gives \(u_0\). Its first spatial moment is zero, so differentiating at zero gives \(u_1\). The forcing term is \(O(t^2)\). More explicitly, with \(y=ctz\) it becomes
+\begin{equation*}
+\frac{c^2t^2}{4\pi}\int_{|z|\leq1}
+\frac{f(t(1-|z|),x-ctz)}{|z|}\,dz.
+\tag{26}
+\end{equation*}
+The weight is integrable in dimension three. Dominated differentiation on compact sets gives \(C^k\) regularity from \(f\in C^k(H)\); the other terms use at most the regularity specified in (20) with \(v=0\). Thus the formula also checks the three-dimensional endpoint directly.
+\end{lemma}
+\begin{proof}
+At \(t=0\) the sphere average gives \(u_0\). Its first spatial moment is zero, so differentiating at zero gives \(u_1\). The forcing term is \(O(t^2)\). More explicitly, with \(y=ctz\) it becomes
+\begin{equation*}
+\frac{c^2t^2}{4\pi}\int_{|z|\leq1}
+\frac{f(t(1-|z|),x-ctz)}{|z|}\,dz.
+\tag{26}
+\end{equation*}
+The weight is integrable in dimension three. Dominated differentiation on compact sets gives \(C^k\) regularity from \(f\in C^k(H)\); the other terms use at most the regularity specified in (20) with \(v=0\). Thus the formula also checks the three-dimensional endpoint directly.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/flat-wave-cauchy-and-kirchhoff.md:291-297}
+\unituses{\ref{ma:full-speed-kirchhoff-formula-with-forcing}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:uniform-differentiation-exponential-series}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs.\end{standing}
+\begin{exercise}[Exercise: the integer endpoint gives explicit sufficient data classes]\label{ma:finite-wave-data-regularity-by-dimension}
+For \(k=2\) and dimensions \(n=1,2,3,4,5\), list the weakest data regularities supplied by Theorem 4. Explain the separate treatment of \(n=1\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The smallest integers \(v\) are \(-1,0,0,1,1\). The corresponding triples \((f,u_0,u_1)\) have classes
+\[
+\begin{array}{c|ccc}
+n&f&u_0&u_1\\ \hline
+1&C^1&C^3&C^2\\
+2,3&C^2&C^4&C^3\\
+4,5&C^3&C^5&C^4
+\end{array}
+\]
+These are sufficient conditions from the theorem, rather than assertions of necessity. For \(n=1\), putting a derivative on the measure-valued first derivative of the kernel recovers the derivative missing from \(f\). In higher dimensions the proof instead differentiates the source and pays the nonnegative kernel order.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/flat-wave-cauchy-and-kirchhoff.md:317-317}
+\unituses{\ref{ma:classical-wave-existence-at-the-integer-order-endpoint}, \ref{ma:a-measure-derivative-recovers-the-one-dimensional-endpoint}}\end{unitnotes}
+
+\section{Null gauss and riesz comparison}
+\begin{standing}Work in four-dimensional flat Lorentz space with c>0,G(v,z)=c\textasciicircum{}2v\_tz\_t-v\_x dot z\_x and fixed point q. A smooth positive radial section is F(omega)=q+N(omega),N=(-r/c,r omega),r>0 on S2. It lies on the null boundary, not on the solid-cone cap. Its positive surface metric is g=-G restricted to tangent vectors, with area d\_sigma. The future null normal L is orthogonal to the section and obeys dR\_q(L)=-2, where R\_q(z)=G(z-q,z-q), so G(N,L)=-1. Ambient differentiation is D,II(A,B)=(D\_A B)\textasciicircum{}perp,and H=(1/2)trace\_g II. Mean curvature is averaged over the two tangent directions. Geometry statements allow every positive radial r without assuming it extends to a global Cauchy graph. For complete Cauchy formulas assume the section is the past null boundary intersection with the graph t=S(x),S smooth,|gradient S|<1/c and |x|-c|S(x)| tending to infinity. q=(T,X) satisfies T>S(X). u belongs to C2(H\_S),H\_S=\{t>=S(x)\},W\_cu=f continuous,W\_c=c\textasciicircum{}-2partial\_t\textasciicircum{}2-Delta. U0(x)=u(S(x),x),U1(x)=u\_t(S(x),x). The corrected boundary definition from spacelike\#18 is used.\end{standing}
+\begin{theorem}[The complete intrinsic and reflected-focal wave representations coincide]\label{ma:intrinsic-and-focal-riesz-boundary-formulas-coincide}
+With the conventions(13)--(14), the same solution satisfies
+\begin{equation*}
+\boxed{u(q)=F_q[f]+\frac1\pi\int_\Sigma
+(\mu_Ru-\nu u)\,d\sigma.}
+\tag{20}
+\end{equation*}
+At points with finite focal values its integrand is \(\tfrac12(1/R_1+1/R_2)u-du/dR\) along the reflected ray.
+\end{theorem}
+\begin{proof}
+By(15), \(\mu_Ru/\pi=Ku/(4\pi)\), and by(13), \(-\nu u/\pi=Lu/(2\pi)\). Substitution in(18) proves(20) pointwise under the integral. The trace definition remains valid at every degenerate point. □
+
+Equation(20) is the boundary normalization of Riesz1939 p161, equation(10), and Riesz1949 §68 p139, equation(60). Those displays concern the homogeneous equation. The forced term in(20) comes from the preceding lesson's proved formula(19).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/null-section-curvature-and-riesz-comparison.md:150-156}
+\unitcredit{Marcel Riesz, \emph{Intégrale de Riemann–Liouville et solution invariantive du problème de Cauchy pour l’équation des ondes} (1937); Printed44 normalized integral, H\_m(alpha), composition and wave recursion, analytic-continuation and Green-formula paragraphs; printed45 opening continuation; Marcel Riesz, \emph{L’intégrale de Riemann–Liouville et le problème de Cauchy pour l’équation des ondes} (1939); Printed161 formula(10), reflected R-parameter definition161 and generic focal distances162; printed160 explicitly describes the already-known forcing potential}
+\unituses{\ref{ma:riesz-representation-on-the-correct-null-boundary-section}, \ref{ma:squared-lorentz-distance-fixes-the-reflected-ray-parameter}, \ref{ma:averaged-reflected-mean-curvature-is-one-quarter-of-gaussian-curvature}, \ref{ma:focal-values-are-reciprocals-of-reflected-shape-eigenvalues}, \ref{ma:reflected-null-derivative-is-determined-by-ordinary-cauchy-data}}\end{unitnotes}
+\begin{standing}Work in four-dimensional flat Lorentz space with c>0,G(v,z)=c\textasciicircum{}2v\_tz\_t-v\_x dot z\_x and fixed point q. A smooth positive radial section is F(omega)=q+N(omega),N=(-r/c,r omega),r>0 on S2. It lies on the null boundary, not on the solid-cone cap. Its positive surface metric is g=-G restricted to tangent vectors, with area d\_sigma. The future null normal L is orthogonal to the section and obeys dR\_q(L)=-2, where R\_q(z)=G(z-q,z-q), so G(N,L)=-1. Ambient differentiation is D,II(A,B)=(D\_A B)\textasciicircum{}perp,and H=(1/2)trace\_g II. Mean curvature is averaged over the two tangent directions. Geometry statements allow every positive radial r without assuming it extends to a global Cauchy graph. For complete Cauchy formulas assume the section is the past null boundary intersection with the graph t=S(x),S smooth,|gradient S|<1/c and |x|-c|S(x)| tending to infinity. q=(T,X) satisfies T>S(X). u belongs to C2(H\_S),H\_S=\{t>=S(x)\},W\_cu=f continuous,W\_c=c\textasciicircum{}-2partial\_t\textasciicircum{}2-Delta. U0(x)=u(S(x),x),U1(x)=u\_t(S(x),x). The corrected boundary definition from spacelike\#18 is used.\end{standing}
+\begin{exercise}[Exercise: comparison recovers the complete Kirchhoff data and forcing terms]\label{ma:the-compared-wave-formulas-retain-every-data-and-source-factor}
+Let \(\Gamma=\{t=T_0\}\), \(\tau=T-T_0>0\) and \(r=c\tau\). From(19)--(22), derive the initial contribution in ordinary unit-sphere variables and check the homogeneous solution \(u=t\). Include the source term for an inhomogeneous wave.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} On the plane, \(J=U_1/(2cr)+(\omega\cdot\nabla U_0)/(2r)\), \(K=1/r^2\) and \(d\sigma=r^2d\omega\). Thus the initial contribution is
+\[
+\frac1{4\pi}\int_{S^2}
+\left[U_0(X+r\omega)+\tau U_1(X+r\omega)
++r\omega\cdot\nabla U_0(X+r\omega)\right]d\omega.
+\]
+For \(u=t\), \(U_0=T_0\), \(U_1=1\) and \(\nabla U_0=0\), so the integral is \(T_0+\tau=T\), as required. The source term is exactly
+\[
+\frac1{4\pi}\int_{|y-X|\le c\tau}
+\frac{f(T-|y-X|/c,y)}{|y-X|}\,dy.
+\]
+No extra \(c\) factor appears for the normalization \(W_c=c^{-2}\partial_t^2-\Delta_x\). For the alternative equation \(\partial_t^2u-c^2\Delta_xu=F\), one would first put \(f=F/c^2\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/null-section-curvature-and-riesz-comparison.md:240-240}
+\unituses{\ref{ma:intrinsic-and-focal-riesz-boundary-formulas-coincide}, \ref{ma:reflected-null-derivative-is-determined-by-ordinary-cauchy-data}, \ref{ma:time-plane-reflected-foci-meet-at-the-reflected-observation-point}, \ref{ma:full-speed-kirchhoff-formula-with-forcing}}\end{unitnotes}
+\begin{standing}Work in four-dimensional flat Lorentz space with c>0,G(v,z)=c\textasciicircum{}2v\_tz\_t-v\_x dot z\_x and fixed point q. A smooth positive radial section is F(omega)=q+N(omega),N=(-r/c,r omega),r>0 on S2. It lies on the null boundary, not on the solid-cone cap. Its positive surface metric is g=-G restricted to tangent vectors, with area d\_sigma. The future null normal L is orthogonal to the section and obeys dR\_q(L)=-2, where R\_q(z)=G(z-q,z-q), so G(N,L)=-1. Ambient differentiation is D,II(A,B)=(D\_A B)\textasciicircum{}perp,and H=(1/2)trace\_g II. Mean curvature is averaged over the two tangent directions. Geometry statements allow every positive radial r without assuming it extends to a global Cauchy graph. For complete Cauchy formulas assume the section is the past null boundary intersection with the graph t=S(x),S smooth,|gradient S|<1/c and |x|-c|S(x)| tending to infinity. q=(T,X) satisfies T>S(X). u belongs to C2(H\_S),H\_S=\{t>=S(x)\},W\_cu=f continuous,W\_c=c\textasciicircum{}-2partial\_t\textasciicircum{}2-Delta. U0(x)=u(S(x),x),U1(x)=u\_t(S(x),x). The corrected boundary definition from spacelike\#18 is used.\end{standing}
+\begin{lemma}[The two Cauchy boundary integrands are pointwise equal in the same data]\label{ma:surface-comparison-is-pointwise-and-adds-no-new-boundary-term}
+Consequently the initial contribution in either representation is
+\begin{equation*}
+\frac1{4\pi}\int_\Sigma KU_0\,d\sigma+
+\frac1{2\pi}\int_\Sigma J\,d\sigma
+=\frac1\pi\int_\Sigma(\mu_RU_0+J/2)\,d\sigma.
+\tag{22}
+\end{equation*}
+There is no additional boundary-of-boundary term: \(\Sigma\) is closed and this comparison uses no integration by parts. The same geometric identity holds on a patch, but a patch alone is not the complete Cauchy boundary formula.
+\end{lemma}
+\begin{proof}
+Consequently the initial contribution in either representation is
+\begin{equation*}
+\frac1{4\pi}\int_\Sigma KU_0\,d\sigma+
+\frac1{2\pi}\int_\Sigma J\,d\sigma
+=\frac1\pi\int_\Sigma(\mu_RU_0+J/2)\,d\sigma.
+\tag{22}
+\end{equation*}
+There is no additional boundary-of-boundary term: \(\Sigma\) is closed and this comparison uses no integration by parts. The same geometric identity holds on a patch, but a patch alone is not the complete Cauchy boundary formula.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/null-section-curvature-and-riesz-comparison.md:168-175}
+\unituses{\ref{ma:averaged-reflected-mean-curvature-is-one-quarter-of-gaussian-curvature}, \ref{ma:squared-lorentz-distance-fixes-the-reflected-ray-parameter}, \ref{ma:reflected-null-derivative-is-determined-by-ordinary-cauchy-data}, \ref{ma:intrinsic-and-focal-riesz-boundary-formulas-coincide}}\end{unitnotes}
+
+\section{Spacelike cauchy and null geometry}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. Gamma=\{(S(x),x)\}, H\_S=\{t>=S(x)\}. The global graph assumptions are |gradient S|<1/c and |x|-c|S(x)| tending to positive infinity as |x| tends to infinity. The source defines global Cauchy here by unique transverse intersection with every affine nonzero causal line. C\textasciicircum{}r(H\_S) is measured in coordinates(r,x) mapped to(r+S(x),x). Temporal data are the ordinary partial\_t derivative, not a Lorentz unit-normal derivative.\end{standing}
+\begin{theorem}[A global spacelike graph meets every causal affine line exactly once]\label{ma:global-causal-line-intersection-is-spacelikeness-plus-coercivity}
+For a \(C^1\) graph, this property is equivalent to
+\begin{equation*}
+\begin{gathered}
+|\nabla S(x)|<1/c,\\
+|x|-c|S(x)|\longrightarrow+\infty
+\quad (|x|\to\infty).
+\end{gathered}
+\tag{2}
+\end{equation*}
+Every smooth hypersurface with the line-intersection property is a graph of this kind.
+\end{theorem}
+\begin{proof}
+Assume (2). Orient a causal line to the future, so \(a\geq|b|/c\), \(a>0\). Its intersection equation is the zero of
+\begin{equation*}
+g(\lambda)=t_0+a\lambda-S(x_0+\lambda b).
+\tag{3}
+\end{equation*}
+If \(b\ne0\), then
+\(g'=a-\nabla S\cdot b>a-|b|/c\geq0\); if \(b=0\), \(g'=a>0\). For a strictly timelike direction, the global bound \(|S(x)|\leq|x|/c+C\) implies \(g(\lambda)\to\pm\infty\) at the respective ends. For a null direction put \(h(x)=|x|-c|S(x)|\). For positive and negative \(\lambda\), respectively,
+\begin{equation*}
+\begin{aligned}
+g(\lambda)&\geq t_0-|x_0|/c+
+h(x_0+\lambda b)/c,\\
+g(\lambda)&\leq t_0+|x_0|/c-
+h(x_0+\lambda b)/c.
+\end{aligned}
+\tag{4}
+\end{equation*}
+Coercivity gives the same two limits. Thus there is exactly one zero, and the strictly positive derivative makes it transverse.
+
+Conversely, vertical lines identify any hypersurface with the intersection property as a global graph; their transverse intersection and the implicit function theorem give its regularity. If \(|\nabla S|\geq1/c\) at a point, choose \(b\) in that gradient direction. Then \((\nabla S\cdot b,b)\) is a nonzero causal tangent vector, contrary to transversality. Hence the strict gradient inequality holds.
+
+Choose \(T>|S(0)|\). A past null ray from \((T,0)\) has intersection equation
+\begin{equation*}
+S(\rho\omega)+\rho/c=T,\qquad \rho>0.
+\tag{5}
+\end{equation*}
+The left side is strictly increasing in \(\rho\). Each ray has one intersection, and the implicit function theorem makes its radius continuous in \(\omega\in S^{n-1}\). Compactness of the sphere bounds all these radii. For points inside that past cone, the inequality corresponding to (5) implies a smaller radial parameter. Thus both its graph section and its intersection with \(H_S\) are compact. Future null rays from \((-T,0)\) give the same conclusion for that graph section.
+
+If \(h(x)\leq cT\) and \(S(x)\leq0\), then
+\(|x|+cS(x)\leq cT\), so the graph point is in the past section from \((T,0)\). If \(S(x)\geq0\), then \(|x|-cS(x)\leq cT\), so it is in the future section from \((-T,0)\). The sublevel set \(\{h\leq cT\}\) is consequently closed and bounded. Taking all sufficiently large \(T\) proves \(h(x)\to+\infty\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/spacelike-cauchy-surfaces-and-riesz-formula.md:21-30}
+\unituses{\ref{ma:causal-cone-caps-of-a-global-graph-are-compact}, \ref{ma:finite-dimensional-c1-inverse-original-norms}, \ref{ma:higher-inverse-and-implicit-derivative-formulas}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:rolle-and-mean-value}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. Gamma=\{(S(x),x)\}, H\_S=\{t>=S(x)\}. The global graph assumptions are |gradient S|<1/c and |x|-c|S(x)| tending to positive infinity as |x| tends to infinity. The source defines global Cauchy here by unique transverse intersection with every affine nonzero causal line. C\textasciicircum{}r(H\_S) is measured in coordinates(r,x) mapped to(r+S(x),x). Temporal data are the ordinary partial\_t derivative, not a Lorentz unit-normal derivative. In the geometric formulas n=3, S is smooth, and q lies strictly above Gamma. The corrected null section is Sigma\_q=Gamma intersect(q-boundary C\_c\textasciicircum{}+), not the solid-cone cap printed at lines152 and323. After translating q to0, R=c\textasciicircum{}2t\textasciicircum{}2-|x|\textasciicircum{}2, p(alpha,beta)=c\textasciicircum{}-2 alpha\_t beta\_t-alpha\_x dot beta\_x, G(v,z)=c\textasciicircum{}2v\_tz\_t-v\_x dot z\_x, and psharp raises a covector using p. The radial section is X(omega)=(-r/c,r omega), r>0, w=log r. Its positive induced two-metric is -G restricted to tangent vectors, and its area is d\_sigma. The normalized graph defining function s is positive above Gamma and obeys p(dR,ds)=-1 on a neighborhood of the section. u belongs to C2(H\_S),W\_cu=f. D\_q=\{y:(T-|y-X|/c,y) in H\_S\}.\end{standing}
+\begin{theorem}[The wave solution has a forcing term and intrinsic null-section Cauchy integrals]\label{ma:riesz-representation-on-the-correct-null-boundary-section}
+Every \(C^2(H_S)\) solution of \(W_cu=f\) satisfies
+\begin{equation*}
+\begin{aligned}
+u(T,X)&=\frac1{4\pi}
+\int_{D_q}\frac{f_q(y)}{r_q(y)}\,dy\\
+&\quad+\frac1{4\pi}\int_{\Sigma_q}K_q u\,d\sigma_q\\
+&\quad+\frac1{2\pi}\int_{\Sigma_q}L_q u\,d\sigma_q.
+\end{aligned}
+\tag{34}
+\end{equation*}
+The spatial displacement in the forcing term is measured from \(X\).
+\end{theorem}
+\begin{proof}
+Translate \(q\) to zero. The past fundamental kernel is
+\begin{equation*}
+\begin{gathered}
+E=\frac c{2\pi}\delta(R)\quad\hbox{on the past branch},\\
+W_cE=\delta_0.
+\end{gathered}
+\tag{35}
+\end{equation*}
+Choose a smooth \(\chi\) that is zero for arguments at most zero and one for arguments at least one. Write
+\(\chi_\epsilon(s)=\chi(s/\epsilon)\).
+The past cone meets the support of \(\chi_\epsilon(s)\) in a common compact set. Insert a compact cutoff equal to one on that set and near zero. Since \(\chi_\epsilon(s)=1\) near zero for small \(\epsilon\), integration by parts using (35) gives
+\begin{equation*}
+\begin{aligned}
+u(0)&=\langle E,\chi_\epsilon W_cu\rangle\\
+&\quad+\langle E\,p(ds,du),\chi_\epsilon'\rangle\\
+&\quad-\langle u\,p(dE,ds),\chi_\epsilon'\rangle.
+\end{aligned}
+\tag{36}
+\end{equation*}
+For clarity, expand \(W_c(\chi_\epsilon u)\). The product rule gives
+\(\chi_\epsilon W_cu+2\chi_\epsilon'p(ds,du)+uW_c\chi_\epsilon\).
+Integrating the last term once transfers a derivative to \(Eu\), producing
+\(-\chi_\epsilon'p(dE,ds)u-\chi_\epsilon'Ep(ds,du)\). This proves (36).
+
+Near the section, the branch is away from the vertex and (16) gives
+\begin{equation*}
+p(dE,ds)=-\frac c{2\pi}\delta'(R).
+\tag{37}
+\end{equation*}
+The vector \(V\) satisfies (20), so transverse integration by parts yields
+\begin{equation*}
+\begin{aligned}
+&\langle\delta'(R)\chi_\epsilon'(s),u\rangle\\
+&\quad=-\langle\delta(R)\chi_\epsilon'(s),
+\operatorname{div}(Vu)\rangle.
+\end{aligned}
+\tag{38}
+\end{equation*}
+No derivative of \(\chi_\epsilon'\) remains because \(Vs=0\).
+
+The independent transverse coordinates \((R,s)\) imply
+\(\delta(R)\chi_\epsilon'(s)\to\delta(R)\delta(s)\).
+Apply Lemma 3, (25), and \(W_cs=K/2\) to the two boundary terms. They become
+\begin{equation*}
+\frac1{2\pi}\int_\Sigma
+\left(Lu+\frac K2u\right)d\sigma.
+\tag{39}
+\end{equation*}
+For the first term in (36), \(\chi_\epsilon\) tends to \(1_{H_S}\) on the cone. The section has zero measure for the cone measure, and compactness permits dominated convergence. Integrating the time delta in (35) gives
+\begin{equation*}
+\frac1{4\pi}\int_{(-|y|/c,y)\in H_S}
+\frac{f(-|y|/c,y)}{|y|}\,dy.
+\tag{40}
+\end{equation*}
+The singularity \(1/|y|\) is locally integrable in three dimensions. Equations (39)--(40) prove the formula for smooth \(u\).
+
+To justify the same calculation for \(C^2\) solutions, extend \(u\) through the graph locally in its \(r=t-S(x)\) chart. For \(r<0\), use
+\begin{equation*}
+\begin{aligned}
+\widetilde u(r,x)&=6u(-r,x)\\
+&\quad-8u(-2r,x)+3u(-3r,x).
+\end{aligned}
+\tag{41}
+\end{equation*}
+For normal derivative orders \(j=0,1,2\), the coefficient sum
+\(6(-1)^j-8(-2)^j+3(-3)^j\) equals one. All derivatives through order two therefore join continuously. A partition followed by mollification gives smooth approximations in the \(C^2\) norm on the common compact pairing region. Their wave images converge uniformly to \(f\); their values and first derivatives on \(\Sigma\) also converge uniformly. The cone kernel is a finite measure on this region, and the surface has finite area. Pass to the limit in (39)--(40). Finally translate the coordinates back to \(q\), giving (34). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/spacelike-cauchy-surfaces-and-riesz-formula.md:342-352}
+\unitcredit{Marcel Riesz, \emph{L’intégrale de Riemann–Liouville et le problème de Cauchy pour l’équation des ondes} (1939); Printed160–162, especially formula(10) on161 and the definitions of reflected null direction and focal distances}
+\unituses{\ref{ma:cutoff-green-identity-keeps-both-surface-distribution-terms}, \ref{ma:transverse-delta-prime-integration-has-no-cutoff-derivative}, \ref{ma:independent-transverse-coordinates-justify-the-double-delta-limit}, \ref{ma:normalized-double-delta-is-the-intrinsic-null-section-area}, \ref{ma:the-transverse-divergence-combines-into-a-reflected-derivative}, \ref{ma:null-section-curvature-is-twice-the-wave-defining-function}, \ref{ma:past-cone-measure-gives-the-translated-forcing-potential}, \ref{ma:three-reflections-extend-cauchy-data-through-a-graph-in-C2}, \ref{ma:three-dimensional-wave-speed-fundamental-measure}, \ref{ma:causal-cone-caps-of-a-global-graph-are-compact}, \ref{ma:every-compact-set-admits-a-finite-smooth-partition-subordinate-to-an-arbitrary-open-cover-an01}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. Gamma=\{(S(x),x)\}, H\_S=\{t>=S(x)\}. The global graph assumptions are |gradient S|<1/c and |x|-c|S(x)| tending to positive infinity as |x| tends to infinity. The source defines global Cauchy here by unique transverse intersection with every affine nonzero causal line. C\textasciicircum{}r(H\_S) is measured in coordinates(r,x) mapped to(r+S(x),x). Temporal data are the ordinary partial\_t derivative, not a Lorentz unit-normal derivative. n=1 and only the local slope hypothesis is imposed in this counterexample.\end{standing}
+\begin{lemma}[A strictly spacelike hyperbola can miss a null line]\label{ma:strict-local-spacelikeness-alone-does-not-give-a-global-cauchy-graph}
+The condition at infinity cannot be dropped. In one dimension \(S(x)=c^{-1}\sqrt{1+x^2}\) has \(|S'|<1/c\), but the null line \(t=x/c\) never meets its graph.
+\end{lemma}
+\begin{proof}
+The condition at infinity cannot be dropped. In one dimension \(S(x)=c^{-1}\sqrt{1+x^2}\) has \(|S'|<1/c\), but the null line \(t=x/c\) never meets its graph.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/spacelike-cauchy-surfaces-and-riesz-formula.md:76-76}
+\unituses{\ref{ma:euclidean-norm-and-completeness}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. Gamma=\{(S(x),x)\}, H\_S=\{t>=S(x)\}. The global graph assumptions are |gradient S|<1/c and |x|-c|S(x)| tending to positive infinity as |x| tends to infinity. The source defines global Cauchy here by unique transverse intersection with every affine nonzero causal line. C\textasciicircum{}r(H\_S) is measured in coordinates(r,x) mapped to(r+S(x),x). Temporal data are the ordinary partial\_t derivative, not a Lorentz unit-normal derivative. S is sufficiently differentiable and r=t-S(x).\end{standing}
+\begin{lemma}[Flattening a graph keeps both mixed and coefficient-derivative terms]\label{ma:flattening-a-spacelike-graph-gives-the-exact-wave-operator}
+Flatten the graph by \(r=t-S(x)\) and set \(w(r,x)=u(r+S(x),x)\). An old spatial derivative becomes \(\partial_{x_i}-S_i\partial_r\). Expanding gives
+\begin{equation*}
+\begin{aligned}
+W_cu&=A w_{rr}+2\nabla S\cdot\nabla_x w_r\\
+&\quad+(\Delta S)w_r-\Delta_xw,\\
+A&=c^{-2}-|\nabla S|^2>0.
+\end{aligned}
+\tag{10}
+\end{equation*}
+For \(g_j=\partial_r^jw(0,\cdot)\), prescribe \(g_0=u_0\), \(g_1=u_1\), and use the recursion
+\begin{equation*}
+\begin{aligned}
+A g_{j+2}&=\partial_r^j\widetilde f(0,x)+\Delta g_j\\
+&\quad-2\nabla S\cdot\nabla g_{j+1}
+-(\Delta S)g_{j+1},
+\end{aligned}
+\tag{11}
+\end{equation*}
+for \(0\leq j\leq M-2\), where \(\widetilde f(r,x)=f(r+S(x),x)\). The numerator has class \(C^{M-j-2}\); \(A^{-1}\) has class \(C^{M-1}\). Induction therefore gives \(g_j\in C^{M-j}\).
+\end{lemma}
+\begin{proof}
+Flatten the graph by \(r=t-S(x)\) and set \(w(r,x)=u(r+S(x),x)\). An old spatial derivative becomes \(\partial_{x_i}-S_i\partial_r\). Expanding gives
+\begin{equation*}
+\begin{aligned}
+W_cu&=A w_{rr}+2\nabla S\cdot\nabla_x w_r\\
+&\quad+(\Delta S)w_r-\Delta_xw,\\
+A&=c^{-2}-|\nabla S|^2>0.
+\end{aligned}
+\tag{10}
+\end{equation*}
+For \(g_j=\partial_r^jw(0,\cdot)\), prescribe \(g_0=u_0\), \(g_1=u_1\), and use the recursion
+\begin{equation*}
+\begin{aligned}
+A g_{j+2}&=\partial_r^j\widetilde f(0,x)+\Delta g_j\\
+&\quad-2\nabla S\cdot\nabla g_{j+1}
+-(\Delta S)g_{j+1},
+\end{aligned}
+\tag{11}
+\end{equation*}
+for \(0\leq j\leq M-2\), where \(\widetilde f(r,x)=f(r+S(x),x)\). The numerator has class \(C^{M-j-2}\); \(A^{-1}\) has class \(C^{M-1}\). Induction therefore gives \(g_j\in C^{M-j}\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/spacelike-cauchy-surfaces-and-riesz-formula.md:100-118}
+\unituses{\ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. Gamma=\{(S(x),x)\}, H\_S=\{t>=S(x)\}. The global graph assumptions are |gradient S|<1/c and |x|-c|S(x)| tending to positive infinity as |x| tends to infinity. The source defines global Cauchy here by unique transverse intersection with every affine nonzero causal line. C\textasciicircum{}r(H\_S) is measured in coordinates(r,x) mapped to(r+S(x),x). Temporal data are the ordinary partial\_t derivative, not a Lorentz unit-normal derivative. S is at least C2; u is a C2 homogeneous solution with zero prescribed value and temporal derivative.\end{standing}
+\begin{lemma}[Zero curved Cauchy data imply uniqueness without growth assumptions]\label{ma:zero-curved-cauchy-data-remove-all-wave-surface-terms}
+For uniqueness, a homogeneous difference has zero trace and zero temporal derivative. Tangential differentiation of the trace gives
+\begin{equation*}
+u_{x_i}+S_i u_t=0
+\quad\hbox{on }\Gamma.
+\tag{12}
+\end{equation*}
+Every first derivative therefore vanishes there. Extension by zero is \(C^1\); integration by parts across the graph yields \(W_cU=0\) without a surface distribution. Proper causal convolution now gives
+\(U=(W_cE_c)*U=E_c*(W_cU)=0\). \(\square\)
+\end{lemma}
+\begin{proof}
+For uniqueness, a homogeneous difference has zero trace and zero temporal derivative. Tangential differentiation of the trace gives
+\begin{equation*}
+u_{x_i}+S_i u_t=0
+\quad\hbox{on }\Gamma.
+\tag{12}
+\end{equation*}
+Every first derivative therefore vanishes there. Extension by zero is \(C^1\); integration by parts across the graph yields \(W_cU=0\) without a surface distribution. Proper causal convolution now gives
+\(U=(W_cE_c)*U=E_c*(W_cU)=0\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/spacelike-cauchy-surfaces-and-riesz-formula.md:124-131}
+\unituses{\ref{ma:coercivity-makes-cone-and-curved-future-addition-proper}, \ref{ma:spacelike-graphs-are-closed-under-future-causal-addition}, \ref{ma:convolution-on-properly-summing-supports}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:local-differentiation-and-multiplication-preserve-support-and-obey-the-full-product-rule-an01}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. Gamma=\{(S(x),x)\}, H\_S=\{t>=S(x)\}. The global graph assumptions are |gradient S|<1/c and |x|-c|S(x)| tending to positive infinity as |x| tends to infinity. The source defines global Cauchy here by unique transverse intersection with every affine nonzero causal line. C\textasciicircum{}r(H\_S) is measured in coordinates(r,x) mapped to(r+S(x),x). Temporal data are the ordinary partial\_t derivative, not a Lorentz unit-normal derivative. In the geometric formulas n=3, S is smooth, and q lies strictly above Gamma. The corrected null section is Sigma\_q=Gamma intersect(q-boundary C\_c\textasciicircum{}+), not the solid-cone cap printed at lines152 and323. After translating q to0, R=c\textasciicircum{}2t\textasciicircum{}2-|x|\textasciicircum{}2, p(alpha,beta)=c\textasciicircum{}-2 alpha\_t beta\_t-alpha\_x dot beta\_x, G(v,z)=c\textasciicircum{}2v\_tz\_t-v\_x dot z\_x, and psharp raises a covector using p. The radial section is X(omega)=(-r/c,r omega), r>0, w=log r. Its positive induced two-metric is -G restricted to tangent vectors, and its area is d\_sigma. The normalized graph defining function s is positive above Gamma and obeys p(dR,ds)=-1 on a neighborhood of the section.\end{standing}
+\begin{lemma}[The reflected derivative is explicitly determined by the ordinary Cauchy data]\label{ma:reflected-null-derivative-is-determined-by-ordinary-cauchy-data}
+The boundary terms use only the Cauchy data. Differentiating \(u_0(x)=u(S(x),x)\) gives
+\[
+\nabla_xu=\nabla u_0-u_1\nabla S
+\quad\hbox{on }\Gamma,
+\]
+and hence
+\begin{equation*}
+Lu=L_x\cdot\nabla u_0+
+(L_t-L_x\cdot\nabla S)u_1.
+\tag{42}
+\end{equation*}
+Together with \(u=u_0\), this expresses both surface integrals through known data.
+\end{lemma}
+\begin{proof}
+The boundary terms use only the Cauchy data. Differentiating \(u_0(x)=u(S(x),x)\) gives
+\[
+\nabla_xu=\nabla u_0-u_1\nabla S
+\quad\hbox{on }\Gamma,
+\]
+and hence
+\begin{equation*}
+Lu=L_x\cdot\nabla u_0+
+(L_t-L_x\cdot\nabla S)u_1.
+\tag{42}
+\end{equation*}
+Together with \(u=u_0\), this expresses both surface integrals through known data.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/spacelike-cauchy-surfaces-and-riesz-formula.md:421-432}
+\unituses{\ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:the-reflected-null-vector-is-intrinsic-and-future-directed}}
+\unitalso{constant-coefficient-equations-and-solvability/src/null-section-curvature-and-riesz-comparison.md:162-166}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. Gamma=\{(S(x),x)\}, H\_S=\{t>=S(x)\}. The global graph assumptions are |gradient S|<1/c and |x|-c|S(x)| tending to positive infinity as |x| tends to infinity. The source defines global Cauchy here by unique transverse intersection with every affine nonzero causal line. C\textasciicircum{}r(H\_S) is measured in coordinates(r,x) mapped to(r+S(x),x). Temporal data are the ordinary partial\_t derivative, not a Lorentz unit-normal derivative. S=b+a dot x,c|a|<1.\end{standing}
+\begin{exercise}[Exercise: every strictly spacelike affine graph has proper causal addition]\label{ma:affine-spacelike-graphs-satisfy-the-global-conditions}
+Let \(S(x)=b+a\cdot x\), with \(c|a|<1\). Verify both conditions in (2), future closure, and properness of causal addition.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The gradient is \(a\). Moreover,
+\[
+|x|-c|b+a\cdot x|
+\geq(1-c|a|)|x|-c|b|\longrightarrow+\infty.
+\]
+Theorem 1 applies. For a future causal displacement \((s,y)\), \(s\geq|y|/c\geq a\cdot y\), so \(t\geq b+a\cdot x\) implies \(t+s\geq b+a\cdot(x+y)\). This is future closure. For bounded output, (7) and the displayed coercive estimate bound the input spatial coordinate; the time bounds in the properness proof then bound both inputs.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/spacelike-cauchy-surfaces-and-riesz-formula.md:459-459}
+\unituses{\ref{ma:global-causal-line-intersection-is-spacelikeness-plus-coercivity}, \ref{ma:spacelike-graphs-are-closed-under-future-causal-addition}, \ref{ma:coercivity-makes-cone-and-curved-future-addition-proper}, \ref{ma:euclidean-norm-and-completeness}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. Gamma=\{(S(x),x)\}, H\_S=\{t>=S(x)\}. The global graph assumptions are |gradient S|<1/c and |x|-c|S(x)| tending to positive infinity as |x| tends to infinity. The source defines global Cauchy here by unique transverse intersection with every affine nonzero causal line. C\textasciicircum{}r(H\_S) is measured in coordinates(r,x) mapped to(r+S(x),x). Temporal data are the ordinary partial\_t derivative, not a Lorentz unit-normal derivative. n=1 and all data have the finite regularity required for the displayed second jet.\end{standing}
+\begin{exercise}[Exercise: the first curved wave jet contains the derivative of the slope]\label{ma:first-curved-wave-normal-jet-retains-the-curvature-coefficient}
+In one spatial dimension, compute the first unknown normal jet \(g_2\) for arbitrary \(S\), \(u_0\), \(u_1\), and source \(f\). Specialize to an affine graph.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Equation (11) at \(j=0\) gives
+\[
+\begin{aligned}
+(c^{-2}-(S')^2)g_2&=f(S(x),x)+u_0''\\
+&\quad-2S'u_1'-S''u_1.
+\end{aligned}
+\]
+The term involving \(S''\) comes from differentiating the coefficient in the spatial square. For \(S=b+ax\),
+\[
+g_2=\frac{f(b+ax,x)+u_0''-2au_1'}{c^{-2}-a^2}.
+\]
+The denominator is positive when \(c|a|<1\). This is the second derivative at fixed flattened spatial coordinate, equal to the ordinary second temporal derivative on the graph.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/spacelike-cauchy-surfaces-and-riesz-formula.md:468-468}
+\unituses{\ref{ma:flattening-a-spacelike-graph-gives-the-exact-wave-operator}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. Gamma=\{(S(x),x)\}, H\_S=\{t>=S(x)\}. The global graph assumptions are |gradient S|<1/c and |x|-c|S(x)| tending to positive infinity as |x| tends to infinity. The source defines global Cauchy here by unique transverse intersection with every affine nonzero causal line. C\textasciicircum{}r(H\_S) is measured in coordinates(r,x) mapped to(r+S(x),x). Temporal data are the ordinary partial\_t derivative, not a Lorentz unit-normal derivative. In the geometric formulas n=3, S is smooth, and q lies strictly above Gamma. The corrected null section is Sigma\_q=Gamma intersect(q-boundary C\_c\textasciicircum{}+), not the solid-cone cap printed at lines152 and323. After translating q to0, R=c\textasciicircum{}2t\textasciicircum{}2-|x|\textasciicircum{}2, p(alpha,beta)=c\textasciicircum{}-2 alpha\_t beta\_t-alpha\_x dot beta\_x, G(v,z)=c\textasciicircum{}2v\_tz\_t-v\_x dot z\_x, and psharp raises a covector using p. The radial section is X(omega)=(-r/c,r omega), r>0, w=log r. Its positive induced two-metric is -G restricted to tangent vectors, and its area is d\_sigma. The normalized graph defining function s is positive above Gamma and obeys p(dR,ds)=-1 on a neighborhood of the section. Gamma is the time plane t=T0.\end{standing}
+\begin{lemma}[The curved representation reduces to the complete flat Kirchhoff formula]\label{ma:the-curved-representation-recovers-all-flat-kirchhoff-coefficients}
+For \(\Gamma=\{t=T_0\}\), let \(\tau=T-T_0>0\). The section has radius \(r=c\tau\), and
+\begin{equation*}
+\begin{aligned}
+K&=1/r^2,\\
+L_t&=1/(2cr),\qquad L_x=\omega/(2r).
+\end{aligned}
+\tag{43}
+\end{equation*}
+The curvature integral contributes the average of \(u_0(X+r\omega)\). The reflected derivative integral contributes the average of
+\(\tau u_1(X+r\omega)+r\omega\cdot\nabla u_0(X+r\omega)\).
+The forcing term is the backward-cone term of Kirchhoff's formula. Thus (34) recovers every coefficient and sign of the flat formula.
+\end{lemma}
+\begin{proof}
+For \(\Gamma=\{t=T_0\}\), let \(\tau=T-T_0>0\). The section has radius \(r=c\tau\), and
+\begin{equation*}
+\begin{aligned}
+K&=1/r^2,\\
+L_t&=1/(2cr),\qquad L_x=\omega/(2r).
+\end{aligned}
+\tag{43}
+\end{equation*}
+The curvature integral contributes the average of \(u_0(X+r\omega)\). The reflected derivative integral contributes the average of
+\(\tau u_1(X+r\omega)+r\omega\cdot\nabla u_0(X+r\omega)\).
+The forcing term is the backward-cone term of Kirchhoff's formula. Thus (34) recovers every coefficient and sign of the flat formula.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/spacelike-cauchy-surfaces-and-riesz-formula.md:436-446}
+\unituses{\ref{ma:riesz-representation-on-the-correct-null-boundary-section}, \ref{ma:the-reflected-null-vector-is-intrinsic-and-future-directed}, \ref{ma:reflected-null-derivative-is-determined-by-ordinary-cauchy-data}, \ref{ma:full-speed-kirchhoff-formula-with-forcing}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. Gamma=\{(S(x),x)\}, H\_S=\{t>=S(x)\}. The global graph assumptions are |gradient S|<1/c and |x|-c|S(x)| tending to positive infinity as |x| tends to infinity. The source defines global Cauchy here by unique transverse intersection with every affine nonzero causal line. C\textasciicircum{}r(H\_S) is measured in coordinates(r,x) mapped to(r+S(x),x). Temporal data are the ordinary partial\_t derivative, not a Lorentz unit-normal derivative. S in C\textasciicircum{}M,M>=3,f in C\textasciicircum{}(M-2),u0 in C\textasciicircum{}M,u1 in C\textasciicircum{}(M-1).\end{standing}
+\begin{lemma}[The curved normal recursion has exactly the required finite regularity]\label{ma:curved-normal-recursion-preserves-the-required-descending-regularity}
+For \(g_j=\partial_r^jw(0,\cdot)\), prescribe \(g_0=u_0\), \(g_1=u_1\), and use the recursion
+\begin{equation*}
+\begin{aligned}
+A g_{j+2}&=\partial_r^j\widetilde f(0,x)+\Delta g_j\\
+&\quad-2\nabla S\cdot\nabla g_{j+1}
+-(\Delta S)g_{j+1},
+\end{aligned}
+\tag{11}
+\end{equation*}
+for \(0\leq j\leq M-2\), where \(\widetilde f(r,x)=f(r+S(x),x)\). The numerator has class \(C^{M-j-2}\); \(A^{-1}\) has class \(C^{M-1}\). Induction therefore gives \(g_j\in C^{M-j}\).
+\end{lemma}
+\begin{proof}
+For \(g_j=\partial_r^jw(0,\cdot)\), prescribe \(g_0=u_0\), \(g_1=u_1\), and use the recursion
+\begin{equation*}
+\begin{aligned}
+A g_{j+2}&=\partial_r^j\widetilde f(0,x)+\Delta g_j\\
+&\quad-2\nabla S\cdot\nabla g_{j+1}
+-(\Delta S)g_{j+1},
+\end{aligned}
+\tag{11}
+\end{equation*}
+for \(0\leq j\leq M-2\), where \(\widetilde f(r,x)=f(r+S(x),x)\). The numerator has class \(C^{M-j-2}\); \(A^{-1}\) has class \(C^{M-1}\). Induction therefore gives \(g_j\in C^{M-j}\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/spacelike-cauchy-surfaces-and-riesz-formula.md:109-118}
+\unituses{\ref{ma:flattening-a-spacelike-graph-gives-the-exact-wave-operator}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. Gamma=\{(S(x),x)\}, H\_S=\{t>=S(x)\}. The global graph assumptions are |gradient S|<1/c and |x|-c|S(x)| tending to positive infinity as |x| tends to infinity. The source defines global Cauchy here by unique transverse intersection with every affine nonzero causal line. C\textasciicircum{}r(H\_S) is measured in coordinates(r,x) mapped to(r+S(x),x). Temporal data are the ordinary partial\_t derivative, not a Lorentz unit-normal derivative. k>=2,integer v>=(n-3)/2,M=k+v+2,S in C\textasciicircum{}M,f in C\textasciicircum{}(M-2)(H\_S),u0 in C\textasciicircum{}M,u1 in C\textasciicircum{}(M-1).\end{standing}
+\begin{theorem}[Finite smoothness suffices for the wave Cauchy problem on a curved graph]\label{ma:finite-smooth-wave-data-on-a-global-spacelike-graph}
+Let \(k\geq2\), let \(v\) be an integer with \(v\geq(n-3)/2\), and put \(M=k+v+2\). Suppose \(S\in C^M\) satisfies (2). If
+\begin{equation*}
+\begin{aligned}
+f&\in C^{M-2}(H_S),\\
+u_0&\in C^M(\mathbb R^n),\qquad
+u_1\in C^{M-1}(\mathbb R^n),
+\end{aligned}
+\tag{8}
+\end{equation*}
+there is \(u\in C^k(H_S)\) with
+\begin{equation*}
+\begin{aligned}
+W_cu&=f,\\
+u(S(x),x)&=u_0(x),\\
+u_t(S(x),x)&=u_1(x).
+\end{aligned}
+\tag{9}
+\end{equation*}
+It is unique among \(C^2\) solutions. The data \(u_1\) specify the ordinary temporal derivative. The notation \(C^r(H_S)\) uses the graph chart \((r,x)\mapsto(r+S(x),x)\), \(r\geq0\).
+\end{theorem}
+\begin{proof}
+Flatten the graph by \(r=t-S(x)\) and set \(w(r,x)=u(r+S(x),x)\). An old spatial derivative becomes \(\partial_{x_i}-S_i\partial_r\). Expanding gives
+\begin{equation*}
+\begin{aligned}
+W_cu&=A w_{rr}+2\nabla S\cdot\nabla_x w_r\\
+&\quad+(\Delta S)w_r-\Delta_xw,\\
+A&=c^{-2}-|\nabla S|^2>0.
+\end{aligned}
+\tag{10}
+\end{equation*}
+For \(g_j=\partial_r^jw(0,\cdot)\), prescribe \(g_0=u_0\), \(g_1=u_1\), and use the recursion
+\begin{equation*}
+\begin{aligned}
+A g_{j+2}&=\partial_r^j\widetilde f(0,x)+\Delta g_j\\
+&\quad-2\nabla S\cdot\nabla g_{j+1}
+-(\Delta S)g_{j+1},
+\end{aligned}
+\tag{11}
+\end{equation*}
+for \(0\leq j\leq M-2\), where \(\widetilde f(r,x)=f(r+S(x),x)\). The numerator has class \(C^{M-j-2}\); \(A^{-1}\) has class \(C^{M-1}\). Induction therefore gives \(g_j\in C^{M-j}\).
+
+Lemma 3 of the preceding lesson extends these jets to a \(C^M\) function in the flattened coordinates. Pull it back to a function \(v_*\in C^M\) on spacetime. Equation (11) makes all normal derivatives of \(f-W_cv_*\) through order \(M-2\) vanish at the graph. Tangential differentiation gives the mixed jets too. Extension by zero to the lower side is consequently a global \(F\in C^{M-2}\), supported in \(H_S\).
+
+Set \(z=E_c*F\). Properness is (7). The kernel order and translated-pairing proof in the preceding lesson give \(z\in C^k\), including \(n=1,v=-1\), where one derivative is put on the measure-valued first derivative of \(E_c\). Equation (6) puts its support in \(H_S\), so its value and first derivatives have zero boundary trace. Then \(u=v_*+z\) has (9).
+
+For uniqueness, a homogeneous difference has zero trace and zero temporal derivative. Tangential differentiation of the trace gives
+\begin{equation*}
+u_{x_i}+S_i u_t=0
+\quad\hbox{on }\Gamma.
+\tag{12}
+\end{equation*}
+Every first derivative therefore vanishes there. Extension by zero is \(C^1\); integration by parts across the graph yields \(W_cU=0\) without a surface distribution. Proper causal convolution now gives
+\(U=(W_cE_c)*U=E_c*(W_cU)=0\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/spacelike-cauchy-surfaces-and-riesz-formula.md:80-98}
+\unituses{\ref{ma:flattening-a-spacelike-graph-gives-the-exact-wave-operator}, \ref{ma:curved-normal-recursion-preserves-the-required-descending-regularity}, \ref{ma:finite-normal-jets-extend-over-a-noncompact-plane}, \ref{ma:curved-wave-residual-vanishes-to-the-required-complete-jet}, \ref{ma:spacelike-graphs-are-closed-under-future-causal-addition}, \ref{ma:coercivity-makes-cone-and-curved-future-addition-proper}, \ref{ma:wave-kernel-order-includes-the-vertex}, \ref{ma:finite-order-proper-convolution-transfers-source-regularity}, \ref{ma:a-measure-derivative-recovers-the-one-dimensional-endpoint}, \ref{ma:continuous-weak-derivatives-give-classical-finite-smoothness}, \ref{ma:zero-curved-cauchy-data-remove-all-wave-surface-terms}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. Gamma=\{(S(x),x)\}, H\_S=\{t>=S(x)\}. The global graph assumptions are |gradient S|<1/c and |x|-c|S(x)| tending to positive infinity as |x| tends to infinity. The source defines global Cauchy here by unique transverse intersection with every affine nonzero causal line. C\textasciicircum{}r(H\_S) is measured in coordinates(r,x) mapped to(r+S(x),x). Temporal data are the ordinary partial\_t derivative, not a Lorentz unit-normal derivative. In the geometric formulas n=3, S is smooth, and q lies strictly above Gamma. The corrected null section is Sigma\_q=Gamma intersect(q-boundary C\_c\textasciicircum{}+), not the solid-cone cap printed at lines152 and323. After translating q to0, R=c\textasciicircum{}2t\textasciicircum{}2-|x|\textasciicircum{}2, p(alpha,beta)=c\textasciicircum{}-2 alpha\_t beta\_t-alpha\_x dot beta\_x, G(v,z)=c\textasciicircum{}2v\_tz\_t-v\_x dot z\_x, and psharp raises a covector using p. The radial section is X(omega)=(-r/c,r omega), r>0, w=log r. Its positive induced two-metric is -G restricted to tangent vectors, and its area is d\_sigma. The normalized graph defining function s is positive above Gamma and obeys p(dR,ds)=-1 on a neighborhood of the section.\end{standing}
+\begin{exercise}[Exercise: the reflected derivative uses only the prescribed Cauchy data]\label{ma:reflected-null-data-and-plane-check}
+Prove (42). On a time plane, calculate the two surface terms in (34) from it.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The chain rule gives
+\(\partial_i u_0=u_{x_i}+S_i u_t\). Substituting \(u_t=u_1\) in \(Lu=L_tu_t+L_x\cdot\nabla_xu\) yields (42). On the plane \(\nabla S=0\), (43) gives
+\[
+Lu=\frac{u_1}{2cr}+\frac{\omega\cdot\nabla u_0}{2r}.
+\]
+Multiplying by \(d\sigma=r^2d\omega\) and the factor \(1/(2\pi)\) gives the sphere average of
+\((r/c)u_1+r\omega\cdot\nabla u_0\).
+Since \(r/c=\tau\), this is the correct elapsed-time velocity term. The factor \(K=1/r^2\) in the other integral gives the average of \(u_0\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/spacelike-cauchy-surfaces-and-riesz-formula.md:483-483}
+\unituses{\ref{ma:reflected-null-derivative-is-determined-by-ordinary-cauchy-data}, \ref{ma:the-curved-representation-recovers-all-flat-kirchhoff-coefficients}}\end{unitnotes}
+
+\section{Wave powers and causal data}
+\begin{standing}All distributions act complex linearly, with partial\_j T(phi)=-T(partial\_j phi). Spatial Fourier transform is integral exp(-ix dot xi)phi(x)dx, inversion has factor(2pi)\textasciicircum{}(-n), and the same convention is used in spacetime. The spatial dimension n>=1, Box=partial\_t\textasciicircum{}2-Delta\_x, q=t\textasciicircum{}2-|x|\textasciicircum{}2, and Cplus=\{t>=|x|\}. R\_lambda is the entire spacetime family constructed in causal-point\#5, with Box R\_(lambda+1)=R\_lambda and R0=delta. Initially R\_lambda=2\textasciicircum{}(1-2lambda)pi\textasciicircum{}((1-n)/2)H(t-|x|)q\textasciicircum{}(lambda-(n+1)/2)/(Gamma(lambda)Gamma(lambda+(1-n)/2)). Positive q powers use the real logarithm. Its global continuation includes the vertex. E\_k=R\_(k+1), k>=0, with no k! factor. No growth condition at spatial infinity is assumed unless temperedness is explicitly stated. Fix c>0, P\_c=c\textasciicircum{}-2partial\_t\textasciicircum{}2-Delta\_x, Htime=\{t>=0\}, C\_c=\{t>=0,|x|<=ct\}, and K\_c(t,x)=cE0(ct,x). Smoothness on Htime means all derivatives have continuous one-sided boundary values. Spatial distributions of compact support act on all smooth spatial functions by a cutoff equal to1 near their supports. Strong Eprime smoothness means uniform difference-quotient convergence on every bounded family of smooth functions.\end{standing}
+\begin{lemma}[The wave kernel has compact smooth spatial slices and every initial jet]\label{ma:compact-spatial-wave-slices-have-every-initial-jet-and-strong-smoothness}
+Fix \(c>0\), put
+\begin{equation*}
+P_c=c^{-2}\partial_t^2-\Delta_x,\qquad
+ C_c=\{(t,x):t\ge0,\ |x|\le ct\},\qquad
+ K_c(t,x)=cE_0(ct,x).
+\tag{T1}
+\end{equation*}
+Then \(P_cK_c=\delta_{(0,0)}\). On \(t\ge0\), \(K_c\) is a smooth one-sided family of compactly supported spatial distributions, with
+\begin{equation*}
+\begin{split}
+ \operatorname{supp}K_c(t)&\subset\{|x|\le ct\},\\
+ K_c^{(2j)}(0)&=0,\\
+ K_c^{(2j+1)}(0)&=c^{2j+2}\Delta_x^j\delta_0\quad(j\ge0).
+ \end{split}
+\tag{T2}
+\end{equation*}
+Every fixed time derivative has a common finite spatial test-order bound on a bounded time interval. The family is smooth in the strong topology of \(\mathcal E'\), not just pointwise on individual tests. Its extension by zero to negative time is exactly the spacetime distribution in (T1).
+\end{lemma}
+\begin{proof}
+We first retain the full transform computation for the existing family. For real \(s>0\), its initial integrable range in (1.2) gives
+\begin{equation*}
+\mathcal F_x\mathcal L_t R_\lambda(s,\xi)
+          =(s^2+|\xi|^2)^{-\lambda}.
+\tag{T3}
+\end{equation*}
+At \(\xi=0\), polar integration, (4.0a)--(4.0b) of U027 and the gamma integral give \(s^{-2\lambda}\): the spatial integral leaves
+\(2^{1-2\lambda}\sqrt\pi/[\Gamma(\lambda)\Gamma(\lambda+1/2)]\),
+and duplication identifies it with \(1/\Gamma(2\lambda)\).
+To include frequency, replace \(-i\xi\) temporarily by a real \(\eta\) with \(|\eta|<s\). Rotate \(\eta\) to the first axis. In the \((t,x_1)\) plane put
+\begin{equation*}
+t=a u+b v,\qquad x_1=b u+a v,\qquad
+ a=\frac{s}{\sqrt{s^2-|\eta|^2}},\quad
+ b=\frac{|\eta|}{\sqrt{s^2-|\eta|^2}} .
+\tag{T4}
+\end{equation*}
+This change has determinant one, preserves \(t^2-|x|^2\) and the forward cone, and changes \(st-\eta\cdot x\) into \(\sqrt{s^2-|\eta|^2}\,u\). The cone is preserved because \(a>|b|\), and its inverse has the same property. The integral is therefore \((s^2-\eta\cdot\eta)^{-\lambda}\).
+
+For complex \(\eta=A+iB\) with \(|A|<s\),
+\begin{equation*}
+\operatorname{Re}(s^2-\eta\cdot\eta)
+                 =s^2-|A|^2+|B|^2>0.
+\tag{T5}
+\end{equation*}
+This fixes the right-half-plane logarithm. On each compact subset of this tube, the integrand and every fixed parameter derivative have an integrable bound by the original cone power times a polynomial in \(t\) and \(e^{-\epsilon t}\). Near zero the initial positive power margins and their logarithmic estimates are the ones in U027. Dominated difference quotients prove holomorphy. Successive one-variable identity theorems on product disks, followed along a finite chain covering any compact path in this convex tube, extend the real identity to \(\eta=-i\xi\). This proves (T3).
+
+For a complex time parameter \(p=s+i\sigma\), \(s>0\), \(p^2+|\xi|^2\) avoids the nonpositive real axis: if its imaginary part \(2s\sigma\) is zero, then \(\sigma=0\) and it is positive. The same exponential bounds and one-variable identity theorem extend (T3) to \(p\). Consequently
+\begin{equation*}
+\mathcal F_{t,x}(e^{-st}R_\lambda)(\sigma,\xi)
+       =\big((s+i\sigma)^2+|\xi|^2\big)^{-\lambda}.
+\tag{T6}
+\end{equation*}
+Here damping is defined on tempered distributions by replacing \(e^{-st}\) outside \(t\ge-1\) by \(\theta(t)e^{-st}\), where \(\theta=0\) for \(t\le-2\). This function and all its derivatives are bounded, so the full product rule makes it a Schwartz multiplier. It agrees with the exponential near the cone; different choices have identical action on \(R_\lambda\).
+
+The continuation \(R_\lambda=\Box^N R_{\lambda+N}\) retains (T6), since on cone-supported distributions
+\begin{equation*}
+e^{-st}\Box T=((\partial_t+s)^2-\Delta_x)(e^{-st}T).
+\tag{T7}
+\end{equation*}
+Thus Fourier differentiation contributes precisely the polynomial in (T6). All parameter continuations are justified on a compact parameter set by one choice of \(N\) and the existing uniform Schwartz bounds. We use (T6) at \(\lambda=1\).
+
+Set \(S(t,\omega)=\sin(t\omega)/\omega\), with \(S(t,0)=t\). Two integrations by parts in its differential equation give
+\begin{equation*}
+\int_0^\infty e^{-pt}S(t,\omega)\,dt
+                =(p^2+\omega^2)^{-1}\qquad(\operatorname{Re}p>0).
+\tag{T8}
+\end{equation*}
+Indeed \(S(0,\omega)=0\), \(S_t(0,\omega)=1\), \(S_{tt}=-\omega^2S\); the exponential removes the infinite endpoint. For real \(t,\omega\),
+\begin{equation*}
+S(t,\omega)=t\int_0^1\cos(rt\omega)\,dr .
+\tag{T9}
+\end{equation*}
+All time derivatives on \(|t|\le T\) have bounds \(C_{j,T}(1+|\omega|)^j\). Inverse spatial Fourier pairing with a Schwartz test is consequently absolutely convergent, and differentiation of every fixed order is justified by a common integrable envelope. This defines a smooth distribution-valued family \(k(t)\) on the whole real line. Its causal extension, obtained by integrating those pairings over \(t\ge0\), is tempered; the bound \(|S|\le t\) suffices.
+
+Damping this causal extension gives the transform in (T6) at \(\lambda=1\), by (T8) and absolute integration against Schwartz tests. Full spacetime Fourier injectivity identifies it with \(R_1=E_0\), including time zero. No term supported on that plane has been omitted. The transform of \(k(t)\) is therefore \(S(t,|\xi|)\). Its initial even derivatives vanish, and its derivative of order \(2j+1\) has transform \((-1)^j|\xi|^{2j}\), the transform of \(\Delta^j\delta_0\).
+
+\textbf{Proof of the support and topology assertions.} The spacetime support of \(E_0\) is \(C_+\). If a spatial test is supported outside the ball of radius \(t_0>0\), the joint distribution pairs to zero against its product with every time test in a small interval around \(t_0\). Continuity of the scalar pairing with \(k(t)\) forces that pairing to vanish there: a continuous nonzero scalar value would have a small test of matching phase with nonzero integral. Localizing the spatial test proves \(\operatorname{supp}k(t_0)\subset\{|x|\le t_0\}\). The assertion at zero follows from the computed trace. The same argument on an open interval disjoint from the cone proves this support bound for each time derivative as well.
+
+On \(0\le t\le T\), all supports lie in a fixed ball. Choose a compact smooth cutoff equal to one on a larger ball. Pairing with any smooth function equals pairing with this cutoff times that function. Repeated integration by parts in the latter's Fourier transform bounds it by \(C_M(1+|\xi|)^{-M}\) times finitely many derivatives on the cutoff support. Choose \(M>n+j\). Together with (T9) this gives a common finite-order bound for \(k^{(j)}(t)\), uniform in \(t\), and dominated differentiation. Taylor's formula with the next two time derivatives makes its difference-quotient remainder tend to zero uniformly on every bounded set of smooth functions. This is precisely strong \(\mathcal E'\) smoothness, also one-sided at zero.
+
+Finally \(K_c(t)=c k(ct)\), so its time derivative of order \(j\) is \(c^{j+1}k^{(j)}(ct)\). The linear distributional chain rule and \(\delta(ct)=c^{-1}\delta(t)\) give (T1)--(T2) with all speed factors. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/wave-powers-and-complex-potentials.md:281-297}
+\unituses{\ref{ma:full-fourier-laplace-transform-of-causal-wave-powers}, \ref{ma:future-lorentz-boost-computes-the-complex-wave-tube-integral}, \ref{ma:exponential-damping-transfers-the-full-wave-operator}, \ref{ma:sine-quotient-has-a-laplace-transform-and-uniform-time-bounds}, \ref{ma:inverse-spatial-sine-transform-identifies-the-causal-kernel-through-zero-time}, \ref{ma:wave-slice-support-and-every-time-derivative-stay-inside-the-ball}, \ref{ma:wave-slices-are-strongly-smooth-with-a-common-compact-order}, \ref{ma:linear-distribution-pullback-with-every-derivative-and-delta-jacobian}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:entire-normalized-causal-wave-powers-including-the-vertex}, \ref{ma:weighted-unit-ball-beta-integral}}\end{unitnotes}
+\begin{standing}All distributions act complex linearly, with partial\_j T(phi)=-T(partial\_j phi). Spatial Fourier transform is integral exp(-ix dot xi)phi(x)dx, inversion has factor(2pi)\textasciicircum{}(-n), and the same convention is used in spacetime. The spatial dimension n>=1, Box=partial\_t\textasciicircum{}2-Delta\_x, q=t\textasciicircum{}2-|x|\textasciicircum{}2, and Cplus=\{t>=|x|\}. R\_lambda is the entire spacetime family constructed in causal-point\#5, with Box R\_(lambda+1)=R\_lambda and R0=delta. Initially R\_lambda=2\textasciicircum{}(1-2lambda)pi\textasciicircum{}((1-n)/2)H(t-|x|)q\textasciicircum{}(lambda-(n+1)/2)/(Gamma(lambda)Gamma(lambda+(1-n)/2)). Positive q powers use the real logarithm. Its global continuation includes the vertex. E\_k=R\_(k+1), k>=0, with no k! factor. No growth condition at spatial infinity is assumed unless temperedness is explicitly stated. Fix c>0, P\_c=c\textasciicircum{}-2partial\_t\textasciicircum{}2-Delta\_x, Htime=\{t>=0\}, C\_c=\{t>=0,|x|<=ct\}, and K\_c(t,x)=cE0(ct,x). Smoothness on Htime means all derivatives have continuous one-sided boundary values. Spatial distributions of compact support act on all smooth spatial functions by a cutoff equal to1 near their supports. Strong Eprime smoothness means uniform difference-quotient convergence on every bounded family of smooth functions. g and the candidate u are arbitrary distributions supported in Htime.\end{standing}
+\begin{lemma}[The wave inverse is unique on a whole time half-space]\label{ma:wave-inversion-on-a-time-half-space-with-arbitrary-spatial-support}
+For every distribution \(g\) supported in \(H=\{t\ge0\}\), there is exactly one distribution \(u\) supported in \(H\) with \(P_cu=g\), namely \(u=K_c*g\). In particular \(K_c\) is the only half-space-supported fundamental solution.
+\end{lemma}
+\begin{proof}
+Addition is proper on \(C_c\times H\). If \((a,b)+(s,y)\) lies in a compact set, then \(a,s\ge0\) and their bounded sum bounds both times. The cone bound \(|b|\le ca\) bounds \(b\), and the bounded spatial sum bounds \(y\). The contributing set is closed and bounded, hence compact. U021's properly supported convolution therefore exists, and its support stays in \(H\). Derivative transfer gives \(P_c(K_c*g)=g\). For any half-space-supported \(u\) the same properness gives
+\begin{equation*}
+u=(P_cK_c)*u=K_c*(P_cu).
+\tag{T10}
+\end{equation*}
+This proves uniqueness without any condition at spatial infinity. Reflection \(t\mapsto-t\), whose absolute determinant is one, proves the backward version. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/wave-powers-and-complex-potentials.md:361-361}
+\unituses{\ref{ma:compact-spatial-wave-slices-have-every-initial-jet-and-strong-smoothness}, \ref{ma:proper-addition-between-a-forward-cone-and-the-time-half-space}, \ref{ma:convolution-on-properly-summing-supports}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}, \ref{ma:linear-distribution-pullback-with-every-derivative-and-delta-jacobian}}\end{unitnotes}
+\begin{standing}All distributions act complex linearly, with partial\_j T(phi)=-T(partial\_j phi). Spatial Fourier transform is integral exp(-ix dot xi)phi(x)dx, inversion has factor(2pi)\textasciicircum{}(-n), and the same convention is used in spacetime. The spatial dimension n>=1, Box=partial\_t\textasciicircum{}2-Delta\_x, q=t\textasciicircum{}2-|x|\textasciicircum{}2, and Cplus=\{t>=|x|\}. R\_lambda is the entire spacetime family constructed in causal-point\#5, with Box R\_(lambda+1)=R\_lambda and R0=delta. Initially R\_lambda=2\textasciicircum{}(1-2lambda)pi\textasciicircum{}((1-n)/2)H(t-|x|)q\textasciicircum{}(lambda-(n+1)/2)/(Gamma(lambda)Gamma(lambda+(1-n)/2)). Positive q powers use the real logarithm. Its global continuation includes the vertex. E\_k=R\_(k+1), k>=0, with no k! factor. No growth condition at spatial infinity is assumed unless temperedness is explicitly stated. Fix c>0, P\_c=c\textasciicircum{}-2partial\_t\textasciicircum{}2-Delta\_x, Htime=\{t>=0\}, C\_c=\{t>=0,|x|<=ct\}, and K\_c(t,x)=cE0(ct,x). Smoothness on Htime means all derivatives have continuous one-sided boundary values. Spatial distributions of compact support act on all smooth spatial functions by a cutoff equal to1 near their supports. Strong Eprime smoothness means uniform difference-quotient convergence on every bounded family of smooth functions. Let v(t)=integral\_0\textasciicircum{}t K\_c(t-s)*\_x f(s)ds for smooth one-sided forcing f; pairings are localized on fixed compact enlargements.\end{standing}
+\begin{lemma}[Two derivatives of the Volterra forcing term produce its endpoint source]\label{ma:volterra-wave-forcing-differentiation-retains-the-endpoint-source}
+For its forcing term \(v\), differentiation with the original integration endpoints gives
+\begin{equation*}
+\begin{split}
+ v'(t)&=\int_0^t K_c'(t-s)*f(s)\,ds,\\
+ v''(t)&=c^2f(t)+\int_0^t K_c''(t-s)*f(s)\,ds .
+ \end{split}
+\tag{T13}
+\end{equation*}
+The first boundary term is zero because \(K_c(0)=0\); the second is \(c^2f(t)\) because \(K_c'(0)=c^2\delta\). For \(t\ge0\) the smooth family satisfies \(K_c''=c^2\Delta K_c\): it holds for \(t>0\) by the source equation and extends to zero by continuity. Thus \(P_cv=f\), and the two data terms in (T12) solve the homogeneous equation. Equations (T2) give \(u(0)=u_0\), \(u'(0)=u_1\), since \(K_c''(0)=0\), \(v(0)=v'(0)=0\).
+\end{lemma}
+\begin{proof}
+For its forcing term \(v\), differentiation with the original integration endpoints gives
+\begin{equation*}
+\begin{split}
+ v'(t)&=\int_0^t K_c'(t-s)*f(s)\,ds,\\
+ v''(t)&=c^2f(t)+\int_0^t K_c''(t-s)*f(s)\,ds .
+ \end{split}
+\tag{T13}
+\end{equation*}
+The first boundary term is zero because \(K_c(0)=0\); the second is \(c^2f(t)\) because \(K_c'(0)=c^2\delta\). For \(t\ge0\) the smooth family satisfies \(K_c''=c^2\Delta K_c\): it holds for \(t>0\) by the source equation and extends to zero by continuity. Thus \(P_cv=f\), and the two data terms in (T12) solve the homogeneous equation. Equations (T2) give \(u(0)=u_0\), \(u'(0)=u_1\), since \(K_c''(0)=0\), \(v(0)=v'(0)=0\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/wave-powers-and-complex-potentials.md:387-395}
+\unituses{\ref{ma:compact-spatial-wave-slices-have-every-initial-jet-and-strong-smoothness}, \ref{ma:differentiation-and-integration-of-distributional-parameters}, \ref{ma:convolution-with-a-regular-factor}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}All distributions act complex linearly, with partial\_j T(phi)=-T(partial\_j phi). Spatial Fourier transform is integral exp(-ix dot xi)phi(x)dx, inversion has factor(2pi)\textasciicircum{}(-n), and the same convention is used in spacetime. The spatial dimension n>=1, Box=partial\_t\textasciicircum{}2-Delta\_x, q=t\textasciicircum{}2-|x|\textasciicircum{}2, and Cplus=\{t>=|x|\}. R\_lambda is the entire spacetime family constructed in causal-point\#5, with Box R\_(lambda+1)=R\_lambda and R0=delta. Initially R\_lambda=2\textasciicircum{}(1-2lambda)pi\textasciicircum{}((1-n)/2)H(t-|x|)q\textasciicircum{}(lambda-(n+1)/2)/(Gamma(lambda)Gamma(lambda+(1-n)/2)). Positive q powers use the real logarithm. Its global continuation includes the vertex. E\_k=R\_(k+1), k>=0, with no k! factor. No growth condition at spatial infinity is assumed unless temperedness is explicitly stated. Fix c>0, P\_c=c\textasciicircum{}-2partial\_t\textasciicircum{}2-Delta\_x, Htime=\{t>=0\}, C\_c=\{t>=0,|x|<=ct\}, and K\_c(t,x)=cE0(ct,x). Smoothness on Htime means all derivatives have continuous one-sided boundary values. Spatial distributions of compact support act on all smooth spatial functions by a cutoff equal to1 near their supports. Strong Eprime smoothness means uniform difference-quotient convergence on every bounded family of smooth functions. u is C2 on the closed half-space; f=P\_cu and u0,u1 are its initial traces.\end{standing}
+\begin{theorem}[A C2 wave solution is determined by its forcing and its two initial traces]\label{ma:wave-cauchy-uniqueness-from-exact-zero-extension-jumps}
+A \(C^2(H)\) solution of \(W_cu=f\) is uniquely determined by \(f\), \(u(0,\cdot)\), and \(u_t(0,\cdot)\). If \(U\) denotes its extension by zero to negative times, then
+\begin{equation*}
+\begin{aligned}
+W_cU&=1_Hf+c^{-2}\delta(t)u_1(x)\\
+&\quad+c^{-2}\delta'(t)u_0(x),
+\end{aligned}
+\tag{6}
+\end{equation*}
+where \(u_0=u(0,\cdot)\), \(u_1=u_t(0,\cdot)\). Moreover,
+\begin{equation*}
+\begin{aligned}
+U=E_c*&\bigl(1_Hf+c^{-2}\delta(t)u_1\\
+&\quad+c^{-2}\delta'(t)u_0\bigr).
+\end{aligned}
+\tag{7}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Integrating \(1_Hu\) twice against a temporal derivative of a compact test produces \(1_Hu_{tt}\), \(u_t(0,x)\delta(t)\), and \(u(0,x)\delta'(t)\). The latter two coefficients each occur once. Spatial integration by parts produces no boundary term because the boundary is the time plane. This proves (6).
+
+The two supports in the convolution \(E_c*U\) have proper addition. We may therefore differentiate either convolution factor:
+\begin{equation*}
+U=(W_cE_c)*U=E_c*(W_cU).
+\tag{8}
+\end{equation*}
+This is (7). Apply it to the difference of two solutions with identical data. Its wave image and both boundary traces vanish, so its zero extension is zero. No estimate at spatial infinity has entered the argument. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/flat-wave-cauchy-and-kirchhoff.md:90-104}
+\unituses{\ref{ma:compact-spatial-wave-slices-have-every-initial-jet-and-strong-smoothness}, \ref{ma:proper-addition-between-a-forward-cone-and-the-time-half-space}, \ref{ma:zero-extension-of-c2-wave-solutions-has-exact-initial-jump-terms}, \ref{ma:convolution-on-properly-summing-supports}}\end{unitnotes}
+\begin{standing}All distributions act complex linearly, with partial\_j T(phi)=-T(partial\_j phi). Spatial Fourier transform is integral exp(-ix dot xi)phi(x)dx, inversion has factor(2pi)\textasciicircum{}(-n), and the same convention is used in spacetime. The spatial dimension n>=1, Box=partial\_t\textasciicircum{}2-Delta\_x, q=t\textasciicircum{}2-|x|\textasciicircum{}2, and Cplus=\{t>=|x|\}. R\_lambda is the entire spacetime family constructed in causal-point\#5, with Box R\_(lambda+1)=R\_lambda and R0=delta. Initially R\_lambda=2\textasciicircum{}(1-2lambda)pi\textasciicircum{}((1-n)/2)H(t-|x|)q\textasciicircum{}(lambda-(n+1)/2)/(Gamma(lambda)Gamma(lambda+(1-n)/2)). Positive q powers use the real logarithm. Its global continuation includes the vertex. E\_k=R\_(k+1), k>=0, with no k! factor. No growth condition at spatial infinity is assumed unless temperedness is explicitly stated. Fix c>0, P\_c=c\textasciicircum{}-2partial\_t\textasciicircum{}2-Delta\_x, Htime=\{t>=0\}, C\_c=\{t>=0,|x|<=ct\}, and K\_c(t,x)=cE0(ct,x). Smoothness on Htime means all derivatives have continuous one-sided boundary values. Spatial distributions of compact support act on all smooth spatial functions by a cutoff equal to1 near their supports. Strong Eprime smoothness means uniform difference-quotient convergence on every bounded family of smooth functions. u0,u1 are smooth on R\textasciicircum{}n and f is smooth on Htime in the stated one-sided sense; no compact support or growth assumption is imposed.\end{standing}
+\begin{theorem}[Smooth data and forcing give the full wave Cauchy solution]\label{ma:smooth-wave-cauchy-data-have-a-unique-global-half-space-solution}
+Let \(u_0,u_1\in C^\infty(\mathbb R^n)\) and \(f\in C^\infty(H)\), where all derivatives have continuous one-sided boundary values. Then the unique smooth solution on \(H\) of
+\begin{equation*}
+P_cu=f,\qquad u(0)=u_0,\qquad \partial_tu(0)=u_1
+\tag{T11}
+\end{equation*}
+is
+\begin{equation*}
+\begin{split}
+ u(t)&=c^{-2}K_c'(t)*u_0+c^{-2}K_c(t)*u_1\\
+     &\quad+\int_0^t K_c(t-s)*f(s)\,ds .
+ \end{split}
+\tag{T12}
+\end{equation*}
+These convolutions are spatial. Compact support or growth assumptions on the data are unnecessary.
+\end{theorem}
+\begin{proof}
+For \(0\le t\le T\) and \(x\) in a compact set \(B\), every spatial pairing in (T12) uses data in the fixed compact set \(B+\overline B(0,cT)\). Insert a cutoff on a larger compact neighborhood. The finite-order estimates and strong smoothness of Lemma 4.1, with the smooth dependence of translated data on \(s,x\), permit differentiation of each pairing of every fixed order, uniformly on this compact parameter set. This can also be checked directly by the product difference quotient: the distribution difference is uniformly controlled on bounded smooth tests, and the test difference converges in every required finite norm. For the integral, write \(s=tr\), \(0\le r\le1\). Its smooth tested integrand on the fixed compact parameter domain proves smoothness through \(t=0\) by dominated differentiation. The argument only uses one-sided derivatives of \(f\).
+
+For its forcing term \(v\), differentiation with the original integration endpoints gives
+\begin{equation*}
+\begin{split}
+ v'(t)&=\int_0^t K_c'(t-s)*f(s)\,ds,\\
+ v''(t)&=c^2f(t)+\int_0^t K_c''(t-s)*f(s)\,ds .
+ \end{split}
+\tag{T13}
+\end{equation*}
+The first boundary term is zero because \(K_c(0)=0\); the second is \(c^2f(t)\) because \(K_c'(0)=c^2\delta\). For \(t\ge0\) the smooth family satisfies \(K_c''=c^2\Delta K_c\): it holds for \(t>0\) by the source equation and extends to zero by continuity. Thus \(P_cv=f\), and the two data terms in (T12) solve the homogeneous equation. Equations (T2) give \(u(0)=u_0\), \(u'(0)=u_1\), since \(K_c''(0)=0\), \(v(0)=v'(0)=0\).
+
+For uniqueness let \(w\) be the difference of two solutions, with zero forcing and initial traces, and extend it by zero to \(t<0\). Two integrations by parts in time, against a compact spacetime test, give in general
+\begin{equation*}
+P_c(\boldsymbol1_Hw)
+   =\boldsymbol1_H P_cw
+       +c^{-2}\delta(t)w_t(0,x)
+       +c^{-2}\delta'(t)w(0,x).
+\tag{T14}
+\end{equation*}
+Each boundary coefficient occurs once. Spatial derivatives have no boundary term on a time plane. In the present case the right side is zero, and Lemma 4.2 forces the zero extension to vanish. The same argument proves uniqueness already among \(C^2(H)\) solutions. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/wave-powers-and-complex-potentials.md:370-383}
+\unituses{\ref{ma:compact-spatial-wave-slices-have-every-initial-jet-and-strong-smoothness}, \ref{ma:wave-inversion-on-a-time-half-space-with-arbitrary-spatial-support}, \ref{ma:volterra-wave-forcing-differentiation-retains-the-endpoint-source}, \ref{ma:zero-extension-of-c2-wave-solutions-has-exact-initial-jump-terms}, \ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:differentiation-and-integration-of-distributional-parameters}, \ref{ma:convolution-with-a-regular-factor}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}All distributions act complex linearly, with partial\_j T(phi)=-T(partial\_j phi). Spatial Fourier transform is integral exp(-ix dot xi)phi(x)dx, inversion has factor(2pi)\textasciicircum{}(-n), and the same convention is used in spacetime. The spatial dimension n>=1, Box=partial\_t\textasciicircum{}2-Delta\_x, q=t\textasciicircum{}2-|x|\textasciicircum{}2, and Cplus=\{t>=|x|\}. R\_lambda is the entire spacetime family constructed in causal-point\#5, with Box R\_(lambda+1)=R\_lambda and R0=delta. Initially R\_lambda=2\textasciicircum{}(1-2lambda)pi\textasciicircum{}((1-n)/2)H(t-|x|)q\textasciicircum{}(lambda-(n+1)/2)/(Gamma(lambda)Gamma(lambda+(1-n)/2)). Positive q powers use the real logarithm. Its global continuation includes the vertex. E\_k=R\_(k+1), k>=0, with no k! factor. No growth condition at spatial infinity is assumed unless temperedness is explicitly stated. Fix c>0, P\_c=c\textasciicircum{}-2partial\_t\textasciicircum{}2-Delta\_x, Htime=\{t>=0\}, C\_c=\{t>=0,|x|<=ct\}, and K\_c(t,x)=cE0(ct,x). Smoothness on Htime means all derivatives have continuous one-sided boundary values. Spatial distributions of compact support act on all smooth spatial functions by a cutoff equal to1 near their supports. Strong Eprime smoothness means uniform difference-quotient convergence on every bounded family of smooth functions. u0=u1=0 and f(t,x)=h(t), with h smooth on the closed half-line.\end{standing}
+\begin{exercise}[Exercise: spatially constant forcing keeps the c-squared factor]\label{ma:spatially-constant-wave-forcing-keeps-the-speed-squared-factor}
+Take \(u_0=u_1=0\) and \(f(t,x)=h(t)\), with \(h\) smooth on the closed half-line. Evaluate (T12) and check both initial traces and the equation.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 9.} Pairing \(K_c(t)\) with the constant one is legitimate by compact support. Its mass \(M(t)\) satisfies \(M''(t)=c^2\langle\Delta K_c(t),1\rangle=0\); use one cutoff equal to one near all supports on each bounded time interval to justify that pairing. Equations (T2) give \(M(0)=0\), \(M'(0)=c^2\). Thus \(M(t)=c^2t\), and
+\begin{equation*}
+u(t,x)=c^2\int_0^t(t-s)h(s)\,ds .
+\tag{T19}
+\end{equation*}
+The first derivative is \(c^2\int_0^t h(s)\,ds\); the second is \(c^2h(t)\). The spatial Laplacian is zero and both initial traces vanish. For \(h=1\), \(u=c^2t^2/2\); removing the factor \(c^2\) would fail the normalization of \(P_c\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/wave-powers-and-complex-potentials.md:474-474}
+\unituses{\ref{ma:smooth-wave-cauchy-data-have-a-unique-global-half-space-solution}, \ref{ma:wave-slice-mass-is-c-squared-times-time}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
+\begin{standing}All distributions act complex linearly, with partial\_j T(phi)=-T(partial\_j phi). Spatial Fourier transform is integral exp(-ix dot xi)phi(x)dx, inversion has factor(2pi)\textasciicircum{}(-n), and the same convention is used in spacetime. The spatial dimension n>=1, Box=partial\_t\textasciicircum{}2-Delta\_x, q=t\textasciicircum{}2-|x|\textasciicircum{}2, and Cplus=\{t>=|x|\}. R\_lambda is the entire spacetime family constructed in causal-point\#5, with Box R\_(lambda+1)=R\_lambda and R0=delta. Initially R\_lambda=2\textasciicircum{}(1-2lambda)pi\textasciicircum{}((1-n)/2)H(t-|x|)q\textasciicircum{}(lambda-(n+1)/2)/(Gamma(lambda)Gamma(lambda+(1-n)/2)). Positive q powers use the real logarithm. Its global continuation includes the vertex. E\_k=R\_(k+1), k>=0, with no k! factor. No growth condition at spatial infinity is assumed unless temperedness is explicitly stated. Fix c>0, P\_c=c\textasciicircum{}-2partial\_t\textasciicircum{}2-Delta\_x, Htime=\{t>=0\}, C\_c=\{t>=0,|x|<=ct\}, and K\_c(t,x)=cE0(ct,x). Smoothness on Htime means all derivatives have continuous one-sided boundary values. Spatial distributions of compact support act on all smooth spatial functions by a cutoff equal to1 near their supports. Strong Eprime smoothness means uniform difference-quotient convergence on every bounded family of smooth functions. Two smooth data triples agree near the closed initial ball of radius cT around xstar and on a relative neighborhood of the closed backward forcing cone, where T>=0.\end{standing}
+\begin{exercise}[Exercise: local data agreement on a backward cone determines the event]\label{ma:local-wave-domain-of-dependence-requires-neighborhood-agreement}
+Suppose two data triples agree on a neighborhood of \(\{|y-x_*|\le cT\}\) at time zero and on a relative neighborhood in \(H\) of \(\{0\le s\le T,\ |y-x_*|\le c(T-s)\}\) for their forcing. Prove that their solutions agree at \((T,x_*)\). Explain why a neighborhood, rather than equality on a singular supporting surface alone, is appropriate for a distributional kernel.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 10.} Apply (T12) to the differences of the data. The supports of \(K_c(T)\) and \(K_c'(T)\) lie in \(\overline B(0,cT)\), so their pairings with the translated initial differences vanish. For each \(s\in[0,T]\), the support of \(K_c(T-s)\) lies in \(\overline B(0,c(T-s))\). The translated forcing difference vanishes on a neighborhood of this support, so the pairing is zero. Integrating gives zero forcing contribution. Compactness of the closed backward cone permits the common neighborhoods and seminorm bounds used in the proof of (T12). A distribution can differentiate a test in the normal direction: a delta derivative pairs nontrivially with a function that vanishes on its supporting surface but has nonzero normal derivative there. Vanishing in a neighborhood kills every such derivative, which is the support argument actually used.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/wave-powers-and-complex-potentials.md:476-476}
+\unituses{\ref{ma:smooth-wave-cauchy-data-have-a-unique-global-half-space-solution}, \ref{ma:compact-spatial-wave-slices-have-every-initial-jet-and-strong-smoothness}, \ref{ma:localization-gluing-and-support-relative-pairings}}\end{unitnotes}
+\begin{standing}All distributions act complex linearly, with partial\_j T(phi)=-T(partial\_j phi). Spatial Fourier transform is integral exp(-ix dot xi)phi(x)dx, inversion has factor(2pi)\textasciicircum{}(-n), and the same convention is used in spacetime. The spatial dimension n>=1, Box=partial\_t\textasciicircum{}2-Delta\_x, q=t\textasciicircum{}2-|x|\textasciicircum{}2, and Cplus=\{t>=|x|\}. R\_lambda is the entire spacetime family constructed in causal-point\#5, with Box R\_(lambda+1)=R\_lambda and R0=delta. Initially R\_lambda=2\textasciicircum{}(1-2lambda)pi\textasciicircum{}((1-n)/2)H(t-|x|)q\textasciicircum{}(lambda-(n+1)/2)/(Gamma(lambda)Gamma(lambda+(1-n)/2)). Positive q powers use the real logarithm. Its global continuation includes the vertex. E\_k=R\_(k+1), k>=0, with no k! factor. No growth condition at spatial infinity is assumed unless temperedness is explicitly stated. Fix c>0, P\_c=c\textasciicircum{}-2partial\_t\textasciicircum{}2-Delta\_x, Htime=\{t>=0\}, C\_c=\{t>=0,|x|<=ct\}, and K\_c(t,x)=cE0(ct,x). Smoothness on Htime means all derivatives have continuous one-sided boundary values. Spatial distributions of compact support act on all smooth spatial functions by a cutoff equal to1 near their supports. Strong Eprime smoothness means uniform difference-quotient convergence on every bounded family of smooth functions. g\_j=partial\_t\textasciicircum{}j u(0) and f\_j=partial\_t\textasciicircum{}j f(0).\end{standing}
+\begin{exercise}[Exercise: every smooth boundary jet follows the exact wave recursion]\label{ma:all-smooth-wave-initial-jets-with-every-speed-factor}
+Express all time derivatives of the solution at zero recursively in \(u_0,u_1\) and the boundary derivatives of \(f\). Compute the first four derivatives after \(u_0\), keeping every power of \(c\). Relate the homogeneous recursion to (T2).
+\end{exercise}
+\begin{proof}
+\textbf{Solution 11.} Put \(g_j=\partial_t^ju(0)\) and \(f_j=\partial_t^jf(0)\). Smoothness through the boundary and the equation give
+\begin{equation*}
+g_0=u_0,\quad g_1=u_1,\qquad
+ g_{j+2}=c^2(\Delta g_j+f_j)\quad(j\ge0).
+\tag{T20}
+\end{equation*}
+In particular
+\begin{equation*}
+\begin{split}
+ g_1&=u_1,\\
+ g_2&=c^2\Delta u_0+c^2f_0,\\
+ g_3&=c^2\Delta u_1+c^2f_1,\\
+ g_4&=c^4\Delta^2u_0+c^4\Delta f_0+c^2f_2 .
+ \end{split}
+\tag{T21}
+\end{equation*}
+Induction gives the full formulas
+\begin{equation*}
+\begin{split}
+ g_{2m}&=c^{2m}\Delta^mu_0+
+     \sum_{r=0}^{m-1}c^{2(m-r)}\Delta^{m-1-r}f_{2r},\\
+ g_{2m+1}&=c^{2m}\Delta^mu_1+
+     \sum_{r=0}^{m-1}c^{2(m-r)}\Delta^{m-1-r}f_{2r+1},
+ \end{split}
+\tag{T22}
+\end{equation*}
+where an empty sum is zero. Substituting either expression into (T20) shifts the previous terms by one Laplacian and adds the last forcing term, proving the induction. When \(f=0\), differentiating the two initial-data terms in (T12) and using (T2) gives exactly the first term in each line. These are smooth boundary jets; no convergence of a Taylor series of arbitrary smooth data is asserted.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/wave-powers-and-complex-potentials.md:478-478}
+\unituses{\ref{ma:smooth-wave-cauchy-data-have-a-unique-global-half-space-solution}, \ref{ma:compact-spatial-wave-slices-have-every-initial-jet-and-strong-smoothness}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}

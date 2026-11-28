@@ -1,0 +1,680 @@
+% MA MA.6.01: Lagrangian manifolds, phase functions, equivalence of phases. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Lagrangian manifolds, phase functions, equivalence of phases}
+\chaptermark{Lagrangian manifolds}
+\label{ma:MA.6.01}
+\begin{chapterintro}
+The planned chapter develops Lagrangian manifolds and phase functions, including equivalence under changes of phase. This geometry supplies the parametrizations used by Fourier integral operators.
+\end{chapterintro}
+
+\section{Clean phase geometry}
+\begin{standing}Base U is open in R\textasciicircum{}n, n>=1, and theta is in R\textasciicircum{}N minus0, N>=1. The real smooth phase is degree one in theta and has nonzero full differential. The amplitude vanishes for |theta|<=1, and its base/unit-direction support has fixed compact closure strictly inside the phase cone; all families retain this margin. General oscillatory construction and wavefront bounds use0<rho<=1,0<=delta<1, with no delta<rho restriction. From the order conventions onward the symbols are ordinary S(1,0), not assumed classical. Fourier transform has exponential exp(-ix.xi) and inverse factor(2pi)\textasciicircum{}(-n); pairings are bilinear. For a clean phase the critical set is smooth, has tangent ker d(phi\_theta), rank N-e, and dimension n+e. The normalized prefactor is(2pi)\textasciicircum{}(-(n+2N-2e)/4), with amplitude order m+(n-2N-2e)/4. A frequency-graph assertion is local on a sufficiently small cone, with compact tangential/fiber support and H homogeneous of degree one. All low-frequency changes are treated as smooth terms. The local representation order is not by itself an intrinsic-class theorem or a Sobolev endpoint.\end{standing}
+\begin{lemma}[The rescaled Fourier test has a clean critical fiber of rank n plus N minus excess]\label{ma:clean-fourier-test-critical-rank}
+The critical equations of \(\Psi\) are \(\phi_\vartheta'=0\) and \(\phi_x'=\eta\). On their solution set, the frequency graph gives \(x=H'(\eta)\). Euler's identity gives \(\phi=0\) there and \(H(\eta)=H'(\eta)\cdot\eta\), so the critical value of \(\Psi\) is zero for every angular parameter.
+
+Let \(C_\phi\) be the phase critical set and put \(q=\phi_x'|_{C_\phi}\). F1 of Clean geometry and a transverse Fourier test gives rank \(n\) for the clean critical map, and frequency projection on the graph is a local diffeomorphism. Hence \(q\) is a submersion. Its level set \(C_\eta\) is a smooth manifold of dimension \(e\) and
+
+\begin{equation*}
+T C_\eta
+=\ker d(\phi_\vartheta')\cap\ker d(\phi_x')
+=\ker\Psi_{(x,\vartheta)(x,\vartheta)}''.
+\tag{4.5}
+\end{equation*}
+
+The first equality uses the clean tangent condition. The second follows because these two differentials are the two row blocks of the Hessian. Thus \(\Psi\) has a clean critical manifold with normal dimension \(r=n+N-e\). After shrinking the parameter patch and using finitely many compact clean charts, their normal Hessians are uniformly invertible. On the remaining compact support the full gradient has a positive uniform lower bound.
+\end{lemma}
+\begin{proof}
+The critical equations of \(\Psi\) are \(\phi_\vartheta'=0\) and \(\phi_x'=\eta\). On their solution set, the frequency graph gives \(x=H'(\eta)\). Euler's identity gives \(\phi=0\) there and \(H(\eta)=H'(\eta)\cdot\eta\), so the critical value of \(\Psi\) is zero for every angular parameter.
+
+Let \(C_\phi\) be the phase critical set and put \(q=\phi_x'|_{C_\phi}\). F1 of Clean geometry and a transverse Fourier test gives rank \(n\) for the clean critical map, and frequency projection on the graph is a local diffeomorphism. Hence \(q\) is a submersion. Its level set \(C_\eta\) is a smooth manifold of dimension \(e\) and
+
+\begin{equation*}
+T C_\eta
+=\ker d(\phi_\vartheta')\cap\ker d(\phi_x')
+=\ker\Psi_{(x,\vartheta)(x,\vartheta)}''.
+\tag{4.5}
+\end{equation*}
+
+The first equality uses the clean tangent condition. The second follows because these two differentials are the two row blocks of the Hessian. Thus \(\Psi\) has a clean critical manifold with normal dimension \(r=n+N-e\). After shrinking the parameter patch and using finitely many compact clean charts, their normal Hessians are uniformly invertible. On the remaining compact support the full gradient has a positive uniform lower bound.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-04/reconstructions/20261005-restored-oscillatory/oscillatory-distributions-and-order.md:331-342}
+\unituses{\texttt{AN-04/prescribed-phase-representation\#2}, \texttt{AN-04/conic-frequency-coordinates\#5}, \texttt{AN-04/conic-frequency-coordinates\#6}, \ref{ma:continuous-partials-and-higher-derivatives}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/oscillatory-distributions-and-order.md:331-342}\end{unitnotes}
+
+\section{Compatible hamilton jacobi equations}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. For cotangent geometry, base coordinates precede covectors. The canonical form is alpha=sum xi\_j dx\_j and omega=d alpha=sum dxi\_j wedge dx\_j. Hamilton fields satisfy omega(v,H\_p)=dp(v), hence H\_p=(p\_xi,-p\_x), and \{p,q\}=H\_p q. Hamiltonians are real smooth and need not be homogeneous. n>=2; p,q are real smooth near an embedded isotropic Z of dimension n-2. They vanish on Z, dp,dq are independent on their common zero set near Z, and \{p,q\}=0 on that common zero set, not merely at one point. T\_z Z has trivial intersection with span(H\_p,H\_q).\end{standing}
+\begin{theorem}[Two compatible equations admit a common Lagrangian flowout]\label{ma:two-compatible-equations-admit-a-common-lagrangian-flowout-an01}
+Let \(n\ge2\). Suppose \(p,q\) are real smooth functions near an embedded \((n-2)\)-dimensional submanifold \(Z\subset T^*X\). On a neighborhood of \(Z\), assume \(dp,dq\) are linearly independent on
+\(C=\{p=q=0\}\), and \(\{p,q\}=0\) on \(C\). Suppose
+\begin{equation*}
+Z\subset C,\qquad \omega|_{TZ}=0,\qquad
+ T_zZ\cap\operatorname{span}\{H_p(z),H_q(z)\}=\{0\}.
+\tag{J14}
+\end{equation*}
+Then \(Z\) is contained in an embedded Lagrangian \(S\subset C\). One parametrization on a sufficiently small open neighborhood of \(Z\times\{(0,0)\}\) is
+\begin{equation*}
+F(z,t,s)=\Phi^q_s\bigl(\Phi^p_t(z)\bigr).
+\tag{J15}
+\end{equation*}
+Both fields are tangent to \(S\). Wherever its base projection has invertible derivative, \(S\) is locally the graph of \(d\phi\), with \(p(x,d\phi)=q(x,d\phi)=0\). The two flows need not commute.
+\end{theorem}
+\begin{proof}
+Lemma 0.2, applied after selecting an invertible two-coordinate minor, makes \(C\) a smooth codimension-two submanifold and gives
+\begin{equation*}
+T_\rho C=\ker dp(\rho)\cap\ker dq(\rho),\qquad
+ (T_\rho C)^\omega
+       =D_\rho:=\operatorname{span}\{H_p(\rho),H_q(\rho)\}.
+\tag{J16}
+\end{equation*}
+For the second equality, both fields pair to zero with \(T_\rho C\). They are independent by nondegeneracy and independence of \(dp,dq\); (H12) says that the orthogonal has dimension two. The bracket assumption makes these fields tangent to \(C\): their derivatives of \(p,q\) are respectively \(0,\{p,q\}\) and \(-\{p,q\},0\). Restrict each field to \(C\) and use the local ODE and ambient uniqueness, exactly as in the tangency proof of Theorem 9.3. Their flows preserve \(C\) locally, and their local inverses do so too.
+
+A symplectic local diffeomorphism preserving \(C\) carries \(TC\) onto \(TC\), so it carries \((TC)^\omega=D\) onto \(D\). To check this last statement, pair a transported vector with every transported tangent vector and use preservation of \(\omega\); equality follows by applying the inverse. This applies to both flows. It requires no vanishing of the bracket away from \(C\).
+
+The differential of (J15) at \((z,0,0)\) is
+\begin{equation*}
+(v,a,b)\longmapsto v+aH_p(z)+bH_q(z).
+\tag{J17}
+\end{equation*}
+It is injective by (J14). Lemma 10.1 with \(k=2\) supplies an embedded image \(S\) of dimension \(n\), containing all of \(Z\). The composite flow maps each initial tangent vector into \(TC\), and preserves its pairings with the other initial tangent vectors. These pairings are zero. Its two parameter derivatives are
+\begin{equation*}
+D\Phi^q_s\,H_p(\Phi^p_tz),\qquad H_q(F(z,t,s)).
+\tag{J18}
+\end{equation*}
+Both lie in \(D=(TC)^\omega\), and so pair to zero with every tangent vector of \(S\), all of which lie in \(TC\). The image is isotropic and thus Lagrangian. Since \(p,q\) vanish on \(S\), Theorem 9.3 proves the claimed tangency of both fields. Finally the inverse theorem for the base projection and Theorem 9.2 give the stated local potential. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1364-1376}
+\unituses{\ref{ma:constraint-coordinates-with-smooth-parameters-an01}, \ref{ma:lagrangian-graphs-local-potentials-and-exact-global-periods-an01}, \ref{ma:hamilton-fields-local-symplectic-flows-tangency-and-poisson-brackets-an01}, \ref{ma:a-variable-width-embedded-extension-of-an-entire-submanifold-an01}, \ref{ma:canonical-symplectic-form-and-its-finite-dimensional-annihilator-identities-an01}, \ref{ma:finite-rank-nullity-and-quotients}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. For cotangent geometry, base coordinates precede covectors. The canonical form is alpha=sum xi\_j dx\_j and omega=d alpha=sum dxi\_j wedge dx\_j. Hamilton fields satisfy omega(v,H\_p)=dp(v), hence H\_p=(p\_xi,-p\_x), and \{p,q\}=H\_p q. Hamiltonians are real smooth and need not be homogeneous. \end{standing}
+\begin{corollary}[Every iterated Poisson bracket vanishes on a common Lagrangian solution]\label{ma:every-iterated-poisson-bracket-vanishes-on-a-common-lagrangian-solution-an01}
+If a Lagrangian \(S\) is contained in \(\{p=q=0\}\), Theorem 9.3 makes both Hamilton fields tangent to \(S\). Therefore
+\begin{equation*}
+\{p,q\}|_S=0,\quad
+        \{p,\{p,q\}\}|_S=0,\quad
+        \{q,\{p,q\}\}|_S=0,
+\tag{J13}
+\end{equation*}
+and all further nested brackets of \(p,q\) vanish there. Indeed, whenever real smooth \(a,b\) vanish on \(S\), tangency of \(H_a\) gives \(\{a,b\}|_S=0\); induction proves the assertion for every bracket expression. Vanishing at one point of only the first bracket is weaker.
+\end{corollary}
+\begin{proof}
+and all further nested brackets of \(p,q\) vanish there. Indeed, whenever real smooth \(a,b\) vanish on \(S\), tangency of \(H_a\) gives \(\{a,b\}|_S=0\); induction proves the assertion for every bracket expression. Vanishing at one point of only the first bracket is weaker.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1355-1362}
+\unituses{\ref{ma:hamilton-fields-local-symplectic-flows-tangency-and-poisson-brackets-an01}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. For cotangent geometry, base coordinates precede covectors. The canonical form is alpha=sum xi\_j dx\_j and omega=d alpha=sum dxi\_j wedge dx\_j. Hamilton fields satisfy omega(v,H\_p)=dp(v), hence H\_p=(p\_xi,-p\_x), and \{p,q\}=H\_p q. Hamiltonians are real smooth and need not be homogeneous. \end{standing}
+\begin{exercise}[A first bracket vanishing at one point does not ensure compatibility]\label{ma:a-first-bracket-vanishing-at-one-point-does-not-ensure-compatibility-an01}
+On \(T^*\mathbb R^2\), set \(p=\xi_1\), \(q=\xi_2-x_1^2\). Check \(p=q=\{p,q\}=0\) at the zero covector over the origin and independence of \(dp,dq\). Decide whether a smooth potential solving both equations can have a gradient graph through that point.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 27.} The differentials are \(dp=d\xi_1\) and \(dq=d\xi_2-2x_1dx_1\), so they are independent everywhere. Direct calculation gives
+\begin{equation*}
+\{p,q\}=-2x_1,\qquad
+                  \{p,\{p,q\}\}=-2.
+\tag{J23}
+\end{equation*}
+The first bracket vanishes at the specified point, but the second cannot vanish on any gradient graph. Necessity (J13) therefore excludes the proposed solution. Equivalently the equations would give \(\phi_{x_1}=0\), \(\phi_{x_2}=x_1^2\); equality of mixed derivatives would force \(2x_1=0\) on an open set, which is impossible. Here \(\{p,q\}\) does not vanish identically on the joint zero set, so Theorem 10.4 does not apply.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1525-1525}
+\unituses{\ref{ma:every-iterated-poisson-bracket-vanishes-on-a-common-lagrangian-solution-an01}, \ref{ma:hamilton-fields-local-symplectic-flows-tangency-and-poisson-brackets-an01}, \ref{ma:continuous-partials-and-higher-derivatives}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. For cotangent geometry, base coordinates precede covectors. The canonical form is alpha=sum xi\_j dx\_j and omega=d alpha=sum dxi\_j wedge dx\_j. Hamilton fields satisfy omega(v,H\_p)=dp(v), hence H\_p=(p\_xi,-p\_x), and \{p,q\}=H\_p q. Hamiltonians are real smooth and need not be homogeneous. \end{standing}
+\begin{exercise}[Noncommuting compatible flows can have the same Lagrangian image]\label{ma:noncommuting-compatible-flows-can-have-the-same-lagrangian-image-an01}
+On \(T^*\mathbb R^3\), let \(p=\xi_1\), \(q=e^{x_1}\xi_2\), and
+\begin{equation*}
+Z=\{(0,0,z;0,0,z):z\in\mathbb R\}.
+\tag{J19}
+\end{equation*}
+Check every hypothesis of Theorem 10.4. Compute both orders of the flows from \(Z\), and find a potential for their common image. Explain why equality of their images does not mean that the flows commute.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 28.} The common zero set is \(C=\{\xi_1=\xi_2=0\}\). On it \(dp=d\xi_1\) and \(dq=e^{x_1}d\xi_2\) are independent. Moreover
+\begin{equation*}
+\{p,q\}=q,\qquad H_p=\partial_{x_1},\qquad
+    H_q=e^{x_1}\partial_{x_2}-e^{x_1}\xi_2\partial_{\xi_1}.
+\tag{J24}
+\end{equation*}
+Thus the bracket vanishes on \(C\), although the Hamilton fields have the nonzero commutator \(H_q\) there. The curve \(Z\) is embedded. Its tangent is generated by \(\partial_{x_3}+\partial_{\xi_3}\), which meets the span of \(\partial_{x_1},\partial_{x_2}\) trivially; every two-form vanishes on a one-dimensional tangent space.
+
+Starting from \(Z\), the two orders give
+\begin{equation*}
+\begin{aligned}
+  \Phi^q_s\Phi^p_t(0,0,z;0,0,z)
+                      &=(t,e^t s,z;0,0,z),\\
+  \Phi^p_t\Phi^q_s(0,0,z;0,0,z)
+                      &=(t,s,z;0,0,z).
+ \end{aligned}
+\tag{J25}
+\end{equation*}
+They differ whenever \(s\ne0\) and \(t\ne0\), but both parametrize the entire graph \(d\phi=(0,0,x_3)\) of \(\phi=x_3^2/2\). The first parametrization has base determinant \(e^t>0\). This exhibits both the construction and the reason it needs preservation of the characteristic distribution, rather than commutation of the two fields.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1527-1532}
+\unituses{\ref{ma:two-compatible-equations-admit-a-common-lagrangian-flowout-an01}, \ref{ma:hamilton-fields-local-symplectic-flows-tangency-and-poisson-brackets-an01}, \ref{ma:canonical-symplectic-form-and-its-finite-dimensional-annihilator-identities-an01}}\end{unitnotes}
+
+\section{Cotangent examples}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. For cotangent geometry, base coordinates precede covectors. The canonical form is alpha=sum xi\_j dx\_j and omega=d alpha=sum dxi\_j wedge dx\_j. Hamilton fields satisfy omega(v,H\_p)=dp(v), hence H\_p=(p\_xi,-p\_x), and \{p,q\}=H\_p q. Hamiltonians are real smooth and need not be homogeneous. \end{standing}
+\begin{exercise}[A nonlinear shear and its inverse-transpose cotangent lift]\label{ma:a-nonlinear-shear-and-its-inverse-transpose-cotangent-lift-an01}
+For \(h(x,z)=(x,z+x^2)\), compute the tangent map and cotangent lift at every point. At \((x,z)=(1,2)\), transport \(v=(3,-1)\) and \(\xi=(2,4)\), and verify their evaluation. Check the canonical one-form directly, including the terms involving \(dx\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution 17.} The inverse base map is \((y,w)\mapsto(y,w-y^2)\). The derivative of \(h\) and its inverse transpose are
+\begin{equation*}
+Dh(x,z)=\begin{pmatrix}1&0\\2x&1\end{pmatrix},\qquad
+ Dh(x,z)^{-T}=\begin{pmatrix}1&-2x\\0&1\end{pmatrix}.
+\tag{B20}
+\end{equation*}
+Thus \((v_x,v_z)\mapsto(v_x,2xv_x+v_z)\), and \((\xi,\zeta)\mapsto(\eta,\theta)=(\xi-2x\zeta,\zeta)\). At the stated point the new base is \((1,3)\), the vector is \((3,5)\), and the covector is \((-6,4)\). Both evaluations equal \(2\):
+\[
+                       2\cdot3+4(-1)=(-6)3+4\cdot5=2.
+\]
+Since \(dy=dx\) and \(dw=dz+2x\,dx\),
+\begin{equation*}
+\eta\,dy+\theta\,dw
+       =(\xi-2x\zeta)dx+\zeta(dz+2x\,dx)
+       =\xi\,dx+\zeta\,dz .
+\tag{B21}
+\end{equation*}
+The cancellation uses the inverse transpose, with its minus sign; a transpose in its place would not give this identity.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1481-1481}
+\unituses{\ref{ma:tangent-vectors-as-first-order-point-distribution-densities-an01}, \ref{ma:canonical-cotangent-evaluation-lifts-and-full-conormal-bundles-an01}, \ref{ma:finite-coordinate-matrix-comparison}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. For cotangent geometry, base coordinates precede covectors. The canonical form is alpha=sum xi\_j dx\_j and omega=d alpha=sum dxi\_j wedge dx\_j. Hamilton fields satisfy omega(v,H\_p)=dp(v), hence H\_p=(p\_xi,-p\_x), and \{p,q\}=H\_p q. Hamiltonians are real smooth and need not be homogeneous. \end{standing}
+\begin{exercise}[The entire conormal of a parabola]\label{ma:the-entire-conormal-of-a-parabola-an01}
+Compute the full conormal bundle of \(Y=\{(y,w):w=y^2\}\), including zero. Parametrize it and pull back \(\alpha=\eta\,dy+\theta\,dw\). Explain why selecting only \(\theta>0\) gives a proper subset of the punctured conormal bundle.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 18.} The tangent line is generated by \((1,2y)\), so a covector annihilates it exactly when \(\eta+2y\theta=0\). Therefore
+\begin{equation*}
+N^*Y=\{(y,y^2;-2y\lambda,\lambda):
+                                      y,\lambda\in\mathbb R\}.
+\tag{B22}
+\end{equation*}
+This parametrization is injective with smooth inverse given by \((y,\theta)\), so it gives the bundle coordinates, including the zero section \(\lambda=0\). Pullback of the canonical form is
+\[
+                    -2y\lambda\,dy+\lambda\,d(y^2)=0.
+\]
+At every base point the nonzero fiber has two components, \(\lambda>0\) and \(\lambda<0\). They are both required by the full linear annihilator. Negation interchanges them; positive scaling alone does not.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1483-1483}
+\unituses{\ref{ma:canonical-cotangent-evaluation-lifts-and-full-conormal-bundles-an01}}\end{unitnotes}
+
+\section{Cotangent geometry}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. For cotangent geometry, base coordinates precede covectors. The canonical form is alpha=sum xi\_j dx\_j and omega=d alpha=sum dxi\_j wedge dx\_j. Hamilton fields satisfy omega(v,H\_p)=dp(v), hence H\_p=(p\_xi,-p\_x), and \{p,q\}=H\_p q. Hamiltonians are real smooth and need not be homogeneous. \end{standing}
+\begin{theorem}[Canonical cotangent evaluation, lifts and full conormal bundles]\label{ma:canonical-cotangent-evaluation-lifts-and-full-conormal-bundles-an01}
+Let \(\pi:T^*X\to X\) be the projection. The formula
+\begin{equation*}
+\alpha_{(x,\xi)}(V)=\xi(d\pi_{(x,\xi)}V)
+\tag{B12}
+\end{equation*}
+defines a smooth one-form on \(T^*X\). It has the coordinate expression \(\alpha=\sum_a\xi_a\,dz_a\). Every \(C^1\) section \(s:X\to T^*X\) satisfies \(s^*\alpha=s\), where on the right \(s\) is regarded as a one-form. These identities characterize \(\alpha\); it suffices to require them for sections \(s=df\) with smooth \(f\).
+
+For a \(C^k\) map \(F:X\to Y\), \(k\ge1\), and a \(C^{k-1}\) one-form \(\beta\) on \(Y\), the pullback is
+\begin{equation*}
+(F^*\beta)_x(t)=\beta_{F(x)}(dF_x t).
+\tag{B13}
+\end{equation*}
+It is \(C^{k-1}\) and obeys \(F^*(df)=d(f\circ F)\) for \(f\in C^k(Y)\). A smooth diffeomorphism \(F\) has a cotangent lift
+\begin{equation*}
+\widehat F(x,\xi)=\bigl(F(x),(dF_x^{-1})^*\xi\bigr);
+                \qquad \widehat F^*\alpha_Y=\alpha_X .
+\tag{B14}
+\end{equation*}
+If \(Y\subset X\) is an embedded smooth submanifold of codimension \(c\), its conormal bundle
+\begin{equation*}
+N^*Y=\{(y,\xi):y\in Y,\ \xi|_{T_yY}=0\}
+\tag{B15}
+\end{equation*}
+is a smooth rank-\(c\) bundle over \(Y\), of total dimension \(n\), and the restriction of \(\alpha\) to it is zero. It is naturally the dual of the normal quotient bundle \(TX|_Y/TY\).
+\end{theorem}
+\begin{proof}
+Formula (B12) uses only the already constructed tangent map and the dual evaluation, so it is coordinate independent. In the local product coordinates \((z,\xi)\), \(d\pi(v,w)=v\); hence the displayed coordinate expression follows and is smooth. If \(\pi\circ s=\mathrm{id}\), differentiating gives \(d\pi\circ ds=\mathrm{id}\), and therefore
+\begin{equation*}
+(s^*\alpha)_x(t)=s(x)(t).
+\tag{B16}
+\end{equation*}
+In particular \((df)^*\alpha=df\) for \(f\in C^2\). If \(f\) is only \(C^1\), its differential is a continuous section; it still specifies the continuous one-form \(df\). Formula (B16) then has a natural continuous-section interpretation, namely evaluation of that section on \(t\). This interpretation agrees with ordinary pullback whenever the section is \(C^1\); no derivative of a merely continuous section is asserted.
+
+To prove the characterization, write any smooth one-form \(\gamma\) on \(T^*X\) in a chart as
+\(\gamma=\sum A_a(z,\xi)\,dz_a+\sum B_a(z,\xi)\,d\xi_a\).
+At a prescribed point \(z_0\), every covector \(\xi\) and every real symmetric matrix \(H\) occur as \(df(z_0)\) and \(D^2f(z_0)\): take the corresponding quadratic polynomial and a cutoff equal to one near \(z_0\). The identity \((df)^*\gamma=df\) at that point gives
+\begin{equation*}
+A+HB=\xi
+                  \quad\hbox{for every symmetric }H .
+\tag{B17}
+\end{equation*}
+Taking \(H=0\), then \(H=I\), gives \(A=\xi\), \(B=0\). Thus \(\gamma=\alpha\).
+
+\textbf{Proof of pullback and lift.} In coordinates (B13) is \(DF(x)^T\beta(F(x))\); the finite product and chain rules prove its regularity, and the scalar chain rule proves its assertion about \(df\). For a diffeomorphism, (B14) is the inverse-transpose law of the programme's \emph{Phase space and generating families}, equation (1.5). Here is its full pairing check. Since \(\pi_Y\widehat F=F\pi_X\), for any tangent vector \(V\) at \((x,\xi)\),
+\begin{equation*}
+\begin{aligned}
+ (\widehat F^*\alpha_Y)(V)
+ &=((dF_x^{-1})^*\xi)\bigl(dF_x(d\pi_XV)\bigr)\\
+ &=\xi(d\pi_XV)=\alpha_X(V).
+ \end{aligned}
+\tag{B18}
+\end{equation*}
+The inverse cotangent lift is the lift of \(F^{-1}\), by the same chain rule. Absolute volume determinants play no role in this covector law; the full signed linear map is retained.
+
+\textbf{Proof for a submanifold.} Choose adapted coordinates \((z_1,\ldots,z_n)\) in which \(Y=\{z_1=\cdots=z_c=0\}\). Its tangent vectors are exactly those with first \(c\) components zero. This follows directly by differentiating the coordinate inclusion and its inverse chart on \(Y\). Thus (B15) is described by
+\begin{equation*}
+z_1=\cdots=z_c=0,\qquad
+           \xi_{c+1}=\cdots=\xi_n=0 .
+\tag{B19}
+\end{equation*}
+The free variables \((z_{c+1},\ldots,z_n,\xi_1,\ldots,\xi_c)\) give smooth product charts of total dimension \(n\). Transition maps preserve the annihilator by (B11), and are fiber-linear isomorphisms, proving the bundle assertion. On its tangent space the differentials \(dz_1,\ldots,dz_c\) vanish, and the coefficients \(\xi_{c+1},\ldots,\xi_n\) vanish. Therefore every term of \(\alpha=\sum\xi_a dz_a\) restricts to zero.
+
+For the quotient bundle, an adapted tangent frame identifies \(TX|_Y/TY\) with the first \(c\) tangent components. Changes of adapted frame preserve \(TY\), hence induce invertible linear maps on this quotient; their cocycle follows from that of \(TX\). Lemma 7.1 constructs its smooth bundle. A functional on a vector space factors uniquely through the quotient by a subspace exactly when it annihilates that subspace: define its quotient value on a representative, with independence given by the annihilation. This elementary identification and (B19) give the smooth isomorphism \(N^*Y\cong(TX|_Y/TY)^*\). The full annihilator includes the zero covector and both signs of every nonzero covector. Puncturing it removes only zero, not one of those signs. If \(c=0\), it is the zero section over \(Y\), and all conclusions still hold. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:750-773}
+\unituses{\ref{ma:vector-bundles-from-transition-cocycles-and-their-distribution-sections-an01}, \ref{ma:tangent-vectors-as-first-order-point-distribution-densities-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:finite-rank-nullity-and-quotients}, \ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. For cotangent geometry, base coordinates precede covectors. The canonical form is alpha=sum xi\_j dx\_j and omega=d alpha=sum dxi\_j wedge dx\_j. Hamilton fields satisfy omega(v,H\_p)=dp(v), hence H\_p=(p\_xi,-p\_x), and \{p,q\}=H\_p q. Hamiltonians are real smooth and need not be homogeneous. \end{standing}
+\begin{lemma}[Canonical symplectic form and its finite-dimensional annihilator identities]\label{ma:canonical-symplectic-form-and-its-finite-dimensional-annihilator-identities-an01}
+Write \(\alpha\) for the canonical one-form of Theorem 7.3 and put
+\begin{equation*}
+\omega=d\alpha=\sum_{j=1}^n d\xi_j\wedge dx_j.
+\tag{H10}
+\end{equation*}
+For tangent vectors \(v=(a,b)\), \(w=(c,d)\), with base components first,
+\begin{equation*}
+\omega(v,w)=b\cdot c-a\cdot d.
+\tag{H11}
+\end{equation*}
+If this vanishes for every \(w\), taking \(d=0\) gives \(b=0\) and taking \(c=0\) gives \(a=0\). Thus \(\omega\) is nondegenerate, and \(d\omega=d^2\alpha=0\) by Lemma 8.1. A closed nondegenerate two-form is called symplectic.
+
+For a subspace \(W\) of a \(2n\)-dimensional symplectic vector space \(V\), define \(W^\omega=\{v:\omega(v,w)=0\text{ for all }w\in W\}\). Nondegeneracy identifies \(V\) with \(V^*\). Every functional on \(W\) extends to \(V\) by extending a basis of \(W\) to one of \(V\) and prescribing zero on the additional basis vectors. The map \(V\to W^*\) given by this pairing is therefore surjective, with kernel \(W^\omega\). Rank and nullity give
+\begin{equation*}
+\dim W^\omega=2n-\dim W,\qquad
+                       (W^\omega)^\omega=W.
+\tag{H12}
+\end{equation*}
+For the second equality, alternation gives the inclusion of \(W\), and the dimension formula makes it equality. In particular a subspace on which \(\omega\) vanishes has dimension at most \(n\), and such a subspace of dimension \(n\) equals its symplectic annihilator. A smooth submanifold is Lagrangian when each of its tangent spaces equals its symplectic annihilator.
+\end{lemma}
+\begin{proof}
+For tangent vectors \(v=(a,b)\), \(w=(c,d)\), with base components first,
+\begin{equation*}
+\omega(v,w)=b\cdot c-a\cdot d.
+\tag{H11}
+\end{equation*}
+If this vanishes for every \(w\), taking \(d=0\) gives \(b=0\) and taking \(c=0\) gives \(a=0\). Thus \(\omega\) is nondegenerate, and \(d\omega=d^2\alpha=0\) by Lemma 8.1. A closed nondegenerate two-form is called symplectic.
+
+For a subspace \(W\) of a \(2n\)-dimensional symplectic vector space \(V\), define \(W^\omega=\{v:\omega(v,w)=0\text{ for all }w\in W\}\). Nondegeneracy identifies \(V\) with \(V^*\). Every functional on \(W\) extends to \(V\) by extending a basis of \(W\) to one of \(V\) and prescribing zero on the additional basis vectors. The map \(V\to W^*\) given by this pairing is therefore surjective, with kernel \(W^\omega\). Rank and nullity give
+\begin{equation*}
+\dim W^\omega=2n-\dim W,\qquad
+                       (W^\omega)^\omega=W.
+\tag{H12}
+\end{equation*}
+For the second equality, alternation gives the inclusion of \(W\), and the dimension formula makes it equality. In particular a subspace on which \(\omega\) vanishes has dimension at most \(n\), and such a subspace of dimension \(n\) equals its symplectic annihilator. A smooth submanifold is Lagrangian when each of its tangent spaces equals its symplectic annihilator.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1108-1126}
+\unituses{\ref{ma:canonical-cotangent-evaluation-lifts-and-full-conormal-bundles-an01}, \ref{ma:alternating-forms-exterior-differentiation-and-arbitrary-smooth-pullback-an01}, \ref{ma:complex-field-and-finite-bases}, \ref{ma:finite-rank-nullity-and-quotients}}\end{unitnotes}
+
+\section{Embedded flowouts}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. Z is embedded in M and F is smooth on a neighborhood of Z times \{0\} in Z times R\textasciicircum{}r, with F(z,0)=z and DF injective there. A single positive constant width is not claimed; the width may depend continuously on z.\end{standing}
+\begin{lemma}[A variable-width embedded extension of an entire submanifold]\label{ma:a-variable-width-embedded-extension-of-an-entire-submanifold-an01}
+Let \(Z\) be an embedded submanifold of a Hausdorff second-countable smooth manifold \(M\). Suppose \(F\) is smooth on an open neighborhood of \(Z\times\{0\}\) in \(Z\times\mathbb R^k\), with \(F(z,0)=z\), and \(DF\) is injective there. There is a positive continuous function \(\epsilon:Z\to(0,1)\) such that
+\begin{equation*}
+F:\{(z,a):|a|<\epsilon(z)\}\longrightarrow M
+       \quad\hbox{is a smooth embedding}.
+\tag{J1}
+\end{equation*}
+It is enough to assume injectivity of \(DF\) at \((z,0)\) for every \(z\): nonvanishing minors give the required open neighborhood.
+\end{lemma}
+\begin{proof}
+First replace \(M\) by an open neighborhood \(O\) in which \(Z\) is closed. Such an \(O\) exists even if \(Z\) is not closed in \(M\). In an adapted chart around each point of \(Z\), its intersection with that chart is a closed coordinate plane. Therefore \(\overline Z\) has no additional points in that chart. The union of these charts satisfies \(\overline Z\cap O=Z\). Restrict the domain of \(F\) so its image is in \(O\).
+
+The exhaustion (M2) and cutoffs of Lemma 6.1, applied to \(O\), give compact \(K_j\subset\operatorname{int}K_{j+1}\) exhausting \(O\), and \(0\le\chi_j\le1\), equal to one near \(K_j\), supported in \(\operatorname{int}K_{j+1}\). The sum
+\begin{equation*}
+h=1+\sum_{j\ge1}(1-\chi_j)
+\tag{J2}
+\end{equation*}
+is locally finite and smooth. If \(x\notin K_{m+1}\), its first \(m\) summands equal one. Hence every sublevel of \(h\) lies in a compact \(K_j\); being closed in \(O\), it is compact. In particular \(L_j=Z\cap\{h\le j\}\) is compact.
+
+Restrict the domain further by \(|a|<1\) and
+\begin{equation*}
+|h(F(z,a))-h(z)|<1.
+\tag{J3}
+\end{equation*}
+For each integer \(j\ge1\), choose \(0<\delta_j<1\), decreasing with \(j\), so \(F\) is defined and immersive on \(L_j\times\{|a|\le\delta_j\}\), satisfies (J3) there, and is injective on this compact tube. Here is the last assertion in detail. A full-rank minor of \(DF\), followed by the inverse theorem, writes \(F\) locally as a graph over \(\dim Z+k\) target coordinates; thus it is locally an embedding. If no uniform injective tube existed over \(L_j\), there would be distinct pairs \((z_\nu,a_\nu),(w_\nu,b_\nu)\), with both parameter norms tending to zero, and equal images. Compactness supplies limits \(z,w\in L_j\). Continuity gives \(z=w\), because \(F(z,0)=z\). Both pairs then lie in one local embedding neighborhood of \((z,0)\), a contradiction. The domain, rank and (J3) requirements also admit a uniform radius by compactness. Shrinking preserves every requirement and makes the radii decreasing.
+
+Choose a positive continuous \(r:[1,\infty)\to(0,1)\) with
+\begin{equation*}
+r(s)\le\tfrac12\delta_{\lfloor s\rfloor+4}.
+\tag{J4}
+\end{equation*}
+For example interpolate linearly between the values \(r(j)=\delta_{j+5}/2\). Set \(\epsilon(z)=r(h(z))\) and let \(B=\{(z,a):|a|\le\epsilon(z)\}\). This closed tube is contained in the domain just chosen. If two points of \(B\) have equal image, (J3) gives \(|h(z)-h(w)|<2\). Put \(j=\lfloor\max(h(z),h(w))\rfloor+1\). Both base points belong to \(L_j\); for either base value \(s\), \(\lfloor s\rfloor+4\ge j\). Thus both parameter norms are at most \(\delta_j/2\), and compact-tube injectivity gives equality of the pairs.
+
+The restriction \(F|_B\) is proper into \(O\). Indeed, for compact \(A\subset O\), (J3) bounds \(h(z)\) by \(1+\max_Ah\) on its inverse image, and \(|a|\le1\). That inverse image is closed in a product of the compact sublevel in \(Z\) and the closed unit parameter ball, hence compact. To see inverse continuity directly, let images in \(F(B)\) converge to \(F(z,a)\). A convergent sequence together with its limit is compact. Properness gives a convergent subsequence of the preimages, and every such limit equals \((z,a)\) by injectivity. The same argument applied to any subsequence proves convergence of all the preimages. Compact subsets of manifolds have this subsequence property by a finite chart cover and Euclidean compactness; coordinate neighborhoods are first countable, so the sequential criterion proves continuity. Thus \(F|_B\) is a homeomorphism onto its image. Restricting to the open tube in (J1) preserves this property, and the local graph description proves it is a smooth embedding. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1258-1264}
+\unituses{\ref{ma:maximal-atlases-local-function-classes-and-compact-manifold-partitions-an01}, \ref{ma:smooth-local-inverse-by-a-convergent-contraction-an01}, \ref{ma:euclidean-bounded-subsequence}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. For cotangent geometry, base coordinates precede covectors. The canonical form is alpha=sum xi\_j dx\_j and omega=d alpha=sum dxi\_j wedge dx\_j. Hamilton fields satisfy omega(v,H\_p)=dp(v), hence H\_p=(p\_xi,-p\_x), and \{p,q\}=H\_p q. Hamiltonians are real smooth and need not be homogeneous. Z has dimension n-1, is embedded and isotropic, lies in p=0, and H\_p(z) is not in T\_z Z at every z.\end{standing}
+\begin{theorem}[A Lagrangian Hamiltonian flowout of isotropic initial data]\label{ma:a-lagrangian-hamiltonian-flowout-of-isotropic-initial-data-an01}
+Let \(p\) be real and smooth on \(\Omega\subset T^*X\), where \(\dim X=n\ge1\). Let \(Z\subset\Omega\) be an embedded \((n-1)\)-dimensional submanifold such that
+\begin{equation*}
+p|_Z=0,\qquad \omega|_{TZ}=0,\qquad
+              H_p(z)\notin T_zZ\quad(z\in Z).
+\tag{J5}
+\end{equation*}
+There is an embedded Lagrangian submanifold \(S\subset\{p=0\}\) containing all of \(Z\), parametrized by \(\Phi_t(z)\) for \(|t|<\epsilon(z)\), with \(\epsilon>0\) continuous. The Hamilton field is tangent to \(S\). No uniform time, complete orbit, or global potential is asserted.
+\end{theorem}
+\begin{proof}
+Theorem 9.3 supplies \(F(z,t)=\Phi_t(z)\) on an open neighborhood of \(Z\times\{0\}\). Its differential at zero is
+\begin{equation*}
+DF_{(z,0)}(v,b)=v+bH_p(z).
+\tag{J6}
+\end{equation*}
+Condition (J5) makes it injective. Lemma 10.1 supplies an embedded open tube. Conservation gives \(p=0\) throughout its image. Its tangent vectors are generated by \(D\Phi_t(v)\), \(v\in T_zZ\), and \(H_p(\Phi_tz)\). Symplectic preservation makes the pairing of two first-kind vectors zero. Differentiating \(p(\Phi_tz)=p(z)=0\) in \(v\) gives
+\begin{equation*}
+\omega(D\Phi_t v,H_p(\Phi_tz))
+                       =dp(D\Phi_t v)=0.
+\tag{J7}
+\end{equation*}
+The last pairing, of the Hamilton field with itself, vanishes by antisymmetry. The image is therefore isotropic of dimension \(n\), hence Lagrangian by (H12). Varying \(t\) in its open interval proves tangency. The tube includes both positive and negative times at every initial point. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1291-1297}
+\unituses{\ref{ma:hamilton-fields-local-symplectic-flows-tangency-and-poisson-brackets-an01}, \ref{ma:a-variable-width-embedded-extension-of-an-entire-submanifold-an01}, \ref{ma:canonical-symplectic-form-and-its-finite-dimensional-annihilator-identities-an01}}\end{unitnotes}
+
+\section{Hamilton jacobi}
+\begin{standing}X is an open subset of R\textasciicircum{}n,n>=1, and F is relatively closed in X. Exterior normals are actual nonzero C2 supporting differentials; their set need not be closed. A locally Lipschitz vector field is considered only on its actual solution intervals in X. A Hamiltonian is real C-infinity on T*X minus0 unless complex functions are explicitly split into real and imaginary parts. H\_p=(p\_xi,-p\_x), and \{p,q\}=p\_xi dot q\_x-p\_x dot q\_xi. No homogeneity or global flow completeness is assumed. Every local flow domain is shrunk to keep covectors nonzero.\end{standing}
+\begin{lemma}[A smooth initial graph generates a local Hamilton–Jacobi solution by the action integral]\label{ma:hamilton-jacobi-initial-graph-action}
+If \(f\) is smooth near \(a\), \(df(a)\ne0\), there is a smooth solution on a product neighborhood of \((0,a)\) of
+
+\begin{equation*}
+\phi_t(t,x)+p(x,d_x\phi(t,x))=0,\qquad \phi(0,x)=f(x).
+\tag{13}
+\end{equation*}
+
+For the Hamilton trajectories \((X(t,y),\Xi(t,y))\) starting at \((y,df(y))\), it satisfies
+
+\begin{equation*}
+\begin{split}
+ d_x\phi(t,X(t,y))&=\Xi(t,y),\\
+ \phi(t,X(t,y))&=f(y)+\int_0^t
+ [\Xi(s,y)\cdot X_s(s,y)-p(X(s,y),\Xi(s,y))]\,ds .
+ \end{split}
+\tag{14}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The smooth flow supplies \(X,\Xi\). At zero \(D_yX=I\), so the inverse theorem applied to \((t,y)\mapsto(t,X(t,y))\) gives \(y=Y(t,x)\), smooth on a neighborhood containing a smaller product. Call the second line of (14) \(S(t,y)\), and set \(\phi(t,x)=S(t,Y(t,x))\). For an initial-data variation, Hamilton's equations give
+
+\begin{equation*}
+\begin{split}
+ \delta(\Xi\cdot X_s-p)
+ &=\delta\Xi\cdot(X_s-p_\xi)+\Xi\cdot\delta X_s-p_x\cdot\delta X\\
+ &=\frac{d}{ds}(\Xi\cdot\delta X).
+ \end{split}
+\tag{15}
+\end{equation*}
+
+Differentiate the finite integral in \(S\). Its lower endpoint cancels \(df(y)\cdot\delta y\), so \(d_yS=\Xi(t,y)\cdot D_yX(t,y)\). Inverting \(D_yX\) proves the first line of (14). Differentiating \(\phi(t,X(t,y))=S(t,y)\) in time now gives \(\phi_t=-p(X,\Xi)\). This proves (13), (14) and the initial condition, retaining the oriented integral for negative time. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/characteristic-motion-and-closed-set-barriers.md:133-149}
+\unituses{\ref{ma:all-nonlinear-parameter-derivatives-and-joint-time-smoothness-an01}, \ref{ma:finite-dimensional-c1-inverse-original-norms}, \ref{ma:higher-inverse-and-implicit-derivative-formulas}, \ref{ma:hamiltonian-conventions-conservation-and-local-inverse-flow}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:uniform-differentiation-exponential-series}}\end{unitnotes}
+\begin{standing}X is an open subset of R\textasciicircum{}n,n>=1, and F is relatively closed in X. Exterior normals are actual nonzero C2 supporting differentials; their set need not be closed. A locally Lipschitz vector field is considered only on its actual solution intervals in X. A Hamiltonian is real C-infinity on T*X minus0 unless complex functions are explicitly split into real and imaginary parts. H\_p=(p\_xi,-p\_x), and \{p,q\}=p\_xi dot q\_x-p\_x dot q\_xi. No homogeneity or global flow completeness is assumed. Every local flow domain is shrunk to keep covectors nonzero.\end{standing}
+\begin{lemma}[Equal initial value and differential give equal solution value and gradient along the common Hamilton orbit]\label{ma:initial-jet-determines-hamilton-jacobi-orbit-data}
+Initial functions with the same value and differential at \(a\) therefore produce solutions with the same value and spatial differential along the common Hamilton orbit from \((a,df(a))\). This follows from (14) and orbit uniqueness, independently of whether the orbit's base lies in \(F\).
+\end{lemma}
+\begin{proof}
+Initial functions with the same value and differential at \(a\) therefore produce solutions with the same value and spatial differential along the common Hamilton orbit from \((a,df(a))\). This follows from (14) and orbit uniqueness, independently of whether the orbit's base lies in \(F\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/characteristic-motion-and-closed-set-barriers.md:164-164}
+\unituses{\ref{ma:hamilton-jacobi-initial-graph-action}, \ref{ma:local-ordinary-differential-equations-with-uniform-parameter-dependence-an01}}\end{unitnotes}
+
+\section{Hamilton jacobi cauchy data}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. For cotangent geometry, base coordinates precede covectors. The canonical form is alpha=sum xi\_j dx\_j and omega=d alpha=sum dxi\_j wedge dx\_j. Hamilton fields satisfy omega(v,H\_p)=dp(v), hence H\_p=(p\_xi,-p\_x), and \{p,q\}=H\_p q. Hamiltonians are real smooth and need not be homogeneous. The assertion is a germ near the stated initial point with p=0 and partial p/partial xi\_n nonzero, real smooth boundary data psi(x prime), and the fixed initial differential. It does not assert a global solution past loss of invertibility of the base projection.\end{standing}
+\begin{theorem}[A unique smooth noncharacteristic Hamilton-Jacobi germ]\label{ma:a-unique-smooth-noncharacteristic-hamilton-jacobi-germ-an01}
+In coordinates \(x=(x',x_n)\in\mathbb R^n\), let \(p\) be real and smooth near \((0,\eta)\), and let \(\psi\) be real and smooth near \(0\in\mathbb R^{n-1}\). Suppose
+\begin{equation*}
+p(0,\eta)=0,\qquad p_{\xi_n}(0,\eta)\ne0,\qquad
+                         d\psi(0)=\eta'.
+\tag{J8}
+\end{equation*}
+There is a unique germ at \(0\) of a real smooth function \(\phi\) satisfying
+\begin{equation*}
+p(x,d\phi(x))=0,\qquad \phi(x',0)=\psi(x'),\qquad
+                              d\phi(0)=\eta.
+\tag{J9}
+\end{equation*}
+The covector \(\eta\) may be zero. Uniqueness of germs means that any two such solutions agree on a neighborhood of \(0\).
+\end{theorem}
+\begin{proof}
+Apply the parameter implicit theorem, Lemma 0.2, to
+\begin{equation*}
+p(x',0,d\psi(x'),\zeta)=0 .
+\tag{J10}
+\end{equation*}
+It gives a unique smooth root \(\zeta=g(x')\) near \(\eta_n\), with \(g(0)=\eta_n\). The initial submanifold
+\begin{equation*}
+z(y)=(y,0,d\psi(y),g(y))
+\tag{J11}
+\end{equation*}
+is embedded, because its first \(n-1\) coordinates are \(y\). Pullback of \(\alpha\) is \(d\psi\); hence pullback of \(\omega\) is \(d^2\psi=0\). Its \(x_n\) tangent component is zero, whereas that of \(H_p\) is \(p_{\xi_n}\ne0\) after shrinking. Theorem 10.2 constructs its Lagrangian flowout.
+
+More explicitly, the derivative of
+\begin{equation*}
+(y,t)\longmapsto \pi\Phi_t(z(y))
+\tag{J12}
+\end{equation*}
+at \((0,0)\) has first \(n-1\) columns \((e_j,0)\) and last column \(p_\xi(0,\eta)\). Its determinant is \(p_{\xi_n}(0,\eta)\), so Lemma 0.2 makes (J12) a diffeomorphism on small neighborhoods. The corresponding flowout branch is a graph \(\xi=\beta(x)\). It is Lagrangian, and Theorem 9.2 and the radial primitive formula give a real smooth \(f\) with \(df=\beta\) on a smaller ball. On a connected boundary ball, \(d_{x'}f(x',0)=d\psi(x')\). Integration along boundary segments gives \(f(x',0)-\psi(x')=C\). Subtracting \(C\) proves all of (J9).
+
+\textbf{Proof of uniqueness.} If \(\widetilde\phi\) is another solution germ, its boundary tangential gradient is \(d\psi\), and its normal gradient is near \(\eta_n\). Uniqueness of the root in (J10) puts the same initial manifold (J11) in its gradient graph. That graph is Lagrangian and \(p\) vanishes on it. Theorem 9.3 therefore keeps the small Hamilton trajectories from (J11) in the graph. For initial data near \(z(0)\), a common time interval exists by smooth local flow in that graph and ambient uniqueness. Their base projections fill a neighborhood by (J12). Hence \(d\widetilde\phi=df\) there. The difference from \(\phi\) is constant on a smaller ball by the segment fundamental theorem, and its boundary value is zero. This proves uniqueness.
+
+When \(n=1\), \(y\) is a zero-dimensional parameter, \(\psi\) prescribes one value, and the same proof uses a single initial point and the nonzero derivative \(p_\xi\). Neither this case nor the proof above excludes \(\eta=0\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1314-1326}
+\unitcredit{William Rowan Hamilton, \emph{Second Essay on a General Method in Dynamics} (1835)}
+\unituses{\ref{ma:smooth-local-inverse-by-a-convergent-contraction-an01}, \ref{ma:constraint-coordinates-with-smooth-parameters-an01}, \ref{ma:lagrangian-graphs-local-potentials-and-exact-global-periods-an01}, \ref{ma:hamilton-fields-local-symplectic-flows-tangency-and-poisson-brackets-an01}, \ref{ma:a-lagrangian-hamiltonian-flowout-of-isotropic-initial-data-an01}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. For cotangent geometry, base coordinates precede covectors. The canonical form is alpha=sum xi\_j dx\_j and omega=d alpha=sum dxi\_j wedge dx\_j. Hamilton fields satisfy omega(v,H\_p)=dp(v), hence H\_p=(p\_xi,-p\_x), and \{p,q\}=H\_p q. Hamiltonians are real smooth and need not be homogeneous. \end{standing}
+\begin{exercise}[A smooth characteristic surface outlives its caustic projection]\label{ma:a-smooth-characteristic-surface-outlives-its-caustic-projection-an01}
+Use coordinates \((t,x;\tau,\xi)\), \(p=\tau+\xi^2/2\), and initial data \(\phi(0,x)=-x^2/2\). Compute the characteristic flowout and the local potential. Check the zero-covector initial datum at the origin. Determine what happens at \(t=1\) to the phase-space surface and its base projection.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 26.} Write the Hamilton-flow parameter as \(s\) and the initial base coordinate as \(y\). The initial covector is \((\tau,\xi)=(-y^2/2,-y)\), so the zero-energy flow is
+\begin{equation*}
+(t,x;\tau,\xi)=(s,(1-s)y;-y^2/2,-y).
+\tag{J20}
+\end{equation*}
+Indeed \(H_p=\partial_t+\xi\partial_x\), and both frequency coordinates are constant. At \(y=0\) the entire initial covector is zero, but \(p_\tau=1\); Theorem 10.3 applies with the normal variable \(t\). For \(t<1\), inversion gives \(y=x/(1-t)\), and
+\begin{equation*}
+\phi(t,x)=-\frac{x^2}{2(1-t)},\qquad
+          \phi_x=-\frac{x}{1-t},\qquad
+          \phi_t=-\frac{x^2}{2(1-t)^2}.
+\tag{J21}
+\end{equation*}
+Thus \(\phi_t+\phi_x^2/2=0\), with the prescribed initial value and zero differential at \((0,0)\). Formula (J20) is a smooth embedding for all \((s,y)\in\mathbb R^2\): its coordinates \(t=s,\xi=-y\) give a smooth inverse. Pullback of \(\alpha=\tau\,dt+\xi\,dx\) is
+\begin{equation*}
+\tfrac12 y^2\,ds-(1-s)y\,dy
+                         =d\bigl(-(1-s)y^2/2\bigr),
+\tag{J22}
+\end{equation*}
+so the whole phase-space surface is Lagrangian. The determinant of its base projection is \(1-s\), which vanishes at \(s=1\). There the entire initial line projects to \(x=0\), while its covectors remain distinct. No smooth continuation of the potential (J21) through \((1,0)\) can agree with it for nearby \(t<1\): \(\phi_{xx}(t,0)=-1/(1-t)\) is unbounded. This is failure of the base graph, not failure of the smooth characteristic surface. A formula for \(t>1\) gives a different side of the same projection and does not remove that obstruction.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1523-1523}
+\unituses{\ref{ma:a-unique-smooth-noncharacteristic-hamilton-jacobi-germ-an01}, \ref{ma:hamilton-fields-local-symplectic-flows-tangency-and-poisson-brackets-an01}, \ref{ma:lagrangian-graphs-local-potentials-and-exact-global-periods-an01}}\end{unitnotes}
+
+\section{Hamiltonian flow}
+\begin{standing}X is an open subset of R\textasciicircum{}n,n>=1, and F is relatively closed in X. Exterior normals are actual nonzero C2 supporting differentials; their set need not be closed. A locally Lipschitz vector field is considered only on its actual solution intervals in X. A Hamiltonian is real C-infinity on T*X minus0 unless complex functions are explicitly split into real and imaginary parts. H\_p=(p\_xi,-p\_x), and \{p,q\}=p\_xi dot q\_x-p\_x dot q\_xi. No homogeneity or global flow completeness is assumed. Every local flow domain is shrunk to keep covectors nonzero.\end{standing}
+\begin{lemma}[Hamiltonian flow conserves its Hamiltonian and has local inverse time flow]\label{ma:hamiltonian-conventions-conservation-and-local-inverse-flow}
+Let \(p\in C^\infty(T^*X\setminus0;\mathbb R)\), with conventions
+
+\begin{equation*}
+H_p=(p_\xi,-p_x),\qquad
+ \{p,q\}=p_\xi\cdot q_x-p_x\cdot q_\xi.
+\tag{12}
+\end{equation*}
+
+The smooth parameter-flow reading constructs the local flow of \(H_p\) with all initial-data derivatives. Along it, \(dp(x(t),\xi(t))/dt=p_x\cdot p_\xi-p_\xi\cdot p_x=0\). Its local flow law follows from uniqueness: first flowing for \(s\), then for \(t\), solves the same autonomous equation and datum as flowing for \(s+t\). In particular time \(-t\) is the local inverse of time \(t\). We shrink all domains below so covectors remain nonzero.
+\end{lemma}
+\begin{proof}
+The smooth parameter-flow reading constructs the local flow of \(H_p\) with all initial-data derivatives. Along it, \(dp(x(t),\xi(t))/dt=p_x\cdot p_\xi-p_\xi\cdot p_x=0\). Its local flow law follows from uniqueness: first flowing for \(s\), then for \(t\), solves the same autonomous equation and datum as flowing for \(s+t\). In particular time \(-t\) is the local inverse of time \(t\). We shrink all domains below so covectors remain nonzero.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/characteristic-motion-and-closed-set-barriers.md:123-131}
+\unituses{\ref{ma:local-ordinary-differential-equations-with-uniform-parameter-dependence-an01}, \ref{ma:all-nonlinear-parameter-derivatives-and-joint-time-smoothness-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
+\section{Lagrangian graphs}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. For cotangent geometry, base coordinates precede covectors. The canonical form is alpha=sum xi\_j dx\_j and omega=d alpha=sum dxi\_j wedge dx\_j. Hamilton fields satisfy omega(v,H\_p)=dp(v), hence H\_p=(p\_xi,-p\_x), and \{p,q\}=H\_p q. Hamiltonians are real smooth and need not be homogeneous. \end{standing}
+\begin{theorem}[Lagrangian graphs, local potentials and exact global periods]\label{ma:lagrangian-graphs-local-potentials-and-exact-global-periods-an01}
+The graph of a smooth real one-form \(\beta\) on \(X\) is Lagrangian in \(T^*X\) if and only if \(d\beta=0\). In that case \(\beta=df\) for a real smooth \(f\) near each point. On each connected component, a global real smooth \(f\) with \(df=\beta\) exists if and only if
+\begin{equation*}
+\int_\gamma\beta=0
+\tag{H13}
+\end{equation*}
+for every closed piecewise smooth curve \(\gamma\) in that component.
+
+Consequently, if \(p\) is any real smooth function on an open subset of \(T^*X\), a Lagrangian submanifold \(S\subset\{p=0\}\) whose projection is a diffeomorphism onto an open base set gives local solutions of
+\begin{equation*}
+p(x,df(x))=0.
+\tag{H14}
+\end{equation*}
+A single global potential for that graph is equivalent to (H13). A local diffeomorphism of its projection gives the same conclusion on each of its local graph branches.
+\end{theorem}
+\begin{proof}
+The section \(s_\beta:x\mapsto(x,\beta_x)\) parametrizes the graph, with inverse the restricted projection. It is an embedding of dimension \(n\), because its first component is \(x\). Theorem 7.3 and Lemma 8.1 give
+\begin{equation*}
+s_\beta^*\alpha=\beta,\qquad
+                     s_\beta^*\omega=d\beta.
+\tag{H15}
+\end{equation*}
+Thus its tangent spaces are isotropic exactly when \(d\beta=0\), and (H12) turns isotropy in dimension \(n\) into the Lagrangian condition. Theorem 8.2 supplies the local primitives.
+
+If \(\beta=df\), the chain rule on each smooth segment and the fundamental theorem of calculus show that its integral along a curve is the difference of endpoint values. This proves necessity of (H13). Conversely fix a point \(x_0\) in a connected component. Any point in the component can be reached by a finite piecewise smooth curve: the set of points reachable from \(x_0\) is open, because coordinate balls can be joined by straight coordinate segments; its complement is also open by the same argument. Connectedness makes the reachable set the whole component.
+
+Define \(f(x)\) to be the integral of \(\beta\) along any such curve from \(x_0\) to \(x\). Concatenating one path with the reverse of another and using (H13) proves independence. In a coordinate ball with a local primitive \(g\), join a fixed point of the ball to \(x\) by coordinate segments. The endpoint formula gives \(f(x)=g(x)+C\) there, for one constant \(C\). Hence \(f\) is smooth and \(df=\beta\). Finally a submanifold whose projection is a diffeomorphism is the graph of its inverse section; \(p=0\) on that graph becomes (H14) for each local potential. The same reasoning applies on every branch where the projection is a local diffeomorphism. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1128-1140}
+\unituses{\ref{ma:canonical-cotangent-evaluation-lifts-and-full-conormal-bundles-an01}, \ref{ma:alternating-forms-exterior-differentiation-and-arbitrary-smooth-pullback-an01}, \ref{ma:radial-homotopy-and-local-exactness-of-closed-forms-an01}, \ref{ma:canonical-symplectic-form-and-its-finite-dimensional-annihilator-identities-an01}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. For cotangent geometry, base coordinates precede covectors. The canonical form is alpha=sum xi\_j dx\_j and omega=d alpha=sum dxi\_j wedge dx\_j. Hamilton fields satisfy omega(v,H\_p)=dp(v), hence H\_p=(p\_xi,-p\_x), and \{p,q\}=H\_p q. Hamiltonians are real smooth and need not be homogeneous. \end{standing}
+\begin{exercise}[A characteristic Lagrangian graph with no global potential]\label{ma:a-characteristic-lagrangian-graph-with-no-global-potential-an01}
+On \(X=\mathbb R^2\setminus\{0\}\), let \(\beta=(-y\,dx+x\,dy)/(x^2+y^2)\) and
+\begin{equation*}
+p(x,y;\xi,\eta)=\xi+\frac{y}{x^2+y^2}.
+\tag{H27}
+\end{equation*}
+Show that \(S=\operatorname{graph}\beta\) is Lagrangian, \(p|_S=0\), and its projection onto \(X\) is a diffeomorphism. Compute \(H_p|_S\) and verify tangency directly. Does this graph come from one global potential? In addition, for \(p(x,\xi)=\xi\) on \(T^*\mathbb R\), show why the Lagrangian set \(\{(x,0):0<x<1\}\) has only local invariance under the ambient flow.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 24.} Solution 21 proves \(d\beta=0\) and its circle period \(2\pi\). Theorem 9.2 makes its graph Lagrangian. Its inverse projection is the smooth section
+\begin{equation*}
+(x,y)\longmapsto
+ \left(x,y;-\frac{y}{r^2},\frac{x}{r^2}\right),\qquad
+ r^2=x^2+y^2,
+\tag{H31}
+\end{equation*}
+and substitution in (H27) gives zero. Formula (H17) gives
+\begin{equation*}
+H_p=\left(1,0;\frac{2xy}{r^4},
+                              \frac{y^2-x^2}{r^4}\right).
+\tag{H32}
+\end{equation*}
+This is exactly the derivative with respect to \(x\) of (H31), so it is tangent to the graph and never zero. Nevertheless the nonzero circle period rules out a global potential for this particular graph. There are local potentials by Theorem 8.2. Thus even a globally projecting characteristic Lagrangian graph with nonvanishing Hamilton field does not remove the period condition.
+
+For \(p(x,\xi)=\xi\), \(H_p=\partial_x\) and \(\Phi_s(x,\xi)=(x+s,\xi)\) for every real \(s\). The indicated open portion of the zero section is Lagrangian and \(p=0\) there. Starting at \((x,0)\), its restricted trajectory stays in that submanifold only while \(-x<s<1-x\). The ambient trajectory continues past either missing endpoint. This is consistent with the local invariance in Theorem 9.3 and disproves unconditional invariance for the entire ambient existence interval of a nonclosed submanifold.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1508-1513}
+\unituses{\ref{ma:an-angular-closed-one-form-with-a-nonzero-period-an01}, \ref{ma:radial-homotopy-and-local-exactness-of-closed-forms-an01}, \ref{ma:lagrangian-graphs-local-potentials-and-exact-global-periods-an01}, \ref{ma:hamilton-fields-local-symplectic-flows-tangency-and-poisson-brackets-an01}}\end{unitnotes}
+
+\section{Normal isotropic geometry}
+\begin{standing}X is an open subset of R\textasciicircum{}n,n>=1, and F is relatively closed in X. Exterior normals are actual nonzero C2 supporting differentials; their set need not be closed. A locally Lipschitz vector field is considered only on its actual solution intervals in X. A Hamiltonian is real C-infinity on T*X minus0 unless complex functions are explicitly split into real and imaginary parts. H\_p=(p\_xi,-p\_x), and \{p,q\}=p\_xi dot q\_x-p\_x dot q\_xi. No homogeneity or global flow completeness is assumed. Every local flow domain is shrunk to keep covectors nonzero.\end{standing}
+\begin{lemma}[Every smooth submanifold of the exterior normal set has zero canonical one-form and is isotropic]\label{ma:normal-submanifolds-have-zero-canonical-form}
+Every smooth submanifold \(\Sigma\subset N_e(F)\) has zero restricted canonical one-form \(\theta=\xi\cdot dx\). At \(z=(x,\xi)\), choose its supporting witness \(f\). A curve \((x(s),\xi(s))\) in \(\Sigma\) has base in \(F\), so \(f(x(s))\) has a maximum at zero and \(\xi\cdot x'(0)=0\). Coordinate curves represent every tangent vector. In a parametrization of \(\Sigma\), therefore, \(\sum_l\xi_l\partial_i x_l=0\). Differentiate in \(s_j\), interchange \(i,j\), and subtract; the equal mixed derivatives cancel:
+
+\begin{equation*}
+\sum_l(\partial_j\xi_l\,\partial_i x_l
+                -\partial_i\xi_l\,\partial_j x_l)=0.
+\tag{22}
+\end{equation*}
+
+Hence \(\omega=\sum_l d\xi_l\wedge dx_l\) vanishes on tangent pairs. For any subspace \(V\subset\mathbb R^{2n}\), its symplectic orthogonal has dimension \(2n-\dim V\): the map \(u\mapsto\omega(u,\cdot)|_V\) is onto \(V^*\), by extending a functional from a basis of \(V\) and using the invertible matrix of \(\omega\). Its kernel is \(V^\omega\). Since (22) gives \(V\subset V^\omega\), \(\dim V\leq n\). Apply this to the patch just constructed.
+\end{lemma}
+\begin{proof}
+Every smooth submanifold \(\Sigma\subset N_e(F)\) has zero restricted canonical one-form \(\theta=\xi\cdot dx\). At \(z=(x,\xi)\), choose its supporting witness \(f\). A curve \((x(s),\xi(s))\) in \(\Sigma\) has base in \(F\), so \(f(x(s))\) has a maximum at zero and \(\xi\cdot x'(0)=0\). Coordinate curves represent every tangent vector. In a parametrization of \(\Sigma\), therefore, \(\sum_l\xi_l\partial_i x_l=0\). Differentiate in \(s_j\), interchange \(i,j\), and subtract; the equal mixed derivatives cancel:
+
+\begin{equation*}
+\sum_l(\partial_j\xi_l\,\partial_i x_l
+                -\partial_i\xi_l\,\partial_j x_l)=0.
+\tag{22}
+\end{equation*}
+
+Hence \(\omega=\sum_l d\xi_l\wedge dx_l\) vanishes on tangent pairs. For any subspace \(V\subset\mathbb R^{2n}\), its symplectic orthogonal has dimension \(2n-\dim V\): the map \(u\mapsto\omega(u,\cdot)|_V\) is onto \(V^*\), by extending a functional from a basis of \(V\) and using the invertible matrix of \(\omega\). Its kernel is \(V^\omega\). Since (22) gives \(V\subset V^\omega\), \(\dim V\leq n\). Apply this to the patch just constructed.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/characteristic-motion-and-closed-set-barriers.md:239-247}
+\unituses{\ref{ma:exterior-and-closed-signed-normal-sets}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}}\end{unitnotes}
+\begin{standing}V is a linear subspace of a real2n-dimensional vector space equipped with a nondegenerate alternating bilinear form omega; omega vanishes on V times V.\end{standing}
+\begin{lemma}[An isotropic subspace in a nondegenerate symplectic2n-space has dimension at most n]\label{ma:finite-dimensional-isotropic-dimension-bound}
+Hence \(\omega=\sum_l d\xi_l\wedge dx_l\) vanishes on tangent pairs. For any subspace \(V\subset\mathbb R^{2n}\), its symplectic orthogonal has dimension \(2n-\dim V\): the map \(u\mapsto\omega(u,\cdot)|_V\) is onto \(V^*\), by extending a functional from a basis of \(V\) and using the invertible matrix of \(\omega\). Its kernel is \(V^\omega\). Since (22) gives \(V\subset V^\omega\), \(\dim V\leq n\). Apply this to the patch just constructed.
+\end{lemma}
+\begin{proof}
+Hence \(\omega=\sum_l d\xi_l\wedge dx_l\) vanishes on tangent pairs. For any subspace \(V\subset\mathbb R^{2n}\), its symplectic orthogonal has dimension \(2n-\dim V\): the map \(u\mapsto\omega(u,\cdot)|_V\) is onto \(V^*\), by extending a functional from a basis of \(V\) and using the invertible matrix of \(\omega\). Its kernel is \(V^\omega\). Since (22) gives \(V\subset V^\omega\), \(\dim V\leq n\). Apply this to the patch just constructed.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/characteristic-motion-and-closed-set-barriers.md:247-247}
+\unituses{\ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-rank-nullity-and-quotients}}\end{unitnotes}
+
+\section{Phase stabilization}
+\begin{standing}Base U is open in R\textasciicircum{}n, n>=1, and theta is in R\textasciicircum{}N minus0, N>=1. The real smooth phase is degree one in theta and has nonzero full differential. The amplitude vanishes for |theta|<=1, and its base/unit-direction support has fixed compact closure strictly inside the phase cone; all families retain this margin. General oscillatory construction and wavefront bounds use0<rho<=1,0<=delta<1, with no delta<rho restriction. From the order conventions onward the symbols are ordinary S(1,0), not assumed classical. Fourier transform has exponential exp(-ix.xi) and inverse factor(2pi)\textasciicircum{}(-n); pairings are bilinear. For a clean phase the critical set is smooth, has tangent ker d(phi\_theta), rank N-e, and dimension n+e. The normalized prefactor is(2pi)\textasciicircum{}(-(n+2N-2e)/4), with amplitude order m+(n-2N-2e)/4. A frequency-graph assertion is local on a sufficiently small cone, with compact tangential/fiber support and H homogeneous of degree one. All low-frequency changes are treated as smooth terms. The local representation order is not by itself an intrinsic-class theorem or a Sobolev endpoint.\end{standing}
+\begin{exercise}[The degree-one quadratic stabilization preserves the critical covector]\label{ma:homogeneous-quadratic-block-critical-geometry}
+Explain why adding \(\eta^TA\eta/2\) directly to a degree-one phase is incompatible with its joint homogeneity, and verify (5.2).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Joint dilation multiplies the unscaled quadratic term by \(t^2\), while multiplying the original phase by \(t\). In (5.2), the numerator has degree two and \(r\) has degree one; their quotient has degree one. Its \(\eta\) gradient is \(A\eta/r\), which vanishes only at \(\eta=0\). There its other derivatives vanish, so the original critical equations and covector are preserved.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-04/reconstructions/20261005-restored-oscillatory/oscillatory-distributions-and-order.md:573-573}
+\unituses{\ref{ma:homogeneous-coefficient-derivative-bounds}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/oscillatory-distributions-and-order.md:573-573}\end{unitnotes}
+\begin{standing}Base U is open in R\textasciicircum{}n, n>=1, and theta is in R\textasciicircum{}N minus0, N>=1. The real smooth phase is degree one in theta and has nonzero full differential. The amplitude vanishes for |theta|<=1, and its base/unit-direction support has fixed compact closure strictly inside the phase cone; all families retain this margin. General oscillatory construction and wavefront bounds use0<rho<=1,0<=delta<1, with no delta<rho restriction. From the order conventions onward the symbols are ordinary S(1,0), not assumed classical. Fourier transform has exponential exp(-ix.xi) and inverse factor(2pi)\textasciicircum{}(-n); pairings are bilinear. For a clean phase the critical set is smooth, has tangent ker d(phi\_theta), rank N-e, and dimension n+e. The normalized prefactor is(2pi)\textasciicircum{}(-(n+2N-2e)/4), with amplitude order m+(n-2N-2e)/4. A frequency-graph assertion is local on a sufficiently small cone, with compact tangential/fiber support and H homogeneous of degree one. All low-frequency changes are treated as smooth terms. The local representation order is not by itself an intrinsic-class theorem or a Sobolev endpoint.\end{standing}
+\begin{proposition}[An explicit amplitude preserves a normalized oscillatory integral under stabilization]\label{ma:normalized-amplitude-for-homogeneous-stabilization}
+Suppose \(\phi\) is nondegenerate and \(a\) has the order in (3.1). There is an ordinary symbol \(\widetilde a\) of order
+
+\[
+m+\frac{n-2(N+k)}4
+\]
+
+supported where \(|\eta|\leq C r(\theta)\), such that the normalized integrals for \((\phi,a)\) and \((\widetilde\phi,\widetilde a)\) differ by a smooth function locally. Its leading restriction is
+
+\begin{equation*}
+\widetilde a(x,\theta,0)
+\equiv
+r(\theta)^{-k/2}|\det A|^{1/2}
+e^{-i\pi\operatorname{sgn}A/4}a(x,\theta)
+\quad\text{in the leading symbol order}.
+\tag{5.3}
+\end{equation*}
+\end{proposition}
+\begin{proof}
+Choose a smooth compactly supported \(\psi\) equal to one near zero, and set exactly
+
+\[
+\widetilde a(x,\theta,\eta)
+=r(\theta)^{-k/2}|\det A|^{1/2}
+ e^{-i\pi\operatorname{sgn}A/4}a(x,\theta)\psi(\eta/r(\theta)).
+\]
+
+On this support \(|(\theta,\eta)|\asymp|\theta|\asymp r\). Homogeneous coefficient bounds and the chain rule show that this is an ordinary joint symbol of order \(\mu-k/2\), where \(\mu=m+(n-2N)/4\); each joint frequency derivative gains one order. Its normalized support is compact inside the joint phase cone. The stabilized phase has nonzero full differential: if its \(\eta\) gradient vanishes then \(\eta=0\), where the old differential is nonzero. Substitute \(\eta=rz\) in its inner integral. The measure gives \(r^k\), the phase is \(r z^TAz/2\), and stationary phase gives \((2\pi/r)^{k/2}e^{i\pi\operatorname{sgn}A/4}|\det A|^{-1/2}\). Multiplying by the amplitude factor in (5.3) leaves \((2\pi)^{k/2}a\) to leading order. The normalization in the stabilized integral has an additional factor \((2\pi)^{-k/2}\), so the leading integral agrees.
+
+By Corollary 6.1 of Stationary phase and critical manifolds, all positive-degree quadratic stationary-phase coefficients of \(\psi\) vanish, because \(\psi\) is constant near zero. Thus the explicit amplitude just constructed already gives an inner difference of order \(-\infty\), with all parameter derivatives; no successive amplitude corrections are required. Multiplying by the fixed-order symbol \(a\) preserves that rapid decrease.
+
+The outer difference is smooth: every base derivative inserts at most a fixed power of \(|\theta|\), still integrable for a sufficiently negative symbol order. For a bounded outer-frequency cutoff, the support condition \(|\eta|\leq Cr\) also bounds the inner frequencies, so ordinary Fubini applies. The cutoffs \(\chi(\varepsilon\theta)\), although depending only on the old frequencies, form a bounded \(S^0\) family on this joint support because \(|(\theta,\eta)|\asymp|\theta|\); they converge locally smoothly to one. Multiplying by \(\widetilde a\) gives a bounded joint-symbol family of the asserted order. Theorem 1.1 identifies its limit with the joint oscillatory distribution and also supplies convergence for the old integral. Pass to unrestricted outer frequencies with these two bounded-family limits. This justifies the successive integrations as distributions. ∎
+\end{proof}
+\begin{unitnotes}\unitsource{AN-04/reconstructions/20261005-restored-oscillatory/oscillatory-distributions-and-order.md:435-450}
+\unituses{\ref{ma:oscillatory-cutoff-limit-general-symbol-types}, \ref{ma:homogeneous-quadratic-block-critical-geometry}, \ref{ma:rapid-amplitude-produces-smooth-function}, \ref{ma:two-index-symbol-product-rule}, \ref{ma:homogeneous-coefficient-derivative-bounds}, \texttt{AN-04/stationary-phase-and-critical-manifolds\#7}, \ref{ma:continuous-partials-and-higher-derivatives}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:euclidean-convergence-fubini-affine-change}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/oscillatory-distributions-and-order.md:435-450}\end{unitnotes}
+
+\section{Phase variables}
+\begin{standing}Base U is open in R\textasciicircum{}n, n>=1, and theta is in R\textasciicircum{}N minus0, N>=1. The real smooth phase is degree one in theta and has nonzero full differential. The amplitude vanishes for |theta|<=1, and its base/unit-direction support has fixed compact closure strictly inside the phase cone; all families retain this margin. General oscillatory construction and wavefront bounds use0<rho<=1,0<=delta<1, with no delta<rho restriction. From the order conventions onward the symbols are ordinary S(1,0), not assumed classical. Fourier transform has exponential exp(-ix.xi) and inverse factor(2pi)\textasciicircum{}(-n); pairings are bilinear. For a clean phase the critical set is smooth, has tangent ker d(phi\_theta), rank N-e, and dimension n+e. The normalized prefactor is(2pi)\textasciicircum{}(-(n+2N-2e)/4), with amplitude order m+(n-2N-2e)/4. A frequency-graph assertion is local on a sufficiently small cone, with compact tangential/fiber support and H homogeneous of degree one. All low-frequency changes are treated as smooth terms. The local representation order is not by itself an intrinsic-class theorem or a Sobolev endpoint.\end{standing}
+\begin{lemma}[Homogeneous phase-variable substitution preserves ordinary symbol order and the distribution]\label{ma:homogeneous-change-of-phase-variables}
+An invertible homogeneous change \(\theta=T(x,\eta)\) leaves an oscillatory distribution unchanged when its amplitude is replaced by
+
+\begin{equation*}
+\widetilde a(x,\eta)=
+a(x,T(x,\eta))|\det T_\eta'(x,\eta)|.
+\tag{5.1}
+\end{equation*}
+
+On fixed compact-base cones, the map and its inverse make the two frequency sizes comparable. The derivatives of a degree-one map satisfy \(\partial_\eta^\alpha\partial_x^\beta T=O(|\eta|^{1-|\alpha|})\); the absolute Jacobian is degree zero. In a chain-rule term, each derivative of \(a\) in its frequency variables gains one order, canceling the degree-one factor introduced by differentiating \(T\) in the base. Frequency derivatives lower the total degree by one each. Together with the product rule of Section 1, this proves \(\widetilde a\in S^\mu\) whenever \(a\in S^\mu\).
+
+For bounded frequencies, ordinary change of variables replaces \(\chi(\varepsilon\theta)\) by \(\chi(\varepsilon T(x,\eta))\). This changed cutoff family is bounded in \(S^0\) on the fixed comparable cones, and converges smoothly on compact sets to one. To see the bounds, a positive derivative is supported where \(\varepsilon|\eta|\asymp1\); every factor \(\varepsilon T\) is then bounded, and each frequency derivative contributes \(|\eta|^{-1}\). Base derivatives preserve order zero. Thus both the changed and original cutoff amplitudes are bounded in the same \(S^\mu\), with the same support control and local smooth limit. Theorem 1.1 gives the unrestricted distribution identity (5.1). If the transformed low-frequency threshold differs from one, separate the remaining bounded frequencies as a smooth integral.
+\end{lemma}
+\begin{proof}
+On fixed compact-base cones, the map and its inverse make the two frequency sizes comparable. The derivatives of a degree-one map satisfy \(\partial_\eta^\alpha\partial_x^\beta T=O(|\eta|^{1-|\alpha|})\); the absolute Jacobian is degree zero. In a chain-rule term, each derivative of \(a\) in its frequency variables gains one order, canceling the degree-one factor introduced by differentiating \(T\) in the base. Frequency derivatives lower the total degree by one each. Together with the product rule of Section 1, this proves \(\widetilde a\in S^\mu\) whenever \(a\in S^\mu\).
+
+For bounded frequencies, ordinary change of variables replaces \(\chi(\varepsilon\theta)\) by \(\chi(\varepsilon T(x,\eta))\). This changed cutoff family is bounded in \(S^0\) on the fixed comparable cones, and converges smoothly on compact sets to one. To see the bounds, a positive derivative is supported where \(\varepsilon|\eta|\asymp1\); every factor \(\varepsilon T\) is then bounded, and each frequency derivative contributes \(|\eta|^{-1}\). Base derivatives preserve order zero. Thus both the changed and original cutoff amplitudes are bounded in the same \(S^\mu\), with the same support control and local smooth limit. Theorem 1.1 gives the unrestricted distribution identity (5.1). If the transformed low-frequency threshold differs from one, separate the remaining bounded frequencies as a smooth integral.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-04/reconstructions/20261005-restored-oscillatory/oscillatory-distributions-and-order.md:413-423}
+\unituses{\ref{ma:oscillatory-cutoff-limit-general-symbol-types}, \ref{ma:two-index-symbol-product-rule}, \ref{ma:homogeneous-coefficient-derivative-bounds}, \ref{ma:rapid-amplitude-produces-smooth-function}, \ref{ma:continuous-partials-and-higher-derivatives}, \ref{ma:euclidean-convergence-fubini-affine-change}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/oscillatory-distributions-and-order.md:413-423}\end{unitnotes}

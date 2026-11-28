@@ -1,0 +1,1083 @@
+% MA MA.3.01: The wavefront set and its calculus under operations. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{The wavefront set and its calculus under operations}
+\chaptermark{The wavefront set and its calculus under operati}
+\label{ma:MA.3.01}
+\begin{chapterintro}
+The wavefront set records both the location and direction of a singularity. The planned chapter establishes its behavior under multiplication, pullback, pushforward and other operations, refining the support calculus of Part 1.
+\end{chapterintro}
+
+\section{Conic estimates}
+\begin{standing}X is open in R\textasciicircum{}n, n>=1. Fourier transform uses exp(-ix dot xi) and inverse factor(2pi)\textasciicircum{}-n. Pairings are complex bilinear. L is positive nondecreasing with L0=1, k<=Lk and L(k+1)<=Q Lk. Frequency cones are positive-scaling-invariant subsets of nonzero real covectors; angular closure means closure on the unit sphere. L-regularity uses a strongly bounded E-prime sequence with one compact support and uniform finite order, equal to u on one fixed neighborhood and satisfying A(B L\_N/|xi|)\textasciicircum{}N on one open cone. A controlled amplitude has one compact support and, for each fixed alpha, bounds C\_alpha(B\_alpha L\_N)\textasciicircum{}|beta| for derivatives alpha+beta with|beta|<=N. Ordinary smooth wavefront instead uses one fixed cutoff and arbitrary rapid-decay powers.\end{standing}
+\begin{lemma}[A smaller cone is quantitatively separated from the complement of its larger cone]\label{ma:angular-and-radial-cone-separation}
+If \(\Gamma'\) is a cone whose angular closure lies in an open cone \(\Gamma\), there is \(c>0\) such that
+
+\begin{equation*}
+|\xi-\eta|\ge c(|\xi|+|\eta|)
+ \quad(\xi\in\Gamma',\ \eta\notin\Gamma).
+\tag{9}
+\end{equation*}
+
+Indeed, normalize \(|\xi|+|\eta|=1\). The permitted closed angular sets, including the zero endpoints, form a compact set. If the minimum of the difference were zero, the two vectors would be the same nonzero vector with a direction both inside \(\Gamma\) and outside it. This is impossible. Rescaling proves (9). Also, without an angular condition,
+
+\begin{equation*}
+|\eta|<|\xi|/2
+ \quad\Longrightarrow\quad
+ |\xi-\eta|\ge (|\xi|+|\eta|)/3.
+\tag{10}
+\end{equation*}
+
+This follows from \(|\xi-\eta|\ge|\xi|-|\eta|\).
+\end{lemma}
+\begin{proof}
+If \(\Gamma'\) is a cone whose angular closure lies in an open cone \(\Gamma\), there is \(c>0\) such that
+
+\begin{equation*}
+|\xi-\eta|\ge c(|\xi|+|\eta|)
+ \quad(\xi\in\Gamma',\ \eta\notin\Gamma).
+\tag{9}
+\end{equation*}
+
+Indeed, normalize \(|\xi|+|\eta|=1\). The permitted closed angular sets, including the zero endpoints, form a compact set. If the minimum of the difference were zero, the two vectors would be the same nonzero vector with a direction both inside \(\Gamma\) and outside it. This is impossible. Rescaling proves (9). Also, without an angular condition,
+
+\begin{equation*}
+|\eta|<|\xi|/2
+ \quad\Longrightarrow\quad
+ |\xi-\eta|\ge (|\xi|+|\eta|)/3.
+\tag{10}
+\end{equation*}
+
+This follows from \(|\xi-\eta|\ge|\xi|-|\eta|\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/cones-and-derivative-growth-wavefronts.md:111-128}
+\unituses{\ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+
+\section{Conic sequential convergence}
+\begin{standing}Domains are open Euclidean sets, pairings complex linear, Fourier transform exp(-i x dot xi) and inverse factor(2pi)\textasciicircum{}(-dimension). A closed cone is closed relative to the nonzero cotangent space. L0=1, L is positive nondecreasing, k<=Lk and L(k+1)<=Q Lk. W\_L denotes the derivative-growth wavefront; W\_infinity denotes ordinary smooth wavefront and is not an extra growth sequence. The extended W\_L set adjoins only support-times-zero for a single distribution. Convergence cones instead adjoin full base zero sections, because smooth approximations need not share the exact support of their limit. Properness is always a condition on the specified closed support set, relative to the open domains. All smooth convergence assertions are sequential for the explicitly defined conic convergence; no stronger arbitrary-net topology is asserted. \end{standing}
+\begin{definition}[Conic distribution convergence includes every allowed weighted Fourier seminorm]\label{ma:conic-distribution-convergence-includes-every-allowed-weighted-fourier-seminorm-an01}
+The extension theorem needs a specific sequential convergence, in addition to weak distributional convergence. For a closed conic \(\Gamma\subset T^*X\setminus0\), put \(\mathcal D'_\Gamma(X)=\{u:W_\infty(u)\subset\Gamma\}\). Say that \(u_j\to u\) \emph{conically in \(\mathcal D'_\Gamma\)} when it converges weakly and
+
+\begin{equation*}
+\sup_{\xi\in V}(1+|\xi|)^r
+      |\widehat{\phi(u_j-u)}(\xi)|\longrightarrow0
+\tag{7}
+\end{equation*}
+
+for every \(r\ge0\), \(\phi\in C_c^\infty(X)\), and closed cone \(V\) with \((\operatorname{supp}\phi\times(V\setminus0))\cap\Gamma=\varnothing\). Cone assertions concern nonzero frequencies, but suprema include the bounded-frequency part as well. We claim sequential continuity for this convergence, without making an assertion about arbitrary nets in a stronger topology.
+\end{definition}
+\begin{unitnotes}\unitsource{AN-01/src/keeping-zero-covectors-in-kernel-operations.md:80-88}
+\unituses{\ref{ma:fourier-cutoff-stability-and-the-local-wavefront-definition-an01}, \ref{ma:compact-wavefront-frequency-projection}}\end{unitnotes}
+
+\section{Conic sequential operations}
+\begin{standing}Domains are open Euclidean sets, pairings complex linear, Fourier transform exp(-i x dot xi) and inverse factor(2pi)\textasciicircum{}(-dimension). A closed cone is closed relative to the nonzero cotangent space. L0=1, L is positive nondecreasing, k<=Lk and L(k+1)<=Q Lk. W\_L denotes the derivative-growth wavefront; W\_infinity denotes ordinary smooth wavefront and is not an extra growth sequence. The extended W\_L set adjoins only support-times-zero for a single distribution. Convergence cones instead adjoin full base zero sections, because smooth approximations need not share the exact support of their limit. Properness is always a condition on the specified closed support set, relative to the open domains. All smooth convergence assertions are sequential for the explicitly defined conic convergence; no stronger arbitrary-net topology is asserted. \end{standing}
+\begin{lemma}[Conic smooth approximation makes tensor pullback and proper integration sequentially continuous]\label{ma:conic-smooth-approximation-makes-tensor-pullback-and-proper-integration-sequentially-continuous-an01}
+The following facts hold.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Weak convergence together with uniform rapid bounds for \(\widehat{\phi u_j}\) on every allowed \(V\) is equivalent to (7).
+\item
+  Every \(u\in\mathcal D'_\Gamma\) is a conic limit of smooth compactly supported functions. If \(u\) has compact support, their supports can lie in one prescribed sufficiently small compact neighborhood of that support.
+\item
+  Tensor products are sequentially continuous into the cone obtained from \(\Gamma_1\times\Gamma_2\) by adjoining the full zero section to each factor and then deleting the joint zero. A smooth pullback \(F^*\) is sequentially continuous when \(\Gamma\cap N_F=\varnothing\), into \(F^\sharp\Gamma\). Here \(N_F\) and \(F^\sharp\) have the definitions of the preceding lesson.
+\item
+  Proper integration is sequentially continuous for sequences whose supports lie in a common closed set \(S\) proper over the output. Its output cone is
+\end{enumerate}
+
+\begin{equation*}
+\Lambda=\{(x,\xi):\exists y,\ (x,y)\in S,
+                   \ (x,y;\xi,0)\in\Gamma\}.
+\tag{8}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+A weakly convergent sequence has one common finite-order estimate after any fixed compact localization, by U008 Theorem 5.1. It follows that its pairings converge uniformly on compact families of tests: take a finite net in the controlling finite derivative seminorm, use weak convergence on the net, and bound the two approximation errors by the common order estimate. In particular, Fourier transforms of a fixed localization converge uniformly on every bounded frequency ball. Uniform bounds of order \(r+1\) make the tails in (7) at most \(C/(1+R)\); on \(|\xi|\le R\) use the uniform convergence just proved. The limit satisfies the same rapid estimates by pointwise convergence. Conversely (7) and the rapid estimates of the limit bound the tail of the sequence, and its finitely many initial terms also have rapid estimates. This proves part 1. The ordinary localization identity WF2 in Section 18.1, with a finite base/cone cover, proves that the allowed localized transforms have precisely these rapid bounds whenever the wavefront is contained in \(\Gamma\).
+
+For part 2 choose an exhaustion of \(X\) and \(\chi_j\in C_c^\infty(X)\) equal to one on successively larger compact neighborhoods. Fix a nonnegative compact smooth profile \(\rho\) of integral one and choose \(\varepsilon_j\downarrow0\) so small that
+
+\begin{equation*}
+u_j=\rho_{\varepsilon_j}*(\chi_j u)
+             \quad\hbox{has compact support in }X.
+\tag{9}
+\end{equation*}
+
+This is smooth by the parameter pairing B1. Test convolution tends to the original test in every fixed derivative seminorm, by uniform continuity of its derivatives; hence (9) converges weakly. Fix \(\phi,V\) as in (7). Compactness and the positive distance from \(\Gamma\) on unit directions allow a cutoff \(\psi=1\) near \(\operatorname{supp}\phi\) and a slightly larger cone \(V'\) with \((\operatorname{supp}\psi\times V')\cap\Gamma=\varnothing\) at nonzero frequencies. For large \(j\),
+\(\phi u_j=\phi[\rho_{\varepsilon_j}*(\psi u)]\).
+The Fourier multiplier \(\widehat\rho(\varepsilon_j\xi)\) has modulus at most one. It preserves the rapid bounds of \(\widehat{\psi u}\) on \(V'\) and its fixed polynomial bound everywhere. Multiplication by \(\phi\) gives convolution with \(\widehat\phi\). Split that convolution into \(V'\) and its complement. On the first part use the rapid bound; on the second, angular separation from \(V\) gives \(|\xi-\eta|\ge c(|\xi|+|\eta|)\), and the rapid decrease of \(\widehat\phi\) beats the polynomial bound. These are uniform estimates in \(j\), so part 1 proves conic convergence. If \(u\) is compactly supported, omit \(\chi_j\) and take all \(\varepsilon_j\) below the distance to the boundary of the chosen compact neighborhood. We do not require smooth approximants to have the exact support of \(u\), which may have empty interior.
+
+For tensors, weak convergence is already B3. The fixed common finite-order estimates and the proof of the ordinary bound (2) give uniform rapid estimates outside
+\(\Sigma=(\Gamma_1^0\times\Gamma_2^0)\setminus0\), where \(\Gamma_i^0=\Gamma_i\cup(X_i\times\{0\})\). Use finitely many product neighborhoods for any specified compact test and cone, followed by the ordinary cutoff convolution estimate. Part 1 gives conic convergence. The full zero sections are needed here because an approximating sequence need not vanish outside the support of its limit. They are closed after being adjoined, and hence so is \(\Sigma\) off the joint zero.
+
+For pullback, localize on a sufficiently small source neighborhood as in Section 18.5. The closed cone \(\Gamma\), instead of the wavefront of one input, permits a common target cutoff \(\chi\), a common angular neighborhood of the kernel of \(DF^T\), and a positive gradient margin on its complement. For a test \(f\), the formula is
+
+\begin{equation*}
+\langle F^*u_j,f\rangle=(2\pi)^{-m}\int
+ \widehat{\chi u_j}(\eta)
+       \left(\int f(x)e^{iF(x)\cdot\eta}\,dx\right)d\eta.
+\tag{10}
+\end{equation*}
+
+Near the normal directions the input has uniform rapid bounds. On the complementary directions the inner integral has arbitrary inverse powers by the proved smooth nonstationary estimate WF4, while the input has a common polynomial bound. Choose the exponents larger than the input order plus \(m+1\). These bounds dominate (10) by one integrable function, independent of \(j\); pointwise convergence of the input transform proves weak convergence of the pullbacks.
+
+Here are also the uniform output estimates needed for conic convergence. At an output pair outside \(F^\sharp\Gamma\), choose a closed angular neighborhood \(A\) of the target directions in \(\Gamma\) over the image point. Compactness and normal exclusion let us retain both a nonvanishing margin for \(DF^T\eta\) and separation of its direction from the output cone, on a small source neighborhood. Off \(A\) the input has uniform rapid bounds after one common localization. For \(\eta\in A\) the phase in the localized transform is \(F(x)\cdot\eta-x\cdot\xi\), and
+\(|DF(x)^T\eta-\xi|\ge c(|\eta|+|\xi|)\).
+WF4 with an exponent larger than the input order, output exponent and dimension gives the requested inverse power after integration. Off \(A\), split at \(|\eta|=c_0|\xi|\), with \(c_0\sup\|DF^T\|<1/2\). Below that threshold the gradient is at least \(|\xi|/2\); use WF4 and the uniform rapid input bound. Above it use the constant amplitude bound and an input inverse power larger than the output exponent plus \(m+1\). Integrating the full tail gives that output power. If \(\Gamma\) has no directions over the image point, it has none on a sufficiently small neighborhood, and the same argument uses only the latter two regions. Finite covers and ordinary localization give uniform rapid bounds for every allowed output test/cone. Part 1 applies.
+
+The output cone \(F^\sharp\Gamma\) is closed off zero: on any compact source neighborhood, normal exclusion and compact unit target directions give \(|DF^T\eta|\ge c|\eta|\) for directions in \(\Gamma\). A converging nonzero output sequence therefore has bounded input covectors and a convergent subsequence; the upper bound for \(\|DF^T\|\) ensures that their limit is nonzero. Closedness of \(\Gamma\) finishes the argument. This also justifies using the output cone in the definition (7).
+
+Finally, for integration choose a common \(\psi\) in (4) using \(S\). Weak convergence passes through that fixed test. Outside (8), a finite cover of the compact relevant fibers uses either absence of \(\Gamma\) in directions \((\xi,0)\), or absence of \(S\), where every sequence member vanishes. Fixed smooth localization gives uniform rapid estimates of the joint Fourier transforms there; restriction to \((\xi,0)\) gives the output estimates. The set (8) is closed off zero by properness and the same convergent-subsequence argument, with \(\eta=0\). Part 1 completes the proof. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/keeping-zero-covectors-in-kernel-operations.md:90-101}
+\unituses{\ref{ma:conic-distribution-convergence-includes-every-allowed-weighted-fourier-seminorm-an01}, \ref{ma:weak-sequential-completeness-and-strong-convergence-of-distributions}, \ref{ma:distributions-sequential-continuity}, \ref{ma:differentiation-and-integration-of-distributional-parameters}, \ref{ma:separate-continuity-and-joint-sequential-limits-of-tensor-products}, \ref{ma:strong-approximation-by-uniformly-integrable-shrinking-kernels}, \ref{ma:compact-smooth-functions-approximate-every-distribution-strongly}, \ref{ma:existence-iterated-evaluation-and-support-of-tensor-distributions}, \ref{ma:fourier-cutoff-stability-and-the-local-wavefront-definition-an01}, \ref{ma:uniform-nonstationary-phase-on-a-compact-amplitude-an01}, \ref{ma:tensor-wavefront-inclusion-and-the-exact-projection-formula-an01}, \ref{ma:noncharacteristic-smooth-pullback-and-its-exact-submersion-case-an01}, \ref{ma:compact-wavefront-frequency-projection}, \ref{ma:support-relative-pairings-extend-uniquely-to-smooth-and-finite-regularity-tests-an01}, \ref{ma:local-differentiation-and-multiplication-preserve-support-and-obey-the-full-product-rule-an01}, \ref{ma:every-compact-set-admits-a-finite-smooth-partition-subordinate-to-an-arbitrary-open-cover-an01}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
+
+\section{Conormal densities}
+\begin{standing}X is open in R\textasciicircum{}n, n>=1. Fourier transform uses exp(-ix dot xi) and inverse factor(2pi)\textasciicircum{}-n. Pairings are complex bilinear. L is positive nondecreasing with L0=1, k<=Lk and L(k+1)<=Q Lk. Frequency cones are positive-scaling-invariant subsets of nonzero real covectors; angular closure means closure on the unit sphere. L-regularity uses a strongly bounded E-prime sequence with one compact support and uniform finite order, equal to u on one fixed neighborhood and satisfying A(B L\_N/|xi|)\textasciicircum{}N on one open cone. A controlled amplitude has one compact support and, for each fixed alpha, bounds C\_alpha(B\_alpha L\_N)\textasciicircum{}|beta| for derivatives alpha+beta with|beta|<=N. Ordinary smooth wavefront instead uses one fixed cutoff and arbitrary rapid-decay powers.\end{standing}
+\begin{theorem}[A smooth density on any linear subspace has every conormal direction over its full support]\label{ma:full-wavefront-of-flat-smooth-density}
+Let \(V\subset\mathbb R^n\) be any linear subspace, of dimension \(0\le d\le n\), let \(a\in C^\infty(V;\mathbb C)\), and define
+\[
+ u(\varphi)=\int_V a(x)\varphi(x)\,dS_V(x).
+\]
+Here \(dS_V\) is Euclidean \(d\)-dimensional measure, with counting measure when \(d=0\). Then \(\operatorname{supp}u=\operatorname{supp}_V a\), viewed as a closed subset of \(\mathbb R^n\), and
+\begin{equation*}
+\operatorname{WF}(u)
+     =\{(x,\xi):x\in\operatorname{supp}_V a,\quad
+                    \xi\in V^\perp\setminus0\}.
+\tag{G4}
+\end{equation*}
+No nonvanishing assumption at the selected base point is needed.
+\end{theorem}
+\begin{proof}
+Compact test supports give finite volume and a bound for \(|a|\), so \(u\) is a distribution of order zero locally. It vanishes off the support of \(a\). Conversely, every neighborhood of a point in that support contains a point where \(a\ne0\). In a smaller neighborhood choose a nonnegative tangential bump and use the tangential test \(\overline a\) times that bump, extended smoothly in the normal variables. Its pairing is a positive integral of \(|a|^2\), so \(u\) does not vanish on the original neighborhood. This proves the support assertion.
+
+Use orthonormal coordinates \(x=(y,z)\in\mathbb R^d\times\mathbb R^{n-d}\) with \(V=\{z=0\}\). The orthogonal substitution has absolute determinant one. Direct Fourier substitution, or the proved diffeomorphism rule, carries covectors by the same orthogonal map. It therefore suffices to work in these coordinates.
+
+For every compact smooth cutoff \(\chi\), set \(g(y)=\chi(y,0)a(y)\). The exact Fourier formula is
+\begin{equation*}
+\widehat{\chi u}(\eta,\zeta)=\widehat g(\eta).
+\tag{G5}
+\end{equation*}
+The right side is rapidly decreasing in the tangential variable. On a cone about any covector with \(\eta\ne0\), shrink the cone so that
+\(|\eta|\ge c|(\eta,\zeta)|\). Formula (G5) then gives every full-frequency decay power. Away from the base support, \(u\) vanishes. This proves the upper inclusion in (G4).
+
+Fix \(y_0\in\operatorname{supp}a\), any \(\zeta_0\ne0\), and any cutoff \(\chi=1\) near \((y_0,0)\). The function \(g\) is nonzero: that neighborhood contains a point where \(a\ne0\). Fourier inversion gives some fixed \(\eta_*\) with \(\widehat g(\eta_*)\ne0\). At the frequencies \((\eta_*,t\zeta_0)\), \(t\to+\infty\), (G5) is the same nonzero number. These frequencies eventually enter every open cone about \((0,\zeta_0)\). Rapid decrease on such a cone is impossible. This proves the reverse inclusion for every normal covector, including both signs.
+
+When \(d=0\), the formula reads \(u=a(0)\delta_0\). If \(a(0)\ne0\), every cutoff equal to one near zero has the nonzero constant transform \(a(0)\), proving all directions singular. If \(a(0)=0\), the distribution is zero. When \(d=n\), \(u\) is the smooth function \(a\), and \(V^\perp\setminus0\) is empty, as required. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/cones-and-derivative-growth-wavefronts.md:400-411}
+\unituses{\ref{ma:support-of-a-smooth-submanifold-density}, \ref{ma:exact-wavefront-covariance-under-a-diffeomorphism-an01}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
+\begin{standing}X is open in R\textasciicircum{}n, n>=1. Fourier transform uses exp(-ix dot xi) and inverse factor(2pi)\textasciicircum{}-n. Pairings are complex bilinear. L is positive nondecreasing with L0=1, k<=Lk and L(k+1)<=Q Lk. Frequency cones are positive-scaling-invariant subsets of nonzero real covectors; angular closure means closure on the unit sphere. L-regularity uses a strongly bounded E-prime sequence with one compact support and uniform finite order, equal to u on one fixed neighborhood and satisfying A(B L\_N/|xi|)\textasciicircum{}N on one open cone. A controlled amplitude has one compact support and, for each fixed alpha, bounds C\_alpha(B\_alpha L\_N)\textasciicircum{}|beta| for derivatives alpha+beta with|beta|<=N. Ordinary smooth wavefront instead uses one fixed cutoff and arbitrary rapid-decay powers.\end{standing}
+\begin{corollary}[An embedded smooth density has its exact conormal wavefront even at zeros of its weight]\label{ma:full-wavefront-of-embedded-smooth-density}
+Let \(M\) be a relatively closed smooth embedded submanifold without boundary of an open \(X\subset\mathbb R^n\), and let \(a\) be a complex smooth function on \(M\). The locally finite distribution
+\(u(\varphi)=\int_M a\varphi\,dS_M\) has
+\begin{equation*}
+\operatorname{WF}(u)=
+ \{(x,\xi):x\in\operatorname{supp}_M a,\quad
+              \xi\ne0,\quad \xi|_{T_xM}=0\}.
+\tag{G6}
+\end{equation*}
+\end{corollary}
+\begin{proof}
+The Gram measure construction in the cited level-set lesson applies in every submanifold chart. On each compact subset of \(X\), relative closedness and finitely many smaller charts bound its mass and the density. Thus the pairing defines a distribution. The same local positive-test argument as in Theorem 9 proves \(\operatorname{supp}u=\operatorname{supp}_M a\).
+
+Choose a flattening diffeomorphism \(h(y,z)=x\), with \(h(y,0)\in M\), where \(y\in\mathbb R^d\). Its existence is the coordinate-completion lemma, applied to local defining functions for \(M\). Write
+\begin{equation*}
+J_M(y)=\sqrt{\det(D_yh(y,0)^TD_yh(y,0))},
+ \qquad
+ h^*u=g(y)\delta_0(z),\quad
+ g(y)=\frac{a(h(y,0))J_M(y)}{|\det Dh(y,0)|}.
+\tag{G7}
+\end{equation*}
+The empty Gram determinant equals one. To verify (G7), use the scalar pullback test formula:
+\[
+ (h^*u)(\psi)=
+ \int_M a(x)\psi(h^{-1}(x))|\det Dh^{-1}(x)|\,dS_M(x).
+\]
+Substitution \(x=h(y,0)\) gives exactly (G7). All determinant factors are smooth and strictly positive. Consequently \(g\) has precisely the local support of \(a\) in these coordinates, even at a zero or a flat zero of \(a\).
+
+Theorem 9 applies locally, after a compact localization inside the chart. Its normal covectors are exactly those with zero \(y\)-component. The diffeomorphism equality (WF7) in the supplied reading sends an ambient covector \(\xi\) to \(Dh^T\xi\). Its \(y\)-component vanishes exactly when \(\xi\) annihilates all columns of \(D_yh\), which span \(T_xM\). This gives both inclusions in (G6). Locality joins the chart statements. The zero-dimensional and codimension-zero cases are included by the corresponding cases of Theorem 9. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/cones-and-derivative-growth-wavefronts.md:431-438}
+\unituses{\ref{ma:full-wavefront-of-flat-smooth-density}, \ref{ma:flattening-a-scalar-surface-density}, \ref{ma:support-of-a-smooth-submanifold-density}, \ref{ma:constraint-coordinates-with-smooth-parameters-an01}, \ref{ma:delta-measure-of-a-regular-vector-constraint-an01}, \ref{ma:fourier-cutoff-stability-and-the-local-wavefront-definition-an01}, \ref{ma:exact-wavefront-covariance-under-a-diffeomorphism-an01}}\end{unitnotes}
+
+\section{Conormal models}
+\begin{standing}Base U is open in R\textasciicircum{}n, n>=1, and theta is in R\textasciicircum{}N minus0, N>=1. The real smooth phase is degree one in theta and has nonzero full differential. The amplitude vanishes for |theta|<=1, and its base/unit-direction support has fixed compact closure strictly inside the phase cone; all families retain this margin. General oscillatory construction and wavefront bounds use0<rho<=1,0<=delta<1, with no delta<rho restriction. From the order conventions onward the symbols are ordinary S(1,0), not assumed classical. Fourier transform has exponential exp(-ix.xi) and inverse factor(2pi)\textasciicircum{}(-n); pairings are bilinear. For a clean phase the critical set is smooth, has tangent ker d(phi\_theta), rank N-e, and dimension n+e. The normalized prefactor is(2pi)\textasciicircum{}(-(n+2N-2e)/4), with amplitude order m+(n-2N-2e)/4. A frequency-graph assertion is local on a sufficiently small cone, with compact tangential/fiber support and H homogeneous of degree one. All low-frequency changes are treated as smooth terms. The local representation order is not by itself an intrinsic-class theorem or a Sobolev endpoint.\end{standing}
+\begin{example}[The wavefront set of line delta is exactly its nonzero conormal bundle]\label{ma:line-delta-full-nonzero-conormal-wavefront}
+In \(X=\mathbb R^2\), let \(Y=\{x_1=0\}\) and \(\phi(x,\theta)=x_1\theta\), with \(\theta\neq0\). The critical equation is \(x_1=0\), and \(\phi_x'=(\theta,0)\). Hence the critical map has image
+
+\[
+N^*Y\setminus0=\{(0,x_2;\theta,0):x_2\in\mathbb R,\ \theta\neq0\}.
+\]
+
+Panel A draws a bounded window in the base. Panel B is the projection to \((\xi_1,\xi_2)\) of the covector fiber over the fixed point \(x_0=(0,0)\), with its zero covector omitted. Both rays continue beyond the drawn window. It is one fiber of the conormal bundle; varying \(x_2\) gives the full bundle. The line in panel B represents the punctured fiber, rather than a finite collection of selected wavefront arrows.
+
+For this delta distribution, the wavefront set equals the displayed nonzero conormal bundle. Theorem 2.1 supplies the inclusion. To check the reverse inclusion, let \(\zeta\) be any compact smooth cutoff equal to one near \((0,x_2^0)\). Then \(\widehat{\zeta\delta(x_1)}(\xi_1,\xi_2)=\widehat{\zeta(0,\cdot)}(\xi_2)\). The nonzero smooth trace has a nonzero Fourier value at some fixed \(\eta\). On either sequence \((\xi_1,\eta)\), with \(\xi_1\to+\infty\) or \(\xi_1\to-\infty\), this value is constant and nonzero. The sequence eventually lies in any cone about the corresponding normal direction, precluding rapid decrease. Thus every nonzero normal covector occurs.
+
+The scalar representation order is \(m=k/2-n/4=0\), since \(k=1\) and \(n=2\). The full normalized amplitude in (3.1) is one and the prefactor is \((2\pi)^{-1}\), giving \(\delta(x_1)=(2\pi)^{-1}\int e^{ix_1\theta}\,d\theta\) as a distribution. This order is not its Sobolev endpoint exponent.
+\end{example}
+\begin{proof}
+For this delta distribution, the wavefront set equals the displayed nonzero conormal bundle. Theorem 2.1 supplies the inclusion. To check the reverse inclusion, let \(\zeta\) be any compact smooth cutoff equal to one near \((0,x_2^0)\). Then \(\widehat{\zeta\delta(x_1)}(\xi_1,\xi_2)=\widehat{\zeta(0,\cdot)}(\xi_2)\). The nonzero smooth trace has a nonzero Fourier value at some fixed \(\eta\). On either sequence \((\xi_1,\eta)\), with \(\xi_1\to+\infty\) or \(\xi_1\to-\infty\), this value is constant and nonzero. The sequence eventually lies in any cone about the corresponding normal direction, precluding rapid decrease. Thus every nonzero normal covector occurs.
+
+The scalar representation order is \(m=k/2-n/4=0\), since \(k=1\) and \(n=2\). The full normalized amplitude in (3.1) is one and the prefactor is \((2\pi)^{-1}\), giving \(\delta(x_1)=(2\pi)^{-1}\int e^{ix_1\theta}\,d\theta\) as a distribution. This order is not its Sobolev endpoint exponent.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-04/reconstructions/20261005-restored-oscillatory/oscillatory-distributions-and-order.md:489-499}
+\unituses{\ref{ma:oscillatory-wavefront-critical-covector-inclusion}, \ref{ma:coordinate-fourier-wavefront-criterion-and-smoothness}, \ref{ma:submanifold-delta-normalized-oscillatory-model}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/oscillatory-distributions-and-order.md:489-499}\end{unitnotes}
+
+\section{Fourier definition}
+\begin{standing}Base U is open in R\textasciicircum{}n, n>=1, and theta is in R\textasciicircum{}N minus0, N>=1. The real smooth phase is degree one in theta and has nonzero full differential. The amplitude vanishes for |theta|<=1, and its base/unit-direction support has fixed compact closure strictly inside the phase cone; all families retain this margin. General oscillatory construction and wavefront bounds use0<rho<=1,0<=delta<1, with no delta<rho restriction. From the order conventions onward the symbols are ordinary S(1,0), not assumed classical. Fourier transform has exponential exp(-ix.xi) and inverse factor(2pi)\textasciicircum{}(-n); pairings are bilinear. For a clean phase the critical set is smooth, has tangent ker d(phi\_theta), rank N-e, and dimension n+e. The normalized prefactor is(2pi)\textasciicircum{}(-(n+2N-2e)/4), with amplitude order m+(n-2N-2e)/4. A frequency-graph assertion is local on a sufficiently small cone, with compact tangential/fiber support and H homogeneous of degree one. All low-frequency changes are treated as smooth terms. The local representation order is not by itself an intrinsic-class theorem or a Sobolev endpoint.\end{standing}
+\begin{definition}[Coordinate Fourier wavefront criterion and smoothness of a localized transform]\label{ma:coordinate-fourier-wavefront-criterion-and-smoothness}
+In the chosen base coordinates, \((x_0,\xi_0)\), \(\xi_0\neq0\), is absent from the wavefront set if there is a \(\zeta\in C_c^\infty(U)\), equal to one near \(x_0\), and an open frequency cone \(V\) about \(\xi_0\) such that
+
+\[
+|\widehat{\zeta u}(\xi)|\leq C_q\langle\xi\rangle^{-q},
+\qquad \xi\in V,\quad q=0,1,2,\ldots.
+\]
+
+Here \(\widehat{\zeta u}(\xi)=\langle u,\zeta(x)e^{-ix\cdot\xi}\rangle\). This pairing is a smooth function of \(\xi\): each derivative differentiates the compactly supported test function, and its finitely many seminorms control the distribution pairing. This coordinate Fourier criterion is the definition needed for the next proof. Its coordinate-invariance extension is additional context.
+\end{definition}
+\begin{proof}
+Here \(\widehat{\zeta u}(\xi)=\langle u,\zeta(x)e^{-ix\cdot\xi}\rangle\). This pairing is a smooth function of \(\xi\): each derivative differentiates the compactly supported test function, and its finitely many seminorms control the distribution pairing. This coordinate Fourier criterion is the definition needed for the next proof. Its coordinate-invariance extension is additional context.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-04/reconstructions/20261005-restored-oscillatory/oscillatory-distributions-and-order.md:106-113}
+\unituses{\ref{ma:differentiation-and-integration-of-distributional-parameters}, \ref{ma:continuous-partials-and-higher-derivatives}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/oscillatory-distributions-and-order.md:106-113}\end{unitnotes}
+
+\section{Frequency projection}
+\begin{standing}X is open in R\textasciicircum{}n, n>=1. Fourier transform uses exp(-ix dot xi) and inverse factor(2pi)\textasciicircum{}-n. Pairings are complex bilinear. L is positive nondecreasing with L0=1, k<=Lk and L(k+1)<=Q Lk. Frequency cones are positive-scaling-invariant subsets of nonzero real covectors; angular closure means closure on the unit sphere. L-regularity uses a strongly bounded E-prime sequence with one compact support and uniform finite order, equal to u on one fixed neighborhood and satisfying A(B L\_N/|xi|)\textasciicircum{}N on one open cone. A controlled amplitude has one compact support and, for each fixed alpha, bounds C\_alpha(B\_alpha L\_N)\textasciicircum{}|beta| for derivatives alpha+beta with|beta|<=N. Ordinary smooth wavefront instead uses one fixed cutoff and arbitrary rapid-decay powers.\end{standing}
+\begin{definition}[The singular frequency set tests open conic neighborhoods of a compact distribution transform]\label{ma:singular-frequency-set-definition}
+For a compactly supported distribution \(v\) on \(\mathbb R^n\), let
+\begin{equation*}
+\Sigma(v)=\{\xi\ne0:\widehat v
+       \text{ is not rapidly decreasing on any open cone about }\xi\}.
+\tag{G1}
+\end{equation*}
+Rapid decrease means that every weighted supremum
+\(\sup_\xi(1+|\xi|)^q|\widehat v(\xi)|\) on that cone is finite. It does not mean decrease on just one ray.
+\end{definition}
+\begin{unitnotes}\unitsource{AN-01/src/cones-and-derivative-growth-wavefronts.md:360-367}\end{unitnotes}
+\begin{standing}X is open in R\textasciicircum{}n, n>=1. Fourier transform uses exp(-ix dot xi) and inverse factor(2pi)\textasciicircum{}-n. Pairings are complex bilinear. L is positive nondecreasing with L0=1, k<=Lk and L(k+1)<=Q Lk. Frequency cones are positive-scaling-invariant subsets of nonzero real covectors; angular closure means closure on the unit sphere. L-regularity uses a strongly bounded E-prime sequence with one compact support and uniform finite order, equal to u on one fixed neighborhood and satisfying A(B L\_N/|xi|)\textasciicircum{}N on one open cone. A controlled amplitude has one compact support and, for each fixed alpha, bounds C\_alpha(B\_alpha L\_N)\textasciicircum{}|beta| for derivatives alpha+beta with|beta|<=N. Ordinary smooth wavefront instead uses one fixed cutoff and arbitrary rapid-decay powers.\end{standing}
+\begin{theorem}[Compact support identifies the singular frequency projection and gives uniform localization]\label{ma:compact-wavefront-frequency-projection}
+For every compactly supported \(v\),
+\begin{equation*}
+\Sigma(v)=\{\xi\ne0:\text{there is }x\text{ with }(x,\xi)\in
+                                      \operatorname{WF}(v)\}.
+\tag{G2}
+\end{equation*}
+This projection is closed in \(\mathbb R^n\setminus0\). More generally, if \(X\) is open and \(\Gamma\) is relatively closed and conic in \(X\times(\mathbb R^n\setminus0)\), then \(\operatorname{WF}(u)\subset\Gamma\) holds exactly when
+\begin{equation*}
+\sup_{\xi\in V}(1+|\xi|)^q
+                |\widehat{\chi u}(\xi)|<\infty
+ \quad\text{for every }q\ge0
+\tag{G3}
+\end{equation*}
+for every \(\chi\in C_c^\infty(X)\) and closed cone \(V\subset\mathbb R^n\) such that
+\((\operatorname{supp}\chi\times(V\setminus0))\cap\Gamma=\varnothing\).
+\end{theorem}
+\begin{proof}
+If \(\xi_0\notin\Sigma(v)\), the cutoff-convolution estimate makes every compact localization rapidly decreasing on a smaller cone about \(\xi_0\). Thus there is no wavefront pair with that covector.
+
+For the converse, suppose every \((x,\xi_0)\) is regular. Put \(K=\operatorname{supp}v\). At each \(x\in K\), choose a cutoff equal to one near \(x\) and an open regular cone containing \(\xi_0\). Finitely many smaller base neighborhoods cover \(K\). A finite smooth partition gives compact functions \(\chi_j\) supported in these neighborhoods, with \(\sum_j\chi_j=1\) near \(K\). Choose one open cone about \(\xi_0\) whose angular closure lies in all the finitely many regular cones. The convolution estimate makes each \(\widehat{\chi_jv}\) rapidly decreasing there. Since \(v=\sum_j\chi_jv\), their finite sum proves \(\xi_0\notin\Sigma(v)\). If \(K\) is empty, \(v=0\) and the assertion is immediate.
+
+For closedness, all wavefront base points lie in \(K\). Given a convergent sequence of nonzero projected covectors with nonzero limit, choose witnessing base points in \(K\). A subsequence of those points converges, and closedness of wavefront supplies a witness for the limiting covector. Compact support is what makes this projection argument valid.
+
+\textbf{Proof of (G3).} Smooth multiplication and locality give
+\(\operatorname{WF}(\chi u)\subset\operatorname{WF}(u)\cap
+(\operatorname{supp}\chi\times(\mathbb R^n\setminus0))\).
+The zero extension of \(\chi u\) to all of \(\mathbb R^n\) has no additional singularities, because its support is a compact subset of \(X\). By (G2), its set \(\Sigma\) misses \(V\setminus0\). Cover the compact set \(V\cap S^{n-1}\) by finitely many open cones of rapid decrease. Taking the maximum of their constants for each \(q\) proves (G3) for \(|\xi|\ge1\). The transform of a compact distribution is a continuous polynomially bounded function, so the bounded-frequency part also has a finite supremum. If \(V\cap S^{n-1}\) is empty, only that bounded part remains.
+
+Conversely, at any pair outside \(\Gamma\), relative closedness supplies a compact cutoff equal to one near the base point and a closed cone whose interior contains the covector, with the product disjoint from \(\Gamma\). Formula (G3) makes that pair regular. This proves the characterization. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/cones-and-derivative-growth-wavefronts.md:369-383}
+\unituses{\ref{ma:singular-frequency-set-definition}, \ref{ma:fourier-cutoff-stability-and-the-local-wavefront-definition-an01}, \ref{ma:compact-distribution-fourier-function}, \ref{ma:every-compact-set-admits-a-finite-smooth-partition-subordinate-to-an-arbitrary-open-cover-an01}, \ref{ma:euclidean-compactness-equivalences}}\end{unitnotes}
+
+\section{Local reflected wave parametrices}
+\begin{standing}Spatial dimension n>=1, Fourier inverse (2pi)\textasciicircum{}(-n) integral exp(i z dot xi), real xi, integer nu>=0. Families are smooth in right time with values in spatial tempered distributions; causal extension is zero for t<0. No boundary, bundle, curved metric or reflection hypothesis is needed for this assertion. The wavefront assertion is local away from the spacetime vertex and uses smooth coordinates flattening the nonzero forward cone.\end{standing}
+\begin{lemma}[Away from its vertex a wave cone power is conormal]\label{ma:reflected-component-53}
+\begin{equation*}
+E_\nu(t,z)=
+  \frac{\nu!\,\boldsymbol1_{t>0}}
+             {2^{2\nu+1}\pi^{(n-1)/2}\Gamma(\nu+1)}
+        D_{\nu-(n-1)/2}(t^2-|z|^2)
+ \quad\text{away from }(0,0).
+\tag{FW8}
+\end{equation*}
+
+Indeed the scalar coefficient at index \(\nu\) is one fourth the preceding one, whereas the displayed wave derivative contributes \(4\nu\). Formula (FW6), rather than a pullback through \(dq=0\), is the definition at the vertex. For positive exponent (FW8) contains the additional full factor \(\Gamma(\nu+1-(n-1)/2)^{-1}\) through the definition of \(D_a\), exactly as in (FW4). For zero exponent it is a step distribution; for negative integer exponent it is the retained cone delta derivative; for negative half-integer exponent it is the specified derivative distribution. This covers the dimensional and resonant cases used in this lesson.
+
+In coordinates \((q,w)\) flattening a nonzero cone, (FW8) is a finite-order one-variable distribution multiplied by a smooth coefficient. Its singular covectors are normal to \(q=0\). To verify the assertion directly, insert a compact cutoff and Fourier test. If the tangential frequency has a fixed positive fraction of the total frequency, repeated integration by parts in a tangential coordinate gives any prescribed negative power; the finite order of \(D_a\) costs only a fixed polynomial power of the normal frequency. On a smaller cone of directions the chosen tangential component is still bounded below, so this proves rapid decrease in every nonnormal direction. Away from \(q=0\) the distribution is a smooth function, including zero on the exterior. This is precisely the conormal assertion in Section 1; it does not presume a global spectral kernel.
+\end{lemma}
+\begin{proof}
+\begin{equation*}
+E_\nu(t,z)=
+  \frac{\nu!\,\boldsymbol1_{t>0}}
+             {2^{2\nu+1}\pi^{(n-1)/2}\Gamma(\nu+1)}
+        D_{\nu-(n-1)/2}(t^2-|z|^2)
+ \quad\text{away from }(0,0).
+\tag{FW8}
+\end{equation*}
+
+Indeed the scalar coefficient at index \(\nu\) is one fourth the preceding one, whereas the displayed wave derivative contributes \(4\nu\). Formula (FW6), rather than a pullback through \(dq=0\), is the definition at the vertex. For positive exponent (FW8) contains the additional full factor \(\Gamma(\nu+1-(n-1)/2)^{-1}\) through the definition of \(D_a\), exactly as in (FW4). For zero exponent it is a step distribution; for negative integer exponent it is the retained cone delta derivative; for negative half-integer exponent it is the specified derivative distribution. This covers the dimensional and resonant cases used in this lesson.
+
+In coordinates \((q,w)\) flattening a nonzero cone, (FW8) is a finite-order one-variable distribution multiplied by a smooth coefficient. Its singular covectors are normal to \(q=0\). To verify the assertion directly, insert a compact cutoff and Fourier test. If the tangential frequency has a fixed positive fraction of the total frequency, repeated integration by parts in a tangential coordinate gives any prescribed negative power; the finite order of \(D_a\) costs only a fixed polynomial power of the normal frequency. On a smaller cone of directions the chosen tangential component is still bounded below, so this proves rapid decrease in every nonnormal direction. Away from \(q=0\) the distribution is a smooth function, including zero on the exterior. This is precisely the conormal assertion in Section 1; it does not presume a global spectral kernel.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-operators-and-boundary-problems/src/reflected-wave-parametrices.md:983-994}
+\unituses{\ref{ma:reflected-component-52}, \texttt{elliptic-operators-and-boundary-problems/prerequisite-bridges\#2}, \texttt{elliptic-operators-and-boundary-problems/prerequisite-bridges\#3}}\end{unitnotes}
+
+\section{Oscillatory wavefront}
+\begin{standing}Base U is open in R\textasciicircum{}n, n>=1, and theta is in R\textasciicircum{}N minus0, N>=1. The real smooth phase is degree one in theta and has nonzero full differential. The amplitude vanishes for |theta|<=1, and its base/unit-direction support has fixed compact closure strictly inside the phase cone; all families retain this margin. General oscillatory construction and wavefront bounds use0<rho<=1,0<=delta<1, with no delta<rho restriction. From the order conventions onward the symbols are ordinary S(1,0), not assumed classical. Fourier transform has exponential exp(-ix.xi) and inverse factor(2pi)\textasciicircum{}(-n); pairings are bilinear. For a clean phase the critical set is smooth, has tangent ker d(phi\_theta), rank N-e, and dimension n+e. The normalized prefactor is(2pi)\textasciicircum{}(-(n+2N-2e)/4), with amplitude order m+(n-2N-2e)/4. A frequency-graph assertion is local on a sufficiently small cone, with compact tangential/fiber support and H homogeneous of degree one. All low-frequency changes are treated as smooth terms. The local representation order is not by itself an intrinsic-class theorem or a Sobolev endpoint.\end{standing}
+\begin{theorem}[The wavefront set lies in the closed set of critical covectors]\label{ma:oscillatory-wavefront-critical-covector-inclusion}
+For the distribution of Theorem 1.1,
+
+\begin{equation*}
+\operatorname{WF}(u)\subset\mathcal A.
+\tag{2.2}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Take \((x_0,\xi_0)\notin\mathcal A\). Choose \(\zeta\in C_c^\infty(U)\), equal to one near \(x_0\), and an open frequency cone \(V\) containing \(\xi_0\), so that \((\operatorname{supp}\zeta\times\overline V)\cap\mathcal A=\varnothing\) in the punctured cotangent bundle. Shrink these neighborhoods so their angular closures have the same separation. For the cutoff distributions \(u_\varepsilon\) in (1.2), the localized Fourier transform has phase \(\phi(x,\theta)-x\cdot\xi\). Put \(R=|\xi|\geq2\).
+
+Split the integral with smooth cutoffs into \(r\leq cR\) and \(r\geq cR/2\), taking \(c>0\) small. The splitting cutoffs are bounded ordinary symbols of order zero uniformly in \(R\): their positive derivatives are \(O(R^{-j})=O(r^{-j})\) on their transition annulus. Together with \(\chi(\varepsilon\theta)\), they give amplitudes bounded uniformly in both \(\varepsilon\) and \(R\) in the original symbol class.
+
+On the first region, \(|\phi_x'|\leq Cr\), hence \(|\phi_x'-\xi|\geq R/2\). Use
+
+\[
+B_\xi=\frac{\phi_x'-\xi}{i|\phi_x'-\xi|^2}\cdot\partial_x.
+\]
+
+It fixes the exponential, and every base derivative of its coefficients is \(O(R^{-1})\). After \(M\) integrations by parts, derivatives of the amplitude cost at most \(\langle\theta\rangle^{M\delta}\); neither frequency cutoff has a base derivative. The absolute integral is bounded, uniformly in \(\varepsilon\), by
+
+\[
+C_M R^{-M}\int_{1\leq r\leq cR}
+\langle\theta\rangle^{\mu+M\delta}\,d\theta
+\leq C'_M(1+\log R)
+R^{\max(\mu+N,0)-M(1-\delta)}.
+\]
+
+Since \(1-\delta>0\), this is smaller than every prescribed inverse power after increasing \(M\).
+
+On the second region,
+
+\begin{equation*}
+A_\xi=|\phi_x'-\xi|^2+r^2|\phi_\theta'|^2
+\geq c_1(r+R)^2.
+\tag{2.3}
+\end{equation*}
+
+To prove this, write \(\omega=\theta/r\), \(\eta=\xi/R\), and \(t=r/R\). When \(t\) ranges in a fixed compact interval bounded away from zero, use the compact set of \((x,\omega)\in K\) with \(x\in\operatorname{supp}\zeta\), \(|\omega|=1\), together with \(\eta\in\overline V\cap S^{n-1}\). A zero of \((t\phi_x'(x,\omega)-\eta,t\phi_\theta'(x,\omega))\) would yield a critical covector in the excluded product neighborhood. For sufficiently large \(t\), the original estimate gives
+
+\[
+\bigl(|\phi_x'-\xi|^2+r^2|\phi_\theta'|^2\bigr)^{1/2}
+\geq c_0r-R\geq c_0r/2.
+\]
+
+These two bounds imply (2.3) on the amplitude support and in a fixed surrounding conic neighborhood.
+
+Replace \(\phi_x'\) by \(\phi_x'-\xi\) in (1.3), and \(A\) by \(A_\xi\), obtaining \(L_\xi\). On \(r\geq cR/2\), its base coefficients have bounds \(C_{\alpha,\beta}r^{-1-|\alpha|}\) and its phase-variable coefficients have bounds \(C_{\alpha,\beta}r^{-|\alpha|}\), uniformly for \(\xi\in V\). Indeed \(R\leq2r/c\), (2.3) controls the denominator, and all differentiated numerators have their ordinary homogeneous bounds. Thus \(L_\xi^t\) lowers general symbol order by \(\kappa\), uniformly including all derivatives of both cutoff families. After \(M\) integrations the absolute integral is at most
+
+\[
+C_M\int_{r\geq cR/2}
+\langle\theta\rangle^{\mu-M\kappa}\,d\theta
+\leq C'_M R^{\mu+N-M\kappa},
+\]
+
+when \(\mu-M\kappa<-N\). Increase \(M\) to obtain every prescribed inverse power.
+
+For each \(q\), the two regions therefore give
+
+\[
+|\widehat{\zeta u_\varepsilon}(\xi)|
+\leq C_q(1+|\xi|)^{-q},\qquad \xi\in V,\ |\xi|\geq2,
+\]
+
+with \(C_q\) independent of \(\varepsilon\). For each fixed \(\xi\), Theorem 1.1 applied to the test function \(\zeta(x)e^{-ix\cdot\xi}\) gives \(\widehat{\zeta u_\varepsilon}(\xi)\to\widehat{\zeta u}(\xi)\). The same bound passes to this limit, giving the Fourier decay that excludes \((x_0,\xi_0)\) from the wavefront set. ∎
+\end{proof}
+\begin{unitnotes}\unitsource{AN-04/reconstructions/20261005-restored-oscillatory/oscillatory-distributions-and-order.md:123-128}
+\unitcredit{Lars Hörmander, \emph{Fourier integral operators. I} (1971); Proposition2.5.7, printedp123}
+\unituses{\ref{ma:oscillatory-cutoff-limit-general-symbol-types}, \ref{ma:homogeneous-phase-transpose-symbol-gain}, \ref{ma:scaled-frequency-cutoff-uniform-symbol-bounds}, \ref{ma:coordinate-fourier-wavefront-criterion-and-smoothness}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:euclidean-integrability-of-a-decaying-bracket-weight}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/oscillatory-distributions-and-order.md:123-128}\end{unitnotes}
+
+\section{Point source wavefront}
+\begin{standing}Pairings are complex bilinear and Fourier transform uses exp(-ix dot xi), inverse(2pi)\textasciicircum{}-n. For the quadratic results n>=2,A is real symmetric invertible,Q(x)=x\textasciicircum{}T A x,B(xi)=xi\textasciicircum{}T A\textasciicircum{}-1 xi,P\_A=sum(A\textasciicircum{}-1)\_jk partial\_j partial\_k,d\_A=sqrt(|det A|),and(p,q) is its positive/negative signature. For n>=3 alpha=1-n/2; U\_plus/minus is the unique global homogeneous extension of degree2-n of Q\textasciicircum{}*(s plus/minus i0)\textasciicircum{}alpha from punctured space, and V\_plus/minus is the same extension of Q\textasciicircum{}*chi\_plus/minus\textasciicircum{}alpha, with chi\_plus\textasciicircum{}beta=s\_+\textasciicircum{}beta/Gamma(beta+1) and chi\_minus\textasciicircum{}beta=chi\_plus\textasciicircum{}beta(-s), understood as entire distributions. In n2,U\_plus/minus=log|Q| plus/minus i pi H(-Q),V\_plus=H(Q),V\_minus=H(-Q). c\_n=(2-n)|S\textasciicircum{}(n-1)| for n>=3 and c\_2=4pi. C\_plus/minus are nonvertex covectors(x,tau dQ(x)),Q(x)=0,plus/minus tau>0; C includes both signs. V is the full punctured vertex fibre; N is its subset B(xi)=0. For derivative-growth assertions L0=1,k<=Lk<=L(k+1)<=C Lk. Submersion pullbacks use scalar distribution pullbacks with their full absolute Jacobians.\end{standing}
+\begin{lemma}[A nonzero point source forces every nonzero cotangent direction at its location]\label{ma:nonzero-point-source-forces-full-wavefront-fibre}
+A finite constant-coefficient differential operator cannot enlarge ordinary wavefront. To recall the local argument, choose cutoffs inside a neighborhood on which a compact representative of \(u\) has rapid decay in a cone. Smooth localization gives that same decay, on a smaller cone, for every smooth compact multiplier there. The identity
+\(\rho\,\partial_j u=\partial_j(\rho u)-(\partial_j\rho)u\)
+then proves the derivative inclusion: its first term acquires only a Fourier polynomial, and the second is another localized multiplier. Iterate and take finite sums. Also every cutoff equal to one near zero leaves \(\widehat{\rho\delta_0}=1\). Hence
+\begin{equation*}
+Pu=c\delta_0,\quad c\ne0
+       \quad\Longrightarrow\quad
+       \mathcal V\subset\operatorname{WF}(u).
+\tag{Q14}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+A finite constant-coefficient differential operator cannot enlarge ordinary wavefront. To recall the local argument, choose cutoffs inside a neighborhood on which a compact representative of \(u\) has rapid decay in a cone. Smooth localization gives that same decay, on a smaller cone, for every smooth compact multiplier there. The identity
+\(\rho\,\partial_j u=\partial_j(\rho u)-(\partial_j\rho)u\)
+then proves the derivative inclusion: its first term acquires only a Fourier polynomial, and the second is another localized multiplier. Iterate and take finite sums. Also every cutoff equal to one near zero leaves \(\widehat{\rho\delta_0}=1\). Hence
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/quadratic-cones-point-sources-and-vertex-directions.md:266-274}
+\unituses{\ref{ma:smooth-wavefront-under-constant-differential-action}, \ref{ma:dirac-wavefront-at-every-growth-scale}}\end{unitnotes}
+
+\section{Quadratic wavefront}
+\begin{standing}Pairings are complex bilinear and Fourier transform uses exp(-ix dot xi), inverse(2pi)\textasciicircum{}-n. For the quadratic results n>=2,A is real symmetric invertible,Q(x)=x\textasciicircum{}T A x,B(xi)=xi\textasciicircum{}T A\textasciicircum{}-1 xi,P\_A=sum(A\textasciicircum{}-1)\_jk partial\_j partial\_k,d\_A=sqrt(|det A|),and(p,q) is its positive/negative signature. For n>=3 alpha=1-n/2; U\_plus/minus is the unique global homogeneous extension of degree2-n of Q\textasciicircum{}*(s plus/minus i0)\textasciicircum{}alpha from punctured space, and V\_plus/minus is the same extension of Q\textasciicircum{}*chi\_plus/minus\textasciicircum{}alpha, with chi\_plus\textasciicircum{}beta=s\_+\textasciicircum{}beta/Gamma(beta+1) and chi\_minus\textasciicircum{}beta=chi\_plus\textasciicircum{}beta(-s), understood as entire distributions. In n2,U\_plus/minus=log|Q| plus/minus i pi H(-Q),V\_plus=H(Q),V\_minus=H(-Q). c\_n=(2-n)|S\textasciicircum{}(n-1)| for n>=3 and c\_2=4pi. C\_plus/minus are nonvertex covectors(x,tau dQ(x)),Q(x)=0,plus/minus tau>0; C includes both signs. V is the full punctured vertex fibre; N is its subset B(xi)=0. For derivative-growth assertions L0=1,k<=Lk<=L(k+1)<=C Lk. Submersion pullbacks use scalar distribution pullbacks with their full absolute Jacobians.\end{standing}
+\begin{lemma}[Every dual null vertex covector is a limit of explicit nonvertex quadratic conormals]\label{ma:dual-null-covectors-approach-quadratic-conormals}
+For the lower bound retain any \(\xi\ne0\) with \(B(\xi)=0\), and let
+\begin{equation*}
+x_s=\frac{s}{2}A^{-1}\xi,\qquad s>0.
+ \quad\text{Then}\quad
+ Q(x_s)=\frac{s^2}{4}B(\xi)=0,\qquad dQ(x_s)=s\xi.
+\tag{Q16}
+\end{equation*}
+Each \(x_s\ne0\), so the already proved full nonvertex conormal formula contains \((x_s,\xi)\), with multiplier \(1/s\). Ordinary wavefront is closed in the punctured cotangent bundle; its complement is open directly from the cutoff-and-cone definition. Letting \(s\downarrow0\), while retaining the same nonzero \(\xi\), gives \((0,\xi)\). This proves every point of \(\mathcal N\). Together with (Q15) it proves equality and completes all cases. \(\square\)
+\end{lemma}
+\begin{proof}
+For the lower bound retain any \(\xi\ne0\) with \(B(\xi)=0\), and let
+\begin{equation*}
+x_s=\frac{s}{2}A^{-1}\xi,\qquad s>0.
+ \quad\text{Then}\quad
+ Q(x_s)=\frac{s^2}{4}B(\xi)=0,\qquad dQ(x_s)=s\xi.
+\tag{Q16}
+\end{equation*}
+Each \(x_s\ne0\), so the already proved full nonvertex conormal formula contains \((x_s,\xi)\), with multiplier \(1/s\). Ordinary wavefront is closed in the punctured cotangent bundle; its complement is open directly from the cutoff-and-cone definition. Letting \(s\downarrow0\), while retaining the same nonzero \(\xi\), gives \((0,\xi)\). This proves every point of \(\mathcal N\). Together with (Q15) it proves equality and completes all cases. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/quadratic-cones-point-sources-and-vertex-directions.md:285-292}
+\unituses{\ref{ma:fourier-cutoff-stability-and-the-local-wavefront-definition-an01}}\end{unitnotes}
+\begin{standing}Pairings are complex bilinear and Fourier transform uses exp(-ix dot xi), inverse(2pi)\textasciicircum{}-n. For the quadratic results n>=2,A is real symmetric invertible,Q(x)=x\textasciicircum{}T A x,B(xi)=xi\textasciicircum{}T A\textasciicircum{}-1 xi,P\_A=sum(A\textasciicircum{}-1)\_jk partial\_j partial\_k,d\_A=sqrt(|det A|),and(p,q) is its positive/negative signature. For n>=3 alpha=1-n/2; U\_plus/minus is the unique global homogeneous extension of degree2-n of Q\textasciicircum{}*(s plus/minus i0)\textasciicircum{}alpha from punctured space, and V\_plus/minus is the same extension of Q\textasciicircum{}*chi\_plus/minus\textasciicircum{}alpha, with chi\_plus\textasciicircum{}beta=s\_+\textasciicircum{}beta/Gamma(beta+1) and chi\_minus\textasciicircum{}beta=chi\_plus\textasciicircum{}beta(-s), understood as entire distributions. In n2,U\_plus/minus=log|Q| plus/minus i pi H(-Q),V\_plus=H(Q),V\_minus=H(-Q). c\_n=(2-n)|S\textasciicircum{}(n-1)| for n>=3 and c\_2=4pi. C\_plus/minus are nonvertex covectors(x,tau dQ(x)),Q(x)=0,plus/minus tau>0; C includes both signs. V is the full punctured vertex fibre; N is its subset B(xi)=0. For derivative-growth assertions L0=1,k<=Lk<=L(k+1)<=C Lk. Submersion pullbacks use scalar distribution pullbacks with their full absolute Jacobians.\end{standing}
+\begin{theorem}[Quadratic wavefront sets include the full vertex fibre or exactly its dual null cone]\label{ma:quadratic-wavefronts-including-the-vertex}
+For every nonsingular real symmetric \(A\) and every \(n\ge2\),
+\begin{equation*}
+\begin{aligned}
+ \operatorname{WF}(U_\pm)&=\mathcal C_\pm\cup\mathcal V,\\
+ \operatorname{WF}(V_+)&=
+    \mathcal C\cup
+       \begin{cases}\mathcal V,&n_+\ \hbox{odd},\\
+                     \mathcal N,&n_+\ \hbox{even},\end{cases}\\
+ \operatorname{WF}(V_-)&=
+    \mathcal C\cup
+       \begin{cases}\mathcal V,&n_-\ \hbox{odd},\\
+                     \mathcal N,&n_-\ \hbox{even}.\end{cases}
+ \end{aligned}
+\tag{Q13}
+\end{equation*}
+The first line uses the logarithmic \(U_\pm\) when \(n=2\). Empty quadratic cones and empty null fibers are allowed.
+\end{theorem}
+\begin{proof}
+Since \(dQ\ne0\) there, the exact submersion wavefront equality (WF15) and Lemma 1 give precisely \(\mathcal C_\pm\) for \(U_\pm\) and \(\mathcal C\) for \(V_\pm\). These distributions are smooth where \(Q\ne0\). Thus no nonvertex covector has been omitted or added.
+
+\textbf{Proof at a nonzero point source.} A finite constant-coefficient differential operator cannot enlarge ordinary wavefront. To recall the local argument, choose cutoffs inside a neighborhood on which a compact representative of \(u\) has rapid decay in a cone. Smooth localization gives that same decay, on a smaller cone, for every smooth compact multiplier there. The identity
+\(\rho\,\partial_j u=\partial_j(\rho u)-(\partial_j\rho)u\)
+then proves the derivative inclusion: its first term acquires only a Fourier polynomial, and the second is another localized multiplier. Iterate and take finite sums. Also every cutoff equal to one near zero leaves \(\widehat{\rho\delta_0}=1\). Hence
+\begin{equation*}
+Pu=c\delta_0,\quad c\ne0
+       \quad\Longrightarrow\quad
+       \mathcal V\subset\operatorname{WF}(u).
+\tag{Q14}
+\end{equation*}
+Theorem 3 applies this to each \(U_\pm\). The nonzero cases of Theorem 4 give the odd-signature cases for \(V_\pm\).
+
+\textbf{Proof when the source vanishes.} In an even-signature case, Theorem 4 gives \(P_AV_\pm=0\) everywhere. The analytic differential regularity theorem applies to this constant-coefficient operator, whose symbol in the convention \(D=-i\partial\) is \(-B(\xi)\). It gives
+\begin{equation*}
+\operatorname{WF}(V_\pm)\subset
+ \operatorname{WF}_A(V_\pm)\subset\{(x,\xi):\xi\ne0,\ B(\xi)=0\}.
+\tag{Q15}
+\end{equation*}
+This proves the required upper bound at zero, including when \(B\) is definite.
+
+For the lower bound retain any \(\xi\ne0\) with \(B(\xi)=0\), and let
+\begin{equation*}
+x_s=\frac{s}{2}A^{-1}\xi,\qquad s>0.
+ \quad\text{Then}\quad
+ Q(x_s)=\frac{s^2}{4}B(\xi)=0,\qquad dQ(x_s)=s\xi.
+\tag{Q16}
+\end{equation*}
+Each \(x_s\ne0\), so the already proved full nonvertex conormal formula contains \((x_s,\xi)\), with multiplier \(1/s\). Ordinary wavefront is closed in the punctured cotangent bundle; its complement is open directly from the cutoff-and-cone definition. Letting \(s\downarrow0\), while retaining the same nonzero \(\xi\), gives \((0,\xi)\). This proves every point of \(\mathcal N\). Together with (Q15) it proves equality and completes all cases. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/quadratic-cones-point-sources-and-vertex-directions.md:247-262}
+\unituses{\ref{ma:scalar-boundary-power-wavefronts}, \ref{ma:quadratic-boundary-point-source-coefficients}, \ref{ma:one-sided-quadratic-point-source-coefficients}, \ref{ma:nonzero-point-source-forces-full-wavefront-fibre}, \ref{ma:dual-null-covectors-approach-quadratic-conormals}, \ref{ma:noncharacteristic-smooth-pullback-and-its-exact-submersion-case-an01}, \ref{ma:analytic-differential-growth-regularity}, \ref{ma:growth-wavefront-scale-comparison}}\end{unitnotes}
+
+\section{Quadratic wavefront examples}
+\begin{standing}Pairings are complex bilinear and Fourier transform uses exp(-ix dot xi), inverse(2pi)\textasciicircum{}-n. For the quadratic results n>=2,A is real symmetric invertible,Q(x)=x\textasciicircum{}T A x,B(xi)=xi\textasciicircum{}T A\textasciicircum{}-1 xi,P\_A=sum(A\textasciicircum{}-1)\_jk partial\_j partial\_k,d\_A=sqrt(|det A|),and(p,q) is its positive/negative signature. For n>=3 alpha=1-n/2; U\_plus/minus is the unique global homogeneous extension of degree2-n of Q\textasciicircum{}*(s plus/minus i0)\textasciicircum{}alpha from punctured space, and V\_plus/minus is the same extension of Q\textasciicircum{}*chi\_plus/minus\textasciicircum{}alpha, with chi\_plus\textasciicircum{}beta=s\_+\textasciicircum{}beta/Gamma(beta+1) and chi\_minus\textasciicircum{}beta=chi\_plus\textasciicircum{}beta(-s), understood as entire distributions. In n2,U\_plus/minus=log|Q| plus/minus i pi H(-Q),V\_plus=H(Q),V\_minus=H(-Q). c\_n=(2-n)|S\textasciicircum{}(n-1)| for n>=3 and c\_2=4pi. C\_plus/minus are nonvertex covectors(x,tau dQ(x)),Q(x)=0,plus/minus tau>0; C includes both signs. V is the full punctured vertex fibre; N is its subset B(xi)=0. For derivative-growth assertions L0=1,k<=Lk<=L(k+1)<=C Lk. Submersion pullbacks use scalar distribution pullbacks with their full absolute Jacobians.\end{standing}
+\begin{exercise}[An analytically bent causal cone has the exact transformed conormals and a full vertex fibre]\label{ma:analytically-bent-causal-cone-wavefront}
+In one space dimension with speed one, let \(E_0(t,x)\) be the forward wave kernel of Corollary 6. For \(\kappa(r,z)=(r,z+r^2)\), compute all three wavefronts of
+\begin{equation*}
+v(r,z)=e^z\kappa^*E_0.
+\tag{B6}
+\end{equation*}
+Give its locally integrable density and the exact covectors on its two curved boundary branches.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The inverse is \((t,x)\mapsto(t,x-t^2)\); both maps are polynomial and their Jacobian determinant is one. The causal formula for \(m=1,k=0\) is
+\(E_0(t,x)=\tfrac12\boldsymbol1_{\{t\ge|x|\}}\) almost everywhere. Consequently
+\begin{equation*}
+v(r,z)=\tfrac12e^z\boldsymbol1_{\{r\ge|z+r^2|\}},\qquad
+ q(r,z)=r^2-(z+r^2)^2 .
+\tag{B7}
+\end{equation*}
+The zero-measure boundary does not affect this locally integrable density. The weight is nowhere zero and analytic. Since
+\begin{equation*}
+D\kappa(r,z)^T(\tau,\xi)=(\tau+2r\xi,\xi),\qquad
+ dq=(2r-4r(z+r^2),-2(z+r^2)),
+\tag{B8}
+\end{equation*}
+Proposition 12 gives the nonvertex pairs \((r,z;\lambda\,dq)\) with \(r>0\), \(z=\pm r-r^2\), \(\lambda\ne0\), together with the entire punctured fiber at \((0,0)\). There are no other pairs. On the branch \(z=\varepsilon r-r^2\), \(\varepsilon=\pm1\), the covector is
+\begin{equation*}
+dq=(2r-4\varepsilon r^2,-2\varepsilon r).
+\tag{B9}
+\end{equation*}
+Its pairing with the tangent \((1,\varepsilon-2r)\) is zero. Both signs of every nonzero multiple occur. This proves the formulas displayed in the figure for smooth, analytic and every admitted derivative-growth wavefront. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/quadratic-cones-point-sources-and-vertex-directions.md:698-703}
+\unituses{\ref{ma:causal-wave-power-wavefronts-and-speed}, \ref{ma:analytic-coordinate-and-weight-covariance}, \ref{ma:exact-wavefront-covariance-under-a-diffeomorphism-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}Pairings are complex bilinear and Fourier transform uses exp(-ix dot xi), inverse(2pi)\textasciicircum{}-n. For the quadratic results n>=2,A is real symmetric invertible,Q(x)=x\textasciicircum{}T A x,B(xi)=xi\textasciicircum{}T A\textasciicircum{}-1 xi,P\_A=sum(A\textasciicircum{}-1)\_jk partial\_j partial\_k,d\_A=sqrt(|det A|),and(p,q) is its positive/negative signature. For n>=3 alpha=1-n/2; U\_plus/minus is the unique global homogeneous extension of degree2-n of Q\textasciicircum{}*(s plus/minus i0)\textasciicircum{}alpha from punctured space, and V\_plus/minus is the same extension of Q\textasciicircum{}*chi\_plus/minus\textasciicircum{}alpha, with chi\_plus\textasciicircum{}beta=s\_+\textasciicircum{}beta/Gamma(beta+1) and chi\_minus\textasciicircum{}beta=chi\_plus\textasciicircum{}beta(-s), understood as entire distributions. In n2,U\_plus/minus=log|Q| plus/minus i pi H(-Q),V\_plus=H(Q),V\_minus=H(-Q). c\_n=(2-n)|S\textasciicircum{}(n-1)| for n>=3 and c\_2=4pi. C\_plus/minus are nonvertex covectors(x,tau dQ(x)),Q(x)=0,plus/minus tau>0; C includes both signs. V is the full punctured vertex fibre; N is its subset B(xi)=0. For derivative-growth assertions L0=1,k<=Lk<=L(k+1)<=C Lk. Submersion pullbacks use scalar distribution pullbacks with their full absolute Jacobians.\end{standing}
+\begin{exercise}[Closing punctured cone conormals recovers only null vertex directions, not a full point-source fibre]\label{ma:punctured-conormal-closure-misses-point-source-directions}
+For the distribution in Exercise 10, determine the fiber at zero of the closure, in the punctured cotangent space, of its nonvertex conormal set. Compare it with the actual wavefront fiber.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Write the nonvertex covector on branch \(\varepsilon\) as
+\begin{equation*}
+\lambda\,dq
+           =2r\lambda(1-2\varepsilon r,-\varepsilon).
+\tag{B10}
+\end{equation*}
+If these covectors tend to a finite nonzero \((\tau,\xi)\) as the base tends to zero, pass to one branch along a subsequence. The second component shows that \(2r\lambda\) has a finite limit \(b=-\varepsilon\xi\); the first then has limit \(b\). The limit is nonzero only if \(b\ne0\). Conversely, take \(\lambda=b/(2r)\) for any \(b\ne0\) and let \(r\downarrow0\). The resulting fiber is exactly
+\begin{equation*}
+\{(\tau,\xi)\ne0:\tau^2=\xi^2\}.
+\tag{B11}
+\end{equation*}
+It has four directions on the unit circle. The actual wavefront at zero, by Theorem 11 and (B4), is the whole punctured plane: the point source supplies the other directions. For example \((1,0)\) is in all three wavefronts and is absent from this conormal closure. Taking the closure is necessary to retain the limiting null covectors, but cannot replace the separate vertex argument. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/quadratic-cones-point-sources-and-vertex-directions.md:725-725}
+\unituses{\ref{ma:analytically-bent-causal-cone-wavefront}, \ref{ma:quadratic-and-causal-wavefronts-at-all-growth-scales}}\end{unitnotes}
+
+\section{Scalar boundary wavefront}
+\begin{standing}Pairings are complex bilinear and Fourier transform uses exp(-ix dot xi), inverse(2pi)\textasciicircum{}-n. For the quadratic results n>=2,A is real symmetric invertible,Q(x)=x\textasciicircum{}T A x,B(xi)=xi\textasciicircum{}T A\textasciicircum{}-1 xi,P\_A=sum(A\textasciicircum{}-1)\_jk partial\_j partial\_k,d\_A=sqrt(|det A|),and(p,q) is its positive/negative signature. For n>=3 alpha=1-n/2; U\_plus/minus is the unique global homogeneous extension of degree2-n of Q\textasciicircum{}*(s plus/minus i0)\textasciicircum{}alpha from punctured space, and V\_plus/minus is the same extension of Q\textasciicircum{}*chi\_plus/minus\textasciicircum{}alpha, with chi\_plus\textasciicircum{}beta=s\_+\textasciicircum{}beta/Gamma(beta+1) and chi\_minus\textasciicircum{}beta=chi\_plus\textasciicircum{}beta(-s), understood as entire distributions. In n2,U\_plus/minus=log|Q| plus/minus i pi H(-Q),V\_plus=H(Q),V\_minus=H(-Q). c\_n=(2-n)|S\textasciicircum{}(n-1)| for n>=3 and c\_2=4pi. C\_plus/minus are nonvertex covectors(x,tau dQ(x)),Q(x)=0,plus/minus tau>0; C includes both signs. V is the full punctured vertex fibre; N is its subset B(xi)=0. For derivative-growth assertions L0=1,k<=Lk<=L(k+1)<=C Lk. Submersion pullbacks use scalar distribution pullbacks with their full absolute Jacobians.\end{standing}
+\begin{lemma}[A polynomial half-line Fourier density has rapid localized decay in the opposite direction]\label{ma:one-sided-fourier-support-localizes-to-one-wavefront-sign}
+Corollary 3.2 of the boundary-power reading gives
+\[
+ \widehat b_+^\alpha(\eta)
+   =\frac{2\pi e^{i\pi\alpha/2}}{\Gamma(-\alpha)}
+      \boldsymbol1_{\{\eta>0\}}\eta^{-\alpha-1}.
+\]
+The exponent at zero is greater than \(-1\). For a compact smooth cutoff \(\rho\), the product-transform formula gives an absolutely convergent convolution with \(\widehat\rho\). If \(\xi<-1\), its absolute value is at most
+\[
+ C_M\int_0^\infty \eta^{-\alpha-1}
+                 (1+|\xi|+\eta)^{-M}\,d\eta
+ \le C'_M(1+|\xi|)^{-M-\alpha}.
+\]
+\end{lemma}
+\begin{proof}
+Corollary 3.2 of the boundary-power reading gives
+\[
+ \widehat b_+^\alpha(\eta)
+   =\frac{2\pi e^{i\pi\alpha/2}}{\Gamma(-\alpha)}
+      \boldsymbol1_{\{\eta>0\}}\eta^{-\alpha-1}.
+\]
+The exponent at zero is greater than \(-1\). For a compact smooth cutoff \(\rho\), the product-transform formula gives an absolutely convergent convolution with \(\widehat\rho\). If \(\xi<-1\), its absolute value is at most
+\[
+ C_M\int_0^\infty \eta^{-\alpha-1}
+                 (1+|\xi|+\eta)^{-M}\,d\eta
+ \le C'_M(1+|\xi|)^{-M-\alpha}.
+\]
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/quadratic-cones-point-sources-and-vertex-directions.md:39-49}
+\unituses{\ref{ma:boundary-power-one-sided-fourier-support}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:compact-distribution-product-fourier-convolution}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}Pairings are complex bilinear and Fourier transform uses exp(-ix dot xi), inverse(2pi)\textasciicircum{}-n. For the quadratic results n>=2,A is real symmetric invertible,Q(x)=x\textasciicircum{}T A x,B(xi)=xi\textasciicircum{}T A\textasciicircum{}-1 xi,P\_A=sum(A\textasciicircum{}-1)\_jk partial\_j partial\_k,d\_A=sqrt(|det A|),and(p,q) is its positive/negative signature. For n>=3 alpha=1-n/2; U\_plus/minus is the unique global homogeneous extension of degree2-n of Q\textasciicircum{}*(s plus/minus i0)\textasciicircum{}alpha from punctured space, and V\_plus/minus is the same extension of Q\textasciicircum{}*chi\_plus/minus\textasciicircum{}alpha, with chi\_plus\textasciicircum{}beta=s\_+\textasciicircum{}beta/Gamma(beta+1) and chi\_minus\textasciicircum{}beta=chi\_plus\textasciicircum{}beta(-s), understood as entire distributions. In n2,U\_plus/minus=log|Q| plus/minus i pi H(-Q),V\_plus=H(Q),V\_minus=H(-Q). c\_n=(2-n)|S\textasciicircum{}(n-1)| for n>=3 and c\_2=4pi. C\_plus/minus are nonvertex covectors(x,tau dQ(x)),Q(x)=0,plus/minus tau>0; C includes both signs. V is the full punctured vertex fibre; N is its subset B(xi)=0. For derivative-growth assertions L0=1,k<=Lk<=L(k+1)<=C Lk. Submersion pullbacks use scalar distribution pullbacks with their full absolute Jacobians.\end{standing}
+\begin{lemma}[Every real normalized one-sided power is nonsmooth at the origin]\label{ma:one-sided-normalized-powers-are-nonsmooth}
+\[
+ \partial_s(\rho\ell_+)=\rho b_+^{-1}+\rho'\ell_+ .
+\]
+The second term is smooth and compactly supported, since \(\rho'\) vanishes near zero. The first has rapid Fourier decrease on the negative ray by the preceding calculation. Fourier differentiation and division by \(i\xi\) there give the same decrease for \(\rho\ell_+\). Its unbounded logarithm at zero supplies the positive ray. Conjugation again gives the lower sign.
+
+Each \(\chi_+^\beta\) is real, supported in \([0,\infty)\), smooth away from zero and nonzero. At a negative integer it is a nonzero delta derivative. At every other real parameter it has the nonzero density \(s^\beta/\Gamma(\beta+1)\) on \(s>0\). If it were smooth at zero, its vanishing on the negative side would force every Taylor coefficient there to vanish. Taylor's estimate of order \(N>\beta\), compared with that density as \(s\downarrow0\), is impossible. A nonzero delta derivative is also not smooth: a continuous function supported at a point is zero. Thus zero is its singular base point. For a real cutoff and a real distribution, the Fourier values in opposite directions are complex conjugates. Regularity in one ray is consequently equivalent to regularity in the other. Projection and conicity give both rays. Reflection proves the assertion for \(\chi_-^\beta\). \(\square\)
+\end{lemma}
+\begin{proof}
+\[
+ \partial_s(\rho\ell_+)=\rho b_+^{-1}+\rho'\ell_+ .
+\]
+The second term is smooth and compactly supported, since \(\rho'\) vanishes near zero. The first has rapid Fourier decrease on the negative ray by the preceding calculation. Fourier differentiation and division by \(i\xi\) there give the same decrease for \(\rho\ell_+\). Its unbounded logarithm at zero supplies the positive ray. Conjugation again gives the lower sign.
+
+Each \(\chi_+^\beta\) is real, supported in \([0,\infty)\), smooth away from zero and nonzero. At a negative integer it is a nonzero delta derivative. At every other real parameter it has the nonzero density \(s^\beta/\Gamma(\beta+1)\) on \(s>0\). If it were smooth at zero, its vanishing on the negative side would force every Taylor coefficient there to vanish. Taylor's estimate of order \(N>\beta\), compared with that density as \(s\downarrow0\), is impossible. A nonzero delta derivative is also not smooth: a continuous function supported at a point is zero. Thus zero is its singular base point. For a real cutoff and a real distribution, the Fourier values in opposite directions are complex conjugates. Regularity in one ray is consequently equivalent to regularity in the other. Projection and conicity give both rays. Reflection proves the assertion for \(\chi_-^\beta\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/quadratic-cones-point-sources-and-vertex-directions.md:55-59}
+\unituses{\ref{ma:normalized-one-sided-power-entire-family}, \ref{ma:continuous-partials-and-higher-derivatives}, \ref{ma:fourier-cutoff-stability-and-the-local-wavefront-definition-an01}}\end{unitnotes}
+\begin{standing}Pairings are complex bilinear and Fourier transform uses exp(-ix dot xi), inverse(2pi)\textasciicircum{}-n. For the quadratic results n>=2,A is real symmetric invertible,Q(x)=x\textasciicircum{}T A x,B(xi)=xi\textasciicircum{}T A\textasciicircum{}-1 xi,P\_A=sum(A\textasciicircum{}-1)\_jk partial\_j partial\_k,d\_A=sqrt(|det A|),and(p,q) is its positive/negative signature. For n>=3 alpha=1-n/2; U\_plus/minus is the unique global homogeneous extension of degree2-n of Q\textasciicircum{}*(s plus/minus i0)\textasciicircum{}alpha from punctured space, and V\_plus/minus is the same extension of Q\textasciicircum{}*chi\_plus/minus\textasciicircum{}alpha, with chi\_plus\textasciicircum{}beta=s\_+\textasciicircum{}beta/Gamma(beta+1) and chi\_minus\textasciicircum{}beta=chi\_plus\textasciicircum{}beta(-s), understood as entire distributions. In n2,U\_plus/minus=log|Q| plus/minus i pi H(-Q),V\_plus=H(Q),V\_minus=H(-Q). c\_n=(2-n)|S\textasciicircum{}(n-1)| for n>=3 and c\_2=4pi. C\_plus/minus are nonvertex covectors(x,tau dQ(x)),Q(x)=0,plus/minus tau>0; C includes both signs. V is the full punctured vertex fibre; N is its subset B(xi)=0. For derivative-growth assertions L0=1,k<=Lk<=L(k+1)<=C Lk. Submersion pullbacks use scalar distribution pullbacks with their full absolute Jacobians.\end{standing}
+\begin{lemma}[Scalar negative boundary powers have one signed wavefront ray and real one-sided powers have both]\label{ma:scalar-boundary-power-wavefronts}
+For every real \(\alpha<0\),
+\begin{equation*}
+\operatorname{WF}(b_\pm^\alpha)
+   =\operatorname{WF}(\ell_\pm)
+   =\{(0,\tau):\ \pm\tau>0\}.
+\tag{Q2}
+\end{equation*}
+For every real \(\beta\),
+\begin{equation*}
+\operatorname{WF}(\chi_+^\beta)
+ =\operatorname{WF}(\chi_-^\beta)
+ =\{(0,\tau):\tau\ne0\}.
+\tag{Q3}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Corollary 3.2 of the boundary-power reading gives
+\[
+ \widehat b_+^\alpha(\eta)
+   =\frac{2\pi e^{i\pi\alpha/2}}{\Gamma(-\alpha)}
+      \boldsymbol1_{\{\eta>0\}}\eta^{-\alpha-1}.
+\]
+The exponent at zero is greater than \(-1\). For a compact smooth cutoff \(\rho\), the product-transform formula gives an absolutely convergent convolution with \(\widehat\rho\). If \(\xi<-1\), its absolute value is at most
+\[
+ C_M\int_0^\infty \eta^{-\alpha-1}
+                 (1+|\xi|+\eta)^{-M}\,d\eta
+ \le C'_M(1+|\xi|)^{-M-\alpha}.
+\]
+The last integral follows by \(\eta=(1+|\xi|)v\); it is finite for \(M>-\alpha\). Taking \(M\) arbitrarily large excludes every negative direction. The distribution is smooth away from zero. It is not smooth at zero, since on \(s>0\) it equals \(s^\alpha\), which is unbounded as \(s\downarrow0\). The ordinary wavefront projection theorem therefore supplies a direction at zero; conicity leaves exactly the positive ray. Complex conjugation gives the negative ray for \(b_-^\alpha\).
+
+For the logarithm, choose \(\rho=1\) near zero. Theorem 4.1 of that reading gives
+\[
+ \partial_s(\rho\ell_+)=\rho b_+^{-1}+\rho'\ell_+ .
+\]
+The second term is smooth and compactly supported, since \(\rho'\) vanishes near zero. The first has rapid Fourier decrease on the negative ray by the preceding calculation. Fourier differentiation and division by \(i\xi\) there give the same decrease for \(\rho\ell_+\). Its unbounded logarithm at zero supplies the positive ray. Conjugation again gives the lower sign.
+
+Each \(\chi_+^\beta\) is real, supported in \([0,\infty)\), smooth away from zero and nonzero. At a negative integer it is a nonzero delta derivative. At every other real parameter it has the nonzero density \(s^\beta/\Gamma(\beta+1)\) on \(s>0\). If it were smooth at zero, its vanishing on the negative side would force every Taylor coefficient there to vanish. Taylor's estimate of order \(N>\beta\), compared with that density as \(s\downarrow0\), is impossible. A nonzero delta derivative is also not smooth: a continuous function supported at a point is zero. Thus zero is its singular base point. For a real cutoff and a real distribution, the Fourier values in opposite directions are complex conjugates. Regularity in one ray is consequently equivalent to regularity in the other. Projection and conicity give both rays. Reflection proves the assertion for \(\chi_-^\beta\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/quadratic-cones-point-sources-and-vertex-directions.md:24-36}
+\unituses{\ref{ma:boundary-power-one-sided-fourier-support}, \ref{ma:logarithmic-boundary-power-identities}, \ref{ma:boundary-power-differentiation-and-homogeneity}, \ref{ma:normalized-one-sided-power-entire-family}, \ref{ma:one-sided-fourier-support-localizes-to-one-wavefront-sign}, \ref{ma:one-sided-normalized-powers-are-nonsmooth}, \ref{ma:fourier-cutoff-stability-and-the-local-wavefront-definition-an01}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}}\end{unitnotes}
+
+\section{Smooth wavefront localization}
+\begin{standing}The dimension n is at least one. Fourier transform uses exp(-i x dot xi) with inverse factor (2pi)\textasciicircum{}(-n), with complex-linear distribution pairings. U is the normalized spherical tube representation of the tempered distribution u; its boundary family B\_omega has ordinary Euclidean sphere average u. The growth sequence is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. Boundary L-regularity requires bounds A(B L\_k)\textasciicircum{}k for every real derivative of order k on one fixed complex ball intersected with |Im z|<1. Smooth boundary regularity permits separate constants C\_alpha on one common ball. Cauchy–Riemann equations identify imaginary derivatives with real derivatives. \end{standing}
+\begin{lemma}[Smooth wavefront localization survives a smaller cutoff and finite sums]\label{ma:smooth-wavefront-localization-survives-a-smaller-cutoff-and-finite-sums-an01}
+For completeness, the smooth sum rule needed in this last step follows directly from the Fourier cutoff argument already used in the conic lesson. If \(v,w\) are both smooth-wavefront regular at \((x_0,\xi)\), select their two compact cutoff witnesses and a new cutoff supported where both original cutoffs are one. Multiplication preserves rapid decay on a smaller cone by the convolution estimate: for compact \(f\),
+
+\begin{equation*}
+\widehat{bf}(\zeta)=(2\pi)^{-n}
+       \int\widehat b(\zeta-\eta)\widehat f(\eta)\,d\eta.
+\tag{16}
+\end{equation*}
+
+On the cone of rapid decay, distribute any output weight using
+\(1+|\zeta|\le(1+|\zeta-\eta|)(1+|\eta|)\) and take both decay exponents greater than the output exponent plus \(n+1\). Off that cone, separated unit directions give \(|\zeta-\eta|\ge c(|\zeta|+|\eta|)\); a cutoff decay exponent greater than the output exponent plus the polynomial order of \(\widehat f\) plus \(n+1\) is integrable. Formula (16) follows by Fourier inversion of the test in the compact distribution's finite-order norm. This proves the claimed preservation and makes the sum of the two new transforms rapidly decreasing. A smooth function has no smooth wavefront because its compact cutoff has rapidly decreasing transform. The analytic-to-smooth inclusion proved in the conic lesson applies to the other summand. Thus the two contributions above have no smooth wavefront at \((x_0,\xi)\), proving the lemma. \(\square\)
+\end{lemma}
+\begin{proof}
+For completeness, the smooth sum rule needed in this last step follows directly from the Fourier cutoff argument already used in the conic lesson. If \(v,w\) are both smooth-wavefront regular at \((x_0,\xi)\), select their two compact cutoff witnesses and a new cutoff supported where both original cutoffs are one. Multiplication preserves rapid decay on a smaller cone by the convolution estimate: for compact \(f\),
+
+\begin{equation*}
+\widehat{bf}(\zeta)=(2\pi)^{-n}
+       \int\widehat b(\zeta-\eta)\widehat f(\eta)\,d\eta.
+\tag{16}
+\end{equation*}
+
+On the cone of rapid decay, distribute any output weight using
+\(1+|\zeta|\le(1+|\zeta-\eta|)(1+|\eta|)\) and take both decay exponents greater than the output exponent plus \(n+1\). Off that cone, separated unit directions give \(|\zeta-\eta|\ge c(|\zeta|+|\eta|)\); a cutoff decay exponent greater than the output exponent plus the polynomial order of \(\widehat f\) plus \(n+1\) is integrable. Formula (16) follows by Fourier inversion of the test in the compact distribution's finite-order norm. This proves the claimed preservation and makes the sum of the two new transforms rapidly decreasing. A smooth function has no smooth wavefront because its compact cutoff has rapidly decreasing transform. The analytic-to-smooth inclusion proved in the conic lesson applies to the other summand. Thus the two contributions above have no smooth wavefront at \((x_0,\xi)\), proving the lemma. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/boundary-regularity-and-conic-decomposition.md:168-177}
+\unituses{\ref{ma:growth-wavefront-local-transfer}, \ref{ma:compact-wavefront-frequency-projection}, \ref{ma:controlled-smooth-cutoff-sequences}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+
+\section{Wavefront examples}
+\begin{standing}X is open in R\textasciicircum{}n, n>=1. Fourier transform uses exp(-ix dot xi) and inverse factor(2pi)\textasciicircum{}-n. Pairings are complex bilinear. L is positive nondecreasing with L0=1, k<=Lk and L(k+1)<=Q Lk. Frequency cones are positive-scaling-invariant subsets of nonzero real covectors; angular closure means closure on the unit sphere. L-regularity uses a strongly bounded E-prime sequence with one compact support and uniform finite order, equal to u on one fixed neighborhood and satisfying A(B L\_N/|xi|)\textasciicircum{}N on one open cone. A controlled amplitude has one compact support and, for each fixed alpha, bounds C\_alpha(B\_alpha L\_N)\textasciicircum{}|beta| for derivatives alpha+beta with|beta|<=N. Ordinary smooth wavefront instead uses one fixed cutoff and arbitrary rapid-decay powers.\end{standing}
+\begin{exercise}[A Fourier transform vanishing on one hyperplane still has every conic singular direction]\label{ma:delta-derivative-conic-singularities}
+In dimension \(n\ge2\), compute \(\operatorname{WF}_L(\partial_1\delta_0)\). Its Fourier transform is zero on \(\xi_1=0\); explain why this does not make those directions regular.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Outside the origin the distribution is zero. At the origin, every cutoff equal to one nearby leaves \(\partial_1\delta_0\) unchanged, since its value and first derivatives there agree with those of one. Its Fourier transform is \(i\xi_1\). Every open cone about a nonzero direction contains a vector \(\eta\) with \(\eta_1\ne0\), even when the original direction has first coordinate zero. Along \(t\eta\), the transform has magnitude \(t|\eta_1|\), so it is not rapidly decreasing in that cone. Thus its smooth wavefront set contains every nonzero covector over zero. Equation (23) and vanishing elsewhere give exactly that same set for \(\operatorname{WF}_L\). Regularity tests an open cone, not an individual ray. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/cones-and-derivative-growth-wavefronts.md:468-468}
+\unituses{\ref{ma:growth-wavefront-scale-comparison}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}}\end{unitnotes}
+\begin{standing}X is open in R\textasciicircum{}n, n>=1. Fourier transform uses exp(-ix dot xi) and inverse factor(2pi)\textasciicircum{}-n. Pairings are complex bilinear. L is positive nondecreasing with L0=1, k<=Lk and L(k+1)<=Q Lk. Frequency cones are positive-scaling-invariant subsets of nonzero real covectors; angular closure means closure on the unit sphere. L-regularity uses a strongly bounded E-prime sequence with one compact support and uniform finite order, equal to u on one fixed neighborhood and satisfying A(B L\_N/|xi|)\textasciicircum{}N on one open cone. A controlled amplitude has one compact support and, for each fixed alpha, bounds C\_alpha(B\_alpha L\_N)\textasciicircum{}|beta| for derivatives alpha+beta with|beta|<=N. Ordinary smooth wavefront instead uses one fixed cutoff and arbitrary rapid-decay powers.\end{standing}
+\begin{exercise}[A compact odd density retains conormal directions at its zeros and flat endpoints]\label{ma:zero-density-weight-retains-conormal-directions}
+Let
+\begin{equation*}
+\beta(s)=
+ \begin{cases}e^{-1/(1-s^2)},&|s|<1,\\0,&|s|\ge1,\end{cases}
+ \qquad b(s)=s\beta(s),\qquad u(x,y)=b(x)\delta_0(y).
+\tag{G8}
+\end{equation*}
+Determine the support and smooth wavefront of \(u\), including at \(x=-1,0,1\). Show that its Fourier transform vanishes on the entire vertical frequency axis.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The supplied scalar cutoff proof shows that the exponential extended by zero is smooth and flat at its endpoint. Composition with \(1-s^2\) proves that \(\beta\), hence \(b\), is smooth and flat at \(\pm1\). The weight is nonzero on \((-1,0)\cup(0,1)\), so its support is \([-1,1]\). Theorem 9 gives
+\[
+ \operatorname{supp}u=[-1,1]\times\{0\},\qquad
+ \operatorname{WF}(u)=\{(s,0;0,\lambda):|s|\le1,\ \lambda\ne0\}.
+\]
+Formula (G5) gives \(\widehat u(\xi,\eta)=\widehat b(\xi)\). Since \(b\) is odd and compactly supported, its integral is zero, and \(\widehat u(0,\eta)=0\) for all \(\eta\). Every cone around either vertical ray nevertheless contains frequencies with a fixed \(\xi_*\) where \(\widehat b(\xi_*)\ne0\) and with arbitrarily large \(|\eta|\). The two notions of decay therefore differ exactly as claimed. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/cones-and-derivative-growth-wavefronts.md:492-499}
+\unituses{\ref{ma:full-wavefront-of-flat-smooth-density}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}}\end{unitnotes}
+\begin{standing}X is open in R\textasciicircum{}n, n>=1. Fourier transform uses exp(-ix dot xi) and inverse factor(2pi)\textasciicircum{}-n. Pairings are complex bilinear. L is positive nondecreasing with L0=1, k<=Lk and L(k+1)<=Q Lk. Frequency cones are positive-scaling-invariant subsets of nonzero real covectors; angular closure means closure on the unit sphere. L-regularity uses a strongly bounded E-prime sequence with one compact support and uniform finite order, equal to u on one fixed neighborhood and satisfying A(B L\_N/|xi|)\textasciicircum{}N on one open cone. A controlled amplitude has one compact support and, for each fixed alpha, bounds C\_alpha(B\_alpha L\_N)\textasciicircum{}|beta| for derivatives alpha+beta with|beta|<=N. Ordinary smooth wavefront instead uses one fixed cutoff and arbitrary rapid-decay powers.\end{standing}
+\begin{exercise}[Rapid decay on every exact coordinate ray need not imply any conic regularity]\label{ma:rapid-decay-on-axes-with-singular-cones}
+With \(b\) from (G8), put
+\begin{equation*}
+v(x,y)=b(x)\delta_0(y)+b(y)\delta_0(x).
+\tag{G9}
+\end{equation*}
+Find its exact smooth wavefront, its frequency projection, and its Fourier transform. What happens on each exact coordinate frequency ray?
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The first summand has the wavefront in Exercise 5. Exchanging the variables gives
+\(\{(0,s;\lambda,0):|s|\le1,\lambda\ne0\}\) for the second. Their union is an upper bound by the sum rule. At any pair in the first set, the second summand is regular: away from the origin it vanishes locally, and over the origin its only singular covectors are horizontal. If the sum were regular at that pair, subtracting the regular second summand would make the first regular, a contradiction. Exchange the summands for the other inclusion. Thus the exact wavefront is that union, including both fibers over the crossing point.
+
+The distribution is compactly supported. Theorem 8 gives
+\begin{equation*}
+\Sigma(v)=
+ \{(\lambda,0):\lambda\ne0\}
+ \ \cup\ \{(0,\lambda):\lambda\ne0\},
+ \qquad
+ \widehat v(\xi,\eta)=\widehat b(\xi)+\widehat b(\eta).
+\tag{G10}
+\end{equation*}
+On a coordinate axis one summand is \(\widehat b(0)=0\) and the other is Schwartz, so the restriction to that axis decreases rapidly. In a cone about the vertical axis, use \((\xi_*,t)\), where \(\widehat b(\xi_*)\ne0\). As \(t\) tends to either infinity, \(\widehat b(t)\to0\), so the sum tends to the same nonzero value. The horizontal case is identical. Thus none of the four rays has a conic neighborhood of rapid decrease. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/cones-and-derivative-growth-wavefronts.md:508-513}
+\unituses{\ref{ma:zero-density-weight-retains-conormal-directions}, \ref{ma:compact-wavefront-frequency-projection}, \ref{ma:regular-summand-cannot-cancel-singular-covector}, \ref{ma:exact-wavefront-covariance-under-a-diffeomorphism-an01}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}}\end{unitnotes}
+\begin{standing}X is open in R\textasciicircum{}n, n>=1. Fourier transform uses exp(-ix dot xi) and inverse factor(2pi)\textasciicircum{}-n. Pairings are complex bilinear. L is positive nondecreasing with L0=1, k<=Lk and L(k+1)<=Q Lk. Frequency cones are positive-scaling-invariant subsets of nonzero real covectors; angular closure means closure on the unit sphere. L-regularity uses a strongly bounded E-prime sequence with one compact support and uniform finite order, equal to u on one fixed neighborhood and satisfying A(B L\_N/|xi|)\textasciicircum{}N on one open cone. A controlled amplitude has one compact support and, for each fixed alpha, bounds C\_alpha(B\_alpha L\_N)\textasciicircum{}|beta| for derivatives alpha+beta with|beta|<=N. Ordinary smooth wavefront instead uses one fixed cutoff and arbitrary rapid-decay powers.\end{standing}
+\begin{exercise}[A parabolic density retains all conormals at zeros and flat support endpoints]\label{ma:parabolic-density-with-flat-endpoints}
+Define
+\(w(\varphi)=\int_{\mathbb R}b(s)\varphi(s,s^2)\,ds\).
+Find its density relative to arclength and its complete smooth wavefront. Verify every arrow in the middle panel.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The tangent vector is \((1,2s)\), so arclength is \(\sqrt{1+4s^2}\,ds\). The density relative to arclength is \(b(s)/\sqrt{1+4s^2}\), smooth on the whole parabola and supported where \(|s|\le1\). The parabola is a closed smooth embedded curve without boundary; the endpoints of the density's support are not boundaries of the curve. Corollary 10 gives
+\begin{equation*}
+\operatorname{WF}(w)=
+ \{(s,s^2;\lambda(-2s,1)):|s|\le1,\ \lambda\ne0\}.
+\tag{G11}
+\end{equation*}
+The pairing of \((-2s,1)\) with the tangent \((1,2s)\) is zero. Each displayed arrow uses \(\lambda=0.18\) or \(-0.18\), so it is a nonzero member of the stated fiber, including at \(s=-1,0,1\). The weight vanishes to every order at the two endpoints, yet every neighborhood on the curve contains nonzero density. Those points remain in its support and retain both conormal signs. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/cones-and-derivative-growth-wavefronts.md:529-531}
+\unituses{\ref{ma:full-wavefront-of-embedded-smooth-density}, \ref{ma:zero-density-weight-retains-conormal-directions}, \ref{ma:delta-measure-of-a-regular-vector-constraint-an01}}\end{unitnotes}
+
+\section{Wavefront foundations}
+\begin{standing}All coordinate domains are open Euclidean sets, and all maps and cutoffs are smooth unless a finite regularity is explicitly stated. Distributions and their test pairings are complex-linear without conjugation. Fourier convention: hat(f)(xi)=integral exp(-i x dot xi) f(x) dx; inverse has factor (2 pi)\textasciicircum{}(-d). A wavefront-regular pair (x0,xi0), xi0 nonzero, has a compact smooth cutoff equal to one near x0 whose localized Fourier transform decreases faster than every inverse power on an open positive cone containing xi0. All wavefront sets are in the nonzero cotangent bundle; zero covectors are introduced only by the explicitly named augmented support sets. A compactly supported distribution acts on arbitrary smooth functions after insertion of a support cutoff. Dimension zero has the singleton measure of mass one and empty Fourier factors. \end{standing}
+\begin{unit}[Fourier cutoff stability and the local wavefront definition]\label{ma:fourier-cutoff-stability-and-the-local-wavefront-definition-an01}
+Use the original convention
+
+\begin{equation*}
+\widehat f(\xi)=\int_{\mathbb R^d}e^{-ix\cdot\xi}f(x)\,dx,\qquad
+f(x)=(2\pi)^{-d}\int_{\mathbb R^d}e^{ix\cdot\xi}\widehat f(\xi)\,d\xi.
+\tag{WF1}
+\end{equation*}
+
+For a compactly supported distribution \(v\), its Fourier transform is \(v(e^{-ix\cdot\xi})\), with a compact smooth cutoff equal to one on its support inserted in that pairing. The full finite-order test estimate and product rule give
+\(|\widehat v(\xi)|\leq C(1+|\xi|)^m\) for some actual integer \(m\). Every frequency derivative has the same type of estimate, with its original multiplier \((-ix)^\alpha\) in the test. The estimate keeps the derivatives of the inserted support cutoff. A compact smooth test has rapidly decreasing transform by repeated integration by parts with \(1-\Delta_x\), whose full multiplier is \(1+|\xi|^2\). These facts follow on the original coordinates.
+
+For \(b\in C_c^\infty\), inverse Fourier transformation of the test and the finite-order bound justify
+
+\begin{equation*}
+\widehat{bv}(\xi)=(2\pi)^{-d}
+       \int_{\mathbb R^d}\widehat b(\xi-\eta)\widehat v(\eta)\,d\eta.
+\tag{WF2}
+\end{equation*}
+
+The integral is absolutely convergent: take the Schwartz decrease of \(\widehat b\) beyond the original polynomial order plus \(d\). It also converges in every test seminorm needed in the pairing, so the distribution can be passed through the integral. No Fourier multiplier constant is suppressed.
+
+Suppose \(\widehat v\) decreases rapidly in an open cone \(V\), and the angular closure of a smaller cone \(W\) lies in \(V\). For \(\xi\in W,\eta\notin V\), angular separation gives
+\(|\xi-\eta|\geq c(|\xi|+|\eta|)\) for some \(c>0\). To prove this, restrict to \(|\xi|+|\eta|=1\); the two closed angular sets are disjoint, so the continuous difference has a positive minimum. Scaling restores the original lengths. Split WF2 at \(\eta\in V\). On that region both original transforms decrease rapidly, and
+\(1+|\xi|\leq(1+|\xi-\eta|)(1+|\eta|)\). Taking their exponents larger than \(N+d+1\) gives the requested output power \((1+|\xi|)^{-N}\) and an integrable residual power in \(\eta\). On the complement, take the cutoff exponent larger than \(N+m+d+1\); angular separation beats the full polynomial input bound. Thus multiplication preserves rapid decrease on \(W\).
+
+Consequently the definition of \(\operatorname{WF}(u)\) using a cutoff equal to one near the original base point is unchanged if the cutoff is only nonzero there: multiply by its actual smooth reciprocal on a smaller neighborhood and use WF2. It is local. Its complement is open in the nonzero cotangent variables by the same smaller-neighborhood and smaller-cone construction, so the wavefront set is closed and conic. If all directions are regular over a compactly localized neighborhood, a finite cover of the original unit sphere and the cutoff estimate give rapid decrease everywhere. WF1 then proves smoothness with every derivative. Conversely compactly localized smooth functions have that decrease, so absence of all wavefront directions is exactly smoothness.
+\end{unit}
+\begin{proof}
+For a compactly supported distribution \(v\), its Fourier transform is \(v(e^{-ix\cdot\xi})\), with a compact smooth cutoff equal to one on its support inserted in that pairing. The full finite-order test estimate and product rule give
+\(|\widehat v(\xi)|\leq C(1+|\xi|)^m\) for some actual integer \(m\). Every frequency derivative has the same type of estimate, with its original multiplier \((-ix)^\alpha\) in the test. The estimate keeps the derivatives of the inserted support cutoff. A compact smooth test has rapidly decreasing transform by repeated integration by parts with \(1-\Delta_x\), whose full multiplier is \(1+|\xi|^2\). These facts follow on the original coordinates.
+
+For \(b\in C_c^\infty\), inverse Fourier transformation of the test and the finite-order bound justify
+
+\begin{equation*}
+\widehat{bv}(\xi)=(2\pi)^{-d}
+       \int_{\mathbb R^d}\widehat b(\xi-\eta)\widehat v(\eta)\,d\eta.
+\tag{WF2}
+\end{equation*}
+
+The integral is absolutely convergent: take the Schwartz decrease of \(\widehat b\) beyond the original polynomial order plus \(d\). It also converges in every test seminorm needed in the pairing, so the distribution can be passed through the integral. No Fourier multiplier constant is suppressed.
+
+Suppose \(\widehat v\) decreases rapidly in an open cone \(V\), and the angular closure of a smaller cone \(W\) lies in \(V\). For \(\xi\in W,\eta\notin V\), angular separation gives
+\(|\xi-\eta|\geq c(|\xi|+|\eta|)\) for some \(c>0\). To prove this, restrict to \(|\xi|+|\eta|=1\); the two closed angular sets are disjoint, so the continuous difference has a positive minimum. Scaling restores the original lengths. Split WF2 at \(\eta\in V\). On that region both original transforms decrease rapidly, and
+\(1+|\xi|\leq(1+|\xi-\eta|)(1+|\eta|)\). Taking their exponents larger than \(N+d+1\) gives the requested output power \((1+|\xi|)^{-N}\) and an integrable residual power in \(\eta\). On the complement, take the cutoff exponent larger than \(N+m+d+1\); angular separation beats the full polynomial input bound. Thus multiplication preserves rapid decrease on \(W\).
+
+Consequently the definition of \(\operatorname{WF}(u)\) using a cutoff equal to one near the original base point is unchanged if the cutoff is only nonzero there: multiply by its actual smooth reciprocal on a smaller neighborhood and use WF2. It is local. Its complement is open in the nonzero cotangent variables by the same smaller-neighborhood and smaller-cone construction, so the wavefront set is closed and conic. If all directions are regular over a compactly localized neighborhood, a finite cover of the original unit sphere and the cutoff estimate give rapid decrease everywhere. WF1 then proves smoothness with every derivative. Conversely compactly localized smooth functions have that decrease, so absence of all wavefront directions is exactly smoothness.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/smooth-pullback-and-fourier-normal-condition.md:13-38}
+\unituses{\ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:differentiation-and-integration-of-distributional-parameters}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:euclidean-convergence-fubini-affine-change}}
+\unitalso{elliptic-operators-and-boundary-problems/src/geometric-microlocal-calculus.md:1970-1995}\end{unitnotes}
+
+\section{Wavefront operations}
+\begin{standing}X is open in R\textasciicircum{}n, n>=1. Fourier transform uses exp(-ix dot xi) and inverse factor(2pi)\textasciicircum{}-n. Pairings are complex bilinear. L is positive nondecreasing with L0=1, k<=Lk and L(k+1)<=Q Lk. Frequency cones are positive-scaling-invariant subsets of nonzero real covectors; angular closure means closure on the unit sphere. L-regularity uses a strongly bounded E-prime sequence with one compact support and uniform finite order, equal to u on one fixed neighborhood and satisfying A(B L\_N/|xi|)\textasciicircum{}N on one open cone. A controlled amplitude has one compact support and, for each fixed alpha, bounds C\_alpha(B\_alpha L\_N)\textasciicircum{}|beta| for derivatives alpha+beta with|beta|<=N. Ordinary smooth wavefront instead uses one fixed cutoff and arbitrary rapid-decay powers.\end{standing}
+\begin{lemma}[A smooth-microlocally regular summand cannot cancel a singular covector of another summand]\label{ma:regular-summand-cannot-cancel-singular-covector}
+\(\{(0,s;\lambda,0):|s|\le1,\lambda\ne0\}\) for the second. Their union is an upper bound by the sum rule. At any pair in the first set, the second summand is regular: away from the origin it vanishes locally, and over the origin its only singular covectors are horizontal. If the sum were regular at that pair, subtracting the regular second summand would make the first regular, a contradiction. Exchange the summands for the other inclusion. Thus the exact wavefront is that union, including both fibers over the crossing point.
+\end{lemma}
+\begin{proof}
+\(\{(0,s;\lambda,0):|s|\le1,\lambda\ne0\}\) for the second. Their union is an upper bound by the sum rule. At any pair in the first set, the second summand is regular: away from the origin it vanishes locally, and over the origin its only singular covectors are horizontal. If the sum were regular at that pair, subtracting the regular second summand would make the first regular, a contradiction. Exchange the summands for the other inclusion. Thus the exact wavefront is that union, including both fibers over the crossing point.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/cones-and-derivative-growth-wavefronts.md:516-516}
+\unituses{\ref{ma:fourier-cutoff-stability-and-the-local-wavefront-definition-an01}}\end{unitnotes}
+\begin{standing}Pairings are complex bilinear and Fourier transform uses exp(-ix dot xi), inverse(2pi)\textasciicircum{}-n. For the quadratic results n>=2,A is real symmetric invertible,Q(x)=x\textasciicircum{}T A x,B(xi)=xi\textasciicircum{}T A\textasciicircum{}-1 xi,P\_A=sum(A\textasciicircum{}-1)\_jk partial\_j partial\_k,d\_A=sqrt(|det A|),and(p,q) is its positive/negative signature. For n>=3 alpha=1-n/2; U\_plus/minus is the unique global homogeneous extension of degree2-n of Q\textasciicircum{}*(s plus/minus i0)\textasciicircum{}alpha from punctured space, and V\_plus/minus is the same extension of Q\textasciicircum{}*chi\_plus/minus\textasciicircum{}alpha, with chi\_plus\textasciicircum{}beta=s\_+\textasciicircum{}beta/Gamma(beta+1) and chi\_minus\textasciicircum{}beta=chi\_plus\textasciicircum{}beta(-s), understood as entire distributions. In n2,U\_plus/minus=log|Q| plus/minus i pi H(-Q),V\_plus=H(Q),V\_minus=H(-Q). c\_n=(2-n)|S\textasciicircum{}(n-1)| for n>=3 and c\_2=4pi. C\_plus/minus are nonvertex covectors(x,tau dQ(x)),Q(x)=0,plus/minus tau>0; C includes both signs. V is the full punctured vertex fibre; N is its subset B(xi)=0. For derivative-growth assertions L0=1,k<=Lk<=L(k+1)<=C Lk. Submersion pullbacks use scalar distribution pullbacks with their full absolute Jacobians.\end{standing}
+\begin{lemma}[Finite constant-coefficient differential operators do not enlarge ordinary wavefront]\label{ma:smooth-wavefront-under-constant-differential-action}
+A finite constant-coefficient differential operator cannot enlarge ordinary wavefront. To recall the local argument, choose cutoffs inside a neighborhood on which a compact representative of \(u\) has rapid decay in a cone. Smooth localization gives that same decay, on a smaller cone, for every smooth compact multiplier there. The identity
+\(\rho\,\partial_j u=\partial_j(\rho u)-(\partial_j\rho)u\)
+then proves the derivative inclusion: its first term acquires only a Fourier polynomial, and the second is another localized multiplier. Iterate and take finite sums. Also every cutoff equal to one near zero leaves \(\widehat{\rho\delta_0}=1\). Hence
+\end{lemma}
+\begin{proof}
+A finite constant-coefficient differential operator cannot enlarge ordinary wavefront. To recall the local argument, choose cutoffs inside a neighborhood on which a compact representative of \(u\) has rapid decay in a cone. Smooth localization gives that same decay, on a smaller cone, for every smooth compact multiplier there. The identity
+\(\rho\,\partial_j u=\partial_j(\rho u)-(\partial_j\rho)u\)
+then proves the derivative inclusion: its first term acquires only a Fourier polynomial, and the second is another localized multiplier. Iterate and take finite sums. Also every cutoff equal to one near zero leaves \(\widehat{\rho\delta_0}=1\). Hence
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/quadratic-cones-point-sources-and-vertex-directions.md:266-268}
+\unituses{\ref{ma:fourier-cutoff-stability-and-the-local-wavefront-definition-an01}, \ref{ma:regular-summand-cannot-cancel-singular-covector}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}}\end{unitnotes}
+
+\section{Wavefront pullback}
+\begin{standing}All coordinate domains are open Euclidean sets, and all maps and cutoffs are smooth unless a finite regularity is explicitly stated. Distributions and their test pairings are complex-linear without conjugation. Fourier convention: hat(f)(xi)=integral exp(-i x dot xi) f(x) dx; inverse has factor (2 pi)\textasciicircum{}(-d). A wavefront-regular pair (x0,xi0), xi0 nonzero, has a compact smooth cutoff equal to one near x0 whose localized Fourier transform decreases faster than every inverse power on an open positive cone containing xi0. All wavefront sets are in the nonzero cotangent bundle; zero covectors are introduced only by the explicitly named augmented support sets. A compactly supported distribution acts on arbitrary smooth functions after insertion of a support cutoff. Dimension zero has the singleton measure of mass one and empty Fourier factors. kappa:X to Y is a diffeomorphism between opens of the same dimension, phi=kappa\textasciicircum{}-1, and u is an arbitrary distribution on Y. This result includes exact equality, unlike the general smooth-map bound.\end{standing}
+\begin{unit}[Exact wavefront covariance under a diffeomorphism]\label{ma:exact-wavefront-covariance-under-a-diffeomorphism-an01}
+Let \(\kappa:X\to Y\) be a smooth diffeomorphism between coordinate opens of dimension \(d\), and put \(\phi=\kappa^{-1}\). The already constructed scalar pullback retains its full test Jacobian:
+
+\begin{equation*}
+\langle\kappa^*u,f\rangle
+ =\langle u,(f\circ\phi)|\det D\phi|\rangle.
+\tag{WF5}
+\end{equation*}
+
+Fix \(x_0\), \(y_0=\kappa(x_0)\), and \(\xi_0\ne0\), and put
+\(\eta_0=D\phi(y_0)^T\xi_0\). Suppose \((y_0,\eta_0)\) is regular for \(u\). Choose an original compact cutoff \(\chi\) equal to one on a neighborhood of \(y_0\) so that \(v=\chi u\) has rapidly decreasing transform on a cone \(V\) about \(\eta_0\). Shrink an \(x\)-cutoff \(b\) about \(x_0\) until its image lies in that neighborhood. Its transform after pullback is exactly
+
+\begin{equation*}
+\widehat{b\kappa^*u}(\xi)
+=(2\pi)^{-d}\int\widehat v(\eta)I(\xi,\eta)\,d\eta,\qquad
+I(\xi,\eta)=\int b(\phi(y))|\det D\phi(y)|
+        e^{i(y\cdot\eta-\phi(y)\cdot\xi)}dy.
+\tag{WF6}
+\end{equation*}
+
+For each fixed \(\xi\), this is the Fourier inverse formula applied to a compact smooth test, and is absolutely convergent at large \(\eta\) by WF3. Its phase gradient is the original
+\(\eta-D\phi(y)^T\xi\). On the compact support, both \(D\phi^T\) and its inverse have uniform finite norm bounds. Thus when \(|\eta|\) is below a sufficiently small multiple of \(|\xi|\), or above a sufficiently large multiple, the gradient is bounded below by \(c(|\xi|+|\eta|)\). For the remaining comparable lengths, continuity of \(D\phi\) and sufficiently small base/direction neighborhoods place \(D\phi(y)^T\xi\) in an angular cone whose closure lies in \(V\). If \(\eta\notin V\), compact angular separation gives the same lower bound. This compactness argument retains the full derivative matrix and its original covectors.
+
+On those separated regions WF4 beats the polynomial bound for \(\widehat v\), with \(N\) larger than that order, the requested decay exponent and \(d\). On the remaining region \(\eta\in V\) and \(|\eta|\) comparable with \(|\xi|\), use the rapid input decrease and the original constant bound \(|I|\leq\int|b(\phi(y))||\det D\phi(y)|dy\). The integration volume is at most \(C(1+|\xi|)^d\); choosing the input decay exponent larger than that volume power and the requested output exponent proves rapid output decrease. Hence regularity at \((y_0,\eta_0)\) implies regularity at \((x_0,\xi_0)\). Applying this proved implication to the actual inverse diffeomorphism and using WF5's composition law proves both inclusions, giving the exact equality
+
+\begin{equation*}
+\operatorname{WF}(\kappa^*u)
+ =\{(x,D\kappa(x)^T\eta):(\kappa(x),\eta)\in\operatorname{WF}(u)\}.
+\tag{WF7}
+\end{equation*}
+
+Invertibility keeps every displayed output covector nonzero. Both original Jacobians remain in WF5--WF6; they do not change the covector relation.
+\end{unit}
+\begin{proof}
+Fix \(x_0\), \(y_0=\kappa(x_0)\), and \(\xi_0\ne0\), and put
+\(\eta_0=D\phi(y_0)^T\xi_0\). Suppose \((y_0,\eta_0)\) is regular for \(u\). Choose an original compact cutoff \(\chi\) equal to one on a neighborhood of \(y_0\) so that \(v=\chi u\) has rapidly decreasing transform on a cone \(V\) about \(\eta_0\). Shrink an \(x\)-cutoff \(b\) about \(x_0\) until its image lies in that neighborhood. Its transform after pullback is exactly
+
+\begin{equation*}
+\widehat{b\kappa^*u}(\xi)
+=(2\pi)^{-d}\int\widehat v(\eta)I(\xi,\eta)\,d\eta,\qquad
+I(\xi,\eta)=\int b(\phi(y))|\det D\phi(y)|
+        e^{i(y\cdot\eta-\phi(y)\cdot\xi)}dy.
+\tag{WF6}
+\end{equation*}
+
+For each fixed \(\xi\), this is the Fourier inverse formula applied to a compact smooth test, and is absolutely convergent at large \(\eta\) by WF3. Its phase gradient is the original
+\(\eta-D\phi(y)^T\xi\). On the compact support, both \(D\phi^T\) and its inverse have uniform finite norm bounds. Thus when \(|\eta|\) is below a sufficiently small multiple of \(|\xi|\), or above a sufficiently large multiple, the gradient is bounded below by \(c(|\xi|+|\eta|)\). For the remaining comparable lengths, continuity of \(D\phi\) and sufficiently small base/direction neighborhoods place \(D\phi(y)^T\xi\) in an angular cone whose closure lies in \(V\). If \(\eta\notin V\), compact angular separation gives the same lower bound. This compactness argument retains the full derivative matrix and its original covectors.
+
+On those separated regions WF4 beats the polynomial bound for \(\widehat v\), with \(N\) larger than that order, the requested decay exponent and \(d\). On the remaining region \(\eta\in V\) and \(|\eta|\) comparable with \(|\xi|\), use the rapid input decrease and the original constant bound \(|I|\leq\int|b(\phi(y))||\det D\phi(y)|dy\). The integration volume is at most \(C(1+|\xi|)^d\); choosing the input decay exponent larger than that volume power and the requested output exponent proves rapid output decrease. Hence regularity at \((y_0,\eta_0)\) implies regularity at \((x_0,\xi_0)\). Applying this proved implication to the actual inverse diffeomorphism and using WF5's composition law proves both inclusions, giving the exact equality
+
+\begin{equation*}
+\operatorname{WF}(\kappa^*u)
+ =\{(x,D\kappa(x)^T\eta):(\kappa(x),\eta)\in\operatorname{WF}(u)\}.
+\tag{WF7}
+\end{equation*}
+
+Invertibility keeps every displayed output covector nonzero. Both original Jacobians remain in WF5--WF6; they do not change the covector relation.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/smooth-pullback-and-fourier-normal-condition.md:70-100}
+\unituses{\ref{ma:fourier-cutoff-stability-and-the-local-wavefront-definition-an01}, \ref{ma:uniform-nonstationary-phase-on-a-compact-amplitude-an01}, \ref{ma:nonlinear-change-of-variables-including-completed-lebesgue-measures-an01}, \ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:finite-determinant-and-elimination}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:euclidean-convergence-fubini-affine-change}}
+\unitalso{elliptic-operators-and-boundary-problems/src/geometric-microlocal-calculus.md:2027-2057}\end{unitnotes}
+\begin{standing}All coordinate domains are open Euclidean sets, and all maps and cutoffs are smooth unless a finite regularity is explicitly stated. Distributions and their test pairings are complex-linear without conjugation. Fourier convention: hat(f)(xi)=integral exp(-i x dot xi) f(x) dx; inverse has factor (2 pi)\textasciicircum{}(-d). A wavefront-regular pair (x0,xi0), xi0 nonzero, has a compact smooth cutoff equal to one near x0 whose localized Fourier transform decreases faster than every inverse power on an open positive cone containing xi0. All wavefront sets are in the nonzero cotangent bundle; zero covectors are introduced only by the explicitly named augmented support sets. A compactly supported distribution acts on arbitrary smooth functions after insertion of a support cutoff. Dimension zero has the singleton measure of mass one and empty Fourier factors. F:X subset R\textasciicircum{}b to Y subset R\textasciicircum{}a is smooth and u is a distribution on Y. N\_F consists of (F(x),eta) with eta nonzero and DF(x)\textasciicircum{}T eta=0; assume N\_F intersects WF(u) trivially. The output is locally defined by the explicit Fourier formula, agrees with ordinary composition on smooth inputs, and is compatible with restrictions. Equality in the wavefront formula is asserted only when F is a submersion.\end{standing}
+\begin{unit}[Noncharacteristic smooth pullback and its exact submersion case]\label{ma:noncharacteristic-smooth-pullback-and-its-exact-submersion-case-an01}
+Let \(F:X\subset\mathbb R^b\to Y\subset\mathbb R^a\) be smooth. Its precise normal set and the required condition are
+
+\begin{equation*}
+N_F=\{(F(x),\eta):\eta\ne0,\ DF(x)^T\eta=0\},
+\qquad N_F\cap\operatorname{WF}(u)=\varnothing.
+\tag{WF11}
+\end{equation*}
+
+We construct the map under this original transversality condition; no pullback at a forbidden covector is assumed. Near any fixed \(x_0\), the unit directions in the kernel of \(DF(x_0)^T\) form a compact set, possibly empty. WF11 makes every such direction regular at \(F(x_0)\). A finite regular cone cover, a common sufficiently small target cutoff \(\chi\), and WF2 give an open cone \(V_{\rm reg}\) on which \(\widehat{\chi u}\) decreases to every order, containing an angular neighborhood of those kernel directions. On the compact complementary unit directions \(DF(x_0)^T\eta\) has a positive lower norm. Continuity allows a fixed original neighborhood \(U_0\) of \(x_0\) and a constant \(c>0\) with
+\(|DF(x)^T\eta|\geq c|\eta|\) there for every complementary direction. Shrink \(U_0\) so its image lies in the region where \(\chi=1\).
+
+For \(f\in C_c^\infty(U_0)\), put \(v=\chi u\) and define
+
+\begin{equation*}
+\langle F^*u,f\rangle
+=(2\pi)^{-a}\int_{\mathbb R^a}\widehat v(\eta)
+                   \left(\int_{U_0}f(x)e^{iF(x)\cdot\eta}dx\right)d\eta.
+\tag{WF12}
+\end{equation*}
+
+On \(V_{\rm reg}\), the rapid input decrease and \(\int|f|\) give an integrable bound. On its complement, the actual phase gradient is \(DF(x)^T\eta\), so WF4 gives a bound \(C_N(1+|\eta|)^{-N}\max_{|\alpha|\leq N}\|\partial^\alpha f\|_\infty\). Multiplying by the original polynomial bound for \(\widehat v\) and choosing \(N>m+a\) proves absolute convergence. It also proves a continuous finite-order distribution estimate on each original compact test support, with its complete coordinate and map derivative constants. For smooth \(u\), WF1 and absolute testing show that this is exactly the smooth scalar function \(u(F(x))\).
+
+Here is the needed independence and locality, rather than an assumed gluing rule. Use the original Cartesian Gaussian regularization
+\begin{equation*}
+g_\epsilon(y)=(4\pi\epsilon)^{-a/2}
+      e^{-|y|^2/(4\epsilon)},\qquad
+v_\epsilon=g_\epsilon*v,\qquad
+\widehat v_\epsilon(\eta)=e^{-\epsilon|\eta|^2}\widehat v(\eta).
+\tag{WF13}
+\end{equation*}
+Its full mass and Fourier identity are proved in the integration/Fourier chapters. The two absolute bounds for WF12 dominate uniformly for \(0<\epsilon\leq1\), since \(0<e^{-\epsilon|\eta|^2}\leq1\). Thus WF12 is the limit of the actual smooth pullbacks \(v_\epsilon\circ F\).
+
+If two target cutoffs equal one near \(F(\operatorname{supp}f)\), their difference times \(u\) is a compact distribution \(w\) vanishing near that compact image. The distance between that image and \(\operatorname{supp}w\) is positive. Its original compact finite-order estimate, applied to every derivative of \(g_\epsilon(F(x)-y)\), shows uniform convergence to zero on that image, including every fixed \(x\)-derivative: the full differentiated Gaussian has finitely many polynomial factors in the original difference coordinates and inverse powers of \(\epsilon\), times the same exponential. For distance at least \(d>0\), each such factor is bounded by \(C\epsilon^{-M}e^{-d^2/(8\epsilon)}\), tending to zero. The inserted support cutoff derivatives also remain in this estimate. Consequently the two limits agree on \(f\).
+
+The same argument handles restriction to smaller original neighborhoods. For a compact test crossing several \(U_0\)'s, choose a finite smooth partition subordinate to them and sum WF12. On an overlap the preceding common Gaussian comparison gives equality; refinements therefore have the same sum. This constructs a unique local distribution \(F^*u\) on all of \(X\) with these formulas, preserving the original map. It proves its locality and compatibility with restriction. At a diffeomorphism, the smooth Gaussian approximations and the full measure substitution show agreement with WF5, including its actual inverse Jacobian. At the projection the same approximations and the integrated test show agreement with WF10's construction.
+
+Its precise wavefront bound is
+
+\begin{equation*}
+\operatorname{WF}(F^*u)
+\subset\{(x,DF(x)^T\eta):(F(x),\eta)\in\operatorname{WF}(u)\}.
+\tag{WF14}
+\end{equation*}
+
+For completeness fix a nonzero \(\xi_0\) outside the displayed set over \(x_0\). The singular unit target directions over \(F(x_0)\) are compact. WF11 says their images under \(DF(x_0)^T\) never vanish, and the chosen output direction is different from every resulting direction. Compactness yields positive margins for both assertions. Choose a closed angular neighborhood \(\Gamma\) of that singular set retaining these margins. Its complementary directions have a finite regular cone cover; WF2 again chooses a common target cutoff so that \(\widehat v\) decreases to every order outside \(\Gamma\). Shrink both original base and output direction neighborhoods so the margins hold for all \(x\) in the support of a cutoff \(b\) and every allowed output \(\xi\). If the singular set is empty, local smoothness already proved in Section18.1 supplies the conclusion directly.
+
+The localized output transform is WF12 with \(f(x)=b(x)e^{-ix\cdot\xi}\). Its inner phase is exactly \(F(x)\cdot\eta-x\cdot\xi\), with gradient \(DF(x)^T\eta-\xi\). For \(\eta\in\Gamma\), the two compact margins give
+\(|DF(x)^T\eta-\xi|\geq c(|\eta|+|\xi|)\): normalize their combined lengths to one; if the continuous difference had zero minimum, the covectors would have the excluded common direction, or a nonzero singular target direction would map to zero. WF4 therefore beats the full polynomial input bound and gives every output inverse power after integration in \(\eta\).
+
+For \(\eta\notin\Gamma\), use the rapidly decreasing input. Split at \(|\eta|\leq c_0|\xi|\), with \(c_0>0\) smaller than the reciprocal of twice the actual compact bound for \(\|DF^T\|\). On that region the gradient has norm at least \(|\xi|/2\), so WF4 and the rapid input bound give every output power. On the other region \(|\eta|>c_0|\xi|\), the original bound for the inner integral is \(\int|b|\); taking the input decay exponent larger than the requested output exponent plus \(a+1\) gives every output power after integrating the full tail. This proves WF14 with the original Fourier constant still present in WF12. It proves a bound, and does not claim a converse for an arbitrary smooth map.
+
+For a submersion \(F\), the normal set is empty, so the construction applies to every \(u\). Retain a nonzero \(a\)-row derivative minor at \(x_0\) and complete \(F\)'s coordinates by the remaining original \(x\)-coordinates. The resulting map \(\kappa(x)=(F(x),x_J)\) has its actual nonzero determinant. The proved inverse/implicit theorem gives a local diffeomorphism; in these coordinates \(F=\pi\circ\kappa\). Gaussian comparison in WF12 proves \(F^*u=\kappa^*(\pi^*u)\). WF7 and the exact WF10 converse therefore give
+
+\begin{equation*}
+\operatorname{WF}(F^*u)
+ =\{(x,DF(x)^T\eta):(F(x),\eta)\in\operatorname{WF}(u)\}
+ \quad\text{for a submersion}.
+\tag{WF15}
+\end{equation*}
+
+The derivative identity is the original chain rule
+\(DF^T=D\kappa^T D\pi^T\). Its injectivity on target covectors is precisely full row rank, so every right-hand covector is nonzero. Every dimension-zero case has its point mass and empty Fourier factor; when the target has dimension zero, its distributions are smooth constants and both wavefront sets are empty.
+\end{unit}
+\begin{proof}
+We construct the map under this original transversality condition; no pullback at a forbidden covector is assumed. Near any fixed \(x_0\), the unit directions in the kernel of \(DF(x_0)^T\) form a compact set, possibly empty. WF11 makes every such direction regular at \(F(x_0)\). A finite regular cone cover, a common sufficiently small target cutoff \(\chi\), and WF2 give an open cone \(V_{\rm reg}\) on which \(\widehat{\chi u}\) decreases to every order, containing an angular neighborhood of those kernel directions. On the compact complementary unit directions \(DF(x_0)^T\eta\) has a positive lower norm. Continuity allows a fixed original neighborhood \(U_0\) of \(x_0\) and a constant \(c>0\) with
+\(|DF(x)^T\eta|\geq c|\eta|\) there for every complementary direction. Shrink \(U_0\) so its image lies in the region where \(\chi=1\).
+
+For \(f\in C_c^\infty(U_0)\), put \(v=\chi u\) and define
+
+\begin{equation*}
+\langle F^*u,f\rangle
+=(2\pi)^{-a}\int_{\mathbb R^a}\widehat v(\eta)
+                   \left(\int_{U_0}f(x)e^{iF(x)\cdot\eta}dx\right)d\eta.
+\tag{WF12}
+\end{equation*}
+
+On \(V_{\rm reg}\), the rapid input decrease and \(\int|f|\) give an integrable bound. On its complement, the actual phase gradient is \(DF(x)^T\eta\), so WF4 gives a bound \(C_N(1+|\eta|)^{-N}\max_{|\alpha|\leq N}\|\partial^\alpha f\|_\infty\). Multiplying by the original polynomial bound for \(\widehat v\) and choosing \(N>m+a\) proves absolute convergence. It also proves a continuous finite-order distribution estimate on each original compact test support, with its complete coordinate and map derivative constants. For smooth \(u\), WF1 and absolute testing show that this is exactly the smooth scalar function \(u(F(x))\).
+
+Here is the needed independence and locality, rather than an assumed gluing rule. Use the original Cartesian Gaussian regularization
+\begin{equation*}
+g_\epsilon(y)=(4\pi\epsilon)^{-a/2}
+      e^{-|y|^2/(4\epsilon)},\qquad
+v_\epsilon=g_\epsilon*v,\qquad
+\widehat v_\epsilon(\eta)=e^{-\epsilon|\eta|^2}\widehat v(\eta).
+\tag{WF13}
+\end{equation*}
+Its full mass and Fourier identity are proved in the integration/Fourier chapters. The two absolute bounds for WF12 dominate uniformly for \(0<\epsilon\leq1\), since \(0<e^{-\epsilon|\eta|^2}\leq1\). Thus WF12 is the limit of the actual smooth pullbacks \(v_\epsilon\circ F\).
+
+If two target cutoffs equal one near \(F(\operatorname{supp}f)\), their difference times \(u\) is a compact distribution \(w\) vanishing near that compact image. The distance between that image and \(\operatorname{supp}w\) is positive. Its original compact finite-order estimate, applied to every derivative of \(g_\epsilon(F(x)-y)\), shows uniform convergence to zero on that image, including every fixed \(x\)-derivative: the full differentiated Gaussian has finitely many polynomial factors in the original difference coordinates and inverse powers of \(\epsilon\), times the same exponential. For distance at least \(d>0\), each such factor is bounded by \(C\epsilon^{-M}e^{-d^2/(8\epsilon)}\), tending to zero. The inserted support cutoff derivatives also remain in this estimate. Consequently the two limits agree on \(f\).
+
+The same argument handles restriction to smaller original neighborhoods. For a compact test crossing several \(U_0\)'s, choose a finite smooth partition subordinate to them and sum WF12. On an overlap the preceding common Gaussian comparison gives equality; refinements therefore have the same sum. This constructs a unique local distribution \(F^*u\) on all of \(X\) with these formulas, preserving the original map. It proves its locality and compatibility with restriction. At a diffeomorphism, the smooth Gaussian approximations and the full measure substitution show agreement with WF5, including its actual inverse Jacobian. At the projection the same approximations and the integrated test show agreement with WF10's construction.
+
+Its precise wavefront bound is
+
+\begin{equation*}
+\operatorname{WF}(F^*u)
+\subset\{(x,DF(x)^T\eta):(F(x),\eta)\in\operatorname{WF}(u)\}.
+\tag{WF14}
+\end{equation*}
+
+For completeness fix a nonzero \(\xi_0\) outside the displayed set over \(x_0\). The singular unit target directions over \(F(x_0)\) are compact. WF11 says their images under \(DF(x_0)^T\) never vanish, and the chosen output direction is different from every resulting direction. Compactness yields positive margins for both assertions. Choose a closed angular neighborhood \(\Gamma\) of that singular set retaining these margins. Its complementary directions have a finite regular cone cover; WF2 again chooses a common target cutoff so that \(\widehat v\) decreases to every order outside \(\Gamma\). Shrink both original base and output direction neighborhoods so the margins hold for all \(x\) in the support of a cutoff \(b\) and every allowed output \(\xi\). If the singular set is empty, local smoothness already proved in Section18.1 supplies the conclusion directly.
+
+The localized output transform is WF12 with \(f(x)=b(x)e^{-ix\cdot\xi}\). Its inner phase is exactly \(F(x)\cdot\eta-x\cdot\xi\), with gradient \(DF(x)^T\eta-\xi\). For \(\eta\in\Gamma\), the two compact margins give
+\(|DF(x)^T\eta-\xi|\geq c(|\eta|+|\xi|)\): normalize their combined lengths to one; if the continuous difference had zero minimum, the covectors would have the excluded common direction, or a nonzero singular target direction would map to zero. WF4 therefore beats the full polynomial input bound and gives every output inverse power after integration in \(\eta\).
+
+For \(\eta\notin\Gamma\), use the rapidly decreasing input. Split at \(|\eta|\leq c_0|\xi|\), with \(c_0>0\) smaller than the reciprocal of twice the actual compact bound for \(\|DF^T\|\). On that region the gradient has norm at least \(|\xi|/2\), so WF4 and the rapid input bound give every output power. On the other region \(|\eta|>c_0|\xi|\), the original bound for the inner integral is \(\int|b|\); taking the input decay exponent larger than the requested output exponent plus \(a+1\) gives every output power after integrating the full tail. This proves WF14 with the original Fourier constant still present in WF12. It proves a bound, and does not claim a converse for an arbitrary smooth map.
+
+For a submersion \(F\), the normal set is empty, so the construction applies to every \(u\). Retain a nonzero \(a\)-row derivative minor at \(x_0\) and complete \(F\)'s coordinates by the remaining original \(x\)-coordinates. The resulting map \(\kappa(x)=(F(x),x_J)\) has its actual nonzero determinant. The proved inverse/implicit theorem gives a local diffeomorphism; in these coordinates \(F=\pi\circ\kappa\). Gaussian comparison in WF12 proves \(F^*u=\kappa^*(\pi^*u)\). WF7 and the exact WF10 converse therefore give
+
+\begin{equation*}
+\operatorname{WF}(F^*u)
+ =\{(x,DF(x)^T\eta):(F(x),\eta)\in\operatorname{WF}(u)\}
+ \quad\text{for a submersion}.
+\tag{WF15}
+\end{equation*}
+
+The derivative identity is the original chain rule
+\(DF^T=D\kappa^T D\pi^T\). Its injectivity on target covectors is precisely full row rank, so every right-hand covector is nonzero. Every dimension-zero case has its point mass and empty Fourier factor; when the target has dimension zero, its distributions are smooth constants and both wavefront sets are empty.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/smooth-pullback-and-fourier-normal-condition.md:140-201}
+\unituses{\ref{ma:fourier-cutoff-stability-and-the-local-wavefront-definition-an01}, \ref{ma:uniform-nonstationary-phase-on-a-compact-amplitude-an01}, \ref{ma:exact-wavefront-covariance-under-a-diffeomorphism-an01}, \ref{ma:tensor-wavefront-inclusion-and-the-exact-projection-formula-an01}, \ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:differentiation-and-integration-of-distributional-parameters}, \ref{ma:convolution-on-properly-summing-supports}, \ref{ma:convolution-with-a-regular-factor}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:schwartz-factor-convolution-full-dual-continuity}, \ref{ma:smooth-local-inverse-by-a-convergent-contraction-an01}, \ref{ma:constraint-coordinates-with-smooth-parameters-an01}, \ref{ma:nonlinear-change-of-variables-including-completed-lebesgue-measures-an01}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:finite-rank-nullity-and-quotients}, \ref{ma:finite-determinant-and-elimination}, \ref{ma:euclidean-convergence-fubini-affine-change}}
+\unitalso{elliptic-operators-and-boundary-problems/src/geometric-microlocal-calculus.md:2097-2158}\end{unitnotes}
+
+\section{Wavefront tensor products}
+\begin{standing}All coordinate domains are open Euclidean sets, and all maps and cutoffs are smooth unless a finite regularity is explicitly stated. Distributions and their test pairings are complex-linear without conjugation. Fourier convention: hat(f)(xi)=integral exp(-i x dot xi) f(x) dx; inverse has factor (2 pi)\textasciicircum{}(-d). A wavefront-regular pair (x0,xi0), xi0 nonzero, has a compact smooth cutoff equal to one near x0 whose localized Fourier transform decreases faster than every inverse power on an open positive cone containing xi0. All wavefront sets are in the nonzero cotangent bundle; zero covectors are introduced only by the explicitly named augmented support sets. A compactly supported distribution acts on arbitrary smooth functions after insertion of a support cutoff. Dimension zero has the singleton measure of mass one and empty Fourier factors. Tensor coordinate order is the first factor followed by the second. For the projection pi(x,y)=x the pulled-back distribution is u tensor 1, with pairing u(x to integral f(x,y) dy). The general tensor assertion is an inclusion and retains zero covectors only over the respective supports.\end{standing}
+\begin{unit}[Tensor wavefront inclusion and the exact projection formula]\label{ma:tensor-wavefront-inclusion-and-the-exact-projection-formula-an01}
+For compact localizations \(v\) on \(\mathbb R^a\) and \(w\) on \(\mathbb R^b\), their already constructed tensor product has
+
+\begin{equation*}
+\widehat{v\otimes w}(\xi,\eta)=\widehat v(\xi)\widehat w(\eta).
+\tag{WF8}
+\end{equation*}
+
+Here the order of the two factors is input-coordinate order, as indicated by the variables; converting to the geometric chapter's output-then-input notation requires that actual permutation. The equality follows by its two original iterated test pairings and the factored exponential.
+
+Write \(Z_u=\{(x,0):x\in\operatorname{supp}u\}\). Then
+
+\begin{equation*}
+\operatorname{WF}(u\otimes v)
+\subset
+\bigl((\operatorname{WF}(u)\cup Z_u)
+      \times(\operatorname{WF}(v)\cup Z_v)\bigr)
+          \setminus\{(\xi,\eta)=(0,0)\}.
+\tag{WF9}
+\end{equation*}
+
+Outside the product support the tensor distribution vanishes, by the proved exact support formula. At a point inside it but outside the displayed covector set, at least one nonzero component is a regular direction for its factor. Near that pair direction its length is at least a fixed positive fraction of the total frequency length. Its factor in WF8 decreases to every order, while the other has its original polynomial bound. Their product therefore decreases to every order in that product cone. Product spatial cutoffs are equal to one near the base point, so this proves the claimed inclusion with the correct original Fourier definition. WF2 then handles all smaller nonproduct cutoffs. No general equality for two arbitrary singular factors is asserted.
+
+For the original projection \(\pi(x,y)=x\), define \(\pi^*u=u\otimes1\) by
+\(\langle\pi^*u,f\rangle=\langle u,x\mapsto\int f(x,y)dy\rangle\). The integral test is smooth with compact support and every \(x\)-derivative is its actual integrated derivative, so this is a continuous distribution. The constant factor is smooth, and WF9 gives one inclusion in
+
+\begin{equation*}
+\operatorname{WF}(\pi^*u)
+ =\{(x,y;\xi,0):(x,\xi)\in\operatorname{WF}(u)\}.
+\tag{WF10}
+\end{equation*}
+
+For the converse suppose \(\pi^*u\) is regular at \((x_0,y_0;\xi_0,0)\). By WF2 choose product cutoffs \(\alpha(x),\beta(y)\) supported in that regular base neighborhood, both equal to one near their respective points, with \(\beta\geq0\) and \(\int\beta>0\). Their full transform is
+\(\widehat{\alpha u}(\xi)\widehat\beta(\eta)\). The regular cone contains \((\xi,0)\) for all \(\xi\) in a smaller cone about \(\xi_0\). Its restriction at \(\eta=0\) is the original nonzero scalar \((\int\beta)\widehat{\alpha u}(\xi)\). Division by that scalar proves rapid decrease of the original factor, contradicting singularity at \((x_0,\xi_0)\). This proves the exact converse, not only the forward inclusion.
+\end{unit}
+\begin{proof}
+Here the order of the two factors is input-coordinate order, as indicated by the variables; converting to the geometric chapter's output-then-input notation requires that actual permutation. The equality follows by its two original iterated test pairings and the factored exponential.
+
+Write \(Z_u=\{(x,0):x\in\operatorname{supp}u\}\). Then
+
+\begin{equation*}
+\operatorname{WF}(u\otimes v)
+\subset
+\bigl((\operatorname{WF}(u)\cup Z_u)
+      \times(\operatorname{WF}(v)\cup Z_v)\bigr)
+          \setminus\{(\xi,\eta)=(0,0)\}.
+\tag{WF9}
+\end{equation*}
+
+Outside the product support the tensor distribution vanishes, by the proved exact support formula. At a point inside it but outside the displayed covector set, at least one nonzero component is a regular direction for its factor. Near that pair direction its length is at least a fixed positive fraction of the total frequency length. Its factor in WF8 decreases to every order, while the other has its original polynomial bound. Their product therefore decreases to every order in that product cone. Product spatial cutoffs are equal to one near the base point, so this proves the claimed inclusion with the correct original Fourier definition. WF2 then handles all smaller nonproduct cutoffs. No general equality for two arbitrary singular factors is asserted.
+
+For the original projection \(\pi(x,y)=x\), define \(\pi^*u=u\otimes1\) by
+\(\langle\pi^*u,f\rangle=\langle u,x\mapsto\int f(x,y)dy\rangle\). The integral test is smooth with compact support and every \(x\)-derivative is its actual integrated derivative, so this is a continuous distribution. The constant factor is smooth, and WF9 gives one inclusion in
+
+\begin{equation*}
+\operatorname{WF}(\pi^*u)
+ =\{(x,y;\xi,0):(x,\xi)\in\operatorname{WF}(u)\}.
+\tag{WF10}
+\end{equation*}
+
+For the converse suppose \(\pi^*u\) is regular at \((x_0,y_0;\xi_0,0)\). By WF2 choose product cutoffs \(\alpha(x),\beta(y)\) supported in that regular base neighborhood, both equal to one near their respective points, with \(\beta\geq0\) and \(\int\beta>0\). Their full transform is
+\(\widehat{\alpha u}(\xi)\widehat\beta(\eta)\). The regular cone contains \((\xi,0)\) for all \(\xi\) in a smaller cone about \(\xi_0\). Its restriction at \(\eta=0\) is the original nonzero scalar \((\int\beta)\widehat{\alpha u}(\xi)\). Division by that scalar proves rapid decrease of the original factor, contradicting singularity at \((x_0,\xi_0)\). This proves the exact converse, not only the forward inclusion.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/smooth-pullback-and-fourier-normal-condition.md:104-136}
+\unituses{\ref{ma:fourier-cutoff-stability-and-the-local-wavefront-definition-an01}, \ref{ma:existence-iterated-evaluation-and-support-of-tensor-distributions}, \ref{ma:derivatives-separated-multipliers-and-associativity-of-tensors}, \ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:differentiation-and-integration-of-distributional-parameters}, \ref{ma:flat-function-euclidean-cutoffs}}
+\unitalso{elliptic-operators-and-boundary-problems/src/geometric-microlocal-calculus.md:2061-2093}\end{unitnotes}

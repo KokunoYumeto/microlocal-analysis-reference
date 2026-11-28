@@ -1,0 +1,801 @@
+% MA MA.2.05: Sobolev spaces and weighted Fourier spaces, embeddings, compactness. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Sobolev spaces and weighted Fourier spaces, embeddings, compactness}
+\chaptermark{Sobolev spaces and weighted Fourier spaces}
+\label{ma:MA.2.05}
+\begin{chapterintro}
+Sobolev and weighted Fourier spaces measure regularity through frequency decay. The planned chapter develops embeddings and compactness statements used in elliptic estimates, boundary problems and spectral theory.
+\end{chapterintro}
+
+\section{Dyadic endpoints}
+\begin{standing}Base U is open in R\textasciicircum{}n, n>=1, and theta is in R\textasciicircum{}N minus0, N>=1. The real smooth phase is degree one in theta and has nonzero full differential. The amplitude vanishes for |theta|<=1, and its base/unit-direction support has fixed compact closure strictly inside the phase cone; all families retain this margin. General oscillatory construction and wavefront bounds use0<rho<=1,0<=delta<1, with no delta<rho restriction. From the order conventions onward the symbols are ordinary S(1,0), not assumed classical. Fourier transform has exponential exp(-ix.xi) and inverse factor(2pi)\textasciicircum{}(-n); pairings are bilinear. For a clean phase the critical set is smooth, has tangent ker d(phi\_theta), rank N-e, and dimension n+e. The normalized prefactor is(2pi)\textasciicircum{}(-(n+2N-2e)/4), with amplitude order m+(n-2N-2e)/4. A frequency-graph assertion is local on a sufficiently small cone, with compact tangential/fiber support and H homogeneous of degree one. All low-frequency changes are treated as smooth terms. The local representation order is not by itself an intrinsic-class theorem or a Sobolev endpoint.\end{standing}
+\begin{construction}[A nonnegative smooth dyadic resolution and its endpoint norm]\label{ma:smooth-dyadic-resolution-and-endpoint-definition}
+In \(\mathbb R^k\), choose a nonincreasing smooth radial \(\chi_0\), equal to one on the unit ball and zero outside the ball of radius two. Set
+
+\begin{equation*}
+p_0(\xi)=\chi_0(\xi),\qquad
+p(\xi)=\chi_0(\xi)-\chi_0(2\xi),\qquad
+p_j(\xi)=p(2^{-j}\xi),\quad j\geq1,
+\qquad\Pi_j u=\mathcal F^{-1}(p_j\widehat u).
+\tag{6.2}
+\end{equation*}
+
+The nonzero \(p\) is smooth and supported in \(1/2\leq|\xi|\leq2\). Telescoping gives \(\sum_{j\geq0}p_j=1\). Only a fixed finite number of these multipliers is nonzero at each frequency. Define the dyadic endpoint by
+
+\begin{equation*}
+u\in B^s_{2,\infty}\quad\Longleftrightarrow\quad
+\sup_{j\geq0}2^{js}\|\Pi_j u\|_2<\infty.
+\tag{6.3}
+\end{equation*}
+\end{construction}
+\begin{proof}
+The nonzero \(p\) is smooth and supported in \(1/2\leq|\xi|\leq2\). Telescoping gives \(\sum_{j\geq0}p_j=1\). Only a fixed finite number of these multipliers is nonzero at each frequency. Define the dyadic endpoint by
+\end{proof}
+\begin{unitnotes}\unitsource{AN-04/reconstructions/20261005-restored-oscillatory/oscillatory-distributions-and-order.md:519-534}
+\unituses{\ref{ma:flat-function-euclidean-cutoffs}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/oscillatory-distributions-and-order.md:519-534}\end{unitnotes}
+\begin{standing}Base U is open in R\textasciicircum{}n, n>=1, and theta is in R\textasciicircum{}N minus0, N>=1. The real smooth phase is degree one in theta and has nonzero full differential. The amplitude vanishes for |theta|<=1, and its base/unit-direction support has fixed compact closure strictly inside the phase cone; all families retain this margin. General oscillatory construction and wavefront bounds use0<rho<=1,0<=delta<1, with no delta<rho restriction. From the order conventions onward the symbols are ordinary S(1,0), not assumed classical. Fourier transform has exponential exp(-ix.xi) and inverse factor(2pi)\textasciicircum{}(-n); pairings are bilinear. For a clean phase the critical set is smooth, has tangent ker d(phi\_theta), rank N-e, and dimension n+e. The normalized prefactor is(2pi)\textasciicircum{}(-(n+2N-2e)/4), with amplitude order m+(n-2N-2e)/4. A frequency-graph assertion is local on a sufficiently small cone, with compact tangential/fiber support and H homogeneous of degree one. All low-frequency changes are treated as smooth terms. The local representation order is not by itself an intrinsic-class theorem or a Sobolev endpoint.\end{standing}
+\begin{lemma}[The dyadic square sum agrees with the weighted Fourier Sobolev norm]\label{ma:smooth-dyadic-square-sum-sobolev-comparison}
+The corresponding square sum is \(\sum_{j\geq0}2^{2js}\|\Pi_j u\|_2^2\). It gives the Sobolev condition, with equivalent norm, when the Fourier transform is a function and the blocks under consideration obey Plancherel. Indeed, on each high annulus \(2^{2js}\asymp\langle\xi\rangle^{2s}\). Since \(p_j\geq0\), \(\sum p_j=1\), and at most \(J\) terms overlap, Cauchy--Schwarz gives \(\sum p_j^2\geq J^{-1}\), while boundedness gives a fixed upper bound. Consequently
+
+\begin{equation*}
+c_s\langle\xi\rangle^{2s}
+\leq\sum_{j\geq0}2^{2js}|p_j(\xi)|^2
+\leq C_s\langle\xi\rangle^{2s}.
+\tag{6.4}
+\end{equation*}
+
+Integrating this comparison and using Plancherel on the blocks proves the asserted square-sum equivalence in that setting. Every block of delta used below is Schwartz, so Appendix A.2 supplies the entire Plancherel input needed for the example. The Fourier convention defines the Sobolev norm by \((2\pi)^{-k}\int\langle\xi\rangle^{2s}|\widehat u(\xi)|^2d\xi\) when that integral is finite.
+\end{lemma}
+\begin{proof}
+The corresponding square sum is \(\sum_{j\geq0}2^{2js}\|\Pi_j u\|_2^2\). It gives the Sobolev condition, with equivalent norm, when the Fourier transform is a function and the blocks under consideration obey Plancherel. Indeed, on each high annulus \(2^{2js}\asymp\langle\xi\rangle^{2s}\). Since \(p_j\geq0\), \(\sum p_j=1\), and at most \(J\) terms overlap, Cauchy--Schwarz gives \(\sum p_j^2\geq J^{-1}\), while boundedness gives a fixed upper bound. Consequently
+
+\begin{equation*}
+c_s\langle\xi\rangle^{2s}
+\leq\sum_{j\geq0}2^{2js}|p_j(\xi)|^2
+\leq C_s\langle\xi\rangle^{2s}.
+\tag{6.4}
+\end{equation*}
+
+Integrating this comparison and using Plancherel on the blocks proves the asserted square-sum equivalence in that setting. Every block of delta used below is Schwartz, so Appendix A.2 supplies the entire Plancherel input needed for the example. The Fourier convention defines the Sobolev norm by \((2\pi)^{-k}\int\langle\xi\rangle^{2s}|\widehat u(\xi)|^2d\xi\) when that integral is finite.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-04/reconstructions/20261005-restored-oscillatory/oscillatory-distributions-and-order.md:537-546}
+\unituses{\ref{ma:smooth-dyadic-resolution-and-endpoint-definition}, \ref{ma:euclidean-l2-fourier-extension-from-parseval}, \ref{ma:euclidean-convergence-fubini-affine-change}, \texttt{OA:harmonic-analysis-on-locally-compact-groups/measure-and-hilbert-space-tools\#7}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/oscillatory-distributions-and-order.md:537-546}\end{unitnotes}
+\begin{standing}Base U is open in R\textasciicircum{}n, n>=1, and theta is in R\textasciicircum{}N minus0, N>=1. The real smooth phase is degree one in theta and has nonzero full differential. The amplitude vanishes for |theta|<=1, and its base/unit-direction support has fixed compact closure strictly inside the phase cone; all families retain this margin. General oscillatory construction and wavefront bounds use0<rho<=1,0<=delta<1, with no delta<rho restriction. From the order conventions onward the symbols are ordinary S(1,0), not assumed classical. Fourier transform has exponential exp(-ix.xi) and inverse factor(2pi)\textasciicircum{}(-n); pairings are bilinear. For a clean phase the critical set is smooth, has tangent ker d(phi\_theta), rank N-e, and dimension n+e. The normalized prefactor is(2pi)\textasciicircum{}(-(n+2N-2e)/4), with amplitude order m+(n-2N-2e)/4. A frequency-graph assertion is local on a sufficiently small cone, with compact tangential/fiber support and H homogeneous of degree one. All low-frequency changes are treated as smooth terms. The local representation order is not by itself an intrinsic-class theorem or a Sobolev endpoint.\end{standing}
+\begin{exercise}[Point delta has the dyadic Besov endpoint and fails the Sobolev endpoint]\label{ma:delta-exact-dyadic-besov-endpoint}
+For a delta distribution at zero in \(\mathbb R^k\), \(k\geq1\), compare \(B^{-k/2}_{2,\infty}\) with \(H^{-k/2}\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The Fourier transform is one. Thus \(\Pi_j\delta=\mathcal F^{-1}p_j\), a Schwartz function. Appendix A.2 gives, for \(j\geq1\),
+
+\[
+\|\Pi_j\delta\|_2=(2\pi)^{-k/2}\|p_j\|_2
+=(2\pi)^{-k/2}2^{jk/2}\|p\|_2.
+\]
+
+The weighted sequence \(2^{-jk/2}\|\Pi_j\delta\|_2\) is therefore a nonzero constant; the low block also has finite norm. Its supremum is finite, but its square sum diverges. Formula (6.4) confirms the Sobolev interpretation. Directly, the proposed endpoint Fourier integral is
+
+\[
+(2\pi)^{-k}\int_{\mathbb R^k}\langle\xi\rangle^{-k}\,d\xi,
+\]
+
+whose radial integrand at infinity is comparable to \(r^{-1}\), so it diverges logarithmically. Hence \(\delta\in B^{-k/2}_{2,\infty}\) and \(\delta\notin H^{-k/2}\). This is an exact obstruction to strengthening the iterated-regularity endpoint to the Sobolev endpoint.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-04/reconstructions/20261005-restored-oscillatory/oscillatory-distributions-and-order.md:556-556}
+\unituses{\ref{ma:smooth-dyadic-resolution-and-endpoint-definition}, \ref{ma:smooth-dyadic-square-sum-sobolev-comparison}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:euclidean-l2-fourier-extension-from-parseval}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:euclidean-integrability-of-a-decaying-bracket-weight}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/oscillatory-distributions-and-order.md:556-556; AN-04/reconstructions/20261005-restored-oscillatory/oscillatory-distributions-and-order.md:501-509; constant-coefficient-equations-and-solvability/prerequisites/src/oscillatory-distributions-and-order.md:501-509}\end{unitnotes}
+
+\section{Fractional endpoints}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. The remaining sentences of source line100 give this recovered result; the delta-kernel example is a separate component.\end{standing}
+\begin{lemma}[The fractional kernel fails its critical integral norm at zero and infinity]\label{ma:the-fractional-kernel-fails-its-critical-integral-norm-at-zero-and-infinity-an01}
+The locally integrable function hypothesis matters. The distribution \(\delta_0\) acts by the identity on \(L^1\), but it is not an \(L^1\) kernel function. For \(k_a(x)=|x|^{-n/a}\), \(1<a<\infty\), the \(L^a\) integral diverges both at zero and at infinity. To see both divergences without a polar formula, integrate on the disjoint shells \(2^j<|x|<2^{j+1}\). Scaling gives the same positive finite integral on every shell, for all integers \(j\). The endpoint criteria therefore rule out both strong \(L^1\to L^a\) and \(L^{a'}\to L^\infty\) bounds. The intermediate estimates below have a different mechanism.
+\end{lemma}
+\begin{proof}
+The locally integrable function hypothesis matters. The distribution \(\delta_0\) acts by the identity on \(L^1\), but it is not an \(L^1\) kernel function. For \(k_a(x)=|x|^{-n/a}\), \(1<a<\infty\), the \(L^a\) integral diverges both at zero and at infinity. To see both divergences without a polar formula, integrate on the disjoint shells \(2^j<|x|<2^{j+1}\). Scaling gives the same positive finite integral on every shell, for all integers \(j\). The endpoint criteria therefore rule out both strong \(L^1\to L^a\) and \(L^{a'}\to L^\infty\) bounds. The intermediate estimates below have a different mechanism.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:100-100}
+\unituses{\ref{ma:reflected-convolution-duality-and-exact-endpoint-operator-norms-an01}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+
+\section{Fractional integration}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. \end{standing}
+\begin{theorem}[Fractional convolution has its strong range weak endpoint and excluded endpoints]\label{ma:fractional-convolution-has-its-strong-range-weak-endpoint-and-excluded-endpoints-an01}
+Put
+\[
+ \alpha=n(1-1/a),\qquad k_a(x)=|x|^{-n/a}=|x|^{\alpha-n},
+                       \qquad 1<a<\infty.
+\]
+If \(1<p<q<\infty\) and \(1/p+1/a=1+1/q\), then
+\(\|k_a*f\|_q\le C_{n,a,p}\|f\|_p\).
+For \(f\in L^1\), its potential is absolutely finite almost everywhere and
+\[
+              |\{|k_a*f|>\lambda\}|
+                    \le C_{n,a}\lambda^{-a}\|f\|_1^a.
+\]
+Neither strong \(L^1\to L^a\) nor strong \(L^{a'}\to L^\infty\) holds.
+\end{theorem}
+\begin{proof}
+Work with \(|f|\), so every preliminary integral is nonnegative and Tonelli applies before finiteness is established. Let \(F=\|f\|_p\), \(1\le p<n/\alpha=a'\), and put \(m=Mf(x)\). On the inner shells \(2^{-j-1}R<|z|\le2^{-j}R\), the kernel and the centred-cube bound give
+\[
+ \int_{|z|\le R}|z|^{\alpha-n}|f(x-z)|\,dz
+ \le A_{n,\alpha}mR^\alpha,\qquad
+ A_{n,\alpha}=\frac{2^{2n-\alpha}}{1-2^{-\alpha}}.
+\]
+Indeed the \(j\)-th bound is
+\(2^{2n-\alpha}m(2^{-j}R)^\alpha\). If \(p>1\), Hölder and outward shells give
+\[
+ \int_{|z|>R}|z|^{\alpha-n}|f(x-z)|\,dz
+                     \le B_{n,\alpha,p}FR^{\alpha-n/p}.
+\]
+Here the kernel power has exponent
+\((\alpha-n)p'+n<0\); summing its shell integrals proves the bound. At \(p=1\), the far kernel is at most \(R^{\alpha-n}\), giving the same estimate with \(B=1\).
+
+If \(F=0\), the potential is zero. Otherwise \(m>0\) at every point, since some large cube about any point contains positive input mass; Lemma 3.0 makes \(m\) finite almost everywhere. At such a point choose \(R=(F/m)^{p/n}\). With \(\theta=\alpha p/n\), the two bounds become
+\[
+        (k_a*|f|)(x)\le C F^\theta m^{1-\theta},
+                           \qquad0<\theta<1.
+\]
+For \(p>1\), let \(q=np/(n-\alpha p)\), so \(q(1-\theta)=p\). Taking the \(q\)-th power, integrating, and applying Lemma 3.0 gives the claimed \(L^q\) estimate and absolute finiteness. For \(p=1\), \(a=n/(n-\alpha)\) and a level set of the potential is contained, up to the null set where \(Mf=\infty\), in
+\[
+           \{Mf>(\lambda/(C F^{\alpha/n}))^a\}.
+\]
+The weak maximal bound gives
+\(3^n C^a\lambda^{-a}F^{1+\alpha a/n}
+ =3^n C^a\lambda^{-a}F^a\), as required. The relation of exponents in the theorem is exactly \(1/q=1/p-\alpha/n\).
+
+For the first excluded endpoint choose \(f=1_{[-1,1]^n}\). On the outer cube shell \(2^j<|x|_\infty<2^{j+1}\), \(j\ge1\), the potential is bounded below by \(c\,2^{-j(n-\alpha)}\), since \(|x-y|\le C_n2^j\) on the input cube. The shell has volume \(c_n2^{jn}\). Its contribution to the \(a\)-th power integral is bounded below by a fixed positive number, because \(a(n-\alpha)=n\). Disjoint shells force divergence.
+
+For the other endpoint put \(p=a'=n/\alpha>1\), choose \(1/p<b<1\), and define
+\[
+ A_j=\{2^{-j-1}<|y|_\infty\le2^{-j}\},\qquad
+ f(y)=\sum_{j=2}^\infty 2^{j\alpha}j^{-b}1_{A_j}(y).
+\]
+Since \(|A_j|=2^n(1-2^{-n})2^{-jn}\), its \(L^p\) power norm is a constant times \(\sum j^{-bp}<\infty\), while its \(L^1\) norm is a constant times
+\(\sum 2^{-j(n-\alpha)}j^{-b}<\infty\).
+For \(|x|_\infty\le2^{-N-3}\), \(2\le j\le N\), and \(y\in A_j\), one has \(|x-y|\le C_n2^{-j}\). The contribution from \(A_j\) is therefore at least \(c j^{-b}\). Hence \(k_a*f(x)\ge c\sum_{j=2}^Nj^{-b}\) on a cube of positive measure. These sums tend to infinity, proving infinite essential supremum. The weak endpoint just proved still gives almost-everywhere finiteness for this \(L^1\) input. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:187-199}
+\unitcredit{Sergei Lvovich Sobolev, \emph{Ob odnoi teoreme funktsionalnogo analiza (On a theorem of functional analysis)} (1938)}
+\unituses{\ref{ma:centered-cube-maximal-averages-satisfy-weak-and-strong-bounds-an01}, \ref{ma:balancing-near-and-far-fractional-integrals-gives-the-pointwise-maximal-bound-an01}, \ref{ma:euclidean-lebesgue-measure-construction}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:holder-minkowski-euclidean-young}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. \end{standing}
+\begin{proposition}[Fractional convolution interpolates input Lp and supremum norms pointwise]\label{ma:fractional-convolution-interpolates-input-lp-and-supremum-norms-pointwise-an01}
+For \(1\le p<a'\) and \(f\in L^p\cap L^\infty\),
+\[
+ \|k_a*f\|_\infty
+       \le C_{n,a,p}\|f\|_p^{p/a'}\|f\|_\infty^{1-p/a'}.
+\]
+The integral is absolutely defined at every point.
+\end{proposition}
+\begin{proof}
+Set \(F=\|f\|_p\) and \(G=\|f\|_\infty\). The same inner-shell argument, using \(|f|\le G\) almost everywhere, gives \(CGR^\alpha\). The far estimate above gives \(CFR^{\alpha-n/p}\), including \(p=1\). For positive norms choose \(R=(F/G)^{p/n}\); both terms have the form
+\(C F^{\alpha p/n}G^{1-\alpha p/n}\), and \(\alpha p/n=p/a'\). These estimates hold at every \(x\), since translating a null exceptional set does not affect an integral. If either norm is zero, \(f=0\) almost everywhere and the conclusion follows directly. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:240-245}
+\unituses{\ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:holder-minkowski-euclidean-young}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+
+\section{Fractional integration alternative proofs}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. This proves precisely the weak-endpoint component of Theorem3.1 by another route; it does not restate the full compound theorem.\end{standing}
+\begin{proposition}[Dyadic cancellation independently proves the weak fractional endpoint]\label{ma:dyadic-cancellation-independently-proves-the-weak-fractional-endpoint-an01}
+For \(1<a<\infty\), \(k_a(x)=|x|^{-n/a}\), and \(f\in L^1\), the convolution is absolutely finite almost everywhere and
+\begin{equation*}
+|\{x:|k_a*f(x)|>t\}|
+                     \le A_{n,a}t^{-a}\|f\|_1^a,\qquad t>0.
+\tag{C1}
+\end{equation*}
+This follows from Proposition 3.2 and Lemmas 6.1--6.2 alone.
+\end{proposition}
+\begin{proof}
+The inner-shell computation in Proposition 3.2 gives \(J=\int_{|z|\le1}k_a(z)\,dz<\infty\), since \(n-n/a>0\). For any bounded measurable \(B\),
+\begin{equation*}
+\sup_y\int_B k_a(x-y)\,dx\le J+|B|,
+ \qquad
+ \int_B(k_a*|h|)(x)\,dx\le(J+|B|)\|h\|_1.
+\tag{C2}
+\end{equation*}
+For the first inequality split at \(|x-y|=1\); on the outer part \(k_a\le1\). Tonelli gives the second. Exhausting space by bounded balls proves almost-everywhere absolute finiteness and continuity of this convolution map from \(L^1\) into \(L^1_{\mathrm{loc}}\).
+
+It suffices to take \(\|f\|_1=1\); the zero function is immediate, and scalar multiplication will restore its norm. Decompose at height \(s>0\) by Lemma 6.1:
+\(f=v+\sum_i w_i\), with disjoint cubes \(Q_i\). Its proof gives
+\[
+ \|v\|_1\le1,\quad\|v\|_\infty\le2^ns,\quad
+ \sum_i\|w_i\|_1\le2,\quad\sum_i|Q_i|\le s^{-1}.
+\]
+Proposition 3.2 at \(p=1\) therefore gives
+\(\|k_a*v\|_\infty\le B_{n,a}s^{1/a}\). Choose
+\(s=(t/(2B_{n,a}))^a\). If \(\Omega=\bigcup_i Q_i^*\), then
+\begin{equation*}
+|\Omega|\le 2^n s^{-1},\qquad
+ \left\|\sum_i |k_a*w_i|\right\|_{L^a(\Omega^c)}
+                    \le C_{n,a}\sum_i\|w_i\|_1\le2C_{n,a}.
+\tag{C3}
+\end{equation*}
+Indeed \(\Omega^c\subset(Q_i^*)^c\); Lemma 6.2 and finite Minkowski give the bound for finite sums, and monotone convergence of their \(a\)-th powers gives it for the full nonnegative sum. On every bounded \(B\), (C2) also shows
+\(\sum_i\|k_a*w_i\|_{L^1(B)}<\infty\). Thus the series converges absolutely almost everywhere locally and in \(L^1(B)\), and its sum is \(k_a*(f-v)\): apply (C2) to the \(L^1\) remainders of Lemma 6.1. This identifies the series used in (C3) with the actual convolution.
+
+Outside \(\Omega\), exceeding \(t\) requires the bad sum to exceed \(t/2\). For any nonnegative \(H\), the pointwise inequality \(1_{\{H>t/2\}}\le(2H/t)^a\) bounds its level-set measure. Equations (C3) and the chosen \(s\) give
+\[
+ |\{|k_a*f|>t\}|
+ \le 2^n(2B_{n,a}/t)^a+(4C_{n,a}/t)^a.
+\]
+For general nonzero \(f\), apply this to \(f/\|f\|_1\) at level \(t/\|f\|_1\). This proves (C1). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:519-525}
+\unituses{\ref{ma:fractional-convolution-interpolates-input-lp-and-supremum-norms-pointwise-an01}, \ref{ma:dyadic-good-and-zero-mean-bad-parts-decompose-every-l1-input-an01}, \ref{ma:one-zero-mean-gives-an-la-tail-bound-outside-a-doubled-cube-an01}, \ref{ma:fractional-potential-is-a-continuous-map-from-l1-into-local-l1-an01}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:holder-minkowski-euclidean-young}, \ref{ma:lp-completeness-density-translations}}\end{unitnotes}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. 1<p<a prime and 1/q=1/p-1/a prime. This is the strong component of the earlier compound theorem, with an explicitly different sufficient proof route.\end{standing}
+\begin{proposition}[Level-set interpolation independently proves the strong fractional range]\label{ma:level-set-interpolation-independently-proves-the-strong-fractional-range-an01}
+If \(1<p<a'\) and \(1/q=1/p-1/a'\), then
+\begin{equation*}
+\|k_a*f\|_q\le C_{n,a,p}\|f\|_p.
+\tag{C4}
+\end{equation*}
+Proposition 6.3 and the supremum estimate of Proposition 3.2 suffice; no maximal-function estimate is needed in this proof.
+\end{proposition}
+\begin{proof}
+First \(q>a\), since \(1/q=1/p-1+1/a<1/a\). The zero input is immediate; normalize a nonzero input to \(\|f\|_p=1\). For each \(s>0\), split
+\[
+                  v_s=f1_{\{|f|\le s\}},\qquad
+                  w_s=f1_{\{|f|>s\}}.
+\]
+The high part is integrable:
+\(\|w_s\|_1\le s^{1-p}\int|f|^p=s^{1-p}\).
+The low part belongs to \(L^p\cap L^\infty\). Thus its convolution is absolutely defined everywhere by Proposition 3.2, and the high part's is absolutely defined almost everywhere by (C2). Taking, for example, \(s=1\) first proves that the absolute convolution of \(f\) exists almost everywhere independently of subsequent choices of level.
+
+Put \(D=2C_{n,a,p}^{\,*}>0\), where \(C_{n,a,p}^{\,*}\) is a positive constant valid in Proposition 3.2. Because \(1-p/a'=p/q\), that proposition gives \(\|k_a*v_s\|_\infty\le(D/2)s^{p/q}\). For level \(t>0\) choose \(s=(t/D)^{q/p}\). The weak bound for \(w_s\) then implies
+\begin{equation*}
+m(t):=|\{|k_a*f|>t\}|
+ \le A\,2^a t^{-a}
+        \left(\int |f(x)|1_{\{t<D|f(x)|^{p/q}\}}\,dx\right)^a.
+\tag{C5}
+\end{equation*}
+The level-set identity follows directly from
+\(z^q=\int_0^z qt^{q-1}\,dt\) and Tonelli. Hence
+\begin{equation*}
+\|k_a*f\|_q^q
+ \le qA\,2^a\int_0^\infty t^{q-1-a}
+           \left(\int |f(x)|1_{\{t<D|f(x)|^{p/q}\}}\,dx\right)^a dt.
+\tag{C6}
+\end{equation*}
+
+Here is the integral triangle estimate with the weight actually required. For a nonnegative measurable \(H(x,t)\) and \(d\mu(t)=t^{q-1-a}dt\),
+\begin{equation*}
+\left\|\int H(x,\cdot)\,dx\right\|_{L^a(\mu)}
+              \le\int\|H(x,\cdot)\|_{L^a(\mu)}\,dx.
+\tag{C7}
+\end{equation*}
+To prove it, replace \(H\) by
+\(\min(H,j)1_{\{|x|\le j,\ 1/j\le t\le j\}}\).
+Its integral \(M_j(t)\) is bounded and supported on a set of finite \(\mu\)-measure. Tonelli and Hölder give
+\[
+ \int M_j^a\,d\mu
+ =\int\!\int H_j(x,t)M_j(t)^{a-1}\,d\mu(t)\,dx
+ \le\|M_j\|_{L^a(\mu)}^{a-1}
+                           \int\|H_j(x,\cdot)\|_{L^a(\mu)}dx.
+\]
+Divide when the norm is positive, and treat its zero value directly. These truncations increase to \(H\); monotone convergence, first in \(t\) and then in \(x\), proves (C7), including infinite values. Hölder for this measure is the same scalar normalization proof as in Section 15.2 of the integration foundations.
+
+Apply (C7) to \(H(x,t)=|f(x)|1_{\{0<t<D|f(x)|^{p/q}\}}\). Since \(q>a\),
+\begin{equation*}
+\begin{aligned}
+ \|H(x,\cdot)\|_{L^a(\mu)}
+ &=\frac{D^{(q-a)/a}}{(q-a)^{1/a}}\,
+          |f(x)|^{\,1+p(q-a)/(aq)},\\
+ 1+\frac{p(q-a)}{aq}
+ &=1+\frac pa-\frac pq=p.
+ \end{aligned}
+\tag{C8}
+\end{equation*}
+At \(f(x)=0\), both sides are zero. The right side of (C6) is therefore at most
+\[
+        qA\,2^a\,\frac{D^{q-a}}{q-a}
+                               \left(\int |f|^p\right)^a,
+\]
+which is a constant under our normalization. Taking the \(q\)-th root and rescaling proves (C4) for every \(L^p\) input. The proof includes absolute convergence and requires neither a prior strong fractional bound nor a limiting passage from compact inputs. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:561-566}
+\unitcredit{Sergei Lvovich Sobolev, \emph{Ob odnoi teoreme funktsionalnogo analiza (On a theorem of functional analysis)} (1938)}
+\unituses{\ref{ma:fractional-convolution-interpolates-input-lp-and-supremum-norms-pointwise-an01}, \ref{ma:dyadic-cancellation-independently-proves-the-weak-fractional-endpoint-an01}, \ref{ma:layer-cake-expresses-a-nonnegative-power-integral-by-level-measures-an01}, \ref{ma:fractional-potential-is-a-continuous-map-from-l1-into-local-l1-an01}, \ref{ma:weighted-integral-minkowski-holds-for-the-measure-used-in-fractional-interpolation-an01}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:holder-minkowski-euclidean-young}}\end{unitnotes}
+
+\section{Fractional integration examples}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. \end{standing}
+\begin{example}[One three-dimensional fractional kernel has three different mapping bounds]\label{ma:one-three-dimensional-fractional-kernel-has-three-different-mapping-bounds-an01}
+For \(n=3\), \(a=3/2\), the same unnormalized kernel \(|x|^{-2}\) maps \(L^{6/5}\) to \(L^2\), since \(5/6+2/3=1+1/2\). It maps \(L^1\) to weak \(L^{3/2}\), in the level-set sense of Theorem 3.1. For \(f\in L^2\cap L^\infty\), Proposition 3.2 gives
+\(\|k_a*f\|_\infty\le C\|f\|_2^{2/3}\|f\|_\infty^{1/3}\).
+\end{example}
+\begin{proof}
+\textbf{Example 3.3 (one kernel, three bounds).} For \(n=3\), \(a=3/2\), the same unnormalized kernel \(|x|^{-2}\) maps \(L^{6/5}\) to \(L^2\), since \(5/6+2/3=1+1/2\). It maps \(L^1\) to weak \(L^{3/2}\), in the level-set sense of Theorem 3.1. For \(f\in L^2\cap L^\infty\), Proposition 3.2 gives
+\(\|k_a*f\|_\infty\le C\|f\|_2^{2/3}\|f\|_\infty^{1/3}\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:250-251}
+\unituses{\ref{ma:fractional-convolution-has-its-strong-range-weak-endpoint-and-excluded-endpoints-an01}, \ref{ma:fractional-convolution-interpolates-input-lp-and-supremum-norms-pointwise-an01}}\end{unitnotes}
+
+\section{Higher sobolev embeddings}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. m>=1, 1<p<infinity, X arbitrary open, and only the derivatives of exact order m are initially assumed Lp locally. Holder claims have 0<gamma<1 in the stated range.\end{standing}
+\begin{theorem}[All lower weak derivatives have the full local integrability and Holder ranges]\label{ma:all-lower-weak-derivatives-have-the-full-local-integrability-and-holder-ranges-an01}
+Suppose \(m\ge1\), \(1<p<\infty\), and all order-\(m\) derivatives of \(u\in\mathcal D'(X)\) are locally \(L^p\). For \(|\alpha|<m\), one has \(\partial^\alpha u\in L^q_{\rm loc}\) for every finite \(q\ge1\) satisfying
+\[
+                      \frac1p\le\frac1q+\frac{m-|\alpha|}{n}.
+\]
+It has a locally Hölder representative of every \(0<\gamma<1\) satisfying
+\[
+                       \frac1p\le\frac{m-|\alpha|-\gamma}{n}.
+\]
+\end{theorem}
+\begin{proof}
+Apply Lemma 4.0 to each derivative of order \(m-1\), whose gradient is the known order-\(m\) array. Repeat downward to obtain local \(L^p\) for every derivative through order \(m\), before seeking a gain.
+
+Fix \(r=|\alpha|<m\) and \(k=m-r\). If \(1/p-k/n>0\), descend through the full derivative arrays using
+\[
+                       1/p_\ell=1/p-\ell/n,\qquad 0\le\ell\le k.
+\]
+At the \(\ell\)-th step, \(p_{\ell-1}<n\), because
+\(1/p-(\ell-1)/n>1/n\). Theorem 4.1 thus gives the next array in \(L^{p_\ell}_{\rm loc}\). Bounded-region Hölder inclusion supplies every smaller finite \(q\), proving the stated range in this case.
+
+If an intermediate exponent is \(n\), then \(n>1\), since the original \(p>1\). On a fixed larger compact region, its gradients in \(L^n\) lie in every \(L^s\), \(1<s<n\). The subcritical theorem gives exponent \(ns/(n-s)\), arbitrarily large as \(s\uparrow n\); bounded-region inclusion gives every finite exponent. If instead an intermediate exponent exceeds \(n\), local Morrey gives a bounded continuous representative, hence again all finite local exponents. For every remaining descent choose one sufficiently large finite exponent and apply the first-order assertions. This proves all finite \(q\) when \(1/p-k/n\le0\), without asserting boundedness at the critical equality.
+
+For the Hölder claim choose a finite \(s>n\) with
+\[
+ \max\{0,1/p-(k-1)/n\}\le1/s
+             \le\min\{1/p,(1-\gamma)/n\}.
+\]
+Such a positive reciprocal exists by the claimed hypothesis; if the lower bound is zero choose any sufficiently small positive value below the positive upper bound. The finite-integrability result for the order-\((r+1)\) array gives its local \(L^s\) membership. If \(k=1\), these are the given order-\(m\) derivatives and the inequalities force \(s=p>n\), so no higher-order gain is assumed. Morrey applied to \(\partial^\alpha u\) gives exponent \(1-n/s\ge\gamma\). On a compact set a bound at a larger exponent implies the smaller one by the factor \(\operatorname{diam}(K)^{1-n/s-\gamma}\); singleton or empty sets have zero seminorm. The initial local \(L^p\) membership also covers \(1\le q\le p\). At order \(m\) itself there is only this latter inclusion, not an extra gain. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:371-378}
+\unitcredit{Sergei Lvovich Sobolev, \emph{Ob odnoi teoreme funktsionalnogo analiza (On a theorem of functional analysis)} (1938)}
+\unituses{\ref{ma:a-distribution-with-a-locally-lp-full-gradient-has-a-local-lp-representative-an01}, \ref{ma:locally-lp-weak-gradients-give-the-local-critical-sobolev-exponent-an01}, \ref{ma:global-and-local-morrey-representatives-include-the-lipschitz-endpoint-an01}, \ref{ma:holder-minkowski-euclidean-young}, \ref{ma:restriction-is-defined-by-zero-extension-and-composes-correctly-an01}}\end{unitnotes}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. m>=1, 1<p<infinity, all exact order-m derivatives are globally Lp, and 0<=r<m. The polynomial has degree at most m-1; degree less than zero means zero.\end{standing}
+\begin{theorem}[Global higher-gradient estimates determine a polynomial with exact ambiguity]\label{ma:global-higher-gradient-estimates-determine-a-polynomial-with-exact-ambiguity-an01}
+Suppose all order-\(m\) derivatives of \(u\in\mathcal D'(\mathbb R^n)\) belong to \(L^p\), \(m\ge1\), \(1<p<\infty\). For \(0\le r<m\), put \(k=m-r\). If \(1/q=1/p-k/n>0\), there is a polynomial \(P\) of degree at most \(m-1\) such that
+\[
+ \sum_{|\alpha|=r}\|\partial^\alpha(u-P)\|_q
+       \le C_{n,m,p}\sum_{|\beta|=m}\|\partial^\beta u\|_p.
+\]
+If \(0<\gamma=k-n/p<1\), a polynomial subtraction instead gives
+\[
+ \sum_{|\alpha|=r}[\partial^\alpha(u-P)]_{\gamma;\mathbb R^n}
+       \le C_{n,m,p}\sum_{|\beta|=m}\|\partial^\beta u\|_p.
+\]
+In the first case \(P\) is unique modulo polynomials of degree less than \(r\). In the second it is unique modulo degree at most \(r\), reduced to degree less than \(r\) by normalizing all the order-\(r\) representatives to zero at the origin.
+\end{theorem}
+\begin{proof}
+Write \(S=n/p\). In the finite-\(q\) case \(k<S\). Start with \(P=0\). At step \(\ell=1,\ldots,k\), set \(j=m-\ell\). The preceding order-\((j+1)\) array lies in \(L^{p_{\ell-1}}\), with \(1/p_{\ell-1}=1/p-(\ell-1)/n>1/n\). Theorem 4.2 gives a scalar \(c_\alpha\) for each \(|\alpha|=j\), such that
+\(\partial^\alpha(u-P)-c_\alpha\in L^{p_\ell}\).
+Subtract
+\[
+                         P_j(x)=\sum_{|\alpha|=j}
+                                           c_\alpha x^\alpha/\alpha!
+\]
+in addition to \(P\). For \(|\beta|=j\), \(\partial^\beta P_j=c_\beta\): a different same-degree monomial has a coordinate exponent smaller than the differentiating exponent and vanishes. All higher derivatives of \(P_j\) vanish, so every preceding estimate is preserved. Iterating the finite array bounds proves the claimed norm estimate. The descent can continue through all orders for which \(m-r<S\), giving one compatible polynomial for all those conclusions.
+
+For the Hölder case \(k-1<S<k\). Perform only the first \(k-1\) Sobolev steps. The order-\((r+1)\) array then belongs to \(L^t\), where
+\[
+                          t=\frac{n}{1-\gamma}>n.
+\]
+Apply Theorem 4.3 to every order-\(r\) derivative to obtain the bound. For \(k=1\) there are no preliminary steps and \(t=p\). Subtracting
+\(\sum_{|\alpha|=r}\partial^\alpha(u-P)(0)x^\alpha/\alpha!\)
+sets those values to zero without changing their seminorms or any higher derivative.
+
+We prove the two polynomial facts behind uniqueness. If a nonzero polynomial has degree \(d\), its highest homogeneous part \(H_d\) is nonzero at some nonzero real point. Here is the elementary algebra needed for that assertion. A one-variable polynomial vanishing at \(r\) factors by \(x-r\), by applying \(x^j-r^j=(x-r)\sum_{h=0}^{j-1}x^{j-1-h}r^h\) to each term. Induction on its degree therefore bounds its distinct real roots by its degree. For several variables, write a nonzero polynomial as a polynomial in the last variable; one coefficient is a nonzero polynomial in fewer variables. By induction choose the other coordinates making that coefficient nonzero, and then choose the last coordinate outside the finite root set. Continuity permits the resulting nonzero value to be attained away from the origin. Scale such a point into \(1<|x|_\infty<3/2\), and choose a small closed box \(B\) of positive volume in that annulus on which \(|H_d|\ge c>0\). On \(2^\ell B\), homogeneity and the uniformly smaller lower-degree terms give \(|P|\ge(c/2)2^{\ell d}\) for all large \(\ell\). These boxes are disjoint and have volumes \(2^{\ell n}|B|\). Their finite-\(q\) integrals therefore have lower bounds
+\((c/2)^q2^{\ell(dq+n)}|B|\), whose sum diverges even when \(d=0\). Thus no nonzero polynomial belongs to finite global \(L^q\).
+For \(d\ge1\), along a ray where \(H_d\ne0\) the difference from \(P(0)\) grows like \(R^d\); division by \(R^\gamma\), \(0<\gamma<1\), is unbounded. Thus a polynomial with finite global \(\gamma\)-seminorm is constant.
+
+The order-\(r\) derivative differences of two admissible subtractions are polynomials in \(L^q\) in the first case, hence zero, and are polynomials with finite \(\gamma\)-seminorm in the second, hence constant. The monomial derivative calculation then says that the original difference has degree less than \(r\), or at most \(r\), respectively. The normalization removes the degree-\(r\) part. Degree less than zero means the zero polynomial. No finite-\(q\) or \(L^\infty\) conclusion is asserted here at \(k=S\), and \(\gamma\ge1\) lies outside this global Hölder statement. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:398-408}
+\unituses{\ref{ma:a-global-lp-weak-gradient-determines-an-lq-function-modulo-one-scalar-an01}, \ref{ma:global-and-local-morrey-representatives-include-the-lipschitz-endpoint-an01}, \ref{ma:no-nonzero-polynomial-belongs-to-a-finite-global-lq-space-an01}, \ref{ma:a-polynomial-with-finite-global-sub-lipschitz-holder-seminorm-is-constant-an01}, \ref{ma:local-differentiation-and-multiplication-preserve-support-and-obey-the-full-product-rule-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
+\section{Morrey embeddings}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. The global assertion assumes n<p<=infinity, with gamma=1-n/p and gamma=1 at infinity. The local assertion is on arbitrary open X. Finite-p constants are not claimed to give a bounded global representative.\end{standing}
+\begin{theorem}[Global and local Morrey representatives include the Lipschitz endpoint]\label{ma:global-and-local-morrey-representatives-include-the-lipschitz-endpoint-an01}
+If \(n<p\le\infty\) and all \(\partial_ju\in L^p(\mathbb R^n)\), then \(u\) has a unique continuous representative and
+\[
+           [u]_{1-n/p;\mathbb R^n}
+                         \le C_{n,p}\sum_j\|\partial_ju\|_p.
+\]
+On any open \(X\), local \(L^p\) gradients give a continuous representative with finite seminorm of that exponent on every compact \(K\Subset X\).
+\end{theorem}
+\begin{proof}
+For \(n\ge2\) and finite \(p>n\), the difference estimate in Theorem 2.1 applies to each \(E_j\) with degree \(1-n\) and \(\gamma=1-n/p\). Define
+\[
+ v(x)=\sum_j\int_{\mathbb R^n}
+                       [E_j(x-y)-E_j(-y)]g_j(y)\,dy.
+\]
+Hölder and that full difference norm prove absolute convergence at every \(x\), \(v(0)=0\), and
+\[
+             |v(x)-v(z)|\le C|x-z|^{1-n/p}\sum_j\|g_j\|_p.
+\]
+It remains to identify its derivatives. Use \(E_{j,\varepsilon}\) as above and subtract the resulting potential's value at zero. These values are finite: the compact kernel is in \(L^{p'}\), since \(p>n\) makes \((1-n)p'+n>0\). Let
+\(R_{j,\varepsilon}=(\rho(\varepsilon\cdot)-1)E_j\).
+It vanishes near zero. The product rule and homogeneity give
+\[
+ |\nabla R_{j,\varepsilon}(z)|
+       \le C|z|^{-n}1_{\{|z|\ge c/\varepsilon\}}.
+\]
+For the cutoff-derivative term this uses \(|z|\asymp\varepsilon^{-1}\) on its annular support; for the other term it uses \(|\nabla E_j(z)|\le C|z|^{-n}\).
+Fix \(|x|\le R\) and take \(\varepsilon\) small enough that \(c/\varepsilon>4R\). The segment from \(-y\) to \(x-y\) then yields
+\[
+ |R_{j,\varepsilon}(x-y)-R_{j,\varepsilon}(-y)|
+ \le C_R |y|^{-n}1_{\{|y|\ge c/(2\varepsilon)\}}.
+\]
+The \(L^{p'}\) norm of this right side is \(O_R(\varepsilon^{n/p})\), by outward shells or dilation, since \(p'>1\). Thus the renormalized truncated potentials converge to \(v\) uniformly on every bounded set. Their derivatives equal \(g_k+A_\varepsilon*g_k\) by the identity proved above, and their errors tend uniformly to zero. Hence \(\partial_kv=g_k\) in distributions. The zero-gradient argument gives \(u=v+C\) and the desired representative and seminorm.
+
+For \(n=1\) and \(1<p<\infty\), put \(v(x)=\int_0^xg_1(t)\,dt\). Hölder on the oriented interval gives
+\[
+                 |v(x)-v(z)|\le\|g_1\|_p|x-z|^{1-1/p}.
+\]
+Fubini against compact tests gives \(v'=g_1\), and U032, Lemma 1.3, in dimension zero gives \(u-v=C\).
+
+For \(p=\infty\), Lemma 4.0 first supplies \(u\in L^\infty_{\rm loc}\). With a nonnegative smooth compact mass-one mollifier, let \(u_\varepsilon=u*\rho_\varepsilon\). U021 proves smoothness and
+\(\partial_ju_\varepsilon=g_j*\rho_\varepsilon\), so the segment integral gives
+\[
+ |u_\varepsilon(x)-u_\varepsilon(z)|
+                 \le L|x-z|,\qquad L=\sum_j\|g_j\|_\infty.
+\]
+The approximate-identity proof gives \(u_\varepsilon\to u\) in local \(L^1\). This convergence is locally uniform: for two parameters the difference \(w=u_\varepsilon-u_\delta\) has Lipschitz constant at most \(2L\). Average
+\(|w(x)|\le|w(y)|+2L|x-y|\) over a cube of fixed small radius about \(x\). On a compact set of centres, all cubes lie in one enlarged compact set. Choose their diameter to make the second term small and then use the \(L^1\)-Cauchy property to make the first averaged term small uniformly in \(x\). Thus \(u_\varepsilon\) converges locally uniformly to a continuous representative with the same Lipschitz bound. Continuous representatives are unique, since their difference is zero almost everywhere and a nonzero continuous value persists on a ball.
+
+Finally, for \(K\Subset X\) use Lemma 4.0 and a cutoff \(\chi=1\) near \(K\). The compact function \(\chi u\), extended by zero, has gradient
+\(\chi g_j+(\partial_j\chi)u\in L^p(\mathbb R^n)\). Apply the global conclusion to this function. It yields the asserted local modulus on \(K\), including every cutoff term. Local representatives agree by uniqueness, so they define a continuous representative throughout \(X\), without assumptions on its boundary or connectedness. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:316-321}
+\unituses{\ref{ma:a-c1-homogeneous-kernel-difference-gives-a-global-holder-bound-an01}, \ref{ma:a-distribution-with-a-locally-lp-full-gradient-has-a-local-lp-representative-an01}, \ref{ma:a-distribution-with-every-coordinate-derivative-zero-is-locally-constant-an01}, \ref{ma:positive-laplacian-point-source}, \ref{ma:convolution-on-properly-summing-supports}, \ref{ma:convolution-with-a-regular-factor}, \ref{ma:strong-approximation-by-uniformly-integrable-shrinking-kernels}, \ref{ma:norm-and-local-approximation-by-varying-shrinking-kernels}, \ref{ma:locally-integrable-functions-are-determined-almost-everywhere-by-tests}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}, \ref{ma:local-differentiation-and-multiplication-preserve-support-and-obey-the-full-product-rule-an01}, \ref{ma:every-compact-set-admits-a-finite-smooth-partition-subordinate-to-an-arbitrary-open-cover-an01}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:holder-minkowski-euclidean-young}, \ref{ma:smooth-approximate-identities-lp}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:uniform-differentiation-exponential-series}}\end{unitnotes}
+
+\section{Morrey examples}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. \end{standing}
+\begin{example}[A Lipschitz weak-gradient representative need not be C1]\label{ma:a-lipschitz-weak-gradient-representative-need-not-be-c1-an01}
+On the line, integration by parts on the half-lines gives
+\((|x|)'=\operatorname{sgn}x\) and \((|x|)''=2\delta_0\).
+The gradient has \(L^\infty\) norm one and the function has Lipschitz seminorm one. It is not classically differentiable at its corner.
+\end{example}
+\begin{proof}
+\textbf{Example 4.4 (the infinite-exponent endpoint is exact).} On the line, integration by parts on the half-lines gives
+\((|x|)'=\operatorname{sgn}x\) and \((|x|)''=2\delta_0\).
+The gradient has \(L^\infty\) norm one and the function has Lipschitz seminorm one. It is not classically differentiable at its corner.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:365-367}
+\unituses{\ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:local-differentiation-and-multiplication-preserve-support-and-obey-the-full-product-rule-an01}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}}\end{unitnotes}
+
+\section{Poincare foundations}
+\begin{standing}Euclidean dimensions d,n,m are positive integers except for the explicitly defined one-point R\textasciicircum{}0 graph base when n=1. Lebesgue measure is completed, and weak derivatives use complex-linear test pairings with the usual negative derivative sign. Lipschitz constants use Euclidean distances; a locally Lipschitz function is represented by its continuous version, not an arbitrary almost-everywhere modification. Q\_r(x)=x+[-r,r]\textasciicircum{}d and average\_Q f=|Q|\textasciicircum{}(-1) integral\_Q f. For boundary statements Y is open in an ambient Euclidean open X, and every relative boundary point has a rigid-motion chart in which Y lies on one side of a locally Lipschitz graph. In a below-graph chart q(xprime)=(xprime,gamma(xprime)), J=sqrt(1+|grad gamma|\textasciicircum{}2), dS=q\_*(J dxprime), and the outward normal is(-grad gamma,1)/J. The surface measure is locally finite and normal values on its null exceptional set do not affect integrals. Vector total variation uses the Euclidean norm; all partitions in its definition are finite measurable partitions before taking the supremum. Compact supports are compact subsets of the stated open set. The compact cube and a neighborhood lie inside B. h is real scalar with its locally bounded weak gradient; the proof is an L1 average inequality.\end{standing}
+\begin{lemma}[an average oscillation bound]\label{ma:the-cube-average-first-order-poincare-bound}
+If \(h\) is locally Lipschitz, has weak gradient \(g\), and \(Q_r(x)\Subset B\), then, with \(h_Q=|Q|^{-1}\int_Qh\),
+
+\begin{equation*}
+\begin{aligned}
+&\frac1{|Q|}\int_Q|h-h_Q|\\
+&\quad\leq2r\sum_{j=1}^d
+\frac1{|Q|}\int_Q|g_j|.
+\end{aligned}
+\tag{1.7}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+For smooth \(h\), bound \(|h(y)-h_Q|\) by the average over \(z\in Q\) of \(|h(y)-h(z)|\). Replace the coordinates of \(y\) by those of \(z\) one at a time and use the fundamental theorem on each segment. In the \(j\)-th term the integration in the two varying endpoints counts any intermediate coordinate value for at most \((2r)^2\) endpoint pairs. Integration in all the other coordinates and division by \(|Q|^2\) therefore bounds that term by \(2r|Q|^{-1}\int_Q|\partial_jh|\). Summing proves (1.7).
+
+For the stated \(h\), mollify on a slightly larger cube. Lemma 1.1 and differentiated convolution give \(\partial_jh_\varepsilon=g_j*\rho_\varepsilon\). The function converges uniformly on \(Q\), by its Lipschitz bound and the shrinking support, while the weak derivatives converge in \(L^1(Q)\), by the proved local approximate-identity result. Passage to the limit proves (1.7). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/lipschitz-graphs-and-surface-measures.md:106-115}
+\unituses{\ref{ma:lipschitz-functions-have-bounded-weak-partials}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:smooth-approximate-identities-lp}, \ref{ma:local-convolution-by-a-compactly-supported-distribution}, \ref{ma:strong-approximation-by-uniformly-integrable-shrinking-kernels}, \ref{ma:norm-and-local-approximation-by-varying-shrinking-kernels}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
+
+\section{Sobolev embeddings}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. The dimension and exponent satisfy 1<p<n; the local Lp-representative lemma is the baseline step in the shared proof.\end{standing}
+\begin{theorem}[Locally Lp weak gradients give the local critical Sobolev exponent]\label{ma:locally-lp-weak-gradients-give-the-local-critical-sobolev-exponent-an01}
+Under the same hypotheses with \(1<p<n\), one has
+\(u\in L^{np/(n-p)}_{\rm loc}(X)\).
+\end{theorem}
+\begin{proof}
+For \(n\ge2\), the Newtonian proof in U020, Theorem 1.1, gives the locally integrable kernels
+\[
+ E_j(x)=\partial_j\Phi_n(x)
+       =\frac{x_j}{\sigma_{n-1}|x|^n},
+                       \qquad \sum_j\partial_jE_j=\delta_0.
+\]
+Here \(\sigma_{n-1}\) is the area of the unit sphere with the normalization used in that proved theorem. At \(n=1\), take \(E_1=\tfrac12\operatorname{sgn}x\); its derivative is \(\delta_0\) by integration by parts on the half-lines.
+
+Choose a cutoff \(\chi\) compactly supported in \(X\), equal to one near a relatively compact region \(V\). The distribution \(\chi u\) extends compactly by zero. Differentiation of proper convolutions, proved in U021, gives
+\[
+ \chi u=\sum_j E_j*\partial_j(\chi u)
+       =\sum_j E_j*(\chi g_j)
+                   +\sum_jE_j*((\partial_j\chi)u).
+\]
+The inputs of the second sum have compact support separated from \(V\). Their convolution is smooth on \(V\), by U021's localized kernel proof in Theorem 4.1. For \(x\in V\), the first sum only uses \(E_j\) on a bounded region. These truncated kernels are \(L^1\), including \(n=1\); Young's \(L^1*L^p\to L^p\) bound puts this sum in \(L^p(V)\). This proves the local representative assertion before any multiplication of a function representative was presumed. Such representatives agree almost everywhere on overlaps by the uniqueness fact just proved.
+
+For \(1<p<n\), necessarily \(n\ge2\), and
+\(|E_j(x)|\le\sigma_{n-1}^{-1}|x|^{1-n}\).
+Apply Theorem 3.1 with \(\alpha=1\) to each compact input \(\chi g_j\). The first sum is locally \(L^{np/(n-p)}\), and the smooth second sum belongs to that space on every compact subset of \(V\). This proves Theorem 4.1. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:259-260}
+\unitcredit{Sergei Lvovich Sobolev, \emph{Ob odnoi teoreme funktsionalnogo analiza (On a theorem of functional analysis)} (1938)}
+\unituses{\ref{ma:a-distribution-with-a-locally-lp-full-gradient-has-a-local-lp-representative-an01}, \ref{ma:fractional-convolution-has-its-strong-range-weak-endpoint-and-excluded-endpoints-an01}, \ref{ma:positive-laplacian-point-source}, \ref{ma:singular-support-of-convolution-with-a-compact-factor}, \ref{ma:locally-integrable-functions-are-determined-almost-everywhere-by-tests}, \ref{ma:every-compact-set-admits-a-finite-smooth-partition-subordinate-to-an-arbitrary-open-cover-an01}, \ref{ma:holder-minkowski-euclidean-young}}\end{unitnotes}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. The domain is all of R\textasciicircum{}n and 1<p<n. All first derivatives are globally Lp; the scalar is unique.\end{standing}
+\begin{theorem}[A global Lp weak gradient determines an Lq function modulo one scalar]\label{ma:a-global-lp-weak-gradient-determines-an-lq-function-modulo-one-scalar-an01}
+For \(1<p<n\), if \(u\in\mathcal D'(\mathbb R^n)\) and \(\partial_ju=g_j\in L^p(\mathbb R^n)\), there is a unique scalar \(C\) with
+\[
+ \|u-C\|_q\le C_{n,p}\sum_j\|g_j\|_p,\qquad q=\frac{np}{n-p}.
+\]
+\end{theorem}
+\begin{proof}
+Define \(v=\sum_jE_j*g_j\), using the absolutely almost-everywhere integrals of Theorem 3.1. Then \(v\in L^q\) with the required bound. We must prove all its gradient identities; equality of Laplacians alone would not suffice.
+
+Choose \(\rho\in\mathcal D(\mathbb R^n)\) equal to one near zero, and put
+\(E_{j,\varepsilon}(x)=\rho(\varepsilon x)E_j(x)\).
+These kernels are compact distributions and can be convolved with the original \(u\). Commuting distributional derivatives and using \(g_j=\partial_ju\) gives
+\[
+ \begin{aligned}
+ \partial_k\sum_j E_{j,\varepsilon}*g_j
+ &=\sum_j E_{j,\varepsilon}*\partial_k\partial_ju\\
+ &=\left(\sum_j\partial_jE_{j,\varepsilon}\right)*g_k
+   =g_k+A_\varepsilon*g_k,\\
+ A_\varepsilon(x)
+ &=\varepsilon\sum_j(\partial_j\rho)(\varepsilon x)E_j(x)
+   =\varepsilon^n A(\varepsilon x).
+ \end{aligned}
+\]
+The function \(A\) is smooth and compactly supported away from zero. The last equality uses the degree \(1-n\) of \(E_j\). Therefore
+\[
+ \|A_\varepsilon*g_k\|_\infty
+       \le\varepsilon^{n/p}\|A\|_{p'}\|g_k\|_p\longrightarrow0.
+\]
+For almost every \(x\), the integrable majorant
+\(C|x-y|^{1-n}|g_j(y)|\) permits dominated convergence as \(\varepsilon\downarrow0\) in the defining integral. The differences are bounded by
+\(C(1+\|\rho\|_\infty)I_1|g_j|\in L^q\), where \(I_1\) uses the unnormalized kernel \(|x|^{1-n}\). Dominated convergence for their \(q\)-th powers thus proves
+\(\sum_jE_{j,\varepsilon}*g_j\to v\) in \(L^q\).
+Passing the derivative identity to distributions gives \(\partial_kv=g_k\).
+
+Every derivative of \(u-v\) is zero, so the preceding box argument gives \(u-v=C\) globally. A nonzero constant is not in finite \(L^q(\mathbb R^n)\), since the space contains infinitely many disjoint unit cubes. Thus this scalar is unique. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:282-285}
+\unitcredit{Sergei Lvovich Sobolev, \emph{Ob odnoi teoreme funktsionalnogo analiza (On a theorem of functional analysis)} (1938)}
+\unituses{\ref{ma:fractional-convolution-has-its-strong-range-weak-endpoint-and-excluded-endpoints-an01}, \ref{ma:a-distribution-with-every-coordinate-derivative-zero-is-locally-constant-an01}, \ref{ma:positive-laplacian-point-source}, \ref{ma:convolution-on-properly-summing-supports}, \ref{ma:convolution-with-a-regular-factor}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}, \ref{ma:locally-integrable-functions-are-determined-almost-everywhere-by-tests}, \ref{ma:local-differentiation-and-multiplication-preserve-support-and-obey-the-full-product-rule-an01}, \ref{ma:every-compact-set-admits-a-finite-smooth-partition-subordinate-to-an-arbitrary-open-cover-an01}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:holder-minkowski-euclidean-young}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
+\section{Sobolev fourier estimates}
+\begin{standing}n>=1 is an integer. Distribution and Fourier-transpose pairings are complex bilinear. Delta is the point mass at the origin and Delta\_x=sum partial\_j\textasciicircum{}2 is the positive-sign differential expression, with Fourier symbol -|xi|\textasciicircum{}2. Fourier transform uses exp(-i x dot xi), inverse uses (2 pi)\textasciicircum{}-n exp(i x dot xi). B and A are complex symmetric invertible matrices whose entrywise real parts are positive semidefinite; strict positivity is specified when required. g is the matrix-domain square root of the determinant, positive on real positive definite matrices, extended from that domain to its invertible semidefinite boundary. It is not the scalar principal square root of det. t>0. N(h)=||h||\_1+||h||\_infinity. Fixed-B estimates do not assert a uniform constant in B. All compact tests are supported in Euclidean space; compact C\textasciicircum{}k tests are extended by zero.\end{standing}
+\begin{lemma}[Weighted L2 derivatives control the integrable Fourier transform above half dimension]\label{ma:integrable-fourier-transform-derivative-bound}
+The weight \((1+|\xi|^2)^{-k}\) is integrable when \(k>n/2\). Indeed U018's polar formula reduces the tail to a constant times \(\int_1^\infty r^{n-1-2k}\,dr<\infty\); on the unit ball the weight is bounded. Cauchy--Schwarz gives
+\begin{equation*}
+\begin{aligned}
+ \|\widehat\phi\|_1
+ &\le\left(\int(1+|\xi|^2)^{-k}\,d\xi\right)^{1/2}
+       \left(\int(1+|\xi|^2)^k
+                         |\widehat\phi(\xi)|^2\,d\xi\right)^{1/2}\\
+ &\le C_{n,k}\sum_{|\alpha|\le k}\|\partial^\alpha\phi\|_2 .
+ \end{aligned}
+\tag{3.6}
+\end{equation*}
+For the second inequality expand
+\[
+ (1+\xi_1^2+\cdots+\xi_n^2)^k
+   =\sum_{|\alpha|\le k}
+       \frac{k!\,\xi^{2\alpha}}{(k-|\alpha|)!\alpha!}.
+\]
+The Fourier derivative identity and the preceding square-integral formula identify each weighted square integral with \((2\pi)^n\|\partial^\alpha\phi\|_2^2\). Taking a square root and bounding the finite Euclidean norm by the sum proves (3.6). Finally
+\(\|h\|_2\le\sqrt{\|h\|_1\|h\|_\infty}
+ \le(\|h\|_1+\|h\|_\infty)/2\).
+Together with (3.5) this proves (3.4), with a constant independent of \(B,t\).
+\end{lemma}
+\begin{proof}
+The weight \((1+|\xi|^2)^{-k}\) is integrable when \(k>n/2\). Indeed U018's polar formula reduces the tail to a constant times \(\int_1^\infty r^{n-1-2k}\,dr<\infty\); on the unit ball the weight is bounded. Cauchy--Schwarz gives
+\begin{equation*}
+\begin{aligned}
+ \|\widehat\phi\|_1
+ &\le\left(\int(1+|\xi|^2)^{-k}\,d\xi\right)^{1/2}
+       \left(\int(1+|\xi|^2)^k
+                         |\widehat\phi(\xi)|^2\,d\xi\right)^{1/2}\\
+ &\le C_{n,k}\sum_{|\alpha|\le k}\|\partial^\alpha\phi\|_2 .
+ \end{aligned}
+\tag{3.6}
+\end{equation*}
+For the second inequality expand
+\[
+ (1+\xi_1^2+\cdots+\xi_n^2)^k
+   =\sum_{|\alpha|\le k}
+       \frac{k!\,\xi^{2\alpha}}{(k-|\alpha|)!\alpha!}.
+\]
+The Fourier derivative identity and the preceding square-integral formula identify each weighted square integral with \((2\pi)^n\|\partial^\alpha\phi\|_2^2\). Taking a square root and bounding the finite Euclidean norm by the sum proves (3.6). Finally
+\(\|h\|_2\le\sqrt{\|h\|_1\|h\|_\infty}
+ \le(\|h\|_1+\|h\|_\infty)/2\).
+Together with (3.5) this proves (3.4), with a constant independent of \(B,t\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/point-sources-and-complex-gaussian-kernels.md:222-242}
+\unituses{\ref{ma:schwartz-fourier-square-norm}, \ref{ma:polar-integration-from-graph-surface-measure-and-flux}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \texttt{OA:harmonic-analysis-on-locally-compact-groups/measure-and-hilbert-space-tools\#7}}\end{unitnotes}
+
+\section{Weak gradient representatives}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. X is any open set; all coordinate weak derivatives have one common exponent 1<=p<=infinity. No prior assumption that u is a function is made.\end{standing}
+\begin{lemma}[A distribution with a locally Lp full gradient has a local Lp representative]\label{ma:a-distribution-with-a-locally-lp-full-gradient-has-a-local-lp-representative-an01}
+If \(u\in\mathcal D'(X)\) on an arbitrary open \(X\), and \(g_j=\partial_ju\in L^p_{\rm loc}(X)\) for all \(j\), \(1\le p\le\infty\), then \(u\in L^p_{\rm loc}(X)\).
+\end{lemma}
+\begin{proof}
+For \(n\ge2\), the Newtonian proof in U020, Theorem 1.1, gives the locally integrable kernels
+\[
+ E_j(x)=\partial_j\Phi_n(x)
+       =\frac{x_j}{\sigma_{n-1}|x|^n},
+                       \qquad \sum_j\partial_jE_j=\delta_0.
+\]
+Here \(\sigma_{n-1}\) is the area of the unit sphere with the normalization used in that proved theorem. At \(n=1\), take \(E_1=\tfrac12\operatorname{sgn}x\); its derivative is \(\delta_0\) by integration by parts on the half-lines.
+
+Choose a cutoff \(\chi\) compactly supported in \(X\), equal to one near a relatively compact region \(V\). The distribution \(\chi u\) extends compactly by zero. Differentiation of proper convolutions, proved in U021, gives
+\[
+ \chi u=\sum_j E_j*\partial_j(\chi u)
+       =\sum_j E_j*(\chi g_j)
+                   +\sum_jE_j*((\partial_j\chi)u).
+\]
+The inputs of the second sum have compact support separated from \(V\). Their convolution is smooth on \(V\), by U021's localized kernel proof in Theorem 4.1. For \(x\in V\), the first sum only uses \(E_j\) on a bounded region. These truncated kernels are \(L^1\), including \(n=1\); Young's \(L^1*L^p\to L^p\) bound puts this sum in \(L^p(V)\). This proves the local representative assertion before any multiplication of a function representative was presumed. Such representatives agree almost everywhere on overlaps by the uniqueness fact just proved.
+
+For \(1<p<n\), necessarily \(n\ge2\), and
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:257-257}
+\unituses{\ref{ma:positive-laplacian-point-source}, \ref{ma:convolution-on-properly-summing-supports}, \ref{ma:convolution-with-a-regular-factor}, \ref{ma:singular-support-of-convolution-with-a-compact-factor}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}, \ref{ma:locally-integrable-functions-are-determined-almost-everywhere-by-tests}, \ref{ma:support-relative-pairings-extend-uniquely-to-smooth-and-finite-regularity-tests-an01}, \ref{ma:local-differentiation-and-multiplication-preserve-support-and-obey-the-full-product-rule-an01}, \ref{ma:every-compact-set-admits-a-finite-smooth-partition-subordinate-to-an-arbitrary-open-cover-an01}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:holder-minkowski-euclidean-young}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
+
+\section{Worked embedding examples}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. \end{standing}
+\begin{exercise}[Third derivatives in L2 in dimension five determine three different lower ranges]\label{ma:third-derivatives-in-l2-in-dimension-five-determine-three-different-lower-ranges-an01}
+Suppose all third derivatives of a distribution on \(\mathbb R^5\) belong to \(L^2\). State the global conclusions for derivatives of orders two, one and zero, including the polynomial ambiguity. Give the corresponding local finite-integrability and Hölder ranges on an arbitrary open set.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 2.} Here \(n/p=5/2\). For order two, \(k=1\), so \(q=10/3\); for order one, \(k=2\), so \(q=10\). Subtract the quadratic polynomial given by the constants at order two, and then the linear polynomial given at order one. The proof of Theorem 5.2 supplies one polynomial \(P\), of degree at most two, with
+\[
+ \sum_{|\alpha|=2}\|\partial^\alpha(u-P)\|_{10/3}
+ +\sum_{|\alpha|=1}\|\partial^\alpha(u-P)\|_{10}
+ +[u-P]_{1/2;\mathbb R^5}
+ \le C\sum_{|\beta|=3}\|\partial^\beta u\|_2.
+\]
+The last step is Morrey, since the first derivatives now lie in \(L^{10}\), and \(1-5/10=1/2\). The order-two conclusion alone fixes \(P\) modulo affine polynomials. The order-one conclusion also fixes its linear part, leaving only a constant; the Hölder conclusion leaves that same freedom. Requiring \((u-P)(0)=0\) fixes the constant as well.
+
+On an arbitrary open set, every order-two derivative is locally \(L^q\) for \(1\le q\le10/3\); every first derivative is locally \(L^q\) for \(1\le q\le10\); and the function is locally \(L^q\) for every finite \(q\ge1\). It is locally Hölder for every \(0<\gamma\le1/2\). Theorem 5.1 gives no positive Hölder exponent for orders one or two, since \(k-5/2<0\) at those orders. The given third derivatives have the bounded-region inclusion \(1\le q\le2\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:746-746}
+\unituses{\ref{ma:all-lower-weak-derivatives-have-the-full-local-integrability-and-holder-ranges-an01}, \ref{ma:global-higher-gradient-estimates-determine-a-polynomial-with-exact-ambiguity-an01}}\end{unitnotes}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. \end{standing}
+\begin{exercise}[Scaling fixes the fractional supremum interpolation exponents]\label{ma:scaling-fixes-the-fractional-supremum-interpolation-exponents-an01}
+For \(k(x)=|x|^{-1/2}\) and \(f=A1_{[-R,R]}\), \(A,R>0\), compute \((k*f)(0)\), \(\|f\|_1\) and \(\|f\|_\infty\). Determine the exponent \(\theta\) for which \((k*f)(0)\le C\|f\|_1^\theta\|f\|_\infty^{1-\theta}\) can hold uniformly in \(A,R\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution 3.} Direct integration gives
+\[
+              (k*f)(0)=4A\sqrt R,\qquad
+                    \|f\|_1=2AR,\qquad \|f\|_\infty=A.
+\]
+The quotient in the proposed estimate is \(4\,2^{-\theta}R^{1/2-\theta}\). If \(\theta<1/2\), it diverges as \(R\to\infty\); if \(\theta>1/2\), it diverges as \(R\downarrow0\). Thus only \(\theta=1/2\) is possible, and any constant must be at least \(2\sqrt2\). Proposition 3.2 with \(n=1,a=2,p=1\) proves that this exponent does give a uniform estimate, without a claim that its constant is optimal.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:748-748}
+\unituses{\ref{ma:fractional-convolution-interpolates-input-lp-and-supremum-norms-pointwise-an01}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. \end{standing}
+\begin{exercise}[A logarithmic singularity realizes the critical local Sobolev obstruction]\label{ma:a-logarithmic-singularity-realizes-the-critical-local-sobolev-obstruction-an01}
+On \(X=\{|x|<e^{-1}\}\subset\mathbb R^2\), put \(u(x)=\log\log(e/|x|)\) for \(x\ne0\). Prove its weak gradient belongs to \(L^2(X)\), while \(u\) has no bounded or continuous representative near zero. Check every finite local \(L^q\) conclusion.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 6.} For \(r=|x|>0\),
+\[
+              \nabla u(x)=-\frac{x}{r^2\log(e/r)}.
+\]
+These are also its distributional derivatives. To check this before using any embedding, note that \(u\) and the displayed gradient are locally integrable by the planar polar formula: the latter's radial \(L^1\) integrand is \(1/\log(e/r)\), and the former is \(r\log\log(e/r)\). Integrate by parts on a punctured disk containing the support of a test \(\phi\), using U011, Theorem 2.1 and Corollary 2.2. The outer boundary term is zero; the inner boundary term is bounded in modulus by
+\[
+                2\pi\varepsilon\log\log(e/\varepsilon)\|\phi\|_\infty
+                         \longrightarrow0.
+\]
+To verify the displayed boundary limit explicitly, write \(t=\log(e/\varepsilon)\); then \(\varepsilon\log t=e^{1-t}\log t\le e^{1-t}t\le2e^{1-t/2}\to0\), using \(e^{t/2}\ge t/2\). Local integrability permits passage to the limit in both volume terms, proving the weak derivative identity.
+
+The vector gradient has the exact squared norm
+\[
+ \int_X|\nabla u|^2
+   =2\pi\int_0^{e^{-1}}\frac{dr}{r\log^2(e/r)}
+   =2\pi\int_2^\infty t^{-2}\,dt=\pi.
+\]
+For every finite \(q\ge1\), the same substitution \(t=\log(e/r)\) gives
+\[
+               \int_X|u|^q
+                  =2\pi e^2\int_2^\infty e^{-2t}(\log t)^q\,dt<\infty.
+\]
+For completeness, choose an integer \(N>q\). On \(t\ge2\), \((\log t)^q\le t^q\le t^N\), and the positive exponential series gives \(t^N\le N!e^t\); the remaining bound is an integrable multiple of \(e^{-t}\). This also justifies the local integrability above and the vanishing boundary term, since logarithmic powers are dominated by these exponential bounds after substitution.
+
+For any \(M\), all sufficiently small nonzero \(x\) satisfy \(u(x)>M\). Each such punctured disk has positive measure. Thus no almost-everywhere alteration can make \(u\) bounded near zero. A continuous representative would be bounded on a sufficiently small closed disk by compactness, a contradiction. Here \(p=n=2\): the finite local \(L^q\) conclusions hold for every finite \(q\), but the theorem gives no positive Hölder exponent at this equality.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:758-758}
+\unituses{\ref{ma:surface-measure-compatibility-and-indicator-gradient}, \ref{ma:c1-amplitude-jump-across-surface}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:polar-coordinates-annular-sector-area}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. \end{standing}
+\begin{exercise}[A Gaussian gives a necessary constant in the three-dimensional Sobolev estimate]\label{ma:a-gaussian-gives-a-necessary-constant-in-the-three-dimensional-sobolev-estimate-an01}
+For \(u=C+e^{-|x|^2}\) on \(\mathbb R^3\), recover the scalar in Theorem 4.2 at \(p=2\), compute the resulting \(L^6\) norm and each gradient \(L^2\) norm, and derive a necessary lower bound on the theorem's constant.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 7.} The scalar is exactly the given \(C\). Indeed the Gaussian belongs to \(L^6\), and adding a nonzero constant makes its absolute value bounded below outside a sufficiently large ball, so it is no longer in finite \(L^6\).
+
+The Gaussian integral from the Fourier foundations, F3, and the linear change of scale give
+\(\int_{\mathbb R}e^{-a t^2}\,dt=\sqrt{\pi/a}\) for \(a>0\). Tonelli in three coordinates yields
+\[
+                \|u-C\|_6
+                   =\bigl((\pi/6)^{3/2}\bigr)^{1/6}
+                   =(\pi/6)^{1/4}.
+\]
+Each derivative is \(-2x_je^{-|x|^2}\). Integrating
+\((t e^{-2t^2})'=e^{-2t^2}-4t^2e^{-2t^2}\) over \([-R,R]\) and letting \(R\to\infty\) gives
+\[
+                    4\int_{\mathbb R}t^2e^{-2t^2}\,dt
+                           =\int_{\mathbb R}e^{-2t^2}\,dt.
+\]
+The boundary values tend to zero and both integrals converge, since polynomial powers times a Gaussian are integrable by the exponential-series bound used in Solution 6. Thus
+\[
+ \|\partial_ju\|_2^2
+       =\bigl(\pi/2\bigr)^{3/2},\qquad
+ \|\partial_ju\|_2=\bigl(\pi/2\bigr)^{3/4}.
+\]
+The constant in the sum-of-coordinate-norms version of Theorem 4.2 must therefore satisfy
+\[
+                  C_{3,2}\ge
+               \frac{(\pi/6)^{1/4}}{3(\pi/2)^{3/4}}.
+\]
+This is a necessary lower bound, not a sharpness assertion.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:760-760}
+\unituses{\ref{ma:a-global-lp-weak-gradient-determines-an-lq-function-modulo-one-scalar-an01}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. \end{standing}
+\begin{exercise}[Hessian scaling singles out the global exponent ten in dimension five]\label{ma:hessian-scaling-singles-out-the-global-exponent-ten-in-dimension-five-an01}
+On \(\mathbb R^5\), let \(u=P+e^{-|x|^2}\), with \(P\) an arbitrary affine polynomial. Identify the polynomial in the order-two, \(p=2\), global embedding and its uniqueness. Using \(e^{-|\lambda x|^2}\), prove a uniform estimate by the full Hessian \(L^2\) array controls a finite global \(L^q\) norm only at \(q=10\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution 8.} For \(n=5,m=2,p=2,r=0\), the equality is \(1/q=1/2-2/5=1/10\). The polynomial is precisely the specified affine \(P\): the Gaussian is in \(L^{10}\), whereas its difference from any distinct affine subtraction has a nonzero polynomial part and is not in \(L^{10}\). For the last assertion, use the disjoint boxes in Theorem 5.2: the Gaussian tends to zero uniformly on those boxes at infinity, so it cannot cancel the polynomial's lower bound. Equivalently, two admissible subtractions differ by a polynomial in \(L^{10}\), necessarily zero. The first-derivative conclusion, obtained in the first step, is \(L^{10/3}\).
+
+Put \(v_\lambda(x)=e^{-|\lambda x|^2}\), \(\lambda>0\). Every second derivative is a polynomial times that Gaussian, so its \(L^2\) norm is finite by the preceding scalar exponential bounds and Tonelli. At least one such derivative is nonzero on a ball, making the sum of norms positive. Linear change of variables and the chain rule give
+\[
+ \|v_\lambda\|_q=\lambda^{-5/q}\|v_1\|_q,\qquad
+ \sum_{|\alpha|=2}\|\partial^\alpha v_\lambda\|_2
+     =\lambda^{-1/2}\sum_{|\alpha|=2}\|\partial^\alpha v_1\|_2.
+\]
+A uniform estimate for any finite \(q\ge1\) would bound a positive constant times \(\lambda^{1/2-5/q}\) for all \(\lambda>0\). If \(q<10\), this diverges as \(\lambda\downarrow0\); if \(q>10\), it diverges as \(\lambda\to\infty\). Thus \(q=10\) is necessary, and Theorem 5.2 proves it sufficient. Allowing other affine subtractions cannot change this argument: every nonzero affine remainder has infinite finite-\(q\) norm, as just proved.
+
+Even \(q=\infty\) is impossible uniformly: any nonconstant affine subtraction is unbounded, and subtracting a constant from \(v_\lambda\), whose range has infimum zero and supremum one, leaves supremum norm at least \(1/2\) by the triangle inequality. The Hessian bound tends to zero as \(\lambda\to\infty\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:762-762}
+\unituses{\ref{ma:global-higher-gradient-estimates-determine-a-polynomial-with-exact-ambiguity-an01}, \ref{ma:no-nonzero-polynomial-belongs-to-a-finite-global-lq-space-an01}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. \end{standing}
+\begin{exercise}[A concentrated primitive has exact three-quarter Holder seminorm]\label{ma:a-concentrated-primitive-has-exact-three-quarter-holder-seminorm-an01}
+Put \(g_\varepsilon=\varepsilon^{-1/4}1_{(0,\varepsilon)}\) on the line and \(v_\varepsilon(x)=\int_0^xg_\varepsilon(t)\,dt\). Find \(\|g_\varepsilon\|_4\) and the exact global \(3/4\)-Hölder seminorm. Rule out a uniform bound with a larger exponent from this gradient norm alone.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 9.} One has \(\|g_\varepsilon\|_4^4=\varepsilon^{-1}\varepsilon=1\), and
+\[
+ v_\varepsilon(x)=
+ \begin{cases}
+ 0,&x\le0,\\
+ \varepsilon^{-1/4}x,&0\le x\le\varepsilon,\\
+ \varepsilon^{3/4},&x\ge\varepsilon.
+ \end{cases}
+\]
+The pieces agree at both endpoints. Integration by parts on the three intervals therefore leaves no point masses and proves \(v_\varepsilon'=g_\varepsilon\) weakly. For a separation \(h=|x-z|\), its increment is at most
+\(\min\{\varepsilon^{-1/4}h,\varepsilon^{3/4}\}\).
+For \(h\le\varepsilon\), division by \(h^{3/4}\) gives at most \((h/\varepsilon)^{1/4}\le1\); for \(h\ge\varepsilon\), it gives at most \((\varepsilon/h)^{3/4}\le1\). The pair \(0,\varepsilon\) attains one. Hence
+\[
+                          [v_\varepsilon]_{3/4;\mathbb R}=1.
+\]
+For every larger exponent \(\beta>3/4\), that same pair gives the quotient \(\varepsilon^{3/4-\beta}\), which diverges as \(\varepsilon\downarrow0\). Thus the gradient \(L^4\) norm alone gives no uniform larger-exponent bound. Additive constants have no effect on any of these quotients.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:764-764}
+\unituses{\ref{ma:global-and-local-morrey-representatives-include-the-lipschitz-endpoint-an01}, \ref{ma:holder-minkowski-euclidean-young}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. \end{standing}
+\begin{exercise}[A logarithmically corrected endpoint input has infinite essential potential supremum]\label{ma:a-logarithmically-corrected-endpoint-input-has-infinite-essential-potential-supremum-an01}
+For \(k(x)=|x|^{-1/2}\), put
+\[
+ f(y)=1_{(0,e^{-2})}(y)y^{-1/2}(\log(1/y))^{-3/4}.
+\]
+Prove \(f\in L^2\cap L^1\), but \(k*f\) has infinite essential supremum. Establish divergence on sets of positive measure. Explain its almost-everywhere existence and compare the other strong endpoint using \(1_{[-1,1]}\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution 10.} With \(t=\log(1/y)\), direct integration gives
+\[
+        \|f\|_2^2
+         =\int_0^{e^{-2}}\frac{dy}{y(\log(1/y))^{3/2}}
+         =\int_2^\infty t^{-3/2}\,dt=\sqrt2.
+\]
+Hölder on the interval of length \(e^{-2}\) gives
+\(\|f\|_1\le e^{-1}\|f\|_2<\infty\).
+For \(0<x<e^{-2}/2\), restrict the positive potential to \(2x<y<e^{-2}\). Since \(0<y-x\le y\),
+\[
+ \begin{aligned}
+ (k*f)(x)
+ &\ge \int_{2x}^{e^{-2}}\frac{dy}{y(\log(1/y))^{3/4}}\\
+ &=4\left((\log(1/(2x)))^{1/4}-2^{1/4}\right).
+ \end{aligned}
+\]
+For every prescribed level, this lower bound exceeds the level on an entire sufficiently short interval \(0<x<\delta\) of positive measure. Thus the essential supremum is infinite; this is stronger than divergence at a single point. Theorem 3.1 at its weak \(L^1\to L^{2,\infty}\) endpoint guarantees absolute finiteness almost everywhere and the weak level-set estimate, since \(f\in L^1\). Here \(L^{2,\infty}\) denotes exactly that level-set conclusion.
+
+For the other endpoint, \(1_{[-1,1]}\in L^1\). Solution 5 computed its potential and proved that the squared tail has divergent integral. Thus strong \(L^1\to L^2\) fails as well, despite the valid weak estimate.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:766-770}
+\unituses{\ref{ma:fractional-convolution-has-its-strong-range-weak-endpoint-and-excluded-endpoints-an01}, \ref{ma:a-zero-mean-two-interval-input-gains-one-decay-power-and-has-a-bounded-l2-tail-an01}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}

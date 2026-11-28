@@ -1,0 +1,768 @@
+% MA MA.2.07: Plurisubharmonic weights, L2 estimates and holomorphic extension. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Plurisubharmonic weights, L2 estimates and holomorphic extension}
+\chaptermark{Plurisubharmonic weights}
+\label{ma:MA.2.07}
+\begin{chapterintro}
+Plurisubharmonic weights and L2 methods provide the planned route to holomorphic extension and weighted estimates. The chapter connects Fourier–Laplace analysis with the complex-analytic methods used in solvability.
+\end{chapterintro}
+
+\section{Exceptional zero examples}
+\begin{standing}X is open in C\textasciicircum{}n, n>=1, and f is holomorphic with no identically zero connected component. u=log|f| has value minus infinity at zeros and represents its locally integrable distribution. All distribution pairings are complex linear. partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark, and Delta=4sum\_j L\_ej. A pure zero branch means f=g h\textasciicircum{}m locally, where g and h are holomorphic, g never vanishes, dh never vanishes and m is a positive integer. Z is the set of such zero points. The Euclidean Gram surface measure on Z has real dimension2n-2 and is extended by zero off Z. Its ambient local finiteness is not assumed before the main theorem. Multiplicity and reduced-equation invariance are supplied by the separately recovered invariance lemma. d lambda and dA denote Lebesgue measures in complex coordinate bases and in the complex plane. Disk and ball symbols mean open sets. Orthonormal complex changes of coordinates are unitary, and preserve real Lebesgue measure. In dimension zero the measure is counting measure and the empty determinant is1. The no-atom assertion concerns mu=Delta log|f| in complex dimension n>=2. The comparison measure is delta\_(0,0) tensor dA on C³ and is not asserted to equal mu.\end{standing}
+\begin{exercise}[atomlessness does not exclude mass on an entire singular line]\label{ma:atomlessness-does-not-exclude-mass-on-an-entire-singular-line}
+Deduce from U024's density monotonicity that \(\Delta\log|f|\) has no point atoms in complex dimension at least two. For \(z_1^2-z_2^3\) in \(\mathbb C^3\), give a nonzero atomless positive Radon measure on the excluded singular line. What additional conclusion does Proposition 5.1 supply?
+\end{exercise}
+\begin{proof}
+\textbf{Solution 7.} U024, Theorem 4.1, gives monotonicity of the normalized open-ball density \(\Theta_p\). If \(\overline B_R(p)\subset X\), its value at \(R\) is finite by the Radon property. Thus
+
+\begin{equation*}
+\mu(B_r(p))\le
+ 2\pi C_{2n-2}\Theta_p(R)\,r^{2n-2},
+ \qquad 0<r<R .
+\tag{9.7}
+\end{equation*}
+
+Here \(C_{2n-2}\) is the volume of the real unit ball in dimension \(2n-2\), with the same normalization as U024. For \(n\ge2\) the bound tends to zero; continuity from above for a locally finite measure gives \(\mu(\{p\})=0\). For \(n=1\) the exponent is zero and a zero of order \(k\) does have mass \(2\pi k\).
+
+For the three-variable cusp, at each point of \(z_1=z_2=0\) the gradient is zero, while arbitrarily close zeros have nonzero gradient. The pure-factor argument of Example 7.1 excludes the entire line. Nevertheless
+
+\begin{equation*}
+\nu=\delta_0(z_1,z_2)\otimes dA(z_3)
+\tag{9.8}
+\end{equation*}
+
+is a nonzero positive Radon measure supported on it. Compact sets have bounded \(z_3\) projection, giving local finiteness, and singletons have zero \(dA\) measure, giving no atoms. This example does not claim \(\nu=\Delta\log|f|\); it proves that absence of atoms alone cannot exclude a positive measure on the singular set. Proposition 5.1 excludes the whole exceptional set for the actual logarithmic derivatives.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/zero-hypersurfaces-as-curvature-measures.md:471-471}
+\unituses{\ref{ma:plurisubharmonic-laplacian-density-is-monotone-in-radius}, \ref{ma:open-ball-laplacian-density-and-the-lelong-number-normalization}, \ref{ma:the-directional-zero-formula-has-no-exceptional-or-tangent-mass}, \ref{ma:the-cubic-cusp-has-explicit-ball-and-directional-curvature-masses}, \ref{ma:every-locally-finite-euclidean-borel-measure-is-radon-an01}, \ref{ma:euclidean-lebesgue-measure-construction}, \ref{ma:general-measure-completion-convergence}, \ref{ma:sphere-area-and-circle-second-moment-from-independent-gaussian}}\end{unitnotes}
+
+\section{Fibre zero examples}
+\begin{standing}X is open in C\textasciicircum{}n, n>=1, and f is holomorphic with no identically zero connected component. u=log|f| has value minus infinity at zeros and represents its locally integrable distribution. All distribution pairings are complex linear. partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark, and Delta=4sum\_j L\_ej. A pure zero branch means f=g h\textasciicircum{}m locally, where g and h are holomorphic, g never vanishes, dh never vanishes and m is a positive integer. Z is the set of such zero points. The Euclidean Gram surface measure on Z has real dimension2n-2 and is extended by zero off Z. Its ambient local finiteness is not assumed before the main theorem. Multiplicity and reduced-equation invariance are supplied by the separately recovered invariance lemma. d lambda and dA denote Lebesgue measures in complex coordinate bases and in the complex plane. Disk and ball symbols mean open sets. Orthonormal complex changes of coordinates are unitary, and preserve real Lebesgue measure. In dimension zero the measure is counting measure and the empty determinant is1. The holomorphic constraint is f(t,z)=t²-z on C². The limiting fibre root measure is unscaled counting measure, while the ambient L\_e\_t measure includes the factor pi/2.\end{standing}
+\begin{exercise}[colliding fibre roots have no ambient directional atom]\label{ma:colliding-fibre-roots-have-no-ambient-directional-atom}
+For \(f(t,z)=t^2-z\), prove that the unordered planar root measures converge to \(2\delta_0\) as \(z\to0\), and prove that a holomorphic square-root label near zero is impossible. Compute the ambient \(e_t\) directional measure, including its behavior at the tangent point.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 6.} Both roots, counted with order, have modulus \(|z|^{1/2}\). Thus the sum of any continuous test's values at the roots tends to \(2\psi(0)\), independently of labels. At \(z=0\) the root has order two. If a holomorphic label \(a\) satisfied \(a^2=z\), then \(a(0)=0\) and its first nonzero Taylor coefficient would have some integer degree \(\ell\ge1\). Its square has degree \(2\ell\), contradicting degree one on the right.
+
+In the ambient space the entire graph \(\gamma(t)=(t,t^2)\) is smooth and simple. Taking \(h=t^2-z\), we have
+
+\begin{equation*}
+|dh|^2=1+4|t|^2,\qquad dh(e_t)=2t,\qquad
+dS=(1+4|t|^2)dA(t),\qquad
+L_{e_t}\log|f|=2\pi|t|^2dA(t).
+\tag{9.6}
+\end{equation*}
+
+The geometric ratio is \(4|t|^2/(1+4|t|^2)\). It vanishes at the tangent point; there is no atom there. Integrating planar counts over base Lebesgue measure gives no mass to the single exceptional base point, even though that fibre itself has a double atom.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/zero-hypersurfaces-as-curvature-measures.md:469-469}
+\unituses{\ref{ma:a-complex-scalar-graph-has-area-factor-one-plus-squared-gradient}, \ref{ma:a-null-base-projection-carries-no-directional-zero-mass}, \ref{ma:the-complete-levi-matrix-is-multiplicity-weighted-zero-surface-area}, \ref{ma:polydisk-cauchy-power-series}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:real-exponential-logarithm-powers}, \ref{ma:euclidean-lebesgue-measure-construction}}\end{unitnotes}
+\begin{standing}X is open in C\textasciicircum{}n, n>=1, and f is holomorphic with no identically zero connected component. u=log|f| has value minus infinity at zeros and represents its locally integrable distribution. All distribution pairings are complex linear. partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark, and Delta=4sum\_j L\_ej. A pure zero branch means f=g h\textasciicircum{}m locally, where g and h are holomorphic, g never vanishes, dh never vanishes and m is a positive integer. Z is the set of such zero points. The Euclidean Gram surface measure on Z has real dimension2n-2 and is extended by zero off Z. Its ambient local finiteness is not assumed before the main theorem. Multiplicity and reduced-equation invariance are supplied by the separately recovered invariance lemma. d lambda and dA denote Lebesgue measures in complex coordinate bases and in the complex plane. Disk and ball symbols mean open sets. Orthonormal complex changes of coordinates are unitary, and preserve real Lebesgue measure. In dimension zero the measure is counting measure and the empty determinant is1. Here n=3, f(t,z1,z2)=t³-z1²z2 and0<s<r. All directional mass above the null base axes vanishes; this statement includes pure tangencies as well as singular zeros.\end{standing}
+\begin{exercise}[a cubic constraint has zero directional mass over null base axes]\label{ma:a-cubic-constraint-has-zero-directional-mass-over-null-base-axes}
+For \(f(t,z_1,z_2)=t^3-z_1^2z_2\) and \(0<s<r\), find the total \(L_{e_t}\log|f|\) measure of \(D_r\times D_s^2\). Account for every zero above \(z_1z_2=0\), and give the geometric density over its complement.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 8.} Every base point obeys \(|z_1^2z_2|<s^3<r^3\). Its cubic has three roots counted with order inside \(D_r\); this also follows directly by taking the three polar cube roots when the right side is nonzero, and the triple root when it is zero. The base volume is \(\pi^2s^4\). The Borel measure identity (4.1), extended to the open cylinder by increasing compact cutoffs, gives
+
+\begin{equation*}
+(L_{e_t}\log|f|)(D_r\times D_s^2)
+ =\frac{3\pi^3}{2}s^4 .
+\tag{9.9}
+\end{equation*}
+
+The base set \(z_1z_2=0\) is the union of two product null sets by Fubini. Corollary 4.2 eliminates \textbf{all} directional mass above it, including its triple roots. Above its complement, \(t\ne0\), \(f_t=3t^2\ne0\), and the multiplicity is one. The defining differential is \((3t^2,-2z_1z_2,-z_1^2)\), so
+
+\begin{equation*}
+\frac{|dh(e_t)|^2}{|dh|^2}
+ =\frac{9|t|^4}{9|t|^4+4|z_1z_2|^2+|z_1|^4}.
+\tag{9.10}
+\end{equation*}
+
+Multiplication by \((\pi/2)dS\) gives the requested geometric directional measure. Neither the total mass nor the exceptional-set conclusion uses holomorphic root labels.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/zero-hypersurfaces-as-curvature-measures.md:473-473}
+\unituses{\ref{ma:holomorphic-fibre-counts-give-continuous-directional-source-measures}, \ref{ma:a-null-base-projection-carries-no-directional-zero-mass}, \ref{ma:the-directional-zero-formula-has-no-exceptional-or-tangent-mass}, \ref{ma:a-simple-holomorphic-equation-has-a-unique-local-graph}, \ref{ma:holomorphic-vanishing-jets-divide-by-a-graph-power}, \ref{ma:pure-branch-multiplicity-and-normal-ratios-are-intrinsic}, \ref{ma:euclidean-lebesgue-measure-construction}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:general-measure-completion-convergence}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:real-exponential-logarithm-powers}, \ref{ma:trigonometry-arctangent-circle-length}, \ref{ma:sphere-area-and-circle-second-moment-from-independent-gaussian}}\end{unitnotes}
+
+\section{Fibre zero measures}
+\begin{standing}X is open in C\textasciicircum{}n, n>=1, and f is holomorphic with no identically zero connected component. u=log|f| has value minus infinity at zeros and represents its locally integrable distribution. All distribution pairings are complex linear. partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark, and Delta=4sum\_j L\_ej. A pure zero branch means f=g h\textasciicircum{}m locally, where g and h are holomorphic, g never vanishes, dh never vanishes and m is a positive integer. Z is the set of such zero points. The Euclidean Gram surface measure on Z has real dimension2n-2 and is extended by zero off Z. Its ambient local finiteness is not assumed before the main theorem. Multiplicity and reduced-equation invariance are supplied by the separately recovered invariance lemma. d lambda and dA denote Lebesgue measures in complex coordinate bases and in the complex plane. Disk and ball symbols mean open sets. Orthonormal complex changes of coordinates are unitary, and preserve real Lebesgue measure. In dimension zero the measure is counting measure and the empty determinant is1. The cylinder has a fixed zero-free annular collar, a connected base polydisk and finite initial fibre order k. The initial direction is unit and belongs to an orthonormal complex coordinate system. Continuous tests are compactly supported inside the cylinder. No global root labels are required.\end{standing}
+\begin{lemma}[holomorphic fibre counts give continuous directional source measures]\label{ma:holomorphic-fibre-counts-give-continuous-directional-source-measures}
+A disk \(D_r\) and connected base polydisk \(V\) can be chosen so that every fibre \(f(\,\cdot\,,z)\) has exactly \(k\) zeros in \(D_r\), counted with order. For every \(\phi\in C_c(D_r\times V)\),
+
+\begin{equation*}
+\langle L_{e_t}u,\phi\rangle
+ =\frac{\pi}{2}\int_V
+       \sum_{p:\,f(p,z)=0}m(p,z)\phi(p,z)\,d\lambda(z).
+\tag{4.1}
+\end{equation*}
+
+The sum is a continuous function of \(z\); it does not require a choice of root labels.
+\end{lemma}
+\begin{proof}
+The one-variable Taylor factorization at the origin permits a small circle \(|t|=r\) and a closed annular collar on which \(f(t,0)\ne0\). Shrink the base so that \(f\ne0\) on this whole collar for every base point. Each fibre is therefore not identically zero; its zeros are isolated by its first nonzero Taylor term and finite in the remaining compact inner disk.
+
+For each fibre, delete small disjoint disks around its zeros. The logarithmic modulus is harmonic on the punctured region. The planar flux theorem and the local decomposition into \(m\log|t-p|\) plus a harmonic function yield
+
+\begin{equation*}
+N(z):=\sum_p m(p,z)
+ =\frac1{2\pi}\int_{|t|=r}\partial_\nu\log|f(t,z)|\,ds.
+\tag{4.2}
+\end{equation*}
+
+The small-circle flux of \(m\log|t-p|\) is \(2\pi m\), by direct differentiation; the smooth harmonic remainder has limiting flux zero. This proves (4.2) without a root-continuity theorem. The right side is continuous in \(z\), because the outer collar is zero-free. The left side is an integer. A continuous integer-valued function on connected \(V\) is constant: the preimages of each integer are both open and closed. Its value at zero is \(k\).
+
+Suppose \(z_j\to z_0\). On compact subsets of the disk, the fibre functions converge uniformly. U024, Theorem 3.3, and the proved planar source in U020 imply
+
+\begin{equation*}
+\log|f(\,\cdot\,,z_j)|\longrightarrow
+ \log|f(\,\cdot\,,z_0)|\quad\hbox{in }L^1_{\rm loc}(D_r),\qquad
+\Delta_t\log|f(\,\cdot\,,z)|=2\pi\sum_p m(p,z)\delta_p .
+\tag{4.3}
+\end{equation*}
+
+Distributional derivatives are continuous under this convergence, directly by their pairing with fixed derivatives of tests. U008, Theorem 5.2, therefore gives convergence of the positive counting measures on every continuous compactly supported disk test. Extend \(\phi\) by zero in the \(t\) variable. Its supports lie in one compact disk, and uniform continuity on that disk times a compact base neighborhood gives
+
+\begin{equation*}
+\left|\sum_p m(p,z_j)
+       [\phi(p,z_j)-\phi(p,z_0)]\right|
+ \le k\sup_t|\phi(t,z_j)-\phi(t,z_0)|\longrightarrow0 .
+\tag{4.4}
+\end{equation*}
+
+Together with (4.3), this proves the claimed continuity of the whole sum.
+
+The right side of (4.1) is a positive linear functional on \(C_c(D_r\times V)\). If its support projects into compact \(K\subset V\), its absolute value is bounded by \((\pi/2)k|K|\|\phi\|_\infty\). The proved positive Riesz construction therefore makes it a Radon measure. For a smooth test, ambient local integrability of \(u\) and Fubini allow integration in \(t\) first. The planar identity gives
+
+\begin{equation*}
+\begin{aligned}
+\langle L_{e_t}u,\phi\rangle
+ &=\frac14\int_V\int_{D_r}
+            \log|f(t,z)|\,\Delta_t\phi(t,z)\,dA(t)\,d\lambda(z)\\
+ &=\frac{\pi}{2}\int_V\sum_p m(p,z)\phi(p,z)\,d\lambda(z).
+\end{aligned}
+\tag{4.5}
+\end{equation*}
+
+There is no unidentified measure left after this computation: two locally finite measures agreeing on smooth tests agree on continuous tests by compactly supported uniform smoothing, and hence agree by Riesz uniqueness. This proves (4.1). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/zero-hypersurfaces-as-curvature-measures.md:213-222}
+\unitcredit{Pierre Lelong, \emph{Les fonctions plurisousharmoniques} (1945); Pierre Lelong, \emph{Propriétés métriques des variétés analytiques complexes définies par une équation} (1950)}
+\unituses{\ref{ma:logarithmic-levi-measures-are-supported-on-the-zero-set}, \ref{ma:locally-uniform-holomorphic-limits-have-locally-l1-convergent-logarithms}, \ref{ma:holomorphic-logarithms-are-plurisubharmonic-with-planar-zero-masses}, \ref{ma:meromorphic-divisor-planar-laplacian}, \ref{ma:local-meromorphic-factorization}, \ref{ma:positive-distributional-limits-converge-on-continuous-tests}, \ref{ma:order-zero-distributions-are-complex-radon-measures}, \texttt{OA:harmonic-analysis-on-locally-compact-groups/haar-measure-on-locally-compact-groups\#2}, \ref{ma:surface-measure-compatibility-and-indicator-gradient}, \ref{ma:distributional-derivative-continuity}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:polydisk-cauchy-power-series}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
+\begin{standing}X is open in C\textasciicircum{}n, n>=1, and f is holomorphic with no identically zero connected component. u=log|f| has value minus infinity at zeros and represents its locally integrable distribution. All distribution pairings are complex linear. partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark, and Delta=4sum\_j L\_ej. A pure zero branch means f=g h\textasciicircum{}m locally, where g and h are holomorphic, g never vanishes, dh never vanishes and m is a positive integer. Z is the set of such zero points. The Euclidean Gram surface measure on Z has real dimension2n-2 and is extended by zero off Z. Its ambient local finiteness is not assumed before the main theorem. Multiplicity and reduced-equation invariance are supplied by the separately recovered invariance lemma. d lambda and dA denote Lebesgue measures in complex coordinate bases and in the complex plane. Disk and ball symbols mean open sets. Orthonormal complex changes of coordinates are unitary, and preserve real Lebesgue measure. In dimension zero the measure is counting measure and the empty determinant is1. The set whose mass is considered is Borel and its projection is contained in a specified null Borel subset of the base; the projection itself need not be asserted Borel.\end{standing}
+\begin{corollary}[a null base projection carries no directional zero mass]\label{ma:a-null-base-projection-carries-no-directional-zero-mass}
+If a Borel subset of this cylinder projects into a null Borel subset of \(V\), its \(L_{e_t}u\) measure is zero.
+\end{corollary}
+\begin{proof}
+Given a compact disk \(A\Subset D_r\), choose \(0\le\eta\le1\) supported in \(D_r\), equal to one on \(A\). The positive functional obtained by putting \(\phi(t,z)=\eta(t)\psi(z)\) in (4.1) satisfies
+
+\begin{equation*}
+0\le\langle L_{e_t}u,\eta\psi\rangle
+\le\frac{\pi k}{2}\int_V\psi\,d\lambda,\qquad
+0\le\psi\in C_c(V).
+\tag{4.6}
+\end{equation*}
+
+It is the projection of \(\eta L_{e_t}u\); over each compact base subset the support lies in a compact product, so this is a Radon measure on \(V\). Riesz uniqueness applied also to the positive difference in (4.6) proves its domination by \((\pi k/2)\lambda\) on \textbf{all Borel sets}, not just tests. In particular \(L_{e_t}u(A\times N)=0\) for every null Borel \(N\). Exhaust \(D_r\) by compact disks to obtain the assertion. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/zero-hypersurfaces-as-curvature-measures.md:270-270}
+\unituses{\ref{ma:holomorphic-fibre-counts-give-continuous-directional-source-measures}, \ref{ma:every-locally-finite-euclidean-borel-measure-is-radon-an01}, \texttt{OA:harmonic-analysis-on-locally-compact-groups/haar-measure-on-locally-compact-groups\#2}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:general-measure-completion-convergence}}\end{unitnotes}
+
+\section{Lelong density}
+\begin{standing}All test pairings are complex linear; real distributions take real values on real tests. The Laplacian is the positive sum of coordinate second derivatives. Real subharmonic functions are the canonical upper-semicontinuous representatives valued in[-infinity,infinity), with sphere probability submeans and no component identically minus infinity. The real dimension d and complex dimension n are positive integers. In C\textasciicircum{}n, z\_j=x\_j+i y\_j, partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, and L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark for constant w in C\textasciicircum{}n. Proper plurisubharmonic means the complex-line submean property, with no ambient component identically minus infinity; individual line components may be identically minus infinity. Every closed ball mentioned lies wholly inside the open domain. Sphere and circle means use probability measure. The radial smoothing profile is fixed, nonnegative, smooth, supported in the unit ball and has integral one. Positive Laplacians are locally finite Radon measures. B\_r(a) is the open ball, so its boundary mass is excluded. C\_m=pi\textasciicircum{}(m/2)/Gamma(1+m/2), C\_0=1, and Theta(u,r,a)=Delta u(B\_r(a))/(2 pi C\_(2n-2) r\textasciicircum{}(2n-2)). An increasing density here means nondecreasing. Measures converge vaguely on compact continuous tests, not on arbitrary Borel sets. All holomorphic functions are defined on the stated open complex domains; zero functions on a component are excluded where explicitly required. \end{standing}
+\begin{definition}[open ball laplacian density and the lelong number normalization]\label{ma:open-ball-laplacian-density-and-the-lelong-number-normalization}
+Let \(C_m=\pi^{m/2}/\Gamma(1+m/2)\) be the volume of the real \(m\)-dimensional unit ball, with \(C_0=1\). The angular foundations A4--A5 prove these constants. Gamma recurrence gives \(\sigma_{2n-1}=2\pi C_{2n-2}\). For proper plurisubharmonic \(u\) and its positive measure \(\mu=\Delta u\), define
+\begin{equation*}
+\Theta(u,r,a)=\frac{\mu(B_r(a))}{2\pi C_{2n-2}r^{2n-2}},
+\qquad 0<r<\operatorname{dist}(a,X^c).
+\tag{4.1}
+\end{equation*}
+For \(X=\mathbb C^n\), the distance is infinite. Balls here are open, so boundary mass is excluded. The small-radius limit is called the Lelong number with this normalization.
+\end{definition}
+\begin{unitnotes}\unitsource{AN-01/src/compactness-and-complex-line-positivity.md:217-223}
+\unituses{\ref{ma:positive-distributional-levi-forms-determine-a-psh-representative}, \ref{ma:positive-linear-forms-on-tests-are-radon-measures}, \ref{ma:sphere-area-and-circle-second-moment-from-independent-gaussian}, \ref{ma:complex-power-logarithmic-envelopes-and-parameter-holomorphy}}\end{unitnotes}
+\begin{standing}All test pairings are complex linear; real distributions take real values on real tests. The Laplacian is the positive sum of coordinate second derivatives. Real subharmonic functions are the canonical upper-semicontinuous representatives valued in[-infinity,infinity), with sphere probability submeans and no component identically minus infinity. The real dimension d and complex dimension n are positive integers. In C\textasciicircum{}n, z\_j=x\_j+i y\_j, partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, and L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark for constant w in C\textasciicircum{}n. Proper plurisubharmonic means the complex-line submean property, with no ambient component identically minus infinity; individual line components may be identically minus infinity. Every closed ball mentioned lies wholly inside the open domain. Sphere and circle means use probability measure. The radial smoothing profile is fixed, nonnegative, smooth, supported in the unit ball and has integral one. Positive Laplacians are locally finite Radon measures. B\_r(a) is the open ball, so its boundary mass is excluded. C\_m=pi\textasciicircum{}(m/2)/Gamma(1+m/2), C\_0=1, and Theta(u,r,a)=Delta u(B\_r(a))/(2 pi C\_(2n-2) r\textasciicircum{}(2n-2)). An increasing density here means nondecreasing. Measures converge vaguely on compact continuous tests, not on arbitrary Borel sets. All holomorphic functions are defined on the stated open complex domains; zero functions on a component are excluded where explicitly required. \end{standing}
+\begin{theorem}[density monotonicity]\label{ma:plurisubharmonic-laplacian-density-is-monotone-in-radius}
+The function \(r\mapsto\Theta(u,r,a)\) is nonnegative and increasing. Its limit at zero exists and is finite.
+\end{theorem}
+\begin{proof}
+Translate \(a\) to zero. For smooth \(u\), let \(h(r)\) be its real sphere mean. For a complex unit vector \(w\), let \(q_w(r)\) be the circle mean of \(g_w(\zeta)=u(\zeta w)\). Planar flux and (1.3) give
+\begin{equation*}
+r q_w'(r)=\frac1{2\pi}\int_{|\zeta|<r}\Delta_\zeta g_w\,dA.
+\tag{4.2}
+\end{equation*}
+This is nonnegative and increasing, since \(L_wu\ge0\). Phase invariance of real sphere measure makes the average of \(q_w(r)\) equal to \(h(r)\). All parameter derivatives pass through this compact smooth integral. Thus \(rh'(r)\) is nonnegative and increasing. Real flux gives
+\begin{equation*}
+\mu(B_r)=\sigma_{2n-1}r^{2n-1}h'(r),
+\qquad \Theta(u,r,0)=rh'(r).
+\tag{4.3}
+\end{equation*}
+
+For general \(u\), radial smoothings are smooth plurisubharmonic on smaller domains. Their positive Laplacians converge distributionally. The preceding cutoff argument gives mass convergence at every radius without boundary mass. In any fixed larger compact ball only countably many spheres have positive mass: for each integer \(k\), only finitely many disjoint spheres can have mass at least \(1/k\). Their countable union includes every positive mass sphere.
+
+Pass the smooth monotonicity inequality at two radii outside this countable set. Approach any desired positive radii from below by such radii, keeping their order. These choices exist because a countable set has Lebesgue measure zero while each nonempty interval has positive measure. Increasing open balls exhaust the desired open ball, so continuity from below and the continuous positive denominator prove the inequality at every radius. A fixed larger interior ball has finite mass and bounds all smaller densities. Hence the nonnegative increasing function has a finite limit at zero, its infimum. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/compactness-and-complex-line-positivity.md:227-227}
+\unitcredit{Pierre Lelong, \emph{Propriétés métriques des variétés analytiques complexes définies par une équation} (1950)}
+\unituses{\ref{ma:positive-distributional-levi-forms-determine-a-psh-representative}, \ref{ma:wirtinger-and-levi-operators-give-the-complex-line-laplacian}, \ref{ma:open-ball-laplacian-density-and-the-lelong-number-normalization}, \ref{ma:positive-distributional-measure-limits-converge-on-continuity-balls}, \ref{ma:only-countably-many-concentric-spheres-carry-positive-local-mass}, \ref{ma:radial-smoothing-recovers-every-canonical-point-value}, \ref{ma:smooth-sphere-mean-derivative-and-harmonic-mean-value}, \ref{ma:euclidean-surface-measure-is-orthogonally-invariant}, \ref{ma:surface-measure-compatibility-and-indicator-gradient}, \ref{ma:sphere-area-and-circle-second-moment-from-independent-gaussian}, \ref{ma:complex-power-logarithmic-envelopes-and-parameter-holomorphy}, \ref{ma:sigma-finite-tonelli-fubini}, \ref{ma:general-measure-completion-convergence}, \ref{ma:euclidean-lebesgue-measure-construction}, \ref{ma:real-completeness-and-field-uniqueness}}\end{unitnotes}
+\begin{standing}All test pairings are complex linear; real distributions take real values on real tests. The Laplacian is the positive sum of coordinate second derivatives. Real subharmonic functions are the canonical upper-semicontinuous representatives valued in[-infinity,infinity), with sphere probability submeans and no component identically minus infinity. The real dimension d and complex dimension n are positive integers. In C\textasciicircum{}n, z\_j=x\_j+i y\_j, partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, and L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark for constant w in C\textasciicircum{}n. Proper plurisubharmonic means the complex-line submean property, with no ambient component identically minus infinity; individual line components may be identically minus infinity. Every closed ball mentioned lies wholly inside the open domain. Sphere and circle means use probability measure. The radial smoothing profile is fixed, nonnegative, smooth, supported in the unit ball and has integral one. Positive Laplacians are locally finite Radon measures. B\_r(a) is the open ball, so its boundary mass is excluded. C\_m=pi\textasciicircum{}(m/2)/Gamma(1+m/2), C\_0=1, and Theta(u,r,a)=Delta u(B\_r(a))/(2 pi C\_(2n-2) r\textasciicircum{}(2n-2)). An increasing density here means nondecreasing. Measures converge vaguely on compact continuous tests, not on arbitrary Borel sets. All holomorphic functions are defined on the stated open complex domains; zero functions on a component are excluded where explicitly required. The exponent k is initially any real number. The relation is exponential, with exp(-infinity)=0, and holds under every allowed positive dilation. A ball-local version uses only dilations between points in that ball.\end{standing}
+\begin{proposition}[logarithmic homogeneity]\label{ma:logarithmic-homogeneity-fixes-the-normalized-laplacian-mass}
+If proper plurisubharmonic \(u\) on \(\mathbb C^n\) satisfies
+\begin{equation*}
+e^{u(tz)}=t^k e^{u(z)}\qquad(t>0)
+\tag{4.5}
+\end{equation*}
+for real \(k\), then \(k\ge0\) and \(\Theta(u,r,0)=k\) for every \(r>0\). The same statement holds on a ball about zero at radii where the homogeneity relation holds between its points.
+\end{proposition}
+\begin{proof}
+With \(e^{-\infty}=0\), (4.5) gives \(u(tz)=u(z)+k\log t\), including singular values. Its finite sphere means consequently differ by \(k\log(r/s)\). Subtract this from (4.4). The locally bounded integrand
+\(\mu(B_t)/(\sigma_{2n-1}t^{2n-1})-k/t\)
+has zero integral on every positive-radius interval. It is zero almost everywhere: its indefinite integral is zero, hence its distribution is zero by one-dimensional integration against test derivatives and Fubini, and U023's initial \(L^1\) identification fact applies. Thus \(\Theta=k\) almost everywhere.
+
+Open-ball mass is left continuous at positive radii by continuity from below. So is the normalized density. Approach every radius from below through the full-measure equality set to obtain equality everywhere. Nonnegativity gives \(k\ge0\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/compactness-and-complex-line-positivity.md:259-264}
+\unituses{\ref{ma:open-ball-laplacian-density-and-the-lelong-number-normalization}, \ref{ma:subharmonic-sphere-means-have-an-exact-annular-mass-formula}, \ref{ma:positive-distributional-levi-forms-determine-a-psh-representative}, \ref{ma:locally-integrable-functions-are-determined-almost-everywhere-by-tests}, \ref{ma:sphere-area-and-circle-second-moment-from-independent-gaussian}, \ref{ma:complex-power-logarithmic-envelopes-and-parameter-holomorphy}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:general-measure-completion-convergence}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}All test pairings are complex linear; real distributions take real values on real tests. The Laplacian is the positive sum of coordinate second derivatives. Real subharmonic functions are the canonical upper-semicontinuous representatives valued in[-infinity,infinity), with sphere probability submeans and no component identically minus infinity. The real dimension d and complex dimension n are positive integers. In C\textasciicircum{}n, z\_j=x\_j+i y\_j, partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, and L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark for constant w in C\textasciicircum{}n. Proper plurisubharmonic means the complex-line submean property, with no ambient component identically minus infinity; individual line components may be identically minus infinity. Every closed ball mentioned lies wholly inside the open domain. Sphere and circle means use probability measure. The radial smoothing profile is fixed, nonnegative, smooth, supported in the unit ball and has integral one. Positive Laplacians are locally finite Radon measures. B\_r(a) is the open ball, so its boundary mass is excluded. C\_m=pi\textasciicircum{}(m/2)/Gamma(1+m/2), C\_0=1, and Theta(u,r,a)=Delta u(B\_r(a))/(2 pi C\_(2n-2) r\textasciicircum{}(2n-2)). An increasing density here means nondecreasing. Measures converge vaguely on compact continuous tests, not on arbitrary Borel sets. All holomorphic functions are defined on the stated open complex domains; zero functions on a component are excluded where explicitly required. The local Taylor order k is a nonnegative integer, including0 at a nonzero point. The polynomial degree D includes0 for a nonzero constant. The two limits are stated for open-ball mass at an arbitrary center.\end{standing}
+\begin{theorem}[holomorphic order and polynomial degree]\label{ma:holomorphic-zero-order-and-polynomial-degree-are-density-limits}
+Let \(f\) be holomorphic and not identically zero on any component of \(X\subset\mathbb C^n\). At \(a\in X\), let \(k\) be the least degree of a nonzero Taylor term. Then
+\begin{equation*}
+\lim_{r\downarrow0}\Theta(\log|f|,r,a)=k.
+\tag{5.1}
+\end{equation*}
+If \(P\) is a nonzero polynomial of degree \(D\) on \(\mathbb C^n\), then at every center \(a\),
+\begin{equation*}
+\lim_{r\to\infty}\Theta(\log|P|,r,a)=D.
+\tag{5.2}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Translate \(a\) to zero and group its convergent Taylor series by degree, \(f=f_k+f_{k+1}+\cdots\). Define
+\begin{equation*}
+F_r(z)=r^{-k}f(rz).
+\tag{5.3}
+\end{equation*}
+These functions converge locally uniformly on the expanding domains to \(f_k\). Explicitly, on \(|z_j|\le M\), choose a polydisk of radius \(R\) where the Cauchy coefficient bound is \(|c_\alpha|\le A R^{-|\alpha|}\). For \(rM/R\le1/2\), the sum of terms of degree at least \(k+1\), after division by \(r^k\), is bounded by a constant times \(r\). To see this, factor out \((rM/R)^{k+1}r^{-k}\); the remaining series is bounded by
+\(\sum_{|\alpha|\ge k+1}2^{-(|\alpha|-k-1)}\le 2^{k+1}\prod_{j=1}^n\sum_{l\ge0}2^{-l}\).
+The finite lower-degree terms are absent by the choice of \(k\).
+
+Theorem 3.3 on each fixed ball, applied to every sequence \(r\downarrow0\), gives \(L^1_{\mathrm{loc}}\) convergence of \(\log|F_r|\) to \(\log|f_k|\). Sequential convergence implies the full radius limit: otherwise choose radii below \(1/j\) where a fixed error stays positive. The positive Laplacian measures therefore converge distributionally.
+
+Since \(f_k(tz)=t^kf_k(z)\), Proposition 4.3 gives
+\(\Delta\log|f_k|(B_s)=2\pi C_{2n-2}k s^{2n-2}\).
+This is continuous in \(s>0\), including \(n=1\). Decreasing slightly larger open balls to \(\overline B_s\) shows that its boundary has zero mass. The cutoff squeeze above therefore gives convergence of the rescaled measures on \(B_1\).
+
+For the original measure \(\mu=\Delta\log|f|\) and rescaled measure \(\mu_r=\Delta\log|F_r|\), the exact law is
+\begin{equation*}
+\mu_r(E)=r^{2-2n}\mu(rE).
+\tag{5.4}
+\end{equation*}
+To check it, pair the left side with a compact smooth \(\phi\) and use \(x=rz\) in \(\int\log|f(rz)|\Delta\phi(z)\,dz\). The volume contributes \(r^{-2n}\), and
+\(\Delta_x[\phi(x/r)]=r^{-2}\Delta\phi(x/r)\)
+contributes \(r^2\). The constant \(-k\log r\) has zero Laplacian because the integral of a compact test derivative is zero by Fubini and the fundamental theorem. Equality on smooth tests identifies the Radon measures, as proved in U008. Formula (5.4) gives \(\Theta(\log|F_r|,1,0)=\Theta(\log|f|,r,0)\); convergence of the masses proves (5.1).
+
+For a polynomial use \(F_r(z)=r^{-D}P(a+rz)\) as \(r\to\infty\). Its finite expansion converges uniformly on compact sets to the nonzero highest homogeneous part \(P_D(z)\). Repeat the same logarithm convergence, boundary-mass squeeze and translated dilation law. Proposition 4.3 gives limit \(D\), proving (5.2). This includes nonzero constants with degree zero. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/compactness-and-complex-line-positivity.md:274-283}
+\unitcredit{Pierre Lelong, \emph{Propriétés métriques des variétés analytiques complexes définies par une équation} (1950)}
+\unituses{\ref{ma:polydisk-cauchy-power-series}, \ref{ma:several-variable-holomorphic-identity}, \ref{ma:holomorphic-logarithms-are-plurisubharmonic-with-planar-zero-masses}, \ref{ma:locally-uniform-holomorphic-limits-have-locally-l1-convergent-logarithms}, \ref{ma:logarithmic-homogeneity-fixes-the-normalized-laplacian-mass}, \ref{ma:positive-distributional-measure-limits-converge-on-continuity-balls}, \ref{ma:logarithmic-laplacian-measures-have-the-exact-complex-dilation-weight}, \ref{ma:general-measure-completion-convergence}, \ref{ma:real-completeness-and-field-uniqueness}, \ref{ma:uniform-differentiation-exponential-series}}\end{unitnotes}
+
+\section{Lelong density examples}
+\begin{standing}All test pairings are complex linear; real distributions take real values on real tests. The Laplacian is the positive sum of coordinate second derivatives. Real subharmonic functions are the canonical upper-semicontinuous representatives valued in[-infinity,infinity), with sphere probability submeans and no component identically minus infinity. The real dimension d and complex dimension n are positive integers. In C\textasciicircum{}n, z\_j=x\_j+i y\_j, partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, and L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark for constant w in C\textasciicircum{}n. Proper plurisubharmonic means the complex-line submean property, with no ambient component identically minus infinity; individual line components may be identically minus infinity. Every closed ball mentioned lies wholly inside the open domain. Sphere and circle means use probability measure. The radial smoothing profile is fixed, nonnegative, smooth, supported in the unit ball and has integral one. Positive Laplacians are locally finite Radon measures. B\_r(a) is the open ball, so its boundary mass is excluded. C\_m=pi\textasciicircum{}(m/2)/Gamma(1+m/2), C\_0=1, and Theta(u,r,a)=Delta u(B\_r(a))/(2 pi C\_(2n-2) r\textasciicircum{}(2n-2)). An increasing density here means nondecreasing. Measures converge vaguely on compact continuous tests, not on arbitrary Borel sets. All holomorphic functions are defined on the stated open complex domains; zero functions on a component are excluded where explicitly required. \end{standing}
+\begin{exercise}[intermediate: a homogeneous maximum]\label{ma:a-homogeneous-psh-maximum-has-constant-density-and-no-origin-atom}
+For
+\(u=\max(\log|z_1^2+z_2^2|,\log|3z_1z_2|)\) on \(\mathbb C^2\), with \(u(0)=-\infty\), prove plurisubharmonicity and find \((\Delta u)(B_r(0))\). Is there an atom at zero?
+\end{exercise}
+\begin{proof}
+\textbf{Solution 4.} Both nonzero polynomial logarithms are proper plurisubharmonic by Proposition 3.2; their maximum is so by Proposition 1.2. Their common zero is only the origin: \(z_1z_2=0\) and \(z_1^2+z_2^2=0\) force both coordinates to vanish. The exponential of their maximum is homogeneous of degree two under positive real dilation, so Proposition 4.3 gives \(\Theta=2\). Since \(C_2=\pi\),
+\begin{equation*}
+(\Delta u)(B_r)=4\pi^2r^2.
+\tag{8.3}
+\end{equation*}
+Continuity from above of this finite local measure as \(r\downarrow0\) gives zero mass to the origin. A singular function value need not give a Laplacian atom in real dimension four.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/compactness-and-complex-line-positivity.md:401-402}
+\unituses{\ref{ma:holomorphic-logarithms-are-plurisubharmonic-with-planar-zero-masses}, \ref{ma:finite-maxima-and-decreasing-limits-of-plurisubharmonic-functions}, \ref{ma:logarithmic-homogeneity-fixes-the-normalized-laplacian-mass}, \ref{ma:open-ball-laplacian-density-and-the-lelong-number-normalization}, \ref{ma:sphere-area-and-circle-second-moment-from-independent-gaussian}, \ref{ma:general-measure-completion-convergence}}\end{unitnotes}
+\begin{standing}All test pairings are complex linear; real distributions take real values on real tests. The Laplacian is the positive sum of coordinate second derivatives. Real subharmonic functions are the canonical upper-semicontinuous representatives valued in[-infinity,infinity), with sphere probability submeans and no component identically minus infinity. The real dimension d and complex dimension n are positive integers. In C\textasciicircum{}n, z\_j=x\_j+i y\_j, partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, and L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark for constant w in C\textasciicircum{}n. Proper plurisubharmonic means the complex-line submean property, with no ambient component identically minus infinity; individual line components may be identically minus infinity. Every closed ball mentioned lies wholly inside the open domain. Sphere and circle means use probability measure. The radial smoothing profile is fixed, nonnegative, smooth, supported in the unit ball and has integral one. Positive Laplacians are locally finite Radon measures. B\_r(a) is the open ball, so its boundary mass is excluded. C\_m=pi\textasciicircum{}(m/2)/Gamma(1+m/2), C\_0=1, and Theta(u,r,a)=Delta u(B\_r(a))/(2 pi C\_(2n-2) r\textasciicircum{}(2n-2)). An increasing density here means nondecreasing. Measures converge vaguely on compact continuous tests, not on arbitrary Borel sets. All holomorphic functions are defined on the stated open complex domains; zero functions on a component are excluded where explicitly required. \end{standing}
+\begin{exercise}[intermediate: a smooth density tending to one]\label{ma:a-smooth-positive-levi-form-has-density-r-squared-over-one-plus-r-squared}
+For \(u(z)=\tfrac12\log(1+|z|^2)\) on \(\mathbb C^n\), compute the Levi form, Laplacian, density \(\Theta(u,r,0)\) and exact ball mass.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 5.} Put \(s=|z|^2\). Differentiating a radial expression gives
+\begin{equation*}
+L_wF(s)=F'(s)|w|^2+
+F''(s)\left|\sum_jw_j\overline z_j\right|^2.
+\tag{8.4}
+\end{equation*}
+Here \(F'=1/[2(1+s)]\), \(F''=-1/[2(1+s)^2]\). Cauchy--Schwarz yields
+\(L_wu\ge |w|^2/[2(1+s)^2]>0\) for \(w\ne0\). Summing coordinate entries and multiplying by four gives
+\begin{equation*}
+\Delta u=\frac{2[n+(n-1)|z|^2]}{(1+|z|^2)^2}.
+\tag{8.5}
+\end{equation*}
+The sphere mean is \(h(r)=\tfrac12\log(1+r^2)\). Formula (4.3) gives \(\Theta=r^2/(1+r^2)\), whose derivative is \(2r/(1+r^2)^2>0\) and whose endpoints are zero and one. Consequently
+\begin{equation*}
+(\Delta u)(B_r)=2\pi C_{2n-2}\frac{r^{2n}}{1+r^2}.
+\tag{8.6}
+\end{equation*}
+For \(n=1\), direct polar integration of \(2/(1+r^2)^2\) gives \(2\pi r^2/(1+r^2)\), confirming the constant.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/compactness-and-complex-line-positivity.md:404-404}
+\unituses{\ref{ma:wirtinger-and-levi-operators-give-the-complex-line-laplacian}, \ref{ma:plurisubharmonic-laplacian-density-is-monotone-in-radius}, \ref{ma:open-ball-laplacian-density-and-the-lelong-number-normalization}, \ref{ma:finite-inner-product-explicit-bounds}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:real-exponential-logarithm-powers}, \ref{ma:polar-integration-from-graph-surface-measure-and-flux}, \ref{ma:sphere-area-and-circle-second-moment-from-independent-gaussian}}\end{unitnotes}
+\begin{standing}All test pairings are complex linear; real distributions take real values on real tests. The Laplacian is the positive sum of coordinate second derivatives. Real subharmonic functions are the canonical upper-semicontinuous representatives valued in[-infinity,infinity), with sphere probability submeans and no component identically minus infinity. The real dimension d and complex dimension n are positive integers. In C\textasciicircum{}n, z\_j=x\_j+i y\_j, partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, and L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark for constant w in C\textasciicircum{}n. Proper plurisubharmonic means the complex-line submean property, with no ambient component identically minus infinity; individual line components may be identically minus infinity. Every closed ball mentioned lies wholly inside the open domain. Sphere and circle means use probability measure. The radial smoothing profile is fixed, nonnegative, smooth, supported in the unit ball and has integral one. Positive Laplacians are locally finite Radon measures. B\_r(a) is the open ball, so its boundary mass is excluded. C\_m=pi\textasciicircum{}(m/2)/Gamma(1+m/2), C\_0=1, and Theta(u,r,a)=Delta u(B\_r(a))/(2 pi C\_(2n-2) r\textasciicircum{}(2n-2)). An increasing density here means nondecreasing. Measures converge vaguely on compact continuous tests, not on arbitrary Borel sets. All holomorphic functions are defined on the stated open complex domains; zero functions on a component are excluded where explicitly required. \end{standing}
+\begin{exercise}[advanced: orders at two scales]\label{ma:a-two-variable-cubic-has-density-between-its-local-order-and-degree}
+For \(P(z_1,z_2)=z_1^2+z_2^3+2z_1z_2^2\), determine both density limits about zero and bounds for the density and ball mass at every radius.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 6.} The lowest nonzero homogeneous term is \(z_1^2\) of degree two. The highest is \(z_2^3+2z_1z_2^2\), degree three. Theorem 5.1 gives the two density limits; Theorem 4.1 gives
+\begin{equation*}
+2\le\Theta(\log|P|,r,0)\le3\qquad(r>0).
+\tag{8.7}
+\end{equation*}
+The denominator in dimension two is \(2\pi^2r^2\). Thus the open-ball Laplacian mass lies between \(4\pi^2r^2\) and \(6\pi^2r^2\). No regularity of the zero hypersurface was assumed.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/compactness-and-complex-line-positivity.md:406-406}
+\unituses{\ref{ma:holomorphic-zero-order-and-polynomial-degree-are-density-limits}, \ref{ma:plurisubharmonic-laplacian-density-is-monotone-in-radius}, \ref{ma:open-ball-laplacian-density-and-the-lelong-number-normalization}, \ref{ma:sphere-area-and-circle-second-moment-from-independent-gaussian}}\end{unitnotes}
+
+\section{Levi examples}
+\begin{standing}All test pairings are complex linear; real distributions take real values on real tests. The Laplacian is the positive sum of coordinate second derivatives. Real subharmonic functions are the canonical upper-semicontinuous representatives valued in[-infinity,infinity), with sphere probability submeans and no component identically minus infinity. The real dimension d and complex dimension n are positive integers. In C\textasciicircum{}n, z\_j=x\_j+i y\_j, partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, and L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark for constant w in C\textasciicircum{}n. Proper plurisubharmonic means the complex-line submean property, with no ambient component identically minus infinity; individual line components may be identically minus infinity. Every closed ball mentioned lies wholly inside the open domain. Sphere and circle means use probability measure. The radial smoothing profile is fixed, nonnegative, smooth, supported in the unit ball and has integral one. Positive Laplacians are locally finite Radon measures. B\_r(a) is the open ball, so its boundary mass is excluded. C\_m=pi\textasciicircum{}(m/2)/Gamma(1+m/2), C\_0=1, and Theta(u,r,a)=Delta u(B\_r(a))/(2 pi C\_(2n-2) r\textasciicircum{}(2n-2)). An increasing density here means nondecreasing. Measures converge vaguely on compact continuous tests, not on arbitrary Borel sets. All holomorphic functions are defined on the stated open complex domains; zero functions on a component are excluded where explicitly required. \end{standing}
+\begin{exercise}[intermediate: positive diagonal entries are insufficient]\label{ma:positive-diagonal-levi-entries-do-not-imply-plurisubharmonicity}
+Compute the Levi form and real Laplacian of
+\begin{equation*}
+Q(z)=|z_1|^2+2|z_2|^2+
+4\operatorname{Re}(z_1\overline z_2)+\operatorname{Re}(z_1^2).
+\tag{7.1}
+\end{equation*}
+Show that real subharmonicity and positive diagonal Levi entries do not give plurisubharmonicity.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 3.} The real part of the holomorphic term \(z_1^2\) has zero Levi form. Direct differentiation of the remaining quadratic gives
+\begin{equation*}
+L_wQ=|w_1|^2+2|w_2|^2+
+4\operatorname{Re}(w_1\overline w_2),\qquad \Delta Q=12.
+\tag{8.2}
+\end{equation*}
+Thus the smooth function is real subharmonic and has diagonal Levi entries \(1,2\). For \(w=(-2,1)\), however, \(L_wQ=4+2-8=-2\). Its line Laplacian is \(-8\), so it fails the line criterion.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/compactness-and-complex-line-positivity.md:393-399}
+\unituses{\ref{ma:wirtinger-and-levi-operators-give-the-complex-line-laplacian}, \ref{ma:positive-distributional-levi-forms-determine-a-psh-representative}, \ref{ma:upper-semicontinuous-submean-functions-have-positive-laplacian}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
+\section{Logarithmic positivity}
+\begin{standing}All test pairings are complex linear; real distributions take real values on real tests. The Laplacian is the positive sum of coordinate second derivatives. Real subharmonic functions are the canonical upper-semicontinuous representatives valued in[-infinity,infinity), with sphere probability submeans and no component identically minus infinity. The real dimension d and complex dimension n are positive integers. In C\textasciicircum{}n, z\_j=x\_j+i y\_j, partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, and L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark for constant w in C\textasciicircum{}n. Proper plurisubharmonic means the complex-line submean property, with no ambient component identically minus infinity; individual line components may be identically minus infinity. Every closed ball mentioned lies wholly inside the open domain. Sphere and circle means use probability measure. The radial smoothing profile is fixed, nonnegative, smooth, supported in the unit ball and has integral one. Positive Laplacians are locally finite Radon measures. B\_r(a) is the open ball, so its boundary mass is excluded. C\_m=pi\textasciicircum{}(m/2)/Gamma(1+m/2), C\_0=1, and Theta(u,r,a)=Delta u(B\_r(a))/(2 pi C\_(2n-2) r\textasciicircum{}(2n-2)). An increasing density here means nondecreasing. Measures converge vaguely on compact continuous tests, not on arbitrary Borel sets. All holomorphic functions are defined on the stated open complex domains; zero functions on a component are excluded where explicitly required. \end{standing}
+\begin{proposition}[logarithms of holomorphic functions]\label{ma:holomorphic-logarithms-are-plurisubharmonic-with-planar-zero-masses}
+For such a holomorphic \(f\), \(\log|f|\), with value minus infinity at its zeros, is proper plurisubharmonic and locally integrable. In one complex dimension,
+\begin{equation*}
+\Delta\log|f|=2\pi\sum_p\operatorname{ord}_p(f)\delta_p.
+\tag{3.2}
+\end{equation*}
+\end{proposition}
+\begin{proof}
+Upper semicontinuity follows from continuity of \(|f|\) and the increasing logarithm, including its limit at zero. On any line the holomorphic restriction is identically zero on a component or has isolated finite-order zeros. In the latter case, near a zero \(p\), factor
+\(f(\zeta)=(\zeta-p)^m h(\zeta)\), \(h\ne0\).
+U020 Corollary 1.2 proves local integrability and (3.2), including a local logarithm for \(h\) whose real part is harmonic. The pointwise function is the positive potential \(m\log|\zeta-p|\) plus that harmonic function. U023 identifies it as the canonical subharmonic representative at every point, including \(p\). Off the zeros it is harmonic. Thus it has the line property. The assumption supplies a finite point on each ambient component, and Theorem 1.1 supplies ambient integrability. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/compactness-and-complex-line-positivity.md:147-151}
+\unitcredit{Pierre Lelong, \emph{Les fonctions plurisousharmoniques} (1945)}
+\unituses{\ref{ma:plurisubharmonic-and-proper-line-restriction-conventions}, \ref{ma:positive-distributional-levi-forms-determine-a-psh-representative}, \ref{ma:meromorphic-divisor-planar-laplacian}, \ref{ma:local-meromorphic-factorization}, \ref{ma:polydisk-cauchy-power-series}, \ref{ma:several-variable-holomorphic-identity}, \ref{ma:a-positive-laplacian-selects-one-canonical-subharmonic-function}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}All test pairings are complex linear; real distributions take real values on real tests. The Laplacian is the positive sum of coordinate second derivatives. Real subharmonic functions are the canonical upper-semicontinuous representatives valued in[-infinity,infinity), with sphere probability submeans and no component identically minus infinity. The real dimension d and complex dimension n are positive integers. In C\textasciicircum{}n, z\_j=x\_j+i y\_j, partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, and L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark for constant w in C\textasciicircum{}n. Proper plurisubharmonic means the complex-line submean property, with no ambient component identically minus infinity; individual line components may be identically minus infinity. Every closed ball mentioned lies wholly inside the open domain. Sphere and circle means use probability measure. The radial smoothing profile is fixed, nonnegative, smooth, supported in the unit ball and has integral one. Positive Laplacians are locally finite Radon measures. B\_r(a) is the open ball, so its boundary mass is excluded. C\_m=pi\textasciicircum{}(m/2)/Gamma(1+m/2), C\_0=1, and Theta(u,r,a)=Delta u(B\_r(a))/(2 pi C\_(2n-2) r\textasciicircum{}(2n-2)). An increasing density here means nondecreasing. Measures converge vaguely on compact continuous tests, not on arbitrary Borel sets. All holomorphic functions are defined on the stated open complex domains; zero functions on a component are excluded where explicitly required. Only the limit f is assumed nonzero on every ambient component; some early f\_j may vanish identically on some components. Each fixed compact has its own eventual index and integrable neighborhood. Global L1loc terminology requires all f\_j nonzero on all components.\end{standing}
+\begin{theorem}[stability of logarithms]\label{ma:locally-uniform-holomorphic-limits-have-locally-l1-convergent-logarithms}
+Suppose holomorphic \(f_j\to f\) locally uniformly on open \(X\subset\mathbb C^n\), and \(f\) is not identically zero on any component. For each compact \(K\Subset X\), all sufficiently late \(\log|f_j|\) are locally integrable on a neighborhood of \(K\) and converge to \(\log|f|\) in \(L^1(K)\). If each \(f_j\) is nonzero on every component, this is usual \(L^1_{\mathrm{loc}}(X)\) convergence.
+\end{theorem}
+\begin{proof}
+First work on a connected relatively compact open neighborhood \(V\Subset X\). The identity principle supplies \(p\in V\) with \(f(p)\ne0\). Eventually \(f_j(p)\ne0\), so those \(f_j\) are not identically zero on \(V\). Proposition 3.2 applies. Their logarithms have common local upper bounds from local uniform convergence, and their values at \(p\) have a finite lower bound. Consequently collapse is impossible for every subsequence. Theorem 2.3 gives an \(L^1_{\mathrm{loc}}(V)\)-convergent further subsequence.
+
+At almost every point of \(V\), \(f\ne0\) by Lemma 3.1, and \(\log|f_j|\to\log|f|\) there. The summable-error argument in Theorem 2.1 gives almost-everywhere convergence along a further subsequence of any \(L^1\)-convergent subsequence. Its limit is therefore \(\log|f|\). If convergence of the whole sequence failed on a compact in \(V\), select a subsequence with errors bounded below by some \(\eta>0\). The further subsequence just obtained contradicts that bound. Finally cover \(K\) by finitely many connected relatively compact neighborhoods and take the largest exceptional index. This also handles infinitely many ambient components. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/compactness-and-complex-line-positivity.md:157-157}
+\unituses{\ref{ma:holomorphic-logarithms-are-plurisubharmonic-with-planar-zero-masses}, \ref{ma:locally-upper-bounded-subharmonic-sequences-compactify-or-collapse}, \ref{ma:a-nonzero-holomorphic-function-has-a-lebesgue-null-zero-set}, \ref{ma:subharmonic-distributional-limits-converge-in-l1-and-obey-hartogs-bounds}, \ref{ma:several-variable-holomorphic-identity}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+
+\section{Plurisubharmonic foundations}
+\begin{standing}All test pairings are complex linear; real distributions take real values on real tests. The Laplacian is the positive sum of coordinate second derivatives. Real subharmonic functions are the canonical upper-semicontinuous representatives valued in[-infinity,infinity), with sphere probability submeans and no component identically minus infinity. The real dimension d and complex dimension n are positive integers. In C\textasciicircum{}n, z\_j=x\_j+i y\_j, partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, and L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark for constant w in C\textasciicircum{}n. Proper plurisubharmonic means the complex-line submean property, with no ambient component identically minus infinity; individual line components may be identically minus infinity. Every closed ball mentioned lies wholly inside the open domain. Sphere and circle means use probability measure. The radial smoothing profile is fixed, nonnegative, smooth, supported in the unit ball and has integral one. Positive Laplacians are locally finite Radon measures. B\_r(a) is the open ball, so its boundary mass is excluded. C\_m=pi\textasciicircum{}(m/2)/Gamma(1+m/2), C\_0=1, and Theta(u,r,a)=Delta u(B\_r(a))/(2 pi C\_(2n-2) r\textasciicircum{}(2n-2)). An increasing density here means nondecreasing. Measures converge vaguely on compact continuous tests, not on arbitrary Borel sets. All holomorphic functions are defined on the stated open complex domains; zero functions on a component are excluded where explicitly required. \end{standing}
+\begin{definition}[plurisubharmonic and proper line restriction conventions]\label{ma:plurisubharmonic-and-proper-line-restriction-conventions}
+An upper semicontinuous \(u:X\to[-\infty,\infty)\), \(X\subset\mathbb C^n\) open, is \textbf{plurisubharmonic} when its restriction to each complex affine line is subharmonic or identically minus infinity on each component of the line intersection. It is \textbf{proper} if no ambient component has the latter behavior. Thus properness permits a line contained in the minus-infinity set, as for \(\log|z_1|\).
+\end{definition}
+\begin{unitnotes}\unitsource{AN-01/src/compactness-and-complex-line-positivity.md:31-31}
+\unitcredit{Pierre Lelong, \emph{Les fonctions plurisousharmoniques} (1945)}
+\unituses{\ref{ma:subharmonic-functions-by-upper-semicontinuity-and-sphere-submeans}}\end{unitnotes}
+\begin{standing}All test pairings are complex linear; real distributions take real values on real tests. The Laplacian is the positive sum of coordinate second derivatives. Real subharmonic functions are the canonical upper-semicontinuous representatives valued in[-infinity,infinity), with sphere probability submeans and no component identically minus infinity. The real dimension d and complex dimension n are positive integers. In C\textasciicircum{}n, z\_j=x\_j+i y\_j, partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, and L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark for constant w in C\textasciicircum{}n. Proper plurisubharmonic means the complex-line submean property, with no ambient component identically minus infinity; individual line components may be identically minus infinity. Every closed ball mentioned lies wholly inside the open domain. Sphere and circle means use probability measure. The radial smoothing profile is fixed, nonnegative, smooth, supported in the unit ball and has integral one. Positive Laplacians are locally finite Radon measures. B\_r(a) is the open ball, so its boundary mass is excluded. C\_m=pi\textasciicircum{}(m/2)/Gamma(1+m/2), C\_0=1, and Theta(u,r,a)=Delta u(B\_r(a))/(2 pi C\_(2n-2) r\textasciicircum{}(2n-2)). An increasing density here means nondecreasing. Measures converge vaguely on compact continuous tests, not on arbitrary Borel sets. All holomorphic functions are defined on the stated open complex domains; zero functions on a component are excluded where explicitly required. \end{standing}
+\begin{theorem}[the Levi criterion]\label{ma:positive-distributional-levi-forms-determine-a-psh-representative}
+Proper plurisubharmonic functions are locally integrable and real subharmonic in dimension \(2n\). Their distributions satisfy \(L_wu\ge0\) for every \(w\). Conversely, a real distribution with all these positive Levi forms has exactly one proper plurisubharmonic representative. Its averages with any fixed nonnegative smooth radial unit-mass profile supported in the unit ball decrease to that representative as the radius decreases to zero.
+\end{theorem}
+\begin{proof}
+Suppose first that \(u\) has the line property, and fix a closed ball with center \(z\) and radius \(r\) inside \(X\). Upper semicontinuity gives a finite upper bound \(C\) there. For a complex unit vector \(w\),
+\begin{equation*}
+u(z)\le \frac1{2\pi}\int_0^{2\pi}u(z+re^{i\theta}w)\,d\theta.
+\tag{1.4}
+\end{equation*}
+This includes a line component with value minus infinity. Average over \(w\) on the real unit sphere. The map \(w\mapsto e^{i\theta}w\) is orthogonal, so it preserves sphere measure by the surface-invariance proof preceding U023 Lemma 2.1. Tonelli applied to \(C-u\) justifies both orders even if an integral is infinite. The double mean is the real sphere mean. Thus \(u\) satisfies the real submean inequality. Properness and U023 Theorem 3.2 now give local integrability and real subharmonicity.
+
+For a nonnegative smooth mollifier, \(u_\epsilon=u*\rho_\epsilon\) is smooth on \(\{z:\operatorname{dist}(z,X^c)>\epsilon\}\). Integrate (1.4) on translated disks against the mollifier. The product integral of the absolute value is finite: bound the translation density by \(\|\rho_\epsilon\|_\infty\), integrate \(|u|\) on one compact neighborhood containing every translated circle, and then integrate over the finite angle interval. Fubini proves the line submean inequality for \(u_\epsilon\). The two-dimensional Taylor mean formula U023 (3.9) and (1.3) give \(L_wu_\epsilon\ge0\). Local distributional convergence passes this positivity to \(u\).
+
+Conversely the trace in (1.3) gives \(\Delta u\ge0\). U023 supplies a proper real subharmonic representative \(u_0\) and radial smoothings decreasing pointwise to it. Each \(L_wu_\epsilon\) is the positive distribution \(L_wu\) applied to a nonnegative translated test, hence is nonnegative. Equation (1.3) and U023 in dimension two make the smooth line restrictions subharmonic.
+
+Fix a compact line disk. For all sufficiently small radii the smoothings are defined on a neighborhood of it and bounded above by one earlier smoothing on that compact set. Subtract from this bound and use monotone convergence on its boundary circle. The circle inequalities pass to \(u_0\), including minus-infinity values. The restriction is upper semicontinuous. On a connected line component, either it is everywhere minus infinity or it has a finite point, so U023 Theorem 3.2 applies. It is therefore plurisubharmonic. Any other proper representative is real subharmonic by the first argument; uniqueness in U023 identifies it everywhere. Radial recovery is exactly U023 Corollary 3.3. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/compactness-and-complex-line-positivity.md:33-33}
+\unitcredit{Pierre Lelong, \emph{Les fonctions plurisousharmoniques} (1945)}
+\unituses{\ref{ma:wirtinger-and-levi-operators-give-the-complex-line-laplacian}, \ref{ma:plurisubharmonic-and-proper-line-restriction-conventions}, \ref{ma:upper-semicontinuous-submean-functions-have-positive-laplacian}, \ref{ma:a-positive-laplacian-selects-one-canonical-subharmonic-function}, \ref{ma:radial-smoothing-recovers-every-canonical-point-value}, \ref{ma:euclidean-surface-measure-is-orthogonally-invariant}, \ref{ma:extended-upper-semicontinuous-functions-on-compact-sets}, \ref{ma:the-second-order-taylor-formula-for-sphere-means}, \ref{ma:sigma-finite-tonelli-fubini}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:general-measure-completion-convergence}, \ref{ma:local-convolution-by-a-compactly-supported-distribution}, \ref{ma:strong-approximation-by-uniformly-integrable-shrinking-kernels}, \ref{ma:distributional-derivative-continuity}}\end{unitnotes}
+\begin{standing}All test pairings are complex linear; real distributions take real values on real tests. The Laplacian is the positive sum of coordinate second derivatives. Real subharmonic functions are the canonical upper-semicontinuous representatives valued in[-infinity,infinity), with sphere probability submeans and no component identically minus infinity. The real dimension d and complex dimension n are positive integers. In C\textasciicircum{}n, z\_j=x\_j+i y\_j, partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, and L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark for constant w in C\textasciicircum{}n. Proper plurisubharmonic means the complex-line submean property, with no ambient component identically minus infinity; individual line components may be identically minus infinity. Every closed ball mentioned lies wholly inside the open domain. Sphere and circle means use probability measure. The radial smoothing profile is fixed, nonnegative, smooth, supported in the unit ball and has integral one. Positive Laplacians are locally finite Radon measures. B\_r(a) is the open ball, so its boundary mass is excluded. C\_m=pi\textasciicircum{}(m/2)/Gamma(1+m/2), C\_0=1, and Theta(u,r,a)=Delta u(B\_r(a))/(2 pi C\_(2n-2) r\textasciicircum{}(2n-2)). An increasing density here means nondecreasing. Measures converge vaguely on compact continuous tests, not on arbitrary Borel sets. All holomorphic functions are defined on the stated open complex domains; zero functions on a component are excluded where explicitly required. \end{standing}
+\begin{proposition}[finite maxima and decreasing limits]\label{ma:finite-maxima-and-decreasing-limits-of-plurisubharmonic-functions}
+A finite maximum of proper plurisubharmonic functions is proper plurisubharmonic. The limit of a decreasing sequence of plurisubharmonic functions is, on each ambient component, either proper plurisubharmonic or identically minus infinity.
+\end{proposition}
+\begin{proof}
+A finite maximum is upper semicontinuous. At a finite center value, select a summand attaining it; its circle mean is at most that of the maximum. At a minus-infinity center the inequality is automatic. If a line restriction has a finite point, the two-dimensional converse submean theorem makes it subharmonic throughout that component. In the ambient space the maximum is finite almost everywhere, since its finitely many summands are locally integrable. It is proper.
+
+A decreasing limit is upper semicontinuous: its strict sublevel set is the union of those of the terms. On each compact disk a common finite upper bound is supplied by the first term. Monotone convergence of its differences from that bound passes every circle inequality to the limit. The line restriction is subharmonic or identically minus infinity as above. On an ambient component with a finite point, averaging over directions gives the real submean inequality and U023 propagates integrability throughout that component. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/compactness-and-complex-line-positivity.md:48-48}
+\unitcredit{Pierre Lelong, \emph{Les fonctions plurisousharmoniques} (1945)}
+\unituses{\ref{ma:plurisubharmonic-and-proper-line-restriction-conventions}, \ref{ma:positive-distributional-levi-forms-determine-a-psh-representative}, \ref{ma:upper-semicontinuous-submean-functions-have-positive-laplacian}, \ref{ma:extended-upper-semicontinuous-functions-on-compact-sets}, \ref{ma:general-measure-completion-convergence}}\end{unitnotes}
+\begin{standing}All test pairings are complex linear; real distributions take real values on real tests. The Laplacian is the positive sum of coordinate second derivatives. Real subharmonic functions are the canonical upper-semicontinuous representatives valued in[-infinity,infinity), with sphere probability submeans and no component identically minus infinity. The real dimension d and complex dimension n are positive integers. In C\textasciicircum{}n, z\_j=x\_j+i y\_j, partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, and L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark for constant w in C\textasciicircum{}n. Proper plurisubharmonic means the complex-line submean property, with no ambient component identically minus infinity; individual line components may be identically minus infinity. Every closed ball mentioned lies wholly inside the open domain. Sphere and circle means use probability measure. The radial smoothing profile is fixed, nonnegative, smooth, supported in the unit ball and has integral one. Positive Laplacians are locally finite Radon measures. B\_r(a) is the open ball, so its boundary mass is excluded. C\_m=pi\textasciicircum{}(m/2)/Gamma(1+m/2), C\_0=1, and Theta(u,r,a)=Delta u(B\_r(a))/(2 pi C\_(2n-2) r\textasciicircum{}(2n-2)). An increasing density here means nondecreasing. Measures converge vaguely on compact continuous tests, not on arbitrary Borel sets. All holomorphic functions are defined on the stated open complex domains; zero functions on a component are excluded where explicitly required. \end{standing}
+\begin{lemma}[smooth real convexity implies plurisubharmonicity but not conversely]\label{ma:smooth-real-convexity-implies-plurisubharmonicity-but-not-conversely}
+A smooth real convex function has nonnegative second derivatives along both real directions of every complex line, and hence is plurisubharmonic. The converse fails: \(\operatorname{Re}(z_1^2)=x_1^2-y_1^2\) has zero Levi form but negative second derivative in the \(y_1\) direction.
+\end{lemma}
+\begin{proof}
+A smooth real convex function has nonnegative second derivatives along both real directions of every complex line, and hence is plurisubharmonic. The converse fails: \(\operatorname{Re}(z_1^2)=x_1^2-y_1^2\) has zero Levi form but negative second derivative in the \(y_1\) direction.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/compactness-and-complex-line-positivity.md:54-54}
+\unituses{\ref{ma:wirtinger-and-levi-operators-give-the-complex-line-laplacian}, \ref{ma:positive-distributional-levi-forms-determine-a-psh-representative}, \ref{ma:positive-distributional-hessian-is-equivalent-to-finite-convexity}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
+\section{Plurisubharmonic limits}
+\begin{standing}All test pairings are complex linear; real distributions take real values on real tests. The Laplacian is the positive sum of coordinate second derivatives. Real subharmonic functions are the canonical upper-semicontinuous representatives valued in[-infinity,infinity), with sphere probability submeans and no component identically minus infinity. The real dimension d and complex dimension n are positive integers. In C\textasciicircum{}n, z\_j=x\_j+i y\_j, partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, and L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark for constant w in C\textasciicircum{}n. Proper plurisubharmonic means the complex-line submean property, with no ambient component identically minus infinity; individual line components may be identically minus infinity. Every closed ball mentioned lies wholly inside the open domain. Sphere and circle means use probability measure. The radial smoothing profile is fixed, nonnegative, smooth, supported in the unit ball and has integral one. Positive Laplacians are locally finite Radon measures. B\_r(a) is the open ball, so its boundary mass is excluded. C\_m=pi\textasciicircum{}(m/2)/Gamma(1+m/2), C\_0=1, and Theta(u,r,a)=Delta u(B\_r(a))/(2 pi C\_(2n-2) r\textasciicircum{}(2n-2)). An increasing density here means nondecreasing. Measures converge vaguely on compact continuous tests, not on arbitrary Borel sets. All holomorphic functions are defined on the stated open complex domains; zero functions on a component are excluded where explicitly required. \end{standing}
+\begin{lemma}[distributional limits of proper psh functions retain the line property]\label{ma:distributional-limits-of-proper-psh-functions-retain-the-line-property}
+For a proper plurisubharmonic sequence, all Levi forms pass positively to the limit distribution, so Theorem 1.1 makes this same limit representative plurisubharmonic.
+\end{lemma}
+\begin{proof}
+For a proper plurisubharmonic sequence, all Levi forms pass positively to the limit distribution, so Theorem 1.1 makes this same limit representative plurisubharmonic.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/compactness-and-complex-line-positivity.md:91-91}
+\unituses{\ref{ma:subharmonic-distributional-limits-converge-in-l1-and-obey-hartogs-bounds}, \ref{ma:positive-distributional-levi-forms-determine-a-psh-representative}, \ref{ma:distributional-derivative-continuity}}\end{unitnotes}
+
+\section{Singular zero examples}
+\begin{standing}X is open in C\textasciicircum{}n, n>=1, and f is holomorphic with no identically zero connected component. u=log|f| has value minus infinity at zeros and represents its locally integrable distribution. All distribution pairings are complex linear. partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark, and Delta=4sum\_j L\_ej. A pure zero branch means f=g h\textasciicircum{}m locally, where g and h are holomorphic, g never vanishes, dh never vanishes and m is a positive integer. Z is the set of such zero points. The Euclidean Gram surface measure on Z has real dimension2n-2 and is extended by zero off Z. Its ambient local finiteness is not assumed before the main theorem. Multiplicity and reduced-equation invariance are supplied by the separately recovered invariance lemma. d lambda and dA denote Lebesgue measures in complex coordinate bases and in the complex plane. Disk and ball symbols mean open sets. Orthonormal complex changes of coordinates are unitary, and preserve real Lebesgue measure. In dimension zero the measure is counting measure and the empty determinant is1. Here n=2, f=z1²-z2³, R>0 and mu=Delta log|f|. Theta(R)=mu(B\_R)/(2pi²R²). T is the unique positive solution of T\textasciicircum{}4+T\textasciicircum{}6=R².\end{standing}
+\begin{example}[the cubic cusp has explicit ball and directional curvature masses]\label{ma:the-cubic-cusp-has-explicit-ball-and-directional-curvature-masses}
+For \(f=z_1^2-z_2^3\), the nonzero zero set has parametrization
+
+\begin{equation*}
+\gamma(t)=(t^3,t^2),\quad t\ne0,\qquad
+dS=(9|t|^4+4|t|^2)\,dA(t).
+\tag{7.2}
+\end{equation*}
+\end{example}
+\begin{proof}
+Indeed \(t=z_1/z_2\) is its inverse, and the complex derivative of \(\gamma\) is nonzero. The two real derivative columns are orthogonal with the same squared length \(|\gamma'(t)|^2\), so (3.1) gives the displayed area factor. The gradient of \(f\) is nonzero there, giving multiplicity one.
+
+At \(0\) the gradient vanishes. A pure representation with \(m=1\) would make the gradient nonzero; one with \(m>1\) would make it zero at all nearby zeros, contradicting the nonzero points just found. Thus the origin is excluded from \(Z\), and Theorem 6.1 gives no mass there. Let \(T>0\) satisfy \(T^4+T^6=R^2\). Strict increase of the left side ensures uniqueness. Integrating (7.2) over \(|t|<T\) yields
+
+\begin{equation*}
+\mu(B_R)=2\pi^2(3T^6+2T^4),\qquad
+\Theta(R)=2+\frac{T^2}{1+T^2}.
+\tag{7.3}
+\end{equation*}
+
+There is an independent fibre check. In the \(z_1\) direction, the two roots lie in \(B_R\) exactly over \(|z_2|<T^2\); in the \(z_2\) direction, the three roots lie there exactly over \(|z_1|<T^3\). Formula (4.1) therefore gives
+
+\begin{equation*}
+(L_{e_1}u)(B_R)=\pi^2T^4,\qquad
+(L_{e_2}u)(B_R)=\tfrac32\pi^2T^6 .
+\tag{7.4}
+\end{equation*}
+
+The exceptional base point has zero base area. A sufficiently large fibre disk contains all roots for the bounded base range of the ball, so Lemma 4.1 applies, and the resulting measure identity applies to the Borel ball. Four times the sum in (7.4) is (7.3).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/zero-hypersurfaces-as-curvature-measures.md:386-391}
+\unituses{\ref{ma:the-complete-levi-matrix-is-multiplicity-weighted-zero-surface-area}, \ref{ma:holomorphic-fibre-counts-give-continuous-directional-source-measures}, \ref{ma:compatible-gram-densities-define-a-borel-measure-on-pure-branches}, \ref{ma:pure-holomorphic-zero-branches-and-reduced-differential-conventions}, \ref{ma:finite-determinant-and-elimination}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:real-exponential-logarithm-powers}, \ref{ma:polar-integration-from-graph-surface-measure-and-flux}, \ref{ma:sphere-area-and-circle-second-moment-from-independent-gaussian}, \ref{ma:general-measure-completion-convergence}}\end{unitnotes}
+\begin{standing}X is open in C\textasciicircum{}n, n>=1, and f is holomorphic with no identically zero connected component. u=log|f| has value minus infinity at zeros and represents its locally integrable distribution. All distribution pairings are complex linear. partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark, and Delta=4sum\_j L\_ej. A pure zero branch means f=g h\textasciicircum{}m locally, where g and h are holomorphic, g never vanishes, dh never vanishes and m is a positive integer. Z is the set of such zero points. The Euclidean Gram surface measure on Z has real dimension2n-2 and is extended by zero off Z. Its ambient local finiteness is not assumed before the main theorem. Multiplicity and reduced-equation invariance are supplied by the separately recovered invariance lemma. d lambda and dA denote Lebesgue measures in complex coordinate bases and in the complex plane. Disk and ball symbols mean open sets. Orthonormal complex changes of coordinates are unitary, and preserve real Lebesgue measure. In dimension zero the measure is counting measure and the empty determinant is1. Here n=2 and f=z1³(z1+z2²)². The positive s satisfies s+s²=R² and the same two-complex-dimensional Theta convention applies.\end{standing}
+\begin{example}[tangent components add their distinct multiplicity curvature masses]\label{ma:tangent-components-add-their-distinct-multiplicity-curvature-masses}
+Consider
+
+\begin{equation*}
+f=z_1^3(z_1+z_2^2)^2 .
+\tag{7.5}
+\end{equation*}
+\end{example}
+\begin{proof}
+Except at their intersection, the plane \(z_1=0\) and graph \((-t^2,t)\) have multiplicities three and two. The graph's area factor is \(1+4|t|^2\). If \(s+s^2=R^2\), its ball section is \(|t|<\sqrt s\), of area \(\pi(s+2s^2)\); the plane section has area \(\pi R^2\). The intersection is not a pure branch: if it had a reduced defining function \(h\) with \(dh(0)\ne0\), the identity \(h(0,t)=0\) on the plane would give \(h_{z_2}(0)=0\), hence \(h_{z_1}(0)\ne0\). Lemma 2.1 would give a unique \(z_1\) for each small \(z_2\), contrary to the two zeros \(0\) and \(-z_2^2\) when \(z_2\ne0\). The theorem excludes intersection mass and gives
+
+\begin{equation*}
+\mu(B_R)=2\pi^2[3R^2+2s+4s^2],\qquad
+\Theta(R)=5+\frac{2s}{1+s}.
+\tag{7.6}
+\end{equation*}
+
+For the first directional check the roots of orders three and two occur over base disks of radii \(R\) and \(\sqrt s\), respectively. Hence
+
+\begin{equation*}
+(L_{e_1}u)(B_R)=\tfrac{\pi^2}{2}(3R^2+2s).
+\tag{7.7}
+\end{equation*}
+
+For the second use the identity of locally integrable functions
+
+\begin{equation*}
+u=3\log|z_1|+2\log|z_1+z_2^2|.
+\tag{7.8}
+\end{equation*}
+
+The identity holds off the null zero sets, which suffices for distributions. The first summand has zero \(z_2\) derivatives: integrate the corresponding test derivative in \(z_2\) first, using compact support and the scalar FTC, then use Fubini. The other summand has two roots, each weighted by two, over \(|z_1|<s\) in the ball. Thus \((L_{e_2}u)(B_R)=2\pi^2s^2\); four times the sum again equals (7.6). This computation treats the identically zero product fibre through an ambient \(L^1\) factorization. The density increases from five to seven, agreeing with the least and greatest polynomial degrees in U024.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/zero-hypersurfaces-as-curvature-measures.md:414-419}
+\unituses{\ref{ma:the-complete-levi-matrix-is-multiplicity-weighted-zero-surface-area}, \ref{ma:a-simple-holomorphic-equation-has-a-unique-local-graph}, \ref{ma:a-complex-scalar-graph-has-area-factor-one-plus-squared-gradient}, \ref{ma:holomorphic-fibre-counts-give-continuous-directional-source-measures}, \ref{ma:pure-holomorphic-zero-branches-and-reduced-differential-conventions}, \ref{ma:a-nonzero-holomorphic-function-has-a-lebesgue-null-zero-set}, \ref{ma:holomorphic-logarithms-are-plurisubharmonic-with-planar-zero-masses}, \ref{ma:holomorphic-zero-order-and-polynomial-degree-are-density-limits}, \ref{ma:locally-integrable-functions-are-determined-almost-everywhere-by-tests}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:polar-integration-from-graph-surface-measure-and-flux}, \ref{ma:sphere-area-and-circle-second-moment-from-independent-gaussian}}\end{unitnotes}
+\begin{standing}X is open in C\textasciicircum{}n, n>=1, and f is holomorphic with no identically zero connected component. u=log|f| has value minus infinity at zeros and represents its locally integrable distribution. All distribution pairings are complex linear. partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark, and Delta=4sum\_j L\_ej. A pure zero branch means f=g h\textasciicircum{}m locally, where g and h are holomorphic, g never vanishes, dh never vanishes and m is a positive integer. Z is the set of such zero points. The Euclidean Gram surface measure on Z has real dimension2n-2 and is extended by zero off Z. Its ambient local finiteness is not assumed before the main theorem. Multiplicity and reduced-equation invariance are supplied by the separately recovered invariance lemma. d lambda and dA denote Lebesgue measures in complex coordinate bases and in the complex plane. Disk and ball symbols mean open sets. Orthonormal complex changes of coordinates are unitary, and preserve real Lebesgue measure. In dimension zero the measure is counting measure and the empty determinant is1. Here n=2 and f=z1³-z2\textasciicircum{}4. R,T are positive and T\textasciicircum{}6+T\textasciicircum{}8=R². The graph parameter excludes0 until the full measure theorem removes its residual mass.\end{standing}
+\begin{exercise}[the three four cusp has density increasing from three to four]\label{ma:the-three-four-cusp-has-density-increasing-from-three-to-four}
+Compute the ball mass and normalized density for \(z_1^3-z_2^4\), including a parametrization, the limits at zero and infinity, and the status of the origin.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 4.} The parametrization \(\gamma(t)=(t^4,t^3)\), \(t\ne0\), has inverse \(t=z_1/z_2\) on every nonzero zero. Direct use of \(z_1^3=z_2^4\) checks both inverse identities. Its derivative is nonzero, and the gradient \((3z_1^2,-4z_2^3)\) gives multiplicity one away from the origin. The area factor is \(16|t|^6+9|t|^4\). Let \(T^6+T^8=R^2\). Polar integration gives area \(\pi(4T^8+3T^6)\), so
+
+\begin{equation*}
+\mu(B_R)=2\pi^2(4T^8+3T^6),\qquad
+\Theta(R)=3+\frac{T^2}{1+T^2}.
+\tag{9.3}
+\end{equation*}
+
+The origin has zero gradient whereas nearby zeros are simple, excluding both possible types of pure factorization just as in Example 7.1. The full theorem therefore assigns no atom there. As \(R\) runs from zero to infinity, so does \(T\); the densities tend to three and four.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/zero-hypersurfaces-as-curvature-measures.md:458-458}
+\unituses{\ref{ma:the-complete-levi-matrix-is-multiplicity-weighted-zero-surface-area}, \ref{ma:the-cubic-cusp-has-explicit-ball-and-directional-curvature-masses}, \ref{ma:compatible-gram-densities-define-a-borel-measure-on-pure-branches}, \ref{ma:finite-determinant-and-elimination}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:real-exponential-logarithm-powers}, \ref{ma:polar-integration-from-graph-surface-measure-and-flux}, \ref{ma:sphere-area-and-circle-second-moment-from-independent-gaussian}}\end{unitnotes}
+\begin{standing}X is open in C\textasciicircum{}n, n>=1, and f is holomorphic with no identically zero connected component. u=log|f| has value minus infinity at zeros and represents its locally integrable distribution. All distribution pairings are complex linear. partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark, and Delta=4sum\_j L\_ej. A pure zero branch means f=g h\textasciicircum{}m locally, where g and h are holomorphic, g never vanishes, dh never vanishes and m is a positive integer. Z is the set of such zero points. The Euclidean Gram surface measure on Z has real dimension2n-2 and is extended by zero off Z. Its ambient local finiteness is not assumed before the main theorem. Multiplicity and reduced-equation invariance are supplied by the separately recovered invariance lemma. d lambda and dA denote Lebesgue measures in complex coordinate bases and in the complex plane. Disk and ball symbols mean open sets. Orthonormal complex changes of coordinates are unitary, and preserve real Lebesgue measure. In dimension zero the measure is counting measure and the empty determinant is1. Here n=2 and f=z1²(z1+3z2²)\textasciicircum{}4. R,s>0 and s+9s²=R².\end{standing}
+\begin{exercise}[weighted tangent parabolas have matching surface and fibre masses]\label{ma:weighted-tangent-parabolas-have-matching-surface-and-fibre-masses}
+Carry out both the surface calculation and the two independent coordinate fibre calculations for
+
+\begin{equation*}
+f=z_1^2(z_1+3z_2^2)^4 .
+\tag{8.2}
+\end{equation*}
+
+Determine the two endpoint densities.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 5.} The plane has multiplicity two. The other branch, \((-3t^2,t)\), has multiplicity four and area factor \(1+36|t|^2\). Define \(s>0\) by \(s+9s^2=R^2\); its graph section has area \(\pi(s+18s^2)\). The two distinct tangent graphs exclude a pure branch at the origin by the same unique-graph argument as in Example 7.2. Hence
+
+\begin{equation*}
+\begin{aligned}
+\mu(B_R)&=2\pi^2[2R^2+4s+72s^2],\\
+\Theta(R)&=6+\frac{36s}{1+9s}.
+\end{aligned}
+\tag{9.4}
+\end{equation*}
+
+In \(z_1\) fibres, the plane root of order two uses base disk radius \(R\), and the graph root of order four uses radius \(\sqrt s\). For \(z_2\) fibres use the ambient identity \(u=2\log|z_1|+4\log|z_1+3z_2^2|\); the first term has zero \(z_2\) derivatives by Fubini and FTC. The latter polynomial has two roots, each of weight four, in the ball over \(|z_1|<3s\). Formula (4.1) therefore gives
+
+\begin{equation*}
+(L_{e_1}u)(B_R)=\tfrac{\pi^2}{2}(2R^2+4s),\qquad
+(L_{e_2}u)(B_R)=36\pi^2s^2 .
+\tag{9.5}
+\end{equation*}
+
+Four times their sum is (9.4). The density tends to six at zero and ten at infinity and is strictly increasing, since \(s\) is strictly increasing and so is \(36s/(1+9s)\). No distribution is assigned to an identically zero product fibre.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/zero-hypersurfaces-as-curvature-measures.md:460-467}
+\unituses{\ref{ma:a-complex-scalar-graph-has-area-factor-one-plus-squared-gradient}, \ref{ma:holomorphic-fibre-counts-give-continuous-directional-source-measures}, \ref{ma:the-complete-levi-matrix-is-multiplicity-weighted-zero-surface-area}, \ref{ma:tangent-components-add-their-distinct-multiplicity-curvature-masses}, \ref{ma:a-nonzero-holomorphic-function-has-a-lebesgue-null-zero-set}, \ref{ma:holomorphic-logarithms-are-plurisubharmonic-with-planar-zero-masses}, \ref{ma:locally-integrable-functions-are-determined-almost-everywhere-by-tests}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:real-exponential-logarithm-powers}, \ref{ma:polar-integration-from-graph-surface-measure-and-flux}, \ref{ma:sphere-area-and-circle-second-moment-from-independent-gaussian}}\end{unitnotes}
+
+\section{Zero branch definitions}
+\begin{standing}X is open in C\textasciicircum{}n, n>=1, and f is holomorphic with no identically zero connected component. u=log|f| has value minus infinity at zeros and represents its locally integrable distribution. All distribution pairings are complex linear. partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark, and Delta=4sum\_j L\_ej. A pure zero branch means f=g h\textasciicircum{}m locally, where g and h are holomorphic, g never vanishes, dh never vanishes and m is a positive integer. Z is the set of such zero points. The Euclidean Gram surface measure on Z has real dimension2n-2 and is extended by zero off Z. Its ambient local finiteness is not assumed before the main theorem. Multiplicity and reduced-equation invariance are supplied by the separately recovered invariance lemma. d lambda and dA denote Lebesgue measures in complex coordinate bases and in the complex plane. Disk and ball symbols mean open sets. Orthonormal complex changes of coordinates are unitary, and preserve real Lebesgue measure. In dimension zero the measure is counting measure and the empty determinant is1. \end{standing}
+\begin{definition}[pure holomorphic zero branches and reduced differential conventions]\label{ma:pure-holomorphic-zero-branches-and-reduced-differential-conventions}
+Let \(Z\) be the set of zeros admitting an ambient neighborhood on which
+
+\begin{equation*}
+f=g h^m,\qquad g\ne0,\qquad dh\ne0,\qquad
+h(p)=0,\qquad m\in\{1,2,\ldots\}.
+\tag{1.2}
+\end{equation*}
+
+The factors \(g,h\) are holomorphic. We call this a \emph{pure branch}. The implicit graph proof below shows that its reduced zero set is smooth. A crossing or a singular reduced branch need not be in \(Z\). We will define Euclidean surface measure \(dS\) on this set and extend it by zero to \(X\); its local finiteness in \(X\) will be a conclusion, not an assumption. Write
+
+\begin{equation*}
+|dh|^2=\sum_j|h_{z_j}|^2,\qquad
+dh(w)=\sum_jh_{z_j}w_j .
+\tag{1.3}
+\end{equation*}
+\end{definition}
+\begin{unitnotes}\unitsource{AN-01/src/zero-hypersurfaces-as-curvature-measures.md:28-41}\end{unitnotes}
+
+\section{Zero branch invariance}
+\begin{standing}X is open in C\textasciicircum{}n, n>=1, and f is holomorphic with no identically zero connected component. u=log|f| has value minus infinity at zeros and represents its locally integrable distribution. All distribution pairings are complex linear. partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark, and Delta=4sum\_j L\_ej. A pure zero branch means f=g h\textasciicircum{}m locally, where g and h are holomorphic, g never vanishes, dh never vanishes and m is a positive integer. Z is the set of such zero points. The Euclidean Gram surface measure on Z has real dimension2n-2 and is extended by zero off Z. Its ambient local finiteness is not assumed before the main theorem. Multiplicity and reduced-equation invariance are supplied by the separately recovered invariance lemma. d lambda and dA denote Lebesgue measures in complex coordinate bases and in the complex plane. Disk and ball symbols mean open sets. Orthonormal complex changes of coordinates are unitary, and preserve real Lebesgue measure. In dimension zero the measure is counting measure and the empty determinant is1. \end{standing}
+\begin{lemma}[pure branch multiplicity and normal ratios are intrinsic]\label{ma:pure-branch-multiplicity-and-normal-ratios-are-intrinsic}
+The formula does not depend on the chosen reduced equation. If \(\widetilde h\) is another defining function with nonzero differential for this same graph, differentiation of \(\widetilde h(a(z),z)=0\) gives
+\(\widetilde h_{z_\ell}=-\widetilde h_t a_{z_\ell}\).
+Consequently \(\widetilde h_t\ne0\) on the graph. Lemma 2.2 with \(m=1\) gives \(\widetilde h=b(t-a)\), with \(b\ne0\) nearby. On the graph \(d\widetilde h=b\,d(t-a)\), so every ratio \(|dh(w)|^2/|dh|^2\) is unchanged. Applying the same argument to \(h\) in (1.2), the order of \(t\mapsto f(t,z)\) at \(a(z)\) is exactly \(m\). The first nonzero coefficient of its convergent one-variable Taylor series uniquely determines that order. Thus \(m\) is unambiguous and locally constant on \(Z\), in particular Borel.
+\end{lemma}
+\begin{proof}
+The formula does not depend on the chosen reduced equation. If \(\widetilde h\) is another defining function with nonzero differential for this same graph, differentiation of \(\widetilde h(a(z),z)=0\) gives
+\(\widetilde h_{z_\ell}=-\widetilde h_t a_{z_\ell}\).
+Consequently \(\widetilde h_t\ne0\) on the graph. Lemma 2.2 with \(m=1\) gives \(\widetilde h=b(t-a)\), with \(b\ne0\) nearby. On the graph \(d\widetilde h=b\,d(t-a)\), so every ratio \(|dh(w)|^2/|dh|^2\) is unchanged. Applying the same argument to \(h\) in (1.2), the order of \(t\mapsto f(t,z)\) at \(a(z)\) is exactly \(m\). The first nonzero coefficient of its convergent one-variable Taylor series uniquely determines that order. Thus \(m\) is unambiguous and locally constant on \(Z\), in particular Borel.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/zero-hypersurfaces-as-curvature-measures.md:205-207}
+\unituses{\ref{ma:pure-holomorphic-zero-branches-and-reduced-differential-conventions}, \ref{ma:a-simple-holomorphic-equation-has-a-unique-local-graph}, \ref{ma:holomorphic-vanishing-jets-divide-by-a-graph-power}, \ref{ma:polydisk-cauchy-power-series}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
+\section{Zero curvature}
+\begin{standing}X is open in C\textasciicircum{}n, n>=1, and f is holomorphic with no identically zero connected component. u=log|f| has value minus infinity at zeros and represents its locally integrable distribution. All distribution pairings are complex linear. partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark, and Delta=4sum\_j L\_ej. A pure zero branch means f=g h\textasciicircum{}m locally, where g and h are holomorphic, g never vanishes, dh never vanishes and m is a positive integer. Z is the set of such zero points. The Euclidean Gram surface measure on Z has real dimension2n-2 and is extended by zero off Z. Its ambient local finiteness is not assumed before the main theorem. Multiplicity and reduced-equation invariance are supplied by the separately recovered invariance lemma. d lambda and dA denote Lebesgue measures in complex coordinate bases and in the complex plane. Disk and ball symbols mean open sets. Orthonormal complex changes of coordinates are unitary, and preserve real Lebesgue measure. In dimension zero the measure is counting measure and the empty determinant is1. \end{standing}
+\begin{lemma}[logarithmic levi measures are supported on the zero set]\label{ma:logarithmic-levi-measures-are-supported-on-the-zero-set}
+Throughout, \(X\subset\mathbb C^n\) is open and \(f\) is holomorphic, with no identically zero connected component. Set \(u=\log|f|\), allowing the value \(-\infty\) at a zero. U024 proves both local integrability and plurisubharmonicity. Our conventions are
+
+\begin{equation*}
+\begin{aligned}
+\partial_{z_j}&=\tfrac12(\partial_{x_j}-i\partial_{y_j}),&
+\partial_{\bar z_j}&=\tfrac12(\partial_{x_j}+i\partial_{y_j}),\\
+L_wu&=\sum_{j,k}w_j\overline{w_k}\,
+             \partial_{z_j}\partial_{\bar z_k}u,&
+\Delta u&=4\sum_jL_{e_j}u .
+\end{aligned}
+\tag{1.1}
+\end{equation*}
+
+Each \(L_wu\) is a positive Radon measure by U024, Theorem 1.1. Distributional tests are paired linearly, without conjugation.
+
+Let \(Z\) be the set of zeros admitting an ambient neighborhood on which
+
+\begin{equation*}
+f=g h^m,\qquad g\ne0,\qquad dh\ne0,\qquad
+h(p)=0,\qquad m\in\{1,2,\ldots\}.
+\tag{1.2}
+\end{equation*}
+
+The factors \(g,h\) are holomorphic. We call this a \emph{pure branch}. The implicit graph proof below shows that its reduced zero set is smooth. A crossing or a singular reduced branch need not be in \(Z\). We will define Euclidean surface measure \(dS\) on this set and extend it by zero to \(X\); its local finiteness in \(X\) will be a conclusion, not an assumption. Write
+
+\begin{equation*}
+|dh|^2=\sum_j|h_{z_j}|^2,\qquad
+dh(w)=\sum_jh_{z_j}w_j .
+\tag{1.3}
+\end{equation*}
+
+Away from the zeros, shrink a neighborhood until \(f=c(1+v)\), where \(c\ne0\) and \(|v|<q<1\). The convergent series for \(\log(1+v)\) is holomorphic and has real part \(\log|1+v|\); its termwise derivatives converge on smaller neighborhoods. Thus \(\log|f|\) is locally the real part of a holomorphic function plus a constant. All its Levi derivatives vanish there. These series identities were proved in U020, Corollary 1.2, from U015's Cauchy estimates.
+\end{lemma}
+\begin{proof}
+Away from the zeros, shrink a neighborhood until \(f=c(1+v)\), where \(c\ne0\) and \(|v|<q<1\). The convergent series for \(\log(1+v)\) is holomorphic and has real part \(\log|1+v|\); its termwise derivatives converge on smaller neighborhoods. Thus \(\log|f|\) is locally the real part of a holomorphic function plus a constant. All its Levi derivatives vanish there. These series identities were proved in U020, Corollary 1.2, from U015's Cauchy estimates.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/zero-hypersurfaces-as-curvature-measures.md:13-44}
+\unituses{\ref{ma:holomorphic-logarithms-are-plurisubharmonic-with-planar-zero-masses}, \ref{ma:positive-distributional-levi-forms-determine-a-psh-representative}, \ref{ma:local-holomorphic-logarithm}, \ref{ma:polydisk-cauchy-power-series}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:distributional-derivative-continuity}, \ref{ma:localization-gluing-and-support-relative-pairings}}\end{unitnotes}
+\begin{standing}X is open in C\textasciicircum{}n, n>=1, and f is holomorphic with no identically zero connected component. u=log|f| has value minus infinity at zeros and represents its locally integrable distribution. All distribution pairings are complex linear. partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark, and Delta=4sum\_j L\_ej. A pure zero branch means f=g h\textasciicircum{}m locally, where g and h are holomorphic, g never vanishes, dh never vanishes and m is a positive integer. Z is the set of such zero points. The Euclidean Gram surface measure on Z has real dimension2n-2 and is extended by zero off Z. Its ambient local finiteness is not assumed before the main theorem. Multiplicity and reduced-equation invariance are supplied by the separately recovered invariance lemma. d lambda and dA denote Lebesgue measures in complex coordinate bases and in the complex plane. Disk and ball symbols mean open sets. Orthonormal complex changes of coordinates are unitary, and preserve real Lebesgue measure. In dimension zero the measure is counting measure and the empty determinant is1. The formula first holds in one cylinder meeting the finite-order-fibre hypotheses. It kills all non-pure zeros and pure tangencies to that chosen direction. The density formula on the transverse part is interpreted using the Borel measure constructed before ambient local finiteness.\end{standing}
+\begin{proposition}[the directional zero formula has no exceptional or tangent mass]\label{ma:the-directional-zero-formula-has-no-exceptional-or-tangent-mass}
+In a cylinder as above, \(L_{e_t}u\) gives no mass to \(X\setminus Z\), or to the part of \(Z\) tangent to \(e_t\). On the transverse part,
+
+\begin{equation*}
+L_{e_t}u=\frac{\pi}{2}\,
+       m\,\frac{|dh(e_t)|^2}{|dh|^2}\,dS.
+\tag{5.1}
+\end{equation*}
+\end{proposition}
+\begin{proof}
+Every zero has fibre order between \(1\) and \(k\). Partition the zeros into the Borel sets
+
+\begin{equation*}
+E_m=\{f=f_t=\cdots=f_t^{(m-1)}=0,\quad f_t^{(m)}\ne0\},
+\qquad 1\le m\le k .
+\tag{5.2}
+\end{equation*}
+
+At a point of \(E_m\), the function \(f_t^{(m-1)}\) has nonzero \(t\) derivative. Lemma 2.1 writes its nearby zero set as \(t=a(z)\) on a connected base neighborhood. Every nearby point of \(E_m\) lies on that graph. Consider the holomorphic functions
+
+\begin{equation*}
+b_\ell(z)=f_t^{(\ell)}(a(z),z),\qquad 0\le\ell<m .
+\tag{5.3}
+\end{equation*}
+
+If all \(b_\ell\) vanish identically on the base, Lemma 2.2 gives \(f=(t-a(z))^mG\). At the chosen point \(G\ne0\); shrink again until it is nonzero throughout the neighborhood. The whole zero set there is then a pure branch transverse to \(e_t\). Restricting (4.1) to this neighborhood gives \((\pi/2)m\,d\lambda(z)\) on the graph. Formula (3.4) turns this into (5.1).
+
+Otherwise some \(b_\ell\) is not identically zero. Its zero set in the base is a Borel null set by U024, Lemma 3.1. All the nearby points of \(E_m\) project into it, so Corollary 4.2 assigns them zero directional mass.
+
+These neighborhoods cover \(E_m\). Second countability selects a countable subcover, so the union of the latter, null pieces is still null. Doing this for all finitely many \(m\) proves that every zero outside a pure transverse neighborhood has zero directional mass. This includes both non-pure zeros and tangencies on pure branches: such a tangency cannot lie in a pure transverse neighborhood, since the reduced defining differentials are proportional on overlaps. The measure vanishes off all zeros by Section 1. At any pure transverse point, (1.2) and Lemma 2.1 provide a graph chart, and the same calculation from (4.1) gives (5.1) there. Choose a countable cover of this whole transverse part. Formula (5.1) is compatible by Section 3 and determines the measure on its disjoint Borel partition. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/zero-hypersurfaces-as-curvature-measures.md:285-291}
+\unituses{\ref{ma:logarithmic-levi-measures-are-supported-on-the-zero-set}, \ref{ma:a-simple-holomorphic-equation-has-a-unique-local-graph}, \ref{ma:holomorphic-vanishing-jets-divide-by-a-graph-power}, \ref{ma:a-complex-scalar-graph-has-area-factor-one-plus-squared-gradient}, \ref{ma:holomorphic-fibre-counts-give-continuous-directional-source-measures}, \ref{ma:a-null-base-projection-carries-no-directional-zero-mass}, \ref{ma:pure-holomorphic-zero-branches-and-reduced-differential-conventions}, \ref{ma:compatible-gram-densities-define-a-borel-measure-on-pure-branches}, \ref{ma:pure-branch-multiplicity-and-normal-ratios-are-intrinsic}, \ref{ma:a-nonzero-holomorphic-function-has-a-lebesgue-null-zero-set}, \ref{ma:countable-euclidean-bases-local-finiteness}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:polydisk-cauchy-power-series}, \ref{ma:general-measure-completion-convergence}}\end{unitnotes}
+\begin{standing}X is open in C\textasciicircum{}n, n>=1, and f is holomorphic with no identically zero connected component. u=log|f| has value minus infinity at zeros and represents its locally integrable distribution. All distribution pairings are complex linear. partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark, and Delta=4sum\_j L\_ej. A pure zero branch means f=g h\textasciicircum{}m locally, where g and h are holomorphic, g never vanishes, dh never vanishes and m is a positive integer. Z is the set of such zero points. The Euclidean Gram surface measure on Z has real dimension2n-2 and is extended by zero off Z. Its ambient local finiteness is not assumed before the main theorem. Multiplicity and reduced-equation invariance are supplied by the separately recovered invariance lemma. d lambda and dA denote Lebesgue measures in complex coordinate bases and in the complex plane. Disk and ball symbols mean open sets. Orthonormal complex changes of coordinates are unitary, and preserve real Lebesgue measure. In dimension zero the measure is counting measure and the empty determinant is1. \end{standing}
+\begin{theorem}[the complete levi matrix is multiplicity weighted zero surface area]\label{ma:the-complete-levi-matrix-is-multiplicity-weighted-zero-surface-area}
+The measures \(dS\) and \(m\,dS\), extended by zero off \(Z\), are locally finite in \(X\). In particular all the following coefficients are Radon measures, and
+
+\begin{equation*}
+\partial_{z_j}\partial_{\bar z_k}\log|f|
+ =\frac{\pi}{2}\,m\,
+       \frac{h_{z_j}\overline{h_{z_k}}}{|dh|^2}\,dS .
+\tag{6.1}
+\end{equation*}
+
+Consequently, for every constant \(w\in\mathbb C^n\),
+
+\begin{equation*}
+L_w\log|f|=\frac{\pi}{2}\,m\,
+                 \frac{|dh(w)|^2}{|dh|^2}\,dS,\qquad
+\Delta\log|f|=2\pi\,m\,dS .
+\tag{6.2}
+\end{equation*}
+
+Both identities include the assertion that there is no residual measure on excluded zeros.
+\end{theorem}
+\begin{proof}
+In one complex dimension this is precisely U020's planar source, including local finiteness of the isolated zeros. Suppose \(n\ge2\). At an arbitrary zero translated to \(0\), the full polydisk power series has a first nonzero homogeneous term \(f_k\). Otherwise every coefficient vanishes, so \(f\) is zero near \(0\), and the proved identity principle would make it zero on its component. A unit vector \(w\) with \(f_k(w)\ne0\) gives \(f(tw)=t^kf_k(w)+O(t^{k+1})\), the finite-order fibre needed above.
+
+There are \(n^2\) such unit vectors whose Hermitian rank-one forms determine every Hermitian matrix. Start with the list
+
+\begin{equation*}
+e_j\ (1\le j\le n),\qquad
+(e_j+e_\ell)/\sqrt2,\quad
+(e_j+i e_\ell)/\sqrt2\quad(j<\ell).
+\tag{6.3}
+\end{equation*}
+
+For a Hermitian matrix \(H\), the corresponding quadratic evaluations, with convention \(\sum w_j\overline{w_k}H_{jk}\), give respectively \(H_{jj}\), \((H_{jj}+H_{\ell\ell})/2+\operatorname{Re}H_{j\ell}\), and \((H_{jj}+H_{\ell\ell})/2+\operatorname{Im}H_{j\ell}\). Thus they are linearly independent as real functionals on the \(n^2\)-dimensional space of Hermitian matrices. Their determinant in these explicit real coordinates is nonzero, and stays nonzero under small perturbations.
+
+The set \(f_k(w)\ne0\) is dense on the unit sphere. Indeed, if the homogeneous polynomial vanished on a nonempty relatively open sphere patch, positive radial dilation would make it vanish on an open annular subset of \(\mathbb C^n\). The identity principle would make it the zero polynomial, a contradiction. Its nonzero set is also open, by continuity. Perturb each member of (6.3) within the nonzero-determinant neighborhood to obtain the required \(w_1,\ldots,w_{n^2}\).
+
+Each \(w_i\) can be completed to a unitary basis without a spectral theorem. Extend it to a basis by the proved exchange construction, subtract from each successive vector its projections on the earlier normalized vectors, and divide by the positive norm of the residual. Independence makes each residual nonzero; direct inner-product calculation verifies orthonormality. A unitary matrix, as a real matrix, preserves the Euclidean dot product, so its determinant has absolute value one. Linear substitution and the chain rule therefore identify the directional measure in those coordinates with \(L_{w_i}u\); formula (3.1) is invariant under this orthogonal change as well.
+
+Apply Proposition 5.1 in the resulting finitely many cylinders. Their intersection contains a neighborhood \(Y\) of \(0\) on which all the directional formulas hold. We first extract local finiteness, before forming matrix-valued surface measures. The vectors \(w_i\) span \(\mathbb C^n\): if a nonzero covector annihilated them, its Hermitian rank-one form would have all the determining evaluations zero. Hence the continuous function \(\sum_i|\nu(w_i)|^2\) has a strictly positive minimum on the compact unit sphere of complex covectors. Denote it by \(c>0\). On \(Z\),
+
+\begin{equation*}
+\sum_i\frac{|dh(w_i)|^2}{|dh|^2}\ge c .
+\tag{6.4}
+\end{equation*}
+
+For each compact \(K\subset Y\), the already defined nonnegative surface integral and Proposition 5.1 give
+
+\begin{equation*}
+c\int_{K\cap Z}m\,dS
+ \le\frac2\pi\sum_i (L_{w_i}u)(K)<\infty .
+\tag{6.5}
+\end{equation*}
+
+Since \(m\ge1\), this also bounds \(dS\). Local finiteness makes these Borel measures Radon by the measure regularity fact proved in Section 3.
+
+Now define the right side of (6.1) as a matrix \(M\) of locally finite complex measures. Its coefficient magnitudes are at most \((\pi/2)m\,dS\); it is Hermitian because \(m,dS\) are real. The actual distribution matrix \(H_{jk}=\partial_{z_j}\partial_{\bar z_k}u\) is also Hermitian: conjugate the derivatives of the real distribution \(u\) and commute their constant real partial derivatives. The quadratic evaluations of \(H-M\) on all \(w_i\) vanish by Proposition 5.1. The invertible real coefficient matrix just constructed implies each real diagonal part and each real and imaginary off-diagonal part is the zero distribution. Thus \(H=M\) on \(Y\).
+
+The same argument applies near every zero. Off the zeros the derivatives vanish. Compatible local measures and the proved locality of distributions (U021, B0) give (6.1) on \(X\). Multiplying by \(w_j\overline{w_k}\) and summing gives the first formula (6.2); taking four times the trace, using \(\sum|h_{z_j}|^2=|dh|^2\), gives the second. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/zero-hypersurfaces-as-curvature-measures.md:316-334}
+\unitcredit{Henri Poincaré, \emph{Sur les propriétés du potentiel et sur les fonctions Abéliennes} (1899); Pierre Lelong, \emph{Les fonctions plurisousharmoniques} (1945); Pierre Lelong, \emph{Intégration sur un ensemble analytique complexe} (1957)}
+\unituses{\ref{ma:logarithmic-levi-measures-are-supported-on-the-zero-set}, \ref{ma:the-directional-zero-formula-has-no-exceptional-or-tangent-mass}, \ref{ma:every-locally-finite-euclidean-borel-measure-is-radon-an01}, \ref{ma:pure-holomorphic-zero-branches-and-reduced-differential-conventions}, \ref{ma:compatible-gram-densities-define-a-borel-measure-on-pure-branches}, \ref{ma:pure-branch-multiplicity-and-normal-ratios-are-intrinsic}, \ref{ma:finitely-many-unit-vector-evaluations-determine-a-hermitian-matrix}, \ref{ma:finite-order-holomorphic-fibres-admit-determining-unitary-directions}, \ref{ma:determining-directions-uniformly-control-every-complex-covector}, \ref{ma:meromorphic-divisor-planar-laplacian}, \ref{ma:positive-distributional-levi-forms-determine-a-psh-representative}, \ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-rank-nullity-and-quotients}, \ref{ma:distributional-derivative-continuity}, \ref{ma:finite-smooth-partition-on-a-compact-set}, \ref{ma:general-measure-completion-convergence}, \ref{ma:localization-gluing-and-support-relative-pairings}}\end{unitnotes}
+
+\section{Zero curvature examples}
+\begin{standing}X is open in C\textasciicircum{}n, n>=1, and f is holomorphic with no identically zero connected component. u=log|f| has value minus infinity at zeros and represents its locally integrable distribution. All distribution pairings are complex linear. partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark, and Delta=4sum\_j L\_ej. A pure zero branch means f=g h\textasciicircum{}m locally, where g and h are holomorphic, g never vanishes, dh never vanishes and m is a positive integer. Z is the set of such zero points. The Euclidean Gram surface measure on Z has real dimension2n-2 and is extended by zero off Z. Its ambient local finiteness is not assumed before the main theorem. Multiplicity and reduced-equation invariance are supplied by the separately recovered invariance lemma. d lambda and dA denote Lebesgue measures in complex coordinate bases and in the complex plane. Disk and ball symbols mean open sets. Orthonormal complex changes of coordinates are unitary, and preserve real Lebesgue measure. In dimension zero the measure is counting measure and the empty determinant is1. Here n=3, h=2z1+i z2-1 and f=exp(z3)h\textasciicircum{}4. The two vectors are exactly(1,-i,0)/sqrt2 and(1,2i,0)/sqrt5.\end{standing}
+\begin{exercise}[an affine hyperplane power has explicit normal and tangent levi masses]\label{ma:an-affine-hyperplane-power-has-explicit-normal-and-tangent-levi-masses}
+Let \(h=2z_1+iz_2-1\) and \(f=e^{z_3}h^4\) on \(\mathbb C^3\). Find its Laplacian, the area factor over \((z_2,z_3)\), and the directional measures for the unit vectors
+
+\begin{equation*}
+w=(1,-i,0)/\sqrt2,\qquad v=(1,2i,0)/\sqrt5 .
+\tag{8.1}
+\end{equation*}
+\end{exercise}
+\begin{proof}
+\textbf{Solution 1.} The logarithmic modulus of the exponential factor is \(\operatorname{Re}z_3\), with zero Levi matrix. For the other factor, \(m=4\), \(|dh|^2=5\), \(dh(w)=3/\sqrt2\), and \(dh(v)=0\). Thus
+
+\begin{equation*}
+\Delta\log|f|=8\pi\,dS,\qquad
+L_w\log|f|=\frac{9\pi}{5}\,dS,\qquad
+L_v\log|f|=0 .
+\tag{9.1}
+\end{equation*}
+
+The graph equation \(z_1=(1-iz_2)/2\) has derivative norm squared \(1/4\). Formula (3.2) gives \(dS=(5/4)d\lambda(z_2,z_3)\). The zero directional measure for \(v\) expresses its tangency; the constants for \(w\) use its stated unit normalization.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/zero-hypersurfaces-as-curvature-measures.md:447-452}
+\unituses{\ref{ma:logarithmic-levi-measures-are-supported-on-the-zero-set}, \ref{ma:a-complex-scalar-graph-has-area-factor-one-plus-squared-gradient}, \ref{ma:the-complete-levi-matrix-is-multiplicity-weighted-zero-surface-area}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}X is open in C\textasciicircum{}n, n>=1, and f is holomorphic with no identically zero connected component. u=log|f| has value minus infinity at zeros and represents its locally integrable distribution. All distribution pairings are complex linear. partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark, and Delta=4sum\_j L\_ej. A pure zero branch means f=g h\textasciicircum{}m locally, where g and h are holomorphic, g never vanishes, dh never vanishes and m is a positive integer. Z is the set of such zero points. The Euclidean Gram surface measure on Z has real dimension2n-2 and is extended by zero off Z. Its ambient local finiteness is not assumed before the main theorem. Multiplicity and reduced-equation invariance are supplied by the separately recovered invariance lemma. d lambda and dA denote Lebesgue measures in complex coordinate bases and in the complex plane. Disk and ball symbols mean open sets. Orthonormal complex changes of coordinates are unitary, and preserve real Lebesgue measure. In dimension zero the measure is counting measure and the empty determinant is1. The given pure exponent is3 and the replacement is htilde=exp(z1)h; the original g never vanishes.\end{standing}
+\begin{exercise}[multiplying a reduced equation by a holomorphic unit preserves curvature]\label{ma:multiplying-a-reduced-equation-by-a-holomorphic-unit-preserves-curvature}
+In a pure factorization \(f=g h^3\), replace \(h\) by \(\widetilde h=e^{z_1}h\). Determine the new unit and verify both formulas (6.2) using the new equation.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 2.} The new nonvanishing factor is \(g e^{-3z_1}\), since \(f=(g e^{-3z_1})\widetilde h^3\). On the zero set the product rule gives \(d\widetilde h=e^{z_1}dh\). The squared numerator and denominator in every directional ratio both acquire the factor \(|e^{z_1}|^2\). The surface and multiplicity stay the same, so the two measures (6.2) agree. Equivalently, the added logarithmic modulus is the smooth pluriharmonic function \(\operatorname{Re}z_1\); its Levi matrix is zero.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/zero-hypersurfaces-as-curvature-measures.md:454-454}
+\unituses{\ref{ma:logarithmic-levi-measures-are-supported-on-the-zero-set}, \ref{ma:the-complete-levi-matrix-is-multiplicity-weighted-zero-surface-area}, \ref{ma:pure-branch-multiplicity-and-normal-ratios-are-intrinsic}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}

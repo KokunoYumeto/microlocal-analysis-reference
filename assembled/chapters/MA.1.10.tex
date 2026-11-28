@@ -1,0 +1,831 @@
+% MA MA.1.10: Distributions on manifolds: densities, bundles and forms. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Distributions on manifolds: densities, bundles and forms}
+\chaptermark{Distributions on manifolds}
+\label{ma:MA.1.10}
+\begin{chapterintro}
+Distributions on manifolds must be paired with densities or other suitable geometric test objects. The planned chapter organizes coordinate changes, bundles and differential forms so that the Euclidean constructions of Part 1 can be used intrinsically.
+\end{chapterintro}
+
+\section{Bundle examples}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. \end{standing}
+\begin{exercise}[A real line bundle whose complexification and square are trivial]\label{ma:a-real-line-bundle-whose-complexification-and-square-are-trivial-an01}
+Over the circle \(\mathbb R/(2\pi\mathbb Z)\), form the real line bundle given by \((t,a)\sim(t+2\pi,-a)\). Prove that its continuous sections correspond to continuous functions satisfying \(a(t+2\pi)=-a(t)\), and every such real section has a zero. Show that its tensor square and its complexification each have a nowhere-zero smooth section. Determine the dual transition.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 19.} For an open interval in \(\mathbb R\) of length less than \(2\pi\), its projection to the circle is injective, and every equivalence class above that arc has a unique representative with \(t\) in the interval. These representatives give a local trivialization. On each connected overlap of two such intervals, their lifts differ by \(2\pi k\) for a fixed integer \(k\), and the fiber transition is \((-1)^k\). The integer differences add on triple overlaps, so the signs satisfy (B1). Lemma 7.1 proves that these local products give a smooth real line bundle.
+
+A section assigns a coefficient at every lift \(t\); equality of its quotient values at \(t\) and \(t+2\pi\) is exactly \(a(t+2\pi)=-a(t)\). The local trivializations show that continuity or smoothness of the section is equivalent to that of \(a\). If \(a(0)=0\), it already has a zero. Otherwise \(a(0)\) and \(a(2\pi)\) have opposite signs, and the intermediate value theorem gives a zero in \((0,2\pi)\). This proves the assertion for every continuous real section.
+
+Tensoring the one-dimensional transitions squares their signs, giving transition \(1\). The constant coefficient \(1\) therefore defines a nowhere-zero section of the tensor square. After complexification,
+\begin{equation*}
+a(t)=e^{it/2}
+\tag{B23}
+\end{equation*}
+is smooth, never zero, and changes sign after \(2\pi\); hence it is a nowhere-zero complex section. Finally the inverse transpose of the scalar transition \((-1)^k\) is the same sign, so the real dual has the same transition system. This does not create a nowhere-zero real section: its coefficients satisfy the same antiperiodicity.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1485-1485}
+\unituses{\ref{ma:vector-bundles-from-transition-cocycles-and-their-distribution-sections-an01}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:real-exponential-logarithm-powers}, \ref{ma:trigonometry-arctangent-circle-length}}\end{unitnotes}
+
+\section{Bundles and distribution sections}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. Bundle fibers are F\textasciicircum{}r for F=R or C; the transition matrices are smooth and invertible. Rank zero and disconnected overlaps are allowed.\end{standing}
+\begin{lemma}[Vector bundles from transition cocycles and their distribution sections]\label{ma:vector-bundles-from-transition-cocycles-and-their-distribution-sections-an01}
+Let \(\{U_i\}\) cover \(X\), and suppose smooth matrices
+\begin{equation*}
+G_{ji}:U_i\cap U_j\longrightarrow\operatorname{GL}(r,\mathbb K),
+ \qquad G_{ii}=I,\qquad G_{kj}G_{ji}=G_{ki}
+\tag{B1}
+\end{equation*}
+are given. There is a smooth vector bundle with these transitions, uniquely up to the isomorphism respecting the given trivializations. Its \(C^k\) sections are exactly the compatible families \(s_j=G_{ji}s_i\). The same identity defines distribution sections and is independent of the atlas and local frames. The dual bundle has transition \(G_{ij}^{\,T}\).
+\end{lemma}
+\begin{proof}
+We use the explicit gluing argument BG3--BG8 of the programme's \emph{Detecting regularity without choosing coordinates}. Form the disjoint union of the \(U_i\times\mathbb K^r\), and identify
+\begin{equation*}
+(i,x,v_i)\sim(j,x,v_j)
+       \quad\Longleftrightarrow\quad v_j=G_{ji}(x)v_i .
+\tag{B2}
+\end{equation*}
+Equation (B1) proves reflexivity, symmetry and transitivity. Give the quotient \(E\) the quotient topology, write \(q\) for the quotient map, and put \(\pi[(i,x,v_i)]=x\). The projection is continuous because its composition with \(q\) is continuous on each disjoint-union component. The set \(\pi^{-1}(U_i)\) is open. On it define
+\begin{equation*}
+\Phi_i[(j,x,v_j)]=(x,G_{ij}(x)v_j),\qquad
+ \Phi_i^{-1}(x,v_i)=q(i,x,v_i).
+\tag{B3}
+\end{equation*}
+The cocycle makes the first formula well defined; the two maps are inverse. Restricting a quotient map to an open saturated inverse image remains a quotient map: the inverse image of a relatively open subset is open in that open inverse image and hence in the original disjoint union. On each component of this inverse image, \(\Phi_iq\) is the continuous map \((x,v_j)\mapsto(x,G_{ij}(x)v_j)\). Thus \(\Phi_i\) is continuous by the quotient criterion. Its inverse is the continuous inclusion followed by \(q\). Consequently (B3) is a homeomorphism, not merely a bijection.
+
+Different base points have disjoint inverse images of base neighborhoods. Two distinct points over the same base point lie in one open product chart (B3), where they have disjoint neighborhoods. This proves Hausdorffness. By the countable-base argument in Lemma 6.1, choose a countable subcover of the \(U_i\). Each corresponding open product chart is second countable, and the union of its countable bases is a countable base for \(E\).
+
+Combine (B3) with smooth base coordinates. Its overlap map is the base coordinate change together with multiplication by \(G_{ji}(x)\). The inverse uses the inverse base change and \(G_{ij}\). Product and chain rules prove both maps smooth. This gives the required atlas, smooth projection and smooth fiber operations. The total real dimension is \(\dim X+r\) over \(\mathbb R\), and \(\dim X+2r\) over \(\mathbb C\). Rank zero gives \(E=X\) with singleton fibers; an empty base gives the empty bundle.
+
+\textbf{Proof of sections and independence.} A section has coordinates \(s_i\) in (B3), and equality of its two representatives is precisely \(s_j=G_{ji}s_i\). Conversely compatible coordinates define one quotient point over each base point and a \(C^k\) section in every local chart. A bundle originally given by trivializations maps to this quotient by those coordinates; the inverse maps are its original trivializations. Thus the constructed bundle recovers it, and any isomorphism respecting those coordinates must be this one.
+
+For distribution sections, let each \(s_i\) be an \(r\)-tuple of scalar distributions on \(U_i\), as defined in Theorem 6.2, and impose \(s_j=G_{ji}s_i\) on overlaps. Smooth matrix multiplication is defined entry by entry. Its associativity, the cocycle and componentwise distribution gluing prove existence and uniqueness from compatible local families. If the frame in \(U_i\) is changed by a smooth invertible matrix \(A_i\), set
+\begin{equation*}
+s_i'=A_i s_i,\qquad G_{ji}'=A_jG_{ji}A_i^{-1}.
+\tag{B4}
+\end{equation*}
+These maps and their inverses preserve the compatibility relation. In numerical base coordinates the same formula also includes the scalar pullback of Theorem 6.2; its multiplication and composition identities prove independence under base-chart changes. On each compact set, the product and chain rules preserve any given finite distribution order. Smooth sections are recovered because scalar pullback agrees with function composition.
+
+If \(v_j=G_{ji}v_i\), equality of scalar evaluations \(\ell_j^Tv_j=\ell_i^Tv_i\) requires
+\begin{equation*}
+\ell_j=G_{ij}^{\,T}\ell_i .
+\tag{B5}
+\end{equation*}
+These matrices satisfy the cocycle, so the first part constructs the smooth bundle of linear duals. The argument uses transpose, without complex conjugation, for complex-linear functionals. Replacing real matrices and vectors by complex ones gives the complexification of a real bundle. In particular the positive determinant factors (M5), regarded as functions of the base point, construct the density line bundle; its smooth and distribution sections are exactly the two density classes of Theorem 6.3. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:661-667}
+\unituses{\ref{ma:maximal-atlases-local-function-classes-and-compact-manifold-partitions-an01}, \ref{ma:scalar-distributions-glued-from-any-defining-atlas-an01}, \ref{ma:the-two-distribution-dualities-and-identification-by-a-positive-density-an01}, \ref{ma:chain-multiplier-and-composition-identities-for-submersion-pullback-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
+
+\section{Complex surface densities}
+\begin{standing}X is open in C\textasciicircum{}n, n>=1, and f is holomorphic with no identically zero connected component. u=log|f| has value minus infinity at zeros and represents its locally integrable distribution. All distribution pairings are complex linear. partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark, and Delta=4sum\_j L\_ej. A pure zero branch means f=g h\textasciicircum{}m locally, where g and h are holomorphic, g never vanishes, dh never vanishes and m is a positive integer. Z is the set of such zero points. The Euclidean Gram surface measure on Z has real dimension2n-2 and is extended by zero off Z. Its ambient local finiteness is not assumed before the main theorem. Multiplicity and reduced-equation invariance are supplied by the separately recovered invariance lemma. d lambda and dA denote Lebesgue measures in complex coordinate bases and in the complex plane. Disk and ball symbols mean open sets. Orthonormal complex changes of coordinates are unitary, and preserve real Lebesgue measure. In dimension zero the measure is counting measure and the empty determinant is1. \end{standing}
+\begin{lemma}[a complex scalar graph has area factor one plus squared gradient]\label{ma:a-complex-scalar-graph-has-area-factor-one-plus-squared-gradient}
+For a holomorphic graph \(\gamma(z)=(a(z),z)\), with \(z\in\mathbb C^{n-1}\),
+
+\begin{equation*}
+dS=(1+|a'(z)|^2)\,d\lambda(z),\qquad
+|a'|^2=\sum_{\ell=1}^{n-1}|a_{z_\ell}|^2 .
+\tag{3.2}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Write \(a_{z_\ell}=\alpha_\ell+i\beta_\ell\). The two real rows of \(B=Da\) are
+
+\begin{equation*}
+(\alpha_1,-\beta_1,\ldots,\alpha_{n-1},-\beta_{n-1}),\quad
+(\beta_1,\alpha_1,\ldots,\beta_{n-1},\alpha_{n-1}).
+\tag{3.3}
+\end{equation*}
+
+Their dot product is zero and both squared lengths are \(|a'|^2\). If this number is positive, normalize the rows and complete to an orthonormal basis by subtracting projections from a basis and dividing each nonzero residual by its norm. On the two row directions \(I+B^{\mathsf T}B\) acts as multiplication by \(1+|a'|^2\); on their orthogonal complement it acts as the identity. Thus its determinant is \((1+|a'|^2)^2\). If \(|a'|=0\), the Gram matrix is the identity. Taking the positive square root proves the assertion in both cases. For \(n=1\), the empty Gram determinant is one.
+
+For \(h=t-a(z)\) in these coordinates this says
+
+\begin{equation*}
+|dh|^2=1+|a'|^2,\qquad dh(e_t)=1,\qquad
+\frac{|dh(e_t)|^2}{|dh|^2}\,dS=d\lambda(z).
+\tag{3.4}
+\end{equation*}
+
+\(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/zero-hypersurfaces-as-curvature-measures.md:177-182}
+\unituses{\ref{ma:compatible-gram-densities-define-a-borel-measure-on-pure-branches}, \ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-determinant-and-elimination}, \ref{ma:finite-gram-residuals-and-projection}, \ref{ma:finite-inner-product-explicit-bounds}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
+\section{Complex surface density examples}
+\begin{standing}X is open in C\textasciicircum{}n, n>=1, and f is holomorphic with no identically zero connected component. u=log|f| has value minus infinity at zeros and represents its locally integrable distribution. All distribution pairings are complex linear. partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark, and Delta=4sum\_j L\_ej. A pure zero branch means f=g h\textasciicircum{}m locally, where g and h are holomorphic, g never vanishes, dh never vanishes and m is a positive integer. Z is the set of such zero points. The Euclidean Gram surface measure on Z has real dimension2n-2 and is extended by zero off Z. Its ambient local finiteness is not assumed before the main theorem. Multiplicity and reduced-equation invariance are supplied by the separately recovered invariance lemma. d lambda and dA denote Lebesgue measures in complex coordinate bases and in the complex plane. Disk and ball symbols mean open sets. Orthonormal complex changes of coordinates are unitary, and preserve real Lebesgue measure. In dimension zero the measure is counting measure and the empty determinant is1. Here n=3 and f=(z1-z2²-2z3)². Base measure is Lebesgue measure in(z2,z3).\end{standing}
+\begin{exercise}[a two parameter holomorphic graph has two equal real gram factors]\label{ma:a-two-parameter-holomorphic-graph-has-two-equal-real-gram-factors}
+For \(f=(z_1-z_2^2-2z_3)^2\), calculate \(dS\), all three coordinate directional measures in base coordinates \((z_2,z_3)\), and four times their sum. Explain why the graph factor is not \(\sqrt{5+4|z_2|^2}\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution 3.} Here \(a(z_2,z_3)=z_2^2+2z_3\), with \(|a'|^2=4|z_2|^2+4\) and \(m=2\). With \(d\lambda=d\lambda(z_2,z_3)\),
+
+\begin{equation*}
+\begin{aligned}
+dS&=(5+4|z_2|^2)d\lambda,\\
+L_{e_1}\log|f|&=\pi\,d\lambda,\\
+L_{e_2}\log|f|&=4\pi|z_2|^2d\lambda,\\
+L_{e_3}\log|f|&=4\pi\,d\lambda .
+\end{aligned}
+\tag{9.2}
+\end{equation*}
+
+The sum is \(\pi\,dS\), giving \(\Delta\log|f|=4\pi\,dS\). There are two nontrivial real Gram eigenvalues, both \(5+4|z_2|^2\), because a complex scalar graph has two real output coordinates. Their product's positive square root is that number itself.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/zero-hypersurfaces-as-curvature-measures.md:456-456}
+\unituses{\ref{ma:a-complex-scalar-graph-has-area-factor-one-plus-squared-gradient}, \ref{ma:the-complete-levi-matrix-is-multiplicity-weighted-zero-surface-area}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
+\section{Coordinate and density examples}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. \end{standing}
+\begin{exercise}[Scalar and density deltas under a nonlinear exponential chart]\label{ma:scalar-and-density-deltas-under-a-nonlinear-exponential-chart-an01}
+On the real line change from \(x\) to \(y=3e^x\). Compute the \(y\)-coefficients of the scalar distributions with \(x\)-coefficients \(\delta_0,\delta'_0\), and separately the coefficients of the distribution densities with those same \(x\)-coefficients. Also express the scalar function \(x\) and the smooth density \(|dx|\) in the new chart.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 14.} The transition in (M1) is \(F(y)=\log(y/3)\), with \(J(y)=1/y\) and \(F^{-1}(x)=3e^x\). Formula (M8) sends a test \(\psi(y)\) to
+\begin{equation*}
+3e^x\psi(3e^x).
+\tag{M15}
+\end{equation*}
+Its value at zero is \(3\psi(3)\); its derivative there is \(3\psi(3)+9\psi'(3)\). Since \(\delta'_0\) pairs as minus the derivative,
+\begin{equation*}
+u_y=3\delta_3,\qquad
+                  w_y=9\delta'_3-3\delta_3
+\tag{M16}
+\end{equation*}
+are the two scalar coefficients. For distribution densities (M11) sends the test instead to \(\psi(3e^x)\). Its value and derivative at zero are \(\psi(3)\) and \(3\psi'(3)\), giving
+\begin{equation*}
+v_y=\delta_3,\qquad z_y=3\delta'_3.
+\tag{M17}
+\end{equation*}
+This also follows by multiplying (M16) by \(1/y\): the product rule for a delta derivative is \(a\delta'_b=a(b)\delta'_b-a'(b)\delta_b\), obtained directly by differentiating \(a\psi\). Here its additional point term cancels the one in (M16). The scalar function is \(\log(y/3)\); the density is \(y^{-1}|dy|\). Finally \(\int_{3/e}^{3e}dy/y=[\log y]_{3/e}^{3e}=2\), the length of the original interval.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1475-1475}
+\unituses{\ref{ma:the-two-distribution-dualities-and-identification-by-a-positive-density-an01}, \ref{ma:multiplying-a-first-derivative-of-a-point-delta-by-a-smooth-function-an01}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. \end{standing}
+\begin{exercise}[A reversing chart separates derivative signs from volume factors]\label{ma:a-reversing-chart-separates-derivative-signs-from-volume-factors-an01}
+Repeat the four singular calculations for \(y=-2x\). Explain which signs disappear under the absolute determinant and which remain when a derivative acts on a transformed test.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 15.} Now \(F(y)=-y/2\), \(J=1/2\), and (M8) sends \(\psi\) to \(2\psi(-2x)\). The scalar coefficients are \(2\delta_0\) and \(-4\delta'_0\), since the latter pairing is \(4\psi'(0)\). The density test has no factor two: it is \(\psi(-2x)\). The density coefficients are \(\delta_0\) and \(-2\delta'_0\). The volume Jacobian is positive in both directions, so point evaluation has no orientation sign. The derivative of \(\psi(-2x)\) still contains \(-2\); replacing that derivative by its absolute value would give the wrong signed functional.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1477-1477}
+\unituses{\ref{ma:the-two-distribution-dualities-and-identification-by-a-positive-density-an01}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. \end{standing}
+\begin{exercise}[Changing a positive background density changes the point term]\label{ma:changing-a-positive-background-density-changes-the-point-term-an01}
+On the line let \(\mu=(2+e^x)|dx|\), and let \(T\) be the distribution density with coefficient \(\delta'_0\) relative to \(|dx|\). Find its scalar representative relative to \(\mu\), and then relative to \(e^{2x}\mu\). Verify both products against an arbitrary compact smooth test.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 16.} Write \(m(x)=2+e^x\), so \(m(0)=3\), \(m'(0)=1\). The scalar coefficient is \(m^{-1}\delta'_0\). The delta-derivative product rule from Solution 14 gives
+\begin{equation*}
+u=\frac13\delta'_0+\frac19\delta_0 .
+\tag{M18}
+\end{equation*}
+Indeed
+\[
+ u(m\phi)=-(m\phi)'(0)/3+(m\phi)(0)/9=-\phi'(0).
+\]
+For the new background put \(b(x)=e^{2x}m(x)\), with \(b(0)=3\), \(b'(0)=7\). The representative is
+\begin{equation*}
+\widetilde u=\frac13\delta'_0+\frac79\delta_0 .
+\tag{M19}
+\end{equation*}
+Its product with \(b\phi\) is
+\[
+ -(7\phi(0)+3\phi'(0))/3+7\phi(0)/3=-\phi'(0).
+\]
+Equivalently \(\widetilde u=e^{-2x}u\); the multiplier acts on the derivative distribution as well as on its point coefficient. Both backgrounds represent exactly \(T\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1479-1479}
+\unituses{\ref{ma:the-two-distribution-dualities-and-identification-by-a-positive-density-an01}, \ref{ma:multiplying-a-first-derivative-of-a-point-delta-by-a-smooth-function-an01}}\end{unitnotes}
+
+\section{Densities}
+\begin{standing}X is open in R\textasciicircum{}n, n>=1. Fourier transform uses exp(-ix dot xi) and inverse factor(2pi)\textasciicircum{}-n. Pairings are complex bilinear. L is positive nondecreasing with L0=1, k<=Lk and L(k+1)<=Q Lk. Frequency cones are positive-scaling-invariant subsets of nonzero real covectors; angular closure means closure on the unit sphere. L-regularity uses a strongly bounded E-prime sequence with one compact support and uniform finite order, equal to u on one fixed neighborhood and satisfying A(B L\_N/|xi|)\textasciicircum{}N on one open cone. A controlled amplitude has one compact support and, for each fixed alpha, bounds C\_alpha(B\_alpha L\_N)\textasciicircum{}|beta| for derivatives alpha+beta with|beta|<=N. Ordinary smooth wavefront instead uses one fixed cutoff and arbitrary rapid-decay powers.\end{standing}
+\begin{lemma}[Flattening a surface density retains the Gram factor divided by the full ambient Jacobian]\label{ma:flattening-a-scalar-surface-density}
+Choose a flattening diffeomorphism \(h(y,z)=x\), with \(h(y,0)\in M\), where \(y\in\mathbb R^d\). Its existence is the coordinate-completion lemma, applied to local defining functions for \(M\). Write
+\begin{equation*}
+J_M(y)=\sqrt{\det(D_yh(y,0)^TD_yh(y,0))},
+ \qquad
+ h^*u=g(y)\delta_0(z),\quad
+ g(y)=\frac{a(h(y,0))J_M(y)}{|\det Dh(y,0)|}.
+\tag{G7}
+\end{equation*}
+The empty Gram determinant equals one. To verify (G7), use the scalar pullback test formula:
+\[
+ (h^*u)(\psi)=
+ \int_M a(x)\psi(h^{-1}(x))|\det Dh^{-1}(x)|\,dS_M(x).
+\]
+Substitution \(x=h(y,0)\) gives exactly (G7). All determinant factors are smooth and strictly positive. Consequently \(g\) has precisely the local support of \(a\) in these coordinates, even at a zero or a flat zero of \(a\).
+\end{lemma}
+\begin{proof}
+The empty Gram determinant equals one. To verify (G7), use the scalar pullback test formula:
+\[
+ (h^*u)(\psi)=
+ \int_M a(x)\psi(h^{-1}(x))|\det Dh^{-1}(x)|\,dS_M(x).
+\]
+Substitution \(x=h(y,0)\) gives exactly (G7). All determinant factors are smooth and strictly positive. Consequently \(g\) has precisely the local support of \(a\) in these coordinates, even at a zero or a flat zero of \(a\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/cones-and-derivative-growth-wavefronts.md:442-455}
+\unituses{\ref{ma:exact-wavefront-covariance-under-a-diffeomorphism-an01}, \ref{ma:constraint-coordinates-with-smooth-parameters-an01}, \ref{ma:delta-measure-of-a-regular-vector-constraint-an01}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}X is open in R\textasciicircum{}n, n>=1. Fourier transform uses exp(-ix dot xi) and inverse factor(2pi)\textasciicircum{}-n. Pairings are complex bilinear. L is positive nondecreasing with L0=1, k<=Lk and L(k+1)<=Q Lk. Frequency cones are positive-scaling-invariant subsets of nonzero real covectors; angular closure means closure on the unit sphere. L-regularity uses a strongly bounded E-prime sequence with one compact support and uniform finite order, equal to u on one fixed neighborhood and satisfying A(B L\_N/|xi|)\textasciicircum{}N on one open cone. A controlled amplitude has one compact support and, for each fixed alpha, bounds C\_alpha(B\_alpha L\_N)\textasciicircum{}|beta| for derivatives alpha+beta with|beta|<=N. Ordinary smooth wavefront instead uses one fixed cutoff and arbitrary rapid-decay powers.\end{standing}
+\begin{lemma}[The support of a complex smooth density is the full support of its weight]\label{ma:support-of-a-smooth-submanifold-density}
+Here \(dS_V\) is Euclidean \(d\)-dimensional measure, with counting measure when \(d=0\). Then \(\operatorname{supp}u=\operatorname{supp}_V a\), viewed as a closed subset of \(\mathbb R^n\), and
+\end{lemma}
+\begin{proof}
+Compact test supports give finite volume and a bound for \(|a|\), so \(u\) is a distribution of order zero locally. It vanishes off the support of \(a\). Conversely, every neighborhood of a point in that support contains a point where \(a\ne0\). In a smaller neighborhood choose a nonnegative tangential bump and use the tangential test \(\overline a\) times that bump, extended smoothly in the normal variables. Its pairing is a positive integral of \(|a|^2\), so \(u\) does not vanish on the original neighborhood. This proves the support assertion.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/cones-and-derivative-growth-wavefronts.md:404-404}
+\unituses{\ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+
+\section{Densities and duality}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. \end{standing}
+\begin{theorem}[The two distribution dualities and identification by a positive density]\label{ma:the-two-distribution-dualities-and-identification-by-a-positive-density-an01}
+There are natural identifications
+\begin{equation*}
+\begin{split}
+ \{\text{scalar distributions on }X\}&=\mathcal D(X;\Omega)',\\
+ \{\text{distribution densities on }X\}&=\mathcal D(X)'.
+ \end{split}
+\tag{M6}
+\end{equation*}
+Here the primes mean continuous complex-linear duals. A distribution density has local coefficients \(v_i\in\mathcal D'(V_i)\) with law
+\begin{equation*}
+v_j=J_{ij}F_{ij}^*v_i .
+\tag{M7}
+\end{equation*}
+Scalar distributions can be multiplied by smooth densities. There exists a strictly positive smooth density \(\mu\); for each such choice multiplication by \(\mu\) is an order-preserving linear isomorphism from scalar distributions to distribution densities, continuous with continuous inverse for both weak and strong dual topologies.
+\end{theorem}
+\begin{proof}
+If a test density is supported inside a chart, pair \(u_i\) with its coefficient \(\rho_i\). This is independent of the chart. Indeed the diffeomorphism case of (P2) says explicitly
+\begin{equation*}
+(F_{ij}^*u_i)(\psi)
+       =u_i\!\left((\psi/J_{ij})\circ F_{ij}^{-1}\right).
+\tag{M8}
+\end{equation*}
+Substitute \(\psi=\rho_j=J_{ij}(\rho_i\circ F_{ij})\); the transformed test is exactly \(\rho_i\).
+
+For an arbitrary compact test density choose a partition from Lemma 6.1 subordinate to charts and set
+\begin{equation*}
+u(\rho)=\sum_i u_i((\theta_i\rho)_i).
+\tag{M9}
+\end{equation*}
+Only finitely many supports meet the test support. The index \(i\) may include several partition members in the same chart. To compare two choices, multiply their partition functions pairwise. Every resulting term is supported in a common chart overlap, where (M8) gives equality. Summing proves independence. For a fixed compact support, one fixed finite partition and the local distribution estimates bound (M9) by finitely many chart seminorms, so it is continuous.
+
+Conversely a continuous functional on \(\mathcal D(X;\Omega)\) defines \(u_i(\psi)\) by applying it to the density with chart coefficient \(\psi\), extended by zero. This test map is continuous on each fixed compact support by (M5), so \(u_i\) is a distribution. Equality of the two descriptions of a density in an overlap, with (M8), gives (M4). The two constructions are inverse first on a chart and then on all tests by (M9).
+
+\textbf{Proof of the density duality.} Given coefficients satisfying (M7), define
+\begin{equation*}
+v(\phi)=\sum_i v_i((\theta_i\phi)\circ\kappa_i^{-1}).
+\tag{M10}
+\end{equation*}
+For a test supported on an overlap write \(\phi_i=\phi_j\circ F_{ij}^{-1}\). Then (M8) gives
+\begin{equation*}
+(J_{ij}F_{ij}^*v_i)(\phi_j)
+       =(F_{ij}^*v_i)(J_{ij}\phi_j)=v_i(\phi_i).
+\tag{M11}
+\end{equation*}
+The refinement and continuity proofs for (M9) therefore apply to (M10). Conversely a continuous functional on compact smooth functions gives \(v_i(\psi)=v(\psi\circ\kappa_i)\), with zero extension outside the chart. This is continuous on compact chart tests. The equality of these local pairings and (M11), applied also to the inverse transition, gives exactly (M7). Again the constructions are inverse.
+
+\textbf{Proof of multiplication and positivity.} If \(u\) is scalar and \(\rho\) is a smooth density, the coefficient \(v_i=\rho_i u_i\) satisfies (M7), because
+\begin{equation*}
+\rho_j u_j
+      =J_{ij}(\rho_i\circ F_{ij})F_{ij}^*u_i
+      =J_{ij}F_{ij}^*(\rho_i u_i)
+\tag{M12}
+\end{equation*}
+by (P5). The product functional is \(v(\phi)=u(\phi\rho)\), as follows on a chart and then by a partition.
+
+For existence take the nonnegative smooth chart partition of Lemma 6.1. In its assigned chart let \(\mu_i=|dx_i|\), which has coefficient one there, and extend \(\theta_i\mu_i\) by zero. Its compact support is inside that chart. The locally finite sum
+\begin{equation*}
+\mu=\sum_i\theta_i\mu_i
+\tag{M13}
+\end{equation*}
+is a smooth density. In any chart its coefficients are sums of nonnegative functions times positive transition determinants. At each point at least one partition coefficient is positive, so \(\mu\) is strictly positive. Write its chart coefficient as \(m_i>0\). Formula (M5) shows that \(u_i=v_i/m_i\) obeys (M4) whenever \(v_i\) obeys (M7); hence division is the inverse to multiplication by \(\mu\).
+
+On every compact chart support, \(m_i\), \(m_i^{-1}\) and their derivatives through any prescribed finite order are bounded. The finite product rule thus preserves distribution order and makes the corresponding test multiplication maps continuous with continuous inverses. Their transposes are continuous for weak dual topologies. They are continuous for strong dual topologies as well: a continuous linear test map sends bounded test sets to bounded sets, and the strong seminorm is the supremum of the pairings over such a set. This proves the stated topological isomorphism.
+
+A Riemannian density is a particular such choice. If positive symmetric chart matrices \(G_i\) satisfy \(G_j=DF_{ij}^{\,T}(G_i\circ F_{ij})DF_{ij}\), finite linear algebra gives
+\begin{equation*}
+\sqrt{\det G_j}
+            =J_{ij}\sqrt{\det G_i\circ F_{ij}} .
+\tag{M14}
+\end{equation*}
+Their positive square roots are smooth and satisfy (M5), even on an orientation-reversing overlap. Changing a positive background from \(\mu\) to \(a\mu\), \(a>0\), changes the scalar representative of the same distribution density from \(u\) to \(a^{-1}u\). Thus the identification uses its specified density; (M6) itself requires no background choice. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:580-593}
+\unituses{\ref{ma:submersion-pullback-and-its-exact-finite-differentiability-cost-an01}, \ref{ma:maximal-atlases-local-function-classes-and-compact-manifold-partitions-an01}, \ref{ma:scalar-distributions-glued-from-any-defining-atlas-an01}, \ref{ma:smooth-densities-and-the-two-manifold-test-spaces-an01}, \ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
+
+\section{Form examples}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. \end{standing}
+\begin{exercise}[Radial primitives of homogeneous polynomial forms]\label{ma:radial-primitives-of-homogeneous-polynomial-forms-an01}
+On \(\mathbb R^2\), let \(\eta=(1+x+y)\,dx\wedge dy\). Compute \(K\eta\) from (F10), and verify \(dK\eta=\eta\) directly. More generally, if the coefficients of a \(k\)-form \(\eta\) are homogeneous polynomials of degree \(m\geq0\), with \(k\geq1\), prove
+\begin{equation*}
+K\eta=\frac{\iota_E\eta}{m+k},
+          \qquad E_x=x,\qquad
+ (\iota_E\eta)_x(v_1,\ldots,v_{k-1})
+                       =\eta_x(x,v_1,\ldots,v_{k-1}).
+\tag{F27}
+\end{equation*}
+Specify the additional hypothesis under which this is a primitive.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 20.} Evaluation of \(dx\wedge dy\) on \((x,y)\) and a second vector gives the covector \(x\,dy-y\,dx\). Hence
+\begin{equation*}
+\begin{aligned}
+ K\eta
+   &=\int_0^1t\bigl(1+t(x+y)\bigr)(x\,dy-y\,dx)\,dt\\
+   &=\left(\frac12+\frac{x+y}{3}\right)(x\,dy-y\,dx).
+ \end{aligned}
+\tag{F29}
+\end{equation*}
+Put \(a=\tfrac12+(x+y)/3\). Since \(d(x\,dy-y\,dx)=2\,dx\wedge dy\) and
+\(da\wedge(x\,dy-y\,dx)=(x+y)\,dx\wedge dy/3\), the product rule gives
+\begin{equation*}
+dK\eta=\left(\frac{x+y}{3}+2a\right)dx\wedge dy
+                         =(1+x+y)\,dx\wedge dy.
+\tag{F30}
+\end{equation*}
+For homogeneous coefficients, \(\eta_{tx}=t^m\eta_x\) when evaluated on the same coordinate vectors. The integrand in (F10) is therefore \(t^{m+k-1}\iota_E\eta\), whose integral is (F27), since \(m+k>0\). If in addition \(d\eta=0\), Theorem 8.2 gives \(dK\eta=\eta\). Homogeneity alone is not that hypothesis: for example \(\eta=x\,dy\) has \(K\eta=xy/2\) and \(dK\eta=(y\,dx+x\,dy)/2\), which differs from \(\eta\). Its derivative \(dx\wedge dy\) is nonzero.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1487-1495}
+\unituses{\ref{ma:alternating-forms-exterior-differentiation-and-arbitrary-smooth-pullback-an01}, \ref{ma:radial-homotopy-and-local-exactness-of-closed-forms-an01}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. \end{standing}
+\begin{exercise}[An angular closed one-form with a nonzero period]\label{ma:an-angular-closed-one-form-with-a-nonzero-period-an01}
+On \(\mathbb R^2\setminus\{0\}\), consider
+\begin{equation*}
+\alpha=\frac{-y\,dx+x\,dy}{x^2+y^2}.
+\tag{F28}
+\end{equation*}
+Prove that \(d\alpha=0\), compute its integral on a counterclockwise circle, and deduce that it has no global smooth primitive. Apply (F21) to \(1<x^2+y^2<4\), including the orientation of each boundary component. Explain why this does not contradict Theorem 8.2.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 21.} With \(r^2=x^2+y^2\), the coefficient of \(dx\wedge dy\) in \(d\alpha\) is
+\begin{equation*}
+\partial_x\frac{x}{r^2}-\partial_y\frac{-y}{r^2}
+       =\frac{r^2-2x^2+r^2-2y^2}{r^4}=0.
+\tag{F31}
+\end{equation*}
+Parametrize the circle of radius \(R>0\) by
+\(\gamma(\theta)=(R\cos\theta,R\sin\theta)\), \(0\leq\theta\leq2\pi\). Direct substitution gives \(\gamma^*\alpha=d\theta\), so its integral is \(2\pi\). If \(\alpha=df\) globally, the chain rule and the fundamental theorem of calculus would instead give
+\(\int_\gamma\alpha=f(\gamma(2\pi))-f(\gamma(0))=0\). This contradiction proves nonexactness.
+
+On the outer boundary \(r=2\), an outward normal is \(e_r=(\cos\theta,\sin\theta)\), and \(e_\theta=(-\sin\theta,\cos\theta)\) gives the positive counterclockwise tangent since \(\det(e_r,e_\theta)=1\). On the inner boundary \(r=1\), the outward normal to the annulus is \(-e_r\), so the positive tangent is \(-e_\theta\), clockwise, because \(\det(-e_r,-e_\theta)=1\). The two integrals are \(2\pi\) and \(-2\pi\), respectively. Their sum is zero, equal to \(\int_Md\alpha\). Small coordinate balls avoiding zero have primitives by Theorem 8.2, whereas neither the punctured plane nor this annulus is star-shaped about a point through all of its radial segments. The closed-loop integral proves directly why those local primitives cannot be a single global one.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1497-1502}
+\unituses{\ref{ma:alternating-forms-exterior-differentiation-and-arbitrary-smooth-pullback-an01}, \ref{ma:radial-homotopy-and-local-exactness-of-closed-forms-an01}, \ref{ma:submanifold-distribution-densities-and-the-oriented-stokes-formula-an01}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:trigonometry-arctangent-circle-length}}\end{unitnotes}
+
+\section{Forms and exterior differentiation}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. \end{standing}
+\begin{lemma}[Alternating forms, exterior differentiation and arbitrary smooth pullback]\label{ma:alternating-forms-exterior-differentiation-and-arbitrary-smooth-pullback-an01}
+On an \(n\)-dimensional manifold, the alternating \(k\)-linear forms on each tangent space form a smooth bundle \(\Lambda^kT^*X\). Its smooth sections admit an associative wedge product and an exterior derivative satisfying, for a \(k\)-form \(\eta\) and an \(l\)-form \(\zeta\),
+\begin{equation*}
+\eta\wedge\zeta=(-1)^{kl}\zeta\wedge\eta,\qquad
+ d(\eta\wedge\zeta)=d\eta\wedge\zeta+(-1)^k\eta\wedge d\zeta,
+ \qquad d^2=0.
+\tag{F1}
+\end{equation*}
+For every smooth map \(F:X\to Z\), pullback preserves wedges and satisfies
+\begin{equation*}
+d(F^*\eta)=F^*(d\eta),\qquad
+ (F\circ G)^*=G^*F^*.
+\tag{F2}
+\end{equation*}
+No invertibility, submersion or properness assumption is needed for these operations on smooth forms.
+\end{lemma}
+\begin{proof}
+Let \(e_1,\ldots,e_n\) be a basis of a real vector space \(V\), with dual basis \(e^1,\ldots,e^n\). For covectors \(\ell_1,\ldots,\ell_k\), define their wedge on \(v_1,\ldots,v_k\) by
+\begin{equation*}
+(\ell_1\wedge\cdots\wedge\ell_k)(v_1,\ldots,v_k)
+       =\det\bigl(\ell_a(v_b)\bigr)_{a,b=1}^k .
+\tag{F3}
+\end{equation*}
+Expanding each argument in the basis shows that every alternating form has a unique expression
+\begin{equation*}
+\eta=\sum_{i_1<\cdots<i_k}
+          \eta(e_{i_1},\ldots,e_{i_k})\,
+          e^{i_1}\wedge\cdots\wedge e^{i_k}.
+\tag{F4}
+\end{equation*}
+Indeed repeated indices vanish, and the terms obtained by permuting one increasing list combine into the determinant (F3). Evaluation on the increasing basis lists proves uniqueness. The empty list gives scalars in degree zero. There are no increasing lists when \(k>n\), so that space is zero.
+
+Multiply basis wedges by concatenating their lists, setting a repeated index to zero, and otherwise sorting with its permutation sign; extend bilinearly. An intrinsic expression for the result is
+\begin{equation*}
+(\eta\wedge\zeta)(v_1,\ldots,v_{k+l})
+ =\sum_{\sigma\in\operatorname{Sh}(k,l)}
+    \operatorname{sgn}(\sigma)\,
+    \eta(v_{\sigma(1)},\ldots,v_{\sigma(k)})
+    \zeta(v_{\sigma(k+1)},\ldots,v_{\sigma(k+l)}).
+\tag{F5}
+\end{equation*}
+Here a shuffle preserves the order within each of its two displayed lists. Expanding (F5) on the basis in (F4) gives the same concatenation rule, so it proves basis independence. Concatenating three lists proves associativity, including the zero cases with repeated indices. Exchanging lists of lengths \(k,l\) uses \(kl\) transpositions and gives the first identity in (F1).
+
+Apply this construction to \(T_xX\). A change of cotangent basis acts on (F3) by the corresponding matrix minors. These are smooth functions of the base point; composition of evaluations gives the cocycle, and the inverse basis change gives the inverse matrix. Lemma 7.1 therefore constructs the bundle. In a coordinate chart every section has the unique expression
+\begin{equation*}
+\eta=\sum_{I}a_I(x)\,dx^I,\qquad
+ d\eta=\sum_I\sum_j\partial_j a_I(x)\,dx^j\wedge dx^I,
+ \quad I=(i_1<\cdots<i_k).
+\tag{F6}
+\end{equation*}
+The coefficient product rule, moving \(dx^j\) past the first \(k\) factors in the second term, proves the signed product rule in (F1). In \(d^2\eta\), the terms with two distinct differentiating indices cancel because their mixed partials agree and their two covectors change sign. Equal indices give zero. This proves \(d^2=0\) in coordinates.
+
+\textbf{Proof of naturality.} Define pullback by evaluation:
+\begin{equation*}
+(F^*\eta)_x(v_1,\ldots,v_k)
+   =\eta_{F(x)}(D F_xv_1,\ldots,D F_xv_k).
+\tag{F7}
+\end{equation*}
+The chain rule proves composition. Substituting the same vectors in (F5) proves preservation of wedge products. In coordinates \(y\) on the target, (F7) becomes
+\begin{equation*}
+F^*(a(y)\,dy^{i_1}\wedge\cdots\wedge dy^{i_k})
+   =(a\circ F)\,dF^{i_1}\wedge\cdots\wedge dF^{i_k}.
+\tag{F8}
+\end{equation*}
+Its exterior derivative is \(d(a\circ F)\wedge dF^{i_1}\wedge\cdots\wedge dF^{i_k}\), because the remaining terms contain \(d^2F^j=0\). The scalar chain rule identifies this expression with \(F^*(da\wedge dy^{i_1}\wedge\cdots\wedge dy^{i_k})\). Summing proves (F2). Applied to coordinate changes, this equality says exactly that the local derivatives (F6) agree on overlaps. Thus \(d\) is globally defined. Equivalently it is characterized locally by
+\begin{equation*}
+d(f_0\,df_1\wedge\cdots\wedge df_k)
+       =df_0\wedge df_1\wedge\cdots\wedge df_k:
+\tag{F9}
+\end{equation*}
+such expressions include every coordinate term in (F6). Complex coefficients obey the same proof by complex linearity. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:821-834}
+\unituses{\ref{ma:vector-bundles-from-transition-cocycles-and-their-distribution-sections-an01}, \ref{ma:tangent-vectors-as-first-order-point-distribution-densities-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}, \ref{ma:complex-field-and-finite-bases}, \ref{ma:finite-coordinate-matrix-comparison}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. U is open and star-shaped about 0. K on degree zero is zero; for degree k>=1 its radial integral has factor t\textasciicircum{}(k-1). No global primitive is asserted without a global period condition.\end{standing}
+\begin{theorem}[Radial homotopy and local exactness of closed forms]\label{ma:radial-homotopy-and-local-exactness-of-closed-forms-an01}
+Let \(U\subset\mathbb R^n\) be open and star-shaped about \(0\). For \(k\geq1\), put
+\begin{equation*}
+(K\eta)_x(v_1,\ldots,v_{k-1})
+   =\int_0^1 t^{k-1}\eta_{tx}(x,v_1,\ldots,v_{k-1})\,dt,
+ \qquad Kf=0\quad(k=0).
+\tag{F10}
+\end{equation*}
+Then \(K\eta\) is smooth and
+\begin{equation*}
+dK\eta+Kd\eta=\eta-h_0^*\eta,
+        \qquad h_0(x)=0.
+\tag{F11}
+\end{equation*}
+For every positive-degree closed form, \(\eta=dK\eta\). In degree zero, \(Kdf=f-f(0)\). Consequently a smooth closed form of positive degree on a manifold is exact near each point. The conclusion is local; a closed form need not have a global primitive.
+\end{theorem}
+\begin{proof}
+Formula (F10) is polynomial in the vector arguments and alternating in the \(k-1\) remaining ones. For a compact set of \(x\)'s, its radial segments form the compact image of \([0,1]\) times that set, contained in \(U\). The coefficient integrands and all their \(x\)-derivatives are smooth there. The compact parameter-integral proof in U021, B0--B2, permits differentiation under the integral. The factor \(t^{k-1}\) has a nonnegative integer exponent, so the endpoint \(t=0\) has no singularity.
+
+Consider \(H(t,x)=tx\). For each compact local set of \(x\)'s, this formula is defined into \(U\) on an open neighborhood of \([0,1]\) times that set. Decompose the pulled-back form uniquely as
+\begin{equation*}
+H^*\eta=dt\wedge A(t,x)+B(t,x),\qquad
+ B(t,\cdot)=h_t^*\eta,\quad h_t(x)=tx,
+\tag{F12}
+\end{equation*}
+where \(A,B\) have only \(dx\) factors. Evaluation on \(\partial_t,v_1,\ldots,v_{k-1}\) gives
+\begin{equation*}
+A(t,x)(v_1,\ldots,v_{k-1})
+       =t^{k-1}\eta_{tx}(x,v_1,\ldots,v_{k-1}).
+\tag{F13}
+\end{equation*}
+Write \(d_x\) for exterior differentiation in \(x\). The signed product rule gives
+\begin{equation*}
+d(H^*\eta)=dt\wedge(\partial_tB-d_xA)+d_xB.
+\tag{F14}
+\end{equation*}
+By (F2), this equals \(H^*(d\eta)\). Its \(dt\) coefficient is therefore the integrand defining \(K(d\eta)\). Integrating that coefficient from \(0\) to \(1\), and applying the fundamental theorem of calculus to \(B\), gives
+\begin{equation*}
+Kd\eta=B(1,\cdot)-B(0,\cdot)-d_x\int_0^1A(t,\cdot)\,dt.
+\tag{F15}
+\end{equation*}
+This is (F11). For a zero-form there is no \(A\) term, and the same calculation gives \(Kdf=f-f(0)\). For a positive-degree form, pullback by the constant map is zero because its derivative is zero. A coordinate ball centered at any specified point is star-shaped after translation; naturality then transports this primitive to the manifold. In degree zero, a closed function is constant on each such ball. No assertion of a global positive-degree primitive follows from these local constructions; Solution 21 gives an explicit obstruction. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:891-904}
+\unituses{\ref{ma:alternating-forms-exterior-differentiation-and-arbitrary-smooth-pullback-an01}, \ref{ma:differentiation-and-integration-of-distributional-parameters}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
+
+\section{Local reflected wave parametrices}
+\begin{standing}n>=1; a smooth boundary collar and a compact set of base points p. P=-partial\_j(g\textasciicircum{}\{jk\}partial\_k) I\_r+b\textasciicircum{}j partial\_j+c has real symmetric positive definite scalar principal metric and smooth complex matrix lower terms acting on the left, with rank r>=0, including the zero bundle. g\_jk is the inverse metric, rho=(det g\textasciicircum{}\{jk\})\textasciicircum{}(-1/2), and kernels act on rho(y)dy, so the source is rho(y)\textasciicircum{}(-1)delta\_y I\_r. The wave operator is partial\_t\textasciicircum{}2+P. In inward normal collar coordinates the source is (p,epsilon), scaled coordinates have source e=(0,...,0,1), and time and space are scaled by epsilon. Assertions concern a uniform local transverse single-reflection region with scaled path lengths and times below4, not glancing, multiple reflections or a global exact inverse. Smooth uniform parameter bounds are on compact subsets of these domains.\end{standing}
+\begin{lemma}[Coordinate densities fix the wave source normalization]\label{ma:reflected-component-31}
+We use coordinate distributions and the source normalization
+\begin{equation*}
+\rho(q)=(\det g^{jk}(q))^{-1/2},\qquad
+ \delta_\mu(q,y)=\rho(y)^{-1}\delta_y(q),\qquad d\mu=\rho\,dq.
+\tag{R2}
+\end{equation*}
+Thus a kernel acting with \(d\mu(y)\) has the identity source \(\delta_\mu I_r\). In a new coordinate chart the density and the coordinate Dirac mass must both be transformed. The wave operator is \(\partial_t^2+P\), with negative spatial Laplacian in the flat case.
+\end{lemma}
+\begin{proof}
+We check the original point source without using a radial coordinate at its vertex. Set \(L=H_0^{1/2}\), so \(\det L=\sqrt{\det g(y)}=\rho(y)\). The distribution \(E_\nu(t,Ls)\) has the constant-metric wave recurrence with the full source \(\rho(y)^{-1}\delta(t)\delta_0(s)\) at index zero. The Fourier change of variable, with determinant \(\det L\), proves this; the smooth original chart has \(J(0)=1\), so its source is also \(\rho(y)^{-1}\delta_y(q)\).
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-operators-and-boundary-problems/src/reflected-wave-parametrices.md:16-22}
+\unituses{\ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}n>=1; a smooth boundary collar and a compact set of base points p. P=-partial\_j(g\textasciicircum{}\{jk\}partial\_k) I\_r+b\textasciicircum{}j partial\_j+c has real symmetric positive definite scalar principal metric and smooth complex matrix lower terms acting on the left, with rank r>=0, including the zero bundle. g\_jk is the inverse metric, rho=(det g\textasciicircum{}\{jk\})\textasciicircum{}(-1/2), and kernels act on rho(y)dy, so the source is rho(y)\textasciicircum{}(-1)delta\_y I\_r. The wave operator is partial\_t\textasciicircum{}2+P. In inward normal collar coordinates the source is (p,epsilon), scaled coordinates have source e=(0,...,0,1), and time and space are scaled by epsilon. Assertions concern a uniform local transverse single-reflection region with scaled path lengths and times below4, not glancing, multiple reflections or a global exact inverse. Smooth uniform parameter bounds are on compact subsets of these domains.\end{standing}
+\begin{lemma}[Pulling a divergence operator through a smooth coordinate map]\label{ma:reflected-component-35}
+Let \(\gamma_y(s)=\exp_y^g(s)\) in the original local coordinates, \(C=D_s\gamma_y\), \(J=|\det C|\), \(H_0=g(y)\). The accepted finite normal-coordinate calculation gives \(C(0)=I\) and the full Gauss identity. Pulling the original coordinate-divergence operator into this chart gives
+
+\begin{equation*}
+\begin{aligned}
+ a&=C^{-1}(g^{jk}(\gamma_y))C^{-t},& aH_0s&=s,\\
+ Q&=-\partial_{s_j}(a^{jk}\partial_{s_k})I_r
+                         +\beta^k\partial_{s_k}+c(\gamma_y),\\
+ \beta^k&=\sum_j(C^{-1})_{kj}b^j(\gamma_y)
+            -\sum_j a^{jk}\partial_{s_j}\log J\,I_r,&
+ h(s,y)&=\sum_k\beta^k(s,y)(H_0s)_k .
+\end{aligned}
+\tag{FW10}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+To verify the divergence term, coordinate substitution in a test integral turns the original divergence into \(-J^{-1}\partial_{s_j}(Ja^{jk}\partial_{s_k})\). Expansion gives the displayed \(-a^{jk}\partial_j\log J\) drift. The original \(b^j\partial_{q_j}\) gives the first term in \(\beta^k\) by the derivative chain rule. Thus none of the Jacobian drift is discarded. These scalar factors commute with matrices, while all original matrix coefficients still act on the left. The normal coordinate proof gives \(aH_0s=s\), also when the original coordinates at the center are not orthonormal. In particular \(h(0,y)=0\).
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-operators-and-boundary-problems/src/reflected-wave-parametrices.md:1017-1027}
+\unituses{\texttt{elliptic-operators-and-boundary-problems/geometric-microlocal-calculus\#49}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}}\end{unitnotes}
+\begin{standing}n>=1; a smooth boundary collar and a compact set of base points p. P=-partial\_j(g\textasciicircum{}\{jk\}partial\_k) I\_r+b\textasciicircum{}j partial\_j+c has real symmetric positive definite scalar principal metric and smooth complex matrix lower terms acting on the left, with rank r>=0, including the zero bundle. g\_jk is the inverse metric, rho=(det g\textasciicircum{}\{jk\})\textasciicircum{}(-1/2), and kernels act on rho(y)dy, so the source is rho(y)\textasciicircum{}(-1)delta\_y I\_r. The wave operator is partial\_t\textasciicircum{}2+P. In inward normal collar coordinates the source is (p,epsilon), scaled coordinates have source e=(0,...,0,1), and time and space are scaled by epsilon. Assertions concern a uniform local transverse single-reflection region with scaled path lengths and times below4, not glancing, multiple reflections or a global exact inverse. Smooth uniform parameter bounds are on compact subsets of these domains.\end{standing}
+\begin{lemma}[Transport and diagonal observations are covariant under a bundle frame change]\label{ma:reflected-component-56}
+For arbitrary original lower-order matrices the scaled constant drift is order \(\varepsilon\), while the potential is order \(\varepsilon^2\). The affine matrix \(G_\varepsilon\) in (V17) has its original factor \(1/2\), source value \(I_r\), constant first derivatives \(\varepsilon\mathsf B^j/2\) and zero Laplacian. Expanding the full conjugation on a test vector function gives the first-derivative term \(-2\partial_jG_\varepsilon+\varepsilon\mathsf B^jG_\varepsilon\), which is \(O(\varepsilon^2)\), and the zeroth-order term \(-\Delta G_\varepsilon+\varepsilon\mathsf B^j\partial_jG_\varepsilon\), also \(O(\varepsilon^2)\). The matrices retain their original order in both expressions. Since \(G_\varepsilon=I+O(\varepsilon)\) on the compact chart it is invertible there, and its inverse has the usual convergent finite-matrix Neumann series with the original multiplication order. Products or commutators of distinct drifts first occur at order two, not one. The effective normal drift is the original \(B^n-TI_r\) from (V16); this includes the geometric normal term. At the source, the Jacobian of (V16) and the original density are both \(1-\varepsilon T+O(\varepsilon^2)\). The source coefficient in the new coordinates is their full ratio \(\rho(e)^{-1}J(e)=1+O(\varepsilon^2)\), since the coordinate delta transforms with \(J(e)\). Thus no extra first-order source amplitude is lost in the graph calculation.
+
+On the reflected endpoint the original first-order gauge term is the complete affine expression in (V19). It is harmonic, agrees with the incident gauge on the wall and vanishes at \(u=0,z=-2\). For positive indices there is no leading amplitude to multiply it, so their first derivative receives no constant-drift correction. Smooth nonconstant drifts have the same constant first jet after scaling; their variation enters order two. The potential also first enters order two. Thus (V2) at first order has exactly its stated scope for arbitrary smooth complex lower coefficients, without assuming commutativity or selfadjointness.
+
+Under a smooth bundle-frame change \(T(q)\), the exact amplitude map is \(U_\nu(q,y)\mapsto T(q)^{-1}U_\nu(q,y)T(y)\). The full conjugated operator has first coefficient \(T^{-1}\beta^kT-2\sum_j a^{jk}T^{-1}\partial_jT\) and zeroth coefficient \(T^{-1}Q(T)\); the product calculation proves this map preserves the transport and source, with both endpoint factors retained. At \(q=y\) the point-source identity is unchanged. The constant zeroth-limit reflected amplitudes make the first diagonal variation transform by conjugation only. This is an exact frame receiver, not a replacement of the original matrices by scalar entries.
+\end{lemma}
+\begin{proof}
+For arbitrary original lower-order matrices the scaled constant drift is order \(\varepsilon\), while the potential is order \(\varepsilon^2\). The affine matrix \(G_\varepsilon\) in (V17) has its original factor \(1/2\), source value \(I_r\), constant first derivatives \(\varepsilon\mathsf B^j/2\) and zero Laplacian. Expanding the full conjugation on a test vector function gives the first-derivative term \(-2\partial_jG_\varepsilon+\varepsilon\mathsf B^jG_\varepsilon\), which is \(O(\varepsilon^2)\), and the zeroth-order term \(-\Delta G_\varepsilon+\varepsilon\mathsf B^j\partial_jG_\varepsilon\), also \(O(\varepsilon^2)\). The matrices retain their original order in both expressions. Since \(G_\varepsilon=I+O(\varepsilon)\) on the compact chart it is invertible there, and its inverse has the usual convergent finite-matrix Neumann series with the original multiplication order. Products or commutators of distinct drifts first occur at order two, not one. The effective normal drift is the original \(B^n-TI_r\) from (V16); this includes the geometric normal term. At the source, the Jacobian of (V16) and the original density are both \(1-\varepsilon T+O(\varepsilon^2)\). The source coefficient in the new coordinates is their full ratio \(\rho(e)^{-1}J(e)=1+O(\varepsilon^2)\), since the coordinate delta transforms with \(J(e)\). Thus no extra first-order source amplitude is lost in the graph calculation.
+
+On the reflected endpoint the original first-order gauge term is the complete affine expression in (V19). It is harmonic, agrees with the incident gauge on the wall and vanishes at \(u=0,z=-2\). For positive indices there is no leading amplitude to multiply it, so their first derivative receives no constant-drift correction. Smooth nonconstant drifts have the same constant first jet after scaling; their variation enters order two. The potential also first enters order two. Thus (V2) at first order has exactly its stated scope for arbitrary smooth complex lower coefficients, without assuming commutativity or selfadjointness.
+
+Under a smooth bundle-frame change \(T(q)\), the exact amplitude map is \(U_\nu(q,y)\mapsto T(q)^{-1}U_\nu(q,y)T(y)\). The full conjugated operator has first coefficient \(T^{-1}\beta^kT-2\sum_j a^{jk}T^{-1}\partial_jT\) and zeroth coefficient \(T^{-1}Q(T)\); the product calculation proves this map preserves the transport and source, with both endpoint factors retained. At \(q=y\) the point-source identity is unchanged. The constant zeroth-limit reflected amplitudes make the first diagonal variation transform by conjugation only. This is an exact frame receiver, not a replacement of the original matrices by scalar entries.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-operators-and-boundary-problems/src/reflected-wave-parametrices.md:1135-1139}
+\unituses{\ref{ma:reflected-component-35}, \ref{ma:reflected-component-38}, \ref{ma:reflected-component-11}}\end{unitnotes}
+
+\section{Manifold density operations}
+\begin{standing}Open ambient domains are Euclidean; distributions pair complex-linearly with compact smooth tests. Fourier transform uses exp(-i x dot xi), with inverse factor (2pi)\textasciicircum{}(-n). The derivative-growth sequence is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. W\_L denotes that wavefront and W\_infinity denotes ordinary smooth wavefront. All submanifolds here are embedded, relatively closed and without boundary. Densities are scalar distributions relative to the ambient Euclidean volume, and restriction to a submanifold uses its induced volume. Weights may be complex and vanish at points of their support. Empty determinants and zero-dimensional Gram volume factors are one. On a smooth manifold positive smooth background densities mu\_X and, for restriction, mu\_Y are fixed explicitly.\end{standing}
+\begin{proposition}[Specified ambient and submanifold densities determine the manifold intersection normalization]\label{ma:specified-ambient-and-submanifold-densities-determine-the-manifold-intersection-normalization-an01}
+On a smooth manifold, fix a positive smooth ambient density \(\mu_X\), and a positive smooth density \(\mu_Y\) on \(Y\) when taking restriction. A submanifold density \(\nu_Z\) defines the scalar distribution \(\nu_Z/\mu_X\): on a compactly supported test density \(f\mu_X\), its value is \(\int_Z f\,\nu_Z\). In a coordinate chart write \(\mu_X=m\,dx\), \(\mu_Y=n\,dS_Y\), \(\nu_Y=a\,dS_Y\), and \(\nu_Z=b\,dS_Z\), where \(m,n>0\). The corresponding scalar coefficients in (R4) are \(a/m\) and \(b/m\). Therefore the resulting distribution densities are
+\[
+ \mu_Y j_Y^*(\nu_Z/\mu_X)
+       =\frac{n\,b}{m\,\sigma}\,dS_W,\qquad
+ \mu_X(\nu_Y/\mu_X)(\nu_Z/\mu_X)
+       =\frac{ab}{m\,\sigma}\,dS_W.
+\]
+\end{proposition}
+\begin{proof}
+All coefficients on the right are evaluated on \(W\). These formulas follow from (R4) by multiplying the restricted scalar distribution by \(n\), and the ambient scalar product by \(m\), respectively. On overlaps, the proved pullback composition law, product covariance and scalar coordinate formula identify these distributions; their density expressions hence transform by the absolute Jacobian on \(W\) and glue. This proves the smooth-density assertion on a manifold with the specified background densities. Changing those backgrounds changes the numerical factors as displayed. The angle factor \(\sigma\) refers to the Euclidean measures of the chosen chart; it is not a metric-independent normalization.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/keeping-zero-covectors-in-kernel-operations.md:501-507}
+\unituses{\ref{ma:transverse-density-restriction-and-multiplication-divide-the-restricted-weights-by-the-angle-factor-an01}, \ref{ma:noncharacteristic-pullbacks-and-proper-integration-obey-their-precisely-admissible-calculus-identities-an01}, \ref{ma:flattening-a-scalar-surface-density}}\end{unitnotes}
+
+\section{Manifold tests and partitions}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. \end{standing}
+\begin{lemma}[Maximal atlases, local function classes and compact manifold partitions]\label{ma:maximal-atlases-local-function-classes-and-compact-manifold-partitions-an01}
+An atlas determines a unique maximal smooth atlas. Membership in \(C^k(X)\), \(0\le k\le\infty\), or \(L^p_{\mathrm{loc}}(X)\), \(0<p\le\infty\), can be checked in any defining atlas. A function supported compactly inside one chart extends by zero with the same regularity. Every open cover of \(X\) admits a locally finite smooth nonnegative partition of unity with each support compact in an assigned cover member and a chart. A compact subset of an open set has a smooth compact cutoff in that open set, equal to one near the compact subset.
+\end{lemma}
+\begin{proof}
+Adjoin every chart compatible with all charts of the given atlas. Two adjoined charts are compatible: near an overlap point choose an original chart containing that point and write their transition as the composition of their two transitions through that chart. Smoothness is local, so this proves compatibility on the whole overlap, for the inverse as well. The enlarged family covers \(X\), contains the original atlas and is maximal. Any compatible extension is contained in this family by its definition; hence the maximal atlas is unique.
+
+The finite chain rule preserves \(C^k\) under a smooth diffeomorphism. For \(0<p<\infty\), a compact coordinate change has bounded absolute Jacobian, and its inverse has bounded absolute Jacobian on the relevant compact image. The change-of-variables theorem used in Theorem 1.1 therefore bounds either integral of the \(p\)-th power by a finite constant times the other. Smooth diffeomorphisms preserve coordinate null sets by that same formula, so essential boundedness is also invariant. These local assertions extend over a compact set by a finite cover. Thus an atlas suffices for the definitions, including completed measurable functions modulo null sets. For extension by zero, the compact support is closed in \(X\) and lies inside the chart. Every point outside it has a neighborhood on which the extension is zero. Inside the chart the assertions are precisely the coordinate assertions just proved. This proves the claimed regularity without a boundary jump.
+
+\textbf{Proof of the partition assertion.} We use the compact-shell construction of the programme's \emph{From local energy to global divergence equations}, MG1--MG5, with smooth charts as in \emph{Detecting regularity without choosing coordinates}, BG1--BG2. Here is the construction with the needed topology explicit. Each point has a smaller coordinate ball whose closed ball remains in its chart. The inverse image of that closed ball is compact by Euclidean compactness and continuity, and is closed because \(X\) is Hausdorff. Given any open cover, the countable topological base selects a countable subcover: for each basic open set contained in some cover member, select one such member. Each point belongs to a basic open set contained in its original cover member.
+
+In particular select relatively compact coordinate balls \(V_1,V_2,\ldots\) covering \(X\). Starting with \(K_0=K_{-1}=\varnothing\), construct compact sets \(K_j\) by taking finite unions of closed coordinate balls. At each step include closures of the first \(j\) balls and enough additional balls whose interiors cover \(K_{j-1}\). Then
+\begin{equation*}
+K_j\subset\operatorname{int}K_{j+1},\qquad
+ X=\bigcup_j\operatorname{int}K_j .
+\tag{M2}
+\end{equation*}
+A finite original cover causes no problem: include its whole list at subsequent steps. Every compact set lies inside one of the increasing interiors, by a finite subcover.
+
+The compact shell \(A_j=K_j\setminus\operatorname{int}K_{j-1}\) lies in
+\(W_j=\operatorname{int}K_{j+1}\setminus K_{j-2}\).
+Around each point of \(A_j\), choose concentric chart balls of radii \(r,2r,3r\), the largest closed ball contained in \(W_j\) and an assigned member of the proposed open cover. Finitely many inner balls cover \(A_j\). Use the proved Euclidean smooth cutoff to obtain a function \(\beta_{j,\ell}\), equal to one on the inner ball, between zero and one, and supported in the middle closed ball. Pull it back and extend by zero. It is smooth by the preceding compact-support assertion.
+
+These supports are locally finite. The neighborhood \(\operatorname{int}K_N\) meets none of the balls from shells \(j\ge N+2\), since \(W_j\) excludes \(K_{j-2}\supset K_N\); each remaining shell supplied finitely many balls. The shells cover \(X\), since a point has a first index with membership in \(K_j\). Thus
+\begin{equation*}
+S=\sum_{j,\ell}\beta_{j,\ell}\ge1,\qquad
+ \theta_{j,\ell}=\frac{\beta_{j,\ell}}S,\qquad
+ \sum_{j,\ell}\theta_{j,\ell}=1 .
+\tag{M3}
+\end{equation*}
+Each sum is locally finite. The ordinary reciprocal and product rules prove smoothness at every order, with the same compact supports.
+
+For a compact \(K\subset O\) apply this to \(\{O,X\setminus K\}\). Sum the finitely many partition members assigned to \(O\) whose supports meet \(K\), and call the sum \(\chi\). Their supports form a compact subset of \(O\). Every unselected support misses \(K\), and their locally finite closed union is closed: locally it is a finite closed union. Its complement is a neighborhood of \(K\) on which the selected sum is one. This proves the cutoff assertion. If \(X\) is empty all assertions are vacuous. If \(n=0\), second countability and the singleton charts make \(X\) countable discrete; singleton cutoffs and their locally finite partition give the assertions directly. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:527-527}
+\unituses{\ref{ma:nonlinear-change-of-variables-including-completed-lebesgue-measures-an01}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:countable-euclidean-bases-local-finiteness}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. \end{standing}
+\begin{construction}[Smooth densities and the two manifold test spaces]\label{ma:smooth-densities-and-the-two-manifold-test-spaces-an01}
+A smooth density \(\rho\) is a family of smooth coefficients satisfying
+\begin{equation*}
+\rho_j=J_{ij}(\rho_i\circ F_{ij}).
+\tag{M5}
+\end{equation*}
+The symbol \(\rho_i|dx_i|\) records this law, not an orientation. The determinant chain rule proves the cocycle; \(J_{ij}>0\) is smooth because the nonzero determinant has locally constant sign. Compact smooth densities form \(\mathcal D(X;\Omega)\); compact smooth functions form \(\mathcal D(X)\). At fixed compact support, use the smooth derivative seminorms in finitely many compact chart neighborhoods. The product and chain rules make any two such choices equivalent. Both test spaces have the locally convex inductive-limit topology over compact supports, so a linear functional is continuous exactly when it obeys a finite derivative estimate on every fixed compact support. The seminorm argument in U008 (T1) proves this assertion equally for these chart seminorms: the inductive limit is the finest locally convex topology making the fixed-support inclusions continuous.
+\end{construction}
+\begin{proof}
+The symbol \(\rho_i|dx_i|\) records this law, not an orientation. The determinant chain rule proves the cocycle; \(J_{ij}>0\) is smooth because the nonzero determinant has locally constant sign. Compact smooth densities form \(\mathcal D(X;\Omega)\); compact smooth functions form \(\mathcal D(X)\). At fixed compact support, use the smooth derivative seminorms in finitely many compact chart neighborhoods. The product and chain rules make any two such choices equivalent. Both test spaces have the locally convex inductive-limit topology over compact supports, so a linear functional is continuous exactly when it obeys a finite derivative estimate on every fixed compact support. The seminorm argument in U008 (T1) proves this assertion equally for these chart seminorms: the inductive limit is the finest locally convex topology making the fixed-support inclusions continuous.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:573-578}
+\unituses{\ref{ma:maximal-atlases-local-function-classes-and-compact-manifold-partitions-an01}, \ref{ma:test-topology-and-local-finite-order-continuity}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
+
+\section{Scalar distributions in charts}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. Scalar chart coefficients satisfy u\_j=F\_ij\textasciicircum{}*u\_i.\end{standing}
+\begin{theorem}[Scalar distributions glued from any defining atlas]\label{ma:scalar-distributions-glued-from-any-defining-atlas-an01}
+Suppose an atlas is given distributions \(u_i\in\mathcal D'(V_i)\) satisfying
+\begin{equation*}
+u_j=F_{ij}^*u_i
+                 \quad\hbox{on every overlap}.
+\tag{M4}
+\end{equation*}
+There is a unique compatible family on the maximal atlas extending them. These families define scalar distributions on \(X\). The construction agrees with ordinary distributions when \(X\) is a Euclidean open set, and with scalar functions under coordinate composition. An order bound \(k\) is invariant under charts.
+\end{theorem}
+\begin{proof}
+In any new chart \(\lambda:U\to V\), use
+\((\kappa_i\circ\lambda^{-1})^*u_i\) on \(\lambda(U\cap U_i)\). On a triple overlap (M4) and the pullback composition identity (P5) make these distributions equal. The Euclidean gluing argument U021 B0 supplies one distribution on \(V\): its pairing is the finite sum of partitioned local pairings; a common refinement proves independence. In a second new chart the same composition law identifies both families on each original-chart overlap. Those overlaps cover the intersection, so locality gives their compatibility everywhere. An original chart recovers its prescribed value by its identity transition. Locality also proves uniqueness.
+
+The identity chart on a Euclidean open set makes the construction exactly its previous distribution space. For functions, (P2) and ordinary substitution give the pullback \(f\circ F_{ij}\). Thus the coordinate rule is scalar composition. Locally integrable functions give distributions by integration against coordinate test densities; the same change-of-variables formula gives (M4). If the local order is at most \(k\), Proposition 5.1 preserves that order under each diffeomorphism, and a fixed finite partition on each compact support preserves the same \(k\). The inverse chart change proves equivalence of order bounds. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:558-564}
+\unituses{\ref{ma:submersion-pullback-and-its-exact-finite-differentiability-cost-an01}, \ref{ma:maximal-atlases-local-function-classes-and-compact-manifold-partitions-an01}, \ref{ma:chain-multiplier-and-composition-identities-for-submersion-pullback-an01}, \ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:nonlinear-change-of-variables-including-completed-lebesgue-measures-an01}}\end{unitnotes}
+
+\section{Sphere distributions}
+\begin{standing}n is an integer at least1, X=R\textasciicircum{}n minus\{0\}, and S is its unit sphere. Distribution pairings are complex-linear without conjugation. D\_t u(phi)=t\textasciicircum{}(-n)u(phi(./t)) for t>0, t\textasciicircum{}a=exp(a log t) uses the real logarithm, and E=sum x\_j partial\_j has test transpose -n-E. For n=1 the sphere is\{-1,1\}, its test space is C\textasciicircum{}2, and its surface measure is counting measure. Angular tests use q\_m(g)=max\_(|alpha|<=m) sup\_(1/2<=|x|<=2)|partial\textasciicircum{}alpha[g(x/|x|)]|; angular distributions are continuous for these increasing seminorms.\end{standing}
+\begin{unit}[Radial lifts define the usual sphere test topology and angular distributions]\label{ma:sphere-tests-radial-lift-topology-and-angular-distributions}
+For \(n\ge2\), write \(S=\mathbb S^{n-1}\), \(X=\mathbb R^n\setminus\{0\}\), and \(\omega(x)=x/|x|\). The positive square root and chain rule make \(\omega\) smooth on \(X\). Define \(C^\infty(S)\) to be the functions \(g:S\to\mathbb C\) for which
+\[
+ g^\circ(x)=g(\omega(x))
+\]
+is smooth on \(X\). Give this space the increasing seminorms
+\begin{equation*}
+q_m(g)=\max_{|\alpha|\le m}
+       \sup_{1/2\le|x|\le2}|\partial^\alpha g^\circ(x)|,
+ \qquad m=0,1,\ldots.
+\tag{A1}
+\end{equation*}
+These are finite by compactness. They include the sup norm, so separate functions.
+
+This definition agrees with smoothness in ordinary sphere charts. Explicit charts solve one coordinate as
+\(\omega_j=\pm\sqrt{1-|y|^2}\), where \(y\) consists of the other coordinates and \(|y|<1\). Restrict them to the closed sets \(\pm\omega_j\ge1/(2\sqrt n)\); their interiors cover \(S\), because at least one \(|\omega_j|\ge1/\sqrt n\). Chart derivatives of \(g\) are derivatives of \(g^\circ\) composed with these smooth graph maps. Conversely \(g^\circ\) is locally the chart expression composed with the coordinate projection of \(\omega(x)\). Repeated chain and product rules on the finitely many compact chart pieces bound derivatives in either description by finitely many derivatives in the other. Thus (A1) gives the usual smooth topology, with no manifold-distribution theorem required.
+
+The identity \(g^\circ(tx)=g^\circ(x)\), differentiated in \(x\), gives
+\begin{equation*}
+\partial^\alpha g^\circ(r\omega)
+     =r^{-|\alpha|}\partial^\alpha g^\circ(\omega),\qquad r>0.
+\tag{A2}
+\end{equation*}
+Consequently all derivatives on any fixed compact annulus are bounded by \(Cq_m(g)\). Multiplication by a fixed smooth sphere function is continuous by the product rule; reflection \(g(\omega)\mapsto g(-\omega)\) preserves each \(q_m\).
+
+An angular distribution is a continuous complex-linear functional \(T\) on this space. Continuity is equivalent to
+\begin{equation*}
+|T(g)|\le Cq_m(g)
+\tag{A3}
+\end{equation*}
+for some \(C,m\). Indeed a zero neighborhood involves only finitely many of the increasing seminorms; rescale by their largest one, with the zero-seminorm case settled by arbitrary scalar multiples. A set of sphere tests is bounded exactly when each \(q_m\) is uniformly bounded on it, directly from the finite-seminorm neighborhood definition.
+
+For \(n=1\), take \(S=\{-1,1\}\), \(C^\infty(S)=\mathbb C^2\), and \(q_m(g)=\max(|g(-1)|,|g(1)|)\) for every \(m\). The radial lift is constant on each half-line. Every statement above and below has this interpretation.
+\end{unit}
+\begin{proof}
+These are finite by compactness. They include the sup norm, so separate functions.
+
+This definition agrees with smoothness in ordinary sphere charts. Explicit charts solve one coordinate as
+\(\omega_j=\pm\sqrt{1-|y|^2}\), where \(y\) consists of the other coordinates and \(|y|<1\). Restrict them to the closed sets \(\pm\omega_j\ge1/(2\sqrt n)\); their interiors cover \(S\), because at least one \(|\omega_j|\ge1/\sqrt n\). Chart derivatives of \(g\) are derivatives of \(g^\circ\) composed with these smooth graph maps. Conversely \(g^\circ\) is locally the chart expression composed with the coordinate projection of \(\omega(x)\). Repeated chain and product rules on the finitely many compact chart pieces bound derivatives in either description by finitely many derivatives in the other. Thus (A1) gives the usual smooth topology, with no manifold-distribution theorem required.
+
+The identity \(g^\circ(tx)=g^\circ(x)\), differentiated in \(x\), gives
+\begin{equation*}
+\partial^\alpha g^\circ(r\omega)
+     =r^{-|\alpha|}\partial^\alpha g^\circ(\omega),\qquad r>0.
+\tag{A2}
+\end{equation*}
+Consequently all derivatives on any fixed compact annulus are bounded by \(Cq_m(g)\). Multiplication by a fixed smooth sphere function is continuous by the product rule; reflection \(g(\omega)\mapsto g(-\omega)\) preserves each \(q_m\).
+
+An angular distribution is a continuous complex-linear functional \(T\) on this space. Continuity is equivalent to
+\begin{equation*}
+|T(g)|\le Cq_m(g)
+\tag{A3}
+\end{equation*}
+for some \(C,m\). Indeed a zero neighborhood involves only finitely many of the increasing seminorms; rescale by their largest one, with the zero-seminorm case settled by arbitrary scalar multiples. A set of sphere tests is bounded exactly when each \(q_m\) is uniformly bounded on it, directly from the finite-seminorm neighborhood definition.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/angular-foundations-U018.md:9-40}
+\unituses{\ref{ma:euclidean-norm-and-completeness}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
+\section{Surface measure construction}
+\begin{standing}X is open in C\textasciicircum{}n, n>=1, and f is holomorphic with no identically zero connected component. u=log|f| has value minus infinity at zeros and represents its locally integrable distribution. All distribution pairings are complex linear. partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark, and Delta=4sum\_j L\_ej. A pure zero branch means f=g h\textasciicircum{}m locally, where g and h are holomorphic, g never vanishes, dh never vanishes and m is a positive integer. Z is the set of such zero points. The Euclidean Gram surface measure on Z has real dimension2n-2 and is extended by zero off Z. Its ambient local finiteness is not assumed before the main theorem. Multiplicity and reduced-equation invariance are supplied by the separately recovered invariance lemma. d lambda and dA denote Lebesgue measures in complex coordinate bases and in the complex plane. Disk and ball symbols mean open sets. Orthonormal complex changes of coordinates are unitary, and preserve real Lebesgue measure. In dimension zero the measure is counting measure and the empty determinant is1. The chosen charts are injective C1 parametrizations of real dimension2n-2, have injective differentials and C1 inverse transitions given by the graph projections. The conclusion is a Borel measure on Z extended by zero to X; ambient local finiteness is explicitly not yet claimed.\end{standing}
+\begin{lemma}[compatible gram densities define a borel measure on pure branches]\label{ma:compatible-gram-densities-define-a-borel-measure-on-pure-branches}
+For an injective \(C^1\) parametrization \(\gamma:O\subset\mathbb R^{2n-2}\to Z\) with injective differential and \(C^1\) chart transitions, define
+
+\begin{equation*}
+dS=\sqrt{\det(D\gamma^{\mathsf T}D\gamma)}\,dx .
+\tag{3.1}
+\end{equation*}
+
+If another parametrization is \(\gamma\circ\chi\), its Gram matrix is \(D\chi^{\mathsf T}(D\gamma^{\mathsf T}D\gamma)D\chi\). Determinant multiplicativity gives the factor \(|\det D\chi|\) in the square root. Lemma 3.0 proves equality of the resulting measures on every Borel subset of the overlap. In our charts the inverse is an ambient linear projection restricted to the graph, so the transition and its inverse are indeed \(C^1\); no inverse-function theorem is being presumed.
+
+The pure-branch neighborhoods make \(Z\) relatively open in the closed set \(\{f=0\}\), hence Borel. Euclidean space has a countable base of rational balls, and any subspace does as well. Selecting one covering chart for each contained basic neighborhood produces a countable subcover. Partition this cover into disjoint Borel pieces by removing earlier charts and sum their chart measures. Compatibility proves independence of the cover and partition. This defines a measure even before ambient finiteness is known. When \(n=1\), charts have dimension zero and \(dS\) is counting measure.
+\end{lemma}
+\begin{proof}
+If another parametrization is \(\gamma\circ\chi\), its Gram matrix is \(D\chi^{\mathsf T}(D\gamma^{\mathsf T}D\gamma)D\chi\). Determinant multiplicativity gives the factor \(|\det D\chi|\) in the square root. Lemma 3.0 proves equality of the resulting measures on every Borel subset of the overlap. In our charts the inverse is an ambient linear projection restricted to the graph, so the transition and its inverse are indeed \(C^1\); no inverse-function theorem is being presumed.
+
+The pure-branch neighborhoods make \(Z\) relatively open in the closed set \(\{f=0\}\), hence Borel. Euclidean space has a countable base of rational balls, and any subspace does as well. Selecting one covering chart for each contained basic neighborhood produces a countable subcover. Partition this cover into disjoint Borel pieces by removing earlier charts and sum their chart measures. Compatibility proves independence of the cover and partition. This defines a measure even before ambient finiteness is known. When \(n=1\), charts have dimension zero and \(dS\) is counting measure.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/zero-hypersurfaces-as-curvature-measures.md:166-175}
+\unituses{\ref{ma:nonlinear-change-of-variables-including-completed-lebesgue-measures-an01}, \ref{ma:a-simple-holomorphic-equation-has-a-unique-local-graph}, \ref{ma:pure-holomorphic-zero-branches-and-reduced-differential-conventions}, \ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-determinant-and-elimination}, \ref{ma:finite-inner-product-explicit-bounds}, \ref{ma:countable-euclidean-bases-local-finiteness}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:euclidean-lebesgue-measure-construction}, \ref{ma:general-measure-completion-convergence}}\end{unitnotes}
+
+\section{Tangent and cotangent bundles}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. Tangent vectors here are real distribution densities, of order AT MOST one, supported in \{x\} and annihilating 1. The zero vector must be included.\end{standing}
+\begin{theorem}[Tangent vectors as first-order point distribution densities]\label{ma:tangent-vectors-as-first-order-point-distribution-densities-an01}
+At \(x\in X\), let \(T_xX\) be the real distribution densities of order at most one supported in \(\{x\}\) and annihilating the constant function \(1\). Then \(T_xX\) is an \(n\)-dimensional real vector space. In coordinates \(z=\kappa(x)\), its elements have the unique form
+\begin{equation*}
+t(\phi)=\sum_{a=1}^n v^a
+                    \partial_{z_a}(\phi\circ\kappa^{-1})(\kappa(x)).
+\tag{B6}
+\end{equation*}
+They satisfy the derivation rule \(t(\phi\psi)=\phi(x)t(\psi)+\psi(x)t(\phi)\). The union \(TX\) is a smooth rank-\(n\) vector bundle. A smooth map \(F:X\to Y\) has a smooth tangent map
+\begin{equation*}
+dF_x:T_xX\longrightarrow T_{F(x)}Y,\qquad
+                  (dF_x t)(\psi)=t(\psi\circ F).
+\tag{B7}
+\end{equation*}
+It obeys the chain rule, without an injectivity or submersion assumption.
+\end{theorem}
+\begin{proof}
+A distribution density with point support acts on any smooth function near that point: multiply by a compact cutoff equal to one there. Two such choices differ by a function vanishing on a neighborhood of the support, so locality makes their pairings equal. Thus the condition \(t(1)=0\) is well defined. Under a chart, Theorem 6.3 sends it to an ordinary coordinate distribution of the same order and point support. The point specialization of Jets, supported distributions and local operators, Theorem 3.1 gives
+\begin{equation*}
+t(\phi)=c\,\phi(x)+\sum_a v^a\partial_a\phi(x).
+\tag{B8}
+\end{equation*}
+Here \(v^a\) is the negative of the coefficient of \(\partial_a\delta_x\), since that distribution pairs as \(-\partial_a\phi(x)\). The value on \(1\) removes \(c\). Conversely each vector \(v\) in (B6) defines such a density. Its continuity is bounded by the first test derivatives, and its support is in \(\{x\}\). Cutoff coordinate functions isolate every \(v^a\), proving uniqueness and dimension. The usual first product rule gives the derivation identity. The zero vector is included; ``order at most one'' is essential to this vector-space definition.
+
+For completeness, the first-jet implication used in (B8) can be seen directly. Subtract from a test its degree-one Taylor polynomial at the point, times a cutoff equal to one there. The remainder \(r\) has \(r(x)=0\) and \(dr(x)=0\). On a ball of radius \(O(\varepsilon)\), Taylor's formula gives \(r=o(\varepsilon)\), \(dr=o(1)\). Multiplication by a cutoff \(\chi((z-x)/\varepsilon)\) has \(C^1\) norm \(o(1)\), since the cutoff derivative costs only \(\varepsilon^{-1}\). Point support makes its pairing equal to \(t(r)\), and the order-one bound makes that pairing tend to zero. This proves exactly the required first-jet factorization.
+
+If \(z_j=h_{ji}(z_i)\), the chain rule in (B6) gives
+\begin{equation*}
+v_j=Dh_{ji}(z_i)v_i .
+\tag{B9}
+\end{equation*}
+These invertible matrices satisfy (B1), so Lemma 7.1 gives a smooth bundle; its fibers are the already defined \(T_xX\). A smooth section has smooth components \(v^a(x)\), and acts on functions by the first-order operator \(\sum_a v^a\partial_a\), with zero constant term. Conversely such locally compatible operators give a vector field by (B9).
+
+In (B7) only the germ of \(\psi\circ F\) at \(x\) is needed, so its support need not be compact. In charts the formula is
+\begin{equation*}
+(x,v)\longmapsto(F(x),DF(x)v).
+\tag{B10}
+\end{equation*}
+It is smooth, its output is a first-order point derivation at \(F(x)\), and ordinary differentiation proves \(d(G\circ F)=dG\circ dF\) and \(d\,\mathrm{id}=\mathrm{id}\). A curve \(\gamma:I\to X\) has velocity \(d\gamma_s(1)\), which evaluates \(\phi\) as \(\frac d{ds}\phi(\gamma(s))\). For a \(C^k\) map, \(k\ge1\), (B10) defines the \(C^{k-1}\) tangent map as well. In dimension zero all fibers and all tangent maps are zero. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:703-715}
+\unituses{\ref{ma:the-two-distribution-dualities-and-identification-by-a-positive-density-an01}, \ref{ma:vector-bundles-from-transition-cocycles-and-their-distribution-sections-an01}, \ref{ma:compact-plane-distributions-and-sharp-coefficient-orders}, \ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:integral-taylor-formulas-on-compact-neighborhoods}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
+
+\section{Transverse densities}
+\begin{standing}Open ambient domains are Euclidean; distributions pair complex-linearly with compact smooth tests. Fourier transform uses exp(-i x dot xi), with inverse factor (2pi)\textasciicircum{}(-n). The derivative-growth sequence is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. W\_L denotes that wavefront and W\_infinity denotes ordinary smooth wavefront. All submanifolds here are embedded, relatively closed and without boundary. Densities are scalar distributions relative to the ambient Euclidean volume, and restriction to a submanifold uses its induced volume. Weights may be complex and vanish at points of their support. Empty determinants and zero-dimensional Gram volume factors are one. \end{standing}
+\begin{lemma}[Transverse embedded intersections admit simultaneous constraint coordinates]\label{ma:transverse-embedded-intersections-admit-simultaneous-constraint-coordinates-an01}
+Let \(Y,Z\) be relatively closed smooth embedded submanifolds without boundary in an open \(X\subset\mathbb R^n\), of codimensions \(p,q\). Assume they are transverse:
+\(T_xY+T_xZ=\mathbb R^n\) for every \(x\in W=Y\cap Z\).
+Then \(W\) is a relatively closed embedded submanifold of dimension \(n-p-q\). Indeed, local defining functions for \(Y,Z\) have independent differentials together: a dependence would give a nonzero covector in both normal spaces. Apply the coordinate-completion lemma in Regular level sets and transverse convolution, Lemma 0.2, to their joint map. It gives a local diffeomorphism
+\[
+ x=h(r,s,t),\qquad Y=\{r=0\},\quad Z=\{s=0\},\quad
+ W=\{r=s=0\},
+\]
+where \(r\in\mathbb R^p\), \(s\in\mathbb R^q\), and \(t\in\mathbb R^{n-p-q}\).
+\end{lemma}
+\begin{proof}
+Then \(W\) is a relatively closed embedded submanifold of dimension \(n-p-q\). Indeed, local defining functions for \(Y,Z\) have independent differentials together: a dependence would give a nonzero covector in both normal spaces. Apply the coordinate-completion lemma in Regular level sets and transverse convolution, Lemma 0.2, to their joint map. It gives a local diffeomorphism
+\[
+ x=h(r,s,t),\qquad Y=\{r=0\},\quad Z=\{s=0\},\quad
+ W=\{r=s=0\},
+\]
+where \(r\in\mathbb R^p\), \(s\in\mathbb R^q\), and \(t\in\mathbb R^{n-p-q}\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/keeping-zero-covectors-in-kernel-operations.md:386-393}
+\unituses{\ref{ma:constraint-coordinates-with-smooth-parameters-an01}, \ref{ma:finite-rank-nullity-and-quotients}}\end{unitnotes}
+\begin{standing}Open ambient domains are Euclidean; distributions pair complex-linearly with compact smooth tests. Fourier transform uses exp(-i x dot xi), with inverse factor (2pi)\textasciicircum{}(-n). The derivative-growth sequence is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. W\_L denotes that wavefront and W\_infinity denotes ordinary smooth wavefront. All submanifolds here are embedded, relatively closed and without boundary. Densities are scalar distributions relative to the ambient Euclidean volume, and restriction to a submanifold uses its induced volume. Weights may be complex and vanish at points of their support. Empty determinants and zero-dimensional Gram volume factors are one. \end{standing}
+\begin{lemma}[The transverse intersection angle is a positive basis-independent Gram determinant]\label{ma:the-transverse-intersection-angle-is-a-positive-basis-independent-gram-determinant-an01}
+At \(x\in W\), choose matrices \(N_Y,N_Z\) whose columns are orthonormal bases of the Euclidean normal spaces to \(Y,Z\). Put \(C=N_Y^TN_Z\). The positive quantity
+\begin{equation*}
+\sigma(Y,Z;x)
+ =\sqrt{\det
+       \begin{pmatrix}I_p&C\\ C^T&I_q\end{pmatrix}}
+ =\sqrt{\det(I_q-C^TC)}
+ =\sqrt{\det(I_p-CC^T)}
+\tag{R1}
+\end{equation*}
+is independent of those bases, symmetric in \(Y,Z\), smooth on \(W\), and at most one. In the simultaneous coordinates above, write \(J_X=|\det Dh|\), and let \(J_Y,J_Z,J_W\) be the Gram volume factors of \(h(0,s,t)\), \(h(r,0,t)\), and \(h(0,0,t)\), respectively. At \(r=s=0\),
+\begin{equation*}
+\sigma=\frac{J_XJ_W}{J_YJ_Z}.
+\tag{R2}
+\end{equation*}
+Every empty determinant and every zero-dimensional volume factor equals one.
+\end{lemma}
+\begin{proof}
+Transversality says that the normal columns of \((N_Y,N_Z)\) are independent. Their Gram matrix in (R1) is therefore positive definite. Block elimination, first with \(I_p\) and then with \(I_q\), proves the two determinant equalities. Orthogonal changes in the separate frames conjugate that matrix by an orthogonal block matrix, leaving its determinant unchanged. Local smooth frames are obtained by Gram--Schmidt from the smooth independent defining differentials. Thus \(\sigma\) is smooth and positive. The positive matrix \(I_q-C^TC\) has eigenvalues in \((0,1]\): its quadratic form is \(|v|^2-|Cv|^2\), bounded above by \(|v|^2\). Real symmetric diagonalization gives \(0<\sigma\le1\).
+
+Here are the full coordinate factors in (R2). Set \(G=Dh^TDh\), and denote a principal submatrix by its coordinate block. Then \(J_X^2=\det G\), \(J_Y^2=\det G_{s,t}\), \(J_Z^2=\det G_{r,t}\), and \(J_W^2=\det G_t\). For any coordinate block \(A\) of a positive definite matrix,
+\begin{equation*}
+\det (G^{-1})_A=\frac{\det G_{A^c}}{\det G}.
+\tag{R3}
+\end{equation*}
+To prove this identity, permute coordinates so that \(G=\begin{pmatrix}B&E\\E^T&D\end{pmatrix}\), with \(B\) indexed by \(A\). Multiplying by the triangular elimination matrices gives
+\(\det G=\det D\,\det(B-ED^{-1}E^T)\).
+Solving the same block equations gives
+\((G^{-1})_A=(B-ED^{-1}E^T)^{-1}\).
+This proves (R3); the empty-block cases follow directly.
+
+The rows of \(Dh^{-1}\) indexed by \(r\) span the normal covectors to \(Y\), and the rows indexed by \(s\) span those to \(Z\). Their joint Gram matrix is \((G^{-1})_{r,s}\). Orthonormalizing each group multiplies its Gram determinant by the reciprocal of the separate determinants. Consequently
+\[
+ \sigma^2
+ =\frac{\det(G^{-1})_{r,s}}
+        {\det(G^{-1})_r\,\det(G^{-1})_s}
+ =\frac{J_W^2/J_X^2}{(J_Y^2/J_X^2)(J_Z^2/J_X^2)}.
+\]
+Taking positive square roots proves (R2). The same argument covers \(p=0\), \(q=0\), and \(p+q=n\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/keeping-zero-covectors-in-kernel-operations.md:395-409}
+\unituses{\ref{ma:transverse-embedded-intersections-admit-simultaneous-constraint-coordinates-an01}, \ref{ma:a-principal-inverse-minor-is-the-complementary-gram-minor-divided-by-the-determinant-an01}, \ref{ma:finite-determinant-and-elimination}, \ref{ma:finite-gram-residuals-and-projection}, \texttt{OA:NCG-FOLIATIONS/characteristic-classes-and-the-weil-homomorphism\#7}}\end{unitnotes}

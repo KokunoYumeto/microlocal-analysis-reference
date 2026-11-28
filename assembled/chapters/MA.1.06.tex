@@ -1,0 +1,1503 @@
+% MA MA.1.06: Pullbacks, pushforwards and composition of kernels (smooth case). Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Pullbacks, pushforwards and composition of kernels (smooth case)}
+\chaptermark{Pullbacks}
+\label{ma:MA.1.06}
+\begin{chapterintro}
+Smooth changes of variables, integration along fibers and composition of kernels require careful control of supports and Jacobians. The planned chapter develops these operations in the smooth setting before the wavefront restrictions of Part 3 are introduced.
+\end{chapterintro}
+
+\section{Analytic transport examples}
+\begin{standing}Pairings are complex-linear, with ordinary distributional derivatives and no conjugation of tests. n>=1. An analytic functional carried by compact K in C\textasciicircum{}n is a linear functional on entire tests with |u(f)|<=C\_Omega sup\_Omega|f| for every complex open neighborhood Omega of K; A prime(empty)=0. For the real-carrier assertions K is a compact subset of R\textasciicircum{}n and K\_epsilon=\{dist(Re z,K)+2|Im z|<=epsilon\}. The bilinear square z dot z contains no conjugation. Point moments are a\_alpha=u(z\textasciicircum{}alpha), so the derivative series coefficient is a\_alpha/alpha factorial. A carrier is not automatically a smallest carrier. The planar path results use one complex variable; a regular simple arc is an injective C1 map with nonzero derivative, including one-sided endpoint derivatives. A minimal carrier has no proper compact carrier subset; a smallest carrier is contained in every carrier. \end{standing}
+\begin{exercise}[Affine analytic pullback of a point mass retains the inverse absolute determinant in its Fourier–Laplace transform]\label{ma:affine-analytic-pullback-of-a-point-mass-retains-the-inverse-absolute-determinant-in-its-fourier-laplace-transform-an01}
+Let \(F(x)=Ax+b\) with real invertible \(A\), and let \(u=\delta_{y_0}\). Compute \(F^*u\) and its Fourier--Laplace transform.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The inverse is \(h(y)=A^{-1}(y-b)\), so (O1) gives \(F^*u=|\det A|^{-1}\delta_{A^{-1}(y_0-b)}\). Its transform is \(|\det A|^{-1}\exp(-iA^{-1}(y_0-b)\cdot\zeta)\). This is a pullback of a distribution, and the absolute determinant is required by the change-of-variables convention. The pushforward \(F_*\delta_{x_0}=\delta_{Ax_0+b}\) has no determinant factor.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/analytic-tests-and-real-carriers.md:482-482}
+\unituses{\ref{ma:analytic-functionals-admit-derivatives-local-analytic-multipliers-tensors-transport-and-convolution-with-exact-carrier-bounds-an01}, \ref{ma:the-fourier-laplace-transform-of-a-real-carried-analytic-functional-is-entire-injective-and-has-every-epsilon-exponential-growth-an01}}\end{unitnotes}
+
+\section{Causal classical point sources}
+\begin{standing}All distributions act complex linearly on smooth compact tests, with partial\_j T(phi)=-T(partial\_j phi). Multiplication by a smooth h is hT(phi)=T(h phi). No growth condition at infinity is imposed for Dprime. H is the positive half-line indicator, and a point mass or its derivative uses the stated distributional convention. Proper convolution uses closed support envelopes and compact preimages under addition. A is an invertible real dbyd matrix and T is a distribution on all R\textasciicircum{}d.\end{standing}
+\begin{lemma}[Linear pullback has the coordinate chain rule and exact delta Jacobian]\label{ma:linear-distribution-pullback-with-every-derivative-and-delta-jacobian}
+For coordinate changes used below we record the needed distributional rule. If \(A\) is an invertible real linear map in \(d\) variables, define
+\begin{equation*}
+(A^*T)(\phi)=|\det A|^{-1}T(\phi\circ A^{-1}).
+\tag{4.0g}
+\end{equation*}
+The test on the right is smooth with compact support, and its seminorms are bounded by finitely many of those of \(\phi\). This defines a distribution. Linear substitution proves agreement with \(T(Az)\) for a density. Applying the ordinary chain rule to the test in (4.0g) gives
+\begin{equation*}
+\partial_{z_j}A^*T=\sum_k A_{kj}A^*(\partial_{y_k}T),
+\qquad A^*\delta_0=|\det A|^{-1}\delta_0.
+\tag{4.0h}
+\end{equation*}
+For the derivative identity, expand each derivative of \(\phi\circ A^{-1}\) and use \(\sum_k(A^{-1})_{ik}A_{kj}=\delta_{ij}\). This proves all later operator and delta changes directly on tests.
+\end{lemma}
+\begin{proof}
+The test on the right is smooth with compact support, and its seminorms are bounded by finitely many of those of \(\phi\). This defines a distribution. Linear substitution proves agreement with \(T(Az)\) for a density. Applying the ordinary chain rule to the test in (4.0g) gives
+\begin{equation*}
+\partial_{z_j}A^*T=\sum_k A_{kj}A^*(\partial_{y_k}T),
+\qquad A^*\delta_0=|\det A|^{-1}\delta_0.
+\tag{4.0h}
+\end{equation*}
+For the derivative identity, expand each derivative of \(\phi\circ A^{-1}\) and use \(\sum_k(A^{-1})_{ik}A_{kj}=\delta_{ij}\). This proves all later operator and delta changes directly on tests.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/causal-point-sources-and-characteristic-cones.md:332-343}
+\unituses{\ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:finite-determinant-and-elimination}, \ref{ma:test-topology-and-local-finite-order-continuity}}\end{unitnotes}
+
+\section{Distribution coordinate changes}
+\begin{standing}Distributions are complex-linear on D(R\textasciicircum{}n)=C\_c\textasciicircum{}infinity(R\textasciicircum{}n), with no conjugation, and partial\_j T(phi)=-T(partial\_j phi). Delta0(phi)=phi(0), Delta=sum\_j partial\_j\textasciicircum{}2, r=|x|, and sigma\_(n-1) is Euclidean surface area of the unit sphere. Integration and every pullback use ordinary Lebesgue density, hence absolute Jacobians. All local integrability and distribution equalities include the origin unless expressly punctured. Weak entire dependence means entire dependence of every compact-test pairing; no growth condition at infinity is imposed. Here n=3, a is any complex number, Q\_a=Delta+a\textasciicircum{}2, E\_a\textasciicircum{}plus/minus=-exp(plus/minus i a r)/(4pi r), and Phi3=-1/(4pi r), all interpreted as locally integrable distributions. B has rows(1,1,0),(0,2,0),(0,0,-3), G=BB\textasciicircum{}T, and T is any distribution on R3.\end{standing}
+\begin{lemma}[The specified linear pullback transposes the ellipsoidal operator]\label{ma:fixed-linear-pullback-transposes-the-ellipsoidal-operator}
+For clarity, define the pullback of any distribution \(T\) by
+\(\langle T(B^{-1}\,\cdot),\phi\rangle
+=|\det B|\langle T,\phi(B\,\cdot)\rangle\).
+This is a distribution, since test composition preserves compact supports and bounds every derivative seminorm by a fixed finite sum of seminorms. For a locally integrable function it agrees with ordinary substitution by the proved linear change-of-variables formula.
+On smooth tests,
+\[
+\Delta_y[\phi(By)]
+=\sum_{j,k}(BB^T)_{jk}(\partial_j\partial_k\phi)(By).
+\]
+Transposing this exact identity proves
+\((G:D_x^2)[T(B^{-1}\,\cdot)]=(\Delta_yT)(B^{-1}\,\cdot)\).
+In particular,
+
+\begin{equation*}
+\delta_0(B^{-1}\,\cdot)=|\det B|\delta_0=6\delta_0.
+\tag{5.10}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+For clarity, define the pullback of any distribution \(T\) by
+\(\langle T(B^{-1}\,\cdot),\phi\rangle
+=|\det B|\langle T,\phi(B\,\cdot)\rangle\).
+This is a distribution, since test composition preserves compact supports and bounds every derivative seminorm by a fixed finite sum of seminorms. For a locally integrable function it agrees with ordinary substitution by the proved linear change-of-variables formula.
+On smooth tests,
+\[
+\Delta_y[\phi(By)]
+=\sum_{j,k}(BB^T)_{jk}(\partial_j\partial_k\phi)(By).
+\]
+Transposing this exact identity proves
+\((G:D_x^2)[T(B^{-1}\,\cdot)]=(\Delta_yT)(B^{-1}\,\cdot)\).
+In particular,
+
+\begin{equation*}
+\delta_0(B^{-1}\,\cdot)=|\det B|\delta_0=6\delta_0.
+\tag{5.10}
+\end{equation*}
+
+Indeed its test pairing is \(6\phi(0)\). Apply the identity to \(T=E_a^+\) and divide by six:
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/radial-sources-and-quadratic-logarithms.md:466-481}
+\unituses{\ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:test-topology-and-local-finite-order-continuity}, \ref{ma:finite-coordinate-matrix-comparison}}\end{unitnotes}
+
+\section{Kernel composition examples}
+\begin{standing}Open ambient domains are Euclidean; distributions pair complex-linearly with compact smooth tests. Fourier transform uses exp(-i x dot xi), with inverse factor (2pi)\textasciicircum{}(-n). The derivative-growth sequence is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. W\_L denotes that wavefront and W\_infinity denotes ordinary smooth wavefront. All submanifolds here are embedded, relatively closed and without boundary. Densities are scalar distributions relative to the ambient Euclidean volume, and restriction to a submanifold uses its induced volume. Weights may be complex and vanish at points of their support. Empty determinants and zero-dimensional Gram volume factors are one. \end{standing}
+\begin{exercise}[Linear delta kernels compose with the exact absolute determinant weight and primed signs]\label{ma:linear-delta-kernels-compose-with-the-exact-absolute-determinant-weight-and-primed-signs-an01}
+For nonzero real \(a,b\), let \(K_a(x,y)=\delta_0(x-ay)\). Compute its action, its primed covectors and \(K_a\circ K_b\). Specialize to \(a=2,b=-1\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Integrating first in \(y\) after the affine substitution \(r=x-ay\) gives \(K_a f(x)=|a|^{-1}f(x/a)\). This formula for distributions is the pullback by \(x\mapsto x/a\), multiplied by \(|a|^{-1}\); it also follows by smooth conic approximation. Exact submersion covariance gives covectors \((\xi,-a\xi)\) on \(x=ay\), so the primed relation has \(\eta=a\xi\). Its two endpoint-axis sets are empty. Both linear kernels are proper over either base variable. The composed action is \(|ab|^{-1}f(x/(ab))\), and uniqueness of a distribution from product tests gives \(K_a\circ K_b=K_{ab}\); there is no additional scalar multiplying this kernel. Matching gives \(\eta=a\xi\), \(\zeta=b\eta=ab\xi\). For \(a=2,b=-1\), the action is \(f(-x/2)/2\), and \(\zeta=-2\xi\), with middle covector \(2\xi\). This checks the sign reversal in the priming convention and the absolute value in the density weight separately. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/keeping-zero-covectors-in-kernel-operations.md:646-646}
+\unituses{\ref{ma:every-analytic-submersion-has-an-exact-derivative-growth-wavefront-pullback-an01}, \ref{ma:analytic-changes-of-coordinates-transport-every-growth-wavefront-exactly-an01}, \ref{ma:conic-smooth-approximation-makes-tensor-pullback-and-proper-integration-sequentially-continuous-an01}, \ref{ma:a-kernel-acts-uniquely-on-conically-admissible-singular-inputs-with-its-output-axis-term-an01}, \ref{ma:kernel-composition-matches-every-intermediate-covector-including-zero-an01}, \ref{ma:existence-iterated-evaluation-and-support-of-tensor-distributions}, \ref{ma:dirac-wavefront-at-every-growth-scale}}\end{unitnotes}
+\begin{standing}Open ambient domains are Euclidean; distributions pair complex-linearly with compact smooth tests. Fourier transform uses exp(-i x dot xi), with inverse factor (2pi)\textasciicircum{}(-n). The derivative-growth sequence is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. W\_L denotes that wavefront and W\_infinity denotes ordinary smooth wavefront. All submanifolds here are embedded, relatively closed and without boundary. Densities are scalar distributions relative to the ambient Euclidean volume, and restriction to a submanifold uses its induced volume. Weights may be complex and vanish at points of their support. Empty determinants and zero-dimensional Gram volume factors are one. \end{standing}
+\begin{exercise}[Smooth constant kernels fail composition because their middle support is not proper]\label{ma:smooth-constant-kernels-fail-composition-because-their-middle-support-is-not-proper-an01}
+On three copies of the line, take \(K_1=K_2=1\). All their wavefronts are empty. Explain why Theorem 6 nevertheless cannot be applied.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The support of \(K_2\) is \(\mathbb R^2\), whose inverse image of a nonempty compact set in \(Z\) contains every \(y\); its projection is not proper. For \(f\) with \(\int f=1\), \(K_2f\) is the constant function one. The first kernel would then require integrating one over the whole middle line. With nonnegative cutoffs equal to one on \([-R,R]\), this integral is at least \(2R\) and diverges. Wavefront exclusion controls local distribution products; the support condition additionally controls this integral at infinity. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/keeping-zero-covectors-in-kernel-operations.md:650-650}
+\unituses{\ref{ma:a-distribution-with-proper-projection-support-has-a-cutoff-independent-pushforward-an01}, \ref{ma:every-distribution-kernel-acts-on-a-compact-smooth-input-without-a-wavefront-condition-an01}}\end{unitnotes}
+
+\section{Kernel exercises}
+\begin{standing}Distributional pairings are complex-linear, without conjugation, and partial\textasciicircum{}alpha u(phi)=(-1)\textasciicircum{}|alpha|u(partial\textasciicircum{}alpha phi). Test functions are compact smooth on Euclidean open sets with the usual test-function topology. Global order at most r means the same nonnegative integer r controls every compact support, with the constant allowed to depend on that support. Exact order is the least such r, if one exists; the source assigns order zero to the zero distribution. Lp spaces and measurable kernels use completed Lebesgue measure and almost-everywhere equivalence classes. The kernel convention is K(psi(x)phi(y))=<T phi,psi>. \end{standing}
+\begin{exercise}[Composition preserves absolute row and column kernel bounds]\label{ma:composition-preserves-absolute-row-and-column-kernel-bounds-an01}
+Suppose \(K\) from \(Y\) to \(X\) and \(L\) from \(Z\) to \(Y\) satisfy Theorem 2.1. Prove that
+\[
+C(x,z)=\int_YK(x,y)L(y,z)\,dy
+\]
+exists absolutely almost everywhere, has column bound \(A_KA_L\) and row bound \(B_KB_L\), and represents \(T_KT_L\) on every \(L^p\), including the endpoints and zero-bound cases.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 12.} Choose measurable representatives as in Theorem 2.1 and put
+\[
+D(x,z)=\int_Y|K(x,y)||L(y,z)|\,dy\in[0,\infty].
+\]
+Tonelli gives for almost every \(z\)
+\[
+\int_X D(x,z)\,dx
+\le A_K\int_Y|L(y,z)|\,dy
+\le A_KA_L.
+\]
+The exceptional \(y\)-set in the column bound of \(K\) has measure zero and contributes zero to the \(dy\) integral; Tonelli and sigma-finiteness justify the iterated statement. In the other order it gives for almost every \(x\)
+\[
+\int_Z D(x,z)\,dz
+\le B_L\int_Y|K(x,y)|\,dy
+\le B_KB_L.
+\]
+Integrate the first bound on each bounded finite-measure piece of \(Z\). A countable exhaustion proves \(D<\infty\) for almost every \((x,z)\). Hence \(C\) is an absolutely defined measurable kernel there; set it to zero on the null exceptional set. The inequality \(|C|\le D\) proves both claimed marginal bounds.
+
+For a general \(f\in L^p(Z)\), apply Theorem 2.1 to \(|L|\) and \(|f|\). The function
+\[
+g(y)=\int_Z|L(y,z)||f(z)|\,dz
+\]
+is finite almost everywhere and lies in \(L^p(Y)\). Apply the same theorem to \(|K|\) and \(g\). For almost every \(x\) this gives
+\[
+\int_Y\int_Z|K(x,y)||L(y,z)||f(z)|\,dz\,dy<\infty.
+\]
+Changing the null-set values of \(g\) has no effect by representative independence. Absolute Fubini at these \(x\) interchanges the two integrals and proves \(T_K(T_Lf)(x)=T_Cf(x)\). Both applications of the theorem include \(p=1,\infty\) and all zero-bound cases, so the proof does too.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/tensor-order-and-integral-kernel-bounds.md:322-326}
+\unituses{\ref{ma:sharp-row-and-column-kernel-bounds-for-every-lp-exponent-an01}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:dynkin-generation-measurable-sections}}\end{unitnotes}
+
+\section{Level measure examples}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. \end{standing}
+\begin{example}[A sine graph with a rescaled constraint]\label{ma:a-sine-graph-with-a-rescaled-constraint-an01}
+For \(f(x,y)=2(y-\sin x)\), coordinates \(t=f,w=x\) have inverse \((x,\sin x+t/2)\) of absolute determinant \(1/2\). Hence
+\[
+\delta_0(f)(\psi)=\tfrac12\int\psi(x,\sin x)\,dx.
+\]
+The graph speed is \(\sqrt{1+\cos^2x}\), and the normal length is twice that; (1.1) gives the same weight.
+\end{example}
+\begin{proof}
+\textbf{Example 1.3.} For \(f(x,y)=2(y-\sin x)\), coordinates \(t=f,w=x\) have inverse \((x,\sin x+t/2)\) of absolute determinant \(1/2\). Hence
+\[
+\delta_0(f)(\psi)=\tfrac12\int\psi(x,\sin x)\,dx.
+\]
+The graph speed is \(\sqrt{1+\cos^2x}\), and the normal length is twice that; (1.1) gives the same weight.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:140-144}
+\unituses{\ref{ma:delta-measure-of-a-regular-vector-constraint-an01}, \ref{ma:trigonometry-arctangent-circle-length}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. \end{standing}
+\begin{proposition}[All masses in a noncritical cosine level]\label{ma:all-masses-in-a-noncritical-cosine-level-an01}
+If \(-1<a<1\) and \(\theta=\arccos a\in(0,\pi)\), then
+\begin{equation*}
+\delta_a(\cos x)
+=\frac1{\sqrt{1-a^2}}\sum_{j\in\mathbb Z}
+\bigl(\delta_{\theta+2\pi j}+\delta_{-\theta+2\pi j}\bigr).
+\tag{3.1}
+\end{equation*}
+\end{proposition}
+\begin{proof}
+The scalar foundation proves the unit-circle parametrization and its period. Cosine decreases strictly from one to minus one on \((0,\pi)\), since its derivative is \(-\sin x<0\); the intermediate value theorem gives the unique \(\theta\). Reflection and the full period give exactly the two root families. At each root the derivative has absolute value \(\sqrt{1-a^2}\). Theorem 1.1 in dimension one gives (3.1). The root set is locally finite, so each compact test meets finitely many masses. Each mass is positive; bumps detect each root, proving exact support and order zero. At \(a=\pm1\) the derivative vanishes and the regular-constraint statement does not apply. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:199-205}
+\unituses{\ref{ma:delta-measure-of-a-regular-vector-constraint-an01}, \ref{ma:trigonometry-arctangent-circle-length}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. \end{standing}
+\begin{proposition}[Two isolated intersections with arbitrary compact profiles]\label{ma:two-isolated-intersections-with-arbitrary-compact-profiles-an01}
+For any complex compact smooth \(\phi\) with integral one, and \(\phi_\epsilon(t)=\epsilon^{-1}\phi(t/\epsilon)\),
+\begin{equation*}
+\phi_\epsilon(x^2-y^2)\phi_\epsilon(y-1)
+\longrightarrow\tfrac12\delta_{(1,1)}+\tfrac12\delta_{(-1,1)}
+\quad\text{in }\mathcal D'(\mathbb R^2).
+\tag{3.2}
+\end{equation*}
+\end{proposition}
+\begin{proof}
+The constraint vector \(F=(x^2-y^2,y-1)\) has exactly those two zeros. Its derivative has rows \((2x,-2y)\), \((0,1)\), so its absolute determinant there is two. Apply Theorem 1.1 to the joint profile \(\phi(t)\phi(s)\), whose integral is one by Fubini.
+
+The two branches also check every weight directly. Nonzero approximants force \(y=1+O(\epsilon)\) and \(x^2-y^2=O(\epsilon)\), hence \(x\) lies near \(1\) or \(-1\). In coordinates \(t=x^2-y^2,s=y-1\), their inverses are
+\[
+y=1+s,\qquad x=\pm\sqrt{(1+s)^2+t},\qquad
+|\det Dh|=\frac1{2|x|}.
+\]
+After \(t=\epsilon u,s=\epsilon v\), the test times density tends uniformly on the fixed profile support to \(\psi(\pm1,1)/2\). Integrating the product profile gives each half mass. No cancellation, symmetry or positivity of \(\phi\) was assumed. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:209-215}
+\unituses{\ref{ma:delta-measure-of-a-regular-vector-constraint-an01}, \ref{ma:two-independent-scalar-constraints-and-their-gram-factor-an01}, \ref{ma:nonlinear-change-of-variables-including-completed-lebesgue-measures-an01}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. \end{standing}
+\begin{exercise}[All sine-level point masses and their weights]\label{ma:all-sine-level-point-masses-and-their-weights-an01}
+Determine all point masses and weights in \(\delta_0(3\sin(2x)-1)\) on the full real line.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 1.} There is a unique \(\theta\in(0,\pi/2)\) with \(\sin\theta=1/3\), because sine has positive derivative there and ranges from zero to one. The circle identities give exactly
+\[
+x=\theta/2+\pi j
+\quad\text{or}\quad x=(\pi-\theta)/2+\pi j,\qquad j\in\mathbb Z.
+\]
+These two families are disjoint and locally finite. The derivative of \(3\sin(2x)-1\) has absolute value \(6|\cos(2x)|=6\sqrt{1-1/9}=4\sqrt2\) at each root. Theorem 1.1 gives
+\[
+\delta_0(3\sin(2x)-1)
+=\frac1{4\sqrt2}\sum_{j\in\mathbb Z}
+\left(\delta_{\theta/2+\pi j}
++\delta_{(\pi-\theta)/2+\pi j}\right).
+\]
+Every compact test meets finitely many terms, proving the global distributional meaning.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1407-1407}
+\unituses{\ref{ma:delta-measure-of-a-regular-vector-constraint-an01}, \ref{ma:trigonometry-arctangent-circle-length}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. \end{standing}
+\begin{exercise}[Linear simultaneous constraints under a nonsingular recombination]\label{ma:linear-simultaneous-constraints-under-a-nonsingular-recombination-an01}
+In \(\mathbb R^3\), set \(f=x+2y-z\) and \(g=2x-y+3z\). Compute both \(\delta_0(f,g)\) and \(\delta_0(2f+g,f-3g)\) as line measures, including their normalizations.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 3.} The gradients \(p=(1,2,-1)\), \(q=(2,-1,3)\) satisfy
+\[
+|p|^2=6,\qquad |q|^2=14,\qquad p\cdot q=-3.
+\]
+Thus \(\Delta=\sqrt{84-9}=5\sqrt3\). Solving the two equations gives \(\gamma(s)=(s,-s,-s)\), of speed \(\sqrt3\). Therefore
+\[
+\delta_0(f,g)(\psi)=\frac15\int_{\mathbb R}\psi(s,-s,-s)\,ds.
+\]
+Replacing the constraints multiplies their column vector by
+\[
+A=\begin{pmatrix}2&1\\1&-3\end{pmatrix},\qquad \det A=-7.
+\]
+Its inverse exists, so the zero set is unchanged. The normal Gram matrix becomes \(A(DFDF^T)A^T\), multiplying its determinant by \(49\) and its positive square root by seven. Consequently
+\[
+\delta_0(2f+g,f-3g)(\psi)
+=\frac1{35}\int_{\mathbb R}\psi(s,-s,-s)\,ds.
+\]
+The negative determinant creates no negative mass.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1415-1415}
+\unituses{\ref{ma:two-independent-scalar-constraints-and-their-gram-factor-an01}, \ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. \end{standing}
+\begin{exercise}[The entire first moment correction at a transverse intersection]\label{ma:the-entire-first-moment-correction-at-a-transverse-intersection-an01}
+Let complex compact smooth \(\rho,\sigma\) have integral one and first moments \(m_\rho=\int t\rho(t)\,dt\), \(m_\sigma=\int t\sigma(t)\,dt\). For an arbitrary test \(\psi\), find the limit and the entire first-order correction of the pairing with
+\[
+\rho_\epsilon(xy-3)\sigma_\epsilon(y-2).
+\]
+Bound the remainder without assuming vanishing moments, positivity or reality.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 4.} Near the only simultaneous zero \((3/2,2)\), put \(t=xy-3,s=y-2\). Then
+\[
+h(t,s)=\left(\frac{3+t}{2+s},2+s\right),
+\qquad |\det Dh|=\frac1{2+s}.
+\]
+The compact profile supports force \(y\) close to two and \(xy\) close to three; hence the entire nonzero approximant lies in this chart for all small \(\epsilon\). Define
+\[
+G(t,s)=\frac1{2+s}\psi\left(\frac{3+t}{2+s},2+s\right).
+\]
+Substitution makes the pairing \(\iint\rho(u)\sigma(v)G(\epsilon u,\epsilon v)\,du\,dv\). Direct differentiation at \((0,0)\), with all test values below at \((3/2,2)\), gives
+\[
+\begin{aligned}
+G(0,0)&=\tfrac12\psi,\\
+G_t(0,0)&=\tfrac14\psi_x,\\
+G_s(0,0)&=-\tfrac38\psi_x+\tfrac12\psi_y-\tfrac14\psi.
+\end{aligned}
+\]
+To justify the remainder, apply the scalar FTC twice to \(q(\tau)=G(\tau\epsilon u,\tau\epsilon v)\):
+\[
+q(1)=q(0)+q'(0)+\int_0^1(1-\tau)q''(\tau)\,d\tau.
+\]
+This identity follows by integrating \(q'(\tau)=q'(0)+\int_0^\tau q''(s)\,ds\) and interchanging the compact integrals. Compact second-derivative bounds give remainder at most \(C_\psi\epsilon^2(|u|+|v|)^2\). Integration against \(|\rho(u)\sigma(v)|\) is finite. Therefore the full answer is
+\[
+\begin{aligned}
+\langle\rho_\epsilon(xy-3)\sigma_\epsilon(y-2),\psi\rangle
+={}&\tfrac12\psi(3/2,2)\\
+&+\epsilon\left(m_\rho G_t(0,0)+m_\sigma G_s(0,0)\right)
++O_\psi(\epsilon^2).
+\end{aligned}
+\]
+In particular the limit is \(\delta_{(3/2,2)}/2\). Both possibly complex first moments are retained.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1417-1421}
+\unituses{\ref{ma:constraint-coordinates-with-smooth-parameters-an01}, \ref{ma:nonlinear-change-of-variables-including-completed-lebesgue-measures-an01}, \ref{ma:integral-taylor-formulas-on-compact-neighborhoods}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. \end{standing}
+\begin{exercise}[The ellipse delta measure and its polynomial moments]\label{ma:the-ellipse-delta-measure-and-its-polynomial-moments-an01}
+For \(f(x,y)=x^2/4+y^2/9-1\), parametrize \(\delta_0(f)\) and compute its mass and its \(x,y,x^2,y^2\) moments.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 5.} The ellipse is parametrized once, apart from the repeated endpoint, by \(\gamma(\theta)=(2\cos\theta,3\sin\theta)\), \(0\le\theta<2\pi\). Its speed and the normal length satisfy
+\[
+|\gamma'|=\sqrt{4\sin^2\theta+9\cos^2\theta},
+\qquad
+|\nabla f(\gamma)|=\sqrt{\cos^2\theta+\tfrac49\sin^2\theta},
+\]
+so their ratio is three. A single point has zero arclength in a regular curve chart, since its parameter singleton has Lebesgue measure zero; the endpoint convention adds no mass. Thus
+\[
+\delta_0(f)(\psi)=3\int_0^{2\pi}\psi(2\cos\theta,3\sin\theta)\,d\theta.
+\]
+The mass is \(6\pi\). The first moments vanish by the sine and cosine primitives over a full period. The identities \(\cos^2\theta=(1+\cos2\theta)/2\) and \(\sin^2\theta=(1-\cos2\theta)/2\) give
+\[
+\int x^2\,d\delta_0(f)=12\pi,\qquad
+\int y^2\,d\delta_0(f)=27\pi.
+\]
+All polynomial pairings mean a compact smooth cutoff times that polynomial, equal to it near the compact ellipse; localization makes the value independent of the cutoff.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1423-1423}
+\unituses{\ref{ma:delta-measure-of-a-regular-vector-constraint-an01}, \ref{ma:trigonometry-arctangent-circle-length}, \ref{ma:localization-gluing-and-support-relative-pairings}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. \end{standing}
+\begin{exercise}[A codimension-two graph whose area and normal Jacobians cancel]\label{ma:a-codimension-two-graph-whose-area-and-normal-jacobians-cancel-an01}
+For \(f=x_3-x_1x_2\), \(g=x_4-x_1^2-x_2^2\) in \(\mathbb R^4\), parametrize the common zero surface. Find its surface density, its normal constraint Jacobian and the pairing of \(\delta_0(f,g)\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution 9.} The parametrization is \(\gamma(s,t)=(s,t,st,s^2+t^2)\). Projection to the first two coordinates is its inverse. The tangent Gram matrix is
+\[
+D\gamma^TD\gamma=
+\begin{pmatrix}
+1+t^2+4s^2&5st\\
+5st&1+s^2+4t^2
+\end{pmatrix}.
+\]
+Expanding its determinant gives
+\[
+Q(s,t)=1+5(s^2+t^2)+4(s^2-t^2)^2.
+\]
+The constraint gradients are \((-t,-s,1,0)\) and \((-2s,-2t,0,1)\), with Gram matrix
+\[
+\begin{pmatrix}
+1+s^2+t^2&4st\\
+4st&1+4s^2+4t^2
+\end{pmatrix}.
+\]
+Its determinant is also \(Q\), and \(Q\ge1\). Thus the constraints are regular everywhere on the surface, its area density is \(\sqrt Q\,ds\,dt\), and its normal Jacobian is \(\sqrt Q\). They cancel in (1.1):
+\[
+\delta_0(f,g)(\psi)=\iint\psi(s,t,st,s^2+t^2)\,ds\,dt.
+\]
+The first two coordinates of a compact test support bound \(s,t\), proving finiteness. Parameter area \(ds\,dt\) in this delta formula is distinct from the Euclidean surface density \(\sqrt Q\,ds\,dt\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1454-1454}
+\unituses{\ref{ma:delta-measure-of-a-regular-vector-constraint-an01}, \ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
+
+\section{Linear pullback source examples}
+\begin{standing}Write z=x+i y, dA=dx dy, partial\_z=(partial\_x-i partial\_y)/2 and barpartial=(partial\_x+i partial\_y)/2. Distribution pairings are complex-linear and tests are never conjugated. For curve units A=B+i C with real C\textasciicircum{}1 functions B,C on R and B(x) nonzero for x nonzero; the prescribed limit first integrates in y and then excludes the strip |x|<=epsilon. For pole units N is a positive integer and u\_N is defined by circular excision |z|>rho. Dilation and rotation act as distributional pullbacks, including the real area Jacobian. For modulus-cutoff units f is holomorphic and not identically zero on a connected plane domain Z, and T\_f is defined by the precise excision |f|>epsilon. \end{standing}
+\begin{exercise}[An anisotropic real pullback keeps absolute Jacobian normalization separate from signed differential source factors]\label{ma:an-anisotropic-real-pullback-keeps-absolute-jacobian-normalization-separate-from-signed-differential-source-factors-an01}
+Let \(a,b\) be nonzero real numbers, \(M(x,y)=(ax,by)\), and \(T_N=u_N\circ M\) in the distributional pullback sense. Put
+\[
+D_{a,b}=a^{-1}\partial_x+ib^{-1}\partial_y,\qquad
+J_{a,b}=\tfrac12(a^{-1}\partial_x-ib^{-1}\partial_y).
+\]
+For \(E_N=|ab|T_N\), compute \(D_{a,b}E_N\) for every positive integer \(N\), and then for \(a=2,b=-3,N=2\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution 8.} The exact pullback is
+\[
+T_N(\phi)=|ab|^{-1}u_N(\phi\circ M^{-1}).
+\]
+This is continuous on compact smooth tests by the linear chain rule and the corresponding support transformation.
+For a general distribution \(T\), this definition gives
+\(\partial_x(M^*T)=a\,M^*(\partial_{\Re w}T)\) and
+\(\partial_y(M^*T)=b\,M^*(\partial_{\Im w}T)\).
+For example, transposing \(\partial_{\Re w}[\phi(M^{-1}w)]=a^{-1}(\partial_x\phi)(M^{-1}w)\) proves the first equality; the second is identical in the other coordinate. Therefore
+\(D_{a,b}M^*=M^*(2\bar\partial_w)\) and
+\(J_{a,b}M^*=M^*\partial_w\).
+Also \(M^*\delta_0=|ab|^{-1}\delta_0\), directly from its test pairing. Applying these identities to the full source (2.4) gives
+\[
+D_{a,b}E_N
+=\frac{2\pi(-1)^{N-1}}{(N-1)!}J_{a,b}^{N-1}\delta_0.
+\]
+For the specified numbers,
+\[
+D_{2,-3}=\tfrac12\partial_x-\tfrac i3\partial_y,\qquad
+J_{2,-3}=\tfrac14\partial_x+\tfrac i6\partial_y,
+\]
+and hence
+\[
+D_{2,-3}E_2=-\frac{\pi}{2}\partial_x\delta_0
+                         -\frac{i\pi}{3}\partial_y\delta_0.
+\]
+The normalizing density factor is \(|ab|=6\). Its absolute value is required; the negative sign of \(b\) already appears in the differential operators. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/curved-cauchy-kernels-and-complex-pole-cutoffs.md:466-471}
+\unituses{\ref{ma:circularly-cut-complex-poles-have-exact-order-n-minus-one-and-their-full-cauchy-source-jets-an01}, \ref{ma:analytic-changes-of-coordinates-transport-every-growth-wavefront-exactly-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+
+\section{Map normal covectors}
+\begin{standing}X and Y are open Euclidean sets. Initially their dimensions n,m are positive; the explicit zero-dimensional extension is a separate unit. Pairings are complex linear. Fourier transform uses exp(-i x dot xi), with inverse factor(2pi)\textasciicircum{}(-dimension). L0=1, L is positive and nondecreasing, k<=Lk and L(k+1)<=Q Lk for one Q>=1; the analytic class is Lk=k+1. L-regularity uses a bounded E-prime sequence with a common compact support and common finite order, equal to u on one fixed base neighborhood and with A(B L\_N/|xi|)\textasciicircum{}N bounds on one fixed open cone. Normal covectors lie in the nonzero target cotangent space; F-sharp transports covectors by the transpose derivative and discards zero output covectors. Analyticity and rank assumptions are those stated in the individual result. For this definition F needs only to be differentiable; analyticity and the growth sequence are not hypotheses of the set construction.\end{standing}
+\begin{definition}[The normal set and nonzero cotangent transport of a differentiable map]\label{ma:the-normal-set-and-nonzero-cotangent-transport-of-a-differentiable-map-an01}
+Let \(X\subset\mathbb R^n\), \(Y\subset\mathbb R^m\) be open, and \(F:X\to Y\). Initially \(n,m\ge1\). Write
+
+\begin{equation*}
+N_F=\{(F(x),\eta):x\in X,\ \eta\ne0,\ DF(x)^T\eta=0\}.
+\tag{1}
+\end{equation*}
+
+This set lies in the nonzero cotangent variables of the target. For a conic set \(S\subset Y\times(\mathbb R^m\setminus0)\), use
+
+\begin{equation*}
+F^\sharp S=\{(x,DF(x)^T\eta):
+       (F(x),\eta)\in S,\ DF(x)^T\eta\ne0\}.
+\tag{2}
+\end{equation*}
+\end{definition}
+\begin{unitnotes}\unitsource{AN-01/src/analytic-pullback-and-cotangent-directions.md:13-26}
+\unituses{\ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
+\section{Noncharacteristic operation calculus}
+\begin{standing}Domains are open Euclidean sets, pairings complex linear, Fourier transform exp(-i x dot xi) and inverse factor(2pi)\textasciicircum{}(-dimension). A closed cone is closed relative to the nonzero cotangent space. L0=1, L is positive nondecreasing, k<=Lk and L(k+1)<=Q Lk. W\_L denotes the derivative-growth wavefront; W\_infinity denotes ordinary smooth wavefront and is not an extra growth sequence. The extended W\_L set adjoins only support-times-zero for a single distribution. Convergence cones instead adjoin full base zero sections, because smooth approximations need not share the exact support of their limit. Properness is always a condition on the specified closed support set, relative to the open domains. All smooth convergence assertions are sequential for the explicitly defined conic convergence; no stronger arbitrary-net topology is asserted. \end{standing}
+\begin{proposition}[Noncharacteristic pullbacks and proper integration obey their precisely admissible calculus identities]\label{ma:noncharacteristic-pullbacks-and-proper-integration-obey-their-precisely-admissible-calculus-identities-an01}
+Let \(F:X\to Y\) and \(G:Y\to Z\) be smooth maps.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  If \(u\in\mathcal D'_\Gamma(Z)\), \(\Gamma\cap N_G=\varnothing\), and \(G^\sharp\Gamma\cap N_F=\varnothing\), then \((G\circ F)^*u\) is defined and
+  \begin{equation*}
+F^*(G^*u)=(G\circ F)^*u.
+\tag{C1}
+\end{equation*}
+  The identity map has identity pullback.
+\item
+  If \(u\in\mathcal D'_\Gamma(Y)\) and \(\Gamma\cap N_F=\varnothing\), then in Euclidean coordinates
+  \begin{equation*}
+\partial_{x_j}(F^*u)
+      =\sum_{k=1}^{\dim Y}(\partial_{x_j}F_k)\,
+                                     F^*(\partial_{y_k}u).
+\tag{C2}
+\end{equation*}
+  Pullback is linear and \(F^*(a u)=(a\circ F)F^*u\) for every smooth \(a\) on \(Y\).
+\item
+  Let \(u_i\in\mathcal D'_{\Gamma_i}(Y)\), \(i=1,2\), with no opposite nonzero covectors between \(\Gamma_1,\Gamma_2\). Suppose, at every \(x\in X\),
+  \begin{equation*}
+\begin{gathered}
+   (F(x),\xi_i)\in\Gamma_i\cup(Y\times\{0\}),\\
+   DF(x)^T(\xi_1+\xi_2)=0
+         \quad\Longrightarrow\quad \xi_1=\xi_2=0 .
+   \end{gathered}
+\tag{C3}
+\end{equation*}
+  Then all the operations in
+  \begin{equation*}
+F^*(u_1u_2)=(F^*u_1)(F^*u_2)
+\tag{C4}
+\end{equation*}
+  are defined.
+\item
+  For the projection \(p:X\times Y\to X\), with support proper over \(X\), integration commutes with output derivatives and smooth output multipliers:
+  \begin{equation*}
+\partial_{x_j}p_*w=p_*(\partial_{x_j}w),\qquad
+   a\,p_*w=p_*((a\circ p)w).
+\tag{C5}
+\end{equation*}
+  For \(w\) on \(X\times Y\times Z\) supported in a closed set proper over \(X\), integration over \(Y,Z\) agrees with either iterated order.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The conic image \(G^\sharp\Gamma\) is closed off zero by Lemma 3. At a covector \(\zeta\in\Gamma\) over \(G(F(x))\), normal exclusion for \(G\) makes \(\eta=DG(F(x))^T\zeta\) nonzero. Normal exclusion for \(F\) then makes \(DF(x)^T\eta\) nonzero. This is exactly the normal exclusion for \(G\circ F\). Approximate \(u\) by the smooth sequence of Lemma 3 in its fixed cone \(\Gamma\). Successive conically continuous pullbacks converge to the left side of (C1), and the pullback by \(G\circ F\) converges to its right side. The smooth identities and uniqueness of distributional limits prove (C1). The same argument applied to the identity map gives its assertion.
+
+Differentiation is conically continuous in the same cone, as proved in Theorem 4. Multiplication by a fixed smooth function is also conically continuous, by that theorem with the other cone empty. Apply these two facts and pullback continuity to the smooth chain rule for an approximating sequence; this gives (C2), with every component and coefficient displayed. The smooth linearity and multiplier identities pass to the limit in the same way.
+
+For part 3 put
+\[
+ \Sigma=\{(y,\xi_1+\xi_2):
+        (y,\xi_i)\in\Gamma_i\cup(Y\times\{0\}),
+                              \ \xi_1+\xi_2\ne0\}.
+\]
+The no-opposition condition makes \(\Sigma\) closed off zero, by the compact normalization argument in Theorem 4. Condition (C3), first with one \(\xi_i=0\), excludes \(N_F\) from each input cone. For a nonzero sum, it excludes \(N_F\) from \(\Sigma\) as well. It also excludes opposite nonzero covectors between \(F^\sharp\Gamma_1\) and \(F^\sharp\Gamma_2\): such a pair would arise from \(\xi_1,\xi_2\) with \(DF^T(\xi_1+\xi_2)=0\), contrary to (C3).
+
+Choose smooth conic approximations to the two inputs. Their products converge conically in \(\Sigma\) by Theorem 4, so their pullbacks converge to the left side of (C4). The individual pullbacks converge in \(F^\sharp\Gamma_i\), where product continuity gives the right side. Equality holds before the limit and therefore after it. These pullback arguments are local on compact neighborhoods; the maps need not be proper or invertible.
+
+For (C5), choose one compact cutoff \(\psi(y)\) equal to one near the support over a compact neighborhood of the output test \(\phi\). Then the derivative pairings on both sides are \(-\langle w,(\partial_{x_j}\phi)\psi\rangle\). The multiplier pairings on both sides are \(\langle w,a\phi\psi\rangle\). For three factors the proper-support hypothesis permits two such cutoffs \(\psi(y),\theta(z)\), with their product equal to one near every contributing support point over that neighborhood. Each order, and direct integration, pairs with \(\phi\) as \(\langle w,\phi\psi\theta\rangle\). Intermediate integration is allowed: a support proper over \(X\) is proper over either \(X\times Y\) or \(X\times Z\); after projecting, its remaining support is proper over \(X\), by the compact-image property. Locality makes the cutoff choices immaterial, as in Theorem 2. A zero-dimensional factor reduces to the scalar cases described below, with empty derivative sums. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/keeping-zero-covectors-in-kernel-operations.md:177-217}
+\unituses{\ref{ma:conic-smooth-approximation-makes-tensor-pullback-and-proper-integration-sequentially-continuous-an01}, \ref{ma:the-no-opposition-condition-defines-a-product-with-calculus-and-jointly-admissible-associativity-an01}, \ref{ma:a-distribution-with-proper-projection-support-has-a-cutoff-independent-pushforward-an01}, \ref{ma:the-normal-set-and-nonzero-cotangent-transport-of-a-differentiable-map-an01}, \ref{ma:noncharacteristic-smooth-pullback-and-its-exact-submersion-case-an01}, \ref{ma:support-relative-pairings-extend-uniquely-to-smooth-and-finite-regularity-tests-an01}, \ref{ma:local-differentiation-and-multiplication-preserve-support-and-obey-the-full-product-rule-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
+\section{Normal layers}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. The real smooth scalar constraint f has nonzero differential on f=0. The derivative is the target delta derivative pulled back through f, not an arbitrarily chosen unit-normal derivative.\end{standing}
+\begin{proposition}[A normal delta derivative differentiates the coordinate density]\label{ma:a-normal-delta-derivative-differentiates-the-coordinate-density-an01}
+For smooth scalar \(f\) with \(df\ne0\) on \(f^{-1}(0)\), define locally, using (1.4),
+\begin{equation*}
+\langle\delta'_0(f),\psi\rangle=-G_\psi'(0).
+\tag{2.1}
+\end{equation*}
+The partitioned local expressions give a well-defined distribution of order at most one.
+\end{proposition}
+\begin{proof}
+Take a scalar compact smooth unit-integral \(\rho\), and put \(\rho_\epsilon(t)=\epsilon^{-1}\rho(t/\epsilon)\). In a regular chart, substitution and compact integration by parts give
+\[
+\int\rho_\epsilon'(f(x))\psi(x)\,dx
+=\int\rho_\epsilon'(t)G_\psi(t)\,dt
+=-\int\rho(s)G_\psi'(\epsilon s)\,ds
+\longrightarrow-G_\psi'(0).
+\]
+For a general test, use the chart partition from Theorem 1.1; its separated remainder contributes zero for sufficiently small \(\epsilon\). Each local sum is consequently the limit of the same globally defined smooth approximants, so all choices give the same pairing. Differentiating (1.4) once differentiates \(\psi\) at most once and differentiates the smooth inverse density. On each fixed compact support the finite chart bounds therefore give \(C_K(\|\psi\|_\infty+\|\nabla\psi\|_\infty)\). This proves continuity and the order bound. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:148-153}
+\unituses{\ref{ma:delta-measure-of-a-regular-vector-constraint-an01}, \ref{ma:differentiation-and-integration-of-distributional-parameters}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:signed-substitution-and-integration-by-parts}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. The domain is R\textasciicircum{}2 minus \{(0,0)\}. No extension across the crossing and no product of singular axis distributions is asserted.\end{standing}
+\begin{proposition}[The first delta derivative on the punctured crossing of two axes]\label{ma:the-first-delta-derivative-on-the-punctured-crossing-of-two-axes-an01}
+On \(X=\mathbb R^2\setminus\{0\}\), the distribution \(\delta'_0(xy)\) has exact support the two punctured axes and exact order one. On \(x\ne0\),
+\begin{equation*}
+\delta'_0(xy)=\frac1{x|x|}\delta'_0(y).
+\tag{2.2}
+\end{equation*}
+Its full pairing is
+\begin{equation*}
+\begin{aligned}
+\langle\delta'_0(xy),\psi\rangle
+={}&-\int_{x\ne0}\frac{\psi_y(x,0)}{x|x|}\,dx\\
+&-\int_{y\ne0}\frac{\psi_x(0,y)}{y|y|}\,dy.
+\end{aligned}
+\tag{2.3}
+\end{equation*}
+\end{proposition}
+\begin{proof}
+On the first chart, \(t=xy,w=x\) has inverse \((x,t/x)\) and absolute Jacobian \(1/|x|\). Formula (2.1) gives the additional factor \(1/x\) from differentiating the test, proving (2.2). On \(y\ne0\), interchange coordinates. The two formulas both vanish where \(xy\ne0\), so they agree on their overlap. Compact tests in the punctured plane vanish on a neighborhood of the origin; both integrals in (2.3) are ordinary finite integrals. They restrict to the two local formulas, hence gluing in U021 B0 proves the full expression.
+
+Each axis point is in the support: a small product test with prescribed nonzero normal derivative has nonzero pairing there. Elsewhere the formula vanishes. To rule out order zero near a point of the horizontal axis, choose a nonzero nonnegative compact bump \(b\) on an interval avoiding zero and a compact smooth \(\eta\) with \(\eta'(0)\ne0\). For small \(\epsilon\), set
+\[
+\psi_\epsilon(x,y)=\epsilon b(x)\eta(y/\epsilon).
+\]
+Their suprema tend to zero on one fixed compact support, but the pairing is the nonzero constant
+\(-\eta'(0)\int b(x)/(x|x|)\,dx\); the coefficient has constant sign on the interval. This contradicts an order-zero bound. The vertical-axis proof interchanges variables. Proposition 2.1 proves the upper bound. In particular the negative sign of \(1/(x|x|)\) for \(x<0\) cannot be replaced by \(1/x^2\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:164-177}
+\unituses{\ref{ma:a-normal-delta-derivative-differentiates-the-coordinate-density-an01}, \ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. \end{standing}
+\begin{example}[An exponential graph weight and its normal derivative]\label{ma:an-exponential-graph-weight-and-its-normal-derivative-an01}
+For \(f(x,y)=e^x(y-\sin x)\), the inverse normal coordinate is \(y=\sin x+e^{-x}t\), with density \(e^{-x}\). Thus
+\[
+\begin{aligned}
+\delta_0(f)(\psi)&=\int e^{-x}\psi(x,\sin x)\,dx,\\
+\delta'_0(f)(\psi)&=-\int e^{-2x}\psi_y(x,\sin x)\,dx.
+\end{aligned}
+\]
+The second inverse-scale factor comes from differentiating the test.
+\end{example}
+\begin{proof}
+\textbf{Example 2.3.} For \(f(x,y)=e^x(y-\sin x)\), the inverse normal coordinate is \(y=\sin x+e^{-x}t\), with density \(e^{-x}\). Thus
+\[
+\begin{aligned}
+\delta_0(f)(\psi)&=\int e^{-x}\psi(x,\sin x)\,dx,\\
+\delta'_0(f)(\psi)&=-\int e^{-2x}\psi_y(x,\sin x)\,dx.
+\end{aligned}
+\]
+The second inverse-scale factor comes from differentiating the test.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:188-195}
+\unituses{\ref{ma:delta-measure-of-a-regular-vector-constraint-an01}, \ref{ma:a-normal-delta-derivative-differentiates-the-coordinate-density-an01}, \ref{ma:real-exponential-logarithm-powers}, \ref{ma:trigonometry-arctangent-circle-length}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. \end{standing}
+\begin{exercise}[Variable exponential weights on a parabolic delta and its derivative]\label{ma:variable-exponential-weights-on-a-parabolic-delta-and-its-derivative-an01}
+For \(F(x,y)=e^x(y-x^2)\), give the pairings of \(\delta_0(F)\) and \(\delta'_0(F)\), and prove
+\[
+\partial_y\delta_0(F)=e^x\delta'_0(F),\qquad
+(y-x^2)\delta'_0(F)=-e^{-x}\delta_0(F).
+\]
+\end{exercise}
+\begin{proof}
+\textbf{Solution 2.} Take the constraint coordinate \(t=F\), retaining \(x\). Its inverse is \(y=x^2+e^{-x}t\), with absolute Jacobian \(e^{-x}\). Thus
+\[
+G_\psi(t)=\int e^{-x}\psi(x,x^2+e^{-x}t)\,dx.
+\]
+The compact projection of the test support bounds the \(x\) range. Evaluation and differentiation under the integral give
+\[
+\begin{aligned}
+\delta_0(F)(\psi)&=\int e^{-x}\psi(x,x^2)\,dx,\\
+\delta'_0(F)(\psi)&=-\int e^{-2x}\psi_y(x,x^2)\,dx.
+\end{aligned}
+\]
+The derivative in \(y\) of the first distribution pairs as \(-\int e^{-x}\psi_y(x,x^2)\,dx\). Applying the second distribution to \(e^x\psi\) gives the same integral, proving the first identity.
+
+For the second identity, apply \(\delta'_0(F)\) to \((y-x^2)\psi\). At \(y=x^2\), its \(y\)-derivative is exactly \(\psi(x,x^2)\). The answer is \(-\int e^{-2x}\psi(x,x^2)\,dx\), which equals \((-e^{-x}\delta_0(F))(\psi)\). This proves both statements on every test with the variable coefficients retained.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1409-1413}
+\unituses{\ref{ma:delta-measure-of-a-regular-vector-constraint-an01}, \ref{ma:a-normal-delta-derivative-differentiates-the-coordinate-density-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. \end{standing}
+\begin{exercise}[A nonlinear one-dimensional pullback retains its extra point mass]\label{ma:a-nonlinear-one-dimensional-pullback-retains-its-extra-point-mass-an01}
+On \(I=(-1/6,1/6)\), compute \(\delta_0(-2t+3t^2)\) and \(\delta'_0(-2t+3t^2)\), and verify
+\[
+\partial_t\delta_0(-2t+3t^2)=(-2+6t)\delta'_0(-2t+3t^2).
+\]
+Account for the point-mass term in the delta derivative.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 10.} The function \(f(t)=-2t+3t^2\) has its only zero in \(I\) at zero, and \(f'(t)=-2+6t<0\) throughout \(I\). Lemma 0.1 supplies the smooth local inverse \(t=h(s)\). Differentiating \(f(h(s))=s\) once and twice gives
+\[
+h'(0)=-\tfrac12,\qquad
+6(h'(0))^2-2h''(0)=0,\qquad h''(0)=\tfrac34.
+\]
+Since \(h'<0\), the integrated test is \(G(s)=-h'(s)\psi(h(s))\), and
+\[
+G(0)=\tfrac12\psi(0),\qquad
+G'(0)=-\tfrac14\psi'(0)-\tfrac34\psi(0).
+\]
+Tests away from the only root give zero, so these local calculations identify the distributions on all of \(I\):
+\[
+\delta_0(f)=\tfrac12\delta_0,\qquad
+\delta'_0(f)=-\tfrac14\delta'_0+\tfrac34\delta_0.
+\]
+The point mass is the derivative of the inverse density \(|h'|\); differentiating only the test argument would omit it.
+
+For the weak chain rule, direct testing gives \(t\delta'_0=-\delta_0\) and \(t\delta_0=0\), since
+\(-\partial_t(t\psi)(0)=-\psi(0)\) and \(t\psi|_{t=0}=0\). Therefore
+\[
+\begin{aligned}
+(-2+6t)(-\tfrac14\delta'_0+\tfrac34\delta_0)
+&=\tfrac12\delta'_0-\tfrac32t\delta'_0-\tfrac32\delta_0\\
+&=\tfrac12\delta'_0
+=\partial_t\delta_0(f).
+\end{aligned}
+\]
+This proves the complete identity, including cancellation of both point-mass terms.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1456-1461}
+\unituses{\ref{ma:smooth-local-inverse-by-a-convergent-contraction-an01}, \ref{ma:delta-measure-of-a-regular-vector-constraint-an01}, \ref{ma:a-normal-delta-derivative-differentiates-the-coordinate-density-an01}, \ref{ma:multiplying-a-first-derivative-of-a-point-delta-by-a-smooth-function-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. p is real smooth and dp is nonzero on its zero set. The Heaviside value exactly at zero is irrelevant to the locally integrable distribution.\end{standing}
+\begin{proposition}[All regular delta layers and the derivative of a step across a level set]\label{ma:all-regular-delta-layers-and-the-derivative-of-a-step-across-a-level-set-an01}
+Suppose \(p\) is real and smooth, with \(dp\ne0\) at its zero set. On its regular neighborhood Proposition 5.1 defines \(p^*\delta_0^{(j)}\), and it is zero away from that zero set. These definitions glue because its support is on the level set; (P2) shows that its order is at most \(j\). It agrees with the earlier formulas for \(j=0,1\). Pullback of the Heaviside function, followed by (P5), gives
+\(\partial_\ell H(p)=(\partial_\ell p)\delta_0(p)\).
+Since \(H(p)\) is the indicator of \(p>0\) except on a set of measure zero in the regular charts, Theorem 1.1 gives the full surface density
+\begin{equation*}
+\partial_\ell H(p)
+             =\frac{\partial_\ell p}{|\nabla p|}\,dS_{\{p=0\}} .
+\tag{P15}
+\end{equation*}
+Where \(p\ne0\), the function is locally constant and its derivative vanishes, so the identity holds on the whole domain.
+\end{proposition}
+\begin{proof}
+Suppose \(p\) is real and smooth, with \(dp\ne0\) at its zero set. On its regular neighborhood Proposition 5.1 defines \(p^*\delta_0^{(j)}\), and it is zero away from that zero set. These definitions glue because its support is on the level set; (P2) shows that its order is at most \(j\). It agrees with the earlier formulas for \(j=0,1\). Pullback of the Heaviside function, followed by (P5), gives
+\(\partial_\ell H(p)=(\partial_\ell p)\delta_0(p)\).
+Since \(H(p)\) is the indicator of \(p>0\) except on a set of measure zero in the regular charts, Theorem 1.1 gives the full surface density
+\begin{equation*}
+\partial_\ell H(p)
+             =\frac{\partial_\ell p}{|\nabla p|}\,dS_{\{p=0\}} .
+\tag{P15}
+\end{equation*}
+Where \(p\ne0\), the function is locally constant and its derivative vanishes, so the identity holds on the whole domain.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:457-465}
+\unituses{\ref{ma:delta-measure-of-a-regular-vector-constraint-an01}, \ref{ma:a-normal-delta-derivative-differentiates-the-coordinate-density-an01}, \ref{ma:submersion-pullback-and-its-exact-finite-differentiability-cost-an01}, \ref{ma:chain-multiplier-and-composition-identities-for-submersion-pullback-an01}, \ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. p is a real smooth defining function with dp nonzero on p=0; p\textasciicircum{}* delta\_0\textasciicircum{}(j) is defined in a regular neighborhood and is zero off that set. L has smooth coefficients and locally bounded finite order; u is smooth. L\_(j+1)=L\_j p-p L\_j.\end{standing}
+\begin{proposition}[Differential operators on every layer of a regular hypersurface]\label{ma:differential-operators-on-every-layer-of-a-regular-hypersurface-an01}
+Let \(L\) be a differential operator with smooth coefficients and locally bounded finite order, let \(u\) be smooth, and define
+\[
+ L_0=L,\qquad L_{j+1}=L_j p-pL_j .
+\]
+Then
+\begin{equation*}
+L\bigl(u\,p^*\delta_0\bigr)
+       =\sum_{j\ge0}\frac{L_j u}{j!}\,p^*\delta_0^{(j)} .
+\tag{P16}
+\end{equation*}
+The sum is locally finite.
+\end{proposition}
+\begin{proof}
+In a regular chart take \(t=p(x)\) and the complementary coordinates \(w\). Formula (P5) and repeated product differentiation express \(L\) there as a finite sum
+\(\sum_{\ell,\beta}a_{\ell,\beta}(t,w)\partial_t^\ell\partial_w^\beta\).
+The order does not increase. Composition with the chart commutes with multiplication by \(p\) and with operator action, so it also transports every stated commutator.
+
+For one summand, \([\partial_t^\ell\partial_w^\beta,t]=\ell\partial_t^{\ell-1}\partial_w^\beta\). Induction gives its \(j\)-th commutator as
+\begin{equation*}
+a_{\ell,\beta}\frac{\ell!}{(\ell-j)!}
+              \partial_t^{\ell-j}\partial_w^\beta
+ \quad(0\le j\le\ell),
+\tag{P17}
+\end{equation*}
+and zero otherwise. The coefficient remains on the left throughout. The distributional product rule, proved by testing and ordinary integration by parts, gives
+\begin{equation*}
+\partial_t^\ell\partial_w^\beta(u\,\delta_0(t))
+ =\sum_{j=0}^{\ell}\binom{\ell}{j}
+          (\partial_t^{\ell-j}\partial_w^\beta u)\,\delta_0^{(j)}(t).
+\tag{P18}
+\end{equation*}
+The normal delta is independent of \(w\), so no tangential derivative of it occurs. Equations (P17) and (P18) agree term by term after division by \(j!\). Add the finite operator terms and return to the original coordinates. Off \(p=0\) both sides vanish. Each commutator lowers the local order by at least one, proving local finiteness and the global identity by restriction. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:467-477}
+\unituses{\ref{ma:submersion-pullback-and-its-exact-finite-differentiability-cost-an01}, \ref{ma:chain-multiplier-and-composition-identities-for-submersion-pullback-an01}, \ref{ma:all-regular-delta-layers-and-the-derivative-of-a-step-across-a-level-set-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:smooth-multiplication-and-distributional-differentiation-are-continuous-operations}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. The assumptions on p and u are those of the regular-layer construction; no signed-distance normalization of p is assumed.\end{standing}
+\begin{corollary}[The full Laplacian of a weighted regular hypersurface layer]\label{ma:the-full-laplacian-of-a-weighted-regular-hypersurface-layer-an01}
+For \(L=\Delta\), the first two commutators are
+\begin{equation*}
+L_1=2\nabla p\cdot\nabla+\Delta p,\qquad
+ L_2=2|\nabla p|^2,\qquad L_3=0 .
+\tag{P19}
+\end{equation*}
+This follows by expanding \(\Delta(pv)-p\Delta v\) and then commuting once more with \(p\). Consequently
+\begin{equation*}
+\Delta(u\,\delta_0(p))
+ =(\Delta u)\delta_0(p)
+ +(2\nabla p\cdot\nabla u+u\Delta p)\delta'_0(p)
+ +u|\nabla p|^2\delta''_0(p).
+\tag{P20}
+\end{equation*}
+The middle term contains the curvature contribution \(\Delta p\); discarding it would already fail for a parabolic level set.
+\end{corollary}
+\begin{proof}
+For \(L=\Delta\), the first two commutators are
+\begin{equation*}
+L_1=2\nabla p\cdot\nabla+\Delta p,\qquad
+ L_2=2|\nabla p|^2,\qquad L_3=0 .
+\tag{P19}
+\end{equation*}
+This follows by expanding \(\Delta(pv)-p\Delta v\) and then commuting once more with \(p\). Consequently
+\begin{equation*}
+\Delta(u\,\delta_0(p))
+ =(\Delta u)\delta_0(p)
+ +(2\nabla p\cdot\nabla u+u\Delta p)\delta'_0(p)
+ +u|\nabla p|^2\delta''_0(p).
+\tag{P20}
+\end{equation*}
+The middle term contains the curvature contribution \(\Delta p\); discarding it would already fail for a parabolic level set.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:499-513}
+\unituses{\ref{ma:differential-operators-on-every-layer-of-a-regular-hypersurface-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. \end{standing}
+\begin{exercise}[Every Laplacian layer of a weighted parabola]\label{ma:every-laplacian-layer-of-a-weighted-parabola-an01}
+Put \(p(s,t)=t-s^2\), \(u(s,t)=e^s\), and \(\Delta=\partial_s^2+\partial_t^2\). Calculate every coefficient in \(\Delta(u\delta_0(p))\), then verify the result directly on a compact two-variable test, including the first-normal-derivative term.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 13.} Here \(\nabla p=(-2s,1)\), \(\Delta p=-2\), \(|\nabla p|^2=1+4s^2\), \(\nabla u=(e^s,0)\), and \(\Delta u=e^s\). Formula (P20) gives
+\begin{equation*}
+\Delta(e^s\delta_0(t-s^2))
+ =e^s\{\delta_0(p)-(4s+2)\delta'_0(p)
+                         +(1+4s^2)\delta''_0(p)\}.
+\tag{P24}
+\end{equation*}
+In the coordinates \(s,v=t-s^2\), the inverse Jacobian is one. Thus \(\delta_0^{(j)}(p)\) pairs with \(\psi\) as
+\((-1)^j\int\partial_t^j\psi(s,s^2)\,ds\).
+The right side of (P24) consequently pairs as
+\begin{equation*}
+\int e^s\{\psi+(4s+2)\psi_t+(1+4s^2)\psi_{tt}\}(s,s^2)\,ds.
+\tag{P25}
+\end{equation*}
+For the left side, set \(q(s)=\psi(s,s^2)\), \(r(s)=\psi_t(s,s^2)\). Both are compact smooth, and the ordinary chain rule gives
+\[
+ q''=\psi_{ss}+4s\psi_{st}+2\psi_t+4s^2\psi_{tt},
+ \qquad r'=\psi_{st}+2s\psi_{tt}
+\]
+on the parabola. Integrate \(e^s q''\) twice by parts to obtain \(\int e^s q\), and integrate \(-4s e^s r'\) once to obtain \(\int(4+4s)e^s r\). Substitution yields
+\(\int e^s(\psi_{ss}+\psi_{tt})(s,s^2)\,ds\)
+equal to (P25). All boundary terms vanish by compact support. This checks the sign and the otherwise easily missed contribution \(2\psi_t\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1473-1473}
+\unituses{\ref{ma:the-full-laplacian-of-a-weighted-regular-hypersurface-layer-an01}, \ref{ma:submersion-pullback-and-its-exact-finite-differentiability-cost-an01}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
+\section{Obstructions to composition}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. The hypothesis concerns every sequence of compact smooth target functions tending weakly to zero as distributions. It does not merely concern one input distribution and does not assert that openness suffices. Properness is a separate support statement.\end{standing}
+\begin{theorem}[Sequentially continuous unrestricted composition forces an open map]\label{ma:sequentially-continuous-unrestricted-composition-forces-an-open-map-an01}
+Let \(F:X\subset\mathbb R^n\to Y\subset\mathbb R^m\) be smooth. Suppose every sequence \(v_j\in C_c^\infty(Y)\) converging to zero in \(\mathcal D'(Y)\) satisfies \(v_j\circ F\to0\) in \(\mathcal D'(X)\). Then \(F\) is open. Separately, \(v\circ F\) is compactly supported for every \(v\in C_c^\infty(Y)\) if and only if \(F\) is proper, meaning that inverse images of compact sets are compact.
+\end{theorem}
+\begin{proof}
+Suppose \(n,m\ge1\) and \(F\) is not open. There are an open \(V\subset X\), a point \(x_0\in V\), and \(y_0=F(x_0)\) that is not interior to \(F(V)\). Translate both origins to these points. Choose a compact ball \(K\Subset V\) about zero and points \(y_j\notin F(V)\), \(y_j\to0\). Put \(\epsilon_j=|y_j|>0\). The compact set \(F(K)\) misses each \(y_j\), so their individual distances to it are positive.
+
+Choose \(a\ge0\), compact smooth, equal to one on the unit target ball. For small \(\epsilon>0\) set
+\begin{equation*}
+b_\epsilon(y)=\epsilon^{-n}a(y/\epsilon).
+\tag{P8}
+\end{equation*}
+Here the exponent is the source dimension. On a ball about zero the segment mean-value estimate gives \(|F(x)|\le L|x|\) with \(L\ge1\). Fix a nonnegative test \(\psi\), supported in the interior of \(K\) and equal to one near zero. For sufficiently small \(\epsilon\),
+\begin{equation*}
+\int b_\epsilon(F(x))\psi(x)\,dx
+ \ge \epsilon^{-n}\operatorname{vol}B(0,\epsilon/L)
+ =\operatorname{vol}B(0,1)L^{-n}>0 .
+\tag{P9}
+\end{equation*}
+We cancel the target pairings by corrections supported near the missing points, so these corrections have zero composition on \(K\).
+
+Choose an integer \(q\ge\max(n-m,0)\), and put
+\begin{equation*}
+c_{j,\alpha}=\frac{\epsilon_j^{m-n}}{\alpha!}
+       \int a(z)(\epsilon_jz-y_j)^\alpha\,dz,\qquad
+ Q_j=\sum_{|\alpha|\le q}(-1)^{|\alpha|}c_{j,\alpha}
+                                      \partial^\alpha\delta_{y_j}.
+\tag{P10}
+\end{equation*}
+Taylor's formula for a smooth \(\phi\), along the segment from \(y_j\) to \(\epsilon_jz\), gives
+\begin{equation*}
+|(b_{\epsilon_j}-Q_j)(\phi)|
+ \le C\epsilon_j^{m-n+q+1}
+          \max_{|\beta|\le q+1}\sup_J|\partial^\beta\phi|.
+\tag{P11}
+\end{equation*}
+One fixed compact ball \(J\Subset Y\) contains all these segments for large \(j\). To check the exponent, the Jacobian contributes \(\epsilon_j^m\), (P8) contributes \(\epsilon_j^{-n}\), and every Taylor remainder has \(q+1\) factors of \(\epsilon_jz-y_j=O(\epsilon_j)\). The signs in (P10) make \(Q_j(\phi)=\sum c_{j,\alpha}\partial^\alpha\phi(y_j)\). The exponent in (P11) is positive.
+
+Let \(\rho\) be a compact smooth unit-integral bump supported in the unit ball. Replace \(Q_j\) by the smooth function
+\begin{equation*}
+R_j=\sum_{|\alpha|\le q}(-1)^{|\alpha|}c_{j,\alpha}
+                \partial^\alpha\rho_{h_j}(\,\cdot-y_j).
+\tag{P12}
+\end{equation*}
+Integration by parts and the segment fundamental theorem imply
+\begin{equation*}
+|(R_j-Q_j)(\phi)|
+ \le C h_j\left(\sum_{|\alpha|\le q}|c_{j,\alpha}|\right)
+            \max_{|\beta|\le q+1}\sup_J|\partial^\beta\phi|.
+\tag{P13}
+\end{equation*}
+Choose \(h_j>0\) smaller than half the distance from \(y_j\) to \(F(K)\), small enough that all supports remain in \(J\), and so that the coefficient before the seminorm is at most \(1/j\). There is no lower bound preventing this choice. Thus \(R_j\) vanishes on \(F(K)\), while (P11)--(P13) show
+\(v_j=b_{\epsilon_j}-R_j\to0\) on all smooth tests, even uniformly on bounded smooth families on \(J\). Every \(v_j\) is compact smooth in \(Y\). But on \(K\) its composition is \(b_{\epsilon_j}\circ F\), so (P9) contradicts the assumed convergence. This proves openness.
+
+If \(n=0<m\), a nonempty source is one point. Bumps \(a((y-F(0))/\epsilon)\) tend to zero distributionally in the target while their values at the image remain one, giving the same contradiction. A zero-dimensional target or empty source makes openness immediate.
+
+For properness, if \(F\) is proper then the support of \(v\circ F\) is a closed subset of the compact set \(F^{-1}(\operatorname{supp}v)\). Conversely, for compact \(A\Subset Y\), choose \(v=1\) near \(A\) with compact support. Then \(F^{-1}(A)\) is a relatively closed subset of the compact support of \(v\circ F\), hence compact. Such a cutoff exists for every compact subset of the open \(Y\), including those with empty interior. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:384-384}
+\unituses{\ref{ma:euclidean-compactness-equivalences}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:integral-taylor-formulas-on-compact-neighborhoods}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. \end{standing}
+\begin{corollary}[An open smooth map has full rank on a dense open set]\label{ma:an-open-smooth-map-has-full-rank-on-a-dense-open-set-an01}
+If \(F\) is open, the set where \(DF\) has rank \(m\) is open and dense in \(X\).
+\end{corollary}
+\begin{proof}
+Nonvanishing of an \(m\)-row minor is an open condition. If the full-rank set were not dense, some nonempty open \(W\) would have rank everywhere below \(m\). Let \(r<m\) be the largest rank attained there. If \(r>0\), select a nonzero \(r\)-minor at a point and shrink to a neighborhood on which it remains nonzero. The rank is then exactly \(r\). After reordering coordinates, use
+\((F_1,\ldots,F_r,x_J)\) as coordinates, by Lemma 0.1. In a small product box \((t,w)\), the map becomes
+\begin{equation*}
+(t,w)\longmapsto (t,H(t,w)).
+\tag{P14}
+\end{equation*}
+Its derivative has rank \(r\). Since its first \(r\) rows are \((I,0)\), every \(w\)-derivative of \(H\) is zero. Integration along coordinate segments in the box gives \(H(t,w)=H(t,w_0)\). Its image lies in a graph with at least one remaining target coordinate, which has empty interior: fixing \(t\) and changing that coordinate by an arbitrarily small nonzero amount leaves the graph. This contradicts openness. If \(r=0\), the segment argument makes \(F\) constant on a small ball, again impossible for a positive-dimensional target. Zero-dimensional cases have the same immediate interpretations as above. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:439-439}
+\unituses{\ref{ma:smooth-local-inverse-by-a-convergent-contraction-an01}, \ref{ma:finite-rank-nullity-and-quotients}, \ref{ma:finite-determinant-and-elimination}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. \end{standing}
+\begin{exercise}[The square map destroys cancellation of a weakly vanishing sequence]\label{ma:the-square-map-destroys-cancellation-of-a-weakly-vanishing-sequence-an01}
+Let \(\rho\ge0\) be compact smooth, supported in \([-1,1]\), of integral one, and positive near zero. Put
+\begin{equation*}
+v_\epsilon(y)=\epsilon^{-1}
+       \{\rho(y/\epsilon)-\rho(y/\epsilon+2)\}.
+\tag{P21}
+\end{equation*}
+Prove \(v_\epsilon\to0\) in \(\mathcal D'(\mathbb R)\), but \(v_\epsilon(x^2)\) has no distributional limit. Calculate its mass on a test equal to one near zero, with the leading constant.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 11.} Substitution gives
+\[
+ v_\epsilon(\phi)
+ =\int\rho(z)\{\phi(\epsilon z)-\phi(\epsilon(z-2))\}\,dz.
+\]
+The fundamental theorem bounds the modulus by \(2\epsilon\|\phi'\|_\infty\int\rho=2\epsilon\|\phi'\|_\infty\), so the target limit is zero. Since \(x^2/\epsilon+2\ge2\), the second packet vanishes after composition. For a nonnegative test \(\psi=1\) near zero, \(x=\sqrt\epsilon\,z\) gives
+\begin{equation*}
+\int v_\epsilon(x^2)\psi(x)\,dx
+   =\epsilon^{-1/2}\int\rho(z^2)\psi(\sqrt\epsilon\,z)\,dz
+   =\epsilon^{-1/2}C_\rho
+\tag{P22}
+\end{equation*}
+for all sufficiently small \(\epsilon\), because the integrand has \(z\)-support in \([-1,1]\). The constant \(C_\rho=\int\rho(z^2)\,dz\) is finite and positive. Thus the pairing diverges. The square map is not open: the image of \((-a,a)\) is \([0,a^2)\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1463-1469}
+\unituses{\ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. \end{standing}
+\begin{exercise}[An open proper cubic map still fails unrestricted distributional continuity]\label{ma:an-open-proper-cubic-map-still-fails-unrestricted-distributional-continuity-an01}
+For the same \(\rho\), set \(w_\epsilon(y)=\epsilon^{-1/3}\rho(y/\epsilon)\). Prove that \(y=x^3\) defines an open proper map, that \(w_\epsilon\to0\) distributionally, and that \(w_\epsilon(x^3)\) tends to a nonzero point mass.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 12.} The cubic is strictly increasing, continuous and onto. Its inverse is continuous: at \(x_0\), the two values \((x_0-\delta)^3,(x_0+\delta)^3\) trap a target neighborhood whose inverse lies in that source interval. Thus it is a homeomorphism and is open. Inverse images of compact sets are closed and bounded, hence compact; boundedness follows from \(|x^3|=|x|^3\). It is proper despite its zero derivative at zero.
+
+The target pairing has modulus at most \(\epsilon^{2/3}\|\phi\|_\infty\), so tends to zero. After \(x=\epsilon^{1/3}z\),
+\begin{equation*}
+\int w_\epsilon(x^3)\psi(x)\,dx
+          =\int\rho(z^3)\psi(\epsilon^{1/3}z)\,dz
+          \longrightarrow D_\rho\psi(0),
+ \quad D_\rho=\int\rho(z^3)\,dz>0 .
+\tag{P23}
+\end{equation*}
+The integral has compact \(z\)-support and the convergence is uniform there. Positivity near zero proves \(D_\rho>0\). Hence the limit is \(D_\rho\delta_0\), disproving unrestricted sequential continuity for this open proper map.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1471-1471}
+\unituses{\ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+
+\section{Proper distribution integration}
+\begin{standing}Domains are open Euclidean sets, pairings complex linear, Fourier transform exp(-i x dot xi) and inverse factor(2pi)\textasciicircum{}(-dimension). A closed cone is closed relative to the nonzero cotangent space. L0=1, L is positive nondecreasing, k<=Lk and L(k+1)<=Q Lk. W\_L denotes the derivative-growth wavefront; W\_infinity denotes ordinary smooth wavefront and is not an extra growth sequence. The extended W\_L set adjoins only support-times-zero for a single distribution. Convergence cones instead adjoin full base zero sections, because smooth approximations need not share the exact support of their limit. Properness is always a condition on the specified closed support set, relative to the open domains. All smooth convergence assertions are sequential for the explicitly defined conic convergence; no stronger arbitrary-net topology is asserted. The source and target factors are arbitrary open Euclidean sets. No wavefront exclusion is required for this projection pushforward when the specified support is proper.\end{standing}
+\begin{lemma}[A distribution with proper projection support has a cutoff-independent pushforward]\label{ma:a-distribution-with-proper-projection-support-has-a-cutoff-independent-pushforward-an01}
+For \(p:X\times Y\to X\), \(p(x,y)=x\), suppose \(p\) is proper on \(S=\operatorname{supp}w\): the part of \(S\) over every compact subset of \(X\) is compact in \(X\times Y\). For a test \(\phi\), choose \(\psi\in C_c^\infty(Y)\) equal to one near the projection of \(S\cap p^{-1}(\operatorname{supp}\phi)\), and define
+
+\begin{equation*}
+\langle p_*w,\phi\rangle=\langle w,\phi(x)\psi(y)\rangle.
+\tag{4}
+\end{equation*}
+
+Locality proves independence of \(\psi\); near every point of the support of \(w\), the difference of two tested functions vanishes. A common \(\psi\) for tests in one compact set proves a finite-order bound. Thus (4) is a distribution. Also \(\operatorname{supp}p_*w\subset p(S)\), and \(p(S)\) is closed: a convergent sequence in the projection lifts to a compact part of \(S\) and has a convergent subsequence there.
+\end{lemma}
+\begin{proof}
+Locality proves independence of \(\psi\); near every point of the support of \(w\), the difference of two tested functions vanishes. A common \(\psi\) for tests in one compact set proves a finite-order bound. Thus (4) is a distribution. Also \(\operatorname{supp}p_*w\subset p(S)\), and \(p(S)\) is closed: a convergent sequence in the projection lifts to a compact part of \(S\) and has a convergent subsequence there.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/keeping-zero-covectors-in-kernel-operations.md:48-55}
+\unituses{\ref{ma:support-relative-pairings-extend-uniquely-to-smooth-and-finite-regularity-tests-an01}, \ref{ma:local-differentiation-and-multiplication-preserve-support-and-obey-the-full-product-rule-an01}, \ref{ma:every-compact-set-admits-a-finite-smooth-partition-subordinate-to-an-arbitrary-open-cover-an01}, \ref{ma:distributions-sequential-continuity}, \ref{ma:euclidean-compactness-equivalences}}\end{unitnotes}
+
+\section{Pullback calculus examples}
+\begin{standing}Open ambient domains are Euclidean; distributions pair complex-linearly with compact smooth tests. Fourier transform uses exp(-i x dot xi), with inverse factor (2pi)\textasciicircum{}(-n). The derivative-growth sequence is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. W\_L denotes that wavefront and W\_infinity denotes ordinary smooth wavefront. All submanifolds here are embedded, relatively closed and without boundary. Densities are scalar distributions relative to the ambient Euclidean volume, and restriction to a submanifold uses its induced volume. Weights may be complex and vanish at points of their support. Empty determinants and zero-dimensional Gram volume factors are one. \end{standing}
+\begin{exercise}[Affine pullback of a delta derivative separates its density weight from its signed chain factor]\label{ma:affine-pullback-of-a-delta-derivative-separates-its-density-weight-from-its-signed-chain-factor-an01}
+For \(F(x)=ax+b\) on the line, \(a\ne0\), calculate \(F^*\delta_0\) and \(F^*\delta'_0\), and check (C2).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The pullback under this diffeomorphism pairs with a test \(\phi\) by pairing the input with \(|a|^{-1}\phi((y-b)/a)\). Thus
+\[
+ F^*\delta_0=|a|^{-1}\delta_{-b/a},\qquad
+ F^*\delta'_0=(a|a|)^{-1}\delta'_{-b/a}.
+\]
+For the second equality the input derivative acts as minus the derivative of that test, giving \(-\phi'(-b/a)/(a|a|)\). Consequently
+\(\partial_x(F^*\delta_0)=aF^*\delta'_0\), including negative \(a\). The absolute value is the density factor; the signed factor \(a\) comes from differentiation. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/keeping-zero-covectors-in-kernel-operations.md:658-658}
+\unituses{\ref{ma:analytic-changes-of-coordinates-transport-every-growth-wavefront-exactly-an01}, \ref{ma:noncharacteristic-pullbacks-and-proper-integration-obey-their-precisely-admissible-calculus-identities-an01}, \ref{ma:distributions-sequential-continuity}}\end{unitnotes}
+\begin{standing}Open ambient domains are Euclidean; distributions pair complex-linearly with compact smooth tests. Fourier transform uses exp(-i x dot xi), with inverse factor (2pi)\textasciicircum{}(-n). The derivative-growth sequence is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. W\_L denotes that wavefront and W\_infinity denotes ordinary smooth wavefront. All submanifolds here are embedded, relatively closed and without boundary. Densities are scalar distributions relative to the ambient Euclidean volume, and restriction to a submanifold uses its induced volume. Weights may be complex and vanish at points of their support. Empty determinants and zero-dimensional Gram volume factors are one. \end{standing}
+\begin{exercise}[Separately admissible diagonal pullbacks need not allow a product pullback identity]\label{ma:separately-admissible-diagonal-pullbacks-need-not-allow-a-product-pullback-identity-an01}
+On \(\mathbb R^2\), let \(u_1(x,y)=\delta_0(x)\), \(u_2(x,y)=\delta_0(y)\), and \(F(t)=(t,t)\). Test the hypotheses of (C4).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The two source distributions have disjoint normal axes, so \(u_1u_2=\delta_{(0,0)}\) by Exercise 2. Each separate pullback is admissible: \(DF^T(\xi,0)=\xi\) and \(DF^T(0,\eta)=\eta\) are nonzero on their respective nonzero wavefronts. Both pullbacks equal \(\delta_0(t)\). Their product fails the no-opposition condition. Likewise the sum \((1,0)+(0,-1)\) is nonzero but \(DF^T(1,-1)=0\), so (C3) fails. The wavefront of \(\delta_{(0,0)}\) contains this normal covector, preventing use of the stated pullback construction on the left. The divergent square in Exercise 3 explains why separately admissible inputs cannot justify the smooth product identity here. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/keeping-zero-covectors-in-kernel-operations.md:668-668}
+\unituses{\ref{ma:the-two-transverse-coordinate-point-mass-walls-multiply-to-the-planar-point-mass-an01}, \ref{ma:unrenormalized-gaussian-delta-squares-diverge-at-the-exact-inverse-square-root-rate-an01}, \ref{ma:noncharacteristic-pullbacks-and-proper-integration-obey-their-precisely-admissible-calculus-identities-an01}, \ref{ma:the-normal-set-and-nonzero-cotangent-transport-of-a-differentiable-map-an01}, \ref{ma:dirac-wavefront-at-every-growth-scale}}\end{unitnotes}
+
+\section{Regular level measures}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. F:X subset R\textasciicircum{}n to R\textasciicircum{}r is real smooth, 1<=r<=n, and has rank r on its zero set. J\_F=sqrt(det(DF DF\textasciicircum{}T)) is positive there; no rank condition is needed away from that set. Approximation profiles may be complex and need not be positive or have zero moments.\end{standing}
+\begin{theorem}[Delta measure of a regular vector constraint]\label{ma:delta-measure-of-a-regular-vector-constraint-an01}
+Let \(X\subset\mathbb R^n\) be open, \(1\le r\le n\), and let \(F:X\to\mathbb R^r\) be smooth with rank \(r\) on \(Z=F^{-1}(0)\). Set \(J_F=\sqrt{\det(DFDF^T)}\) at regular points. Then
+\begin{equation*}
+\langle\delta_0(F),\psi\rangle
+=\int_Z\frac{\psi(x)}{J_F(x)}\,dS_{n-r}(x)
+\tag{1.1}
+\end{equation*}
+defines a positive locally finite measure and an order-zero distribution. Surface measure uses the Gram density of a parametrization; in dimension zero it is counting measure. Empty determinants equal one. For any compact smooth complex \(\rho\) on \(\mathbb R^r\) with \(\int\rho=1\),
+\begin{equation*}
+\epsilon^{-r}\rho(F/\epsilon)\longrightarrow\delta_0(F)
+\quad\text{in }\mathcal D'(X),\qquad \epsilon\downarrow0.
+\tag{1.2}
+\end{equation*}
+No positivity, symmetry or reality of \(\rho\) is required.
+\end{theorem}
+\begin{proof}
+In the coordinates of Lemma 0.2, write
+\[
+Dh=[A\ B],\qquad A=h_t,\quad B=h_w,\quad L=DF(h).
+\]
+The chain rule gives \(LA=I_r\), \(LB=0\). Choose orthonormal bases \(Q\) of \(\ker L\) and \(N\) of its orthogonal complement, by the supplied finite Gram procedure. The columns of \(B\) span the kernel, so \(B=QC\) for an invertible square \(C\). As \(LQ=0\),
+\[
+LL^T=(LN)(LN)^T,\qquad J_F(h)=|\det(LN)|.
+\]
+Moreover
+\[
+[N\ Q]^T[A\ B]
+=\begin{pmatrix}N^TA&0\\Q^TA&C\end{pmatrix},
+\qquad (LN)(N^TA)=I_r.
+\]
+The orthogonal factor \([N\ Q]^T\) has determinant of absolute value one. Taking determinants, and using \(B^TB=C^TC\), proves
+\begin{equation*}
+|\det Dh|
+=\frac{|\det C|}{|\det(LN)|}
+=\frac{\sqrt{\det(B^TB)}}{J_F(h)}.
+\tag{1.3}
+\end{equation*}
+When \(r=n\), the empty blocks contribute one, and the identity still holds.
+
+Here are the measure details. On a zero-level chart \(\gamma(w)=h(0,w)\), define surface measure by \(\sqrt{\det(D\gamma^TD\gamma)}\,dw\). If \(\widetilde\gamma=\gamma\circ\kappa\) is another chart, its Gram matrix is
+\[
+D\kappa^T(D\gamma^TD\gamma)D\kappa.
+\]
+Thus its square-root determinant gains exactly \(|\det D\kappa|\). The transitions are smooth: each is the projection to the free original coordinates composed with the other parametrization, and the reverse transition has the same form. U025 Lemma 3.0 proves equality of the chart measures on every Borel overlap, and also of the measures divided by \(J_F\).
+
+The zero set is relatively closed. The countable Euclidean base gives a countable chart subcover: for each basic neighborhood whose intersection with \(Z\) lies in some chart, choose one such chart. Split their union into disjoint Borel pieces by removing earlier members and add their compatible measures. Compatibility makes this independent of the splitting and gives (1.1). For a fixed compact set in \(X\), finitely many smaller chart neighborhoods cover its intersection with \(Z\). Their densities and inverse Jacobians are bounded on compact subcharts. In particular \(J_F\) has a positive lower bound there. The resulting mass on that compact is finite, and
+\[
+|\delta_0(F)(\psi)|\le C_K\|\psi\|_\infty
+\quad(\operatorname{supp}\psi\subset K).
+\]
+This proves the asserted distribution order. The locally finite Borel measure is Radon by the measure regularity fact proved immediately after U025 Lemma 3.0.
+
+\textbf{Proof: convergence and compact bounds.} First let \(\psi\) have compact support inside a regular coordinate chart. Define
+\begin{equation*}
+G_\psi(t)=\int\psi(h(t,w))|\det Dh(t,w)|\,dw .
+\tag{1.4}
+\end{equation*}
+The integrand, extended by zero outside the compact image of that support, is smooth on the full coordinate space. All its \(w\)-supports lie in one compact set. The coordinate FTC and uniform continuity of every derivative permit differentiation under the integral, so \(G_\psi\) is smooth. Exact nonlinear substitution and then \(t=\epsilon s\) give
+\[
+\int_X\epsilon^{-r}\rho(F(x)/\epsilon)\psi(x)\,dx
+=\int_{\mathbb R^r}\rho(s)G_\psi(\epsilon s)\,ds
+\longrightarrow G_\psi(0).
+\]
+Uniform continuity on the compact profile support and \(\int\rho=1\) justify the limit. Equation (1.3) identifies it with (1.1).
+
+For a general compact test support \(K\), U021 B0 gives finitely many smooth chart cutoffs whose sum equals one near \(K\cap Z\). The remaining test piece has compact support disjoint from \(Z\); continuity gives a positive minimum of \(|F|\) there. For small \(\epsilon\) it contributes zero, since \(\rho\) is compactly supported. Sum the chart limits. This proves (1.2) and independence of the profile.
+
+The same proof works for continuous compact tests: the integrated function is then continuous, and uniform continuity still proves the limit. Finally, for a fixed smooth compact weight \(a\), the approximate measures
+\[
+a(x)\epsilon^{-r}\rho(F(x)/\epsilon)\,dx
+\]
+have support in \(\operatorname{supp}a\) and uniformly bounded total variation as \(\epsilon\downarrow0\). In each chart their absolute integral is bounded by \(\|\rho\|_1\) times a uniform compact bound for the integrated absolute density; the separated remainder eventually vanishes. These facts apply to complex weights and profiles. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:57-69}
+\unituses{\ref{ma:constraint-coordinates-with-smooth-parameters-an01}, \ref{ma:nonlinear-change-of-variables-including-completed-lebesgue-measures-an01}, \ref{ma:every-locally-finite-euclidean-borel-measure-is-radon-an01}, \ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:differentiation-and-integration-of-distributional-parameters}, \ref{ma:finite-determinant-and-elimination}, \ref{ma:finite-gram-residuals-and-projection}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:countable-euclidean-bases-local-finiteness}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. \end{standing}
+\begin{corollary}[Two independent scalar constraints and their Gram factor]\label{ma:two-independent-scalar-constraints-and-their-gram-factor-an01}
+If \(f,g\) have independent differentials at their common zeros in \(\mathbb R^n\), \(n\ge2\), then
+\begin{equation*}
+\begin{gathered}
+\delta_0(f,g)(\psi)=\int_{\{f=g=0\}}\frac{\psi}{\Delta}\,dS_{n-2},\\
+\Delta^2=|p|^2|q|^2-(p\cdot q)^2,\quad
+p=\nabla f,\quad q=\nabla g,\quad\Delta>0.
+\end{gathered}
+\tag{1.5}
+\end{equation*}
+\end{corollary}
+\begin{proof}
+The matrix \(D(f,g)D(f,g)^T\) has entries \(|p|^2,p\cdot q,|q|^2\); its determinant is the displayed expression. Orthogonal projection of \(q\) onto \(p^\perp\) shows it is positive precisely when the vectors are independent. Apply Theorem 1.1. For \(n=2\), the numerator is counting measure and the denominator is \(|\det D(f,g)|\). For \(n=1\), independence forces the common zero set to be empty; on each compact support \(|(f,g)|\) has positive minimum, so every compact approximate joint delta is eventually zero. Product profiles \(\rho(t)\sigma(s)\) of arbitrary unit integrals are included. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:128-136}
+\unituses{\ref{ma:delta-measure-of-a-regular-vector-constraint-an01}, \ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
+
+\section{Spacelike cauchy and null geometry}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. Gamma=\{(S(x),x)\}, H\_S=\{t>=S(x)\}. The global graph assumptions are |gradient S|<1/c and |x|-c|S(x)| tending to positive infinity as |x| tends to infinity. The source defines global Cauchy here by unique transverse intersection with every affine nonzero causal line. C\textasciicircum{}r(H\_S) is measured in coordinates(r,x) mapped to(r+S(x),x). Temporal data are the ordinary partial\_t derivative, not a Lorentz unit-normal derivative. In the geometric formulas n=3, S is smooth, and q lies strictly above Gamma. The corrected null section is Sigma\_q=Gamma intersect(q-boundary C\_c\textasciicircum{}+), not the solid-cone cap printed at lines152 and323. After translating q to0, R=c\textasciicircum{}2t\textasciicircum{}2-|x|\textasciicircum{}2, p(alpha,beta)=c\textasciicircum{}-2 alpha\_t beta\_t-alpha\_x dot beta\_x, G(v,z)=c\textasciicircum{}2v\_tz\_t-v\_x dot z\_x, and psharp raises a covector using p. The radial section is X(omega)=(-r/c,r omega), r>0, w=log r. Its positive induced two-metric is -G restricted to tangent vectors, and its area is d\_sigma. The normalized graph defining function s is positive above Gamma and obeys p(dR,ds)=-1 on a neighborhood of the section.\end{standing}
+\begin{lemma}[A true graph defining function has the required Lorentz normalization]\label{ma:a-true-graph-defining-function-can-be-normalized-along-null-rays}
+We need an actual defining function \(s\) for the initial graph, positive above it, with
+\begin{equation*}
+p(dR,ds)=-1
+\quad\hbox{near }\Sigma.
+\tag{16}
+\end{equation*}
+Use ray coordinates \(t=-\kappa\rho/c\), \(x=\rho\omega\), near \(\kappa=1\). The graph equation has a smooth positive solution \(\rho_b(\kappa,\omega)\), by transversality and compactness. Define
+\begin{equation*}
+s=-\frac12\log\frac{\rho}{\rho_b(\kappa,\omega)}.
+\tag{17}
+\end{equation*}
+Its zero set is the graph, and it is positive toward the origin. The Euler field \(\mathcal E=t\partial_t+x\cdot\partial_x\) fixes \(\kappa,\omega\), so \(2\mathcal Es=-1\). Since \(p^\sharp dR=2\mathcal E\), this proves (16). Locally \(s\) is a positive smooth multiple of \(t-S(x)\). Extend that multiplier by a partition so it is one outside a compact neighborhood of \(\Sigma\); (16) remains valid near the section.
+\end{lemma}
+\begin{proof}
+Use ray coordinates \(t=-\kappa\rho/c\), \(x=\rho\omega\), near \(\kappa=1\). The graph equation has a smooth positive solution \(\rho_b(\kappa,\omega)\), by transversality and compactness. Define
+\begin{equation*}
+s=-\frac12\log\frac{\rho}{\rho_b(\kappa,\omega)}.
+\tag{17}
+\end{equation*}
+Its zero set is the graph, and it is positive toward the origin. The Euler field \(\mathcal E=t\partial_t+x\cdot\partial_x\) fixes \(\kappa,\omega\), so \(2\mathcal Es=-1\). Since \(p^\sharp dR=2\mathcal E\), this proves (16). Locally \(s\) is a positive smooth multiple of \(t-S(x)\). Extend that multiplier by a partition so it is one outside a compact neighborhood of \(\Sigma\); (16) remains valid near the section.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/spacelike-cauchy-surfaces-and-riesz-formula.md:167-178}
+\unituses{\ref{ma:null-boundary-section-is-a-radial-sphere-with-conformal-metric}, \ref{ma:higher-inverse-and-implicit-derivative-formulas}, \ref{ma:real-exponential-logarithm-powers}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:every-compact-set-admits-a-finite-smooth-partition-subordinate-to-an-arbitrary-open-cover-an01}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. Gamma=\{(S(x),x)\}, H\_S=\{t>=S(x)\}. The global graph assumptions are |gradient S|<1/c and |x|-c|S(x)| tending to positive infinity as |x| tends to infinity. The source defines global Cauchy here by unique transverse intersection with every affine nonzero causal line. C\textasciicircum{}r(H\_S) is measured in coordinates(r,x) mapped to(r+S(x),x). Temporal data are the ordinary partial\_t derivative, not a Lorentz unit-normal derivative. In the geometric formulas n=3, S is smooth, and q lies strictly above Gamma. The corrected null section is Sigma\_q=Gamma intersect(q-boundary C\_c\textasciicircum{}+), not the solid-cone cap printed at lines152 and323. After translating q to0, R=c\textasciicircum{}2t\textasciicircum{}2-|x|\textasciicircum{}2, p(alpha,beta)=c\textasciicircum{}-2 alpha\_t beta\_t-alpha\_x dot beta\_x, G(v,z)=c\textasciicircum{}2v\_tz\_t-v\_x dot z\_x, and psharp raises a covector using p. The radial section is X(omega)=(-r/c,r omega), r>0, w=log r. Its positive induced two-metric is -G restricted to tangent vectors, and its area is d\_sigma. The normalized graph defining function s is positive above Gamma and obeys p(dR,ds)=-1 on a neighborhood of the section. g0 is smooth and vanishes on the nearby noncritical cone patch.\end{standing}
+\begin{lemma}[A smooth function vanishing on a noncritical cone patch is divisible by its defining function]\label{ma:zero-cone-trace-divides-by-the-noncritical-cone-definer}
+The difference \(g_0=s_0-s\) has \(\mathcal Eg_0=0\). Its zero trace on \(\Sigma\) propagates along nearby null rays, so it vanishes on \(R=0\). Because \(R\) is a submersion there, \(g_0=f_0R\) locally. The equality \(p(dg_0,dR)=0\) gives
+\begin{equation*}
+p(df_0,dR)+4f_0=0.
+\tag{27}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The difference \(g_0=s_0-s\) has \(\mathcal Eg_0=0\). Its zero trace on \(\Sigma\) propagates along nearby null rays, so it vanishes on \(R=0\). Because \(R\) is a submersion there, \(g_0=f_0R\) locally. The equality \(p(dg_0,dR)=0\) gives
+\begin{equation*}
+p(df_0,dR)+4f_0=0.
+\tag{27}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/spacelike-cauchy-surfaces-and-riesz-formula.md:267-270}
+\unituses{\ref{ma:higher-inverse-and-implicit-derivative-formulas}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:uniform-differentiation-exponential-series}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. Gamma=\{(S(x),x)\}, H\_S=\{t>=S(x)\}. The global graph assumptions are |gradient S|<1/c and |x|-c|S(x)| tending to positive infinity as |x| tends to infinity. The source defines global Cauchy here by unique transverse intersection with every affine nonzero causal line. C\textasciicircum{}r(H\_S) is measured in coordinates(r,x) mapped to(r+S(x),x). Temporal data are the ordinary partial\_t derivative, not a Lorentz unit-normal derivative. In the geometric formulas n=3, S is smooth, and q lies strictly above Gamma. The corrected null section is Sigma\_q=Gamma intersect(q-boundary C\_c\textasciicircum{}+), not the solid-cone cap printed at lines152 and323. After translating q to0, R=c\textasciicircum{}2t\textasciicircum{}2-|x|\textasciicircum{}2, p(alpha,beta)=c\textasciicircum{}-2 alpha\_t beta\_t-alpha\_x dot beta\_x, G(v,z)=c\textasciicircum{}2v\_tz\_t-v\_x dot z\_x, and psharp raises a covector using p. The radial section is X(omega)=(-r/c,r omega), r>0, w=log r. Its positive induced two-metric is -G restricted to tangent vectors, and its area is d\_sigma. The normalized graph defining function s is positive above Gamma and obeys p(dR,ds)=-1 on a neighborhood of the section.\end{standing}
+\begin{lemma}[The normalized double delta equals Lorentz-induced section area]\label{ma:normalized-double-delta-is-the-intrinsic-null-section-area}
+The distributional density
+\begin{equation*}
+c\,\delta(R)\delta(s)\,dt\,dx
+\tag{18}
+\end{equation*}
+on the past branch equals the intrinsic area density \(d\sigma\) on \(\Sigma\).
+\end{lemma}
+\begin{proof}
+Integrate in \(t\) using \(\delta(c^2t^2-\rho^2)\) on the negative branch. It contributes \(1/(2c\rho)\). The spatial polar Jacobian is \(\rho^2d\rho\,d\omega\). On the cone, (17) reads
+\(s=-\tfrac12(\log\rho-w(\omega))\), so
+\(\delta(s)=2r\delta(\rho-r)\).
+Multiplication by \(c\) leaves \(r^2d\omega\), exactly (15). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/spacelike-cauchy-surfaces-and-riesz-formula.md:180-185}
+\unituses{\ref{ma:null-boundary-section-is-a-radial-sphere-with-conformal-metric}, \ref{ma:a-true-graph-defining-function-can-be-normalized-along-null-rays}, \ref{ma:linear-distribution-pullback-with-every-derivative-and-delta-jacobian}, \ref{ma:polar-integration-from-graph-surface-measure-and-flux}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. Gamma=\{(S(x),x)\}, H\_S=\{t>=S(x)\}. The global graph assumptions are |gradient S|<1/c and |x|-c|S(x)| tending to positive infinity as |x| tends to infinity. The source defines global Cauchy here by unique transverse intersection with every affine nonzero causal line. C\textasciicircum{}r(H\_S) is measured in coordinates(r,x) mapped to(r+S(x),x). Temporal data are the ordinary partial\_t derivative, not a Lorentz unit-normal derivative. In the geometric formulas n=3, S is smooth, and q lies strictly above Gamma. The corrected null section is Sigma\_q=Gamma intersect(q-boundary C\_c\textasciicircum{}+), not the solid-cone cap printed at lines152 and323. After translating q to0, R=c\textasciicircum{}2t\textasciicircum{}2-|x|\textasciicircum{}2, p(alpha,beta)=c\textasciicircum{}-2 alpha\_t beta\_t-alpha\_x dot beta\_x, G(v,z)=c\textasciicircum{}2v\_tz\_t-v\_x dot z\_x, and psharp raises a covector using p. The radial section is X(omega)=(-r/c,r omega), r>0, w=log r. Its positive induced two-metric is -G restricted to tangent vectors, and its area is d\_sigma. The normalized graph defining function s is positive above Gamma and obeys p(dR,ds)=-1 on a neighborhood of the section.\end{standing}
+\begin{lemma}[The transverse field differentiates R while keeping s fixed]\label{ma:an-adapted-transverse-field-holds-the-defining-function-fixed}
+Set \(h=p(ds,ds)\). Near \(\Sigma\), define
+\begin{equation*}
+\begin{aligned}
+V&=A p^\sharp ds+B p^\sharp dR,\\
+A&=-\frac1{1-4Rh},\\
+B&=-\frac h{1-4Rh}.
+\end{aligned}
+\tag{19}
+\end{equation*}
+The denominator is nonzero after shrinking the neighborhood. As \(p(dR,dR)=4R\), substitution gives
+\begin{equation*}
+Vs=0,\qquad VR=1.
+\tag{20}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The denominator is nonzero after shrinking the neighborhood. As \(p(dR,dR)=4R\), substitution gives
+\begin{equation*}
+Vs=0,\qquad VR=1.
+\tag{20}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/spacelike-cauchy-surfaces-and-riesz-formula.md:194-207}
+\unituses{\ref{ma:a-true-graph-defining-function-can-be-normalized-along-null-rays}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. Gamma=\{(S(x),x)\}, H\_S=\{t>=S(x)\}. The global graph assumptions are |gradient S|<1/c and |x|-c|S(x)| tending to positive infinity as |x| tends to infinity. The source defines global Cauchy here by unique transverse intersection with every affine nonzero causal line. C\textasciicircum{}r(H\_S) is measured in coordinates(r,x) mapped to(r+S(x),x). Temporal data are the ordinary partial\_t derivative, not a Lorentz unit-normal derivative. In the geometric formulas n=3, S is smooth, and q lies strictly above Gamma. The corrected null section is Sigma\_q=Gamma intersect(q-boundary C\_c\textasciicircum{}+), not the solid-cone cap printed at lines152 and323. After translating q to0, R=c\textasciicircum{}2t\textasciicircum{}2-|x|\textasciicircum{}2, p(alpha,beta)=c\textasciicircum{}-2 alpha\_t beta\_t-alpha\_x dot beta\_x, G(v,z)=c\textasciicircum{}2v\_tz\_t-v\_x dot z\_x, and psharp raises a covector using p. The radial section is X(omega)=(-r/c,r omega), r>0, w=log r. Its positive induced two-metric is -G restricted to tangent vectors, and its area is d\_sigma. The normalized graph defining function s is positive above Gamma and obeys p(dR,ds)=-1 on a neighborhood of the section.\end{standing}
+\begin{lemma}[Changing the normalized defining function leaves the surface coefficients unchanged]\label{ma:surface-coefficients-are-independent-of-normalized-defining-function}
+The convenient function
+\begin{equation*}
+s_0=-\frac12\bigl(\log(-ct)-w(x/|x|)\bigr)
+\tag{26}
+\end{equation*}
+has (16) and vanishes on \(\Sigma\). It can differ from the actual defining function away from the cone. We therefore verify that it gives the same scalar and reflected vector on the section.
+
+The difference \(g_0=s_0-s\) has \(\mathcal Eg_0=0\). Its zero trace on \(\Sigma\) propagates along nearby null rays, so it vanishes on \(R=0\). Because \(R\) is a submersion there, \(g_0=f_0R\) locally. The equality \(p(dg_0,dR)=0\) gives
+\begin{equation*}
+p(df_0,dR)+4f_0=0.
+\tag{27}
+\end{equation*}
+On \(R=0\) we get
+\begin{equation*}
+W_cg_0=2p(df_0,dR)+f_0W_cR=0.
+\tag{28}
+\end{equation*}
+Thus \(W_cs_0=W_cs\). Also \(ds_0=ds+f_0dR\) and
+\(p(ds_0,ds_0)=h-2f_0\) there. The covector in (21) remains unchanged. The area density remains unchanged because the two functions restrict identically to the cone.
+\end{lemma}
+\begin{proof}
+The difference \(g_0=s_0-s\) has \(\mathcal Eg_0=0\). Its zero trace on \(\Sigma\) propagates along nearby null rays, so it vanishes on \(R=0\). Because \(R\) is a submersion there, \(g_0=f_0R\) locally. The equality \(p(dg_0,dR)=0\) gives
+\begin{equation*}
+p(df_0,dR)+4f_0=0.
+\tag{27}
+\end{equation*}
+On \(R=0\) we get
+\begin{equation*}
+W_cg_0=2p(df_0,dR)+f_0W_cR=0.
+\tag{28}
+\end{equation*}
+Thus \(W_cs_0=W_cs\). Also \(ds_0=ds+f_0dR\) and
+\(p(ds_0,ds_0)=h-2f_0\) there. The covector in (21) remains unchanged. The area density remains unchanged because the two functions restrict identically to the cone.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/spacelike-cauchy-surfaces-and-riesz-formula.md:260-278}
+\unituses{\ref{ma:zero-cone-trace-divides-by-the-noncritical-cone-definer}, \ref{ma:a-true-graph-defining-function-can-be-normalized-along-null-rays}, \ref{ma:the-reflected-null-vector-is-intrinsic-and-future-directed}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}}
+\unitalso{constant-coefficient-equations-and-solvability/src/spacelike-cauchy-surfaces-and-riesz-formula.md:494-494}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. Gamma=\{(S(x),x)\}, H\_S=\{t>=S(x)\}. The global graph assumptions are |gradient S|<1/c and |x|-c|S(x)| tending to positive infinity as |x| tends to infinity. The source defines global Cauchy here by unique transverse intersection with every affine nonzero causal line. C\textasciicircum{}r(H\_S) is measured in coordinates(r,x) mapped to(r+S(x),x). Temporal data are the ordinary partial\_t derivative, not a Lorentz unit-normal derivative. In the geometric formulas n=3, S is smooth, and q lies strictly above Gamma. The corrected null section is Sigma\_q=Gamma intersect(q-boundary C\_c\textasciicircum{}+), not the solid-cone cap printed at lines152 and323. After translating q to0, R=c\textasciicircum{}2t\textasciicircum{}2-|x|\textasciicircum{}2, p(alpha,beta)=c\textasciicircum{}-2 alpha\_t beta\_t-alpha\_x dot beta\_x, G(v,z)=c\textasciicircum{}2v\_tz\_t-v\_x dot z\_x, and psharp raises a covector using p. The radial section is X(omega)=(-r/c,r omega), r>0, w=log r. Its positive induced two-metric is -G restricted to tangent vectors, and its area is d\_sigma. The normalized graph defining function s is positive above Gamma and obeys p(dR,ds)=-1 on a neighborhood of the section.\end{standing}
+\begin{lemma}[Independent transverse coordinates justify the surface delta limit]\label{ma:independent-transverse-coordinates-justify-the-double-delta-limit}
+The independent transverse coordinates \((R,s)\) imply
+\(\delta(R)\chi_\epsilon'(s)\to\delta(R)\delta(s)\).
+\end{lemma}
+\begin{proof}
+The independent transverse coordinates \((R,s)\) imply
+\(\delta(R)\chi_\epsilon'(s)\to\delta(R)\delta(s)\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/spacelike-cauchy-surfaces-and-riesz-formula.md:394-395}
+\unituses{\ref{ma:a-true-graph-defining-function-can-be-normalized-along-null-rays}, \ref{ma:higher-inverse-and-implicit-derivative-formulas}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}Spacetime is R\_t times R\_x\textasciicircum{}n, n>=1, c>0, W\_c=c\textasciicircum{}-2 partial\_t\textasciicircum{}2-Delta\_x, H=\{t>=0\}, and C\_c\textasciicircum{}+=\{ct>=|x|\}, a solid closed future cone. Pairings are complex bilinear. E\_c=c E\_1(ct,x) is the complete vertex-normalized causal fundamental distribution, with degree1-n, E\_c(0+)=0 and partial\_t E\_c(0+)=c\textasciicircum{}2 delta\_x. Its support is contained in C\_c\textasciicircum{}+; equality requires the dimensional qualification in wave\#23 and is false in odd n>=3. No growth condition at spatial infinity is imposed. Proper convolution is understood through compact output cutoffs. Gamma=\{(S(x),x)\}, H\_S=\{t>=S(x)\}. The global graph assumptions are |gradient S|<1/c and |x|-c|S(x)| tending to positive infinity as |x| tends to infinity. The source defines global Cauchy here by unique transverse intersection with every affine nonzero causal line. C\textasciicircum{}r(H\_S) is measured in coordinates(r,x) mapped to(r+S(x),x). Temporal data are the ordinary partial\_t derivative, not a Lorentz unit-normal derivative. In the geometric formulas n=3, S is smooth, and q lies strictly above Gamma. The corrected null section is Sigma\_q=Gamma intersect(q-boundary C\_c\textasciicircum{}+), not the solid-cone cap printed at lines152 and323. After translating q to0, R=c\textasciicircum{}2t\textasciicircum{}2-|x|\textasciicircum{}2, p(alpha,beta)=c\textasciicircum{}-2 alpha\_t beta\_t-alpha\_x dot beta\_x, G(v,z)=c\textasciicircum{}2v\_tz\_t-v\_x dot z\_x, and psharp raises a covector using p. The radial section is X(omega)=(-r/c,r omega), r>0, w=log r. Its positive induced two-metric is -G restricted to tangent vectors, and its area is d\_sigma. The normalized graph defining function s is positive above Gamma and obeys p(dR,ds)=-1 on a neighborhood of the section.\end{standing}
+\begin{lemma}[Transverse integration transfers delta prime without differentiating the graph cutoff]\label{ma:transverse-delta-prime-integration-has-no-cutoff-derivative}
+Near the section, the branch is away from the vertex and (16) gives
+\begin{equation*}
+p(dE,ds)=-\frac c{2\pi}\delta'(R).
+\tag{37}
+\end{equation*}
+The vector \(V\) satisfies (20), so transverse integration by parts yields
+\begin{equation*}
+\begin{aligned}
+&\langle\delta'(R)\chi_\epsilon'(s),u\rangle\\
+&\quad=-\langle\delta(R)\chi_\epsilon'(s),
+\operatorname{div}(Vu)\rangle.
+\end{aligned}
+\tag{38}
+\end{equation*}
+No derivative of \(\chi_\epsilon'\) remains because \(Vs=0\).
+\end{lemma}
+\begin{proof}
+Near the section, the branch is away from the vertex and (16) gives
+\begin{equation*}
+p(dE,ds)=-\frac c{2\pi}\delta'(R).
+\tag{37}
+\end{equation*}
+The vector \(V\) satisfies (20), so transverse integration by parts yields
+\begin{equation*}
+\begin{aligned}
+&\langle\delta'(R)\chi_\epsilon'(s),u\rangle\\
+&\quad=-\langle\delta(R)\chi_\epsilon'(s),
+\operatorname{div}(Vu)\rangle.
+\end{aligned}
+\tag{38}
+\end{equation*}
+No derivative of \(\chi_\epsilon'\) remains because \(Vs=0\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-coefficient-equations-and-solvability/src/spacelike-cauchy-surfaces-and-riesz-formula.md:378-392}
+\unituses{\ref{ma:an-adapted-transverse-field-holds-the-defining-function-fixed}, \ref{ma:a-true-graph-defining-function-can-be-normalized-along-null-rays}, \ref{ma:local-differentiation-and-multiplication-preserve-support-and-obey-the-full-product-rule-an01}, \ref{ma:signed-substitution-and-integration-by-parts}}\end{unitnotes}
+
+\section{Submersion pullback}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. F:X subset R\textasciicircum{}n to Y subset R\textasciicircum{}m has rank m everywhere, m<=n. In the finite-k assertion D\_k prime is the dual of C\_c\textasciicircum{}k, its weak topology tests against C\_c\textasciicircum{}k, and strong bounded families have common compact support and uniformly bounded C\textasciicircum{}k norm. These finite-k topologies are part of the statement.\end{standing}
+\begin{proposition}[Submersion pullback and its exact finite differentiability cost]\label{ma:submersion-pullback-and-its-exact-finite-differentiability-cost-an01}
+Let \(F:X\subset\mathbb R^n\to Y\subset\mathbb R^m\) have rank \(m\) everywhere, where \(m\le n\). If \(F\) is smooth, pullback is a unique continuous linear map
+\begin{equation*}
+F^*:\mathcal D'(Y)\longrightarrow\mathcal D'(X)
+\tag{P1}
+\end{equation*}
+agreeing with \(v\mapsto v\circ F\) for continuous functions. It is continuous for both weak and strong distribution topologies and preserves each order bound \(k\). More generally, if \(F\in C^{k+1}\), the same construction gives an order-preserving map \(\mathcal D'_k(Y)\to\mathcal D'_k(X)\). For this last assertion the weak topology tests against \(C_c^k\), and the strong topology is uniform convergence on bounded families of \(C_c^k\) tests. These are the finite-differentiability dual topologies; no assertion about testing a nonsmooth coordinate map only against smooth functions is substituted for them.
+\end{proposition}
+\begin{proof}
+Lemma 0.1 works for a \(C^{k+1}\) map: its contraction argument uses one derivative, and the inverse derivative formula bootstraps exactly through \(k+1\). Thus Lemma 0.2 supplies inverse coordinates \(x=h(t,w)\), of the same regularity, with \(F(h(t,w))=t\). For a test compactly supported inside the chart, extend
+\begin{equation*}
+B_\psi(t,w)=\psi(h(t,w))|\det Dh(t,w)|
+ \quad\hbox{by zero},\qquad
+ G_\psi(t)=\int B_\psi(t,w)\,dw .
+\tag{P2}
+\end{equation*}
+Its support is compactly inside the coordinate domain before the extension. The absolute determinant is \(C^k\), since its nonzero sign is constant on each connected chart. The argument for (1.4), through only \(k\) derivatives if necessary, proves \(G_\psi\in C_c^k(Y)\). For each compact test support \(K\) in this chart, its coordinate image and its projection to the \(t\)-space lie in fixed compact sets. The chain and product rules and the finite volume of the \(w\)-projection give
+\begin{equation*}
+p_{J,k}(G_\psi)\le C_{K,k}p_{K,k}(\psi),
+ \qquad\operatorname{supp}G_\psi\subset J\Subset Y .
+\tag{P3}
+\end{equation*}
+The constant includes derivatives of \(h\) through \(k+1\); these are exactly the extra derivatives needed for the determinant. Define the local pairing by \(F^*u(\psi)=u(G_\psi)\). The order-\(k\) estimate of \(u\) and (P3) give the same order for the output.
+
+We check chart independence with the topology actually used. On any compact target neighborhood, insert a cutoff into \(u\) that is one near that neighborhood and convolve with a compact smooth approximate identity. The finite-order estimate and uniform continuity of the derivatives through \(k\) show convergence on every \(C_c^k\) test: the averaged test and the test itself converge in the \(C^k\) norm on a common compact. The argument is precisely the mollification calculation in Proposition 1.2 just cited, applied inside the pairing. For a smooth approximant the ordinary change-of-variables theorem gives (P2) in every chart. Passing to the limit proves equality on overlaps. The compact partition argument in U021 B0 then glues the pairings, and a finite partition on any compact test support preserves (P3).
+
+Equivalently this gives a single continuous test map \(F_*:C_c^k(X)\to C_c^k(Y)\), obtained by summing the chart integrals. Independence holds because its integrals against every smooth \(v\) equal \(\int v(F(x))\psi(x)\,dx\); a nonzero continuous difference is detected by a compact smooth test, using a small ball and its constant complex phase. In the smooth case \(F_*\) maps \(\mathcal D(X)\) continuously into \(\mathcal D(Y)\). Formula (P3), at every order, shows that it carries bounded test families to bounded test families, with a common compact support. Hence
+\begin{equation*}
+\sup_{\psi\in B}|F^*u(\psi)|
+                  =\sup_{\psi\in B}|u(F_*\psi)|
+\tag{P4}
+\end{equation*}
+proves strong continuity, and each fixed test proves weak continuity. For the finite-\(k\) test space, bounded families have a common compact support and a uniformly bounded \(C^k\) norm. The escaping-point seminorm proof of (T1) in the order lesson proves the common support verbatim; the global derivative seminorm through order \(k\) proves the remaining bound, and fixed-support continuity proves its converse. Hence (P3)--(P4) give the same continuity for the stated finite-\(k\) dual topologies.
+
+For clarity, continuous functions determine the extension uniquely. Compactly localize any distribution and mollify it. A cutoff exhaustion and smoothing scales tending sufficiently rapidly to zero give a sequence of compact smooth functions converging on all tests: on the \(j\)-th compact, arrange error at most \(1/j\) for the finite-order seminorm controlling the localized distribution, by the segment integral estimate for averaged tests. More explicitly on each fixed compact the error is \(O(\epsilon)\) times one additional test derivative, with its localization constant; choose the scale to make the first \(j\) such constants times \(\epsilon\) at most \(1/j\). These estimates also give uniform convergence on bounded smooth test families. Thus smooth functions are dense in both weak and strong distribution topologies. The chart formulas extend continuous functions by ordinary substitution, so a continuous extension is unique. For finite \(k\), the local mollifications converge weakly on \(C_c^k\), which proves the corresponding uniqueness. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:323-328}
+\unituses{\ref{ma:smooth-local-inverse-by-a-convergent-contraction-an01}, \ref{ma:constraint-coordinates-with-smooth-parameters-an01}, \ref{ma:nonlinear-change-of-variables-including-completed-lebesgue-measures-an01}, \ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:differentiation-and-integration-of-distributional-parameters}, \ref{ma:compact-smooth-functions-approximate-every-distribution-strongly}, \ref{ma:finite-order-extension-to-finitely-differentiable-tests}, \ref{ma:test-topology-and-local-finite-order-continuity}, \ref{ma:bounded-test-families-share-compact-support-and-derivative-bounds}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. \end{standing}
+\begin{corollary}[Every smooth submersion is open]\label{ma:every-smooth-submersion-is-open-an01}
+Conversely, a map of rank \(m\) everywhere is open: constraint coordinates write it locally as a projection after a diffeomorphism, and each open coordinate box projects to an open box. Taking their unions proves the assertion for any open source set. Openness alone does not give the continuity in Theorem 5.2. Exercise 12 gives an open, proper map with a critical point where that continuity fails.
+\end{corollary}
+\begin{proof}
+Conversely, a map of rank \(m\) everywhere is open: constraint coordinates write it locally as a projection after a diffeomorphism, and each open coordinate box projects to an open box. Taking their unions proves the assertion for any open source set. Openness alone does not give the continuity in Theorem 5.2. Exercise 12 gives an open, proper map with a critical point where that continuity fails.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:449-449}
+\unituses{\ref{ma:constraint-coordinates-with-smooth-parameters-an01}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. F and H, where used, are smooth submersions; a is smooth. The derivative identity includes each factor partial\_j F\_ell.\end{standing}
+\begin{proposition}[Chain, multiplier and composition identities for submersion pullback]\label{ma:chain-multiplier-and-composition-identities-for-submersion-pullback-an01}
+For smooth submersions \(F\), the usual identities hold:
+\begin{equation*}
+\begin{aligned}
+ \partial_j F^*u&=\sum_{\ell=1}^m(\partial_jF_\ell)F^*(\partial_\ell u),\\
+ F^*(a u)&=(a\circ F)F^*u,\\
+ (H\circ F)^*u&=F^*H^*u
+ \end{aligned}
+\tag{P5}
+\end{equation*}
+in the last line when \(H\) also is a smooth submersion. To prove them, localize and mollify \(u\) as in the proof, use the ordinary identities on the smooth approximants and pass to the limit. Differentiation and multiplication are continuous on distributions by their transposed test formulas; (P4) supplies pullback continuity. In the last identity both derivatives are surjective, so their product is surjective as required.
+\end{proposition}
+\begin{proof}
+in the last line when \(H\) also is a smooth submersion. To prove them, localize and mollify \(u\) as in the proof, use the ordinary identities on the smooth approximants and pass to the limit. Differentiation and multiplication are continuous on distributions by their transposed test formulas; (P4) supplies pullback continuity. In the last identity both derivatives are surjective, so their product is surjective as required.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:357-366}
+\unituses{\ref{ma:submersion-pullback-and-its-exact-finite-differentiability-cost-an01}, \ref{ma:compact-smooth-functions-approximate-every-distribution-strongly}, \ref{ma:smooth-multiplication-and-distributional-differentiation-are-continuous-operations}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. \end{standing}
+\begin{corollary}[Point deltas, positive dilations and their full pullback density factors]\label{ma:point-deltas-positive-dilations-and-their-full-pullback-density-factors-an01}
+For a diffeomorphism and \(F(x_0)=y_0\), (P2) gives
+\begin{equation*}
+F^*\delta_{y_0}=|\det DF(x_0)|^{-1}\delta_{x_0}.
+\tag{P6}
+\end{equation*}
+For \(M_t(x)=tx\), \(t>0\), the complete formula is
+\begin{equation*}
+(M_t^*u)(\psi)=t^{-n}u(\psi(\,\cdot\,/t)).
+\tag{P7}
+\end{equation*}
+Thus the equation \(M_t^*u=t^a u\) is exactly distributional homogeneity of degree \(a\), with its density factor present. If a target has dimension zero, its distributions are scalar constants and their pullbacks are constant functions; all displayed empty-coordinate formulas have that meaning.
+\end{corollary}
+\begin{proof}
+For a diffeomorphism and \(F(x_0)=y_0\), (P2) gives
+\begin{equation*}
+F^*\delta_{y_0}=|\det DF(x_0)|^{-1}\delta_{x_0}.
+\tag{P6}
+\end{equation*}
+For \(M_t(x)=tx\), \(t>0\), the complete formula is
+\begin{equation*}
+(M_t^*u)(\psi)=t^{-n}u(\psi(\,\cdot\,/t)).
+\tag{P7}
+\end{equation*}
+Thus the equation \(M_t^*u=t^a u\) is exactly distributional homogeneity of degree \(a\), with its density factor present. If a target has dimension zero, its distributions are scalar constants and their pullbacks are constant functions; all displayed empty-coordinate formulas have that meaning.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:368-378}
+\unituses{\ref{ma:submersion-pullback-and-its-exact-finite-differentiability-cost-an01}, \ref{ma:nonlinear-change-of-variables-including-completed-lebesgue-measures-an01}}\end{unitnotes}
+
+\section{Transverse density examples}
+\begin{standing}Open ambient domains are Euclidean; distributions pair complex-linearly with compact smooth tests. Fourier transform uses exp(-i x dot xi), with inverse factor (2pi)\textasciicircum{}(-n). The derivative-growth sequence is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. W\_L denotes that wavefront and W\_infinity denotes ordinary smooth wavefront. All submanifolds here are embedded, relatively closed and without boundary. Densities are scalar distributions relative to the ambient Euclidean volume, and restriction to a submanifold uses its induced volume. Weights may be complex and vanish at points of their support. Empty determinants and zero-dimensional Gram volume factors are one. \end{standing}
+\begin{exercise}[Intersecting line densities acquire a reciprocal-sine mass that diverges at parallel alignment]\label{ma:intersecting-line-densities-acquire-a-reciprocal-sine-mass-that-diverges-at-parallel-alignment-an01}
+In \(\mathbb R^2\), take \(Y=\{y=0\}\) and \(Z=\{(-\sin\theta)x+(\cos\theta)y=0\}\), with \(0<\theta\le\pi/2\). Compute the restriction of unit arclength density on \(Z\) to \(Y\), and the product of the two unit arclength densities. What happens as \(\theta\downarrow0\)?
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The unit normals \((0,1)\) and \((-\sin\theta,\cos\theta)\) have pairing \(\cos\theta\), so \(\sigma=\sin\theta\). The intersection has counting measure at the origin. Formula (R4) gives
+\begin{equation*}
+j_Y^*(dS_Z)=\frac{\delta_0}{\sin\theta}
+ \quad\text{on the line},\qquad
+ (dS_Y)(dS_Z)=\frac{\delta_{(0,0)}}{\sin\theta}
+ \quad\text{on the plane}.
+\tag{R7}
+\end{equation*}
+The ambient product also follows by substituting the invertible linear coordinates \((y,-x\sin\theta+y\cos\theta)\), whose determinant has absolute value \(\sin\theta\). At \(\theta=\pi/6\) the coefficient is two. Pairing with any test that equals one at the origin gives \(1/\sin\theta\), which diverges as \(\theta\downarrow0\). Thus these products have no distributional limit at parallel alignment. At \(\theta=0\) the normal exclusion itself fails; the divergence concerns this exact family and does not assert that every separately specified renormalization is impossible. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/keeping-zero-covectors-in-kernel-operations.md:673-673}
+\unituses{\ref{ma:the-transverse-intersection-angle-is-a-positive-basis-independent-gram-determinant-an01}, \ref{ma:transverse-density-restriction-and-multiplication-divide-the-restricted-weights-by-the-angle-factor-an01}, \ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
+\begin{standing}Open ambient domains are Euclidean; distributions pair complex-linearly with compact smooth tests. Fourier transform uses exp(-i x dot xi), with inverse factor (2pi)\textasciicircum{}(-n). The derivative-growth sequence is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. W\_L denotes that wavefront and W\_infinity denotes ordinary smooth wavefront. All submanifolds here are embedded, relatively closed and without boundary. Densities are scalar distributions relative to the ambient Euclidean volume, and restriction to a submanifold uses its induced volume. Weights may be complex and vanish at points of their support. Empty determinants and zero-dimensional Gram volume factors are one. \end{standing}
+\begin{exercise}[A curved plane-surface intersection has distinct intrinsic and ambient conormal fibers]\label{ma:a-curved-plane-surface-intersection-has-distinct-intrinsic-and-ambient-conormal-fibers-an01}
+In \(\mathbb R^3\), let \(Y=\{z=0\}\), \(Z=\{z=x^2+y\}\), and give both surfaces unit induced density. Find the exact product, the restricted density on \(Y\), and their wavefronts.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The normals \((0,0,1)\) and \((-2x,-1,1)\) are independent everywhere. Parametrize \(W\) by \((s,-s^2,0)\), whose arclength factor is \(\sqrt{1+4s^2}\). The normalized second normal gives
+\begin{equation*}
+\sigma(s)=\sqrt{\frac{1+4s^2}{2+4s^2}},\qquad
+ \langle(dS_Y)(dS_Z),\varphi\rangle
+   =\int_{\mathbb R}\sqrt{2+4s^2}\,\varphi(s,-s^2,0)\,ds.
+\tag{R8}
+\end{equation*}
+The restriction on \(Y\) has the same density \(1/\sigma(s)\) relative to the curve's arclength. Its covectors inside \(Y\) are exactly
+\(\lambda(2s,1)\), \(\lambda\ne0\), over \((s,-s^2)\). For the ambient product they are
+\begin{equation*}
+\{(s,-s^2,0;\lambda(2s,1,0)+\mu(0,0,1)):
+                    s\in\mathbb R,\ (\lambda,\mu)\ne(0,0)\}.
+\tag{R9}
+\end{equation*}
+Indeed the tangent \((1,-2s,0)\) annihilates precisely those covectors, and the density in (R8) is strictly positive. Formula (R5) proves equality, including both signs and the purely vertical ambient covectors. The figure's middle arrows use \(\lambda=\pm0.18\) and display only the covectors within \(Y\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/keeping-zero-covectors-in-kernel-operations.md:685-685}
+\unituses{\ref{ma:the-transverse-intersection-angle-is-a-positive-basis-independent-gram-determinant-an01}, \ref{ma:transverse-density-restriction-and-multiplication-divide-the-restricted-weights-by-the-angle-factor-an01}}\end{unitnotes}
+\begin{standing}Open ambient domains are Euclidean; distributions pair complex-linearly with compact smooth tests. Fourier transform uses exp(-i x dot xi), with inverse factor (2pi)\textasciicircum{}(-n). The derivative-growth sequence is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. W\_L denotes that wavefront and W\_infinity denotes ordinary smooth wavefront. All submanifolds here are embedded, relatively closed and without boundary. Densities are scalar distributions relative to the ambient Euclidean volume, and restriction to a submanifold uses its induced volume. Weights may be complex and vanish at points of their support. Empty determinants and zero-dimensional Gram volume factors are one. \end{standing}
+\begin{exercise}[A restricted surface weight can vanish at one point or cancel the entire intersection density]\label{ma:a-restricted-surface-weight-can-vanish-at-one-point-or-cancel-the-entire-intersection-density-an01}
+Keep the surfaces of Exercise 12 and the unit density on \(Y\). Compare the densities \(y\,dS_Z\) and \(z\,dS_Z\). Determine their restrictions and products with \(dS_Y\), and explain the difference at the origin.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} On \(W\), the first weight is \(-s^2\). The product pairing in (R8) acquires the factor \(-s^2\), and the restricted density is \(-s^2/\sigma(s)\) relative to arclength. Although this coefficient is zero at \(s=0\), every curve neighborhood contains nonzero coefficient. Its support is the whole curve. Hence its ambient and restricted wavefronts are exactly those in Exercise 12, including over the origin.
+
+The second weight is identically zero on \(W\). Both its restriction and its product with \(dS_Y\) are therefore zero by (R4), with empty supports and wavefronts. Nevertheless \(z|_Z=x^2+y\) has nonzero values arbitrarily close to every point of \(W\), so \(z\,dS_Z\) has the full normal fiber of \(Z\) over each such point. Those fibers are noncharacteristic for restriction to \(Y\). Thus the general pullback bound can be strict even when the original distribution has every conormal direction along the intersection. The exact support in (R5) is the support of the restricted coefficient, not the intersection of the original support with \(Y\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/keeping-zero-covectors-in-kernel-operations.md:703-703}
+\unituses{\ref{ma:a-curved-plane-surface-intersection-has-distinct-intrinsic-and-ambient-conormal-fibers-an01}, \ref{ma:transverse-density-restriction-and-multiplication-divide-the-restricted-weights-by-the-angle-factor-an01}, \ref{ma:full-wavefront-of-embedded-smooth-density}}\end{unitnotes}
+
+\section{Transverse density operations}
+\begin{standing}Open ambient domains are Euclidean; distributions pair complex-linearly with compact smooth tests. Fourier transform uses exp(-i x dot xi), with inverse factor (2pi)\textasciicircum{}(-n). The derivative-growth sequence is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. W\_L denotes that wavefront and W\_infinity denotes ordinary smooth wavefront. All submanifolds here are embedded, relatively closed and without boundary. Densities are scalar distributions relative to the ambient Euclidean volume, and restriction to a submanifold uses its induced volume. Weights may be complex and vanish at points of their support. Empty determinants and zero-dimensional Gram volume factors are one. \end{standing}
+\begin{theorem}[Transverse density restriction and multiplication divide the restricted weights by the angle factor]\label{ma:transverse-density-restriction-and-multiplication-divide-the-restricted-weights-by-the-angle-factor-an01}
+Let \(a\in C^\infty(Y;\mathbb C)\), \(b\in C^\infty(Z;\mathbb C)\). The restriction of \(b\,dS_Z\) to \(Y\), and the product of the two ambient distributions, are defined by the wavefront constructions. With \(j_Y:Y\hookrightarrow X\),
+\begin{equation*}
+\begin{aligned}
+ j_Y^*(b\,dS_Z)&=\frac{b|_W}{\sigma(Y,Z;\cdot)}\,dS_W
+                                      &&\text{as a distribution on }Y,\\
+ (a\,dS_Y)(b\,dS_Z)&=\frac{(a|_W)(b|_W)}{\sigma(Y,Z;\cdot)}\,dS_W
+                                      &&\text{as a distribution on }X.
+ \end{aligned}
+\tag{R4}
+\end{equation*}
+The right sides use the same induced measure on \(W\). Their supports and ordinary wavefronts are exactly
+\begin{equation*}
+\begin{aligned}
+ \operatorname{supp}j_Y^*(b\,dS_Z)&=\operatorname{supp}_W(b|_W),\\
+ \operatorname{WF}_Y(j_Y^*(b\,dS_Z))
+   &=\{(x,\eta):x\in\operatorname{supp}_W(b|_W),\
+                 0\ne\eta\in T_x^*Y,\ \eta|_{T_xW}=0\},\\
+ \operatorname{supp}[(a\,dS_Y)(b\,dS_Z)]
+   &=\operatorname{supp}_W((a|_W)(b|_W)),\\
+ \operatorname{WF}_X((a\,dS_Y)(b\,dS_Z))
+   &=\{(x,\xi):x\in\operatorname{supp}_W((a|_W)(b|_W)),\
+                    \xi\ne0,\ \xi|_{T_xW}=0\}.
+ \end{aligned}
+\tag{R5}
+\end{equation*}
+In particular every nonzero normal sign occurs over those supports. The restriction of a weight can have smaller support than its ambient support intersected with \(W\).
+\end{theorem}
+\begin{proof}
+The singular covectors of \(b\,dS_Z\) lie in the normal bundle of \(Z\). Normal covectors of the inclusion \(j_Y\) annihilate \(T_xY\). The two normal spaces intersect only at zero by transversality, so the smooth pullback theorem applies. Likewise opposite nonzero normal covectors for the two densities would belong to both normal spaces. Theorem 4 therefore defines their product.
+
+Concretely, in a chart \(k:U\subset\mathbb R^{n-p}\to Y\), form \((j_Y\circ k)^*(b\,dS_Z)\), a scalar distribution on \(U\). Pair it with the test function times the chart volume \(J_Y\). On overlapping charts, Proposition 4a and the diffeomorphism test formula, including its inverse determinant, give the same pairing. Thus these chart definitions glue to a distribution on \(Y\) relative to its induced volume. This also explains the volume convention before Lemma 8.
+
+\textbf{Proof: the local calculation.} In the simultaneous chart, the scalar pullbacks of the two densities are
+\begin{equation*}
+\begin{aligned}
+ h^*(a\,dS_Y)&=\alpha(s,t)\delta_0(r),
+ &\alpha(s,t)&=\frac{a(h(0,s,t))J_Y(s,t)}{J_X(0,s,t)},\\
+ h^*(b\,dS_Z)&=\beta(r,t)\delta_0(s),
+ &\beta(r,t)&=\frac{b(h(r,0,t))J_Z(r,t)}{J_X(r,0,t)}.
+ \end{aligned}
+\tag{R6}
+\end{equation*}
+These follow directly from the scalar pullback pairing
+\(\langle h^*u,\psi\rangle
+=\langle u,(\psi/|\det Dh|)\circ h^{-1}\rangle\)
+and the Gram measure formula. All factors are smooth and positive except for the freely chosen complex weights.
+
+Restriction to \(r=0\) of the second expression is \(\beta(0,t)\delta_0(s)\). One can check this with compact smooth normal mollifiers: \(\beta(r,t)\rho_\varepsilon(s)\) converges conically to the second expression by Lemma 3's Fourier estimate, fixed smooth multiplication and the projection formula. Its restriction converges to \(\beta(0,t)\delta_0(s)\) by the same estimate, or directly by the normalized integral of \(\rho_\varepsilon\). Pullback continuity identifies that limit with the defined restriction. All of these assertions are local; insert compact cutoffs equal to one on the test support before mollifying. Pairing on \(Y\) multiplies the result by \(J_Y(0,t)\). Relative to \(dS_W=J_W(t)\,dt\), the density is therefore
+\[
+                b\,\frac{J_ZJ_Y}{J_XJ_W}=\frac b\sigma .
+\]
+
+Similarly the product of the two expressions in (R6) is
+\(\alpha(0,t)\beta(0,t)\delta_0(r)\delta_0(s)\).
+For completeness, separate normal mollifiers in \(r,s\) converge conically to each factor; their product pairs by two successive normalized averages and converges to evaluation at \(r=s=0\). The product continuity in Theorem 4 gives precisely that product, including for zero-dimensional blocks. Diffeomorphism pullback commutes with the product by Proposition 4a: its invertible transpose cannot kill a nonzero sum, and the original factors have no opposite covectors.
+
+Returning from the scalar pullback to the ambient pairing multiplies by \(J_X(0,0,t)\). Dividing the resulting \(dt\) density by \(J_W\) gives
+\[
+ ab\,\frac{J_YJ_Z}{J_X^2}\frac{J_X}{J_W}
+                          =\frac{ab}{\sigma}.
+\]
+This proves both identities in (R4) locally and hence globally. Relative closedness supplies locally finite measures on compact test supports; no compactness of the entire submanifolds is assumed.
+
+Finally apply the full smooth-density wavefront formula to \(W\) in \(X\). For \(W\) in \(Y\), apply that formula in a chart of \(Y\); its metric volume differs from coordinate volume by a strictly positive smooth factor. Such a factor and its reciprocal preserve support and wavefront, and the diffeomorphism equality transports normal covectors. Since \(\sigma\) is strictly positive, the weights have exactly the supports stated in (R5), even at zeros or flat zeros that remain in those supports. This proves all the equalities. If \(W\) is empty, locality makes both distributions zero. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/keeping-zero-covectors-in-kernel-operations.md:437-462}
+\unituses{\ref{ma:transverse-embedded-intersections-admit-simultaneous-constraint-coordinates-an01}, \ref{ma:the-transverse-intersection-angle-is-a-positive-basis-independent-gram-determinant-an01}, \ref{ma:conic-smooth-approximation-makes-tensor-pullback-and-proper-integration-sequentially-continuous-an01}, \ref{ma:the-no-opposition-condition-defines-a-product-with-calculus-and-jointly-admissible-associativity-an01}, \ref{ma:noncharacteristic-pullbacks-and-proper-integration-obey-their-precisely-admissible-calculus-identities-an01}, \ref{ma:full-wavefront-of-embedded-smooth-density}, \ref{ma:flattening-a-scalar-surface-density}, \ref{ma:support-of-a-smooth-submanifold-density}, \ref{ma:noncharacteristic-smooth-pullback-and-its-exact-submersion-case-an01}, \ref{ma:analytic-changes-of-coordinates-transport-every-growth-wavefront-exactly-an01}, \ref{ma:delta-measure-of-a-regular-vector-constraint-an01}, \ref{ma:existence-iterated-evaluation-and-support-of-tensor-distributions}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
+
+\section{Wave powers and causal data}
+\begin{standing}All distributions act complex linearly, with partial\_j T(phi)=-T(partial\_j phi). Spatial Fourier transform is integral exp(-ix dot xi)phi(x)dx, inversion has factor(2pi)\textasciicircum{}(-n), and the same convention is used in spacetime. The spatial dimension n>=1, Box=partial\_t\textasciicircum{}2-Delta\_x, q=t\textasciicircum{}2-|x|\textasciicircum{}2, and Cplus=\{t>=|x|\}. R\_lambda is the entire spacetime family constructed in causal-point\#5, with Box R\_(lambda+1)=R\_lambda and R0=delta. Initially R\_lambda=2\textasciicircum{}(1-2lambda)pi\textasciicircum{}((1-n)/2)H(t-|x|)q\textasciicircum{}(lambda-(n+1)/2)/(Gamma(lambda)Gamma(lambda+(1-n)/2)). Positive q powers use the real logarithm. Its global continuation includes the vertex. E\_k=R\_(k+1), k>=0, with no k! factor. No growth condition at spatial infinity is assumed unless temperedness is explicitly stated. Work on t>0, where q=t\textasciicircum{}2-|x|\textasciicircum{}2 has nonzero time derivative; tests have compact support in this open set.\end{standing}
+\begin{lemma}[The quadratic coordinate on positive time has an explicit distribution pullback]\label{ma:noncritical-wave-coordinate-pullback-preserves-entire-families}
+On \(t>0\), coordinates \((u,x)=(q,x)\) have the explicit inverse
+\[
+t=\sqrt{u+|x|^2},\qquad
+dt\,dx=\frac{du\,dx}{2\sqrt{u+|x|^2}}.
+\]
+Here is the substitution justification. For a continuous \(g\) on a compact interval, put \(H(y)=\int_{y_0}^y g(v)\,dv\). The FTC and chain rule give \((H\circ h)'=g(h)h'\); integrating proves substitution for a smooth increasing \(h\). Apply this for fixed \(x\) with \(h(t)=t^2-|x|^2\), on intervals in \(t>0\), then use Fubini. For a singular but integrable power at \(u=0\), apply the same calculation off a deleted neighborhood and pass to the limit in the absolute integrals. The exponents \(\operatorname{Re}\alpha>-1\) make that passage integrable.
+
+The positive square root is continuous by its monotonicity and the identity
+\[
+\sqrt{y+h}-\sqrt y=\frac{h}{\sqrt{y+h}+\sqrt y}.
+\]
+The denominator stays bounded below near \(y>0\). Dividing by \(h\) gives \(v'=1/(2v)\); induction through this formula proves smoothness on the positive half-line.
+
+For \(\psi\in C_c^\infty(\{t>0\})\), extend
+\[
+G_\psi(u,x)=
+\frac{\psi(\sqrt{u+|x|^2},x)}{2\sqrt{u+|x|^2}}
+\]
+by zero wherever the square root is unavailable. This extension is smooth and compactly supported: the original support has \(t\ge d>0\), so the expression is identically zero near \(u+|x|^2=0\); its coordinate image is compact. Differentiation under its compact \(x\)-integral is the parameter-integral proof in U021 B1. Define the distribution \(\chi_+^\alpha(q)\) on \(t>0\) by
+\[
+\chi_+^\alpha(q)(\psi)
+=\chi_+^\alpha\!\left(u\longmapsto\int G_\psi(u,x)\,dx\right).
+\]
+The transformed test has common compact support and bounded seminorms when \(\psi\) does, so this is a distribution and is entire in \(\alpha\). In the integrable range it agrees with the ordinary composed density. Comparison with (1.2) and the scalar identity principle therefore give, on \(t>0\),
+\[
+R_\lambda=
+\frac{2^{1-2\lambda}\pi^{(1-n)/2}}{\Gamma(\lambda)}
+\chi_+^{\,\lambda-(n+1)/2}(q)
+\]
+for every parameter, with \(1/\Gamma\) understood as its entire reciprocal. No critical substitution at the vertex is required.
+\end{lemma}
+\begin{proof}
+On \(t>0\), coordinates \((u,x)=(q,x)\) have the explicit inverse
+\[
+t=\sqrt{u+|x|^2},\qquad
+dt\,dx=\frac{du\,dx}{2\sqrt{u+|x|^2}}.
+\]
+Here is the substitution justification. For a continuous \(g\) on a compact interval, put \(H(y)=\int_{y_0}^y g(v)\,dv\). The FTC and chain rule give \((H\circ h)'=g(h)h'\); integrating proves substitution for a smooth increasing \(h\). Apply this for fixed \(x\) with \(h(t)=t^2-|x|^2\), on intervals in \(t>0\), then use Fubini. For a singular but integrable power at \(u=0\), apply the same calculation off a deleted neighborhood and pass to the limit in the absolute integrals. The exponents \(\operatorname{Re}\alpha>-1\) make that passage integrable.
+
+The positive square root is continuous by its monotonicity and the identity
+\[
+\sqrt{y+h}-\sqrt y=\frac{h}{\sqrt{y+h}+\sqrt y}.
+\]
+The denominator stays bounded below near \(y>0\). Dividing by \(h\) gives \(v'=1/(2v)\); induction through this formula proves smoothness on the positive half-line.
+
+For \(\psi\in C_c^\infty(\{t>0\})\), extend
+\[
+G_\psi(u,x)=
+\frac{\psi(\sqrt{u+|x|^2},x)}{2\sqrt{u+|x|^2}}
+\]
+by zero wherever the square root is unavailable. This extension is smooth and compactly supported: the original support has \(t\ge d>0\), so the expression is identically zero near \(u+|x|^2=0\); its coordinate image is compact. Differentiation under its compact \(x\)-integral is the parameter-integral proof in U021 B1. Define the distribution \(\chi_+^\alpha(q)\) on \(t>0\) by
+\[
+\chi_+^\alpha(q)(\psi)
+=\chi_+^\alpha\!\left(u\longmapsto\int G_\psi(u,x)\,dx\right).
+\]
+The transformed test has common compact support and bounded seminorms when \(\psi\) does, so this is a distribution and is entire in \(\alpha\). In the integrable range it agrees with the ordinary composed density. Comparison with (1.2) and the scalar identity principle therefore give, on \(t>0\),
+\[
+R_\lambda=
+\frac{2^{1-2\lambda}\pi^{(1-n)/2}}{\Gamma(\lambda)}
+\chi_+^{\,\lambda-(n+1)/2}(q)
+\]
+for every parameter, with \(1/\Gamma\) understood as its entire reciprocal. No critical substitution at the vertex is required.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/wave-powers-and-complex-potentials.md:42-71}
+\unituses{\ref{ma:positive-square-root-is-smooth-with-fixed-branch}, \ref{ma:differentiation-and-integration-of-distributional-parameters}, \ref{ma:normalized-one-sided-power-entire-family}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}}\end{unitnotes}
+\begin{standing}All distributions act complex linearly, with partial\_j T(phi)=-T(partial\_j phi). Spatial Fourier transform is integral exp(-ix dot xi)phi(x)dx, inversion has factor(2pi)\textasciicircum{}(-n), and the same convention is used in spacetime. The spatial dimension n>=1, Box=partial\_t\textasciicircum{}2-Delta\_x, q=t\textasciicircum{}2-|x|\textasciicircum{}2, and Cplus=\{t>=|x|\}. R\_lambda is the entire spacetime family constructed in causal-point\#5, with Box R\_(lambda+1)=R\_lambda and R0=delta. Initially R\_lambda=2\textasciicircum{}(1-2lambda)pi\textasciicircum{}((1-n)/2)H(t-|x|)q\textasciicircum{}(lambda-(n+1)/2)/(Gamma(lambda)Gamma(lambda+(1-n)/2)). Positive q powers use the real logarithm. Its global continuation includes the vertex. E\_k=R\_(k+1), k>=0, with no k! factor. No growth condition at spatial infinity is assumed unless temperedness is explicitly stated. Fix c>0, P\_c=c\textasciicircum{}-2partial\_t\textasciicircum{}2-Delta\_x, Htime=\{t>=0\}, C\_c=\{t>=0,|x|<=ct\}, and K\_c(t,x)=cE0(ct,x). Smoothness on Htime means all derivatives have continuous one-sided boundary values. Spatial distributions of compact support act on all smooth spatial functions by a cutoff equal to1 near their supports. Strong Eprime smoothness means uniform difference-quotient convergence on every bounded family of smooth functions. Fix t>0 and q\_t(x)=c\textasciicircum{}2t\textasciicircum{}2-|x|\textasciicircum{}2. The singular set q\_t=0 is a sphere of positive radius.\end{standing}
+\begin{lemma}[The cone expression at a positive time has a spatial distribution meaning]\label{ma:fixed-time-wave-cone-pullback-is-a-spatial-submersion}
+The earlier cone formula and Lemma 4.1 give, for \(t>0\),
+\begin{equation*}
+K_c(t,x)=\frac c2\pi^{(1-n)/2}
+                   \chi_+^{(1-n)/2}(c^2t^2-|x|^2).
+\tag{T15}
+\end{equation*}
+This spatial composition is legitimate. Near its zero sphere the argument is a submersion; near its only critical point \(x=0\) the argument is positive and the scalar distribution is smooth. These two definitions agree on their overlap by the ordinary submersion construction. Integrating against a time test recovers the existing spacetime formula in positive time, so continuity of the slices identifies it with \(K_c(t)\).
+\end{lemma}
+\begin{proof}
+The earlier cone formula and Lemma 4.1 give, for \(t>0\),
+\begin{equation*}
+K_c(t,x)=\frac c2\pi^{(1-n)/2}
+                   \chi_+^{(1-n)/2}(c^2t^2-|x|^2).
+\tag{T15}
+\end{equation*}
+This spatial composition is legitimate. Near its zero sphere the argument is a submersion; near its only critical point \(x=0\) the argument is positive and the scalar distribution is smooth. These two definitions agree on their overlap by the ordinary submersion construction. Integrating against a time test recovers the existing spacetime formula in positive time, so continuity of the slices identifies it with \(K_c(t)\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/wave-powers-and-complex-potentials.md:409-415}
+\unituses{\ref{ma:submersion-pullback-and-its-exact-finite-differentiability-cost-an01}, \ref{ma:noncritical-wave-coordinate-pullback-preserves-entire-families}, \ref{ma:inverse-spatial-sine-transform-identifies-the-causal-kernel-through-zero-time}, \ref{ma:normalized-one-sided-power-entire-family}}\end{unitnotes}

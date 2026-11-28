@@ -1,0 +1,211 @@
+% MA MA.2.04: Oscillatory integrals and stationary phase. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Oscillatory integrals and stationary phase}
+\chaptermark{Oscillatory integrals and stationary phase}
+\label{ma:MA.2.04}
+\begin{chapterintro}
+Oscillatory integrals and stationary phase describe cancellation and asymptotic concentration. The planned chapter supplies the quantitative tools later used for pseudodifferential and Fourier integral operators.
+\end{chapterintro}
+
+\section{Nonstationary phase}
+\begin{standing}All coordinate domains are open Euclidean sets, and all maps and cutoffs are smooth unless a finite regularity is explicitly stated. Distributions and their test pairings are complex-linear without conjugation. Fourier convention: hat(f)(xi)=integral exp(-i x dot xi) f(x) dx; inverse has factor (2 pi)\textasciicircum{}(-d). A wavefront-regular pair (x0,xi0), xi0 nonzero, has a compact smooth cutoff equal to one near x0 whose localized Fourier transform decreases faster than every inverse power on an open positive cone containing xi0. All wavefront sets are in the nonzero cotangent bundle; zero covectors are introduced only by the explicitly named augmented support sets. A compactly supported distribution acts on arbitrary smooth functions after insertion of a support cutoff. Dimension zero has the singleton measure of mass one and empty Fourier factors. The phase is real and linear in the frequency parameters in the stated applications. All coordinate derivatives are bounded by C\_alpha(|xi|+|eta|), and |grad\_x Phi|>=c(|xi|+|eta|) on the amplitude support in the separated frequency region. Parameter differentiations require the corresponding smooth coefficient bounds; no estimate through a vanishing phase gradient is asserted.\end{standing}
+\begin{unit}[Uniform nonstationary phase on a compact amplitude]\label{ma:uniform-nonstationary-phase-on-a-compact-amplitude-an01}
+Let \(K\) be a fixed compact coordinate set and
+\(I(\xi,\eta)=\int a(x)e^{i\Phi(x,\xi,\eta)}dx\), with \(a\) smooth and supported in \(K\). In each application below the original phase is linear in the frequency parameters, and its coordinate derivatives on \(K\) satisfy
+\(|\partial_x^\alpha\Phi|\leq C_\alpha(|\xi|+|\eta|)\). Suppose its actual gradient satisfies
+\(|\nabla_x\Phi|\geq c(|\xi|+|\eta|)\) on \(K\), for \(|\xi|+|\eta|\geq1\). Retain the entire operators
+
+\begin{equation*}
+\begin{aligned}
+L&=\sum_j\frac{\partial_{x_j}\Phi}{i|\nabla_x\Phi|^2}\partial_{x_j},
+&Le^{i\Phi}&=e^{i\Phi},\\
+L^ta&=-\sum_j\partial_{x_j}
+       \left(\frac{\partial_{x_j}\Phi}{i|\nabla_x\Phi|^2}a\right),
+&I(\xi,\eta)&=\int (L^t)^Na(x)e^{i\Phi(x,\xi,\eta)}dx .
+\end{aligned}
+\tag{WF3}
+\end{equation*}
+
+The superscript \(t\) denotes the bilinear integration transpose, not a conjugate adjoint. Boundary terms vanish because the original amplitude is compactly supported. Every derivative of each coefficient of \(L\) is bounded by \(C_\alpha(|\xi|+|\eta|)^{-1}\): the numerator has one frequency power, the denominator has two, and each differentiated quotient has the same net power, with the positive lower gradient bound retained. The full iterated product and chain rules in the calculus chapter give a finite sum at every \(N\), keeping every differentiated coefficient and amplitude. They therefore prove
+
+\begin{equation*}
+|I(\xi,\eta)|\leq C_N(1+|\xi|+|\eta|)^{-N}
+                \max_{|\alpha|\leq N}\|\partial^\alpha a\|_\infty
+\tag{WF4}
+\end{equation*}
+
+on the separated region, enlarging \(C_N\) for bounded frequencies. Every fixed additional derivative of the amplitude or phase parameters has the corresponding estimate after increasing the number of integrations; its original polynomial frequency factors must be included before choosing \(N\). The constants depend on the actual compact set, gradient margin and finitely many original derivatives, rather than a replaced phase.
+\end{unit}
+\begin{proof}
+\begin{equation*}
+\begin{aligned}
+L&=\sum_j\frac{\partial_{x_j}\Phi}{i|\nabla_x\Phi|^2}\partial_{x_j},
+&Le^{i\Phi}&=e^{i\Phi},\\
+L^ta&=-\sum_j\partial_{x_j}
+       \left(\frac{\partial_{x_j}\Phi}{i|\nabla_x\Phi|^2}a\right),
+&I(\xi,\eta)&=\int (L^t)^Na(x)e^{i\Phi(x,\xi,\eta)}dx .
+\end{aligned}
+\tag{WF3}
+\end{equation*}
+
+The superscript \(t\) denotes the bilinear integration transpose, not a conjugate adjoint. Boundary terms vanish because the original amplitude is compactly supported. Every derivative of each coefficient of \(L\) is bounded by \(C_\alpha(|\xi|+|\eta|)^{-1}\): the numerator has one frequency power, the denominator has two, and each differentiated quotient has the same net power, with the positive lower gradient bound retained. The full iterated product and chain rules in the calculus chapter give a finite sum at every \(N\), keeping every differentiated coefficient and amplitude. They therefore prove
+
+\begin{equation*}
+|I(\xi,\eta)|\leq C_N(1+|\xi|+|\eta|)^{-N}
+                \max_{|\alpha|\leq N}\|\partial^\alpha a\|_\infty
+\tag{WF4}
+\end{equation*}
+
+on the separated region, enlarging \(C_N\) for bounded frequencies. Every fixed additional derivative of the amplitude or phase parameters has the corresponding estimate after increasing the number of integrations; its original polynomial frequency factors must be included before choosing \(N\). The constants depend on the actual compact set, gradient margin and finitely many original derivatives, rather than a replaced phase.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/smooth-pullback-and-fourier-normal-condition.md:42-66}
+\unituses{\ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}, \ref{ma:euclidean-convergence-fubini-affine-change}}
+\unitalso{elliptic-operators-and-boundary-problems/src/geometric-microlocal-calculus.md:1999-2023}\end{unitnotes}
+
+\section{Oscillatory distributions}
+\begin{standing}Base U is open in R\textasciicircum{}n, n>=1, and theta is in R\textasciicircum{}N minus0, N>=1. The real smooth phase is degree one in theta and has nonzero full differential. The amplitude vanishes for |theta|<=1, and its base/unit-direction support has fixed compact closure strictly inside the phase cone; all families retain this margin. General oscillatory construction and wavefront bounds use0<rho<=1,0<=delta<1, with no delta<rho restriction. From the order conventions onward the symbols are ordinary S(1,0), not assumed classical. Fourier transform has exponential exp(-ix.xi) and inverse factor(2pi)\textasciicircum{}(-n); pairings are bilinear. For a clean phase the critical set is smooth, has tangent ker d(phi\_theta), rank N-e, and dimension n+e. The normalized prefactor is(2pi)\textasciicircum{}(-(n+2N-2e)/4), with amplitude order m+(n-2N-2e)/4. A frequency-graph assertion is local on a sufficiently small cone, with compact tangential/fiber support and H homogeneous of degree one. All low-frequency changes are treated as smooth terms. The local representation order is not by itself an intrinsic-class theorem or a Sobolev endpoint.\end{standing}
+\begin{exercise}[An amplitude decreasing to every order gives a smooth function]\label{ma:rapid-amplitude-produces-smooth-function}
+Show that an amplitude of order \(-\infty\) produces a smooth function, and determine which part of Theorem 1.1 becomes unnecessary.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Every base derivative of \(e^{i\phi}a\) is a finite sum of products of phase derivatives, bounded by polynomial powers of \(|\theta|\), with derivatives of \(a\), which decrease faster than every power. All such integrals are absolutely convergent locally, uniformly on compact base sets. Dominated differentiation therefore proves smoothness. Frequency-cutoff regularization and integration by parts are no longer needed to define these integrals.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-04/reconstructions/20261005-restored-oscillatory/oscillatory-distributions-and-order.md:581-581}
+\unituses{\ref{ma:two-index-symbol-product-rule}, \ref{ma:homogeneous-coefficient-derivative-bounds}, \ref{ma:continuous-partials-and-higher-derivatives}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:euclidean-integrability-of-a-decaying-bracket-weight}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/oscillatory-distributions-and-order.md:581-581}\end{unitnotes}
+\begin{standing}Base U is open in R\textasciicircum{}n, n>=1, and theta is in R\textasciicircum{}N minus0, N>=1. The real smooth phase is degree one in theta and has nonzero full differential. The amplitude vanishes for |theta|<=1, and its base/unit-direction support has fixed compact closure strictly inside the phase cone; all families retain this margin. General oscillatory construction and wavefront bounds use0<rho<=1,0<=delta<1, with no delta<rho restriction. From the order conventions onward the symbols are ordinary S(1,0), not assumed classical. Fourier transform has exponential exp(-ix.xi) and inverse factor(2pi)\textasciicircum{}(-n); pairings are bilinear. For a clean phase the critical set is smooth, has tangent ker d(phi\_theta), rank N-e, and dimension n+e. The normalized prefactor is(2pi)\textasciicircum{}(-(n+2N-2e)/4), with amplitude order m+(n-2N-2e)/4. A frequency-graph assertion is local on a sufficiently small cone, with compact tangential/fiber support and H homogeneous of degree one. All low-frequency changes are treated as smooth terms. The local representation order is not by itself an intrinsic-class theorem or a Sobolev endpoint.\end{standing}
+\begin{lemma}[The phase transpose lowers order by the positive minimum gain]\label{ma:homogeneous-phase-transpose-symbol-gain}
+Put \(r=|\theta|\). Homogeneity and the compact support control give
+
+\[
+A=|\phi_x'|^2+r^2|\phi_\theta'|^2\geq c r^2.
+\]
+
+Define
+
+\begin{equation*}
+L=\frac{1}{iA}
+\left(\phi_x'\cdot\partial_x+
+r^2\phi_\theta'\cdot\partial_\theta\right).
+\tag{1.3}
+\end{equation*}
+
+Then \(Le^{i\phi}=e^{i\phi}\). Write its coefficients as \(b_j\) for the base derivatives and \(c_j\) for the phase-variable derivatives. Their homogeneity gives, for \(r\geq1\),
+
+\[
+|\partial_\theta^\alpha\partial_x^\beta b_j|
+\leq C_{\alpha,\beta}r^{-1-|\alpha|},\qquad
+|\partial_\theta^\alpha\partial_x^\beta c_j|
+\leq C_{\alpha,\beta}r^{-|\alpha|}.
+\]
+
+The formal transpose is
+
+\[
+L^t q=-b\cdot\partial_x q-c\cdot\partial_\theta q
+-(\operatorname{div}_x b+\operatorname{div}_\theta c)q.
+\]
+
+Its three terms take order \(\nu\) to orders at most \(\nu-(1-\delta)\), \(\nu-\rho\), and \(\nu-1\). The same bounds hold after every derivative: ordinary coefficient estimates are stronger than the required general symbol estimates because \(\rho\leq1\) and \(\delta\geq0\). Consequently \(L^t:S^\nu_{\rho,\delta}\to S^{\nu-\kappa}_{\rho,\delta}\), continuously, where \(\kappa=\min(\rho,1-\delta)>0\).
+\end{lemma}
+\begin{proof}
+Put \(r=|\theta|\). Homogeneity and the compact support control give
+
+\[
+A=|\phi_x'|^2+r^2|\phi_\theta'|^2\geq c r^2.
+\]
+
+Define
+
+\begin{equation*}
+L=\frac{1}{iA}
+\left(\phi_x'\cdot\partial_x+
+r^2\phi_\theta'\cdot\partial_\theta\right).
+\tag{1.3}
+\end{equation*}
+
+Then \(Le^{i\phi}=e^{i\phi}\). Write its coefficients as \(b_j\) for the base derivatives and \(c_j\) for the phase-variable derivatives. Their homogeneity gives, for \(r\geq1\),
+
+\[
+|\partial_\theta^\alpha\partial_x^\beta b_j|
+\leq C_{\alpha,\beta}r^{-1-|\alpha|},\qquad
+|\partial_\theta^\alpha\partial_x^\beta c_j|
+\leq C_{\alpha,\beta}r^{-|\alpha|}.
+\]
+
+The formal transpose is
+
+\[
+L^t q=-b\cdot\partial_x q-c\cdot\partial_\theta q
+-(\operatorname{div}_x b+\operatorname{div}_\theta c)q.
+\]
+
+Its three terms take order \(\nu\) to orders at most \(\nu-(1-\delta)\), \(\nu-\rho\), and \(\nu-1\). The same bounds hold after every derivative: ordinary coefficient estimates are stronger than the required general symbol estimates because \(\rho\leq1\) and \(\delta\geq0\). Consequently \(L^t:S^\nu_{\rho,\delta}\to S^{\nu-\kappa}_{\rho,\delta}\), continuously, where \(\kappa=\min(\rho,1-\delta)>0\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-04/reconstructions/20261005-restored-oscillatory/oscillatory-distributions-and-order.md:58-89}
+\unitcredit{Lars Hörmander, \emph{Fourier integral operators. I} (1971); Lemma1.2.1, printedp89}
+\unituses{\ref{ma:two-index-symbol-product-rule}, \ref{ma:homogeneous-coefficient-derivative-bounds}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/oscillatory-distributions-and-order.md:58-89}\end{unitnotes}
+\begin{standing}Base U is open in R\textasciicircum{}n, n>=1, and theta is in R\textasciicircum{}N minus0, N>=1. The real smooth phase is degree one in theta and has nonzero full differential. The amplitude vanishes for |theta|<=1, and its base/unit-direction support has fixed compact closure strictly inside the phase cone; all families retain this margin. General oscillatory construction and wavefront bounds use0<rho<=1,0<=delta<1, with no delta<rho restriction. From the order conventions onward the symbols are ordinary S(1,0), not assumed classical. Fourier transform has exponential exp(-ix.xi) and inverse factor(2pi)\textasciicircum{}(-n); pairings are bilinear. For a clean phase the critical set is smooth, has tangent ker d(phi\_theta), rank N-e, and dimension n+e. The normalized prefactor is(2pi)\textasciicircum{}(-(n+2N-2e)/4), with amplitude order m+(n-2N-2e)/4. A frequency-graph assertion is local on a sufficiently small cone, with compact tangential/fiber support and H homogeneous of degree one. All low-frequency changes are treated as smooth terms. The local representation order is not by itself an intrinsic-class theorem or a Sobolev endpoint.\end{standing}
+\begin{theorem}[Frequency cutoffs define a distribution with bounded-family continuity]\label{ma:oscillatory-cutoff-limit-general-symbol-types}
+Choose \(\chi\in C_c^\infty(\mathbb R^N)\) equal to one near zero. The limit
+
+\begin{equation*}
+\langle u,f\rangle=
+\lim_{\varepsilon\downarrow0}
+\iint e^{i\phi(x,\theta)}a(x,\theta)
+\chi(\varepsilon\theta)f(x)\,dx\,d\theta,
+\qquad f\in C_c^\infty(U),
+\tag{1.2}
+\end{equation*}
+
+exists and defines a distribution, independently of \(\chi\). On fixed supports its distribution seminorms are controlled by finitely many amplitude seminorms. Bounded families in a fixed \(S^\mu_{\rho,\delta}\), with the same support control and smooth convergence on compact sets, have convergent resulting distributions.
+\end{theorem}
+\begin{proof}
+Put \(r=|\theta|\). Homogeneity and the compact support control give
+
+\[
+A=|\phi_x'|^2+r^2|\phi_\theta'|^2\geq c r^2.
+\]
+
+Define
+
+\begin{equation*}
+L=\frac{1}{iA}
+\left(\phi_x'\cdot\partial_x+
+r^2\phi_\theta'\cdot\partial_\theta\right).
+\tag{1.3}
+\end{equation*}
+
+Then \(Le^{i\phi}=e^{i\phi}\). Write its coefficients as \(b_j\) for the base derivatives and \(c_j\) for the phase-variable derivatives. Their homogeneity gives, for \(r\geq1\),
+
+\[
+|\partial_\theta^\alpha\partial_x^\beta b_j|
+\leq C_{\alpha,\beta}r^{-1-|\alpha|},\qquad
+|\partial_\theta^\alpha\partial_x^\beta c_j|
+\leq C_{\alpha,\beta}r^{-|\alpha|}.
+\]
+
+The formal transpose is
+
+\[
+L^t q=-b\cdot\partial_x q-c\cdot\partial_\theta q
+-(\operatorname{div}_x b+\operatorname{div}_\theta c)q.
+\]
+
+Its three terms take order \(\nu\) to orders at most \(\nu-(1-\delta)\), \(\nu-\rho\), and \(\nu-1\). The same bounds hold after every derivative: ordinary coefficient estimates are stronger than the required general symbol estimates because \(\rho\leq1\) and \(\delta\geq0\). Consequently \(L^t:S^\nu_{\rho,\delta}\to S^{\nu-\kappa}_{\rho,\delta}\), continuously, where \(\kappa=\min(\rho,1-\delta)>0\).
+
+The amplitudes \(a\chi(\varepsilon\theta)\) form a bounded family in (1.1), for \(0<\varepsilon\leq1\). The undifferentiated cutoff is bounded. A positive derivative of order \(j\) is supported where \(\varepsilon r\) lies in a fixed annulus and is bounded by \(C\varepsilon^j\leq C'r^{-j}\leq C'r^{-\rho j}\). The product rule gives all the required uniform seminorm bounds.
+
+Integrate by parts \(M\) times, with \(M\kappa>\mu+N\). The transformed amplitude \((L^t)^M(a\chi(\varepsilon\theta)f)\) has an integrable majorant \(C_f\langle\theta\rangle^{\mu-M\kappa}\), uniformly in \(\varepsilon\). On compact sets the cutoffs and all their derivatives converge to those of the constant one. Dominated convergence gives
+
+\[
+\langle u,f\rangle=
+\iint e^{i\phi}(L^t)^M(af)\,dx\,d\theta.
+\]
+
+This expression is bounded by finitely many derivatives of \(f\) and amplitude seminorms. It defines a distribution and has the same value for every cutoff. The same argument, using a common majorant and compact smooth convergence, proves the bounded-family convergence. ∎
+\end{proof}
+\begin{unitnotes}\unitsource{AN-04/reconstructions/20261005-restored-oscillatory/oscillatory-distributions-and-order.md:45-56}
+\unitcredit{Lars Hörmander, \emph{Fourier integral operators. I} (1971); Proposition1.2.2 and formula1.2.3, printedpp89–90; conic-domain passagep91}
+\unituses{\ref{ma:homogeneous-phase-transpose-symbol-gain}, \ref{ma:scaled-frequency-cutoff-uniform-symbol-bounds}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:euclidean-integrability-of-a-decaying-bracket-weight}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/oscillatory-distributions-and-order.md:45-56}\end{unitnotes}

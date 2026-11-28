@@ -1,0 +1,243 @@
+% MA MA.2.08: Maximal functions, Carleson measures, paraproducts and commutators. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Maximal functions, Carleson measures, paraproducts and commutators}
+\chaptermark{Maximal functions}
+\label{ma:MA.2.08}
+\begin{chapterintro}
+The planned chapter develops maximal estimates, Carleson measures, paraproducts and commutators. These real-variable tools support endpoint and low-regularity estimates elsewhere in the reference.
+\end{chapterintro}
+
+\section{Dyadic decomposition}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. \end{standing}
+\begin{lemma}[Dyadic good and zero-mean bad parts decompose every L1 input]\label{ma:dyadic-good-and-zero-mean-bad-parts-decompose-every-l1-input-an01}
+For \(f\in L^1\) and \(s>0\), there exist disjoint half-open dyadic cubes \(Q_i\) and
+\[
+ f=v+\sum_iw_i\quad\hbox{in }L^1,\qquad
+ |v|\le2^ns,\qquad
+ \|v\|_1+\sum_i\|w_i\|_1\le3\|f\|_1.
+\]
+Each \(w_i\) is supported in \(\overline Q_i\), has integral zero, and
+\(s\sum_i|Q_i|\le\|f\|_1\).
+For compactly supported \(f\), all these functions have one common compact support.
+\end{lemma}
+\begin{proof}
+Use cubes \(2^j(\nu+[0,1)^n)\), \(j\in\mathbb Z\), \(\nu\in\mathbb Z^n\). At each scale they partition the space, and any two cubes from the lattice are disjoint or nested, by the one-dimensional dyadic interval property in each coordinate. Define
+\[
+                M_df(x)=\sup_{Q\ni x}|Q|^{-1}\int_Q|f|.
+\]
+The lattice is countable, making \(M_df\) measurable. Any cube of average greater than \(\lambda>0\) has a maximal such ancestor, because sufficiently large ancestors have average at most \(\|f\|_1/|Q|\le\lambda\). The maximal high cubes are disjoint and cover the level set, so
+\[
+                       |\{M_df>\lambda\}|
+                              \le\lambda^{-1}\|f\|_1.
+\]
+
+Here is the needed differentiation theorem on this exact lattice. Let \(Q_j(x)\) be the unique cube containing \(x\) with side \(2^{-j}\). For a continuous compactly supported \(g\), its averages on \(Q_j(x)\) tend to \(g(x)\), by continuity and the diameter tending to zero. For \(f\in L^1\), define the measurable function
+\[
+ L_f(x)=\limsup_{j\to\infty}
+       \left||Q_j(x)|^{-1}\int_{Q_j(x)}f-f(x)\right|.
+\]
+For any such \(g\), the triangle inequality gives
+\(L_f\le M_d(f-g)+|f-g|\).
+Consequently
+\[
+             |\{L_f>2\eta\}|\le2\eta^{-1}\|f-g\|_1.
+\]
+The first term uses the dyadic weak bound; the second uses
+\(\eta|\{|f-g|>\eta\}|\le\|f-g\|_1\).
+Compact smooth density makes the right side arbitrarily small for every \(\eta>0\). Taking the union over positive reciprocal integers proves \(L_f=0\) almost everywhere. Applying this to \(|f|\) proves its average differentiation as well.
+
+Now choose all maximal cubes whose average of \(|f|\) exceeds \(s\). Their parents have average at most \(s\), so
+\[
+            s<|Q_i|^{-1}\int_{Q_i}|f|\le2^ns,\qquad
+                          s\sum_i|Q_i|\le\|f\|_1.
+\]
+Outside their union every dyadic average is at most \(s\); the proved differentiation gives \(|f|\le s\) almost everywhere there. Put
+\[
+ m_i=|Q_i|^{-1}\int_{Q_i}f,\quad
+ v=m_i\text{ on }Q_i,\quad v=f\text{ elsewhere},\quad
+ w_i=(f-m_i)1_{Q_i}.
+\]
+Then \(|m_i||Q_i|\le\int_{Q_i}|f|\), also for complex \(f\). Hence \(|v|\le2^ns\), \(\|v\|_1\le\|f\|_1\), and
+\(\sum_i\|w_i\|_1\le2\sum_i\int_{Q_i}|f|\le2\|f\|_1\).
+Each integral of \(w_i\) is zero. Absolute convergence in \(L^1\) follows from completeness or directly from the summable integrals; the pointwise decomposition off cube faces proves the stated \(L^1\) identity.
+
+If \(f\) is supported in a compact set \(K\), a selected cube has side at most
+\((\|f\|_1/s)^{1/n}\), and its positive input integral forces its closure to meet \(K\). All selected cubes lie in one bounded enlargement of \(K\), giving a common compact support with \(v\). For \(f=0\), take \(v=0\) and no cubes. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:435-443}
+\unituses{\ref{ma:the-dyadic-maximal-average-has-a-weak-l1-bound-with-constant-one-an01}, \ref{ma:the-same-dyadic-lattice-differentiates-every-l1-input-an01}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:holder-minkowski-euclidean-young}, \ref{ma:lp-completeness-density-translations}}\end{unitnotes}
+
+\section{Dyadic maximal functions}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. \end{standing}
+\begin{lemma}[The dyadic maximal average has a weak L1 bound with constant one]\label{ma:the-dyadic-maximal-average-has-a-weak-l1-bound-with-constant-one-an01}
+Use cubes \(2^j(\nu+[0,1)^n)\), \(j\in\mathbb Z\), \(\nu\in\mathbb Z^n\). At each scale they partition the space, and any two cubes from the lattice are disjoint or nested, by the one-dimensional dyadic interval property in each coordinate. Define
+\[
+                M_df(x)=\sup_{Q\ni x}|Q|^{-1}\int_Q|f|.
+\]
+The lattice is countable, making \(M_df\) measurable. Any cube of average greater than \(\lambda>0\) has a maximal such ancestor, because sufficiently large ancestors have average at most \(\|f\|_1/|Q|\le\lambda\). The maximal high cubes are disjoint and cover the level set, so
+\[
+                       |\{M_df>\lambda\}|
+                              \le\lambda^{-1}\|f\|_1.
+\]
+\end{lemma}
+\begin{proof}
+Use cubes \(2^j(\nu+[0,1)^n)\), \(j\in\mathbb Z\), \(\nu\in\mathbb Z^n\). At each scale they partition the space, and any two cubes from the lattice are disjoint or nested, by the one-dimensional dyadic interval property in each coordinate. Define
+\[
+                M_df(x)=\sup_{Q\ni x}|Q|^{-1}\int_Q|f|.
+\]
+The lattice is countable, making \(M_df\) measurable. Any cube of average greater than \(\lambda>0\) has a maximal such ancestor, because sufficiently large ancestors have average at most \(\|f\|_1/|Q|\le\lambda\). The maximal high cubes are disjoint and cover the level set, so
+\[
+                       |\{M_df>\lambda\}|
+                              \le\lambda^{-1}\|f\|_1.
+\]
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:445-453}
+\unituses{\ref{ma:euclidean-lebesgue-measure-construction}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+
+\section{Maximal fractional bound}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. 1<=p<n/alpha, F=||f||p, and the estimate is at every point with 0<Mf(x)<infinity; zero input is handled separately.\end{standing}
+\begin{lemma}[Balancing near and far fractional integrals gives the pointwise maximal bound]\label{ma:balancing-near-and-far-fractional-integrals-gives-the-pointwise-maximal-bound-an01}
+If \(F=0\), the potential is zero. Otherwise \(m>0\) at every point, since some large cube about any point contains positive input mass; Lemma 3.0 makes \(m\) finite almost everywhere. At such a point choose \(R=(F/m)^{p/n}\). With \(\theta=\alpha p/n\), the two bounds become
+\[
+        (k_a*|f|)(x)\le C F^\theta m^{1-\theta},
+                           \qquad0<\theta<1.
+\]
+\end{lemma}
+\begin{proof}
+Work with \(|f|\), so every preliminary integral is nonnegative and Tonelli applies before finiteness is established. Let \(F=\|f\|_p\), \(1\le p<n/\alpha=a'\), and put \(m=Mf(x)\). On the inner shells \(2^{-j-1}R<|z|\le2^{-j}R\), the kernel and the centred-cube bound give
+\[
+ \int_{|z|\le R}|z|^{\alpha-n}|f(x-z)|\,dz
+ \le A_{n,\alpha}mR^\alpha,\qquad
+ A_{n,\alpha}=\frac{2^{2n-\alpha}}{1-2^{-\alpha}}.
+\]
+Indeed the \(j\)-th bound is
+\(2^{2n-\alpha}m(2^{-j}R)^\alpha\). If \(p>1\), Hölder and outward shells give
+\[
+ \int_{|z|>R}|z|^{\alpha-n}|f(x-z)|\,dz
+                     \le B_{n,\alpha,p}FR^{\alpha-n/p}.
+\]
+Here the kernel power has exponent
+\((\alpha-n)p'+n<0\); summing its shell integrals proves the bound. At \(p=1\), the far kernel is at most \(R^{\alpha-n}\), giving the same estimate with \(B=1\).
+
+If \(F=0\), the potential is zero. Otherwise \(m>0\) at every point, since some large cube about any point contains positive input mass; Lemma 3.0 makes \(m\) finite almost everywhere. At such a point choose \(R=(F/m)^{p/n}\). With \(\theta=\alpha p/n\), the two bounds become
+\[
+        (k_a*|f|)(x)\le C F^\theta m^{1-\theta},
+                           \qquad0<\theta<1.
+\]
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:216-219}
+\unitcredit{Lars Inge Hedberg, \emph{On certain convolution inequalities} (1972)}
+\unituses{\ref{ma:centered-cube-maximal-averages-satisfy-weak-and-strong-bounds-an01}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:holder-minkowski-euclidean-young}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+
+\section{Maximal function foundations}
+\begin{standing}Euclidean dimensions d,n,m are positive integers except for the explicitly defined one-point R\textasciicircum{}0 graph base when n=1. Lebesgue measure is completed, and weak derivatives use complex-linear test pairings with the usual negative derivative sign. Lipschitz constants use Euclidean distances; a locally Lipschitz function is represented by its continuous version, not an arbitrary almost-everywhere modification. Q\_r(x)=x+[-r,r]\textasciicircum{}d and average\_Q f=|Q|\textasciicircum{}(-1) integral\_Q f. For boundary statements Y is open in an ambient Euclidean open X, and every relative boundary point has a rigid-motion chart in which Y lies on one side of a locally Lipschitz graph. In a below-graph chart q(xprime)=(xprime,gamma(xprime)), J=sqrt(1+|grad gamma|\textasciicircum{}2), dS=q\_*(J dxprime), and the outward normal is(-grad gamma,1)/J. The surface measure is locally finite and normal values on its null exceptional set do not affect integrals. Vector total variation uses the Euclidean norm; all partitions in its definition are finite measurable partitions before taking the supremum. Compact supports are compact subsets of the stated open set. a belongs to L1(R\textasciicircum{}d), the maximal operator uses every positive centered axis-parallel cube radius, and lambda>0. The constant is3\textasciicircum{}d; no strong L1 bound is asserted.\end{standing}
+\begin{lemma}[centered cube maximal averages obey a weak one one bound]\label{ma:centered-cube-maximal-averages-obey-a-weak-one-one-bound}
+First suppose \(f\in L^1(\mathbb R^d)\). For integrable \(a\), define the centered cube maximal average
+\(Ma(x)=\sup_{r>0}|Q_r(x)|^{-1}\int_{Q_r(x)}|a|\).
+For every \(\lambda>0\),
+
+\begin{equation*}
+|\{Ma>\lambda\}|
+\leq\frac{3^d}{\lambda}\|a\|_1.
+\tag{1.5}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Here is the covering argument. Each cube average is continuous in its center by \(L^1\) translation continuity, so the displayed set is open. For a compact subset choose at each of its points a centered cube whose average exceeds \(\lambda\); the interiors of these cubes give a finite cover. Sort this finite list by decreasing side length and retain a cube only if its interior is disjoint from all previously retained cubes. Any discarded cube meets a retained cube of at least its size and is contained in its threefold concentric dilation. Thus the compact subset has measure at most \(3^d\) times the sum of the retained volumes. Their interiors are disjoint and \(\lambda|Q|<\int_Q|a|\), so that sum is at most \(\|a\|_1/\lambda\). Inner approximation of an open set by compact sets proves (1.5).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/lipschitz-graphs-and-surface-measures.md:77-84}
+\unituses{\ref{ma:euclidean-lebesgue-measure-construction}, \ref{ma:lp-completeness-density-translations}, \ref{ma:euclidean-compactness-equivalences}}\end{unitnotes}
+
+\section{Maximal functions}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. \end{standing}
+\begin{lemma}[Centered cube maximal averages are lower semicontinuous]\label{ma:centered-cube-maximal-averages-are-lower-semicontinuous-an01}
+We first prove the maximal estimate needed for fractional integration. Using cubes makes their measure and every dilation factor explicit. Set
+\[
+ Q(x,r)=x+(-r,r)^n,\qquad
+ Mh(x)=\sup_{r>0}\frac1{(2r)^n}\int_{Q(x,r)}|h(y)|\,dy.
+\]
+For locally integrable \(h\), the average at fixed \(r\) is continuous in \(x\): on any bounded region localize \(h\) to an \(L^1\) function, and bound the change by its \(L^1\) translation difference, proved in the integration foundations. A supremum of continuous functions is lower semicontinuous, so \(Mh\) is measurable.
+\end{lemma}
+\begin{proof}
+For locally integrable \(h\), the average at fixed \(r\) is continuous in \(x\): on any bounded region localize \(h\) to an \(L^1\) function, and bound the change by its \(L^1\) translation difference, proved in the integration foundations. A supremum of continuous functions is lower semicontinuous, so \(Mh\) is measurable.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:142-147}
+\unituses{\ref{ma:lp-completeness-density-translations}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. \end{standing}
+\begin{lemma}[Centered cube maximal averages satisfy weak and strong bounds]\label{ma:centered-cube-maximal-averages-satisfy-weak-and-strong-bounds-an01}
+For \(h\in L^1\) and \(\lambda>0\),
+\[
+                |\{Mh>\lambda\}|\le3^n\lambda^{-1}\|h\|_1.
+\]
+For \(1<p<\infty\),
+\[
+       \|Mh\|_p^p\le\frac{3^n p\,2^p}{p-1}\|h\|_p^p,
+\]
+and \(M\) is a contraction on \(L^\infty\).
+\end{lemma}
+\begin{proof}
+Take any compact subset \(K\) of \(\{Mh>\lambda\}\). For every \(x\in K\), choose a witnessing cube centred at \(x\) with integral greater than \(\lambda\) times its volume. A finite subfamily covers \(K\). Sort it by decreasing side length, retaining a cube exactly when it is disjoint from all retained cubes. Every discarded cube intersects a retained cube of at least its side length and is contained in that retained cube dilated by three about its centre, by the coordinate triangle inequality. Thus
+\[
+ |K|\le3^n\sum_{\text{retained }Q}|Q|
+       \le\frac{3^n}{\lambda}\sum_{\text{retained }Q}\int_Q|h|
+       \le\frac{3^n}{\lambda}\|h\|_1.
+\]
+Inner regularity of Lebesgue measure, already proved in the integration foundations, gives the weak bound for the open level set, including when its measure was initially allowed to be infinite.
+
+For \(h\in L^p\), split \(|h|=a+b\), where
+\(a=|h|1_{\{|h|>\lambda/2\}}\) and \(0\le b\le\lambda/2\). The function \(a\) is in \(L^1\), since \(a\le(\lambda/2)^{1-p}|h|^p\). Sublinearity and \(Mb\le\lambda/2\) imply
+\[
+ |\{Mh>\lambda\}|
+ \le\frac{2\,3^n}{\lambda}
+                  \int_{\{|h|>\lambda/2\}}|h|.
+\]
+For any nonnegative measurable \(H\), the scalar identity
+\(H^p=\int_0^\infty p\lambda^{p-1}1_{\{H>\lambda\}}\,d\lambda\)
+and Tonelli give its integral identity, even with infinite values. Apply it to \(H=Mh\), insert the preceding estimate, and use Tonelli again:
+\[
+ \begin{aligned}
+ \int(Mh)^p
+ &\le 2\,3^n p\int |h(x)|
+                  \int_0^{2|h(x)|}\lambda^{p-2}\,d\lambda\,dx\\
+ &=\frac{3^n p\,2^p}{p-1}\int|h|^p.
+ \end{aligned}
+\]
+This proves finiteness and the strong estimate without an interpolation theorem. The \(L^\infty\) assertion follows from the bound on each average. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:149-157}
+\unituses{\ref{ma:centered-cube-maximal-averages-are-lower-semicontinuous-an01}, \ref{ma:layer-cake-expresses-a-nonnegative-power-integral-by-level-measures-an01}, \ref{ma:euclidean-lebesgue-measure-construction}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:holder-minkowski-euclidean-young}, \ref{ma:euclidean-compactness-equivalences}}\end{unitnotes}
+
+\section{Worked analytic examples}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. \end{standing}
+\begin{exercise}[A complex two-step input has an explicit dyadic good and bad decomposition]\label{ma:a-complex-two-step-input-has-an-explicit-dyadic-good-and-bad-decomposition-an01}
+At level \(s=1\), perform the full dyadic decomposition of
+\[
+                     f=4i\,1_{[0,1/4)}-2\,1_{[1/4,1/2)}.
+\]
+Find the maximal selected cubes, the good and zero-mean functions, and all \(L^1\) norms. Check every decomposition bound.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 4.} The absolute input integral is
+\(4/4+2/4=3/2\). The cube \([0,1)\) has average \(3/2>1\), whereas its parent \([0,2)\) has average \(3/4\), and all further ancestors have smaller averages. Every high-average smaller dyadic interval lies in \([0,1)\); every disjoint interval has zero input integral. Thus there is exactly one maximal selected cube, \(Q=[0,1)\). Its complex mean is
+\[
+                    m=i-\tfrac12,\qquad v=m1_Q.
+\]
+The single bad function, zero outside \(Q\), is
+\[
+ w(x)=
+ \begin{cases}
+ \tfrac12+3i,&0\le x<1/4,\\
+ -\tfrac32-i,&1/4\le x<1/2,\\
+ \tfrac12-i,&1/2\le x<1.
+ \end{cases}
+\]
+Its integral is
+\((1/8+3i/4)+(-3/8-i/4)+(1/4-i/2)=0\).
+Moreover,
+\[
+ \|v\|_1=\|v\|_\infty=\frac{\sqrt5}{2},\qquad
+ \|w\|_1=\frac{\sqrt{37}+\sqrt{13}}8+\frac{\sqrt5}4.
+\]
+These follow by multiplying each displayed modulus by its interval length. The measure bound is \(s|Q|=1\le3/2\), and the selected average satisfies \(1<3/2\le2\). Since \(\sqrt5/2\le3/2\), one has \(\|v\|_1\le\|f\|_1\) and \(\|v\|_\infty<2s\). Pointwise \(|w|\le|f|+|m|1_Q\), so the exact norm also satisfies \(\|w\|_1\le3/2+\sqrt5/2\le3=2\|f\|_1\). Hence \(\|v\|_1+\|w\|_1\le9/2\), the stated combined bound. Both functions have support in the compact set \([0,1]\), and \(f=v+w\) almost everywhere.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:750-754}
+\unituses{\ref{ma:dyadic-good-and-zero-mean-bad-parts-decompose-every-l1-input-an01}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}

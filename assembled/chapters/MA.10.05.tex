@@ -1,0 +1,1025 @@
+% MA MA.10.05: Finite-dimensional algebra and spectral decompositions. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Finite-dimensional algebra and spectral decompositions}
+\chaptermark{Finite-dimensional algebra and spectral decompos}
+\label{ma:MA.10.05}
+\begin{chapterintro}
+The planned chapter organizes finite-dimensional algebra and spectral decompositions used in analysis. Shared abstract results receive their prescribed external homes, with PDE-specific applications retained in MA.
+\end{chapterintro}
+
+\section{Complex matrix algebra}
+\begin{standing}The dimension n is a positive integer. Schwartz tests have every weighted derivative bounded; tempered distributions act complex-linearly without conjugation. Fphi(xi)=integral exp(-i x dot xi)phi(x)dx and Fu(phi)=u(Fphi), so F(partial\_j u)=i xi\_j Fu, F(x\_j u)=i partial\_(xi\_j)Fu, Fdelta0=1, and F inverse=(2pi)\textasciicircum{}(-n)F followed by reflection. Ordinary density substitutions use absolute Jacobians. Powers of positive real r use exp(z log r). Every regular distribution is the full locally integrable extension through zero, and no equality is asserted only off zero. B=P+iQ is complex symmetric, P and Q are real symmetric, and P is positive definite on real vectors. The tested vector v lies in C\textasciicircum{}n. No inverse or determinant-root existence is assumed.\end{standing}
+\begin{lemma}[Real accretivity of a symmetric matrix implies complex invertibility]\label{ma:real-accretivity-of-a-symmetric-matrix-controls-complex-vectors}
+Let \(\mathcal H_n=\{B=B^T:\operatorname{Re}B>0\}\). For a complex symmetric matrix the entrywise real part is also its Hermitian part. Thus its positivity on real vectors implies positivity on complex vectors: if \(v=s+it\), then \(v^*(\operatorname{Re}B)v=s^T(\operatorname{Re}B)s+t^T(\operatorname{Re}B)t\). In particular \(B\) is invertible, since \(Bv=0\) would contradict this inequality.
+\end{lemma}
+\begin{proof}
+Let \(\mathcal H_n=\{B=B^T:\operatorname{Re}B>0\}\). For a complex symmetric matrix the entrywise real part is also its Hermitian part. Thus its positivity on real vectors implies positivity on complex vectors: if \(v=s+it\), then \(v^*(\operatorname{Re}B)v=s^T(\operatorname{Re}B)s+t^T(\operatorname{Re}B)t\). In particular \(B\) is invertible, since \(Bv=0\) would contradict this inequality.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/complex-quadratic-powers-and-the-cauchy-kernel.md:13-13}
+\unituses{\ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
+\begin{standing}The dimension n is a positive integer. Schwartz tests have every weighted derivative bounded; tempered distributions act complex-linearly without conjugation. Fphi(xi)=integral exp(-i x dot xi)phi(x)dx and Fu(phi)=u(Fphi), so F(partial\_j u)=i xi\_j Fu, F(x\_j u)=i partial\_(xi\_j)Fu, Fdelta0=1, and F inverse=(2pi)\textasciicircum{}(-n)F followed by reflection. Ordinary density substitutions use absolute Jacobians. Powers of positive real r use exp(z log r). Every regular distribution is the full locally integrable extension through zero, and no equality is asserted only off zero. B is complex symmetric with Re B positive definite. Independent parameters are a and the symmetric matrix entries, with0<Re a<n. Q\_B(x)=x\textasciicircum{}T B x, K\_B(xi)=xi\textasciicircum{}T B\textasciicircum{}-1 xi. On the right half-plane ell(z)=log|z|+i Arg z with Arg in(-pi/2,pi/2). All scalar quadratic powers use this ell. The canonical holomorphic matrix root g(B)\textasciicircum{}2=det B is positive on real positive matrices, satisfies g(tB)=t\textasciicircum{}(n/2)g(B) for t>0 and g(B\textasciicircum{}-1)=1/g(B). C\_(n,a)=2\textasciicircum{}(n-a)pi\textasciicircum{}(n/2)Gamma((n-a)/2)/Gamma(a/2), with Gamma normalized by its proved Euler integral and nonvanishing reciprocal product.\end{standing}
+\begin{lemma}[The inverse matrix is accretive and both quadratics have bounds]\label{ma:inverse-accretivity-and-uniform-quadratic-bounds}
+Write \(Q(x)=x^TBx\), \(K(\xi)=\xi^TB^{-1}\xi\), \(\alpha=\operatorname{Re}a\). Multiplication of matrices gives
+\begin{equation*}
+\operatorname{Re}(B^{-1})
+ =B^{-*}(\operatorname{Re}B)B^{-1}>0,
+ \qquad B^{-*}=(B^{-1})^*.
+\tag{1.3}
+\end{equation*}
+Indeed the right side is \((B^{-*}+B^{-1})/2\). Symmetry of the inverse identifies this with its entrywise real part. Compactness of the real unit sphere gives constants \(c,d>0\) such that
+\(\operatorname{Re}Q(x)\ge c|x|^2\), \(\operatorname{Re}K(\xi)\ge d|\xi|^2\). Finite matrix-entry bounds give upper bounds \(C|x|^2,C'|\xi|^2\) for their absolute values. Both quadratics therefore take nonzero real vectors into the right half-plane.
+\end{lemma}
+\begin{proof}
+Write \(Q(x)=x^TBx\), \(K(\xi)=\xi^TB^{-1}\xi\), \(\alpha=\operatorname{Re}a\). Multiplication of matrices gives
+\begin{equation*}
+\operatorname{Re}(B^{-1})
+ =B^{-*}(\operatorname{Re}B)B^{-1}>0,
+ \qquad B^{-*}=(B^{-1})^*.
+\tag{1.3}
+\end{equation*}
+Indeed the right side is \((B^{-*}+B^{-1})/2\). Symmetry of the inverse identifies this with its entrywise real part. Compactness of the real unit sphere gives constants \(c,d>0\) such that
+\(\operatorname{Re}Q(x)\ge c|x|^2\), \(\operatorname{Re}K(\xi)\ge d|\xi|^2\). Finite matrix-entry bounds give upper bounds \(C|x|^2,C'|\xi|^2\) for their absolute values. Both quadratics therefore take nonzero real vectors into the right half-plane.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/complex-quadratic-powers-and-the-cauchy-kernel.md:47-55}
+\unituses{\ref{ma:real-accretivity-of-a-symmetric-matrix-controls-complex-vectors}, \ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+
+\section{Finite algebra}
+\begin{standing}The field is R or C, with C constructed from real pairs. Vector spaces are finite-dimensional because they admit a finite spanning list. The zero space and empty matrices are allowed. Inner products are linear in the first variable. Real-field arithmetic, finite induction and the explicitly cited real completeness are the entry; no spectral decomposition or root theorem is assumed for these sections.\end{standing}
+\begin{remark}[Scope of the finite algebra foundation]\label{ma:finite-algebra-entry}
+\par\noindent\textbf{10. Full finite linear-algebra foundations}\par 
+
+Here are the finite algebra proofs used by the preceding spectral and polynomial arguments. It works over the original field \(F=\mathbb R\) or \(F=\mathbb C\). Conjugation is the identity in the real case. The scalar entry is the real field with completeness, the complex field formed from it, finite induction and finite sums/products. No spectral decomposition, root theorem, basis-extension theorem, rank-nullity theorem or inner-product representation theorem is assumed below. The complex-root theorem already proved in Polynomial and contour interfaces for stable boundary models is used only when root existence is separately requested in Section 10.10. These are standard foundational results; no novelty is claimed.
+
+All vectors, coefficient matrices, pivots, signs and inner products in a calculation keep their original values. A new basis gives an explicit coordinate comparison, with both directions and every metric factor retained. In particular, the original Gram residuals and their lengths stay in the calculation when a separately constructed orthonormal comparison basis is given.
+\end{remark}
+\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/stable-prerequisite-bridges.md:13-17}
+\unitalso{matrix-extension/src/stable-prerequisite-bridges.md:505-509; constant-coefficient-equations-and-solvability/prerequisites/src/stable-prerequisite-bridges.md:503-507; constant-coefficient-equations-and-solvability/prerequisites/prerequisites/U011-free-foundations/stable-prerequisite-bridges.md:13-17}\end{unitnotes}
+\begin{standing}The field is R or C, with C constructed from real pairs. Vector spaces are finite-dimensional because they admit a finite spanning list. The zero space and empty matrices are allowed. Inner products are linear in the first variable. Real-field arithmetic, finite induction and the explicitly cited real completeness are the entry; no spectral decomposition or root theorem is assumed for these sections.\end{standing}
+\begin{unit}[Complex arithmetic, finite exchange and basis extension]\label{ma:complex-field-and-finite-bases}
+\par\noindent\textbf{10.1. Finite spanning sets, exchange and basis extension}\par 
+
+The scalar arithmetic used here is explicit. Real arithmetic is the given ordered-field arithmetic. For complex numbers keep their original pairs and define
+\begin{equation*}
+\begin{gathered}
+(a,b)+(c,d)=(a+c,b+d), \\ 
+(a,b)(c,d)=(ac-bd,ad+bc), \\ 1=(1,0),\quad 0=(0,0),\quad i=(0,1).
+\end{gathered}
+\tag{FA0a}
+\end{equation*}
+Addition is an abelian group coordinatewise. Multiplication is commutative by the real commutative field laws. Expanding either association of three factors gives the same full pair
+\begin{equation*}
+((a,b)(c,d))(e,f)=(a,b)((c,d)(e,f))
+=(ace-adf-bcf-bde,acf+ade+bce-bdf).
+\tag{FA0b}
+\end{equation*}
+All four summands in each coordinate are retained; distributivity follows by the same two-coordinate expansion. The displayed zero and one are the additive and multiplicative identities, and the additive inverse is the pair of the two original negatives. For a nonzero pair, the original real number \(a^2+b^2\) is positive. Direct multiplication in either order proves
+\begin{equation*}
+\begin{gathered}
+(a,b)^{-1}=\left(\frac{a}{a^2+b^2},-\frac{b}{a^2+b^2}\right), \\  (a,b)(a,b)^{-1}=(a,b)^{-1}(a,b)=(1,0), \\ i^2=(-1,0).
+\end{gathered}
+\tag{FA0c}
+\end{equation*}
+Thus these pairs form a field. The real inclusion \(a\mapsto(a,0)\) preserves both operations, is injective and gives the original real subfield. Conjugation is the actual map \((a,b)\mapsto(a,-b)\); the two-coordinate multiplication shows that it preserves products, conjugates sums, and has square the identity. Keeping the original squared modulus \(N(a,b)=a^2+b^2\), expansion gives
+\begin{equation*}
+N((a,b)(c,d))=(ac-bd)^2+(ad+bc)^2
+=a^2c^2-2acbd+b^2d^2+a^2d^2+2adbc+b^2c^2
+=(a^2+b^2)(c^2+d^2).
+\tag{FA0d}
+\end{equation*}
+The middle two mixed terms are opposite by the scalar real field laws; no matrix product is being commuted. This supplies the actual complex arithmetic and conjugation used below from the stated real base.
+
+Finite polynomial arithmetic is equally explicit. For original coefficients \(p(z)=\sum_j a_jz^j\), \(q(z)=\sum_k b_kz^k\), with coefficients zero outside their finite lists, addition has coefficients \(a_l+b_l\), and multiplication has coefficients \(\sum_{j+k=l}a_jb_k\). Distributivity and associativity follow by retaining the same finite ordered sums: the coefficient of a triple product at \(l\) is \(\sum_{j+k+t=l}a_jb_kc_t\) under either association. The constant polynomial one is the multiplicative identity, and zero is the additive identity. For nonzero original polynomials of degrees \(m,n\), the highest coefficient of their product is the original nonzero product \(a_mb_n\), so its degree is \(m+n\). These assertions include constant polynomials and the zero polynomial without assigning a degree to zero. Finite induction on the resulting nonnegative degree is the original finite-induction principle. Section 2 uses precisely this arithmetic for division and Bézout.
+
+A vector space over \(F\) has the usual addition and scalar multiplication. The span of a finite list is the set of all of its finite linear combinations, including the empty combination zero. A list is independent when its only zero linear combination has every coefficient zero. A finite-dimensional space means one admitting a finite spanning list; a basis is an independent spanning list. The zero space has the empty basis.
+
+Let \(u_1,\ldots,u_r\) be independent and let the original list \(b_1,\ldots,b_N\) span \(V\). We prove \(r\leq N\) and replace selected original list positions by the actual \(u_j\) while keeping a spanning list. Suppose a spanning list already has \(u_1,\ldots,u_{j-1}\) and \(N-j+1\) remaining original vectors. Write
+
+\begin{equation*}
+u_j=\sum_{k<j}a_k u_k+\sum_{b\in L}c_b b.
+\tag{FA1}
+\end{equation*}
+
+At least one \(c_b\ne0\), because otherwise \(u_j\) belongs to the span of its independent predecessors. Choose such an actual original \(b\). Solving (FA1) gives
+
+\begin{equation*}
+b=c_b^{-1}u_j-\sum_{k<j}c_b^{-1}a_k u_k
+ -\sum_{b'\in L\setminus\{b\}}c_b^{-1}c_{b'}b'.
+\tag{FA2}
+\end{equation*}
+
+Both expressions retain their original nonzero coefficient and its inverse. Replacing this \(b\) by \(u_j\) preserves the span in both directions. The operation needs a remaining vector at each step; after \(N\) steps there is none, so an independent list cannot have a further member. This proves the bound and the asserted exchange construction without first assuming existence of a basis.
+
+Now start with any independent list and scan the original finite spanning list in its original order. Append a vector exactly when it is outside the current span. An appended vector preserves independence: a zero combination with nonzero coefficient on the new vector would put it in the preceding span. At the end every original spanning vector is in the resulting span. Thus the list extends to a basis. Starting with the empty list gives existence of a basis. Applying the exchange bound in both directions to two bases proves that they have the same number of vectors. This number is \(\dim_F V\).
+
+Every subspace \(W\subset V\) has a finite basis. Choose a vector outside the current span in \(W\) whenever one exists. An independent list in \(W\) is also independent in \(V\), so it can never exceed the finite dimension of \(V\). By that bound the construction terminates after at most \(\dim V\) choices and then spans \(W\). This is only a finite selection. Its actual selected vectors can be extended to a basis of \(V\) by the preceding construction.
+\end{unit}
+\begin{proof}
+The scalar arithmetic used here is explicit. Real arithmetic is the given ordered-field arithmetic. For complex numbers keep their original pairs and define
+\begin{equation*}
+\begin{gathered}
+(a,b)+(c,d)=(a+c,b+d), \\ 
+(a,b)(c,d)=(ac-bd,ad+bc), \\ 1=(1,0),\quad 0=(0,0),\quad i=(0,1).
+\end{gathered}
+\tag{FA0a}
+\end{equation*}
+Addition is an abelian group coordinatewise. Multiplication is commutative by the real commutative field laws. Expanding either association of three factors gives the same full pair
+\begin{equation*}
+((a,b)(c,d))(e,f)=(a,b)((c,d)(e,f))
+=(ace-adf-bcf-bde,acf+ade+bce-bdf).
+\tag{FA0b}
+\end{equation*}
+All four summands in each coordinate are retained; distributivity follows by the same two-coordinate expansion. The displayed zero and one are the additive and multiplicative identities, and the additive inverse is the pair of the two original negatives. For a nonzero pair, the original real number \(a^2+b^2\) is positive. Direct multiplication in either order proves
+\begin{equation*}
+\begin{gathered}
+(a,b)^{-1}=\left(\frac{a}{a^2+b^2},-\frac{b}{a^2+b^2}\right), \\  (a,b)(a,b)^{-1}=(a,b)^{-1}(a,b)=(1,0), \\ i^2=(-1,0).
+\end{gathered}
+\tag{FA0c}
+\end{equation*}
+Thus these pairs form a field. The real inclusion \(a\mapsto(a,0)\) preserves both operations, is injective and gives the original real subfield. Conjugation is the actual map \((a,b)\mapsto(a,-b)\); the two-coordinate multiplication shows that it preserves products, conjugates sums, and has square the identity. Keeping the original squared modulus \(N(a,b)=a^2+b^2\), expansion gives
+\begin{equation*}
+N((a,b)(c,d))=(ac-bd)^2+(ad+bc)^2
+=a^2c^2-2acbd+b^2d^2+a^2d^2+2adbc+b^2c^2
+=(a^2+b^2)(c^2+d^2).
+\tag{FA0d}
+\end{equation*}
+The middle two mixed terms are opposite by the scalar real field laws; no matrix product is being commuted. This supplies the actual complex arithmetic and conjugation used below from the stated real base.
+
+Finite polynomial arithmetic is equally explicit. For original coefficients \(p(z)=\sum_j a_jz^j\), \(q(z)=\sum_k b_kz^k\), with coefficients zero outside their finite lists, addition has coefficients \(a_l+b_l\), and multiplication has coefficients \(\sum_{j+k=l}a_jb_k\). Distributivity and associativity follow by retaining the same finite ordered sums: the coefficient of a triple product at \(l\) is \(\sum_{j+k+t=l}a_jb_kc_t\) under either association. The constant polynomial one is the multiplicative identity, and zero is the additive identity. For nonzero original polynomials of degrees \(m,n\), the highest coefficient of their product is the original nonzero product \(a_mb_n\), so its degree is \(m+n\). These assertions include constant polynomials and the zero polynomial without assigning a degree to zero. Finite induction on the resulting nonnegative degree is the original finite-induction principle. Section 2 uses precisely this arithmetic for division and Bézout.
+
+A vector space over \(F\) has the usual addition and scalar multiplication. The span of a finite list is the set of all of its finite linear combinations, including the empty combination zero. A list is independent when its only zero linear combination has every coefficient zero. A finite-dimensional space means one admitting a finite spanning list; a basis is an independent spanning list. The zero space has the empty basis.
+
+Let \(u_1,\ldots,u_r\) be independent and let the original list \(b_1,\ldots,b_N\) span \(V\). We prove \(r\leq N\) and replace selected original list positions by the actual \(u_j\) while keeping a spanning list. Suppose a spanning list already has \(u_1,\ldots,u_{j-1}\) and \(N-j+1\) remaining original vectors. Write
+
+\begin{equation*}
+u_j=\sum_{k<j}a_k u_k+\sum_{b\in L}c_b b.
+\tag{FA1}
+\end{equation*}
+
+At least one \(c_b\ne0\), because otherwise \(u_j\) belongs to the span of its independent predecessors. Choose such an actual original \(b\). Solving (FA1) gives
+
+\begin{equation*}
+b=c_b^{-1}u_j-\sum_{k<j}c_b^{-1}a_k u_k
+ -\sum_{b'\in L\setminus\{b\}}c_b^{-1}c_{b'}b'.
+\tag{FA2}
+\end{equation*}
+
+Both expressions retain their original nonzero coefficient and its inverse. Replacing this \(b\) by \(u_j\) preserves the span in both directions. The operation needs a remaining vector at each step; after \(N\) steps there is none, so an independent list cannot have a further member. This proves the bound and the asserted exchange construction without first assuming existence of a basis.
+
+Now start with any independent list and scan the original finite spanning list in its original order. Append a vector exactly when it is outside the current span. An appended vector preserves independence: a zero combination with nonzero coefficient on the new vector would put it in the preceding span. At the end every original spanning vector is in the resulting span. Thus the list extends to a basis. Starting with the empty list gives existence of a basis. Applying the exchange bound in both directions to two bases proves that they have the same number of vectors. This number is \(\dim_F V\).
+
+Every subspace \(W\subset V\) has a finite basis. Choose a vector outside the current span in \(W\) whenever one exists. An independent list in \(W\) is also independent in \(V\), so it can never exceed the finite dimension of \(V\). By that bound the construction terminates after at most \(\dim V\) choices and then spans \(W\). This is only a finite selection. Its actual selected vectors can be extended to a basis of \(V\) by the preceding construction.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/stable-prerequisite-bridges.md:19-74}
+\unituses{\ref{ma:real-field-cauchy-construction}, \texttt{ext:Ordinary set theory, natural-number arithmetic with induction, and countable choice (declared axiomatic entry)}}
+\unitalso{matrix-extension/src/stable-prerequisite-bridges.md:511-566; constant-coefficient-equations-and-solvability/prerequisites/src/stable-prerequisite-bridges.md:509-564; constant-coefficient-equations-and-solvability/prerequisites/prerequisites/U011-free-foundations/stable-prerequisite-bridges.md:19-74}\end{unitnotes}
+\begin{standing}The field is R or C, with C constructed from real pairs. Vector spaces are finite-dimensional because they admit a finite spanning list. The zero space and empty matrices are allowed. Inner products are linear in the first variable. Real-field arithmetic, finite induction and the explicitly cited real completeness are the entry; no spectral decomposition or root theorem is assumed for these sections.\end{standing}
+\begin{unit}[Coordinates, matrix composition and change of basis]\label{ma:finite-coordinate-matrix-comparison}
+\par\noindent\textbf{10.2. Coordinates, matrix products and basis comparisons}\par 
+
+For an ordered original basis \(b=(b_1,\ldots,b_n)\), the map
+
+\begin{equation*}
+\begin{gathered}
+J_b:F^n\longrightarrow V, \\ J_b x=\sum_{j=1}^n x_j b_j
+\end{gathered}
+\tag{FA3}
+\end{equation*}
+
+is linear, surjective by span and injective by independence. Its inverse gives the unique original coordinates. For \(n=0\) this is the unique map between zero spaces and is a bijection.
+
+Let \(T:V\to W\) be linear, with ordered basis \(c=(c_1,\ldots,c_q)\) in \(W\). Define \(A_{ij}\) by the unique expression \(Tb_j=\sum_i A_{ij}c_i\). Then
+
+\begin{equation*}
+\begin{gathered}
+T=J_c A J_b^{-1}, \\ (Ax)_i=\sum_{j=1}^n A_{ij}x_j.
+\end{gathered}
+\tag{FA4}
+\end{equation*}
+
+This constructs the matrix rather than assuming it. Every matrix conversely defines this linear map. Addition and scalar multiplication of maps are entrywise addition and multiplication of their matrices. If \(U:W\to Z\) has matrix \(B\) in the actual target basis, finite expansion gives
+
+\begin{equation*}
+\begin{gathered}
+(BA)_{kj}=\sum_{i=1}^q B_{ki}A_{ij}, \\ UT=J_d BA J_b^{-1}.
+\end{gathered}
+\tag{FA5}
+\end{equation*}
+
+The order is \(BA\). Expanding each finite triple sum and keeping the same ordered summands proves associativity. The coordinate matrix of the identity is \(I_n\), with entries \(\delta_{ij}\). Every empty sum and zero dimension in (FA4)--(FA5) has its literal value; no nonzero-dimensional hypothesis has entered.
+
+For new bases \(b'_j=\sum_k S_{kj}b_k\) and \(c'_i=\sum_l R_{li}c_l\), (FA3) gives \(J_{b'}=J_b S\) and \(J_{c'}=J_c R\). Both \(S\) and \(R\) are invertible because the two coordinate maps are bijective. The inverse of a linear bijection is linear: apply the bijection to the two sides of its desired addition and scalar identities, and use injectivity. Matrix multiplication in (FA5) therefore proves
+
+\begin{equation*}
+\begin{gathered}
+x=Sx', \\  x'=S^{-1}x, \\  A'=R^{-1}AS, \\ J_{c'}A'J_{b'}^{-1}=J_cAJ_b^{-1}.
+\end{gathered}
+\tag{FA6}
+\end{equation*}
+
+These equalities are the actual coordinate morphisms for the unchanged original map \(T\); they are not replacements of that map. For two inverse linear maps their matrix products in both orders are the corresponding identity matrices. For a square matrix possessing a two-sided matrix inverse, (FA4) conversely gives a linear bijection and its inverse.
+\end{unit}
+\begin{proof}
+For an ordered original basis \(b=(b_1,\ldots,b_n)\), the map
+
+\begin{equation*}
+\begin{gathered}
+J_b:F^n\longrightarrow V, \\ J_b x=\sum_{j=1}^n x_j b_j
+\end{gathered}
+\tag{FA3}
+\end{equation*}
+
+is linear, surjective by span and injective by independence. Its inverse gives the unique original coordinates. For \(n=0\) this is the unique map between zero spaces and is a bijection.
+
+Let \(T:V\to W\) be linear, with ordered basis \(c=(c_1,\ldots,c_q)\) in \(W\). Define \(A_{ij}\) by the unique expression \(Tb_j=\sum_i A_{ij}c_i\). Then
+
+\begin{equation*}
+\begin{gathered}
+T=J_c A J_b^{-1}, \\ (Ax)_i=\sum_{j=1}^n A_{ij}x_j.
+\end{gathered}
+\tag{FA4}
+\end{equation*}
+
+This constructs the matrix rather than assuming it. Every matrix conversely defines this linear map. Addition and scalar multiplication of maps are entrywise addition and multiplication of their matrices. If \(U:W\to Z\) has matrix \(B\) in the actual target basis, finite expansion gives
+
+\begin{equation*}
+\begin{gathered}
+(BA)_{kj}=\sum_{i=1}^q B_{ki}A_{ij}, \\ UT=J_d BA J_b^{-1}.
+\end{gathered}
+\tag{FA5}
+\end{equation*}
+
+The order is \(BA\). Expanding each finite triple sum and keeping the same ordered summands proves associativity. The coordinate matrix of the identity is \(I_n\), with entries \(\delta_{ij}\). Every empty sum and zero dimension in (FA4)--(FA5) has its literal value; no nonzero-dimensional hypothesis has entered.
+
+For new bases \(b'_j=\sum_k S_{kj}b_k\) and \(c'_i=\sum_l R_{li}c_l\), (FA3) gives \(J_{b'}=J_b S\) and \(J_{c'}=J_c R\). Both \(S\) and \(R\) are invertible because the two coordinate maps are bijective. The inverse of a linear bijection is linear: apply the bijection to the two sides of its desired addition and scalar identities, and use injectivity. Matrix multiplication in (FA5) therefore proves
+
+\begin{equation*}
+\begin{gathered}
+x=Sx', \\  x'=S^{-1}x, \\  A'=R^{-1}AS, \\ J_{c'}A'J_{b'}^{-1}=J_cAJ_b^{-1}.
+\end{gathered}
+\tag{FA6}
+\end{equation*}
+
+These equalities are the actual coordinate morphisms for the unchanged original map \(T\); they are not replacements of that map. For two inverse linear maps their matrix products in both orders are the corresponding identity matrices. For a square matrix possessing a two-sided matrix inverse, (FA4) conversely gives a linear bijection and its inverse.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/stable-prerequisite-bridges.md:76-118}
+\unituses{\ref{ma:complex-field-and-finite-bases}}
+\unitalso{matrix-extension/src/stable-prerequisite-bridges.md:568-610; constant-coefficient-equations-and-solvability/prerequisites/src/stable-prerequisite-bridges.md:566-608; constant-coefficient-equations-and-solvability/prerequisites/prerequisites/U011-free-foundations/stable-prerequisite-bridges.md:76-118}\end{unitnotes}
+\begin{standing}The field is R or C, with C constructed from real pairs. Vector spaces are finite-dimensional because they admit a finite spanning list. The zero space and empty matrices are allowed. Inner products are linear in the first variable. Real-field arithmetic, finite induction and the explicitly cited real completeness are the entry; no spectral decomposition or root theorem is assumed for these sections.\end{standing}
+\begin{unit}[Rank-nullity, quotient coordinates and finite direct sums]\label{ma:finite-rank-nullity-and-quotients}
+\par\noindent\textbf{10.3. Rank-nullity, quotients and direct sums}\par 
+
+Let \(T:V\to W\) be any original linear map, and choose the actual basis \(k_1,\ldots,k_a\) of its kernel. Extend it to \(k_1,\ldots,k_a,v_1,\ldots,v_r\) in \(V\) by Section 10.1. The vectors \(Tv_1,\ldots,Tv_r\) are independent: if \(T\sum_j t_jv_j=0\), that sum is in the span of the \(k_i\), and independence of the extended basis forces every \(t_j=0\). They span \(\operatorname{im}T\), because applying \(T\) to any original basis expansion discards precisely the kernel summands. Hence
+
+\begin{equation*}
+\begin{gathered}
+\dim V=a+r, \\  \dim\ker T=a, \\ \dim\operatorname{im}T=r.
+\end{gathered}
+\tag{FA7}
+\end{equation*}
+
+The exact quotient map is \(v\mapsto v+\ker T\); the induced map \(V/\ker T\to\operatorname{im}T\), \(v+\ker T\mapsto Tv\), is well defined because two representatives differ by a kernel vector. It is injective by the definition of the kernel and surjective by that of the image. Its inverse in the displayed basis is \(\sum_j t_jTv_j\mapsto\sum_j t_jv_j+\ker T\), with all original coefficients retained.
+
+For any subspace \(K\subset V\), choose a basis of \(K\) and extend it to \(V\). The cosets of the added basis vectors form a basis of \(V/K\): span follows from the original expansion and independence follows by subtracting an element of \(K\). Therefore \(\dim(V/K)=\dim V-\dim K\). The span \(L\) of the added vectors has \(K\cap L=\{0\}\), and every vector has a unique expansion as a sum from \(K\) and \(L\). The addition map \(K\oplus L\to V\) is a bijection with inverse the actual two coordinate projections. In general, the addition map \(U\oplus W\to U+W\) is surjective and has kernel exactly \(\{(v,-v):v\in U\cap W\}\). Using (FA7) proves
+
+\begin{equation*}
+\dim(U+W)=\dim U+\dim W-\dim(U\cap W).
+\tag{FA8}
+\end{equation*}
+
+The same coordinate argument iterated proves the finite direct-sum statement: addition from \(\bigoplus_j V_j\) is a bijection precisely when every zero sum from the subspaces has all terms zero and their sum is the target space. Concatenating their actual bases then gives its basis and dimension \(\sum_j\dim V_j\). This supplies the direct-sum dimensions used by the stable primary decomposition.
+
+A square map \(V\to V\) is injective if and only if it is surjective, by (FA7) and equality of its two original dimensions. A bijection is exactly an invertible matrix under Section 10.2. These assertions include dimension zero.
+\end{unit}
+\begin{proof}
+Let \(T:V\to W\) be any original linear map, and choose the actual basis \(k_1,\ldots,k_a\) of its kernel. Extend it to \(k_1,\ldots,k_a,v_1,\ldots,v_r\) in \(V\) by Section 10.1. The vectors \(Tv_1,\ldots,Tv_r\) are independent: if \(T\sum_j t_jv_j=0\), that sum is in the span of the \(k_i\), and independence of the extended basis forces every \(t_j=0\). They span \(\operatorname{im}T\), because applying \(T\) to any original basis expansion discards precisely the kernel summands. Hence
+
+\begin{equation*}
+\begin{gathered}
+\dim V=a+r, \\  \dim\ker T=a, \\ \dim\operatorname{im}T=r.
+\end{gathered}
+\tag{FA7}
+\end{equation*}
+
+The exact quotient map is \(v\mapsto v+\ker T\); the induced map \(V/\ker T\to\operatorname{im}T\), \(v+\ker T\mapsto Tv\), is well defined because two representatives differ by a kernel vector. It is injective by the definition of the kernel and surjective by that of the image. Its inverse in the displayed basis is \(\sum_j t_jTv_j\mapsto\sum_j t_jv_j+\ker T\), with all original coefficients retained.
+
+For any subspace \(K\subset V\), choose a basis of \(K\) and extend it to \(V\). The cosets of the added basis vectors form a basis of \(V/K\): span follows from the original expansion and independence follows by subtracting an element of \(K\). Therefore \(\dim(V/K)=\dim V-\dim K\). The span \(L\) of the added vectors has \(K\cap L=\{0\}\), and every vector has a unique expansion as a sum from \(K\) and \(L\). The addition map \(K\oplus L\to V\) is a bijection with inverse the actual two coordinate projections. In general, the addition map \(U\oplus W\to U+W\) is surjective and has kernel exactly \(\{(v,-v):v\in U\cap W\}\). Using (FA7) proves
+
+\begin{equation*}
+\dim(U+W)=\dim U+\dim W-\dim(U\cap W).
+\tag{FA8}
+\end{equation*}
+
+The same coordinate argument iterated proves the finite direct-sum statement: addition from \(\bigoplus_j V_j\) is a bijection precisely when every zero sum from the subspaces has all terms zero and their sum is the target space. Concatenating their actual bases then gives its basis and dimension \(\sum_j\dim V_j\). This supplies the direct-sum dimensions used by the stable primary decomposition.
+
+A square map \(V\to V\) is injective if and only if it is surjective, by (FA7) and equality of its two original dimensions. A bijection is exactly an invertible matrix under Section 10.2. These assertions include dimension zero.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/stable-prerequisite-bridges.md:120-142}
+\unituses{\ref{ma:complex-field-and-finite-bases}, \ref{ma:finite-coordinate-matrix-comparison}}
+\unitalso{matrix-extension/src/stable-prerequisite-bridges.md:612-634; constant-coefficient-equations-and-solvability/prerequisites/src/stable-prerequisite-bridges.md:610-632; constant-coefficient-equations-and-solvability/prerequisites/prerequisites/U011-free-foundations/stable-prerequisite-bridges.md:120-142}\end{unitnotes}
+\begin{standing}The field is R or C, with C constructed from real pairs. Vector spaces are finite-dimensional because they admit a finite spanning list. The zero space and empty matrices are allowed. Inner products are linear in the first variable. Real-field arithmetic, finite induction and the explicitly cited real completeness are the entry; no spectral decomposition or root theorem is assumed for these sections.\end{standing}
+\begin{unit}[Determinants, elimination and algebraic inverses]\label{ma:finite-determinant-and-elimination}
+\par\noindent\textbf{10.4. Determinants and the full ordered elimination maps}\par 
+
+For an original square matrix \(M=(m_{ij})\) of size \(n\), define its determinant by the finite full sum
+
+\begin{equation*}
+\det M=\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)
+                  \prod_{i=1}^n m_{i,\sigma(i)}.
+\tag{FA9}
+\end{equation*}
+
+The sign is \((-1)\) to the number of inversions. Interchanging two indices changes that parity: for adjacent indices it changes one inversion and interchanging arbitrary indices is an odd number of adjacent exchanges. Thus exchanging two rows, or two columns, changes the sign of (FA9) by relabeling permutations. Identical rows or columns give zero by pairing equal products with opposite signs. Multilinearity in each row and column follows by expanding its single factor in every product. Adding a multiple of another row leaves the determinant unchanged because its additional summand has two identical rows. The identity matrix has determinant one, since every nonidentity permutation has a literal zero factor. For \(n=0\), the single empty permutation has the empty product one.
+
+For arbitrary original square matrices \(X,Y\), expand every entry of the product before making any comparison:
+
+\begin{equation*}
+\det(XY)=\sum_{k_1,\ldots,k_n=1}^n
+ \left(\prod_{i=1}^n X_{i,k_i}\right)
+ \sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)
+                  \prod_{i=1}^n Y_{k_i,\sigma(i)}.
+\tag{FA10}
+\end{equation*}
+
+If two \(k_i\)'s agree, exchanging the columns assigned to their two positions pairs the inner permutations without a fixed point, with equal products and opposite signs. The whole inner sum is exactly zero. Every remaining list is \(k_i=\tau(i)\) for a permutation \(\tau\). Reordering its rows gives inner sum \(\operatorname{sgn}(\tau)\det Y\). Indeed the relabeled column permutation is \(\sigma\circ\tau^{-1}\), whose sign is \(\operatorname{sgn}(\sigma)\operatorname{sgn}(\tau)\); this follows from the adjacent-exchange sign calculation above. The surviving full sum in (FA10) is therefore \(\det X\det Y\). No summand is discarded without this exact zero calculation. In particular \(\det S\det S^{-1}=1\) whenever both inverse products are the identity.
+
+Here is the exact elimination construction for an original rectangular \(q\)-by-\(n\) matrix. Scan columns in their original order; for the next pivot choose a nonzero entry in the remaining rows, exchange its row with the next pivot row if necessary, and subtract the full pivot multiple from every lower row. Do not divide the pivot row or replace its pivot by one. Each exchange has an actual permutation matrix with its inverse the same exchange. Each subtraction has matrix \(I-cE_{ij}\), where \(i\ne j\), and inverse \(I+cE_{ij}\), since \(E_{ij}^2=0\). If \(E=E_\ell\cdots E_1\) is the full ordered product, the echelon matrix is \(R=EM\) and \(M=E_1^{-1}\cdots E_\ell^{-1}R\). There are at most \(\min(q,n)\) pivots; scan and row count are finite, so the procedure terminates. Every remaining row is zero, since otherwise its first nonzero entry would have supplied a pivot when its column was scanned.
+
+Write the actual pivot columns as \(c_1<\cdots<c_r\), their nonzero original resulting pivots as \(d_j=R_{j,c_j}\), and let \(J\) be the nonpivot columns. For arbitrary prescribed original free coordinates \(x_k=t_k\), \(k\in J\), solve backwards by
+
+\begin{equation*}
+\begin{gathered}
+x_{c_j}=-d_j^{-1}\sum_{k>c_j}R_{jk}x_k, \\ j=r,r-1,\ldots,1.
+\end{gathered}
+\tag{FA11}
+\end{equation*}
+
+Each later pivot coordinate has already been computed, and earlier coefficients in that row are zero by echelon construction. Every zero row imposes no equation. Hence (FA11) is a linear bijection \(F^J\to\ker M\), inverse to the actual free-coordinate projection, because \(E\) is invertible. The coordinate vectors of \(F^J\) give the full kernel basis, with original pivot denominators retained. Thus \(\dim\ker M=n-r\) and \(\operatorname{rank}M=r\) by (FA7). In particular, the number of pivots is independent of the choices of exchange rows even though the displayed coordinate map can depend on them.
+
+If \(q=n\), there are two cases. For \(r<n\), echelon form has a zero row and determinant zero. Each exchange contributes \(-1\), and each subtraction contributes one, by (FA9); hence \(\det M=0\) as well, and (FA11) gives a nonzero kernel vector. For \(r=n\), all columns are pivot columns, \(R\) is upper triangular and its full permutation sum gives \(\det R=\prod_j d_j\): every other permutation has a lower-triangular zero factor, proved successively from the last row upwards. If \(s\) row exchanges occurred, this gives
+
+\begin{equation*}
+\begin{gathered}
+\det E=(-1)^s, \\ \det M=(-1)^s\prod_{j=1}^n d_j\ne0.
+\end{gathered}
+\tag{FA12}
+\end{equation*}
+
+For an arbitrary right side \(y\), the exact inverse is found from \(z=Ey\) and
+
+\begin{equation*}
+\begin{gathered}
+x_j=d_j^{-1}\left(z_j-\sum_{k>j}R_{jk}x_k\right), \\  j=n,n-1,\ldots,1, \\ M^{-1}=R^{-1}E.
+\end{gathered}
+\tag{FA13}
+\end{equation*}
+
+Backward substitution gives a solution and makes it unique. Applying the two compositions to arbitrary vectors proves both inverse identities. Thus a square original matrix is invertible exactly when its original determinant is nonzero, over either field. No eigenvalue-existence theorem enters this proof.
+
+For later continuity uses, define the cofactor \(C_{ij}=(-1)^{i+j}\det M^{(i|j)}\) with the indicated row and column deleted, and \(\operatorname{adj}(M)_{ji}=C_{ij}\). In (FA9), group the permutations by the column used by row \(i\). Moving that row/column to their first positions produces the sign \((-1)^{i+j}\), giving \(\sum_j m_{ij}C_{ij}=\det M\). Replacing this row by a distinct row gives the off-diagonal sum zero by the repeated-row determinant. The column version gives the other product. Consequently
+
+\begin{equation*}
+\begin{gathered}
+M\operatorname{adj}(M)=\operatorname{adj}(M)M=(\det M)I_n, \\ M^{-1}=(\det M)^{-1}\operatorname{adj}(M)
+\quad(\det M\ne0).
+\end{gathered}
+\tag{FA14}
+\end{equation*}
+\end{unit}
+\begin{proof}
+For an original square matrix \(M=(m_{ij})\) of size \(n\), define its determinant by the finite full sum
+
+\begin{equation*}
+\det M=\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)
+                  \prod_{i=1}^n m_{i,\sigma(i)}.
+\tag{FA9}
+\end{equation*}
+
+The sign is \((-1)\) to the number of inversions. Interchanging two indices changes that parity: for adjacent indices it changes one inversion and interchanging arbitrary indices is an odd number of adjacent exchanges. Thus exchanging two rows, or two columns, changes the sign of (FA9) by relabeling permutations. Identical rows or columns give zero by pairing equal products with opposite signs. Multilinearity in each row and column follows by expanding its single factor in every product. Adding a multiple of another row leaves the determinant unchanged because its additional summand has two identical rows. The identity matrix has determinant one, since every nonidentity permutation has a literal zero factor. For \(n=0\), the single empty permutation has the empty product one.
+
+For arbitrary original square matrices \(X,Y\), expand every entry of the product before making any comparison:
+
+\begin{equation*}
+\det(XY)=\sum_{k_1,\ldots,k_n=1}^n
+ \left(\prod_{i=1}^n X_{i,k_i}\right)
+ \sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)
+                  \prod_{i=1}^n Y_{k_i,\sigma(i)}.
+\tag{FA10}
+\end{equation*}
+
+If two \(k_i\)'s agree, exchanging the columns assigned to their two positions pairs the inner permutations without a fixed point, with equal products and opposite signs. The whole inner sum is exactly zero. Every remaining list is \(k_i=\tau(i)\) for a permutation \(\tau\). Reordering its rows gives inner sum \(\operatorname{sgn}(\tau)\det Y\). Indeed the relabeled column permutation is \(\sigma\circ\tau^{-1}\), whose sign is \(\operatorname{sgn}(\sigma)\operatorname{sgn}(\tau)\); this follows from the adjacent-exchange sign calculation above. The surviving full sum in (FA10) is therefore \(\det X\det Y\). No summand is discarded without this exact zero calculation. In particular \(\det S\det S^{-1}=1\) whenever both inverse products are the identity.
+
+Here is the exact elimination construction for an original rectangular \(q\)-by-\(n\) matrix. Scan columns in their original order; for the next pivot choose a nonzero entry in the remaining rows, exchange its row with the next pivot row if necessary, and subtract the full pivot multiple from every lower row. Do not divide the pivot row or replace its pivot by one. Each exchange has an actual permutation matrix with its inverse the same exchange. Each subtraction has matrix \(I-cE_{ij}\), where \(i\ne j\), and inverse \(I+cE_{ij}\), since \(E_{ij}^2=0\). If \(E=E_\ell\cdots E_1\) is the full ordered product, the echelon matrix is \(R=EM\) and \(M=E_1^{-1}\cdots E_\ell^{-1}R\). There are at most \(\min(q,n)\) pivots; scan and row count are finite, so the procedure terminates. Every remaining row is zero, since otherwise its first nonzero entry would have supplied a pivot when its column was scanned.
+
+Write the actual pivot columns as \(c_1<\cdots<c_r\), their nonzero original resulting pivots as \(d_j=R_{j,c_j}\), and let \(J\) be the nonpivot columns. For arbitrary prescribed original free coordinates \(x_k=t_k\), \(k\in J\), solve backwards by
+
+\begin{equation*}
+\begin{gathered}
+x_{c_j}=-d_j^{-1}\sum_{k>c_j}R_{jk}x_k, \\ j=r,r-1,\ldots,1.
+\end{gathered}
+\tag{FA11}
+\end{equation*}
+
+Each later pivot coordinate has already been computed, and earlier coefficients in that row are zero by echelon construction. Every zero row imposes no equation. Hence (FA11) is a linear bijection \(F^J\to\ker M\), inverse to the actual free-coordinate projection, because \(E\) is invertible. The coordinate vectors of \(F^J\) give the full kernel basis, with original pivot denominators retained. Thus \(\dim\ker M=n-r\) and \(\operatorname{rank}M=r\) by (FA7). In particular, the number of pivots is independent of the choices of exchange rows even though the displayed coordinate map can depend on them.
+
+If \(q=n\), there are two cases. For \(r<n\), echelon form has a zero row and determinant zero. Each exchange contributes \(-1\), and each subtraction contributes one, by (FA9); hence \(\det M=0\) as well, and (FA11) gives a nonzero kernel vector. For \(r=n\), all columns are pivot columns, \(R\) is upper triangular and its full permutation sum gives \(\det R=\prod_j d_j\): every other permutation has a lower-triangular zero factor, proved successively from the last row upwards. If \(s\) row exchanges occurred, this gives
+
+\begin{equation*}
+\begin{gathered}
+\det E=(-1)^s, \\ \det M=(-1)^s\prod_{j=1}^n d_j\ne0.
+\end{gathered}
+\tag{FA12}
+\end{equation*}
+
+For an arbitrary right side \(y\), the exact inverse is found from \(z=Ey\) and
+
+\begin{equation*}
+\begin{gathered}
+x_j=d_j^{-1}\left(z_j-\sum_{k>j}R_{jk}x_k\right), \\  j=n,n-1,\ldots,1, \\ M^{-1}=R^{-1}E.
+\end{gathered}
+\tag{FA13}
+\end{equation*}
+
+Backward substitution gives a solution and makes it unique. Applying the two compositions to arbitrary vectors proves both inverse identities. Thus a square original matrix is invertible exactly when its original determinant is nonzero, over either field. No eigenvalue-existence theorem enters this proof.
+
+For later continuity uses, define the cofactor \(C_{ij}=(-1)^{i+j}\det M^{(i|j)}\) with the indicated row and column deleted, and \(\operatorname{adj}(M)_{ji}=C_{ij}\). In (FA9), group the permutations by the column used by row \(i\). Moving that row/column to their first positions produces the sign \((-1)^{i+j}\), giving \(\sum_j m_{ij}C_{ij}=\det M\). Replacing this row by a distinct row gives the off-diagonal sum zero by the repeated-row determinant. The column version gives the other product. Consequently
+
+\begin{equation*}
+\begin{gathered}
+M\operatorname{adj}(M)=\operatorname{adj}(M)M=(\det M)I_n, \\ M^{-1}=(\det M)^{-1}\operatorname{adj}(M)
+\quad(\det M\ne0).
+\end{gathered}
+\tag{FA14}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/stable-prerequisite-bridges.md:144-209}
+\unituses{\ref{ma:complex-field-and-finite-bases}, \ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-rank-nullity-and-quotients}}
+\unitalso{matrix-extension/src/stable-prerequisite-bridges.md:636-701; constant-coefficient-equations-and-solvability/prerequisites/src/stable-prerequisite-bridges.md:634-699; constant-coefficient-equations-and-solvability/prerequisites/prerequisites/U011-free-foundations/stable-prerequisite-bridges.md:144-209}\end{unitnotes}
+\begin{standing}The field is R or C, with C constructed from real pairs. Vector spaces are finite-dimensional because they admit a finite spanning list. The zero space and empty matrices are allowed. Inner products are linear in the first variable. Real-field arithmetic, finite induction and the explicitly cited real completeness are the entry; no spectral decomposition or root theorem is assumed for these sections.\end{standing}
+\begin{unit}[Inverse matrices vary continuously]\label{ma:finite-matrix-inverse-continuity}
+This retains the exact original determinant denominator and every cofactor sign. When \(n=1\), the minor is the zero-dimensional determinant one. When \(n=0\), the adjugate is the unique empty matrix and both product identities are identities of empty matrices. All determinants and cofactors are finite polynomial expressions, so the inverse is continuous on the actual nonzero-determinant domain by the scalar quotient rule.
+\end{unit}
+\begin{proof}
+This retains the exact original determinant denominator and every cofactor sign. When \(n=1\), the minor is the zero-dimensional determinant one. When \(n=0\), the adjugate is the unique empty matrix and both product identities are identities of empty matrices. All determinants and cofactors are finite polynomial expressions, so the inverse is continuous on the actual nonzero-determinant domain by the scalar quotient rule.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/stable-prerequisite-bridges.md:211-211}
+\unituses{\ref{ma:finite-determinant-and-elimination}, \ref{ma:scalar-limit-rules-and-sequences}}\end{unitnotes}
+
+\section{Finite dimensional linear algebra}
+\begin{standing}Distributions are complex-linear on D(R\textasciicircum{}n)=C\_c\textasciicircum{}infinity(R\textasciicircum{}n), with no conjugation, and partial\_j T(phi)=-T(partial\_j phi). Delta0(phi)=phi(0), Delta=sum\_j partial\_j\textasciicircum{}2, r=|x|, and sigma\_(n-1) is Euclidean surface area of the unit sphere. Integration and every pullback use ordinary Lebesgue density, hence absolute Jacobians. All local integrability and distribution equalities include the origin unless expressly punctured. Weak entire dependence means entire dependence of every compact-test pairing; no growth condition at infinity is imposed. Here n=2, A=P+iQ is complex symmetric with real symmetric P,Q, P is positive semidefinite, and q\_A(x)=x\textasciicircum{}T A x is nonzero for every nonzero real x. The logarithm is the principal branch on C minus(-infinity,0], with argument in(-pi,pi) and log1=0. The canonical root g(A) is positive on real positive definite matrices, has square det A, and is the continuous boundary extension from Re A>0; a fresh scalar square root is not substituted. L\_A=adj(A):D\textasciicircum{}2.\end{standing}
+\begin{lemma}[A semidefinite zero form forces the matrix kernel]\label{ma:semidefinite-zero-form-forces-kernel-and-quadratic-invertibility}
+If \(Az=0\), then \(0=\operatorname{Re}(z^*Az)=z^*Pz\). Orthogonal diagonalization of \(P\), proved in U020, Lemma 2.1, implies \(Pz=0\); hence \(Qz=0\). For \(z\ne0\), at least one of its real and imaginary parts would be a nonzero real common null vector \(w\) of \(P,Q\). This would give \(q_A(w)=0\), contradicting (1.1). Therefore \(\det A\ne0\), and the stated matrix-root lemma applies.
+\end{lemma}
+\begin{proof}
+If \(Az=0\), then \(0=\operatorname{Re}(z^*Az)=z^*Pz\). Orthogonal diagonalization of \(P\), proved in U020, Lemma 2.1, implies \(Pz=0\); hence \(Qz=0\). For \(z\ne0\), at least one of its real and imaginary parts would be a nonzero real common null vector \(w\) of \(P,Q\). This would give \(q_A(w)=0\), contradicting (1.1). Therefore \(\det A\ne0\), and the stated matrix-root lemma applies.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/radial-sources-and-quadratic-logarithms.md:41-41}
+\unituses{\texttt{OA:NCG-FOLIATIONS/characteristic-classes-and-the-weil-homomorphism\#7}, \ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
+
+\section{Finite frame bounds}
+\begin{standing}X is open in C\textasciicircum{}n, n>=1, and f is holomorphic with no identically zero connected component. u=log|f| has value minus infinity at zeros and represents its locally integrable distribution. All distribution pairings are complex linear. partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark, and Delta=4sum\_j L\_ej. A pure zero branch means f=g h\textasciicircum{}m locally, where g and h are holomorphic, g never vanishes, dh never vanishes and m is a positive integer. Z is the set of such zero points. The Euclidean Gram surface measure on Z has real dimension2n-2 and is extended by zero off Z. Its ambient local finiteness is not assumed before the main theorem. Multiplicity and reduced-equation invariance are supplied by the separately recovered invariance lemma. d lambda and dA denote Lebesgue measures in complex coordinate bases and in the complex plane. Disk and ball symbols mean open sets. Orthonormal complex changes of coordinates are unitary, and preserve real Lebesgue measure. In dimension zero the measure is counting measure and the empty determinant is1. The n² unit vectors form a determining system for Hermitian matrices. The norm of a complex covector is the Euclidean norm of its coefficients. The positive lower-bound constant depends on this finite system.\end{standing}
+\begin{lemma}[determining directions uniformly control every complex covector]\label{ma:determining-directions-uniformly-control-every-complex-covector}
+Apply Proposition 5.1 in the resulting finitely many cylinders. Their intersection contains a neighborhood \(Y\) of \(0\) on which all the directional formulas hold. We first extract local finiteness, before forming matrix-valued surface measures. The vectors \(w_i\) span \(\mathbb C^n\): if a nonzero covector annihilated them, its Hermitian rank-one form would have all the determining evaluations zero. Hence the continuous function \(\sum_i|\nu(w_i)|^2\) has a strictly positive minimum on the compact unit sphere of complex covectors. Denote it by \(c>0\). On \(Z\),
+
+\begin{equation*}
+\sum_i\frac{|dh(w_i)|^2}{|dh|^2}\ge c .
+\tag{6.4}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Apply Proposition 5.1 in the resulting finitely many cylinders. Their intersection contains a neighborhood \(Y\) of \(0\) on which all the directional formulas hold. We first extract local finiteness, before forming matrix-valued surface measures. The vectors \(w_i\) span \(\mathbb C^n\): if a nonzero covector annihilated them, its Hermitian rank-one form would have all the determining evaluations zero. Hence the continuous function \(\sum_i|\nu(w_i)|^2\) has a strictly positive minimum on the compact unit sphere of complex covectors. Denote it by \(c>0\). On \(Z\),
+
+\begin{equation*}
+\sum_i\frac{|dh(w_i)|^2}{|dh|^2}\ge c .
+\tag{6.4}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/zero-hypersurfaces-as-curvature-measures.md:353-358}
+\unituses{\ref{ma:finitely-many-unit-vector-evaluations-determine-a-hermitian-matrix}, \ref{ma:finite-inner-product-explicit-bounds}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+
+\section{Finite interpolation}
+\begin{standing}Tests are arbitrary complex-valued compactly supported smooth functions and distribution pairings are complex linear, without conjugation. Ordinary derivatives act by partial\_j u(phi)=-u(partial\_j phi), so delta\_a\textasciicircum{}(j)(phi)=(-1)\textasciicircum{}j phi\textasciicircum{}(j)(a). Order at most m means one nonnegative derivative degree m works on every compact test support, with constants allowed to depend on that support. s>=1, the s exponents are distinct nonnegative integers and the s nodes are distinct positive real numbers. The matrix has rows indexed by exponents and columns by nodes.\end{standing}
+\begin{lemma}[distinct positive nodes and distinct nonnegative powers give an invertible generalized vandermonde matrix]\label{ma:distinct-positive-nodes-and-distinct-nonnegative-powers-give-an-invertible-generalized-vandermonde-matrix}
+For \(s\) distinct exponents \(e_1,\ldots,e_s\) and \(s\) distinct positive nodes, the matrix \((\lambda_\ell^{e_j})_{j,\ell}\) is invertible. Otherwise a nonzero vector in its left kernel would give a nonzero combination of those powers vanishing at all \(s\) nodes, contrary to the root count. The equivalence between singularity and a nonzero kernel, for a square matrix, follows from finite elimination; the usual elimination also solves the system when no pivot vanishes.
+\end{lemma}
+\begin{proof}
+For \(s\) distinct exponents \(e_1,\ldots,e_s\) and \(s\) distinct positive nodes, the matrix \((\lambda_\ell^{e_j})_{j,\ell}\) is invertible. Otherwise a nonzero vector in its left kernel would give a nonzero combination of those powers vanishing at all \(s\) nodes, contrary to the root count. The equivalence between singularity and a nonzero kernel, for a square matrix, follows from finite elimination; the usual elimination also solves the system when no pivot vanishes.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/reciprocal-scaling-and-pole-cancellation.md:165-165}
+\unituses{\ref{ma:a-real-polynomial-with-s-nonzero-monomials-has-at-most-s-minus-one-distinct-positive-zeros}, \ref{ma:finite-rank-nullity-and-quotients}, \ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
+
+\section{Finite linear algebra}
+\begin{standing}The covectors lie in the complexification of a finite-dimensional real vector space; independence is over C for the original list and over R for its real/imaginary components.\end{standing}
+\begin{lemma}[Complex-independent covectors yield enough independent real components]\label{ma:complex-independence-has-enough-real-component-directions}
+For complex functions split into real and imaginary parts. Their real differentials span a real space of dimension at least \(k\) if the complex differentials are independent; otherwise its complexification would contain \(k\) independent vectors in a smaller-dimensional space. Select \(k\) independent real differentials from those parts and apply the real bound. For independent complex fiber gradients make the selection using real fiber gradients and apply the strict bound. \(\square\)
+\end{lemma}
+\begin{proof}
+For complex functions split into real and imaginary parts. Their real differentials span a real space of dimension at least \(k\) if the complex differentials are independent; otherwise its complexification would contain \(k\) independent vectors in a smaller-dimensional space. Select \(k\) independent real differentials from those parts and apply the real bound. For independent complex fiber gradients make the selection using real fiber gradients and apply the strict bound. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/characteristic-motion-and-closed-set-barriers.md:251-251}
+\unituses{\ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-rank-nullity-and-quotients}}\end{unitnotes}
+
+\section{Finite matrix inversion}
+\begin{standing}E,F are the original real finite-dimensional normed coordinate spaces of equal positive dimension, with their given norms. O is open, f is C\textasciicircum{}r with1<=r<=infinity, a lies in O, and the actual derivative A=Df(a) is invertible. Operator norms are induced by those norms. Products of matrix factors retain their order. The zero-dimensional case is separated. Local inverses and implicit solutions are on sufficiently small open neighborhoods; no global injectivity is claimed.\end{standing}
+\begin{lemma}[An ordered finite-matrix Neumann series gives both inverse products and a uniform bound]\label{ma:ordered-neumann-inverse-near-actual-derivative}
+For \(x\) in the ball set \(B_x=I_E-A^{-1}Df(x)\). Retain both finite product identities
+\((I_E-B_x)\sum_{m=0}^N B_x^m=I_E-B_x^{N+1}
+=\bigl(\sum_{m=0}^N B_x^m\bigr)(I_E-B_x)\).
+The full operator-norm tail is at most \(\theta^{N+1}/(1-\theta)\). Operator completeness therefore gives both actual inverse products and
+
+\begin{equation*}
+Df(x)^{-1}=\left(\sum_{m=0}^{\infty}B_x^m\right)A^{-1},
+ \qquad
+ \|Df(x)^{-1}\|_{F\to E}
+       \leq\frac{\|A^{-1}\|_{F\to E}}{1-\theta}.
+\tag{IV5}
+\end{equation*}
+
+The rightmost original inverse factor has not been absorbed into a changed derivative. The uniformly convergent series also proves continuous dependence on \(x\), since every finite matrix power is continuous.
+\end{lemma}
+\begin{proof}
+For \(x\) in the ball set \(B_x=I_E-A^{-1}Df(x)\). Retain both finite product identities
+\((I_E-B_x)\sum_{m=0}^N B_x^m=I_E-B_x^{N+1}
+=\bigl(\sum_{m=0}^N B_x^m\bigr)(I_E-B_x)\).
+The full operator-norm tail is at most \(\theta^{N+1}/(1-\theta)\). Operator completeness therefore gives both actual inverse products and
+
+\begin{equation*}
+Df(x)^{-1}=\left(\sum_{m=0}^{\infty}B_x^m\right)A^{-1},
+ \qquad
+ \|Df(x)^{-1}\|_{F\to E}
+       \leq\frac{\|A^{-1}\|_{F\to E}}{1-\theta}.
+\tag{IV5}
+\end{equation*}
+
+The rightmost original inverse factor has not been absorbed into a changed derivative. The uniformly convergent series also proves continuous dependence on \(x\), since every finite matrix power is continuous.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/implicit-maps-U070.md:66-79}
+\unituses{\ref{ma:euclidean-norm-and-completeness}, \ref{ma:finite-dimensional-norm-comparison}, \ref{ma:uniform-differentiation-exponential-series}}\end{unitnotes}
+\begin{standing}E,F are the original real finite-dimensional normed coordinate spaces of equal positive dimension, with their given norms. O is open, f is C\textasciicircum{}r with1<=r<=infinity, a lies in O, and the actual derivative A=Df(a) is invertible. Operator norms are induced by those norms. Products of matrix factors retain their order. The zero-dimensional case is separated. Local inverses and implicit solutions are on sufficiently small open neighborhoods; no global injectivity is claimed.\end{standing}
+\begin{lemma}[Higher derivatives of matrix inversion are sums over ordered nonempty partitions]\label{ma:all-ordered-derivatives-of-matrix-inversion}
+Matrix inversion is smooth on the original invertible matrices: the full cofactor inverse proved in Polynomial and contour tools Section10 is a matrix of polynomial entries divided by its actual nonzero determinant. The proved finite product, reciprocal and chain rules therefore apply at every available order. Differentiating both original inverse products gives \(D(M^{-1})[v]=-M^{-1}DM[v]M^{-1}\). For every integer \(N\geq1\), iteration retains every ordered factor:
+
+\begin{equation*}
+D^N(M^{-1})[v_1,\ldots,v_N]
+ =\sum_{k=1}^N(-1)^k
+   \sum_{\substack{(I_1,\ldots,I_k)\ {\rm ordered}\\
+                   I_j\ne\varnothing,\ 
+                   I_1\sqcup\cdots\sqcup I_k=\{1,\ldots,N\}}}
+ M^{-1}D_{I_1}M\,M^{-1}\cdots
+             D_{I_k}M\,M^{-1}.
+\tag{IV7}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Matrix inversion is smooth on the original invertible matrices: the full cofactor inverse proved in Polynomial and contour tools Section10 is a matrix of polynomial entries divided by its actual nonzero determinant. The proved finite product, reciprocal and chain rules therefore apply at every available order. Differentiating both original inverse products gives \(D(M^{-1})[v]=-M^{-1}DM[v]M^{-1}\). For every integer \(N\geq1\), iteration retains every ordered factor:
+
+\begin{equation*}
+D^N(M^{-1})[v_1,\ldots,v_N]
+ =\sum_{k=1}^N(-1)^k
+   \sum_{\substack{(I_1,\ldots,I_k)\ {\rm ordered}\\
+                   I_j\ne\varnothing,\ 
+                   I_1\sqcup\cdots\sqcup I_k=\{1,\ldots,N\}}}
+ M^{-1}D_{I_1}M\,M^{-1}\cdots
+             D_{I_k}M\,M^{-1}.
+\tag{IV7}
+\end{equation*}
+
+Each differentiation either adds its label to one existing derivative block or inserts a singleton block at one of the inverse factors. The sign changes precisely in the latter case. Every ordered partition of the new label set has one such predecessor, proving IV7 by induction with no commutation of matrix factors. Repeated equal directions keep all labeled multiplicities.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/implicit-maps-U070.md:99-109}
+\unituses{\ref{ma:finite-determinant-and-elimination}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}}\end{unitnotes}
+
+\section{Hermitian coordinate algebra}
+\begin{standing}X is open in C\textasciicircum{}n, n>=1, and f is holomorphic with no identically zero connected component. u=log|f| has value minus infinity at zeros and represents its locally integrable distribution. All distribution pairings are complex linear. partial\_zj=(partial\_xj-i partial\_yj)/2, partial\_zbarj=(partial\_xj+i partial\_yj)/2, L\_w=sum\_jk w\_j conjugate(w\_k)partial\_zj partial\_zbark, and Delta=4sum\_j L\_ej. A pure zero branch means f=g h\textasciicircum{}m locally, where g and h are holomorphic, g never vanishes, dh never vanishes and m is a positive integer. Z is the set of such zero points. The Euclidean Gram surface measure on Z has real dimension2n-2 and is extended by zero off Z. Its ambient local finiteness is not assumed before the main theorem. Multiplicity and reduced-equation invariance are supplied by the separately recovered invariance lemma. d lambda and dA denote Lebesgue measures in complex coordinate bases and in the complex plane. Disk and ball symbols mean open sets. Orthonormal complex changes of coordinates are unitary, and preserve real Lebesgue measure. In dimension zero the measure is counting measure and the empty determinant is1. n>=2, H is a Hermitian complex n-by-n matrix, and its quadratic evaluation is sum\_jk w\_j conjugate(w\_k)H\_jk. This is a finite-dimensional algebra result, used on real and imaginary distribution coefficients later.\end{standing}
+\begin{lemma}[finitely many unit vector evaluations determine a hermitian matrix]\label{ma:finitely-many-unit-vector-evaluations-determine-a-hermitian-matrix}
+There are \(n^2\) such unit vectors whose Hermitian rank-one forms determine every Hermitian matrix. Start with the list
+
+\begin{equation*}
+e_j\ (1\le j\le n),\qquad
+(e_j+e_\ell)/\sqrt2,\quad
+(e_j+i e_\ell)/\sqrt2\quad(j<\ell).
+\tag{6.3}
+\end{equation*}
+
+For a Hermitian matrix \(H\), the corresponding quadratic evaluations, with convention \(\sum w_j\overline{w_k}H_{jk}\), give respectively \(H_{jj}\), \((H_{jj}+H_{\ell\ell})/2+\operatorname{Re}H_{j\ell}\), and \((H_{jj}+H_{\ell\ell})/2+\operatorname{Im}H_{j\ell}\). Thus they are linearly independent as real functionals on the \(n^2\)-dimensional space of Hermitian matrices. Their determinant in these explicit real coordinates is nonzero, and stays nonzero under small perturbations.
+\end{lemma}
+\begin{proof}
+For a Hermitian matrix \(H\), the corresponding quadratic evaluations, with convention \(\sum w_j\overline{w_k}H_{jk}\), give respectively \(H_{jj}\), \((H_{jj}+H_{\ell\ell})/2+\operatorname{Re}H_{j\ell}\), and \((H_{jj}+H_{\ell\ell})/2+\operatorname{Im}H_{j\ell}\). Thus they are linearly independent as real functionals on the \(n^2\)-dimensional space of Hermitian matrices. Their determinant in these explicit real coordinates is nonzero, and stays nonzero under small perturbations.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/zero-hypersurfaces-as-curvature-measures.md:338-347}
+\unituses{\ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-rank-nullity-and-quotients}, \ref{ma:finite-determinant-and-elimination}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
+\section{Holomorphic matrix calculus}
+\begin{standing}The dimension n is a positive integer. Schwartz tests have every weighted derivative bounded; tempered distributions act complex-linearly without conjugation. Fphi(xi)=integral exp(-i x dot xi)phi(x)dx and Fu(phi)=u(Fphi), so F(partial\_j u)=i xi\_j Fu, F(x\_j u)=i partial\_(xi\_j)Fu, Fdelta0=1, and F inverse=(2pi)\textasciicircum{}(-n)F followed by reflection. Ordinary density substitutions use absolute Jacobians. Powers of positive real r use exp(z log r). Every regular distribution is the full locally integrable extension through zero, and no equality is asserted only off zero. B is complex symmetric with Re B positive definite. Independent parameters are a and the symmetric matrix entries, with0<Re a<n. Q\_B(x)=x\textasciicircum{}T B x, K\_B(xi)=xi\textasciicircum{}T B\textasciicircum{}-1 xi. On the right half-plane ell(z)=log|z|+i Arg z with Arg in(-pi/2,pi/2). All scalar quadratic powers use this ell. The canonical holomorphic matrix root g(B)\textasciicircum{}2=det B is positive on real positive matrices, satisfies g(tB)=t\textasciicircum{}(n/2)g(B) for t>0 and g(B\textasciicircum{}-1)=1/g(B). C\_(n,a)=2\textasciicircum{}(n-a)pi\textasciicircum{}(n/2)Gamma((n-a)/2)/Gamma(a/2), with Gamma normalized by its proved Euler integral and nonvanishing reciprocal product.\end{standing}
+\begin{lemma}[Matrix-entry derivatives have uniform ratio bounds]\label{ma:inverse-entry-derivatives-have-uniform-quadratic-ratio-bounds}
+Work on a compact parameter neighborhood strictly inside the domain. Compactness of its product with the unit sphere makes \(c,d\) uniform. Inversion is holomorphic by the finite adjugate formula; all its derivatives are bounded on that compact set. For example,
+\[
+ D_E(B^{-1})=-B^{-1}EB^{-1}
+\]
+follows by differentiating \(BB^{-1}=I\). Repeated differentiation is a finite sum of products of these bounded matrices. Thus every matrix derivative of \(K\) is a quadratic form bounded by a constant times \(|\xi|^2\). A derivative of \(Q\) in an independent entry is \(x_j^2\) or \(2x_jx_k\); all its higher matrix derivatives vanish. The lower bounds for \(|Q|,|K|\) show that every ratio introduced by the chain rule has a uniform bound. The holomorphic nonzero \(g\) has bounded derivatives on smaller compact neighborhoods, by the supplied polydisk proof. The Gamma foundation gives the same assertion for every derivative of \(C_{n,a}\) within the strip.
+\end{lemma}
+\begin{proof}
+Work on a compact parameter neighborhood strictly inside the domain. Compactness of its product with the unit sphere makes \(c,d\) uniform. Inversion is holomorphic by the finite adjugate formula; all its derivatives are bounded on that compact set. For example,
+\[
+ D_E(B^{-1})=-B^{-1}EB^{-1}
+\]
+follows by differentiating \(BB^{-1}=I\). Repeated differentiation is a finite sum of products of these bounded matrices. Thus every matrix derivative of \(K\) is a quadratic form bounded by a constant times \(|\xi|^2\). A derivative of \(Q\) in an independent entry is \(x_j^2\) or \(2x_jx_k\); all its higher matrix derivatives vanish. The lower bounds for \(|Q|,|K|\) show that every ratio introduced by the chain rule has a uniform bound. The holomorphic nonzero \(g\) has bounded derivatives on smaller compact neighborhoods, by the supplied polydisk proof. The Gamma foundation gives the same assertion for every derivative of \(C_{n,a}\) within the strip.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/complex-quadratic-powers-and-the-cauchy-kernel.md:117-121}
+\unituses{\ref{ma:finite-determinant-and-elimination}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:inverse-accretivity-and-uniform-quadratic-bounds}, \ref{ma:polydisk-cauchy-power-series}}\end{unitnotes}
+
+\section{Inner product algebra}
+\begin{standing}The field is R or C, with C constructed from real pairs. Vector spaces are finite-dimensional because they admit a finite spanning list. The zero space and empty matrices are allowed. Inner products are linear in the first variable. Real-field arithmetic, finite induction and the explicitly cited real completeness are the entry; no spectral decomposition or root theorem is assumed for these sections.\end{standing}
+\begin{unit}[Finite Gram residuals, orthonormal comparison and projection]\label{ma:finite-gram-residuals-and-projection}
+\par\noindent\textbf{10.5. The original inner product and the full Gram residuals}\par 
+
+An inner product \(h\) is linear in its first variable, conjugate-linear in its second, has \(h(v,w)=\overline{h(w,v)}\), and satisfies \(h(v,v)>0\) for \(v\ne0\). These are its definition, not a consequence assumed for a different matrix. Let \(\|v\|_h=\sqrt{h(v,v)}\). The positive real square root exists from real completeness: the nonempty bounded set \(\{t\ge0:t^2\le a\}\) has a supremum for \(a>0\), and continuity of the square shows its square can be neither below nor above \(a\), by a sufficiently small positive increment or decrement. Its strict monotonicity on nonnegative reals proves uniqueness. Zero has square root zero.
+
+For any chosen original basis \(b\), keep the full matrix
+
+\begin{equation*}
+\begin{gathered}
+H_{jk}=h(b_k,b_j), \\ 
+h(J_bx,J_by)=y^\dagger Hx
+ =\sum_{j,k}\overline{y_j}H_{jk}x_k, \\ H^\dagger=H.
+\end{gathered}
+\tag{FA15}
+\end{equation*}
+
+Here \(\dagger\) is conjugate transpose, with entry \((M^\dagger)_{jk}=\overline{M_{kj}}\). Formula (FA15) follows by finite expansion and fixes the linear-first convention exactly. If \(Hx=0\), then \(x^\dagger Hx=0\), so positivity and the coordinate bijection give \(x=0\). Therefore \(H\) is invertible by Sections 10.3--4. Conversely, any Hermitian matrix with \(x^\dagger Hx>0\) for \(x\ne0\) gives an inner product by (FA15), since the linearity, Hermitian identity and positivity follow entrywise. An inner product exists on any finite vector space by taking the explicitly constructed coordinate formula \(h_0(J_bx,J_by)=\sum_j x_j\overline{y_j}\). This existence construction does not replace an already given \(h\).
+
+For a basis \(b_1,\ldots,b_n\), define its actual residuals inductively, keeping every length and projection factor:
+
+\begin{equation*}
+\begin{gathered}
+r_1=b_1, \\  d_k=h(r_k,r_k), \\ r_j=b_j-\sum_{k<j}\frac{h(b_j,r_k)}{d_k}r_k.
+\end{gathered}
+\tag{FA16}
+\end{equation*}
+
+Assume the earlier residuals are nonzero and mutually orthogonal. Then the displayed formula has defined nonzero denominators. Direct pairing with \(r_l\), \(l<j\), gives \(h(r_j,r_l)=h(b_j,r_l)-h(b_j,r_l)d_l/d_l=0\), with all other summands zero by the earlier orthogonality. If \(r_j=0\), the formula puts \(b_j\) in the earlier residual span. Each earlier residual lies in the corresponding original initial span, so this contradicts the independence of \(b\). Hence \(r_j\ne0\), \(d_j>0\), and induction proves all assertions. The converse expressions in (FA16) show equality of the original and residual initial spans at every stage; in particular the residuals are a basis.
+
+Let \(S\) be the matrix with these actual residual coordinates, \(r_j=J_bS e_j\). It is upper triangular with diagonal one by (FA16), and \(D=\operatorname{diag}(d_1,\ldots,d_n)\). The exact Gram and determinant comparisons are
+
+\begin{equation*}
+\begin{gathered}
+S^\dagger HS=D, \\  H=(S^{-1})^\dagger DS^{-1}, \\ \det H=\prod_{j=1}^n d_j>0\quad(n>0).
+\end{gathered}
+\tag{FA17}
+\end{equation*}
+
+The first equality is the full pairing of the actual residuals; the second multiplies by the actual inverses in the stated order. The determinant identity uses multiplicativity, \(\det S=1\), and \(\det S^\dagger=\overline{\det S}\). The last conjugate identity follows by conjugating (FA9) and transposing permutations; the inverse permutation has the same sign. In dimension zero the product and \(\det H\) are both one, and the zero space is its own orthogonal basis.
+
+The requested orthonormal Gram--Schmidt comparison consists of the explicitly defined vectors \(e'_j=d_j^{-1/2}r_j\), not a change to any earlier residual. Set \(U=S D^{-1/2}\). The two coordinate maps and every metric factor are
+
+\begin{equation*}
+\begin{gathered}
+J_{e'}=J_b U, \\  x=Uz, \\ 
+z=D^{1/2}S^{-1}x, \\ 
+U^\dagger HU=D^{-1/2}S^\dagger HS D^{-1/2}=I_n, \\ \det U=\prod_j d_j^{-1/2}.
+\end{gathered}
+\tag{FA18}
+\end{equation*}
+
+Thus \(e'\) is an orthonormal basis for the original \(h\), while the original \(H\), \(S\), \(r_j\) and \(d_j\) remain explicit in (FA15)--(FA18). Over the real field all \(d_j^{-1/2}\) are positive, so the comparison orientation has the sign of \(\det S=1\). No arbitrary sign is inserted. The complex determinant is the displayed positive real factor in these original coordinates.
+
+For an independent list which is not yet a basis, the same induction gives its nonzero orthogonal residuals; extending the original list to a basis by Section 10.1 extends that orthogonal construction. For a subspace with these residuals \(r_1,\ldots,r_a\), the exact original projection and its complement are
+
+\begin{equation*}
+\begin{gathered}
+Pv=\sum_{k=1}^a\frac{h(v,r_k)}{d_k}r_k, \\  h(v-Pv,r_k)=0, \\ V=W\oplus W^\perp.
+\end{gathered}
+\tag{FA19}
+\end{equation*}
+
+Indeed the residuals span \(W\); the difference is orthogonal to their span by conjugate-linearity, and an element in \(W\cap W^\perp\) has zero self-pairing and is zero. Pairing gives \(P^2=P\) and \(h(Pv,w)=h(v,Pw)\), because each side is the same sum \(\sum_k h(v,r_k)h(r_k,w)/d_k\). These statements also hold for the empty subspace, whose projection is zero.
+\end{unit}
+\begin{proof}
+An inner product \(h\) is linear in its first variable, conjugate-linear in its second, has \(h(v,w)=\overline{h(w,v)}\), and satisfies \(h(v,v)>0\) for \(v\ne0\). These are its definition, not a consequence assumed for a different matrix. Let \(\|v\|_h=\sqrt{h(v,v)}\). The positive real square root exists from real completeness: the nonempty bounded set \(\{t\ge0:t^2\le a\}\) has a supremum for \(a>0\), and continuity of the square shows its square can be neither below nor above \(a\), by a sufficiently small positive increment or decrement. Its strict monotonicity on nonnegative reals proves uniqueness. Zero has square root zero.
+
+For any chosen original basis \(b\), keep the full matrix
+
+\begin{equation*}
+\begin{gathered}
+H_{jk}=h(b_k,b_j), \\ 
+h(J_bx,J_by)=y^\dagger Hx
+ =\sum_{j,k}\overline{y_j}H_{jk}x_k, \\ H^\dagger=H.
+\end{gathered}
+\tag{FA15}
+\end{equation*}
+
+Here \(\dagger\) is conjugate transpose, with entry \((M^\dagger)_{jk}=\overline{M_{kj}}\). Formula (FA15) follows by finite expansion and fixes the linear-first convention exactly. If \(Hx=0\), then \(x^\dagger Hx=0\), so positivity and the coordinate bijection give \(x=0\). Therefore \(H\) is invertible by Sections 10.3--4. Conversely, any Hermitian matrix with \(x^\dagger Hx>0\) for \(x\ne0\) gives an inner product by (FA15), since the linearity, Hermitian identity and positivity follow entrywise. An inner product exists on any finite vector space by taking the explicitly constructed coordinate formula \(h_0(J_bx,J_by)=\sum_j x_j\overline{y_j}\). This existence construction does not replace an already given \(h\).
+
+For a basis \(b_1,\ldots,b_n\), define its actual residuals inductively, keeping every length and projection factor:
+
+\begin{equation*}
+\begin{gathered}
+r_1=b_1, \\  d_k=h(r_k,r_k), \\ r_j=b_j-\sum_{k<j}\frac{h(b_j,r_k)}{d_k}r_k.
+\end{gathered}
+\tag{FA16}
+\end{equation*}
+
+Assume the earlier residuals are nonzero and mutually orthogonal. Then the displayed formula has defined nonzero denominators. Direct pairing with \(r_l\), \(l<j\), gives \(h(r_j,r_l)=h(b_j,r_l)-h(b_j,r_l)d_l/d_l=0\), with all other summands zero by the earlier orthogonality. If \(r_j=0\), the formula puts \(b_j\) in the earlier residual span. Each earlier residual lies in the corresponding original initial span, so this contradicts the independence of \(b\). Hence \(r_j\ne0\), \(d_j>0\), and induction proves all assertions. The converse expressions in (FA16) show equality of the original and residual initial spans at every stage; in particular the residuals are a basis.
+
+Let \(S\) be the matrix with these actual residual coordinates, \(r_j=J_bS e_j\). It is upper triangular with diagonal one by (FA16), and \(D=\operatorname{diag}(d_1,\ldots,d_n)\). The exact Gram and determinant comparisons are
+
+\begin{equation*}
+\begin{gathered}
+S^\dagger HS=D, \\  H=(S^{-1})^\dagger DS^{-1}, \\ \det H=\prod_{j=1}^n d_j>0\quad(n>0).
+\end{gathered}
+\tag{FA17}
+\end{equation*}
+
+The first equality is the full pairing of the actual residuals; the second multiplies by the actual inverses in the stated order. The determinant identity uses multiplicativity, \(\det S=1\), and \(\det S^\dagger=\overline{\det S}\). The last conjugate identity follows by conjugating (FA9) and transposing permutations; the inverse permutation has the same sign. In dimension zero the product and \(\det H\) are both one, and the zero space is its own orthogonal basis.
+
+The requested orthonormal Gram--Schmidt comparison consists of the explicitly defined vectors \(e'_j=d_j^{-1/2}r_j\), not a change to any earlier residual. Set \(U=S D^{-1/2}\). The two coordinate maps and every metric factor are
+
+\begin{equation*}
+\begin{gathered}
+J_{e'}=J_b U, \\  x=Uz, \\ 
+z=D^{1/2}S^{-1}x, \\ 
+U^\dagger HU=D^{-1/2}S^\dagger HS D^{-1/2}=I_n, \\ \det U=\prod_j d_j^{-1/2}.
+\end{gathered}
+\tag{FA18}
+\end{equation*}
+
+Thus \(e'\) is an orthonormal basis for the original \(h\), while the original \(H\), \(S\), \(r_j\) and \(d_j\) remain explicit in (FA15)--(FA18). Over the real field all \(d_j^{-1/2}\) are positive, so the comparison orientation has the sign of \(\det S=1\). No arbitrary sign is inserted. The complex determinant is the displayed positive real factor in these original coordinates.
+
+For an independent list which is not yet a basis, the same induction gives its nonzero orthogonal residuals; extending the original list to a basis by Section 10.1 extends that orthogonal construction. For a subspace with these residuals \(r_1,\ldots,r_a\), the exact original projection and its complement are
+
+\begin{equation*}
+\begin{gathered}
+Pv=\sum_{k=1}^a\frac{h(v,r_k)}{d_k}r_k, \\  h(v-Pv,r_k)=0, \\ V=W\oplus W^\perp.
+\end{gathered}
+\tag{FA19}
+\end{equation*}
+
+Indeed the residuals span \(W\); the difference is orthogonal to their span by conjugate-linearity, and an element in \(W\cap W^\perp\) has zero self-pairing and is zero. Pairing gives \(P^2=P\) and \(h(Pv,w)=h(v,Pw)\), because each side is the same sum \(\sum_k h(v,r_k)h(r_k,w)/d_k\). These statements also hold for the empty subspace, whose projection is zero.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/stable-prerequisite-bridges.md:213-274}
+\unituses{\ref{ma:complex-field-and-finite-bases}, \ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-rank-nullity-and-quotients}, \ref{ma:finite-determinant-and-elimination}, \ref{ma:euclidean-norm-and-completeness}}
+\unitalso{matrix-extension/src/stable-prerequisite-bridges.md:705-766; constant-coefficient-equations-and-solvability/prerequisites/src/stable-prerequisite-bridges.md:703-764; constant-coefficient-equations-and-solvability/prerequisites/prerequisites/U011-free-foundations/stable-prerequisite-bridges.md:213-274}\end{unitnotes}
+\begin{standing}The field is R or C, with C constructed from real pairs. Vector spaces are finite-dimensional because they admit a finite spanning list. The zero space and empty matrices are allowed. Inner products are linear in the first variable. Real-field arithmetic, finite induction and the explicitly cited real completeness are the entry; no spectral decomposition or root theorem is assumed for these sections.\end{standing}
+\begin{unit}[Finite inner-product estimates and completeness]\label{ma:finite-inner-product-explicit-bounds}
+\par\noindent\textbf{10.6. Exact finite inner-product bounds and the unchanged original norm}\par 
+
+For \(w\ne0\), the original residual \(v-h(v,w)h(w,w)^{-1}w\) has squared norm
+
+\begin{equation*}
+\left\|v-\frac{h(v,w)}{h(w,w)}w\right\|_h^2
+=\|v\|_h^2-\frac{|h(v,w)|^2}{\|w\|_h^2}\ge0.
+\tag{FA20}
+\end{equation*}
+
+Expand its two cross terms using the specified linear-first convention; each is \(-|h(v,w)|^2/h(w,w)\), and the last term adds one copy. This proves Cauchy--Schwarz with its actual denominator. If \(w=0\), the pairing is zero by linearity and the same inequality without division is immediate. The equality case for nonzero \(w\) holds exactly when this actual residual is zero, hence when \(v\) is a scalar multiple of the actual \(w\). The norm obeys \(\|av\|_h=|a|\|v\|_h\), positivity, and the triangle inequality: expand \(\|v+w\|_h^2\), bound the two real cross terms by \(2\|v\|_h\|w\|_h\), and take the nonnegative square root.
+
+For the full residual basis, orthogonality gives the exact identities
+
+\begin{equation*}
+\begin{gathered}
+v=\sum_{j=1}^n\frac{h(v,r_j)}{d_j}r_j, \\  \|v\|_h^2=\sum_{j=1}^n\frac{|h(v,r_j)|^2}{d_j}, \\ \left\|v-\sum_{j=1}^a\frac{h(v,r_j)}{d_j}r_j\right\|_h^2
+=\|v\|_h^2-\sum_{j=1}^a\frac{|h(v,r_j)|^2}{d_j}.
+\end{gathered}
+\tag{FA21}
+\end{equation*}
+
+The first equality follows by pairing the difference with every residual in the basis, and positivity. The other two follow by expansion with every original \(d_j\) retained. These are finite sums; they assume no infinite-dimensional orthonormal expansion.
+
+For \(n>0\), set \(d_{\min}=\min_jd_j>0\), \(F_S=(\sum_{j,k}|S_{jk}|^2)^{1/2}>0\), and \(M_b=(\sum_j\|b_j\|_h^2)^{1/2}>0\). With \(x=S a\), (FA17), finite scalar Cauchy--Schwarz in every row of \(S\), and the original basis triangle inequality give
+
+\begin{equation*}
+\begin{gathered}
+\frac{\sqrt{d_{\min}}}{F_S}|x|_2
+ \le \|J_bx\|_h
+ \le M_b|x|_2, \\ |x|_2^2=\sum_j|x_j|^2.
+\end{gathered}
+\tag{FA22}
+\end{equation*}
+
+For the lower bound, \(\|J_bx\|_h^2=\sum_jd_j|a_j|^2\ge d_{\min}|a|_2^2\), while \(|S a|_2\le F_S|a|_2\). For the upper bound, \(\|\sum_jx_jb_j\|_h\le\sum_j|x_j|\|b_j\|_h\le M_b|x|_2\). Thus both inequalities are for the original \(h\), basis and coordinates; their exact comparison constants are preserved. In dimension zero every vector and norm is zero, so no division by \(F_S\) is needed. Completeness of the finite original inner-product space follows: (FA22) makes the coordinates of a Cauchy sequence Cauchy in \(F\); their scalar limits give a vector, and the upper inequality proves convergence in the unchanged original norm.
+
+For \(T:V\to W\), with \(n>0\), the same expansion gives the concrete bound
+
+\begin{equation*}
+\|Tv\|_{h_W}\le
+\frac{F_S}{\sqrt{d_{\min}}}
+\left(\sum_{j=1}^n\|Tb_j\|_{h_W}^2\right)^{1/2}
+\|v\|_{h_V}.
+\tag{FA23}
+\end{equation*}
+
+Every original image \(Tb_j\) occurs in this constant. The bound proves that every finite linear map is continuous. Define its operator norm by \(\|T\|=\sup_{v\ne0}\|Tv\|/\|v\|\), with value zero if its domain is zero. This is finite by (FA23). Applying the definition twice to the actual vectors gives \(\|UT\|\le\|U\|\|T\|\); the zero-vector cases require no division. Addition and scalar norm identities follow from the original vector norm inequalities, and \(\|I_V\|=1\) for \(V\ne0\), zero for \(V=0\). In particular all fixed finite coordinate maps and projections in the spectral receiving calculation are bounded on the original spaces, without replacing their norms by coordinate norms.
+\end{unit}
+\begin{proof}
+For \(w\ne0\), the original residual \(v-h(v,w)h(w,w)^{-1}w\) has squared norm
+
+\begin{equation*}
+\left\|v-\frac{h(v,w)}{h(w,w)}w\right\|_h^2
+=\|v\|_h^2-\frac{|h(v,w)|^2}{\|w\|_h^2}\ge0.
+\tag{FA20}
+\end{equation*}
+
+Expand its two cross terms using the specified linear-first convention; each is \(-|h(v,w)|^2/h(w,w)\), and the last term adds one copy. This proves Cauchy--Schwarz with its actual denominator. If \(w=0\), the pairing is zero by linearity and the same inequality without division is immediate. The equality case for nonzero \(w\) holds exactly when this actual residual is zero, hence when \(v\) is a scalar multiple of the actual \(w\). The norm obeys \(\|av\|_h=|a|\|v\|_h\), positivity, and the triangle inequality: expand \(\|v+w\|_h^2\), bound the two real cross terms by \(2\|v\|_h\|w\|_h\), and take the nonnegative square root.
+
+For the full residual basis, orthogonality gives the exact identities
+
+\begin{equation*}
+\begin{gathered}
+v=\sum_{j=1}^n\frac{h(v,r_j)}{d_j}r_j, \\  \|v\|_h^2=\sum_{j=1}^n\frac{|h(v,r_j)|^2}{d_j}, \\ \left\|v-\sum_{j=1}^a\frac{h(v,r_j)}{d_j}r_j\right\|_h^2
+=\|v\|_h^2-\sum_{j=1}^a\frac{|h(v,r_j)|^2}{d_j}.
+\end{gathered}
+\tag{FA21}
+\end{equation*}
+
+The first equality follows by pairing the difference with every residual in the basis, and positivity. The other two follow by expansion with every original \(d_j\) retained. These are finite sums; they assume no infinite-dimensional orthonormal expansion.
+
+For \(n>0\), set \(d_{\min}=\min_jd_j>0\), \(F_S=(\sum_{j,k}|S_{jk}|^2)^{1/2}>0\), and \(M_b=(\sum_j\|b_j\|_h^2)^{1/2}>0\). With \(x=S a\), (FA17), finite scalar Cauchy--Schwarz in every row of \(S\), and the original basis triangle inequality give
+
+\begin{equation*}
+\begin{gathered}
+\frac{\sqrt{d_{\min}}}{F_S}|x|_2
+ \le \|J_bx\|_h
+ \le M_b|x|_2, \\ |x|_2^2=\sum_j|x_j|^2.
+\end{gathered}
+\tag{FA22}
+\end{equation*}
+
+For the lower bound, \(\|J_bx\|_h^2=\sum_jd_j|a_j|^2\ge d_{\min}|a|_2^2\), while \(|S a|_2\le F_S|a|_2\). For the upper bound, \(\|\sum_jx_jb_j\|_h\le\sum_j|x_j|\|b_j\|_h\le M_b|x|_2\). Thus both inequalities are for the original \(h\), basis and coordinates; their exact comparison constants are preserved. In dimension zero every vector and norm is zero, so no division by \(F_S\) is needed. Completeness of the finite original inner-product space follows: (FA22) makes the coordinates of a Cauchy sequence Cauchy in \(F\); their scalar limits give a vector, and the upper inequality proves convergence in the unchanged original norm.
+
+For \(T:V\to W\), with \(n>0\), the same expansion gives the concrete bound
+
+\begin{equation*}
+\|Tv\|_{h_W}\le
+\frac{F_S}{\sqrt{d_{\min}}}
+\left(\sum_{j=1}^n\|Tb_j\|_{h_W}^2\right)^{1/2}
+\|v\|_{h_V}.
+\tag{FA23}
+\end{equation*}
+
+Every original image \(Tb_j\) occurs in this constant. The bound proves that every finite linear map is continuous. Define its operator norm by \(\|T\|=\sup_{v\ne0}\|Tv\|/\|v\|\), with value zero if its domain is zero. This is finite by (FA23). Applying the definition twice to the actual vectors gives \(\|UT\|\le\|U\|\|T\|\); the zero-vector cases require no division. Addition and scalar norm identities follow from the original vector norm inequalities, and \(\|I_V\|=1\) for \(V\ne0\), zero for \(V=0\). In particular all fixed finite coordinate maps and projections in the spectral receiving calculation are bounded on the original spaces, without replacing their norms by coordinate norms.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/prerequisites/U011-free-foundations/stable-prerequisite-bridges.md:276-323}
+\unituses{\ref{ma:complex-field-and-finite-bases}, \ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-gram-residuals-and-projection}, \ref{ma:real-completeness-and-field-uniqueness}, \ref{ma:euclidean-norm-and-completeness}}
+\unitalso{matrix-extension/src/stable-prerequisite-bridges.md:768-815; constant-coefficient-equations-and-solvability/prerequisites/src/stable-prerequisite-bridges.md:766-813; constant-coefficient-equations-and-solvability/prerequisites/prerequisites/U011-free-foundations/stable-prerequisite-bridges.md:276-323}\end{unitnotes}
+
+\section{Local reflected wave parametrices}
+\begin{standing}A real symmetric positive definite matrix, varied in a compact positive-definite set. The positive square-root existence and finite-dimensional implicit theorem are separately tracked foundation inputs.\end{standing}
+\begin{lemma}[Positive metric square roots vary smoothly on a compact positive cone]\label{ma:reflected-component-76}
+At the vertex the original high kernel is homogeneous of degree \(2a\) in \((t,z)\). On the compact annulus \(1/2\leq|(t,z)|\leq2\), only the already treated nonzero cone is singular, and outside the cone the function is zero. Rescaling an annulus of radius \(r\) bounds its derivative of order \(j\leq k\) by \(Cr^{2a-j}\), and the endpoint Hölder seminorm of its \(k\)-th derivative by \(Cr^{2a-k-\theta}\). At the noninteger endpoint \(k+\theta=a\), the latter exponent is \(a>0\). At the integer endpoint take \(k=\ell-1,\theta=1\), and again it is \(a>0\). Each derivative through order \(k\) extends continuously by zero at the vertex. For two points whose separation is at most one fourth of the larger radius, use one enlarged rescaled annulus. Otherwise the derivative magnitude bounds at their two radii and \(r\leq4\) times their separation prove the Hölder inequality across the vertex. The same estimates justify the derivatives there by difference quotients, since \(2a-j>1\) for each derivative needed before the last. This proves (FW9) globally near the vertex, and hence (R28) for every strict \(\mu<a\).
+
+Smooth multiplication and a smooth diffeomorphism on a specified compact set preserve these endpoint norms. The finite chain rule expands the derivatives into finitely many products of bounded smooth derivatives and derivatives of the original function; the Hölder difference of a product is the sum of the differences of its factors with the other factors bounded. For the incident cone use the joint smooth map \((t,x,p,\varepsilon)\mapsto(t,H_0^{1/2}A_y^{-1}(x))\); the positive square root is smooth by the finite positive-matrix calculus in the earlier bridge, or by solving the symmetric equation \(LH+HL=B\) in a diagonal basis with all eigenvalue sums positive. For the reflected cone its radius is positive and the local time-coordinate proof below applies. Thus the estimates include all source and metric parameters.
+
+The derivative budget is exact: a total of \(d\) derivatives in any parameters leaves the corresponding \(C^{k-d,\theta}\) budget when \(d\leq k\). Tangential source derivatives do not cost an extra explicit power of \(\varepsilon\) in (ER3), but they still use this regularity budget. This gives the precise meaning of the original phrase ``permitted by the endpoint class.'' It is not a claim that arbitrarily many source derivatives retain one fixed finite cone norm.
+\end{lemma}
+\begin{proof}
+Smooth multiplication and a smooth diffeomorphism on a specified compact set preserve these endpoint norms. The finite chain rule expands the derivatives into finitely many products of bounded smooth derivatives and derivatives of the original function; the Hölder difference of a product is the sum of the differences of its factors with the other factors bounded. For the incident cone use the joint smooth map \((t,x,p,\varepsilon)\mapsto(t,H_0^{1/2}A_y^{-1}(x))\); the positive square root is smooth by the finite positive-matrix calculus in the earlier bridge, or by solving the symmetric equation \(LH+HL=B\) in a diagonal basis with all eigenvalue sums positive. For the reflected cone its radius is positive and the local time-coordinate proof below applies. Thus the estimates include all source and metric parameters.
+
+The derivative budget is exact: a total of \(d\) derivatives in any parameters leaves the corresponding \(C^{k-d,\theta}\) budget when \(d\leq k\). Tangential source derivatives do not cost an extra explicit power of \(\varepsilon\) in (ER3), but they still use this regularity budget. This gives the precise meaning of the original phrase ``permitted by the endpoint class.'' It is not a claim that arbitrarily many source derivatives retain one fixed finite cone norm.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-operators-and-boundary-problems/src/reflected-wave-parametrices.md:1009-1013}\end{unitnotes}
+
+\section{Matrix calculus}
+\begin{standing}Finite complex matrices, with independent symmetric entries where symmetry is specified. Inverse identities require invertibility. Hermitian positivity uses v*Av for arbitrary complex v. Polynomial differential pairing is bilinear, without conjugation.\end{standing}
+\begin{lemma}[Jacobi determinant differentiation for invertible differentiable matrices]\label{ma:jacobi-determinant-differentiation}
+If \(C(s)\) is differentiable and invertible, the finite multilinear determinant expansion gives
+\begin{equation*}
+\frac d{ds}\det C(s)=\det C(s)\,
+                         \operatorname{tr}(C(s)^{-1}C'(s)).
+\tag{M1}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+To check the coefficient, write \(C(s+h)=C(s)(I+hC(s)^{-1}C'(s)+o(h))\). Multilinearity gives
+\(\det(I+hK+o(h))=1+h\sum_jK_{jj}+o(h)\):
+the identity permutation contributes the stated linear terms, while any nonidentity permutation uses at least two off-diagonal entries. Multiplicativity of the determinant then proves (M1). Determinants are finite polynomials and inverses are the adjugate divided by the determinant, as proved in the algebra foundation; in particular inversion is continuous and holomorphic wherever the determinant is nonzero.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/point-sources-and-complex-gaussian-kernels.md:98-102}
+\unituses{\ref{ma:finite-determinant-and-elimination}, \ref{ma:finite-matrix-inverse-continuity}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}Finite complex matrices, with independent symmetric entries where symmetry is specified. Inverse identities require invertibility. Hermitian positivity uses v*Av for arbitrary complex v. Polynomial differential pairing is bilinear, without conjugation.\end{standing}
+\begin{lemma}[Matrix inversion is holomorphic on the nonzero determinant locus]\label{ma:holomorphic-matrix-inversion}
+the identity permutation contributes the stated linear terms, while any nonidentity permutation uses at least two off-diagonal entries. Multiplicativity of the determinant then proves (M1). Determinants are finite polynomials and inverses are the adjugate divided by the determinant, as proved in the algebra foundation; in particular inversion is continuous and holomorphic wherever the determinant is nonzero.
+\end{lemma}
+\begin{proof}
+the identity permutation contributes the stated linear terms, while any nonidentity permutation uses at least two off-diagonal entries. Multiplicativity of the determinant then proves (M1). Determinants are finite polynomials and inverses are the adjugate divided by the determinant, as proved in the algebra foundation; in particular inversion is continuous and holomorphic wherever the determinant is nonzero.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/point-sources-and-complex-gaussian-kernels.md:106-106}
+\unituses{\ref{ma:finite-determinant-and-elimination}, \ref{ma:finite-matrix-inverse-continuity}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}Finite complex matrices, with independent symmetric entries where symmetry is specified. Inverse identities require invertibility. Hermitian positivity uses v*Av for arbitrary complex v. Polynomial differential pairing is bilinear, without conjugation.\end{standing}
+\begin{lemma}[Strictly accretive symmetric matrices form an open convex invertible domain]\label{ma:symmetric-accretive-matrix-domains}
+Let \(B^T=B\) be complex symmetric. Its entrywise real part \(A=\operatorname{Re}B\) equals its Hermitian part \((B+B^*)/2\). For a complex vector \(v=s+it\), the real symmetric form satisfies \(v^*Av=s^TAs+t^TAt\). Hence positivity on real vectors is equivalent to Hermitian positivity on complex vectors. Set
+\begin{equation*}
+\begin{aligned}
+ \mathcal H&=\{B=B^T:\operatorname{Re}B>0\},\\
+ \overline{\mathcal H}^{\times}
+   &=\{B=B^T:\operatorname{Re}B\ge0,\ \det B\ne0\}.
+ \end{aligned}
+\tag{2.1}
+\end{equation*}
+The cone \(\mathcal H\) is convex and open in the independent complex symmetric entries. Openness follows from the positive minimum of \(v^TAv\) on the unit sphere and the elementary finite-coordinate bound for a small matrix perturbation. Every \(B\in\mathcal H\) is invertible: \(Bv=0\) would give \(v^*Av=\operatorname{Re}(v^*Bv)=0\), impossible for \(v\ne0\).
+\end{lemma}
+\begin{proof}
+Let \(B^T=B\) be complex symmetric. Its entrywise real part \(A=\operatorname{Re}B\) equals its Hermitian part \((B+B^*)/2\). For a complex vector \(v=s+it\), the real symmetric form satisfies \(v^*Av=s^TAs+t^TAt\). Hence positivity on real vectors is equivalent to Hermitian positivity on complex vectors. Set
+\begin{equation*}
+\begin{aligned}
+ \mathcal H&=\{B=B^T:\operatorname{Re}B>0\},\\
+ \overline{\mathcal H}^{\times}
+   &=\{B=B^T:\operatorname{Re}B\ge0,\ \det B\ne0\}.
+ \end{aligned}
+\tag{2.1}
+\end{equation*}
+The cone \(\mathcal H\) is convex and open in the independent complex symmetric entries. Openness follows from the positive minimum of \(v^TAv\) on the unit sphere and the elementary finite-coordinate bound for a small matrix perturbation. Every \(B\in\mathcal H\) is invertible: \(Bv=0\) would give \(v^*Av=\operatorname{Re}(v^*Bv)=0\), impossible for \(v\ne0\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/point-sources-and-complex-gaussian-kernels.md:108-117}
+\unituses{\ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:finite-inner-product-explicit-bounds}}\end{unitnotes}
+\begin{standing}Finite complex matrices, with independent symmetric entries where symmetry is specified. Inverse identities require invertibility. Hermitian positivity uses v*Av for arbitrary complex v. Polynomial differential pairing is bilinear, without conjugation.\end{standing}
+\begin{lemma}[Inversion preserves symmetric accretivity by a congruence identity]\label{ma:inverse-preserves-accretivity}
+Transposing both inverse identities gives \((B^{-1})^T=(B^T)^{-1}=B^{-1}\), so the inverse is symmetric. Matrix multiplication gives
+\begin{equation*}
+\operatorname{Re}(B^{-1})
+        =B^{-*}(\operatorname{Re}B)B^{-1},
+ \qquad B^{-*}=(B^{-1})^*.
+\tag{2.5}
+\end{equation*}
+Indeed the right side is half the sum \(B^{-*}+B^{-1}\). Thus inversion preserves the two domains. On \(\mathcal H\), \(g(B)g(B^{-1})\) is continuous with square one and equals one at \(I\), proving the first identity of (2.2). For fixed \(c>0\), the same reasoning applies to \(g(cB)/(c^{n/2}g(B))\). Approximation by \(B+\varepsilon I\), continuity of inversion and the local extension prove both identities on the boundary as well.
+\end{lemma}
+\begin{proof}
+Transposing both inverse identities gives \((B^{-1})^T=(B^T)^{-1}=B^{-1}\), so the inverse is symmetric. Matrix multiplication gives
+\begin{equation*}
+\operatorname{Re}(B^{-1})
+        =B^{-*}(\operatorname{Re}B)B^{-1},
+ \qquad B^{-*}=(B^{-1})^*.
+\tag{2.5}
+\end{equation*}
+Indeed the right side is half the sum \(B^{-*}+B^{-1}\). Thus inversion preserves the two domains. On \(\mathcal H\), \(g(B)g(B^{-1})\) is continuous with square one and equals one at \(I\), proving the first identity of (2.2). For fixed \(c>0\), the same reasoning applies to \(g(cB)/(c^{n/2}g(B))\). Approximation by \(B+\varepsilon I\), continuity of inversion and the local extension prove both identities on the boundary as well.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/point-sources-and-complex-gaussian-kernels.md:151-158}
+\unituses{\ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
+\begin{standing}n>=1 is an integer. Distribution and Fourier-transpose pairings are complex bilinear. Delta is the point mass at the origin and Delta\_x=sum partial\_j\textasciicircum{}2 is the positive-sign differential expression, with Fourier symbol -|xi|\textasciicircum{}2. Fourier transform uses exp(-i x dot xi), inverse uses (2 pi)\textasciicircum{}-n exp(i x dot xi). B and A are complex symmetric invertible matrices whose entrywise real parts are positive semidefinite; strict positivity is specified when required. g is the matrix-domain square root of the determinant, positive on real positive definite matrices, extended from that domain to its invertible semidefinite boundary. It is not the scalar principal square root of det. t>0. N(h)=||h||\_1+||h||\_infinity. Fixed-B estimates do not assert a uniform constant in B. All compact tests are supported in Euclidean space; compact C\textasciicircum{}k tests are extended by zero.\end{standing}
+\begin{lemma}[Positive real quadratic forms have a positive eigenvalue lower bound]\label{ma:positive-quadratic-form-eigenvalue-bound}
+A real symmetric matrix \(H\) has a real orthonormal eigenbasis. Indeed, the continuous quadratic form \(v^THv\) has a maximum at some unit vector \(v\), by compactness of the real unit sphere. For \(w\perp v\), differentiate at \(s=0\) the value of this form at \((v+sw)/|v+sw|\). Its derivative is \(2w^THv\), which must vanish at a maximum. Thus \(Hv\) is orthogonal to every \(w\perp v\), hence \(Hv=\lambda v\). Symmetry makes \(v^\perp\) invariant: \(v^THw=(Hv)^Tw=0\). Choose an orthonormal basis there by the finite Gram construction and repeat on this smaller symmetric matrix. Induction, starting at dimension one, proves the assertion. Positivity of \(H\) is equivalent to positivity of all its eigenvalues by the resulting diagonal quadratic form. In particular a positive definite \(H\) has a positive lower bound \(v^THv\ge c|v|^2\).
+\end{lemma}
+\begin{proof}
+\textbf{Real symmetric diagonalization.} A real symmetric matrix \(H\) has a real orthonormal eigenbasis. Indeed, the continuous quadratic form \(v^THv\) has a maximum at some unit vector \(v\), by compactness of the real unit sphere. For \(w\perp v\), differentiate at \(s=0\) the value of this form at \((v+sw)/|v+sw|\). Its derivative is \(2w^THv\), which must vanish at a maximum. Thus \(Hv\) is orthogonal to every \(w\perp v\), hence \(Hv=\lambda v\). Symmetry makes \(v^\perp\) invariant: \(v^THw=(Hv)^Tw=0\). Choose an orthonormal basis there by the finite Gram construction and repeat on this smaller symmetric matrix. Induction, starting at dimension one, proves the assertion. Positivity of \(H\) is equivalent to positivity of all its eigenvalues by the resulting diagonal quadratic form. In particular a positive definite \(H\) has a positive lower bound \(v^THv\ge c|v|^2\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/point-sources-and-complex-gaussian-kernels.md:96-96}
+\unituses{\texttt{OA:NCG-FOLIATIONS/characteristic-classes-and-the-weil-homomorphism\#7}, \ref{ma:finite-inner-product-explicit-bounds}}\end{unitnotes}
+
+\section{Polynomial foundations}
+\begin{standing}All distributions and pairings are complex linear. Unless another dimension is specified, the domain is the whole real line. E=x partial\_x, a is any complex number, q is a positive integer, Z(a,q)=ker(E-a)\textasciicircum{}q in D-prime(R), and Z(a,0)=\{0\}. Dilation on R\textasciicircum{}n is (D\_tu)(phi)=t\textasciicircum{}(-n)u(phi(./t)) for t>0; t\textasciicircum{}a=exp(a log t) with the real logarithm. Reflection is Ru(phi)=u(phi(-.)); distributional derivatives carry the usual minus sign. U\_b=x-plus\textasciicircum{}b is a meromorphic family with no value assigned at its negative-integer poles; F\_k denotes its constant Laurent coefficient, S\_k the symmetric finite part, and B\_plus/minus the entire boundary-value families. Order at most k uses the same nonnegative integer k on every compact support, with its constant allowed to depend on that support. Exact order is the least such integer. Nonzero is required in every exact-order classification. The polynomial is nonconstant and complex, with all roots counted with multiplicity and a nonzero leading coefficient. Exact OA/shared-home treatment of the factorization refinement remains open.\end{standing}
+\begin{lemma}[every complex polynomial factors into linear factors]\label{ma:every-complex-polynomial-factors-into-linear-factors}
+Every nonconstant complex polynomial factors into linear factors, and coprime polynomial factors have a Bézout identity. Here are the needed proofs.
+\end{lemma}
+\begin{proof}
+If a nonconstant polynomial \(p\) had no zero, \(1/p\) would be holomorphic everywhere by the scalar quotient rule. Writing \(p(z)=c_mz^m+\sum_{j<m}c_jz^j\) shows
+\(|p(z)|\ge |c_m||z|^m/2\)
+for sufficiently large \(|z|\): divide the finite lower-term sum by \(|z|^m\) and let \(|z|\) increase. On the remaining compact disk, continuity and the absence of zeros give a positive minimum. Thus \(1/p\) is bounded by one fixed constant \(M\) on the whole plane. U013, Corollary 2.2, gives \(|(1/p)'(z)|\le M/R\) on every centered circle of radius \(R\). Letting \(R\) tend to infinity makes this derivative zero. The fundamental theorem along line segments makes \(1/p\) constant, a contradiction. Hence \(p\) has a root \(a\). The finite identity \(z^j-a^j=(z-a)\sum_{l=0}^{j-1}z^{j-1-l}a^l\) divides \(p(z)-p(a)\) by \(z-a\). Repeating on the quotient proves factorization by induction on degree, including multiplicities.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/euler-equations-and-singularity-order.md:180-180}
+\unituses{\texttt{OA:foundations-of-von-neumann-algebras/cauchy-s-theorem-for-cycles-and-its-consequences\#17}}\end{unitnotes}
+\begin{standing}All distributions and pairings are complex linear. Unless another dimension is specified, the domain is the whole real line. E=x partial\_x, a is any complex number, q is a positive integer, Z(a,q)=ker(E-a)\textasciicircum{}q in D-prime(R), and Z(a,0)=\{0\}. Dilation on R\textasciicircum{}n is (D\_tu)(phi)=t\textasciicircum{}(-n)u(phi(./t)) for t>0; t\textasciicircum{}a=exp(a log t) with the real logarithm. Reflection is Ru(phi)=u(phi(-.)); distributional derivatives carry the usual minus sign. U\_b=x-plus\textasciicircum{}b is a meromorphic family with no value assigned at its negative-integer poles; F\_k denotes its constant Laurent coefficient, S\_k the symmetric finite part, and B\_plus/minus the entire boundary-value families. Order at most k uses the same nonnegative integer k on every compact support, with its constant allowed to depend on that support. Exact order is the least such integer. Nonzero is required in every exact-order classification. Polynomial coefficients are complex. The finite list for the gcd/Bezout assertion is nonempty and has at least one nonzero member; the theorem application uses nonzero Q\_nu. Exact OA/shared-foundation home remains open.\end{standing}
+\begin{lemma}[polynomial euclidean algorithm and finite bezout identities]\label{ma:polynomial-euclidean-algorithm-and-finite-bezout-identities}
+Every nonconstant complex polynomial factors into linear factors, and coprime polynomial factors have a Bézout identity. Here are the needed proofs.
+\end{lemma}
+\begin{proof}
+Polynomial division is obtained by subtracting the leading monomial multiple of the divisor; each subtraction lowers the remainder degree and the process terminates. Repeated division, exchanging divisor and nonzero remainder, strictly lowers the latter's degree. The last nonzero remainder \(d\) divides both original polynomials by back-substitution through the divisions; every common divisor divides each remainder and hence \(d\). Back-substitution also expresses \(d\) as a polynomial combination of the originals. Iterating this procedure gives the same statement for any finite list. If the list has no common nonconstant divisor, rescale the final constant to one to obtain its Bézout identity. By factorization, having no common root implies precisely this condition.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/euler-equations-and-singularity-order.md:180-180}
+\unituses{\ref{ma:every-complex-polynomial-factors-into-linear-factors}}\end{unitnotes}
+
+\section{Polynomial growth}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. P is a polynomial in real variables with real or complex coefficients and 1<=q<infinity; the source proof in fact works for every q>0.\end{standing}
+\begin{lemma}[No nonzero polynomial belongs to a finite global Lq space]\label{ma:no-nonzero-polynomial-belongs-to-a-finite-global-lq-space-an01}
+We prove the two polynomial facts behind uniqueness. If a nonzero polynomial has degree \(d\), its highest homogeneous part \(H_d\) is nonzero at some nonzero real point. Here is the elementary algebra needed for that assertion. A one-variable polynomial vanishing at \(r\) factors by \(x-r\), by applying \(x^j-r^j=(x-r)\sum_{h=0}^{j-1}x^{j-1-h}r^h\) to each term. Induction on its degree therefore bounds its distinct real roots by its degree. For several variables, write a nonzero polynomial as a polynomial in the last variable; one coefficient is a nonzero polynomial in fewer variables. By induction choose the other coordinates making that coefficient nonzero, and then choose the last coordinate outside the finite root set. Continuity permits the resulting nonzero value to be attained away from the origin. Scale such a point into \(1<|x|_\infty<3/2\), and choose a small closed box \(B\) of positive volume in that annulus on which \(|H_d|\ge c>0\). On \(2^\ell B\), homogeneity and the uniformly smaller lower-degree terms give \(|P|\ge(c/2)2^{\ell d}\) for all large \(\ell\). These boxes are disjoint and have volumes \(2^{\ell n}|B|\). Their finite-\(q\) integrals therefore have lower bounds
+\((c/2)^q2^{\ell(dq+n)}|B|\), whose sum diverges even when \(d=0\). Thus no nonzero polynomial belongs to finite global \(L^q\).
+\end{lemma}
+\begin{proof}
+We prove the two polynomial facts behind uniqueness. If a nonzero polynomial has degree \(d\), its highest homogeneous part \(H_d\) is nonzero at some nonzero real point. Here is the elementary algebra needed for that assertion. A one-variable polynomial vanishing at \(r\) factors by \(x-r\), by applying \(x^j-r^j=(x-r)\sum_{h=0}^{j-1}x^{j-1-h}r^h\) to each term. Induction on its degree therefore bounds its distinct real roots by its degree. For several variables, write a nonzero polynomial as a polynomial in the last variable; one coefficient is a nonzero polynomial in fewer variables. By induction choose the other coordinates making that coefficient nonzero, and then choose the last coordinate outside the finite root set. Continuity permits the resulting nonzero value to be attained away from the origin. Scale such a point into \(1<|x|_\infty<3/2\), and choose a small closed box \(B\) of positive volume in that annulus on which \(|H_d|\ge c>0\). On \(2^\ell B\), homogeneity and the uniformly smaller lower-degree terms give \(|P|\ge(c/2)2^{\ell d}\) for all large \(\ell\). These boxes are disjoint and have volumes \(2^{\ell n}|B|\). Their finite-\(q\) integrals therefore have lower bounds
+\((c/2)^q2^{\ell(dq+n)}|B|\), whose sum diverges even when \(d=0\). Thus no nonzero polynomial belongs to finite global \(L^q\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:427-428}
+\unituses{\ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. The exponent is strictly between zero and one. Affine polynomials can have a finite Lipschitz seminorm, so gamma=1 is not included.\end{standing}
+\begin{lemma}[A polynomial with finite global sub-Lipschitz Holder seminorm is constant]\label{ma:a-polynomial-with-finite-global-sub-lipschitz-holder-seminorm-is-constant-an01}
+For \(d\ge1\), along a ray where \(H_d\ne0\) the difference from \(P(0)\) grows like \(R^d\); division by \(R^\gamma\), \(0<\gamma<1\), is unbounded. Thus a polynomial with finite global \(\gamma\)-seminorm is constant.
+\end{lemma}
+\begin{proof}
+For \(d\ge1\), along a ray where \(H_d\ne0\) the difference from \(P(0)\) grows like \(R^d\); division by \(R^\gamma\), \(0<\gamma<1\), is unbounded. Thus a polynomial with finite global \(\gamma\)-seminorm is constant.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/convolution-estimates-and-weak-gradient-embeddings.md:429-429}
+\unituses{\ref{ma:no-nonzero-polynomial-belongs-to-a-finite-global-lq-space-an01}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+
+\section{Polynomials}
+\begin{standing}Finite complex matrices, with independent symmetric entries where symmetry is specified. Inverse identities require invertibility. Hermitian positivity uses v*Av for arbitrary complex v. Polynomial differential pairing is bilinear, without conjugation.\end{standing}
+\begin{lemma}[Equal-degree homogeneous polynomials have symmetric differential pairing]\label{ma:homogeneous-polynomial-apolar-symmetry}
+\begin{equation*}
+(P(\partial_\xi)Q)(0)=(Q(\partial_x)P)(0).
+\tag{J3}
+\end{equation*}
+Indeed, on monomials both sides are zero unless the multiindices agree, in which case both equal that multiindex factorial times the two coefficients. Bilinearity proves the identity. For degree \(2m\), the factor \(i^{2m}=(-1)^m\) cancels the sign in \((-t/4)^m\). Applying (J3) to \(Q(\xi)=(\xi^TC_t^{-1}\xi)^m\) proves (J1), first on homogeneous parts and then on their finite sum.
+\end{lemma}
+\begin{proof}
+\begin{equation*}
+(P(\partial_\xi)Q)(0)=(Q(\partial_x)P)(0).
+\tag{J3}
+\end{equation*}
+Indeed, on monomials both sides are zero unless the multiindices agree, in which case both equal that multiindex factorial times the two coefficients. Bilinearity proves the identity. For degree \(2m\), the factor \(i^{2m}=(-1)^m\) cancels the sign in \((-t/4)^m\). Applying (J3) to \(Q(\xi)=(\xi^TC_t^{-1}\xi)^m\) proves (J1), first on homogeneous parts and then on their finite sum.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/point-sources-and-complex-gaussian-kernels.md:293-296}\end{unitnotes}

@@ -1,0 +1,176 @@
+% MA MA.5.01: Symbol classes and the pseudodifferential calculus. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Symbol classes and the pseudodifferential calculus}
+\chaptermark{Symbol classes and the pseudodifferential calcul}
+\label{ma:MA.5.01}
+\begin{chapterintro}
+Symbol classes and composition formulas form the planned pseudodifferential calculus. The chapter converts symbolic estimates into controlled operators and supplies the language for elliptic parametrices.
+\end{chapterintro}
+
+\section{Characteristic conormals}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. The scalar characteristic set omits zero covectors; its definition uses the chosen order m.\end{standing}
+\begin{proposition}[Characteristic regular hypersurfaces retain both conormal signs]\label{ma:characteristic-regular-hypersurfaces-retain-both-conormal-signs-an01}
+For a scalar operator considered at order \(m\), its characteristic set is
+\begin{equation*}
+\operatorname{Char}(P)
+         =\{(x,\xi)\in T^*X\mid\xi\ne0,\ p_m(x,\xi)=0\}.
+\tag{H8}
+\end{equation*}
+If \(Y=\{\phi=c\}\) is a regular level hypersurface, so \(d\phi\ne0\) on it, Theorem 7.3 gives
+\begin{equation*}
+N^*Y\setminus0=\{(x,\lambda\,d\phi(x)):
+                                    x\in Y,\ \lambda\ne0\}.
+\tag{H9}
+\end{equation*}
+Homogeneity \(p_m(x,\lambda\xi)=\lambda^mp_m(x,\xi)\) holds for every nonzero real \(\lambda\). Therefore the hypersurface is characteristic at \(x\) exactly when its entire punctured conormal fiber lies in (H8). Both signs of \(\lambda\) occur. This statement requires a regular level; a function with zero differential does not define a conormal line by (H9). A general real smooth Hamiltonian below need not be homogeneous and has no automatic conicity property.
+\end{proposition}
+\begin{proof}
+If \(Y=\{\phi=c\}\) is a regular level hypersurface, so \(d\phi\ne0\) on it, Theorem 7.3 gives
+\begin{equation*}
+N^*Y\setminus0=\{(x,\lambda\,d\phi(x)):
+                                    x\in Y,\ \lambda\ne0\}.
+\tag{H9}
+\end{equation*}
+Homogeneity \(p_m(x,\lambda\xi)=\lambda^mp_m(x,\xi)\) holds for every nonzero real \(\lambda\). Therefore the hypersurface is characteristic at \(x\) exactly when its entire punctured conormal fiber lies in (H8). Both signs of \(\lambda\) occur. This statement requires a regular level; a function with zero differential does not define a conormal line by (H9). A general real smooth Hamiltonian below need not be homogeneous and has no automatic conicity property.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1092-1104}
+\unituses{\ref{ma:canonical-cotangent-evaluation-lifts-and-full-conormal-bundles-an01}, \ref{ma:intrinsic-principal-symbols-between-arbitrary-vector-bundles-an01}}\end{unitnotes}
+
+\section{Differential principal symbols}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. P is a differential operator of order at most m>=0 from E to F with smooth coefficients. The polynomial is initially in the partial convention, without powers of i. Vanishing top symbol means order at most m-1, where m=0 means the zero operator.\end{standing}
+\begin{theorem}[Intrinsic principal symbols between arbitrary vector bundles]\label{ma:intrinsic-principal-symbols-between-arbitrary-vector-bundles-an01}
+The condition (H1) is independent of coordinates and frames. Its degree-\(m\) principal symbol in the \(\partial\) convention is the smooth, fiberwise homogeneous polynomial
+\begin{equation*}
+p_m(x,\xi)=\sum_{|\alpha|=m}A_\alpha(x)\xi^\alpha
+       \in\operatorname{Hom}(E_x,F_x).
+\tag{H2}
+\end{equation*}
+For a real smooth function \(\phi\) with \(d\phi(x)=\xi\), and a smooth section \(u\) with \(u(x)=v\), it is characterized by
+\begin{equation*}
+p_m(x,\xi)v
+       =\lim_{t\to+\infty}
+           t^{-m}e^{-t\phi(x)}P(e^{t\phi}u)(x).
+\tag{H3}
+\end{equation*}
+The limit depends only on \(\xi,v\). If \(Q:F\to G\) has order at most \(l\), then
+\begin{equation*}
+p_{l+m}(QP)=p_l(Q)\,p_m(P)
+\tag{H4}
+\end{equation*}
+in the displayed order. The degree-\(m\) symbol vanishes identically precisely when \(P\) has order at most \(m-1\); for \(m=0\), this means \(P=0\).
+\end{theorem}
+\begin{proof}
+Under a new coordinate system \(y=\kappa(x)\), the chain rule writes each \(\partial_{x_j}\) as
+\(\sum_a(\partial_{x_j}\kappa_a)\partial_{y_a}\). Repeated product rules show that a product of at most \(m\) such operators remains a differential operator of order at most \(m\), with smooth coefficients. If section components change by \(u'=G_Eu\) and output components by \(w'=G_Fw\), the new operator is \(G_FPG_E^{-1}\). Derivatives of \(G_E^{-1}\) give smooth coefficients and cannot increase the number of derivatives on \(u'\). The inverse coordinate and frame changes give the converse. Thus the definition is intrinsic, including non-square matrices.
+
+For every multi-index \(\alpha\), the exact expression
+\(e^{-t\phi}\partial^\alpha(e^{t\phi}u)\) is a polynomial in \(t\) of degree at most \(|\alpha|\), with leading term
+\begin{equation*}
+t^{|\alpha|}(d\phi)^\alpha u.
+\tag{H5}
+\end{equation*}
+For \(\alpha=0\) this is \(u\). Applying another derivative to \(e^{t\phi}\) times the preceding polynomial gives
+\(\partial_jB(t)+t(\partial_j\phi)B(t)\). The second summand gives the claimed next leading term, while the first has one lower possible degree. This proves (H5) by induction, even when a displayed leading coefficient is zero. Substitution in (H1) proves (H3). It also gives convergence with every coordinate derivative uniformly on compact sets: after division by \(t^m\), the error is a finite sum of \(t^{-j}\) times smooth coefficients, \(j\geq1\).
+
+Every covector and fiber vector is represented by such a local \(\phi,u\): use a linear coordinate function and constant section components. If global representatives are desired, multiply them by a smooth cutoff equal to one near the point, as supplied by Lemma 6.1. The right side of (H3) uses only intrinsic scalar multiplication and the operator \(P\); its computed value depends only on \(d\phi(x),u(x)\). Hence it defines the intrinsic fiber map (H2). Explicitly the simultaneous coordinate/frame transformation is
+\begin{equation*}
+p'_m\bigl(\kappa(x),\eta\bigr)
+   =G_F(x)\,p_m\bigl(x,D\kappa(x)^T\eta\bigr)\,G_E(x)^{-1}.
+\tag{H6}
+\end{equation*}
+The transpose is the covector rule, and the two frame matrices cannot be interchanged.
+
+For composition, the product rule in \(Q(Pu)\) gives terms where derivatives of \(Q\) fall on coefficients of \(P\), and terms where all of them fall on the differentiated \(u\). Only the latter can have total order \(l+m\), and only the degree-\(l\) and degree-\(m\) parts can attain that order. Their coefficients multiply in the order \(Q\) then \(P\), proving (H4). A polynomial \(\sum_{|\alpha|=m}A_\alpha\xi^\alpha\) vanishes for all real \(\xi\) only when every coefficient vanishes: its \(\alpha\)-th derivative at \(\xi=0\) is \(\alpha!A_\alpha\). This proves the order-drop assertion. For order zero, (H1) is multiplication by \(A_0\), so the same statement says exactly \(P=0\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1041-1059}
+\unituses{\ref{ma:maximal-atlases-local-function-classes-and-compact-manifold-partitions-an01}, \ref{ma:vector-bundles-from-transition-cocycles-and-their-distribution-sections-an01}, \ref{ma:canonical-cotangent-evaluation-lifts-and-full-conormal-bundles-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. Manifolds are finite-dimensional, Hausdorff, second countable and smooth, without boundary unless one is stated. Chart transition F\_ij=kappa\_i composed with kappa\_j inverse takes j coordinates to i coordinates; J\_ij=abs(det DF\_ij). Density transformations use absolute Jacobians and do not require an orientation. \end{standing}
+\begin{corollary}[Principal symbol constants in the partial and Fourier conventions]\label{ma:principal-symbol-constants-in-the-partial-and-fourier-conventions-an01}
+The Fourier convention \(D_j=-i\partial_{x_j}\) gives a different constant in the symbol of the same operator:
+\begin{equation*}
+\sigma_m^D(P)=i^m p_m(P),\qquad
+ \lim_{t\to+\infty}t^{-m}e^{-it\phi}P(e^{it\phi}u)
+                  =i^m p_m(x,d\phi)u.
+\tag{H7}
+\end{equation*}
+Indeed \(\partial_j=iD_j\), or apply the induction for (H5) with \(it\). Both conventions have the same zero set for a scalar operator, but their constants must be retained when evaluating the symbol.
+\end{corollary}
+\begin{proof}
+Indeed \(\partial_j=iD_j\), or apply the induction for (H5) with \(it\). Both conventions have the same zero set for a scalar operator, but their constants must be retained when evaluating the symbol.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1083-1090}
+\unituses{\ref{ma:intrinsic-principal-symbols-between-arbitrary-vector-bundles-an01}}\end{unitnotes}
+\begin{standing}Distributional pairings are complex-linear, without conjugation; Euclidean integration uses completed Lebesgue measure. D(X)=C\_c\textasciicircum{}infinity(X) has its usual locally convex inductive-limit topology. A bounded test family has common compact support and uniformly bounded derivatives of every order. Weak distributional convergence means convergence on every test and strong convergence means uniform convergence on each bounded test family. Delta derivatives use (partial\textasciicircum{}alpha delta\_b)(psi)=(-1)\textasciicircum{}|alpha| partial\textasciicircum{}alpha psi(b). Euclidean dimension zero uses one-point counting measure. \end{standing}
+\begin{exercise}[A coordinate and frame change retains lower terms and symbol constants]\label{ma:a-coordinate-and-frame-change-retains-lower-terms-and-symbol-constants-an01}
+On \(\mathbb R\), take \(P=\partial_x^2\), set \(y=e^x\), and change input and output components by \(u'=e^xu\) and \(w'=e^{2x}w\). Compute the operator \(Q\) on \(v(y)=u'(x)\), including every lower-order term. Verify (H6), and state its degree-two symbol in both the \(\partial\) and \(D=-i\partial\) conventions.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 23.} Since \(u(x)=e^{-x}v(e^x)\), direct differentiation gives
+\begin{equation*}
+\partial_xu=-e^{-x}v(y)+v_y(y),\qquad
+ \partial_x^2u=e^{-x}v(y)-v_y(y)+y\,v_{yy}(y).
+\tag{H29}
+\end{equation*}
+Multiply the second identity by \(e^{2x}=y^2\). Thus
+\begin{equation*}
+Qv=y^3v_{yy}-y^2v_y+yv.
+\tag{H30}
+\end{equation*}
+The original symbol is \(\xi^2\). The covector transformation is \(\xi=y\eta\), and \(G_FG_E^{-1}=e^{2x}e^{-x}=y\). Equation (H6) therefore gives \(y(y\eta)^2=y^3\eta^2\), agreeing with (H30). Formula (H7) multiplies this by \(i^2=-1\), so the \(D\)-symbol of the same operator is \(-y^3\eta^2\). The lower-order terms in (H30) do not vanish under a frame change; they simply do not contribute to its degree-two principal symbol.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-01/src/regular-level-sets-and-transverse-convolution.md:1506-1506}
+\unituses{\ref{ma:intrinsic-principal-symbols-between-arbitrary-vector-bundles-an01}, \ref{ma:principal-symbol-constants-in-the-partial-and-fourier-conventions-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
+\section{Symbol estimates}
+\begin{standing}Base U is open in R\textasciicircum{}n, n>=1, and theta is in R\textasciicircum{}N minus0, N>=1. The real smooth phase is degree one in theta and has nonzero full differential. The amplitude vanishes for |theta|<=1, and its base/unit-direction support has fixed compact closure strictly inside the phase cone; all families retain this margin. General oscillatory construction and wavefront bounds use0<rho<=1,0<=delta<1, with no delta<rho restriction. From the order conventions onward the symbols are ordinary S(1,0), not assumed classical. Fourier transform has exponential exp(-ix.xi) and inverse factor(2pi)\textasciicircum{}(-n); pairings are bilinear. For a clean phase the critical set is smooth, has tangent ker d(phi\_theta), rank N-e, and dimension n+e. The normalized prefactor is(2pi)\textasciicircum{}(-(n+2N-2e)/4), with amplitude order m+(n-2N-2e)/4. A frequency-graph assertion is local on a sufficiently small cone, with compact tangential/fiber support and H homogeneous of degree one. All low-frequency changes are treated as smooth terms. The local representation order is not by itself an intrinsic-class theorem or a Sobolev endpoint.\end{standing}
+\begin{lemma}[Products add orders in a fixed two-index symbol class]\label{ma:two-index-symbol-product-rule}
+Two elementary rules follow directly from this definition. Products of symbols of orders \(p,q\) in the same two-index class have order \(p+q\): every term of the Leibniz formula has total exponent \(p+q-\rho|\alpha|+\delta|\beta|\). A smooth coefficient homogeneous of degree \(d\) satisfies \(\partial_\theta^\alpha\partial_x^\beta b=O(r^{d-|\alpha|})\) on a compact normalized cone. Differentiate \(b(x,r\omega)=r^d b(x,\omega)\) and use bounded derivatives on its normalized neighborhood. These ordinary coefficient bounds will also control products with general two-index symbols.
+\end{lemma}
+\begin{proof}
+Two elementary rules follow directly from this definition. Products of symbols of orders \(p,q\) in the same two-index class have order \(p+q\): every term of the Leibniz formula has total exponent \(p+q-\rho|\alpha|+\delta|\beta|\). A smooth coefficient homogeneous of degree \(d\) satisfies \(\partial_\theta^\alpha\partial_x^\beta b=O(r^{d-|\alpha|})\) on a compact normalized cone. Differentiate \(b(x,r\omega)=r^d b(x,\omega)\) and use bounded derivatives on its normalized neighborhood. These ordinary coefficient bounds will also control products with general two-index symbols.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-04/reconstructions/20261005-restored-oscillatory/oscillatory-distributions-and-order.md:43-43}
+\unituses{\ref{ma:finite-coordinate-product-and-chain-rules}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/oscillatory-distributions-and-order.md:43-43}\end{unitnotes}
+\begin{standing}Base U is open in R\textasciicircum{}n, n>=1, and theta is in R\textasciicircum{}N minus0, N>=1. The real smooth phase is degree one in theta and has nonzero full differential. The amplitude vanishes for |theta|<=1, and its base/unit-direction support has fixed compact closure strictly inside the phase cone; all families retain this margin. General oscillatory construction and wavefront bounds use0<rho<=1,0<=delta<1, with no delta<rho restriction. From the order conventions onward the symbols are ordinary S(1,0), not assumed classical. Fourier transform has exponential exp(-ix.xi) and inverse factor(2pi)\textasciicircum{}(-n); pairings are bilinear. For a clean phase the critical set is smooth, has tangent ker d(phi\_theta), rank N-e, and dimension n+e. The normalized prefactor is(2pi)\textasciicircum{}(-(n+2N-2e)/4), with amplitude order m+(n-2N-2e)/4. A frequency-graph assertion is local on a sufficiently small cone, with compact tangential/fiber support and H homogeneous of degree one. All low-frequency changes are treated as smooth terms. The local representation order is not by itself an intrinsic-class theorem or a Sobolev endpoint.\end{standing}
+\begin{lemma}[Homogeneous coefficients have uniform differentiated bounds on compact cones]\label{ma:homogeneous-coefficient-derivative-bounds}
+Two elementary rules follow directly from this definition. Products of symbols of orders \(p,q\) in the same two-index class have order \(p+q\): every term of the Leibniz formula has total exponent \(p+q-\rho|\alpha|+\delta|\beta|\). A smooth coefficient homogeneous of degree \(d\) satisfies \(\partial_\theta^\alpha\partial_x^\beta b=O(r^{d-|\alpha|})\) on a compact normalized cone. Differentiate \(b(x,r\omega)=r^d b(x,\omega)\) and use bounded derivatives on its normalized neighborhood. These ordinary coefficient bounds will also control products with general two-index symbols.
+\end{lemma}
+\begin{proof}
+Two elementary rules follow directly from this definition. Products of symbols of orders \(p,q\) in the same two-index class have order \(p+q\): every term of the Leibniz formula has total exponent \(p+q-\rho|\alpha|+\delta|\beta|\). A smooth coefficient homogeneous of degree \(d\) satisfies \(\partial_\theta^\alpha\partial_x^\beta b=O(r^{d-|\alpha|})\) on a compact normalized cone. Differentiate \(b(x,r\omega)=r^d b(x,\omega)\) and use bounded derivatives on its normalized neighborhood. These ordinary coefficient bounds will also control products with general two-index symbols.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-04/reconstructions/20261005-restored-oscillatory/oscillatory-distributions-and-order.md:43-43}
+\unituses{\ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:continuous-partials-and-higher-derivatives}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/oscillatory-distributions-and-order.md:43-43}\end{unitnotes}
+\begin{standing}Base U is open in R\textasciicircum{}n, n>=1, and theta is in R\textasciicircum{}N minus0, N>=1. The real smooth phase is degree one in theta and has nonzero full differential. The amplitude vanishes for |theta|<=1, and its base/unit-direction support has fixed compact closure strictly inside the phase cone; all families retain this margin. General oscillatory construction and wavefront bounds use0<rho<=1,0<=delta<1, with no delta<rho restriction. From the order conventions onward the symbols are ordinary S(1,0), not assumed classical. Fourier transform has exponential exp(-ix.xi) and inverse factor(2pi)\textasciicircum{}(-n); pairings are bilinear. For a clean phase the critical set is smooth, has tangent ker d(phi\_theta), rank N-e, and dimension n+e. The normalized prefactor is(2pi)\textasciicircum{}(-(n+2N-2e)/4), with amplitude order m+(n-2N-2e)/4. A frequency-graph assertion is local on a sufficiently small cone, with compact tangential/fiber support and H homogeneous of degree one. All low-frequency changes are treated as smooth terms. The local representation order is not by itself an intrinsic-class theorem or a Sobolev endpoint.\end{standing}
+\begin{lemma}[Radial and angular symbol estimates give all Cartesian symbol derivatives]\label{ma:polar-symbol-bounds-give-cartesian-derivatives}
+Here angular derivatives are taken in a fixed smooth sphere chart. There is no varying critical-value exponential to estimate, since the critical value is zero. With a sphere-tangent vector field \(V_j\), Cartesian frequency differentiation has the form
+
+\[
+\partial_{\xi_j}=\eta_j\partial_R+R^{-1}V_j.
+\]
+
+Iteration of this identity and (4.6) proves all ordinary symbol estimates, including \(T_L\in S^{s-L}\). This is an asymptotic symbol expansion; homogeneous classical coefficients are not assumed for a general ordinary symbol amplitude.
+\end{lemma}
+\begin{proof}
+Here angular derivatives are taken in a fixed smooth sphere chart. There is no varying critical-value exponential to estimate, since the critical value is zero. With a sphere-tangent vector field \(V_j\), Cartesian frequency differentiation has the form
+
+\[
+\partial_{\xi_j}=\eta_j\partial_R+R^{-1}V_j.
+\]
+
+Iteration of this identity and (4.6) proves all ordinary symbol estimates, including \(T_L\in S^{s-L}\). This is an asymptotic symbol expansion; homogeneous classical coefficients are not assumed for a general ordinary symbol amplitude.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-04/reconstructions/20261005-restored-oscillatory/oscillatory-distributions-and-order.md:367-373}
+\unituses{\ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/oscillatory-distributions-and-order.md:367-373}\end{unitnotes}
+\begin{standing}Base U is open in R\textasciicircum{}n, n>=1, and theta is in R\textasciicircum{}N minus0, N>=1. The real smooth phase is degree one in theta and has nonzero full differential. The amplitude vanishes for |theta|<=1, and its base/unit-direction support has fixed compact closure strictly inside the phase cone; all families retain this margin. General oscillatory construction and wavefront bounds use0<rho<=1,0<=delta<1, with no delta<rho restriction. From the order conventions onward the symbols are ordinary S(1,0), not assumed classical. Fourier transform has exponential exp(-ix.xi) and inverse factor(2pi)\textasciicircum{}(-n); pairings are bilinear. For a clean phase the critical set is smooth, has tangent ker d(phi\_theta), rank N-e, and dimension n+e. The normalized prefactor is(2pi)\textasciicircum{}(-(n+2N-2e)/4), with amplitude order m+(n-2N-2e)/4. A frequency-graph assertion is local on a sufficiently small cone, with compact tangential/fiber support and H homogeneous of degree one. All low-frequency changes are treated as smooth terms. The local representation order is not by itself an intrinsic-class theorem or a Sobolev endpoint.\end{standing}
+\begin{lemma}[Scaled cutoffs preserve uniform symbol bounds and converge locally smoothly]\label{ma:scaled-frequency-cutoff-uniform-symbol-bounds}
+The amplitudes \(a\chi(\varepsilon\theta)\) form a bounded family in (1.1), for \(0<\varepsilon\leq1\). The undifferentiated cutoff is bounded. A positive derivative of order \(j\) is supported where \(\varepsilon r\) lies in a fixed annulus and is bounded by \(C\varepsilon^j\leq C'r^{-j}\leq C'r^{-\rho j}\). The product rule gives all the required uniform seminorm bounds.
+\end{lemma}
+\begin{proof}
+The amplitudes \(a\chi(\varepsilon\theta)\) form a bounded family in (1.1), for \(0<\varepsilon\leq1\). The undifferentiated cutoff is bounded. A positive derivative of order \(j\) is supported where \(\varepsilon r\) lies in a fixed annulus and is bounded by \(C\varepsilon^j\leq C'r^{-j}\leq C'r^{-\rho j}\). The product rule gives all the required uniform seminorm bounds.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-04/reconstructions/20261005-restored-oscillatory/oscillatory-distributions-and-order.md:91-91}
+\unitcredit{Lars Hörmander, \emph{Fourier integral operators. I} (1971); Proposition1.1.11, printedp88}
+\unituses{\ref{ma:two-index-symbol-product-rule}, \ref{ma:continuous-partials-and-higher-derivatives}}
+\unitalso{constant-coefficient-equations-and-solvability/prerequisites/src/oscillatory-distributions-and-order.md:91-91}\end{unitnotes}
