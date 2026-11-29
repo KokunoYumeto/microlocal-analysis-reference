@@ -599,3 +599,19 @@ MA_REFERENCE_checkpoint_31.zip was created at 2026-11-29T18:17:53.814764+00:00 a
 16,297 reviewed units = 5,468 original + 10,829 recovered; 6,759 original pending. 56,478 edges; 8,392 inherited bindings adjudicated / 17,416 pending. 679 references resolved / 1,571 pending. 1,292 internal duplicate pointers / 48 OA pointers; 18,182 scoped events.
 
 GGL preparation and allSC elementary scale proofs are assembled;PW6 direct scale receiver closes with full source/remainder hypotheses. Complete paired/global-collar/halfspace constructions reduce actual volume receivers;Cauchy incoming-domain counterexample and exact joint symbol action are separated from wider propagation gates;diffractive sign/square/bulk/shifted/forcing chains advance. Root returns to the actual remaining Part1 source frontier with the full covering-dimension read and located missing sweep anchors. Every acceptance gate remains explicit. Continue after scheduled save.
+
+### Checkpoint 32 persistence confirmed
+
+MA_REFERENCE_checkpoint_32.zip was created at 2026-11-29T19:03:24.892885+00:00 and persistently saved with identifier libfile_6568f7545c688191a308d94ab2a5f6ab. Its digest is 239fda571b9b8c36b3493b92f02b11d285aae5a8a44cfeb23519f8a7984df58e. Returned version attributes were applied to the local file in the same tool transaction. The archive is immutable. The aggregate was structurally validated before packaging. To avoid an early next checkpoint, checkpoint33 is not before 2026-11-29T19:48:24.892885+00:00 (2026-11-29T20:48:24.892885+01:00 locally),45minutes after this archive creation.
+
+### Formal progress review 17 — 2026-11-29T20:11:22.425914+01:00
+
+Every open part, chapter and known unit is listed in `progress/review_017/OPEN_ROWS.tsv`, with its actual state and remaining gate. There are 10 part rows, 65 chapter rows and 23067 unit rows. The dated main questions and strongest recorded reductions are in `progress/review_017/MAIN_GATES.jsonl`.
+
+Compared with Previous immutable formal review snapshot. There are 81 status changes of already-known rows, recorded individually in `progress/review_017/STATUS_TRANSITIONS.tsv`. Newly discovered rows (287), packaging and bibliography additions are not counted as movement. Movement=True; consecutive no-movement reviews=0; decision=continue-substantive-work. All changes are editorial/proposed; no part or chapter is complete and zero recursive whole-proof certificates are claimed.
+
+## 2026-11-29T19:50:03.751013+00:00 — checkpoint33 boundary
+
+16,616 reviewed units = 5,532 original + 11,084 recovered; 6,695 original pending. 57,590 edges; 8,511 inherited bindings adjudicated / 17,297 pending. 680 references resolved / 1,570 pending. 1,310 internal duplicate pointers / 50 OA pointers; 18,533 scoped events.
+
+Complete finite-cover bundle complements and covering-dimension source are assembled; the cube proof candidate precedes all printed proofs and its comparison is preserved. Exact stable-normal trace receivers close, Cauchy source/strict-level constructions advance, and arbitrary-contact diffractive cone propagation is assembled. Recursive acceptance, part completion and chapter-wide gaps remain open. Coverage was recomputed sequentially after integration. Continue after scheduled save.

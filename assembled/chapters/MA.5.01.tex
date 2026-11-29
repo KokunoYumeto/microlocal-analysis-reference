@@ -4701,26 +4701,6 @@ For \(|\kappa|\ge C'T\), choose \(C'\ge2\). Expanding \((1+i\lambda/\kappa)^{a-j
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261007-\allowbreak{}halfspace-\allowbreak{}layers/\allowbreak{}halfspace-\allowbreak{}layers.\allowbreak{}md:\allowbreak{}153-\allowbreak{}160}
 \unituses{\ref{ma:an-04-hilbert-coefficient-calculus-and-positivity-26-ordinary-products-with-hilbert-operator-coefficients-have-every-ordered-composition-term-and-its-finite-seminorm-remainder}}\end{unitnotes}
-\begin{standing}Normal Fourier transform has negative forward phase and inverse factor(2pi)\textasciicircum{}(-1); lambda>0. Integer powers may be positive, zero or negative. For the model application lambda=(1+|eta|²)\textasciicircum{}(1/\allowbreak{}2) and tangential coefficients act at fixed output normal.\end{standing}
-\begin{lemma}[Every integer lower-pole power has its exact normal inverse kernel supported at output normal at most input normal]\label{ma:an-04-halfspace-layers-27-every-integer-lower-pole-power-has-its-exact-normal-inverse-kernel-supported-at-output-normal-at-most-input-normal}
-The direction of the model kernel is essential. For an integer \(h\ge1\), the ordinary Laplace integral, or MH:J2 with reflection, gives
-\begin{equation*}
-(\kappa+i\lambda)^{-h}
-   =\frac{(-i)^h}{(h-1)!}\int_0^\infty t^{h-1}e^{-\lambda t}e^{it\kappa}\,dt.
-\tag{HM17}
-\end{equation*}
-\end{lemma}
-\begin{proof}
-The identity follows by repeated integration by parts starting with \(\int_0^\infty e^{-(\lambda-i\kappa)t}dt=(\lambda-i\kappa)^{-1}\); the phase factor uses \(\kappa+i\lambda=i(\lambda-i\kappa)\). Tested Fourier inversion and absolute convergence give the exact inverse kernel in the normal difference \(\theta=r-s\):
-\begin{equation*}
-K_{-h}(\theta,\eta)=
- \frac{(-i)^h}{(h-1)!}1_{\theta<0}(-\theta)^{h-1}e^{\lambda\theta}.
-\tag{HM18}
-\end{equation*}
-There is no choice of a point value at zero in this locally integrable distribution. For a nonnegative exponent \(p\), the inverse kernel is instead \(\sum_{v=0}^p\binom pv(i\lambda)^{p-v}D_\theta^v\delta_0\). Both forms have support in \(\theta\le0\), or \(r\le s\). Tangential operators \(U_j(r)\) act at fixed output normal and preserve that support. Equivalently the multiplier is holomorphic in the upper normal half-plane; its possible pole is \(-i\lambda\). The explicit integral proves the support and phase without relying on that description.
-\end{proof}
-\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261007-\allowbreak{}halfspace-\allowbreak{}layers/\allowbreak{}halfspace-\allowbreak{}layers.\allowbreak{}md:\allowbreak{}172-\allowbreak{}183}
-\unituses{\ref{ma:an-04-hilbert-coefficient-calculus-and-positivity-16-the-finite-coordinate-plancherel-identity-extends-both-fourier-maps-to-mutually-inverse-complete-hilbert-valued-l2-maps}}\end{unitnotes}
 \begin{standing}One Euclidean tangential chart, integer order a, finite complex rectangular coefficient matrices, D=-i partial and negative forward Fourier phase. The actual complete symbol h lies in mixed S\textasciicircum{}(a,0), with the same complete coefficients h\_j in tangential S\textasciicircum{}j on both normal tails and every differentiated length-L remainder bounded by |kappa|\textasciicircum{}(a-L-v) T\textasciicircum{}(L-|alpha|) there. All base derivatives are controlled on the fixed compact localization. lambda=(1+|eta|²)\textasciicircum{}(1/\allowbreak{}2), T=1+|eta|, R=1+|(eta,kappa)|. This explicitly stated flat class is the hypothesis; no global paired construction is supplied by these components. \end{standing}
 \begin{lemma}[The exact flat finite model leaves the full differentiated mixed remainder of order a minus L and L]\label{ma:an-04-halfspace-layers-26-the-exact-flat-finite-model-leaves-the-full-differentiated-mixed-remainder-of-order-a-minus-l-and-l}
 For \(|\kappa|\ge C'T\), choose \(C'\ge2\). Expanding \((1+i\lambda/\kappa)^{a-j}\) to length \(L-j\) shows that the coefficient of \(\kappa^{a-n}\) in the model is exactly \(h_n\), by HM15. Use the real-parameter Taylor integral along \(t\mapsto(1+tz)^{a-j}\), \(0\le t\le1\), with \(z=i\lambda/\kappa\) and \(|z|\le1/2\). For negative powers every derivative of the rational function is bounded on that disk, by direct differentiation and \(|1+tz|\ge1/2\); for nonnegative powers the finite polynomial identity gives the same remainder, possibly zero. The derivative bounds for \(\lambda\) are MH:B2. The product rule now bounds the difference by
@@ -7498,6 +7478,304 @@ For compact symbols the formula is obtained by the same substitution and Fourier
 \begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261007-\allowbreak{}mixed-\allowbreak{}boundary-\allowbreak{}calculus/\allowbreak{}mixed-\allowbreak{}boundary-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}187-\allowbreak{}187}
 \unituses{\ref{ma:mixed-boundary-the-Gauss-symbol-product-is-the-exact-ordered-composition-on-Schwartz-inputs}, \ref{ma:mixed-boundary-the-left-adjoint-symbol-is-the-Gauss-transform-of-the-pointwise-adjoint}, \ref{ma:mixed-boundary-transpose-adjoint-defines-one-continuous-tempered-action-compatible-with-tests}, \ref{ma:mixed-boundary-the-actual-mixed-symbol-product-is-associative-and-adjoints-reverse-order}}\end{unitnotes}
 
+\section{Mixed spacetime symbol calculus}
+\begin{standing}Global scalar c in S\textasciicircum{}(-infinity) on R\textasciicircum{}(1+n), n>=1, with uniform joint-base and full-frequency derivatives; N,L,k,ell are arbitrary nonnegative integers. Same Fourier conventions as the source; no a, b or cone condition is required.\end{standing}
+\begin{lemma}[Full smoothing yields separate uniform temporal and spatial decay after every parameter derivative]\label{ma:spacetime-mixed-7-run3}
+If \(C=\operatorname{Op}_{t,x}(c)\) with \(c\in S^{-\infty}\), then \(BC\) and \(CB\) have full ordinary smoothing symbols. Here are the estimates that matter near the temporal axis. For every \(N,L,k,\ell\),
+\begin{equation*}
+\langle\tau\rangle^N\partial_\tau^k\partial_t^\ell
+c(t,x,\tau,\xi)
+\quad\text{is uniformly bounded in }S_x^{-L}.
+\tag{MC3}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Indeed any specified spatial seminorm follows from the full smoothing estimate of a sufficiently large negative order, using
+\(\langle\tau\rangle^N\langle\xi\rangle^L\leq\langle\zeta\rangle^{N+L}\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}first-\allowbreak{}order-\allowbreak{}cauchy/\allowbreak{}spacetime-\allowbreak{}symbol-\allowbreak{}composition.\allowbreak{}md:\allowbreak{}27-\allowbreak{}33}\end{unitnotes}
+\begin{standing}Original Euclidean z=(t,x), x in R\textasciicircum{}n, n>=1, zeta=(tau,xi); left quantization, D=-i partial, negative-\allowbreak{}exponential Fourier transform and inverse factor (2pi)\textasciicircum{}(-\allowbreak{}dimension).\allowbreak{} Distribution pairings are complex-linear. The mixed calculus is scalar, with real orders m,mprime; a is a global S\textasciicircum{}m\_(1,0) spacetime symbol, and b(t,x,xi) has uniform spatial S\textasciicircum{}mprime\_(1,0) estimates after every joint base derivative. For the cone products some fixed epsilon>0 gives a=0 when epsilon|tau|>1 and |xi|<=epsilon|tau|.\allowbreak{} All estimates use finitely many stated input seminorms at each fixed differentiated remainder. Global operators act on the original S and S prime; arbitrary local D prime requires proper localization or compact input. No isotropic spacetime class is imposed on the spatial-only symbol b itself. \end{standing}
+\begin{lemma}[A temporal cone cutoff produces an ordinary replacement for every real spatial order]\label{ma:spacetime-mixed-10-run3}
+Choose a smooth frequency cutoff \(\chi(\tau,\xi)\in S^0\), supported strictly inside the region where (MC1) gives zero, and equal to one on a narrower temporal cone at sufficiently large frequency. It can be obtained by multiplying a radial high-frequency cutoff and a smooth angular cutoff whose closed support satisfies \(|\xi|<\epsilon|\tau|\), with a positive margin. Increase the radial threshold so that \(\epsilon|\tau|>1\) throughout its support. The earlier bump construction supplies both cutoffs. On the high-frequency support of \(1-\chi\),
+\(\langle\xi\rangle\) and \(\langle\zeta\rangle\) are comparable. Hence
+\begin{equation*}
+b_1(z,\zeta)=(1-\chi(\zeta))b(z,\xi)\in S^{m'},
+\qquad B=\operatorname{Op}(b_1)+B\chi(D_z).
+\tag{MC5}
+\end{equation*}
+The identity is exact: right multiplication by a frequency multiplier multiplies a left symbol without derivative corrections. To verify the class for every real \(m'\), use comparability on each term containing \(1-\chi\), and on every derivative of the cutoff. Positive \(\tau\) derivatives of \(b\) vanish. In the bounded-frequency region all remaining derivatives are bounded. This proves every required isotropic loss, including when the resulting exponent is negative.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}first-\allowbreak{}order-\allowbreak{}cauchy/\allowbreak{}spacetime-\allowbreak{}symbol-\allowbreak{}composition.\allowbreak{}md:\allowbreak{}51-\allowbreak{}58}
+\unituses{\ref{ma:an-04-stationary-phase-and-critical-manifolds-49-compact-coordinate-covers-admit-actual-finite-smooth-partitions-including-compact-parameter-products}, \ref{ma:euclidean-adjoint-and-composition-calculus}}\end{unitnotes}
+\begin{standing}Scalar formal left-symbol coefficient algebra in a fixed finite number d>=1 of variables; D=-i partial, with commuting constant-\allowbreak{}coefficient derivative operators on the two independent factors. Only finitely many coefficients below a prescribed total degree J are compared. No analytic infinite series is assumed.\end{standing}
+\begin{lemma}[Finite binomial cancellation reverses the adjoint product expansion with the correct order of derivatives]\label{ma:spacetime-mixed-15-run3}
+All temporal derivatives of \(b\) on the right are allowed. Here is the finite algebra behind the adjoint reversal. Write \(T=\sum_j\partial_{\zeta_j}D_{z_j}\). The formal adjoint is \(e^T\overline a\); applying it twice gives \(e^Te^{-T}a=a\), because conjugation changes the sign of every \(D\). On two factors the Leibniz rule splits \(T\) into the two internal operators and the two cross operators \(\sum\partial_{\zeta}^{(1)}D_z^{(2)}\) and \(\sum\partial_{\zeta}^{(2)}D_z^{(1)}\). These constant-coefficient derivative operators commute. Expanding their exponentials to any fixed total degree, the internal terms and the cross term of the old product cancel, leaving exactly the opposite cross term in (MC9). The cancellation at degree \(\alpha\ne0\) is the finite binomial identity \(\sum_{\beta\leq\alpha}(-1)^{|\beta|}\binom\alpha\beta=0\). Truncate at degree \(J-1\); every discarded term is controlled by the ordinary composition and adjoint remainder at order \(m+m'-J\). The pieces involving \(C_1\) are smoothing by M2. Thus this formal computation proves the full differentiated finite-remainder statement, rather than assuming an unproved infinite-operator identity.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}first-\allowbreak{}order-\allowbreak{}cauchy/\allowbreak{}spacetime-\allowbreak{}symbol-\allowbreak{}composition.\allowbreak{}md:\allowbreak{}94-\allowbreak{}94}\end{unitnotes}
+\begin{standing}Original Euclidean z=(t,x), x in R\textasciicircum{}n, n>=1, zeta=(tau,xi); left quantization, D=-i partial, negative-\allowbreak{}exponential Fourier transform and inverse factor (2pi)\textasciicircum{}(-\allowbreak{}dimension).\allowbreak{} Distribution pairings are complex-linear. The mixed calculus is scalar, with real orders m,mprime; a is a global S\textasciicircum{}m\_(1,0) spacetime symbol, and b(t,x,xi) has uniform spatial S\textasciicircum{}mprime\_(1,0) estimates after every joint base derivative. All estimates use finitely many stated input seminorms at each fixed differentiated remainder. Global operators act on the original S and S prime; arbitrary local D prime requires proper localization or compact input. No isotropic spacetime class is imposed on the spatial-only symbol b itself. Here only B=b(t,x,Dx) and a full smoothing C are used; a is absent.\end{standing}
+\begin{lemma}[A spatial factor on the left preserves the full spacetime smoothing ideal and the actual operator identity]\label{ma:spacetime-mixed-8-run3}
+For each \((t,\tau)\), compose in \(x\) and let
+\(d(t,x,\tau,\xi)=b(t)\mathbin{\#_x}c(t,\tau)\).
+The spatial O3 estimates, applied with arbitrarily negative input order in (MC3), give for all prescribed derivatives and all \(N,L\)
+\begin{equation*}
+|\partial_{t,x}^{\beta}\partial_{\tau,\xi}^{\alpha}d|
+ \leq C_{N,L,\alpha,\beta}
+       \langle\tau\rangle^{-N}\langle\xi\rangle^{-L}.
+\tag{MC4}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Time derivatives distribute between the two factors and \(\tau\) derivatives fall only on \(c\); the polynomial \(\tau\) weight is constant in the spatial calculus. Take \(N=L\) arbitrarily large, and use
+\(\langle\zeta\rangle\leq\langle\tau\rangle\langle\xi\rangle\).
+This proves every full smoothing seminorm. The operator identity \(BC=\operatorname{Op}(d)\) follows by writing the full inverse time-Fourier integral for \(C\) and moving \(B(t)\) through it. On Schwartz inputs the uniform estimates (MC3) make this integral converge in every spatial Schwartz seminorm, including time derivatives. Thus the spatial composition identity applies inside the actual integral. Continuity gives the same identity on tempered distributions. Taking adjoints and applying this result to \(B^*C^*\) proves the assertion for \(CB\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}first-\allowbreak{}order-\allowbreak{}cauchy/\allowbreak{}spacetime-\allowbreak{}symbol-\allowbreak{}composition.\allowbreak{}md:\allowbreak{}36-\allowbreak{}44}
+\unituses{\ref{ma:spacetime-mixed-7-run3}, \ref{ma:joint-spacetime-schwartz-true-transpose-action-run3}, \ref{ma:euclidean-adjoint-and-composition-calculus}, \ref{ma:euclidean-gauss-distribution-parameter-agreement}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
+\begin{standing}Original Euclidean z=(t,x), x in R\textasciicircum{}n, n>=1, zeta=(tau,xi); left quantization, D=-i partial, negative-\allowbreak{}exponential Fourier transform and inverse factor (2pi)\textasciicircum{}(-\allowbreak{}dimension).\allowbreak{} Distribution pairings are complex-linear. The mixed calculus is scalar, with real orders m,mprime; a is a global S\textasciicircum{}m\_(1,0) spacetime symbol, and b(t,x,xi) has uniform spatial S\textasciicircum{}mprime\_(1,0) estimates after every joint base derivative. For the cone products some fixed epsilon>0 gives a=0 when epsilon|tau|>1 and |xi|<=epsilon|tau|.\allowbreak{} All estimates use finitely many stated input seminorms at each fixed differentiated remainder. Global operators act on the original S and S prime; arbitrary local D prime requires proper localization or compact input. No isotropic spacetime class is imposed on the spatial-only symbol b itself. \end{standing}
+\begin{lemma}[The cutoff composition with A is fully smoothing because every finite expansion coefficient vanishes]\label{ma:spacetime-mixed-11-run3}
+The full expansion of \(\chi(D_z)A\) has terms
+\((\partial_\zeta^\alpha\chi)D_z^\alpha a/\alpha!\).
+They all vanish: the cutoff and every nonzero derivative are supported inside the open zero region of \(a\). At every finite depth \(J\), O3 bounds the remainder in \(S^{m-J}\). The actual symbol therefore belongs to \(S^{-\infty}\). By M2,
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}first-\allowbreak{}order-\allowbreak{}cauchy/\allowbreak{}spacetime-\allowbreak{}symbol-\allowbreak{}composition.\allowbreak{}md:\allowbreak{}60-\allowbreak{}62}
+\unituses{\ref{ma:spacetime-mixed-10-run3}, \ref{ma:euclidean-adjoint-and-composition-calculus}}\end{unitnotes}
+\begin{standing}Original Euclidean z=(t,x), x in R\textasciicircum{}n, n>=1, zeta=(tau,xi); left quantization, D=-i partial, negative-\allowbreak{}exponential Fourier transform and inverse factor (2pi)\textasciicircum{}(-\allowbreak{}dimension).\allowbreak{} Distribution pairings are complex-linear. The mixed calculus is scalar, with real orders m,mprime; a is a global S\textasciicircum{}m\_(1,0) spacetime symbol, and b(t,x,xi) has uniform spatial S\textasciicircum{}mprime\_(1,0) estimates after every joint base derivative. For the cone products some fixed epsilon>0 gives a=0 when epsilon|tau|>1 and |xi|<=epsilon|tau|.\allowbreak{} All estimates use finitely many stated input seminorms at each fixed differentiated remainder. Global operators act on the original S and S prime; arbitrary local D prime requires proper localization or compact input. No isotropic spacetime class is imposed on the spatial-only symbol b itself. \end{standing}
+\begin{lemma}[The adjoint has a narrower-cone smoothing decomposition, not exact inherited vanishing]\label{ma:spacetime-mixed-13-run3}
+The adjoint \(A^*\) need not have an exactly zero symbol on the original cone. Its ordinary adjoint expansion shows, however, that its full symbol is smoothing on every narrower temporal cone: all terms
+\(\partial_\zeta^\alpha D_z^\alpha\overline a/\alpha!\)
+vanish there, and the full remainder has arbitrarily negative order there. Choose a cutoff \(\chi_1\) supported in that narrower cone and equal to one in a still narrower cone. Then, exactly at the full-symbol level,
+\begin{equation*}
+A^*=A_2+C_1,\qquad
+\sigma(A_2)=(1-\chi_1)\sigma(A^*),\qquad C_1\in\operatorname{Op}(S^{-\infty}).
+\tag{MC8}
+\end{equation*}
+The bounded-frequency part is smoothing as well. The symbol of \(A_2\) has the zero condition (MC1) with smaller \(\epsilon\) and a larger radial threshold, an immaterial change in M3's construction. Apply M3 to \(B^*A_2\) and M2 to \(B^*C_1\). Their sum is ordinary of order \(m+m'\); taking its full ordinary adjoint proves the same for \(AB\).
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}first-\allowbreak{}order-\allowbreak{}cauchy/\allowbreak{}spacetime-\allowbreak{}symbol-\allowbreak{}composition.\allowbreak{}md:\allowbreak{}78-\allowbreak{}86}
+\unituses{\ref{ma:euclidean-adjoint-class-and-tempered-action}, \ref{ma:euclidean-gauss-symbol-remainder-budget}, \ref{ma:spacetime-mixed-10-run3}}\end{unitnotes}
+\begin{standing}Global scalar spatial B with all uniform time-parameter S\textasciicircum{}mprime bounds, and global ordinary full smoothing C. Same Fourier and duality conventions; no cone-zero assumption is needed.\end{standing}
+\begin{lemma}[A spatial factor on the right also preserves the full spacetime smoothing ideal]\label{ma:spacetime-mixed-9-run3}
+This proves every full smoothing seminorm. The operator identity \(BC=\operatorname{Op}(d)\) follows by writing the full inverse time-Fourier integral for \(C\) and moving \(B(t)\) through it. On Schwartz inputs the uniform estimates (MC3) make this integral converge in every spatial Schwartz seminorm, including time derivatives. Thus the spatial composition identity applies inside the actual integral. Continuity gives the same identity on tempered distributions. Taking adjoints and applying this result to \(B^*C^*\) proves the assertion for \(CB\).
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}first-\allowbreak{}order-\allowbreak{}cauchy/\allowbreak{}spacetime-\allowbreak{}symbol-\allowbreak{}composition.\allowbreak{}md:\allowbreak{}47-\allowbreak{}47}
+\unituses{\ref{ma:spacetime-mixed-8-run3}, \ref{ma:joint-spacetime-schwartz-true-transpose-action-run3}, \ref{ma:euclidean-adjoint-class-and-tempered-action}}\end{unitnotes}
+\begin{standing}Original Euclidean z=(t,x), x in R\textasciicircum{}n, n>=1, zeta=(tau,xi); left quantization, D=-i partial, negative-\allowbreak{}exponential Fourier transform and inverse factor (2pi)\textasciicircum{}(-\allowbreak{}dimension).\allowbreak{} Distribution pairings are complex-linear. The mixed calculus is scalar, with real orders m,mprime; a is a global S\textasciicircum{}m\_(1,0) spacetime symbol, and b(t,x,xi) has uniform spatial S\textasciicircum{}mprime\_(1,0) estimates after every joint base derivative. For the cone products some fixed epsilon>0 gives a=0 when epsilon|tau|>1 and |xi|<=epsilon|tau|.\allowbreak{} All estimates use finitely many stated input seminorms at each fixed differentiated remainder. Global operators act on the original S and S prime; arbitrary local D prime requires proper localization or compact input. No isotropic spacetime class is imposed on the spatial-only symbol b itself. \end{standing}
+\begin{lemma}[BA has the full ordinary left expansion and every differentiated finite remainder]\label{ma:spacetime-mixed-12-run3}
+\begin{equation*}
+BA=\operatorname{Op}(b_1)A+B[\chi(D_z)A]
+       \in\operatorname{Op}(S^{m+m'}).
+\tag{MC6}
+\end{equation*}
+Its expansion is
+\begin{equation*}
+\sigma(BA)\sim\sum_\alpha\frac{1}{\alpha!}
+          (\partial_\zeta^\alpha b)D_z^\alpha a.
+\tag{MC7}
+\end{equation*}
+Indeed replacing \(b_1\) by \(b\) in any coefficient changes it by zero for the same support reason. Terms with a positive temporal component of \(\alpha\) vanish. For each \(J\) the difference from the sum over \(|\alpha|<J\) is in \(S^{m+m'-J}\), with every derivative and constants controlled by finitely many stated seminorms. The smoothing summand has every such bound by M2. This is an asymptotic expansion, without any assertion of convergence of the infinite formal series.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}first-\allowbreak{}order-\allowbreak{}cauchy/\allowbreak{}spacetime-\allowbreak{}symbol-\allowbreak{}composition.\allowbreak{}md:\allowbreak{}63-\allowbreak{}74}
+\unituses{\ref{ma:spacetime-mixed-8-run3}, \ref{ma:spacetime-mixed-10-run3}, \ref{ma:spacetime-mixed-11-run3}, \ref{ma:euclidean-adjoint-and-composition-calculus}}\end{unitnotes}
+\begin{standing}Global scalar spatial B with all uniform time-parameter spatial symbol estimates and global ordinary full smoothing C, on the original joint S and S prime. Same Fourier and duality conventions; no cone condition.\end{standing}
+\begin{unit}[The full smoothing ideal survives either spatial multiplication order]\label{ma:spacetime-mixed-2-run3}
+If \(C=\operatorname{Op}_{t,x}(c)\) with \(c\in S^{-\infty}\), then \(BC\) and \(CB\) have full ordinary smoothing symbols. Here are the estimates that matter near the temporal axis. For every \(N,L,k,\ell\),
+\begin{equation*}
+\langle\tau\rangle^N\partial_\tau^k\partial_t^\ell
+c(t,x,\tau,\xi)
+\quad\text{is uniformly bounded in }S_x^{-L}.
+\tag{MC3}
+\end{equation*}
+\end{unit}
+\begin{proof}
+Indeed any specified spatial seminorm follows from the full smoothing estimate of a sufficiently large negative order, using
+\(\langle\tau\rangle^N\langle\xi\rangle^L\leq\langle\zeta\rangle^{N+L}\).
+For each \((t,\tau)\), compose in \(x\) and let
+\(d(t,x,\tau,\xi)=b(t)\mathbin{\#_x}c(t,\tau)\).
+The spatial O3 estimates, applied with arbitrarily negative input order in (MC3), give for all prescribed derivatives and all \(N,L\)
+\begin{equation*}
+|\partial_{t,x}^{\beta}\partial_{\tau,\xi}^{\alpha}d|
+ \leq C_{N,L,\alpha,\beta}
+       \langle\tau\rangle^{-N}\langle\xi\rangle^{-L}.
+\tag{MC4}
+\end{equation*}
+Time derivatives distribute between the two factors and \(\tau\) derivatives fall only on \(c\); the polynomial \(\tau\) weight is constant in the spatial calculus. Take \(N=L\) arbitrarily large, and use
+\(\langle\zeta\rangle\leq\langle\tau\rangle\langle\xi\rangle\).
+This proves every full smoothing seminorm. The operator identity \(BC=\operatorname{Op}(d)\) follows by writing the full inverse time-Fourier integral for \(C\) and moving \(B(t)\) through it. On Schwartz inputs the uniform estimates (MC3) make this integral converge in every spatial Schwartz seminorm, including time derivatives. Thus the spatial composition identity applies inside the actual integral. Continuity gives the same identity on tempered distributions. Taking adjoints and applying this result to \(B^*C^*\) proves the assertion for \(CB\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}first-\allowbreak{}order-\allowbreak{}cauchy/\allowbreak{}spacetime-\allowbreak{}symbol-\allowbreak{}composition.\allowbreak{}md:\allowbreak{}27-\allowbreak{}33}
+\unituses{\ref{ma:spacetime-mixed-7-run3}, \ref{ma:spacetime-mixed-8-run3}, \ref{ma:spacetime-mixed-9-run3}}\end{unitnotes}
+\begin{standing}Original Euclidean z=(t,x), x in R\textasciicircum{}n, n>=1, zeta=(tau,xi); left quantization, D=-i partial, negative-\allowbreak{}exponential Fourier transform and inverse factor (2pi)\textasciicircum{}(-\allowbreak{}dimension).\allowbreak{} Distribution pairings are complex-linear. The mixed calculus is scalar, with real orders m,mprime; a is a global S\textasciicircum{}m\_(1,0) spacetime symbol, and b(t,x,xi) has uniform spatial S\textasciicircum{}mprime\_(1,0) estimates after every joint base derivative. For the cone products some fixed epsilon>0 gives a=0 when epsilon|tau|>1 and |xi|<=epsilon|tau|.\allowbreak{} All estimates use finitely many stated input seminorms at each fixed differentiated remainder. Global operators act on the original S and S prime; arbitrary local D prime requires proper localization or compact input. No isotropic spacetime class is imposed on the spatial-only symbol b itself. \end{standing}
+\begin{lemma}[AB has the full ordinary expansion including every time derivative of the spatial symbol]\label{ma:spacetime-mixed-14-run3}
+The bounded-frequency part is smoothing as well. The symbol of \(A_2\) has the zero condition (MC1) with smaller \(\epsilon\) and a larger radial threshold, an immaterial change in M3's construction. Apply M3 to \(B^*A_2\) and M2 to \(B^*C_1\). Their sum is ordinary of order \(m+m'\); taking its full ordinary adjoint proves the same for \(AB\).
+
+For clarity the resulting expansion is
+\begin{equation*}
+\sigma(AB)\sim\sum_\alpha\frac{1}{\alpha!}
+             (\partial_\zeta^\alpha a)D_z^\alpha b.
+\tag{MC9}
+\end{equation*}
+All temporal derivatives of \(b\) on the right are allowed. Here is the finite algebra behind the adjoint reversal. Write \(T=\sum_j\partial_{\zeta_j}D_{z_j}\). The formal adjoint is \(e^T\overline a\); applying it twice gives \(e^Te^{-T}a=a\), because conjugation changes the sign of every \(D\). On two factors the Leibniz rule splits \(T\) into the two internal operators and the two cross operators \(\sum\partial_{\zeta}^{(1)}D_z^{(2)}\) and \(\sum\partial_{\zeta}^{(2)}D_z^{(1)}\). These constant-coefficient derivative operators commute. Expanding their exponentials to any fixed total degree, the internal terms and the cross term of the old product cancel, leaving exactly the opposite cross term in (MC9). The cancellation at degree \(\alpha\ne0\) is the finite binomial identity \(\sum_{\beta\leq\alpha}(-1)^{|\beta|}\binom\alpha\beta=0\). Truncate at degree \(J-1\); every discarded term is controlled by the ordinary composition and adjoint remainder at order \(m+m'-J\). The pieces involving \(C_1\) are smoothing by M2. Thus this formal computation proves the full differentiated finite-remainder statement, rather than assuming an unproved infinite-operator identity.
+
+Each term of (MC9) is an ordinary symbol of its indicated order: where its \(a\) factor or derivatives are nonzero at large frequency, \(\langle\xi\rangle\) and \(\langle\zeta\rangle\) are comparable. The same reasoning also proves M3--M4 when \(a\) is merely smoothing on a temporal cone. Split it into an exactly vanishing-cone symbol and a globally smoothing symbol as in (MC8), and use M2 for both products with the latter.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}first-\allowbreak{}order-\allowbreak{}cauchy/\allowbreak{}spacetime-\allowbreak{}symbol-\allowbreak{}composition.\allowbreak{}md:\allowbreak{}86-\allowbreak{}96}
+\unituses{\ref{ma:spacetime-mixed-8-run3}, \ref{ma:spacetime-mixed-9-run3}, \ref{ma:spacetime-mixed-12-run3}, \ref{ma:spacetime-mixed-13-run3}, \ref{ma:spacetime-mixed-15-run3}, \ref{ma:euclidean-adjoint-and-composition-calculus}, \ref{ma:euclidean-adjoint-class-and-tempered-action}}\end{unitnotes}
+\begin{standing}Original Euclidean z=(t,x), x in R\textasciicircum{}n, n>=1, zeta=(tau,xi); left quantization, D=-i partial, negative-\allowbreak{}exponential Fourier transform and inverse factor (2pi)\textasciicircum{}(-\allowbreak{}dimension).\allowbreak{} Distribution pairings are complex-linear. The mixed calculus is scalar, with real orders m,mprime; a is a global S\textasciicircum{}m\_(1,0) spacetime symbol, and b(t,x,xi) has uniform spatial S\textasciicircum{}mprime\_(1,0) estimates after every joint base derivative. For the cone products some fixed epsilon>0 gives a=0 when epsilon|tau|>1 and |xi|<=epsilon|tau|.\allowbreak{} All estimates use finitely many stated input seminorms at each fixed differentiated remainder. Global operators act on the original S and S prime; arbitrary local D prime requires proper localization or compact input. No isotropic spacetime class is imposed on the spatial-only symbol b itself. \end{standing}
+\begin{unit}[Classes, original joint operator domains and the two mixed ordinary product conclusions]\label{ma:spacetime-mixed-1-run3}
+Write \(z=(t,x)\), \(\zeta=(\tau,\xi)\), with left quantization and \(D=-i\partial\). Suppose \(a\in S^m_{1,0}(\mathbb R^{1+n}_z\times\mathbb R^{1+n}_\zeta)\) and
+\begin{equation*}
+a(z,\tau,\xi)=0\quad\text{if }\epsilon|\tau|>1,
+\quad |\xi|\leq\epsilon|\tau|.
+\tag{MC1}
+\end{equation*}
+Let \(b(t,x,\xi)\) satisfy
+\begin{equation*}
+|\partial_{t,x}^{\beta}\partial_\xi^\alpha b|
+ \leq C_{\alpha\beta}\langle\xi\rangle^{m'-|\alpha|}.
+\tag{MC2}
+\end{equation*}
+Set \(A=\operatorname{Op}_{t,x}(a)\), \(B=b(t,x,D_x)\). The conclusion is that both \(BA\) and \(AB\) are ordinary spacetime operators of order \(m+m'\). Their symbols have the usual full left expansions, with all differentiated remainder estimates. Local versions follow by extending coefficients after a compact base cutoff; throughout the proof the bounds are global.
+\end{unit}
+\begin{proof}
+We use the included ordinary calculus, O1--O6: Schwartz continuity and distributional extensions, composition, adjoints, and complete amplitude/off-diagonal estimates. O3's estimates are continuous in finitely many input symbol seminorms at every fixed output seminorm. Consequently they apply uniformly to an extra parameter, and differentiation in that parameter follows by the product rule, first in the regularized integrals and then in their proved seminorm limits. This is a consequence of those estimates, rather than an additional parameter theorem.
+
+In particular \(B\) and its adjoint preserve spacetime Schwartz functions. For \(\partial_t^kBv\), expand the finite sum of \((\partial_t^j b)(t,x,D_x)\partial_t^{k-j}v\). Each spatial Schwartz estimate is uniform in \(t\), and time weights commute with the spatial operator. Every joint Schwartz seminorm is therefore bounded by finitely many input ones. The spatial adjoint is \(B^*=b^*(t,x,D_x)\), with \(b^*\) satisfying (MC2), by O3 and the same differentiated estimates. This proves the consistent extension to joint tempered distributions by transposition.
+
+\par\noindent\textbf{M2. The full smoothing ideal survives a spatial factor}\par 
+
+If \(C=\operatorname{Op}_{t,x}(c)\) with \(c\in S^{-\infty}\), then \(BC\) and \(CB\) have full ordinary smoothing symbols. Here are the estimates that matter near the temporal axis. For every \(N,L,k,\ell\),
+\begin{equation*}
+\langle\tau\rangle^N\partial_\tau^k\partial_t^\ell
+c(t,x,\tau,\xi)
+\quad\text{is uniformly bounded in }S_x^{-L}.
+\tag{MC3}
+\end{equation*}
+Indeed any specified spatial seminorm follows from the full smoothing estimate of a sufficiently large negative order, using
+\(\langle\tau\rangle^N\langle\xi\rangle^L\leq\langle\zeta\rangle^{N+L}\).
+For each \((t,\tau)\), compose in \(x\) and let
+\(d(t,x,\tau,\xi)=b(t)\mathbin{\#_x}c(t,\tau)\).
+The spatial O3 estimates, applied with arbitrarily negative input order in (MC3), give for all prescribed derivatives and all \(N,L\)
+\begin{equation*}
+|\partial_{t,x}^{\beta}\partial_{\tau,\xi}^{\alpha}d|
+ \leq C_{N,L,\alpha,\beta}
+       \langle\tau\rangle^{-N}\langle\xi\rangle^{-L}.
+\tag{MC4}
+\end{equation*}
+Time derivatives distribute between the two factors and \(\tau\) derivatives fall only on \(c\); the polynomial \(\tau\) weight is constant in the spatial calculus. Take \(N=L\) arbitrarily large, and use
+\(\langle\zeta\rangle\leq\langle\tau\rangle\langle\xi\rangle\).
+This proves every full smoothing seminorm. The operator identity \(BC=\operatorname{Op}(d)\) follows by writing the full inverse time-Fourier integral for \(C\) and moving \(B(t)\) through it. On Schwartz inputs the uniform estimates (MC3) make this integral converge in every spatial Schwartz seminorm, including time derivatives. Thus the spatial composition identity applies inside the actual integral. Continuity gives the same identity on tempered distributions. Taking adjoints and applying this result to \(B^*C^*\) proves the assertion for \(CB\).
+
+\par\noindent\textbf{M3. The product with the spatial operator on the left}\par 
+
+Choose a smooth frequency cutoff \(\chi(\tau,\xi)\in S^0\), supported strictly inside the region where (MC1) gives zero, and equal to one on a narrower temporal cone at sufficiently large frequency. It can be obtained by multiplying a radial high-frequency cutoff and a smooth angular cutoff whose closed support satisfies \(|\xi|<\epsilon|\tau|\), with a positive margin. Increase the radial threshold so that \(\epsilon|\tau|>1\) throughout its support. The earlier bump construction supplies both cutoffs. On the high-frequency support of \(1-\chi\),
+\(\langle\xi\rangle\) and \(\langle\zeta\rangle\) are comparable. Hence
+\begin{equation*}
+b_1(z,\zeta)=(1-\chi(\zeta))b(z,\xi)\in S^{m'},
+\qquad B=\operatorname{Op}(b_1)+B\chi(D_z).
+\tag{MC5}
+\end{equation*}
+The identity is exact: right multiplication by a frequency multiplier multiplies a left symbol without derivative corrections. To verify the class for every real \(m'\), use comparability on each term containing \(1-\chi\), and on every derivative of the cutoff. Positive \(\tau\) derivatives of \(b\) vanish. In the bounded-frequency region all remaining derivatives are bounded. This proves every required isotropic loss, including when the resulting exponent is negative.
+
+The full expansion of \(\chi(D_z)A\) has terms
+\((\partial_\zeta^\alpha\chi)D_z^\alpha a/\alpha!\).
+They all vanish: the cutoff and every nonzero derivative are supported inside the open zero region of \(a\). At every finite depth \(J\), O3 bounds the remainder in \(S^{m-J}\). The actual symbol therefore belongs to \(S^{-\infty}\). By M2,
+\begin{equation*}
+BA=\operatorname{Op}(b_1)A+B[\chi(D_z)A]
+       \in\operatorname{Op}(S^{m+m'}).
+\tag{MC6}
+\end{equation*}
+Its expansion is
+\begin{equation*}
+\sigma(BA)\sim\sum_\alpha\frac{1}{\alpha!}
+          (\partial_\zeta^\alpha b)D_z^\alpha a.
+\tag{MC7}
+\end{equation*}
+Indeed replacing \(b_1\) by \(b\) in any coefficient changes it by zero for the same support reason. Terms with a positive temporal component of \(\alpha\) vanish. For each \(J\) the difference from the sum over \(|\alpha|<J\) is in \(S^{m+m'-J}\), with every derivative and constants controlled by finitely many stated seminorms. The smoothing summand has every such bound by M2. This is an asymptotic expansion, without any assertion of convergence of the infinite formal series.
+
+\par\noindent\textbf{M4. The other multiplication order and all remainder terms}\par 
+
+The adjoint \(A^*\) need not have an exactly zero symbol on the original cone. Its ordinary adjoint expansion shows, however, that its full symbol is smoothing on every narrower temporal cone: all terms
+\(\partial_\zeta^\alpha D_z^\alpha\overline a/\alpha!\)
+vanish there, and the full remainder has arbitrarily negative order there. Choose a cutoff \(\chi_1\) supported in that narrower cone and equal to one in a still narrower cone. Then, exactly at the full-symbol level,
+\begin{equation*}
+A^*=A_2+C_1,\qquad
+\sigma(A_2)=(1-\chi_1)\sigma(A^*),\qquad C_1\in\operatorname{Op}(S^{-\infty}).
+\tag{MC8}
+\end{equation*}
+The bounded-frequency part is smoothing as well. The symbol of \(A_2\) has the zero condition (MC1) with smaller \(\epsilon\) and a larger radial threshold, an immaterial change in M3's construction. Apply M3 to \(B^*A_2\) and M2 to \(B^*C_1\). Their sum is ordinary of order \(m+m'\); taking its full ordinary adjoint proves the same for \(AB\).
+
+For clarity the resulting expansion is
+\begin{equation*}
+\sigma(AB)\sim\sum_\alpha\frac{1}{\alpha!}
+             (\partial_\zeta^\alpha a)D_z^\alpha b.
+\tag{MC9}
+\end{equation*}
+All temporal derivatives of \(b\) on the right are allowed. Here is the finite algebra behind the adjoint reversal. Write \(T=\sum_j\partial_{\zeta_j}D_{z_j}\). The formal adjoint is \(e^T\overline a\); applying it twice gives \(e^Te^{-T}a=a\), because conjugation changes the sign of every \(D\). On two factors the Leibniz rule splits \(T\) into the two internal operators and the two cross operators \(\sum\partial_{\zeta}^{(1)}D_z^{(2)}\) and \(\sum\partial_{\zeta}^{(2)}D_z^{(1)}\). These constant-coefficient derivative operators commute. Expanding their exponentials to any fixed total degree, the internal terms and the cross term of the old product cancel, leaving exactly the opposite cross term in (MC9). The cancellation at degree \(\alpha\ne0\) is the finite binomial identity \(\sum_{\beta\leq\alpha}(-1)^{|\beta|}\binom\alpha\beta=0\). Truncate at degree \(J-1\); every discarded term is controlled by the ordinary composition and adjoint remainder at order \(m+m'-J\). The pieces involving \(C_1\) are smoothing by M2. Thus this formal computation proves the full differentiated finite-remainder statement, rather than assuming an unproved infinite-operator identity.
+
+Each term of (MC9) is an ordinary symbol of its indicated order: where its \(a\) factor or derivatives are nonzero at large frequency, \(\langle\xi\rangle\) and \(\langle\zeta\rangle\) are comparable. The same reasoning also proves M3--M4 when \(a\) is merely smoothing on a temporal cone. Split it into an exactly vanishing-cone symbol and a globally smoothing symbol as in (MC8), and use M2 for both products with the latter.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}first-\allowbreak{}order-\allowbreak{}cauchy/\allowbreak{}spacetime-\allowbreak{}symbol-\allowbreak{}composition.\allowbreak{}md:\allowbreak{}7-\allowbreak{}23}
+\unituses{\ref{ma:joint-spacetime-schwartz-true-transpose-action-run3}, \ref{ma:spacetime-mixed-12-run3}, \ref{ma:spacetime-mixed-14-run3}, \ref{ma:euclidean-gauss-distribution-parameter-agreement}, \ref{ma:euclidean-adjoint-and-composition-calculus}, \ref{ma:euclidean-adjoint-class-and-tempered-action}}\end{unitnotes}
+\begin{standing}Original Euclidean z=(t,x), x in R\textasciicircum{}n, n>=1, zeta=(tau,xi); left quantization, D=-i partial, negative-\allowbreak{}exponential Fourier transform and inverse factor (2pi)\textasciicircum{}(-\allowbreak{}dimension).\allowbreak{} Distribution pairings are complex-linear. The mixed calculus is scalar, with real orders m,mprime; a is a global S\textasciicircum{}m\_(1,0) spacetime symbol, and b(t,x,xi) has uniform spatial S\textasciicircum{}mprime\_(1,0) estimates after every joint base derivative. For the cone products some fixed epsilon>0 gives a=0 when epsilon|tau|>1 and |xi|<=epsilon|tau|.\allowbreak{} All estimates use finitely many stated input seminorms at each fixed differentiated remainder. Global operators act on the original S and S prime; arbitrary local D prime requires proper localization or compact input. No isotropic spacetime class is imposed on the spatial-only symbol b itself. \end{standing}
+\begin{unit}[The spatial-left product has an ordinary full symbol and its complete finite-remainder expansion]\label{ma:spacetime-mixed-3-run3}
+Choose a smooth frequency cutoff \(\chi(\tau,\xi)\in S^0\), supported strictly inside the region where (MC1) gives zero, and equal to one on a narrower temporal cone at sufficiently large frequency. It can be obtained by multiplying a radial high-frequency cutoff and a smooth angular cutoff whose closed support satisfies \(|\xi|<\epsilon|\tau|\), with a positive margin. Increase the radial threshold so that \(\epsilon|\tau|>1\) throughout its support. The earlier bump construction supplies both cutoffs. On the high-frequency support of \(1-\chi\),
+\(\langle\xi\rangle\) and \(\langle\zeta\rangle\) are comparable. Hence
+\begin{equation*}
+b_1(z,\zeta)=(1-\chi(\zeta))b(z,\xi)\in S^{m'},
+\qquad B=\operatorname{Op}(b_1)+B\chi(D_z).
+\tag{MC5}
+\end{equation*}
+The identity is exact: right multiplication by a frequency multiplier multiplies a left symbol without derivative corrections. To verify the class for every real \(m'\), use comparability on each term containing \(1-\chi\), and on every derivative of the cutoff. Positive \(\tau\) derivatives of \(b\) vanish. In the bounded-frequency region all remaining derivatives are bounded. This proves every required isotropic loss, including when the resulting exponent is negative.
+
+The full expansion of \(\chi(D_z)A\) has terms
+\((\partial_\zeta^\alpha\chi)D_z^\alpha a/\alpha!\).
+They all vanish: the cutoff and every nonzero derivative are supported inside the open zero region of \(a\). At every finite depth \(J\), O3 bounds the remainder in \(S^{m-J}\). The actual symbol therefore belongs to \(S^{-\infty}\). By M2,
+\begin{equation*}
+BA=\operatorname{Op}(b_1)A+B[\chi(D_z)A]
+       \in\operatorname{Op}(S^{m+m'}).
+\tag{MC6}
+\end{equation*}
+Its expansion is
+\begin{equation*}
+\sigma(BA)\sim\sum_\alpha\frac{1}{\alpha!}
+          (\partial_\zeta^\alpha b)D_z^\alpha a.
+\tag{MC7}
+\end{equation*}
+Indeed replacing \(b_1\) by \(b\) in any coefficient changes it by zero for the same support reason. Terms with a positive temporal component of \(\alpha\) vanish. For each \(J\) the difference from the sum over \(|\alpha|<J\) is in \(S^{m+m'-J}\), with every derivative and constants controlled by finitely many stated seminorms. The smoothing summand has every such bound by M2. This is an asymptotic expansion, without any assertion of convergence of the infinite formal series.
+\end{unit}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}first-\allowbreak{}order-\allowbreak{}cauchy/\allowbreak{}spacetime-\allowbreak{}symbol-\allowbreak{}composition.\allowbreak{}md:\allowbreak{}51-\allowbreak{}74}
+\unituses{\ref{ma:spacetime-mixed-2-run3}, \ref{ma:spacetime-mixed-10-run3}, \ref{ma:spacetime-mixed-11-run3}, \ref{ma:spacetime-mixed-12-run3}}\end{unitnotes}
+\begin{standing}Original Euclidean z=(t,x), x in R\textasciicircum{}n, n>=1, zeta=(tau,xi); left quantization, D=-i partial, negative-\allowbreak{}exponential Fourier transform and inverse factor (2pi)\textasciicircum{}(-\allowbreak{}dimension).\allowbreak{} Distribution pairings are complex-linear. The mixed calculus is scalar, with real orders m,mprime; a is a global S\textasciicircum{}m\_(1,0) spacetime symbol, and b(t,x,xi) has uniform spatial S\textasciicircum{}mprime\_(1,0) estimates after every joint base derivative. Instead a and all its derivatives have arbitrary negative full order on a fixed high-frequency temporal cone, with uniform constants after restricting to a narrower cone. All estimates use finitely many stated input seminorms at each fixed differentiated remainder. Global operators act on the original S and S prime; arbitrary local D prime requires proper localization or compact input. No isotropic spacetime class is imposed on the spatial-only symbol b itself. \end{standing}
+\begin{lemma}[The two product theorems remain valid when a is only smoothing on a temporal cone]\label{ma:spacetime-mixed-16-run3}
+Each term of (MC9) is an ordinary symbol of its indicated order: where its \(a\) factor or derivatives are nonzero at large frequency, \(\langle\xi\rangle\) and \(\langle\zeta\rangle\) are comparable. The same reasoning also proves M3--M4 when \(a\) is merely smoothing on a temporal cone. Split it into an exactly vanishing-cone symbol and a globally smoothing symbol as in (MC8), and use M2 for both products with the latter.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}first-\allowbreak{}order-\allowbreak{}cauchy/\allowbreak{}spacetime-\allowbreak{}symbol-\allowbreak{}composition.\allowbreak{}md:\allowbreak{}96-\allowbreak{}96}
+\unituses{\ref{ma:spacetime-mixed-8-run3}, \ref{ma:spacetime-mixed-9-run3}, \ref{ma:spacetime-mixed-10-run3}, \ref{ma:spacetime-mixed-12-run3}, \ref{ma:spacetime-mixed-14-run3}}\end{unitnotes}
+\begin{standing}Original Euclidean z=(t,x), x in R\textasciicircum{}n, n>=1, zeta=(tau,xi); left quantization, D=-i partial, negative-\allowbreak{}exponential Fourier transform and inverse factor (2pi)\textasciicircum{}(-\allowbreak{}dimension).\allowbreak{} Distribution pairings are complex-linear. The mixed calculus is scalar, with real orders m,mprime; a is a global S\textasciicircum{}m\_(1,0) spacetime symbol, and b(t,x,xi) has uniform spatial S\textasciicircum{}mprime\_(1,0) estimates after every joint base derivative. For the cone products some fixed epsilon>0 gives a=0 when epsilon|tau|>1 and |xi|<=epsilon|tau|.\allowbreak{} All estimates use finitely many stated input seminorms at each fixed differentiated remainder. Global operators act on the original S and S prime; arbitrary local D prime requires proper localization or compact input. No isotropic spacetime class is imposed on the spatial-only symbol b itself. \end{standing}
+\begin{unit}[The spatial-right product has an ordinary full symbol, its expansion and the weaker cone variant]\label{ma:spacetime-mixed-4-run3}
+The adjoint \(A^*\) need not have an exactly zero symbol on the original cone. Its ordinary adjoint expansion shows, however, that its full symbol is smoothing on every narrower temporal cone: all terms
+\(\partial_\zeta^\alpha D_z^\alpha\overline a/\alpha!\)
+vanish there, and the full remainder has arbitrarily negative order there. Choose a cutoff \(\chi_1\) supported in that narrower cone and equal to one in a still narrower cone. Then, exactly at the full-symbol level,
+\begin{equation*}
+A^*=A_2+C_1,\qquad
+\sigma(A_2)=(1-\chi_1)\sigma(A^*),\qquad C_1\in\operatorname{Op}(S^{-\infty}).
+\tag{MC8}
+\end{equation*}
+The bounded-frequency part is smoothing as well. The symbol of \(A_2\) has the zero condition (MC1) with smaller \(\epsilon\) and a larger radial threshold, an immaterial change in M3's construction. Apply M3 to \(B^*A_2\) and M2 to \(B^*C_1\). Their sum is ordinary of order \(m+m'\); taking its full ordinary adjoint proves the same for \(AB\).
+
+For clarity the resulting expansion is
+\begin{equation*}
+\sigma(AB)\sim\sum_\alpha\frac{1}{\alpha!}
+             (\partial_\zeta^\alpha a)D_z^\alpha b.
+\tag{MC9}
+\end{equation*}
+All temporal derivatives of \(b\) on the right are allowed. Here is the finite algebra behind the adjoint reversal. Write \(T=\sum_j\partial_{\zeta_j}D_{z_j}\). The formal adjoint is \(e^T\overline a\); applying it twice gives \(e^Te^{-T}a=a\), because conjugation changes the sign of every \(D\). On two factors the Leibniz rule splits \(T\) into the two internal operators and the two cross operators \(\sum\partial_{\zeta}^{(1)}D_z^{(2)}\) and \(\sum\partial_{\zeta}^{(2)}D_z^{(1)}\). These constant-coefficient derivative operators commute. Expanding their exponentials to any fixed total degree, the internal terms and the cross term of the old product cancel, leaving exactly the opposite cross term in (MC9). The cancellation at degree \(\alpha\ne0\) is the finite binomial identity \(\sum_{\beta\leq\alpha}(-1)^{|\beta|}\binom\alpha\beta=0\). Truncate at degree \(J-1\); every discarded term is controlled by the ordinary composition and adjoint remainder at order \(m+m'-J\). The pieces involving \(C_1\) are smoothing by M2. Thus this formal computation proves the full differentiated finite-remainder statement, rather than assuming an unproved infinite-operator identity.
+
+Each term of (MC9) is an ordinary symbol of its indicated order: where its \(a\) factor or derivatives are nonzero at large frequency, \(\langle\xi\rangle\) and \(\langle\zeta\rangle\) are comparable. The same reasoning also proves M3--M4 when \(a\) is merely smoothing on a temporal cone. Split it into an exactly vanishing-cone symbol and a globally smoothing symbol as in (MC8), and use M2 for both products with the latter.
+\end{unit}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}first-\allowbreak{}order-\allowbreak{}cauchy/\allowbreak{}spacetime-\allowbreak{}symbol-\allowbreak{}composition.\allowbreak{}md:\allowbreak{}78-\allowbreak{}96}
+\unituses{\ref{ma:spacetime-mixed-2-run3}, \ref{ma:spacetime-mixed-3-run3}, \ref{ma:spacetime-mixed-13-run3}, \ref{ma:spacetime-mixed-14-run3}, \ref{ma:spacetime-mixed-15-run3}, \ref{ma:spacetime-mixed-16-run3}}\end{unitnotes}
+
 \section{Mixed symbol algebra and cutoff inverses}
 \begin{standing}n>=1, x=(y,r), xi=(eta,kappa), R=1+|xi|, T=1+|eta|; for n1 there is no tangential variable and T=1. The coefficient spaces are fixed finite-dimensional complex Hermitian spaces, operator norms and ordered products are retained. Every symbol estimate is global in x. A normal derivative lowers the R exponent, a tangential derivative lowers the T exponent, and base derivatives cost no weight. m,b are arbitrary real numbers; the seminorm p\_(m,b,L) takes all base/\allowbreak{}tangential/\allowbreak{}normal derivatives of total order at most L.\end{standing}
 \begin{definition}[mixed boundary the two frequency orders use the original global symbol seminorms]\label{ma:mixed-boundary-the-two-frequency-orders-use-the-original-global-symbol-seminorms}
@@ -8613,6 +8891,39 @@ For clarity, the norm and tail assertions in this last calculation have the same
 \end{lemma}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}diffractive-\allowbreak{}phase-\allowbreak{}neighborhoods.\allowbreak{}md:\allowbreak{}1674-\allowbreak{}1676}
 \unituses{\ref{ma:diffractive-reflection-reconstruction-finite-full-products-retain-the-normal-inverse-power-tail}, \ref{ma:diffractive-separated-roots-finite-product-remainders-make-the-Riccati-roots-actual-bounded-operators}, \ref{ma:an06-real-root-the-semiclassical-scalar-norm-keeps-coefficient-one-before-the-h-error}}\end{unitnotes}
+
+\section{One sided trace integral03}
+\begin{standing}Fixed compact product-collar localization, normal variable r inward, D\_r=-i partial and inverse normal Fourier factor 1/(2pi). Finite matrix symbol h has integer normal degree mu and arbitrary real tangential order ell, every mixed derivative estimate, and the same full Laurent coefficients on both normal tails. The smooth weights are lambda=(1+|eta|²)\textasciicircum{}(1/\allowbreak{}2), q=(lambda²+kappa²)\textasciicircum{}(1/\allowbreak{}2); no derivative of 1+|eta| is taken. Tangential dimension 0 is allowed with lambda=1. \end{standing}
+\begin{lemma}[The full triangular lower-pole model retains the real tangential order and exact factor side]\label{ma:an-04-one-sided-trace-symbols-12-the-full-triangular-lower-pole-model-retains-the-real-tangential-order-and-exact-factor-side}
+For a finite length \(L\), define the complete coefficient symbols
+\begin{equation*}
+u_0=h_0,\qquad
+ u_n=h_n-\sum_{j<n}\binom{\mu-j}{n-j}
+                       u_j(i\lambda)^{n-j},\qquad
+ v_L=\sum_{j<L}u_j(\kappa+i\lambda)^{\mu-j}.
+\tag{TS3}
+\end{equation*}
+The coefficients are matrices and their order is fixed. Multiplication by the scalar factor is on the right; it represents the exact right tangential Fourier multiplier, so it creates no omitted composition terms. Induction gives \(u_j\in S_{\rm tan}^{\ell+j}\) with every base derivative.
+\end{lemma}
+\begin{proof}
+The coefficient of \(\kappa^{\mu-n}\) in TS3 is exactly \(h_n\). To control the remainder, apply the real-parameter Taylor integral to \((1+tz)^{\mu-j}\), with \(z=i\lambda/\kappa\), \(0\le t\le1\), and \(|z|\le1/2\). Derivatives of this rational function are bounded because \(|1+tz|\ge1/2\); nonnegative exponents give the same finite polynomial calculation. Before multiplying by \(u_j\), the length-\(L-j\) remainder has bound \(C|\kappa|^{\mu-L-v}T^{L-j-|\alpha|}\). The product rule and the order \(\ell+j\) of \(u_j\) therefore give
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261007-\allowbreak{}one-\allowbreak{}sided-\allowbreak{}trace-\allowbreak{}symbols/\allowbreak{}one-\allowbreak{}sided-\allowbreak{}trace-\allowbreak{}symbols.\allowbreak{}md:\allowbreak{}38-\allowbreak{}46}
+\unituses{\ref{ma:an-04-halfspace-layers-25-exact-finite-lower-pole-coefficient-recursion-matches-the-complete-two-tail-normal-expansion}, \ref{ma:mixed-sobolev-every-real-bracket-power-has-a-finite-exact-polynomial-derivative-recursion}, \ref{ma:mixed-sobolev-coefficient-sums-give-explicit-bracket-derivative-bounds-including-the-empty-dimension}}\end{unitnotes}
+\begin{standing}Fixed compact product-collar localization, normal variable r inward, D\_r=-i partial and inverse normal Fourier factor 1/(2pi). Finite matrix symbol h has integer normal degree mu and arbitrary real tangential order ell, every mixed derivative estimate, and the same full Laurent coefficients on both normal tails. The smooth weights are lambda=(1+|eta|²)\textasciicircum{}(1/\allowbreak{}2), q=(lambda²+kappa²)\textasciicircum{}(1/\allowbreak{}2); no derivative of 1+|eta| is taken. Tangential dimension 0 is allowed with lambda=1. \end{standing}
+\begin{lemma}[The model remainder has every global mixed derivative at the improved normal degree]\label{ma:an-04-one-sided-trace-symbols-13-the-model-remainder-has-every-global-mixed-derivative-at-the-improved-normal-degree}
+The coefficient of \(\kappa^{\mu-n}\) in TS3 is exactly \(h_n\). To control the remainder, apply the real-parameter Taylor integral to \((1+tz)^{\mu-j}\), with \(z=i\lambda/\kappa\), \(0\le t\le1\), and \(|z|\le1/2\). Derivatives of this rational function are bounded because \(|1+tz|\ge1/2\); nonnegative exponents give the same finite polynomial calculation. Before multiplying by \(u_j\), the length-\(L-j\) remainder has bound \(C|\kappa|^{\mu-L-v}T^{L-j-|\alpha|}\). The product rule and the order \(\ell+j\) of \(u_j\) therefore give
+\begin{equation*}
+g_L=h-v_L\in S^{\mu-L,\ell+L},\qquad
+ |\partial_{y,r}^{\beta}\partial_\eta^\alpha\partial_\kappa^v g_L|
+       \le C R^{\mu-L-v}T^{\ell+L-|\alpha|}.
+\tag{TS4}
+\end{equation*}
+This proves the estimate on both high-normal cones. On the remaining region \(|\kappa|\le C'T\), use \(|\kappa+i\lambda|=q\) and comparability of \(R,T,q,\lambda\) there. Every differentiated original or model term is bounded by \(CT^{\mu+\ell-v-|\alpha|}\), exactly TS4 on that region. The bounds for derivatives of \(\lambda\) are MH:B2. Thus every derivative in TS4 is proved globally. Each full model summand also has order \((\mu,\ell)\), since
+\(R^{\mu-j-v}T^{\ell+j-|\alpha|}\le R^{\mu-v}T^{\ell-|\alpha|}\).
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261007-\allowbreak{}one-\allowbreak{}sided-\allowbreak{}trace-\allowbreak{}symbols/\allowbreak{}one-\allowbreak{}sided-\allowbreak{}trace-\allowbreak{}symbols.\allowbreak{}md:\allowbreak{}48-\allowbreak{}56}
+\unituses{\ref{ma:an-04-one-sided-trace-symbols-12-the-full-triangular-lower-pole-model-retains-the-real-tangential-order-and-exact-factor-side}, \ref{ma:an-04-halfspace-layers-26-the-exact-flat-finite-model-leaves-the-full-differentiated-mixed-remainder-of-order-a-minus-l-and-l}, \ref{ma:mixed-sobolev-every-real-bracket-power-has-a-finite-exact-polynomial-derivative-recursion}, \ref{ma:mixed-sobolev-coefficient-sums-give-explicit-bracket-derivative-bounds-including-the-empty-dimension}, \ref{ma:an-04-paired-normal-composition-18-the-signed-peetre-ratios-hold-separately-for-the-tangential-and-full-one-plus-norm-weights}}\end{unitnotes}
 
 \section{Ordinary conormal amplitudes and endpoint regularity}
 \begin{standing}Fourier phase exp(-i*x dot xi), inverse coefficient (2*pi)\textasciicircum{}(-\allowbreak{}dimension), D=-i*partial. Locally x=(t,z) in R\textasciicircum{}k times R\textasciicircum{}(n-k), 1<=k<=n, Y=\{t=0\}; codimension zero is explicitly the smooth case. Ordinary S\textasciicircum{}r\_(1,0) bounds are uniform on each compact base set, or globally only when expressly stated. Sections 1–7 use ordinary symbols, with no unstated polyhomogeneous expansion. Complex homogeneous degrees use their real parts in ordinary estimates. The unnormalized normal integral C4 has no inverse coefficient; the half-density normalization C18 is introduced separately. \end{standing}
