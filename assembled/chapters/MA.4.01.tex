@@ -232,6 +232,570 @@ Since \(C+C\subset C\), the first expression constructs a solution with the pres
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}causal-\allowbreak{}point-\allowbreak{}sources-\allowbreak{}and-\allowbreak{}characteristic-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}68-\allowbreak{}75}
 \unituses{\ref{ma:convolution-on-properly-summing-supports}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}}\end{unitnotes}
 
+\section{Circle fundamental solutions}
+\begin{standing}n>=1,p is a nonzero complex polynomial of degree m>=0 and D=-i partial. The full strength tilde p is the square root of the sum of absolute squares of all polynomial derivatives, including order zero. V\_p consists of all q with bounded ratio tilde q/tilde p, with that exact supremum norm. Fourier uses exp(-ix dot xi), inverse factor(2pi)\textasciicircum{}(-n), and complex bilinear distribution pairings. The original continuous family is p\_x=p+sum c\_nu(x)p\_nu, with p\_nu in V\_p and c\_nu(x0)=0. Every local operator acts on the stated original U; coefficient multiplication occurs only on controlled L2 derivatives. The frozen p is nonzero with degree m. For m>=1,W=\{0,1/\allowbreak{}m,.\allowbreak{}.\allowbreak{}.\allowbreak{},1\}\textasciicircum{}n,M=(m+1)\textasciicircum{}n,A\_\allowbreak{}(w,alpha)=w\textasciicircum{}alpha,L=||A\textasciicircum{}-\allowbreak{}1||2,H=m!L sqrt(M),radii1+l/\allowbreak{}m,epsilon1/\allowbreak{}(3m),kappa=(1/\allowbreak{}(24m))\textasciicircum{}m/\allowbreak{}[H(m+1)].\allowbreak{} Theta is the first maximizing grid point and rho the first admissible radius; zeta=rho exp(it)theta. Degree zero uses theta0,rho1,kappa1.\allowbreak{} Every coordinate of zeta has modulus<=2. The grid/root-count calculation is for m>=1; the separately stated degree-zero case is direct.\end{standing}
+\begin{lemma}[Evaluation on the original finite product grid gives an invertible square coefficient matrix]\label{ma:finite-product-grid-evaluation-is-invertible-with-the-original-matrix}
+Let
+
+\begin{equation*}
+W=\{(j_1/m,\ldots,j_n/m):0\leq j_\ell\leq m\},\qquad M=(m+1)^n.
+\tag{CS10}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Index a square matrix \(A\) by \(w\in W\) and \(\alpha\in\{0,\ldots,m\}^n\), with \(A_{w,\alpha}=w^\alpha\). This matrix is invertible. In one variable, evaluation at the \(m+1\) distinct points has zero kernel, because a polynomial of degree at most \(m\) with those zeros is zero. In several variables, apply that one-variable statement successively in each coordinate; a polynomial with degree at most \(m\) separately in each variable and zero at the full product grid has every coefficient zero. Domain and codomain both have dimension \(M\), proving invertibility. Put
+
+\begin{equation*}
+L=\|A^{-1}\|_{\ell^2\to\ell^2},\qquad H=m!L\sqrt M.
+\tag{CS11}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1499-\allowbreak{}1510}
+\unituses{\texttt{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}stable-\allowbreak{}prerequisite-\allowbreak{}bridges\#\allowbreak{}13}, \ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-rank-nullity-and-quotients}}\end{unitnotes}
+\begin{standing}n>=1,p is a nonzero complex polynomial of degree m>=0 and D=-i partial. The full strength tilde p is the square root of the sum of absolute squares of all polynomial derivatives, including order zero. V\_p consists of all q with bounded ratio tilde q/tilde p, with that exact supremum norm. Fourier uses exp(-ix dot xi), inverse factor(2pi)\textasciicircum{}(-n), and complex bilinear distribution pairings. The original continuous family is p\_x=p+sum c\_nu(x)p\_nu, with p\_nu in V\_p and c\_nu(x0)=0. Every local operator acts on the stated original U; coefficient multiplication occurs only on controlled L2 derivatives. The frozen p is nonzero with degree m. For m>=1,W=\{0,1/\allowbreak{}m,.\allowbreak{}.\allowbreak{}.\allowbreak{},1\}\textasciicircum{}n,M=(m+1)\textasciicircum{}n,A\_\allowbreak{}(w,alpha)=w\textasciicircum{}alpha,L=||A\textasciicircum{}-\allowbreak{}1||2,H=m!L sqrt(M),radii1+l/\allowbreak{}m,epsilon1/\allowbreak{}(3m),kappa=(1/\allowbreak{}(24m))\textasciicircum{}m/\allowbreak{}[H(m+1)].\allowbreak{} Theta is the first maximizing grid point and rho the first admissible radius; zeta=rho exp(it)theta. Degree zero uses theta0,rho1,kappa1.\allowbreak{} Every coordinate of zeta has modulus<=2. The grid/root-count calculation is for m>=1; the separately stated degree-zero case is direct.\end{standing}
+\begin{lemma}[A nonzero polynomial of degree at most m has one of m+1 explicit circles uniformly separated from all its roots]\label{ma:one-of-finitely-many-radii-avoids-every-root-with-a-full-coefficient-bound}
+Here is the required one-variable circle calculation in full. For any nonzero \(r(z)=a_d\prod_{j=1}^d(z-\lambda_j)\), \(d\leq m\), set
+
+\begin{equation*}
+R_\ell=1+\ell/m\quad(0\leq\ell\leq m),\qquad
+ \varepsilon=1/(3m).
+\tag{CS15}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+A fixed root modulus excludes at most one of the \(m+1\) radii by the condition \(\big||\lambda_j|-R_\ell\big|<\varepsilon\), since the radii are separated by \(1/m>2\varepsilon\). There are at most \(m\) roots counted with multiplicity. Consequently some \(R_\ell\) has \(\big||\lambda_j|-R_\ell\big|\geq\varepsilon\) for every root. For \(|z|=R_\ell\): if \(|\lambda_j|\leq4\), then
+
+\[
+ |z-\lambda_j|\geq\varepsilon
+             \geq(\varepsilon/4)\max(1,|\lambda_j|);
+\]
+
+if \(|\lambda_j|>4\), then
+
+\[
+ |z-\lambda_j|\geq|\lambda_j|-2
+             >|\lambda_j|/2
+             \geq(\varepsilon/4)\max(1,|\lambda_j|).
+\]
+
+Thus
+
+\begin{equation*}
+\min_{|z|=R_\ell}|r(z)|
+ \geq(\varepsilon/4)^d|a_d|\prod_j\max(1,|\lambda_j|).
+\tag{CS16}
+\end{equation*}
+
+The elementary-symmetric coefficient formulas give, for each \(k\),
+
+\[
+ |a_k|\leq|a_d|\prod_j(1+|\lambda_j|)
+          \leq2^d|a_d|\prod_j\max(1,|\lambda_j|).
+\]
+
+Combining with (CS16), and using \(\varepsilon/8<1\), yields
+
+\begin{equation*}
+\min_{|z|=R_\ell}|r(z)|
+       \geq(\varepsilon/8)^d\max_k|a_k|
+       \geq(\varepsilon/8)^m\max_k|a_k|.
+\tag{CS17}
+\end{equation*}
+
+When \(d=0\), the same inequality follows directly from \(|r|=|a_0|\); no roots are present.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1544-\allowbreak{}1589}
+\unituses{\texttt{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}stable-\allowbreak{}prerequisite-\allowbreak{}bridges\#\allowbreak{}13}}\end{unitnotes}
+\begin{standing}n>=1,p is a nonzero complex polynomial of degree m>=0 and D=-i partial. The full strength tilde p is the square root of the sum of absolute squares of all polynomial derivatives, including order zero. V\_p consists of all q with bounded ratio tilde q/tilde p, with that exact supremum norm. Fourier uses exp(-ix dot xi), inverse factor(2pi)\textasciicircum{}(-n), and complex bilinear distribution pairings. The original continuous family is p\_x=p+sum c\_nu(x)p\_nu, with p\_nu in V\_p and c\_nu(x0)=0. Every local operator acts on the stated original U; coefficient multiplication occurs only on controlled L2 derivatives. The frozen p is nonzero with degree m. For m>=1,W=\{0,1/\allowbreak{}m,.\allowbreak{}.\allowbreak{}.\allowbreak{},1\}\textasciicircum{}n,M=(m+1)\textasciicircum{}n,A\_\allowbreak{}(w,alpha)=w\textasciicircum{}alpha,L=||A\textasciicircum{}-\allowbreak{}1||2,H=m!L sqrt(M),radii1+l/\allowbreak{}m,epsilon1/\allowbreak{}(3m),kappa=(1/\allowbreak{}(24m))\textasciicircum{}m/\allowbreak{}[H(m+1)].\allowbreak{} Theta is the first maximizing grid point and rho the first admissible radius; zeta=rho exp(it)theta. Degree zero uses theta0,rho1,kappa1.\allowbreak{} Every coordinate of zeta has modulus<=2. The grid/root-count calculation is for m>=1; the separately stated degree-zero case is direct.\end{standing}
+\begin{lemma}[One first-maximal grid sample controls the entire polynomial Taylor array and a nonzero one-variable restriction]\label{ma:finite-grid-sampling-controls-the-entire-polynomial-strength}
+Taylor's exact polynomial identity gives
+
+\begin{equation*}
+p(\xi+w)=\sum_{|\alpha|\leq m}
+                  \frac{\partial^\alpha p(\xi)}{\alpha!}w^\alpha.
+\tag{CS12}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Extend its coefficient array by zero to the product index set in (CS10). Since \(\alpha!\leq m!\), (CS11) and (CS12) give
+
+\begin{equation*}
+\widetilde p(\xi)
+ \leq m!\left(\sum_\alpha
+                |\partial^\alpha p(\xi)/\alpha!|^2\right)^{1/2}
+ \leq H\max_{w\in W}|p(\xi+w)|.
+\tag{CS13}
+\end{equation*}
+
+Choose \(\theta(\xi)\) to be the first vector in a fixed ordering of \(W\) maximizing \(|p(\xi+w)|\). The choice is Borel, as it is made among finitely many continuous functions with a fixed rule for ties. For
+
+\[
+ r_\xi(z)=p(\xi+z\theta(\xi))=\sum_{k=0}^{d(\xi)}a_k(\xi)z^k,
+ \qquad d(\xi)\leq m,
+\]
+
+we have \(r_\xi(1)\neq0\) and
+
+\begin{equation*}
+\max_k|a_k(\xi)|
+       \geq\frac{|r_\xi(1)|}{m+1}
+       \geq\frac{\widetilde p(\xi)}{H(m+1)}.
+\tag{CS14}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1512-\allowbreak{}1542}
+\unituses{\ref{ma:finite-product-grid-evaluation-is-invertible-with-the-original-matrix}, \ref{ma:higher-products-higher-compositions-and-complete-taylor-remainders}, \ref{ma:finite-inner-product-explicit-bounds}}\end{unitnotes}
+\begin{standing}n>=1,p is a nonzero complex polynomial of degree m>=0 and D=-i partial. The full strength tilde p is the square root of the sum of absolute squares of all polynomial derivatives, including order zero. V\_p consists of all q with bounded ratio tilde q/tilde p, with that exact supremum norm. Fourier uses exp(-ix dot xi), inverse factor(2pi)\textasciicircum{}(-n), and complex bilinear distribution pairings. The original continuous family is p\_x=p+sum c\_nu(x)p\_nu, with p\_nu in V\_p and c\_nu(x0)=0. Every local operator acts on the stated original U; coefficient multiplication occurs only on controlled L2 derivatives. The frozen p is nonzero with degree m. For m>=1,W=\{0,1/\allowbreak{}m,.\allowbreak{}.\allowbreak{}.\allowbreak{},1\}\textasciicircum{}n,M=(m+1)\textasciicircum{}n,A\_\allowbreak{}(w,alpha)=w\textasciicircum{}alpha,L=||A\textasciicircum{}-\allowbreak{}1||2,H=m!L sqrt(M),radii1+l/\allowbreak{}m,epsilon1/\allowbreak{}(3m),kappa=(1/\allowbreak{}(24m))\textasciicircum{}m/\allowbreak{}[H(m+1)].\allowbreak{} Theta is the first maximizing grid point and rho the first admissible radius; zeta=rho exp(it)theta. Degree zero uses theta0,rho1,kappa1.\allowbreak{} Every coordinate of zeta has modulus<=2.\end{standing}
+\begin{lemma}[The first circle meeting the proved strength bound is a finite-valued Borel selector with bounded complex shift]\label{ma:first-admissible-circle-rule-is-borel-with-a-uniform-full-strength-bound}
+Define the explicit constant
+
+\begin{equation*}
+\kappa_{m,n}=\frac{(1/(24m))^m}{H(m+1)}
+             \quad(m\geq1).
+\tag{CS18}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+For each \(\xi\), at least one radius in (CS15) satisfies (CS9), by (CS14) and (CS17). Choose the first such radius, calling it \(\rho(\xi)\). This is again Borel. To verify this without choosing or parametrizing the roots, for each fixed \(w,R_\ell\) the function
+
+\[
+ \xi\longmapsto\min_{0\leq t\leq2\pi}|p(\xi+R_\ell e^{it}w)|
+\]
+
+is continuous: uniform continuity on the product of a compact neighborhood in \(\xi\) and the compact circle proves continuity of the minimum. Divide by the positive continuous function \(\widetilde p\), test the closed inequality against \(\kappa_{m,n}\), and use the finite tie rule. This proves all the measurability needed for the subsequent integrals.
+
+Write
+
+\begin{equation*}
+\zeta(\xi,t)=\rho(\xi)e^{it}\theta(\xi),
+ \qquad |\zeta_j(\xi,t)|\leq2\ (1\leq j\leq n).
+\tag{CS19}
+\end{equation*}
+
+There is no root of the original denominator on any selected circle, and (CS9) is uniform in \(\xi\) and \(t\).
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1591-\allowbreak{}1613}
+\unituses{\ref{ma:full-polynomial-strength-has-a-positive-global-lower-bound}, \ref{ma:finite-grid-sampling-controls-the-entire-polynomial-strength}, \ref{ma:one-of-finitely-many-radii-avoids-every-root-with-a-full-coefficient-bound}, \ref{ma:higher-products-higher-compositions-and-complete-taylor-remainders}, \ref{ma:euclidean-lebesgue-measure-construction}}\end{unitnotes}
+\begin{standing}n>=1,p is a nonzero complex polynomial of degree m>=0 and D=-i partial. The full strength tilde p is the square root of the sum of absolute squares of all polynomial derivatives, including order zero. V\_p consists of all q with bounded ratio tilde q/tilde p, with that exact supremum norm. Fourier uses exp(-ix dot xi), inverse factor(2pi)\textasciicircum{}(-n), and complex bilinear distribution pairings. The original continuous family is p\_x=p+sum c\_nu(x)p\_nu, with p\_nu in V\_p and c\_nu(x0)=0. Every local operator acts on the stated original U; coefficient multiplication occurs only on controlled L2 derivatives. The frozen p is nonzero with degree m. For m>=1,W=\{0,1/\allowbreak{}m,.\allowbreak{}.\allowbreak{}.\allowbreak{},1\}\textasciicircum{}n,M=(m+1)\textasciicircum{}n,A\_\allowbreak{}(w,alpha)=w\textasciicircum{}alpha,L=||A\textasciicircum{}-\allowbreak{}1||2,H=m!L sqrt(M),radii1+l/\allowbreak{}m,epsilon1/\allowbreak{}(3m),kappa=(1/\allowbreak{}(24m))\textasciicircum{}m/\allowbreak{}[H(m+1)].\allowbreak{} Theta is the first maximizing grid point and rho the first admissible radius; zeta=rho exp(it)theta. Degree zero uses theta0,rho1,kappa1.\allowbreak{} Every coordinate of zeta has modulus<=2.\end{standing}
+\begin{lemma}[A finite grid and finite radius list give Borel circle selectors with an explicit lower bound by the full polynomial strength]\label{ma:finite-borel-circle-selectors-avoid-all-polynomial-zeros-at-full-strength}
+We construct Borel functions \(\theta:\mathbb R^n\to[0,1]^n\) and \(\rho:\mathbb R^n\to[1,2]\), each taking only finitely many values, and a constant \(\kappa_{m,n}>0\), such that
+
+\begin{equation*}
+|p(\xi+\rho(\xi)e^{it}\theta(\xi))|
+       \geq\kappa_{m,n}\widetilde p(\xi)
+       \quad(\xi\in\mathbb R^n,\ 0\leq t\leq2\pi).
+\tag{CS9}
+\end{equation*}
+
+For \(m=0\), take \(\theta=0\), \(\rho=1\), and \(\kappa_{0,n}=1\). In the rest of this section \(m\geq1\).
+\end{lemma}
+\begin{proof}
+Let
+
+\begin{equation*}
+W=\{(j_1/m,\ldots,j_n/m):0\leq j_\ell\leq m\},\qquad M=(m+1)^n.
+\tag{CS10}
+\end{equation*}
+
+Index a square matrix \(A\) by \(w\in W\) and \(\alpha\in\{0,\ldots,m\}^n\), with \(A_{w,\alpha}=w^\alpha\). This matrix is invertible. In one variable, evaluation at the \(m+1\) distinct points has zero kernel, because a polynomial of degree at most \(m\) with those zeros is zero. In several variables, apply that one-variable statement successively in each coordinate; a polynomial with degree at most \(m\) separately in each variable and zero at the full product grid has every coefficient zero. Domain and codomain both have dimension \(M\), proving invertibility. Put
+
+\begin{equation*}
+L=\|A^{-1}\|_{\ell^2\to\ell^2},\qquad H=m!L\sqrt M.
+\tag{CS11}
+\end{equation*}
+
+Taylor's exact polynomial identity gives
+
+\begin{equation*}
+p(\xi+w)=\sum_{|\alpha|\leq m}
+                  \frac{\partial^\alpha p(\xi)}{\alpha!}w^\alpha.
+\tag{CS12}
+\end{equation*}
+
+Extend its coefficient array by zero to the product index set in (CS10). Since \(\alpha!\leq m!\), (CS11) and (CS12) give
+
+\begin{equation*}
+\widetilde p(\xi)
+ \leq m!\left(\sum_\alpha
+                |\partial^\alpha p(\xi)/\alpha!|^2\right)^{1/2}
+ \leq H\max_{w\in W}|p(\xi+w)|.
+\tag{CS13}
+\end{equation*}
+
+Choose \(\theta(\xi)\) to be the first vector in a fixed ordering of \(W\) maximizing \(|p(\xi+w)|\). The choice is Borel, as it is made among finitely many continuous functions with a fixed rule for ties. For
+
+\[
+ r_\xi(z)=p(\xi+z\theta(\xi))=\sum_{k=0}^{d(\xi)}a_k(\xi)z^k,
+ \qquad d(\xi)\leq m,
+\]
+
+we have \(r_\xi(1)\neq0\) and
+
+\begin{equation*}
+\max_k|a_k(\xi)|
+       \geq\frac{|r_\xi(1)|}{m+1}
+       \geq\frac{\widetilde p(\xi)}{H(m+1)}.
+\tag{CS14}
+\end{equation*}
+
+Here is the required one-variable circle calculation in full. For any nonzero \(r(z)=a_d\prod_{j=1}^d(z-\lambda_j)\), \(d\leq m\), set
+
+\begin{equation*}
+R_\ell=1+\ell/m\quad(0\leq\ell\leq m),\qquad
+ \varepsilon=1/(3m).
+\tag{CS15}
+\end{equation*}
+
+A fixed root modulus excludes at most one of the \(m+1\) radii by the condition \(\big||\lambda_j|-R_\ell\big|<\varepsilon\), since the radii are separated by \(1/m>2\varepsilon\). There are at most \(m\) roots counted with multiplicity. Consequently some \(R_\ell\) has \(\big||\lambda_j|-R_\ell\big|\geq\varepsilon\) for every root. For \(|z|=R_\ell\): if \(|\lambda_j|\leq4\), then
+
+\[
+ |z-\lambda_j|\geq\varepsilon
+             \geq(\varepsilon/4)\max(1,|\lambda_j|);
+\]
+
+if \(|\lambda_j|>4\), then
+
+\[
+ |z-\lambda_j|\geq|\lambda_j|-2
+             >|\lambda_j|/2
+             \geq(\varepsilon/4)\max(1,|\lambda_j|).
+\]
+
+Thus
+
+\begin{equation*}
+\min_{|z|=R_\ell}|r(z)|
+ \geq(\varepsilon/4)^d|a_d|\prod_j\max(1,|\lambda_j|).
+\tag{CS16}
+\end{equation*}
+
+The elementary-symmetric coefficient formulas give, for each \(k\),
+
+\[
+ |a_k|\leq|a_d|\prod_j(1+|\lambda_j|)
+          \leq2^d|a_d|\prod_j\max(1,|\lambda_j|).
+\]
+
+Combining with (CS16), and using \(\varepsilon/8<1\), yields
+
+\begin{equation*}
+\min_{|z|=R_\ell}|r(z)|
+       \geq(\varepsilon/8)^d\max_k|a_k|
+       \geq(\varepsilon/8)^m\max_k|a_k|.
+\tag{CS17}
+\end{equation*}
+
+When \(d=0\), the same inequality follows directly from \(|r|=|a_0|\); no roots are present.
+
+Define the explicit constant
+
+\begin{equation*}
+\kappa_{m,n}=\frac{(1/(24m))^m}{H(m+1)}
+             \quad(m\geq1).
+\tag{CS18}
+\end{equation*}
+
+For each \(\xi\), at least one radius in (CS15) satisfies (CS9), by (CS14) and (CS17). Choose the first such radius, calling it \(\rho(\xi)\). This is again Borel. To verify this without choosing or parametrizing the roots, for each fixed \(w,R_\ell\) the function
+
+\[
+ \xi\longmapsto\min_{0\leq t\leq2\pi}|p(\xi+R_\ell e^{it}w)|
+\]
+
+is continuous: uniform continuity on the product of a compact neighborhood in \(\xi\) and the compact circle proves continuity of the minimum. Divide by the positive continuous function \(\widetilde p\), test the closed inequality against \(\kappa_{m,n}\), and use the finite tie rule. This proves all the measurability needed for the subsequent integrals.
+
+Write
+
+\begin{equation*}
+\zeta(\xi,t)=\rho(\xi)e^{it}\theta(\xi),
+ \qquad |\zeta_j(\xi,t)|\leq2\ (1\leq j\leq n).
+\tag{CS19}
+\end{equation*}
+
+There is no root of the original denominator on any selected circle, and (CS9) is uniform in \(\xi\) and \(t\).
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1489-\allowbreak{}1497}
+\unituses{\ref{ma:finite-product-grid-evaluation-is-invertible-with-the-original-matrix}, \ref{ma:finite-grid-sampling-controls-the-entire-polynomial-strength}, \ref{ma:one-of-finitely-many-radii-avoids-every-root-with-a-full-coefficient-bound}, \ref{ma:first-admissible-circle-rule-is-borel-with-a-uniform-full-strength-bound}}\end{unitnotes}
+\begin{standing}n>=1,p is a nonzero complex polynomial of degree m>=0 and D=-i partial. The full strength tilde p is the square root of the sum of absolute squares of all polynomial derivatives, including order zero. V\_p consists of all q with bounded ratio tilde q/tilde p, with that exact supremum norm. Fourier uses exp(-ix dot xi), inverse factor(2pi)\textasciicircum{}(-n), and complex bilinear distribution pairings. The original continuous family is p\_x=p+sum c\_nu(x)p\_nu, with p\_nu in V\_p and c\_nu(x0)=0. Every local operator acts on the stated original U; coefficient multiplication occurs only on controlled L2 derivatives. The frozen p is nonzero with degree m. For m>=1,W=\{0,1/\allowbreak{}m,.\allowbreak{}.\allowbreak{}.\allowbreak{},1\}\textasciicircum{}n,M=(m+1)\textasciicircum{}n,A\_\allowbreak{}(w,alpha)=w\textasciicircum{}alpha,L=||A\textasciicircum{}-\allowbreak{}1||2,H=m!L sqrt(M),radii1+l/\allowbreak{}m,epsilon1/\allowbreak{}(3m),kappa=(1/\allowbreak{}(24m))\textasciicircum{}m/\allowbreak{}[H(m+1)].\allowbreak{} Theta is the first maximizing grid point and rho the first admissible radius; zeta=rho exp(it)theta. Degree zero uses theta0,rho1,kappa1.\allowbreak{} Every coordinate of zeta has modulus<=2.\end{standing}
+\begin{lemma}[Every weaker polynomial divided by the original denominator is uniformly bounded on the selected circles]\label{ma:selected-complex-shifts-control-every-weaker-polynomial-quotient}
+If \(q\in V_p\), its degree is at most \(m\). Its full Taylor formula and Cauchy--Schwarz give, for the shifts (CS19),
+
+\begin{equation*}
+|q(\xi+\zeta)|
+ \leq\sum_{|\alpha|\leq m}
+           |\partial^\alpha q(\xi)|\frac{2^{|\alpha|}}{\alpha!}
+ \leq J_{m,n}\widetilde q(\xi),
+ \qquad
+ J_{m,n}:=\left(\sum_{|\alpha|\leq m}
+                         \frac{2^{2|\alpha|}}{(\alpha!)^2}\right)^{1/2}.
+\tag{CS20}
+\end{equation*}
+
+In particular, with
+
+\[
+ a_q(\xi,t)=\frac{q(\xi+\zeta(\xi,t))}{p(\xi+\zeta(\xi,t))},
+ \qquad A_q=J_{m,n}\kappa_{m,n}^{-1}\|q\|_p,
+\]
+
+we have
+
+\begin{equation*}
+|a_q(\xi,t)|\leq A_q.
+\tag{CS21}
+\end{equation*}
+
+No comparison at complex zeros is asserted: the selected circles and their proved denominator bound are essential.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1617-\allowbreak{}1643}
+\unituses{\ref{ma:weaker-polynomial-membership-forces-the-original-degree-bound}, \ref{ma:finite-borel-circle-selectors-avoid-all-polynomial-zeros-at-full-strength}, \ref{ma:higher-products-higher-compositions-and-complete-taylor-remainders}, \ref{ma:finite-inner-product-explicit-bounds}}\end{unitnotes}
+\begin{standing}n>=1,p is a nonzero complex polynomial of degree m>=0 and D=-i partial. The full strength tilde p is the square root of the sum of absolute squares of all polynomial derivatives, including order zero. V\_p consists of all q with bounded ratio tilde q/tilde p, with that exact supremum norm. Fourier uses exp(-ix dot xi), inverse factor(2pi)\textasciicircum{}(-n), and complex bilinear distribution pairings. The original continuous family is p\_x=p+sum c\_nu(x)p\_nu, with p\_nu in V\_p and c\_nu(x0)=0. Every local operator acts on the stated original U; coefficient multiplication occurs only on controlled L2 derivatives. The frozen p is nonzero with degree m. For m>=1,W=\{0,1/\allowbreak{}m,.\allowbreak{}.\allowbreak{}.\allowbreak{},1\}\textasciicircum{}n,M=(m+1)\textasciicircum{}n,A\_\allowbreak{}(w,alpha)=w\textasciicircum{}alpha,L=||A\textasciicircum{}-\allowbreak{}1||2,H=m!L sqrt(M),radii1+l/\allowbreak{}m,epsilon1/\allowbreak{}(3m),kappa=(1/\allowbreak{}(24m))\textasciicircum{}m/\allowbreak{}[H(m+1)].\allowbreak{} Theta is the first maximizing grid point and rho the first admissible radius; zeta=rho exp(it)theta. Degree zero uses theta0,rho1,kappa1.\allowbreak{} Every coordinate of zeta has modulus<=2.\end{standing}
+\begin{lemma}[The selected-circle formula is absolutely convergent and continuous on each original compact test space]\label{ma:finite-circle-integral-defines-an-actual-finite-order-distribution}
+Define \(F\in\mathcal D'(\mathbb R^n)\) by
+
+\begin{equation*}
+\langle F,\varphi\rangle
+ =(2\pi)^{-n}\int_{\mathbb R^n}\frac1{2\pi}\int_0^{2\pi}
+       \frac{\widehat\varphi(-\xi-\zeta(\xi,t))}
+            {p(\xi+\zeta(\xi,t))}\,dt\,d\xi,
+ \qquad \varphi\in C_c^\infty(\mathbb R^n).
+\tag{CS22}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+We prove this is a distribution rather than merely writing an oscillatory expression. Fix a compact set \(K\subset[-R,R]^n\), an integer \(N\) with \(2N>n\), and the seminorm
+
+\[
+ s_{2N,K}(\varphi)=\max_{|\beta|\leq2N}\sup_{y\in K}
+                                      |\partial^\beta\varphi(y)|.
+\]
+
+The function \(\widehat\varphi(-\xi-\zeta)\) is the Fourier transform at \(-\xi\) of \(e^{iy\cdot\zeta}\varphi(y)\). Integration by parts with \((1-\Delta_y)^N\) gives
+
+\begin{equation*}
+|\widehat\varphi(-\xi-\zeta)|
+       \leq C_{N,K,R}\,s_{2N,K}(\varphi)(1+|\xi|^2)^{-N},
+\tag{CS23}
+\end{equation*}
+
+uniformly in (CS19), where one explicit finite constant is
+
+\begin{equation*}
+C_{N,K,R}=|K|e^{2nR}
+   \sum_{j=0}^N\binom Nj\sum_{|\gamma|=j}\frac{j!}{\gamma!}
+          \sum_{\delta\leq2\gamma}\binom{2\gamma}{\delta}2^{|\delta|}.
+\tag{CS24}
+\end{equation*}
+
+Indeed \((1-\Delta)^N=\sum_{j=0}^N\binom Nj(-1)^j
+\sum_{|\gamma|=j}(j!/\gamma!)\partial^{2\gamma}\); the last sum in (CS24) is exactly the product-rule bound when derivatives of the exponential have absolute value at most \(2^{|\delta|}e^{2nR}\). Test functions supported in \(K\) have no boundary term in this integration by parts.
+
+Since (CS5) and (CS9) give \(|p(\xi+\zeta)|\geq\kappa_{m,n}d_p\), (CS22) is absolutely convergent and
+
+\begin{equation*}
+|\langle F,\varphi\rangle|
+ \leq(2\pi)^{-n}(\kappa_{m,n}d_p)^{-1}C_{N,K,R}I_{N,n}
+                                     s_{2N,K}(\varphi),
+ \quad I_{N,n}=\int_{\mathbb R^n}(1+|\xi|^2)^{-N}\,d\xi<\infty.
+\tag{CS25}
+\end{equation*}
+
+Integrability follows from polar coordinates: the integrand has radial behavior \(r^{n-1}\) at zero and \(r^{n-1-2N}\) at infinity. These seminorm bounds on every compact support set prove \(F\in\mathcal D'\). They also retain the \((2\pi)^{-n}\) and circle measure factors in its definition.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1645-\allowbreak{}1691}
+\unituses{\ref{ma:full-polynomial-strength-has-a-positive-global-lower-bound}, \ref{ma:finite-borel-circle-selectors-avoid-all-polynomial-zeros-at-full-strength}, \ref{ma:bounded-complex-fourier-shifts-have-uniform-compact-test-decay}, \ref{ma:euclidean-convergence-fubini-affine-change}, \texttt{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus\#\allowbreak{}15}, \ref{ma:dyadic-shell-integrability-of-fourier-weights}}\end{unitnotes}
+\begin{standing}n>=1,p is a nonzero complex polynomial of degree m>=0 and D=-i partial. The full strength tilde p is the square root of the sum of absolute squares of all polynomial derivatives, including order zero. V\_p consists of all q with bounded ratio tilde q/tilde p, with that exact supremum norm. Fourier uses exp(-ix dot xi), inverse factor(2pi)\textasciicircum{}(-n), and complex bilinear distribution pairings. The original continuous family is p\_x=p+sum c\_nu(x)p\_nu, with p\_nu in V\_p and c\_nu(x0)=0. Every local operator acts on the stated original U; coefficient multiplication occurs only on controlled L2 derivatives. The frozen p is nonzero with degree m. For m>=1,W=\{0,1/\allowbreak{}m,.\allowbreak{}.\allowbreak{}.\allowbreak{},1\}\textasciicircum{}n,M=(m+1)\textasciicircum{}n,A\_\allowbreak{}(w,alpha)=w\textasciicircum{}alpha,L=||A\textasciicircum{}-\allowbreak{}1||2,H=m!L sqrt(M),radii1+l/\allowbreak{}m,epsilon1/\allowbreak{}(3m),kappa=(1/\allowbreak{}(24m))\textasciicircum{}m/\allowbreak{}[H(m+1)].\allowbreak{} Theta is the first maximizing grid point and rho the first admissible radius; zeta=rho exp(it)theta. Degree zero uses theta0,rho1,kappa1.\allowbreak{} Every coordinate of zeta has modulus<=2.\end{standing}
+\begin{lemma}[The original circle distribution satisfies p(D)F=delta with the exact transpose signs and Fourier normalization]\label{ma:circle-distribution-has-the-exact-fundamental-solution-identity}
+For a test function, entire Fourier transformation satisfies
+
+\[
+ \widehat{p(-D)\varphi}(\eta)=p(-\eta)\widehat\varphi(\eta).
+\]
+
+This follows by integration by parts, including the factor \(D_j=-i\partial_j\), for each monomial. Therefore the denominator cancels exactly in the pairing of \(p(D)F\):
+
+\begin{equation*}
+\langle p(D)F,\varphi\rangle
+ =(2\pi)^{-n}\int_{\mathbb R^n}\frac1{2\pi}\int_0^{2\pi}
+             \widehat\varphi(-\xi-\rho(\xi)e^{it}\theta(\xi))\,dt\,d\xi.
+\tag{CS26}
+\end{equation*}
+
+For each fixed \(\xi\), the integrand is the restriction to the circle of the entire one-variable function \(z\mapsto\widehat\varphi(-\xi-z\theta(\xi))\). Its circle average equals its value at zero. This can be proved directly by its uniformly convergent power series on the circle: the integral of \(e^{ikt}\) is zero for every positive integer \(k\), and is one for \(k=0\) after dividing by \(2\pi\). The averages therefore equal \(\widehat\varphi(-\xi)\). The absolute bound (CS23) justifies integration. Fourier inversion at zero yields
+
+\begin{equation*}
+\langle p(D)F,\varphi\rangle
+       =(2\pi)^{-n}\int\widehat\varphi(-\xi)\,d\xi
+       =\varphi(0),\qquad p(D)F=\delta_0.
+\tag{CS27}
+\end{equation*}
+
+This proves the fundamental-solution assertion itself, with the original full \(p\).
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1693-\allowbreak{}1716}
+\unituses{\ref{ma:finite-circle-integral-defines-an-actual-finite-order-distribution}, \ref{ma:entire-compact-test-fourier-transform-has-the-exact-complex-line-circle-mean}, \ref{ma:cc-schwartz-fourier-automorphism-and-tempered-transpose}, \ref{ma:distribution-derivatives-and-smooth-products-have-the-full-leibniz-rule}, \ref{ma:signed-substitution-and-integration-by-parts}}\end{unitnotes}
+\begin{standing}n>=1,p is a nonzero complex polynomial of degree m>=0 and D=-i partial. The full strength tilde p is the square root of the sum of absolute squares of all polynomial derivatives, including order zero. V\_p consists of all q with bounded ratio tilde q/tilde p, with that exact supremum norm. Fourier uses exp(-ix dot xi), inverse factor(2pi)\textasciicircum{}(-n), and complex bilinear distribution pairings. The original continuous family is p\_x=p+sum c\_nu(x)p\_nu, with p\_nu in V\_p and c\_nu(x0)=0. Every local operator acts on the stated original U; coefficient multiplication occurs only on controlled L2 derivatives. The frozen p is nonzero with degree m. For m>=1,W=\{0,1/\allowbreak{}m,.\allowbreak{}.\allowbreak{}.\allowbreak{},1\}\textasciicircum{}n,M=(m+1)\textasciicircum{}n,A\_\allowbreak{}(w,alpha)=w\textasciicircum{}alpha,L=||A\textasciicircum{}-\allowbreak{}1||2,H=m!L sqrt(M),radii1+l/\allowbreak{}m,epsilon1/\allowbreak{}(3m),kappa=(1/\allowbreak{}(24m))\textasciicircum{}m/\allowbreak{}[H(m+1)].\allowbreak{} Theta is the first maximizing grid point and rho the first admissible radius; zeta=rho exp(it)theta. Degree zero uses theta0,rho1,kappa1.\allowbreak{} Every coordinate of zeta has modulus<=2.\end{standing}
+\begin{lemma}[Convolution with a compact smooth input has the exact absolutely convergent shifted-Fourier formula and all output derivatives]\label{ma:circle-fundamental-distribution-convolves-smoothly-with-compact-tests}
+For \(f\in C_c^\infty(\mathbb R^n)\), convolution in the original coordinates is
+
+\begin{equation*}
+(F*f)(x)=\langle F, f(x-\cdot)\rangle
+ =(2\pi)^{-n}\int_{\mathbb R^n}\frac1{2\pi}\int_0^{2\pi}
+     e^{ix\cdot(\xi+\zeta(\xi,t))}
+     \frac{\widehat f(\xi+\zeta(\xi,t))}
+          {p(\xi+\zeta(\xi,t))}\,dt\,d\xi.
+\tag{CS28}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The first equality is the definition for a test-function second factor. The second follows by substituting \(y=x-z\) in the Fourier transform of \(z\mapsto f(x-z)\) evaluated at \(-\xi-\zeta\); the exponential is exactly the one displayed. The uniform shifted Fourier decay proved in (CS23), on any compact \(x\) set, justifies (CS28) and every fixed number of its \(x\)-derivatives. Consequently
+
+\begin{equation*}
+(q(D)(F*f))(x)
+ =(2\pi)^{-n}\int\frac1{2\pi}\int_0^{2\pi}
+     e^{ix\cdot(\xi+\zeta)}a_q(\xi,t)\widehat f(\xi+\zeta)
+                                                \,dt\,d\xi.
+\tag{CS29}
+\end{equation*}
+
+For general derivatives the numerator has polynomial growth; arbitrarily large \(N\) in (CS23) supplies integrability. Formula (CS29) uses a bounded quotient when \(q\in V_p\).
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1720-\allowbreak{}1739}
+\unituses{\ref{ma:bounded-complex-fourier-shifts-have-uniform-compact-test-decay}, \ref{ma:finite-circle-integral-defines-an-actual-finite-order-distribution}, \ref{ma:selected-complex-shifts-control-every-weaker-polynomial-quotient}, \ref{ma:compact-factor-convolution-test-map-has-the-complete-finite-order-estimate}, \ref{ma:compact-smooth-convolution-smooths-every-distribution-with-all-derivatives}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}n>=1,p is a nonzero complex polynomial of degree m>=0 and D=-i partial. The full strength tilde p is the square root of the sum of absolute squares of all polynomial derivatives, including order zero. V\_p consists of all q with bounded ratio tilde q/tilde p, with that exact supremum norm. Fourier uses exp(-ix dot xi), inverse factor(2pi)\textasciicircum{}(-n), and complex bilinear distribution pairings. The original continuous family is p\_x=p+sum c\_nu(x)p\_nu, with p\_nu in V\_p and c\_nu(x0)=0. Every local operator acts on the stated original U; coefficient multiplication occurs only on controlled L2 derivatives. The frozen p is nonzero with degree m. For m>=1,W=\{0,1/\allowbreak{}m,.\allowbreak{}.\allowbreak{}.\allowbreak{},1\}\textasciicircum{}n,M=(m+1)\textasciicircum{}n,A\_\allowbreak{}(w,alpha)=w\textasciicircum{}alpha,L=||A\textasciicircum{}-\allowbreak{}1||2,H=m!L sqrt(M),radii1+l/\allowbreak{}m,epsilon1/\allowbreak{}(3m),kappa=(1/\allowbreak{}(24m))\textasciicircum{}m/\allowbreak{}[H(m+1)].\allowbreak{} Theta is the first maximizing grid point and rho the first admissible radius; zeta=rho exp(it)theta. Degree zero uses theta0,rho1,kappa1.\allowbreak{} Every coordinate of zeta has modulus<=2.\end{standing}
+\begin{theorem}[The selected circles define an absolutely convergent finite-order distribution satisfying p(D)F=delta for the full nonzero polynomial]\label{ma:selected-complex-shifts-construct-a-fundamental-distribution-for-every-polynomial}
+If \(q\in V_p\), its degree is at most \(m\). Its full Taylor formula and Cauchy--Schwarz give, for the shifts (CS19),
+
+\begin{equation*}
+|q(\xi+\zeta)|
+ \leq\sum_{|\alpha|\leq m}
+           |\partial^\alpha q(\xi)|\frac{2^{|\alpha|}}{\alpha!}
+ \leq J_{m,n}\widetilde q(\xi),
+ \qquad
+ J_{m,n}:=\left(\sum_{|\alpha|\leq m}
+                         \frac{2^{2|\alpha|}}{(\alpha!)^2}\right)^{1/2}.
+\tag{CS20}
+\end{equation*}
+
+In particular, with
+
+\[
+ a_q(\xi,t)=\frac{q(\xi+\zeta(\xi,t))}{p(\xi+\zeta(\xi,t))},
+ \qquad A_q=J_{m,n}\kappa_{m,n}^{-1}\|q\|_p,
+\]
+
+we have
+
+\begin{equation*}
+|a_q(\xi,t)|\leq A_q.
+\tag{CS21}
+\end{equation*}
+
+No comparison at complex zeros is asserted: the selected circles and their proved denominator bound are essential.
+
+Define \(F\in\mathcal D'(\mathbb R^n)\) by
+
+\begin{equation*}
+\langle F,\varphi\rangle
+ =(2\pi)^{-n}\int_{\mathbb R^n}\frac1{2\pi}\int_0^{2\pi}
+       \frac{\widehat\varphi(-\xi-\zeta(\xi,t))}
+            {p(\xi+\zeta(\xi,t))}\,dt\,d\xi,
+ \qquad \varphi\in C_c^\infty(\mathbb R^n).
+\tag{CS22}
+\end{equation*}
+
+We prove this is a distribution rather than merely writing an oscillatory expression. Fix a compact set \(K\subset[-R,R]^n\), an integer \(N\) with \(2N>n\), and the seminorm
+
+\[
+ s_{2N,K}(\varphi)=\max_{|\beta|\leq2N}\sup_{y\in K}
+                                      |\partial^\beta\varphi(y)|.
+\]
+
+The function \(\widehat\varphi(-\xi-\zeta)\) is the Fourier transform at \(-\xi\) of \(e^{iy\cdot\zeta}\varphi(y)\). Integration by parts with \((1-\Delta_y)^N\) gives
+
+\begin{equation*}
+|\widehat\varphi(-\xi-\zeta)|
+       \leq C_{N,K,R}\,s_{2N,K}(\varphi)(1+|\xi|^2)^{-N},
+\tag{CS23}
+\end{equation*}
+
+uniformly in (CS19), where one explicit finite constant is
+
+\begin{equation*}
+C_{N,K,R}=|K|e^{2nR}
+   \sum_{j=0}^N\binom Nj\sum_{|\gamma|=j}\frac{j!}{\gamma!}
+          \sum_{\delta\leq2\gamma}\binom{2\gamma}{\delta}2^{|\delta|}.
+\tag{CS24}
+\end{equation*}
+
+Indeed \((1-\Delta)^N=\sum_{j=0}^N\binom Nj(-1)^j
+\sum_{|\gamma|=j}(j!/\gamma!)\partial^{2\gamma}\); the last sum in (CS24) is exactly the product-rule bound when derivatives of the exponential have absolute value at most \(2^{|\delta|}e^{2nR}\). Test functions supported in \(K\) have no boundary term in this integration by parts.
+
+Since (CS5) and (CS9) give \(|p(\xi+\zeta)|\geq\kappa_{m,n}d_p\), (CS22) is absolutely convergent and
+
+\begin{equation*}
+|\langle F,\varphi\rangle|
+ \leq(2\pi)^{-n}(\kappa_{m,n}d_p)^{-1}C_{N,K,R}I_{N,n}
+                                     s_{2N,K}(\varphi),
+ \quad I_{N,n}=\int_{\mathbb R^n}(1+|\xi|^2)^{-N}\,d\xi<\infty.
+\tag{CS25}
+\end{equation*}
+
+Integrability follows from polar coordinates: the integrand has radial behavior \(r^{n-1}\) at zero and \(r^{n-1-2N}\) at infinity. These seminorm bounds on every compact support set prove \(F\in\mathcal D'\). They also retain the \((2\pi)^{-n}\) and circle measure factors in its definition.
+
+For a test function, entire Fourier transformation satisfies
+
+\[
+ \widehat{p(-D)\varphi}(\eta)=p(-\eta)\widehat\varphi(\eta).
+\]
+
+This follows by integration by parts, including the factor \(D_j=-i\partial_j\), for each monomial. Therefore the denominator cancels exactly in the pairing of \(p(D)F\):
+
+\begin{equation*}
+\langle p(D)F,\varphi\rangle
+ =(2\pi)^{-n}\int_{\mathbb R^n}\frac1{2\pi}\int_0^{2\pi}
+             \widehat\varphi(-\xi-\rho(\xi)e^{it}\theta(\xi))\,dt\,d\xi.
+\tag{CS26}
+\end{equation*}
+
+For each fixed \(\xi\), the integrand is the restriction to the circle of the entire one-variable function \(z\mapsto\widehat\varphi(-\xi-z\theta(\xi))\). Its circle average equals its value at zero. This can be proved directly by its uniformly convergent power series on the circle: the integral of \(e^{ikt}\) is zero for every positive integer \(k\), and is one for \(k=0\) after dividing by \(2\pi\). The averages therefore equal \(\widehat\varphi(-\xi)\). The absolute bound (CS23) justifies integration. Fourier inversion at zero yields
+
+\begin{equation*}
+\langle p(D)F,\varphi\rangle
+       =(2\pi)^{-n}\int\widehat\varphi(-\xi)\,d\xi
+       =\varphi(0),\qquad p(D)F=\delta_0.
+\tag{CS27}
+\end{equation*}
+
+This proves the fundamental-solution assertion itself, with the original full \(p\).
+\end{theorem}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1617-\allowbreak{}1716}
+\unituses{\ref{ma:selected-complex-shifts-control-every-weaker-polynomial-quotient}, \ref{ma:bounded-complex-fourier-shifts-have-uniform-compact-test-decay}, \ref{ma:finite-circle-integral-defines-an-actual-finite-order-distribution}, \ref{ma:circle-distribution-has-the-exact-fundamental-solution-identity}}\end{unitnotes}
+
+\section{Fundamental distributions}
+\begin{standing}n,m>=1 and1<p<infinity unless the exact unit states an endpoint extension. D=-i partial, Fourier phase exp(-ix dot xi), inverse factor(2pi)\textasciicircum{}(-n), complex bilinear distribution pairings, and all multiindices are retained. The homogeneous frozen polynomial q has degree m and is nonzero at every nonzero real frequency. The cutoff chi is smooth compact, equals1 on the half-unit ball and0 outside the unit ball; b0=(1-chi)/q, F0=inverse Fourier b0, omega=-inverse Fourier chi, and G=F0+H is the exact fundamental distribution with H smooth.\end{standing}
+\begin{lemma}[Taylor subtraction constructs an exact fundamental distribution for every homogeneous elliptic order]\label{ma:homogeneous-elliptic-finite-part-fundamental-distribution}
+\(q(D)F_0=\delta+\omega\), where \(\omega=-\mathcal F^{-1}\chi\) is Schwartz.
+
+Here is an exact fundamental solution. When \(m<n\), the locally integrable function \(1/q\) defines a tempered distribution \(T\). When \(m\geq n\), put \(L=m-n\) and define, for \(\varphi\in\mathcal S\),
+
+\begin{equation*}
+\langle T,\varphi\rangle=
+\int_{\mathbb R^n}\frac{\displaystyle\varphi(\xi)-\chi(\xi)
+  \sum_{|\beta|\leq L}\frac{\partial^\beta\varphi(0)}{\beta!}\xi^\beta}
+ {q(\xi)}\,d\xi.
+\tag{L4}
+\end{equation*}
+
+Taylor's theorem bounds the numerator by \(C|\xi|^{L+1}\) near zero. Its quotient is integrable there, since the radial power after including the volume element is \(n-1-m+L+1=0\). At infinity, Schwartz decay applies. These same estimates, in terms of finitely many Schwartz seminorms, prove that \(T\) is tempered. As \(L<m\), all derivatives of \(q\varphi\) of orders at most \(L\) vanish at zero. Consequently \(qT=1\). Thus
+
+\begin{equation*}
+G=\mathcal F^{-1}T,\qquad q(D)G=\delta.
+\tag{L5}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}64-\allowbreak{}79}
+\unituses{\ref{ma:elliptic-reciprocal-symbol-derivative-decay}, \ref{ma:higher-products-higher-compositions-and-complete-taylor-remainders}, \texttt{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus\#\allowbreak{}15}, \ref{ma:distribution-derivatives-and-smooth-products-have-the-full-leibniz-rule}, \ref{ma:cc-schwartz-fourier-automorphism-and-tempered-transpose}}\end{unitnotes}
+
 \section{Fundamental solution inverses}
 \begin{standing}n>=1, D=-i partial, Fourier kernel exp(-ix dot xi) and inverse factor(2pi)\textasciicircum{}(-n). Pairings are complex linear. Smooth wavefront excludes zero covectors and is defined by a compact cutoff equal to one near the base point and rapid decay in one open cone. E is an arbitrary distribution smooth off0, without a global tempered assumption; f is compactly supported. F in the scalar cone lemma is measurable with polynomial growth and rapid decay on the stated cone. \end{standing}
 \begin{lemma}[A fundamental solution is a left inverse on every compact distribution under constant-coefficient convolution]\label{ma:a-fundamental-solution-is-a-left-inverse-on-every-compact-distribution-under-constant-coefficient-convolution-an01}

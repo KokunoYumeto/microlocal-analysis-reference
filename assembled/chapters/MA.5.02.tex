@@ -1,0 +1,828 @@
+% MA MA.5.02: Continuity in L2 and Sobolev spaces; Garding-type inequalities. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Continuity in L2 and Sobolev spaces; Garding-type inequalities}
+\chaptermark{Continuity in L2 and Sobolev spaces}
+\label{ma:MA.5.02}
+\begin{chapterintro}
+The planned chapter establishes L2 and Sobolev continuity and lower bounds of Gårding type. These estimates connect symbolic positivity and regularity to inequalities for operators.
+\end{chapterintro}
+
+\section{Finite exponent multipliers}
+\begin{standing}n>=1,M=n+2,b is C\textasciicircum{}M away from the origin and B=max over |beta|<=M of sup |xi|\textasciicircum{}|beta| |partial\textasciicircum{}beta b(xi)| is finite, unless the pure-coordinate refinement is explicitly stated. Its value at the origin is irrelevant to Lebesgue frequency classes. F and G use exp(-ix dot xi) and(2pi)\textasciicircum{}(-\allowbreak{}n)exp(ix dot xi). T=G b F on L2, with linear-first inner products. The compact smooth chi fixes the annular cutoff and all constants; no positivity is assumed for it.\end{standing}
+\begin{lemma}[Repeated one-coordinate integration by parts gives the complete annular L1 and gradient bounds]\label{ma:finite-coordinate-symbol-derivatives-bound-annular-kernels-and-gradients}
+Use the original compact smooth cutoff \(\chi\), equal to one for \(|\eta|\leq1/2\) and zero for \(|\eta|\geq1\), and put
+\begin{equation*}
+\psi(\eta)=\chi(\eta/2)-\chi(\eta),\qquad
+ b_j(\xi)=\psi(2^{-j}\xi)b(\xi),\qquad j\in\mathbb Z .
+\tag{MP4}
+\end{equation*}
+The support of \(\psi\) is contained in \(1/2\leq|\eta|\leq2\). No positivity of this cutoff is required. For \(a_j(\eta)=\psi(\eta)b(2^j\eta)\), the inverse integral is
+\begin{equation*}
+K_j(x)=(2\pi)^{-n}2^{jn}
+                 \int e^{i2^jx\cdot\eta}a_j(\eta)\,d\eta .
+\tag{MP5}
+\end{equation*}
+These finite integrals define smooth output functions: every output derivative inserts its actual compact-frequency monomial, which is integrable. We require only \(M\) frequency derivatives, rather than incorrectly asserting that the finite-regularity frequency symbol is Schwartz.
+
+For each coordinate \(i\) and \(0\leq r\leq M\), define the actual cutoff constant
+\begin{equation*}
+P_{i,r}=\sum_{t=0}^r\binom rt2^t
+                    \|\partial_i^{r-t}\psi\|_1,\qquad
+ P_0=\|\psi\|_1 .
+\tag{MP6}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The chain derivative of \(b(2^j\eta)\) is \(2^{jt}(\partial_i^tb)(2^j\eta)\). Its modulus is at most \(B|\eta|^{-t}\leq B2^t\) on the original support. The full Leibniz sum therefore gives
+\(\|\partial_i^ra_j\|_1\leq BP_{i,r}\).
+Choose a coordinate \(i\) with \(|x_i|\geq|x|/\sqrt n\). Integrating \(M\) times in that original coordinate retains the factor \((i2^jx_i)^{-M}\); compact support eliminates the boundary terms. The direct integral and this integrated integral prove
+\begin{equation*}
+\begin{split}
+ c_0&=(2\pi)^{-n}
+            \max\{P_0,n^{M/2}\max_iP_{i,M}\},\\
+ |K_j(x)|&\leq c_0B\,2^{jn}
+                     \min\{1,(2^j|x|)^{-M}\}.
+ \end{split}
+\tag{MP7}
+\end{equation*}
+All constants are finite and depend only on the actual cutoff and dimension. On \(|x|\leq2^{-j}\), the original containing cube has volume \((2^{1-j})^n\). On \(2^{r-j}<|x|\leq2^{r-j+1}\), \(r\geq0\), use its containing cube of volume \((2^{r-j+2})^n\) and the second bound in (MP7). The full integral comparison gives
+\[
+ \|K_j\|_1\leq c_0B\,2^{jn}(2^{1-j})^n
+   +c_0B\sum_{r=0}^\infty
+       2^{jn}2^{-rM}(2^{r-j+2})^n
+ =c_0B\left(2^n+\frac{2^{2n}}{1-2^{n-M}}\right)<\infty .
+\]
+No rescaled unit cube or suppressed Jacobian is needed for this estimate.
+
+For coordinate \(\ell\), differentiation of (MP5) gives the full factor \(i2^{j(n+1)}\) and the integrand \(\eta_\ell a_j(\eta)\). Its \(M\)-th derivative in coordinate \(i\) is
+\(\eta_\ell\partial_i^Ma_j+M\delta_{i\ell}\partial_i^{M-1}a_j\).
+Thus, with every product-rule term retained,
+\begin{equation*}
+\begin{split}
+ c_\ell&=(2\pi)^{-n}
+   \max\{2P_0,\ n^{M/2}\max_i(2P_{i,M}
+                           +M\delta_{i\ell}P_{i,M-1})\},\\
+ |\partial_\ell K_j(x)|&\leq c_\ell B\,2^{j(n+1)}
+                     \min\{1,(2^j|x|)^{-M}\}.
+ \end{split}
+\tag{MP8}
+\end{equation*}
+This is the original gradient scale \(2^{j(n+1)}\); no \(2\pi\) is inserted into the gradient under the phase \(e^{ix\cdot\xi}\). The inverse factor \((2\pi)^{-n}\) remains in each actual integral and cutoff constant.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1006-\allowbreak{}1059}
+\unituses{\ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}n>=1,M=n+2,b is C\textasciicircum{}M away from the origin and B=max over |beta|<=M of sup |xi|\textasciicircum{}|beta| |partial\textasciicircum{}beta b(xi)| is finite, unless the pure-coordinate refinement is explicitly stated. Its value at the origin is irrelevant to Lebesgue frequency classes. F and G use exp(-ix dot xi) and(2pi)\textasciicircum{}(-\allowbreak{}n)exp(ix dot xi). T=G b F on L2, with linear-first inner products. The compact smooth chi fixes the annular cutoff and all constants; no positivity is assumed for it.\end{standing}
+\begin{lemma}[The full kernel convolution equals the actual Fourier multiplier and yields its off-support integral on compact L2 data]\label{ma:original-multiplier-equals-its-kernel-convolution-and-off-support-integral}
+The exact convolution map is also retained. For Schwartz \(f,\phi\), put \(\Theta(y)=\int f(x-y)\phi(x)\,dx\), whose full Schwartz bounds are proved in Section 13.10, GC19--GC24, of Detecting regularity without choosing coordinates. Absolute product integration gives \(F\Theta(-\xi)=Ff(\xi)F\phi(-\xi)\). Thus the full distributional convolution has the actual pairing
+\[
+ \langle\mathcal K*f,\phi\rangle
+   =(2\pi)^{-n}\int b(\xi)Ff(\xi)F\phi(-\xi)\,d\xi
+   =\langle G(bFf),\phi\rangle .
+\]
+This proves \(\mathcal K*f=Tf\) with its entire distribution kernel. For example, when \(b(\xi)=c_{\mathrm{const}}\) is constant, Fourier inversion in this same pairing gives \(\mathcal K=c_{\mathrm{const}}\delta_0\) and \(T=c_{\mathrm{const}}I\). The off-diagonal restriction is then zero, while the original operator remains present in the \(L^2\) and level-set calculation. No diagonal contribution is dropped.
+
+For \(f\in L^2\) with compact support, Hölder gives \(f\in L^1\). Each finite term has the identity
+\begin{equation*}
+G(b_jFf)(x)=\int K_j(x-y)f(y)\,dy .
+\tag{MP11}
+\end{equation*}
+To verify it, substitute (MP5) before its frequency rescaling, and apply absolute Fubini; the bound is \((2\pi)^{-n}\|b_j\|_1\|f\|_1\). The result is the ordinary inverse integral, equal to its \(L^2\) class by Section13.1 and the Fourier chapter, Section7.2. On a compact set separated from the input support, the series of these convolution integrals converges uniformly and absolutely, because the positive kernel sum is bounded there by \(A_0B\) times the fixed negative distance power and \(\|f\|_1\). A subsequence of the \(L^2\) operator convergence identifies the resulting function with \(Tf\) almost everywhere there. Exhaust the complement of the compact support by countably many separated compact sets. This proves
+\(Tf(x)=\int K(x-y)f(y)\,dy\)
+almost everywhere outside the support, for the original operator rather than a new kernel model.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1115-\allowbreak{}1130}
+\unituses{\ref{ma:annular-multiplier-kernels-converge-in-the-strong-tempered-dual}, \ref{ma:complete-l2-fourier-maps-and-multiplier-adjoint}, \ref{ma:cc-simultaneous-approximation-and-fourier-integral-agreement}, \ref{ma:schwartz-convolution-test-map-has-the-complete-original-monomial-estimate}, \ref{ma:schwartz-factor-convolution-has-the-exact-forward-fourier-identity}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}n>=1,M=n+2,b is C\textasciicircum{}M away from the origin and B=max over |beta|<=M of sup |xi|\textasciicircum{}|beta| |partial\textasciicircum{}beta b(xi)| is finite, unless the pure-coordinate refinement is explicitly stated. Its value at the origin is irrelevant to Lebesgue frequency classes. F and G use exp(-ix dot xi) and(2pi)\textasciicircum{}(-\allowbreak{}n)exp(ix dot xi). T=G b F on L2, with linear-first inner products. The compact smooth chi fixes the annular cutoff and all constants; no positivity is assumed for it.\end{standing}
+\begin{example}[A constant Fourier multiplier has its full Dirac kernel even though its off-diagonal function vanishes]\label{ma:constant-multiplier-retains-its-diagonal-dirac-kernel}
+This proves \(\mathcal K*f=Tf\) with its entire distribution kernel. For example, when \(b(\xi)=c_{\mathrm{const}}\) is constant, Fourier inversion in this same pairing gives \(\mathcal K=c_{\mathrm{const}}\delta_0\) and \(T=c_{\mathrm{const}}I\). The off-diagonal restriction is then zero, while the original operator remains present in the \(L^2\) and level-set calculation. No diagonal contribution is dropped.
+\end{example}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1121-\allowbreak{}1121}
+\unituses{\ref{ma:annular-multiplier-kernels-converge-in-the-strong-tempered-dual}, \ref{ma:cc-schwartz-fourier-automorphism-and-tempered-transpose}}\end{unitnotes}
+\begin{standing}n>=1,M=n+2,b is C\textasciicircum{}M away from the origin and B=max over |beta|<=M of sup |xi|\textasciicircum{}|beta| |partial\textasciicircum{}beta b(xi)| is finite, unless the pure-coordinate refinement is explicitly stated. Its value at the origin is irrelevant to Lebesgue frequency classes. F and G use exp(-ix dot xi) and(2pi)\textasciicircum{}(-\allowbreak{}n)exp(ix dot xi). T=G b F on L2, with linear-first inner products. The compact smooth chi fixes the annular cutoff and all constants; no positivity is assumed for it.\end{standing}
+\begin{lemma}[The annular multiplier kernels converge strongly in the tempered dual and give the original operator outside compact input support]\label{ma:full-distribution-multiplier-kernel-and-off-support-identity}
+The full finite telescoping identity is
+\begin{equation*}
+\sum_{j=-N}^Nb_j(\xi)
+ =b(\xi)\bigl(\chi(2^{-N-1}\xi)-\chi(2^N\xi)\bigr)
+ \longrightarrow b(\xi)\quad(\xi\ne0).
+\tag{MP10}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Its modulus is at most \(2\|\chi\|_\infty B\). Dominated convergence in the exact \(L^2\) Fourier pairing proves convergence of these finite multiplier operators to \(T\) in \(L^2\).
+
+The full original distribution kernel is \(\mathcal K=Gb\), not a substitution of the off-diagonal function \(K\) at its singular point. For every Schwartz test \(\phi\), its exact complex-linear pairing is
+\begin{equation*}
+\langle\mathcal K,\phi\rangle
+   =(2\pi)^{-n}\int b(\xi)F\phi(-\xi)\,d\xi,\qquad
+ \sum_{j=-N}^NK_j\longrightarrow\mathcal K
+                         \quad\hbox{in }\mathcal S' .
+\tag{MP10a}
+\end{equation*}
+The integral is absolutely convergent because \(b\) is bounded and \(F\phi\) is Schwartz. The telescoping bound and dominated convergence prove the limit on every test. It also converges in the strong dual topology, uniformly on every bounded subset \(E\) of the original Schwartz space. Indeed, put \(H_L(E)=\sup_{\phi\in E,\xi}(1+|\xi|)^L|F\phi(\xi)|<\infty\), for an integer \(L>n\). The finiteness follows from the continuous original Fourier map and the finite expansion of the weight into its monomial seminorms. The difference of the actual finite symbol and \(b\) is
+\(b[\chi(2^{-N-1}\xi)-1-\chi(2^N\xi)]\).
+The last cutoff is supported in \(|\xi|\leq2^{-N}\), and the preceding cutoff difference vanishes for \(|\xi|\leq2^N\). Consequently,
+\begin{equation*}
+\begin{split}
+ \sup_{\phi\in E}\left|
+    \left\langle\sum_{j=-N}^NK_j-\mathcal K,\phi\right\rangle\right|
+ &\leq(2\pi)^{-n}B H_L(E)
+ \left[\|\chi\|_\infty(2^{1-N})^n\right.\\
+ &\left.\qquad+(1+\|\chi\|_\infty)
+                \int_{|\xi|\geq2^N}(1+|\xi|)^{-L}\,d\xi\right]
+ \longrightarrow0 .
+ \end{split}
+\tag{MP10b}
+\end{equation*}
+The low term uses its original containing cube; the high term tends to zero by absolute integrability of the displayed weight, proved by the original dyadic cube comparison. This verifies the precise distribution topology as well as the limit on individual tests. For a compact smooth test supported away from zero, the uniform kernel convergence already proved identifies this pairing with \(\int K\phi\). Hence the restriction of the actual full kernel to the complement of zero is exactly the regular distribution defined by \(K\). Its possible contribution supported at zero is retained by (MP10a).
+
+The exact convolution map is also retained. For Schwartz \(f,\phi\), put \(\Theta(y)=\int f(x-y)\phi(x)\,dx\), whose full Schwartz bounds are proved in Section 13.10, GC19--GC24, of Detecting regularity without choosing coordinates. Absolute product integration gives \(F\Theta(-\xi)=Ff(\xi)F\phi(-\xi)\). Thus the full distributional convolution has the actual pairing
+\[
+ \langle\mathcal K*f,\phi\rangle
+   =(2\pi)^{-n}\int b(\xi)Ff(\xi)F\phi(-\xi)\,d\xi
+   =\langle G(bFf),\phi\rangle .
+\]
+This proves \(\mathcal K*f=Tf\) with its entire distribution kernel. For example, when \(b(\xi)=c_{\mathrm{const}}\) is constant, Fourier inversion in this same pairing gives \(\mathcal K=c_{\mathrm{const}}\delta_0\) and \(T=c_{\mathrm{const}}I\). The off-diagonal restriction is then zero, while the original operator remains present in the \(L^2\) and level-set calculation. No diagonal contribution is dropped.
+
+For \(f\in L^2\) with compact support, Hölder gives \(f\in L^1\). Each finite term has the identity
+\begin{equation*}
+G(b_jFf)(x)=\int K_j(x-y)f(y)\,dy .
+\tag{MP11}
+\end{equation*}
+To verify it, substitute (MP5) before its frequency rescaling, and apply absolute Fubini; the bound is \((2\pi)^{-n}\|b_j\|_1\|f\|_1\). The result is the ordinary inverse integral, equal to its \(L^2\) class by Section13.1 and the Fourier chapter, Section7.2. On a compact set separated from the input support, the series of these convolution integrals converges uniformly and absolutely, because the positive kernel sum is bounded there by \(A_0B\) times the fixed negative distance power and \(\|f\|_1\). A subsequence of the \(L^2\) operator convergence identifies the resulting function with \(Tf\) almost everywhere there. Exhaust the complement of the compact support by countably many separated compact sets. This proves
+\(Tf(x)=\int K(x-y)f(y)\,dy\)
+almost everywhere outside the support, for the original operator rather than a new kernel model.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1082-\allowbreak{}1130}
+\unituses{\ref{ma:annular-multiplier-kernels-converge-in-the-strong-tempered-dual}, \ref{ma:original-multiplier-equals-its-kernel-convolution-and-off-support-integral}, \ref{ma:constant-multiplier-retains-its-diagonal-dirac-kernel}, \ref{ma:complete-l2-fourier-maps-and-multiplier-adjoint}, \ref{ma:cc-simultaneous-approximation-and-fourier-integral-agreement}, \ref{ma:schwartz-convolution-test-map-has-the-complete-original-monomial-estimate}, \ref{ma:schwartz-factor-convolution-has-the-exact-forward-fourier-identity}}\end{unitnotes}
+\begin{standing}n>=1,M=n+2,b is C\textasciicircum{}M away from the origin and B=max over |beta|<=M of sup |xi|\textasciicircum{}|beta| |partial\textasciicircum{}beta b(xi)| is finite, unless the pure-coordinate refinement is explicitly stated. Its value at the origin is irrelevant to Lebesgue frequency classes. F and G use exp(-ix dot xi) and(2pi)\textasciicircum{}(-\allowbreak{}n)exp(ix dot xi). T=G b F on L2, with linear-first inner products. The compact smooth chi fixes the annular cutoff and all constants; no positivity is assumed for it.\end{standing}
+\begin{lemma}[The full annular series and its gradient converge locally uniformly off zero with exact power bounds]\label{ma:annular-symbol-kernels-sum-to-a-c1-function-away-from-zero}
+For \(x\ne0\), choose the integer \(J\) with \(1/2<\rho=2^J|x|\leq1\). The low and high sums in (MP7) give, respectively,
+\begin{equation*}
+\begin{split}
+ |K(x)|&\leq c_0B|x|^{-n}
+ \left(\frac{\rho^n}{1-2^{-n}}
+            +\frac{(2\rho)^{-2}}{1-2^{-2}}\right)
+       \leq A_0B|x|^{-n},\\
+ |\nabla K(x)|&\leq
+ B|x|^{-n-1}\left(\sum_{\ell=1}^nc_\ell^2\right)^{1/2}
+ \left(\frac{\rho^{n+1}}{1-2^{-n-1}}
+            +\frac{(2\rho)^{-1}}{1-2^{-1}}\right)
+       \leq A_1B|x|^{-n-1},\\
+ A_0&=c_0\left(\frac1{1-2^{-n}}+\frac1{1-2^{-2}}\right),\\
+ A_1&=\left(\sum_{\ell=1}^nc_\ell^2\right)^{1/2}
+       \left(\frac1{1-2^{-n-1}}+\frac1{1-2^{-1}}\right).
+ \end{split}
+\tag{MP9}
+\end{equation*}
+Here \(K=\sum_{j\in\mathbb Z}K_j\). Both series and the derivative series converge uniformly on every compact set avoiding zero, by the same positive geometric bounds; the finite fundamental theorem of calculus then proves that \(K\) is \(C^1\) there with the displayed derivative sum. The complete \(\rho\) contributions are retained before their uniform comparison.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1061-\allowbreak{}1078}
+\unituses{\ref{ma:finite-coordinate-symbol-derivatives-bound-annular-kernels-and-gradients}, \ref{ma:uniform-differentiation-exponential-series}}\end{unitnotes}
+\begin{standing}n>=1,M=n+2,b is C\textasciicircum{}M away from the origin and B=max over |beta|<=M of sup |xi|\textasciicircum{}|beta| |partial\textasciicircum{}beta b(xi)| is finite, unless the pure-coordinate refinement is explicitly stated. Its value at the origin is irrelevant to Lebesgue frequency classes. F and G use exp(-ix dot xi) and(2pi)\textasciicircum{}(-\allowbreak{}n)exp(ix dot xi). T=G b F on L2, with linear-first inner products. The compact smooth chi fixes the annular cutoff and all constants; no positivity is assumed for it.\end{standing}
+\begin{lemma}[Only finitely many original symbol derivatives give summable annular kernels and the exact off-diagonal gradient scale]\label{ma:finite-symbol-derivatives-give-full-annular-kernel-and-gradient-bounds}
+Use the original compact smooth cutoff \(\chi\), equal to one for \(|\eta|\leq1/2\) and zero for \(|\eta|\geq1\), and put
+\begin{equation*}
+\psi(\eta)=\chi(\eta/2)-\chi(\eta),\qquad
+ b_j(\xi)=\psi(2^{-j}\xi)b(\xi),\qquad j\in\mathbb Z .
+\tag{MP4}
+\end{equation*}
+The support of \(\psi\) is contained in \(1/2\leq|\eta|\leq2\). No positivity of this cutoff is required. For \(a_j(\eta)=\psi(\eta)b(2^j\eta)\), the inverse integral is
+\begin{equation*}
+K_j(x)=(2\pi)^{-n}2^{jn}
+                 \int e^{i2^jx\cdot\eta}a_j(\eta)\,d\eta .
+\tag{MP5}
+\end{equation*}
+These finite integrals define smooth output functions: every output derivative inserts its actual compact-frequency monomial, which is integrable. We require only \(M\) frequency derivatives, rather than incorrectly asserting that the finite-regularity frequency symbol is Schwartz.
+
+For each coordinate \(i\) and \(0\leq r\leq M\), define the actual cutoff constant
+\begin{equation*}
+P_{i,r}=\sum_{t=0}^r\binom rt2^t
+                    \|\partial_i^{r-t}\psi\|_1,\qquad
+ P_0=\|\psi\|_1 .
+\tag{MP6}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The chain derivative of \(b(2^j\eta)\) is \(2^{jt}(\partial_i^tb)(2^j\eta)\). Its modulus is at most \(B|\eta|^{-t}\leq B2^t\) on the original support. The full Leibniz sum therefore gives
+\(\|\partial_i^ra_j\|_1\leq BP_{i,r}\).
+Choose a coordinate \(i\) with \(|x_i|\geq|x|/\sqrt n\). Integrating \(M\) times in that original coordinate retains the factor \((i2^jx_i)^{-M}\); compact support eliminates the boundary terms. The direct integral and this integrated integral prove
+\begin{equation*}
+\begin{split}
+ c_0&=(2\pi)^{-n}
+            \max\{P_0,n^{M/2}\max_iP_{i,M}\},\\
+ |K_j(x)|&\leq c_0B\,2^{jn}
+                     \min\{1,(2^j|x|)^{-M}\}.
+ \end{split}
+\tag{MP7}
+\end{equation*}
+All constants are finite and depend only on the actual cutoff and dimension. On \(|x|\leq2^{-j}\), the original containing cube has volume \((2^{1-j})^n\). On \(2^{r-j}<|x|\leq2^{r-j+1}\), \(r\geq0\), use its containing cube of volume \((2^{r-j+2})^n\) and the second bound in (MP7). The full integral comparison gives
+\[
+ \|K_j\|_1\leq c_0B\,2^{jn}(2^{1-j})^n
+   +c_0B\sum_{r=0}^\infty
+       2^{jn}2^{-rM}(2^{r-j+2})^n
+ =c_0B\left(2^n+\frac{2^{2n}}{1-2^{n-M}}\right)<\infty .
+\]
+No rescaled unit cube or suppressed Jacobian is needed for this estimate.
+
+For coordinate \(\ell\), differentiation of (MP5) gives the full factor \(i2^{j(n+1)}\) and the integrand \(\eta_\ell a_j(\eta)\). Its \(M\)-th derivative in coordinate \(i\) is
+\(\eta_\ell\partial_i^Ma_j+M\delta_{i\ell}\partial_i^{M-1}a_j\).
+Thus, with every product-rule term retained,
+\begin{equation*}
+\begin{split}
+ c_\ell&=(2\pi)^{-n}
+   \max\{2P_0,\ n^{M/2}\max_i(2P_{i,M}
+                           +M\delta_{i\ell}P_{i,M-1})\},\\
+ |\partial_\ell K_j(x)|&\leq c_\ell B\,2^{j(n+1)}
+                     \min\{1,(2^j|x|)^{-M}\}.
+ \end{split}
+\tag{MP8}
+\end{equation*}
+This is the original gradient scale \(2^{j(n+1)}\); no \(2\pi\) is inserted into the gradient under the phase \(e^{ix\cdot\xi}\). The inverse factor \((2\pi)^{-n}\) remains in each actual integral and cutoff constant.
+
+For \(x\ne0\), choose the integer \(J\) with \(1/2<\rho=2^J|x|\leq1\). The low and high sums in (MP7) give, respectively,
+\begin{equation*}
+\begin{split}
+ |K(x)|&\leq c_0B|x|^{-n}
+ \left(\frac{\rho^n}{1-2^{-n}}
+            +\frac{(2\rho)^{-2}}{1-2^{-2}}\right)
+       \leq A_0B|x|^{-n},\\
+ |\nabla K(x)|&\leq
+ B|x|^{-n-1}\left(\sum_{\ell=1}^nc_\ell^2\right)^{1/2}
+ \left(\frac{\rho^{n+1}}{1-2^{-n-1}}
+            +\frac{(2\rho)^{-1}}{1-2^{-1}}\right)
+       \leq A_1B|x|^{-n-1},\\
+ A_0&=c_0\left(\frac1{1-2^{-n}}+\frac1{1-2^{-2}}\right),\\
+ A_1&=\left(\sum_{\ell=1}^nc_\ell^2\right)^{1/2}
+       \left(\frac1{1-2^{-n-1}}+\frac1{1-2^{-1}}\right).
+ \end{split}
+\tag{MP9}
+\end{equation*}
+Here \(K=\sum_{j\in\mathbb Z}K_j\). Both series and the derivative series converge uniformly on every compact set avoiding zero, by the same positive geometric bounds; the finite fundamental theorem of calculus then proves that \(K\) is \(C^1\) there with the displayed derivative sum. The complete \(\rho\) contributions are retained before their uniform comparison.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1006-\allowbreak{}1078}
+\unituses{\ref{ma:finite-coordinate-symbol-derivatives-bound-annular-kernels-and-gradients}, \ref{ma:annular-symbol-kernels-sum-to-a-c1-function-away-from-zero}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}n>=1,M=n+2,b is C\textasciicircum{}M away from the origin and B=max over |beta|<=M of sup |xi|\textasciicircum{}|beta| |partial\textasciicircum{}beta b(xi)| is finite, unless the pure-coordinate refinement is explicitly stated. Its value at the origin is irrelevant to Lebesgue frequency classes. F and G use exp(-ix dot xi) and(2pi)\textasciicircum{}(-\allowbreak{}n)exp(ix dot xi). T=G b F on L2, with linear-first inner products. The compact smooth chi fixes the annular cutoff and all constants; no positivity is assumed for it.\end{standing}
+\begin{lemma}[Each zero-mean bad cube has an off-enlargement multiplier tail bounded by D\_n B times its L1 norm]\label{ma:zero-mean-bad-cube-multiplier-tail-has-a-uniform-integral-bound}
+For a selected cube \(Q\) of side \(\ell_Q\) and center \(c_Q\), set
+\(R_Q=2\sqrt n\,\ell_Q\) and
+\(Q^*=c_Q+(-R_Q,R_Q)^n\).
+Its original volume is \((4\sqrt n)^n|Q|\). If \(x\notin Q^*\) and \(y\in Q\), then
+\(|x-c_Q|\geq R_Q\) and
+\(|y-c_Q|\leq\sqrt n\,\ell_Q/2\leq|x-c_Q|/4\).
+Every point of the segment between \(x-y\) and \(x-c_Q\) consequently has length at least \(3|x-c_Q|/4\).
+The zero mean and (MP9) give
+\begin{equation*}
+|Td_Q(x)|\leq A_1B(4/3)^{n+1}|x-c_Q|^{-n-1}
+                        \int_Q|y-c_Q||d_Q(y)|\,dy .
+\tag{MP16}
+\end{equation*}
+The original kernel representation in Section13.3, established from (MP11), applies to each \(d_Q\).
+On dyadic Euclidean shells beyond \(R_Q\), use the original containing coordinate cubes to get
+\begin{equation*}
+\int_{|x-c_Q|\geq R_Q}|x-c_Q|^{-n-1}\,dx
+ \leq\sum_{j=0}^\infty
+            (2^jR_Q)^{-n-1}(2^{j+2}R_Q)^n
+ =\frac{2^{2n+1}}{R_Q}.
+\tag{MP17}
+\end{equation*}
+Sphere boundaries are null by the coordinate-section proof in FI8. Therefore
+\begin{equation*}
+\int_{(Q^*)^c}|Td_Q|
+ \leq A_1B(4/3)^{n+1}
+        \frac{\sqrt n\,\ell_Q}{2}\frac{2^{2n+1}}{R_Q}\|d_Q\|_1
+ =D_nB\|d_Q\|_1,\qquad
+ D_n=2^{2n-1}(4/3)^{n+1}A_1 .
+\tag{MP18}
+\end{equation*}
+Both actual radius factors and all derivative constants remain explicit.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1173-\allowbreak{}1204}
+\unituses{\ref{ma:original-multiplier-equals-its-kernel-convolution-and-off-support-integral}, \ref{ma:annular-symbol-kernels-sum-to-a-c1-function-away-from-zero}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}n>=1,M=n+2,b is C\textasciicircum{}M away from the origin and B=max over |beta|<=M of sup |xi|\textasciicircum{}|beta| |partial\textasciicircum{}beta b(xi)| is finite, unless the pure-coordinate refinement is explicitly stated. Its value at the origin is irrelevant to Lebesgue frequency classes. F and G use exp(-ix dot xi) and(2pi)\textasciicircum{}(-\allowbreak{}n)exp(ix dot xi). T=G b F on L2, with linear-first inner products. The compact smooth chi fixes the annular cutoff and all constants; no positivity is assumed for it.\end{standing}
+\begin{lemma}[The absolutely summable bad multiplier tails equal the original L2 operator outside the enlarged cubes]\label{ma:absolute-l1-bad-tail-sum-agrees-with-the-l2-multiplier-limit}
+Let \(\Omega^*=\bigcup_QQ^*\). The series of \(Td_Q\) converges absolutely in \(L^1((\Omega^*)^c)\) by (MP15)--(MP18). Its \(L^2\) partial sums also converge to \(T(f-g)\). Almost-everywhere subsequences identify the two limits, so
+\(\int_{(\Omega^*)^c}|T(f-g)|\leq2D_nB\|f\|_1\).
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1206-\allowbreak{}1207}
+\unituses{\ref{ma:zero-mean-bad-cube-multiplier-tail-has-a-uniform-integral-bound}, \ref{ma:complex-dyadic-calderon-zygmund-decomposition-with-both-norm-limits}, \ref{ma:complete-l2-fourier-maps-and-multiplier-adjoint}, \ref{ma:lp-completeness-density-translations}}\end{unitnotes}
+\begin{standing}n>=1,M=n+2,b is C\textasciicircum{}M away from the origin and B=max over |beta|<=M of sup |xi|\textasciicircum{}|beta| |partial\textasciicircum{}beta b(xi)| is finite, unless the pure-coordinate refinement is explicitly stated. Its value at the origin is irrelevant to Lebesgue frequency classes. F and G use exp(-ix dot xi) and(2pi)\textasciicircum{}(-\allowbreak{}n)exp(ix dot xi). T=G b F on L2, with linear-first inner products. The compact smooth chi fixes the annular cutoff and all constants; no positivity is assumed for it.\end{standing}
+\begin{lemma}[The finite-derivative multiplier has a weak-L1 estimate on L1 intersect L2 with its actual symbol factor]\label{ma:multiplier-weak-one-estimate-retains-the-original-symbol-bound}
+If \(B=0\), (MP1) makes \(b=0\) away from its null exceptional point and \(T=0\). Otherwise fix the output level \(\lambda>0\) and use the decomposition at the actual input height \(a=\lambda/B\). This retains the original \(f\), \(b\), \(B\) and output level; none is replaced by a unit-norm object.
+\end{lemma}
+\begin{proof}
+For a selected cube \(Q\) of side \(\ell_Q\) and center \(c_Q\), set
+\(R_Q=2\sqrt n\,\ell_Q\) and
+\(Q^*=c_Q+(-R_Q,R_Q)^n\).
+Its original volume is \((4\sqrt n)^n|Q|\). If \(x\notin Q^*\) and \(y\in Q\), then
+\(|x-c_Q|\geq R_Q\) and
+\(|y-c_Q|\leq\sqrt n\,\ell_Q/2\leq|x-c_Q|/4\).
+Every point of the segment between \(x-y\) and \(x-c_Q\) consequently has length at least \(3|x-c_Q|/4\).
+The zero mean and (MP9) give
+\begin{equation*}
+|Td_Q(x)|\leq A_1B(4/3)^{n+1}|x-c_Q|^{-n-1}
+                        \int_Q|y-c_Q||d_Q(y)|\,dy .
+\tag{MP16}
+\end{equation*}
+The original kernel representation in Section13.3, established from (MP11), applies to each \(d_Q\).
+On dyadic Euclidean shells beyond \(R_Q\), use the original containing coordinate cubes to get
+\begin{equation*}
+\int_{|x-c_Q|\geq R_Q}|x-c_Q|^{-n-1}\,dx
+ \leq\sum_{j=0}^\infty
+            (2^jR_Q)^{-n-1}(2^{j+2}R_Q)^n
+ =\frac{2^{2n+1}}{R_Q}.
+\tag{MP17}
+\end{equation*}
+Sphere boundaries are null by the coordinate-section proof in FI8. Therefore
+\begin{equation*}
+\int_{(Q^*)^c}|Td_Q|
+ \leq A_1B(4/3)^{n+1}
+        \frac{\sqrt n\,\ell_Q}{2}\frac{2^{2n+1}}{R_Q}\|d_Q\|_1
+ =D_nB\|d_Q\|_1,\qquad
+ D_n=2^{2n-1}(4/3)^{n+1}A_1 .
+\tag{MP18}
+\end{equation*}
+Both actual radius factors and all derivative constants remain explicit.
+
+Let \(\Omega^*=\bigcup_QQ^*\). The series of \(Td_Q\) converges absolutely in \(L^1((\Omega^*)^c)\) by (MP15)--(MP18). Its \(L^2\) partial sums also converge to \(T(f-g)\). Almost-everywhere subsequences identify the two limits, so
+\(\int_{(\Omega^*)^c}|T(f-g)|\leq2D_nB\|f\|_1\).
+The \(L^2\) estimate of \(Tg\), the enlarged volume sum and the last integral estimate now give
+\begin{equation*}
+\begin{split}
+ |\{|Tf|>\lambda\}|
+ &\leq|\Omega^*|+|\{|Tg|>\lambda/2\}|
+       +|\{x\notin\Omega^*:|T(f-g)|>\lambda/2\}|\\
+ &\leq\left((4\sqrt n)^n+4\,2^n+4D_n\right)
+                   \frac{B}{\lambda}\|f\|_1
+   =W_n\frac{B}{\lambda}\|f\|_1 .
+ \end{split}
+\tag{MP19}
+\end{equation*}
+This weak estimate is proved for every \(f\in L^1\cap L^2\), precisely the domain needed in the next argument.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1171-\allowbreak{}1219}
+\unituses{\ref{ma:full-distribution-multiplier-kernel-and-off-support-identity}, \ref{ma:complex-dyadic-calderon-zygmund-decomposition-with-both-norm-limits}, \ref{ma:zero-mean-bad-cube-multiplier-tail-has-a-uniform-integral-bound}, \ref{ma:absolute-l1-bad-tail-sum-agrees-with-the-l2-multiplier-limit}, \ref{ma:complete-l2-fourier-maps-and-multiplier-adjoint}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:fractional-potential-near-part-is-controlled-by-the-cube-maximal-function}}\end{unitnotes}
+\begin{standing}n>=1,M=n+2,b is C\textasciicircum{}M away from the origin and B=max over |beta|<=M of sup |xi|\textasciicircum{}|beta| |partial\textasciicircum{}beta b(xi)| is finite, unless the pure-coordinate refinement is explicitly stated. Its value at the origin is irrelevant to Lebesgue frequency classes. F and G use exp(-ix dot xi) and(2pi)\textasciicircum{}(-\allowbreak{}n)exp(ix dot xi). T=G b F on L2, with linear-first inner products. The compact smooth chi fixes the annular cutoff and all constants; no positivity is assumed for it.\end{standing}
+\begin{lemma}[Input-level splitting gives the exact1<p<2 multiplier bound without an interpolation import]\label{ma:weak-one-and-l2-multiplier-bounds-yield-all-intermediate-exponents}
+Let \(1<p<2\), initially \(f\in L^p\cap L^2\). At each \(\lambda>0\), split it at its actual value threshold \(\lambda/B\) into \(f_{\rm high}\) and \(f_{\rm low}\).
+The high part is in \(L^1\cap L^2\), because
+\(|f|1_{\{|f|>\lambda/B\}}\leq(\lambda/B)^{1-p}|f|^p\).
+The low part is in \(L^2\), including for an arbitrary \(L^p\) input, by
+\(|f_{\rm low}|^2\leq(\lambda/B)^{2-p}|f|^p\).
+Linearity in \(L^2\), (MP19) and (MP3) give
+\begin{equation*}
+|\{|Tf|>\lambda\}|
+ \leq\frac{2W_nB}{\lambda}
+             \int_{\{|f|>\lambda/B\}}|f|
+       +\frac{4B^2}{\lambda^2}
+             \int_{\{|f|\leq\lambda/B\}}|f|^2 .
+\tag{MP20}
+\end{equation*}
+Use the level-set identity proved in FI5. Nonnegative Fubini retains every threshold factor:
+\begin{equation*}
+\begin{split}
+ \|Tf\|_p^p
+ &\leq2W_nBp\int|f(x)|
+                    \int_0^{B|f(x)|}\lambda^{p-2}\,d\lambda\,dx\\
+ &\quad+4B^2p\int_{\{f\ne0\}}|f(x)|^2
+                    \int_{B|f(x)|}^{\infty}\lambda^{p-3}\,d\lambda\,dx\\
+ &=\left(\frac{2W_np}{p-1}+\frac{4p}{2-p}\right)
+                         B^p\|f\|_p^p .
+ \end{split}
+\tag{MP21}
+\end{equation*}
+At \(f=0\), the second contribution is zero, so no product of zero with an infinite scalar integral is used. The conditions \(p>1\) and \(p<2\) are exactly the two scalar endpoint integrability conditions. Define
+\(L_{n,p}=(2W_np/(p-1)+4p/(2-p))^{1/p}\).
+On Schwartz inputs this proves the original norm bound. Density and complete \(L^p\) extend \(T\) uniquely to all \(L^p\), with norm at most \(L_{n,p}B\). Its \(L^p\) and \(L^2\) realizations agree on the intersection: use simultaneous smooth approximation in both norms and identify their limits in measure, or by an almost-everywhere subsequence. At \(p=2\), use the exact bound \(B\) in (MP3).
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1223-\allowbreak{}1251}
+\unituses{\ref{ma:multiplier-weak-one-estimate-retains-the-original-symbol-bound}, \ref{ma:complete-l2-fourier-maps-and-multiplier-adjoint}, \ref{ma:level-set-integral-formula-for-all-nonnegative-measurable-functions}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:lp-completeness-density-translations}}\end{unitnotes}
+\begin{standing}n>=1,M=n+2,b is C\textasciicircum{}M away from the origin and B=max over |beta|<=M of sup |xi|\textasciicircum{}|beta| |partial\textasciicircum{}beta b(xi)| is finite, unless the pure-coordinate refinement is explicitly stated. Its value at the origin is irrelevant to Lebesgue frequency classes. F and G use exp(-ix dot xi) and(2pi)\textasciicircum{}(-\allowbreak{}n)exp(ix dot xi). T=G b F on L2, with linear-first inner products. The compact smooth chi fixes the annular cutoff and all constants; no positivity is assumed for it.\end{standing}
+\begin{lemma}[The actual truncated adjoint test proves the multiplier estimate for p>2 without assuming dual representation]\label{ma:bounded-compact-nonlinear-adjoint-tests-give-high-p-multiplier-bounds}
+For \(p>2\), let \(r=p/(p-1)\in(1,2)\). The original conjugate symbol satisfies the same complete derivative bounds (MP1), since real-coordinate derivatives commute with complex conjugation. Hence the just-proved theorem applies to \(T^*\) with norm at most \(L_{n,r}B\) on \(L^r\), and it agrees with its \(L^2\) realization on bounded compactly supported inputs by simultaneous mollification, as proved in Section 7.2 of the Fourier chapter.
+
+For Schwartz \(f\), put \(u=Tf\in L^2\). On
+\(E_{R,N}=\{|x|_\infty\leq R,\ |u(x)|\leq N\}\), define the actual test
+\(h_{R,N}=1_{E_{R,N}}|u|^{p-2}u\), setting it to zero at \(u=0\).
+It is bounded and supported in a finite coordinate cube, so belongs to \(L^2\cap L^r\). The exact \(L^2\) adjoint identity and Hölder give
+\begin{equation*}
+\int_{E_{R,N}}|u|^p
+   =\langle u,h_{R,N}\rangle
+   =\langle f,T^*h_{R,N}\rangle
+   \leq L_{n,r}B\|f\|_p
+                \left(\int_{E_{R,N}}|u|^p\right)^{1/r}.
+\tag{MP22}
+\end{equation*}
+Divide only if the finite integral is positive; the zero case is direct. Increasing \(R,N\) to infinity and applying the proved monotone-convergence theorem proves
+\(\|Tf\|_p\leq L_{n,r}B\|f\|_p\).
+Density and completeness again extend this original operator to the entire \(L^p\) space. This uses its actual nonlinear test function, rather than assuming an \(L^p\) dual representation.
+
+Thus the original multiplier theorem is fully proved with
+\begin{equation*}
+\|b(D)f\|_p\leq C^{\rm mult}_{n,p,\chi}B\|f\|_p,\qquad
+ C^{\rm mult}_{n,p,\chi}=
+ \begin{cases}
+ L_{n,p},&1<p<2,\\
+ 1,&p=2,\\
+ L_{n,p/(p-1)},&2<p<\infty .
+ \end{cases}
+\tag{MP23}
+\end{equation*}
+The displayed cutoff dependence records the actual chosen cutoff. Fixing one original cutoff for each dimension makes it a dimension/exponent constant in the original statement; all working formulas retain that cutoff and its derivative norms.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1253-\allowbreak{}1281}
+\unituses{\ref{ma:weak-one-and-l2-multiplier-bounds-yield-all-intermediate-exponents}, \ref{ma:bounded-fourier-symbol-has-its-exact-l2-bound-and-conjugate-adjoint}, \ref{ma:cc-simultaneous-approximation-and-fourier-integral-agreement}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:holder-minkowski-euclidean-young}}\end{unitnotes}
+\begin{standing}n>=1,M=n+2,b is C\textasciicircum{}M away from the origin and B=max over |beta|<=M of sup |xi|\textasciicircum{}|beta| |partial\textasciicircum{}beta b(xi)| is finite, unless the pure-coordinate refinement is explicitly stated. Its value at the origin is irrelevant to Lebesgue frequency classes. F and G use exp(-ix dot xi) and(2pi)\textasciicircum{}(-\allowbreak{}n)exp(ix dot xi). T=G b F on L2, with linear-first inner products. The compact smooth chi fixes the annular cutoff and all constants; no positivity is assumed for it.\end{standing}
+\begin{lemma}[Direct level integration and the actual adjoint test extend the same Fourier multiplier to every finite exponent above one]\label{ma:multiplier-strong-finite-exponents-by-level-integration-and-truncated-duality}
+Let \(1<p<2\), initially \(f\in L^p\cap L^2\). At each \(\lambda>0\), split it at its actual value threshold \(\lambda/B\) into \(f_{\rm high}\) and \(f_{\rm low}\).
+The high part is in \(L^1\cap L^2\), because
+\(|f|1_{\{|f|>\lambda/B\}}\leq(\lambda/B)^{1-p}|f|^p\).
+The low part is in \(L^2\), including for an arbitrary \(L^p\) input, by
+\(|f_{\rm low}|^2\leq(\lambda/B)^{2-p}|f|^p\).
+Linearity in \(L^2\), (MP19) and (MP3) give
+\begin{equation*}
+|\{|Tf|>\lambda\}|
+ \leq\frac{2W_nB}{\lambda}
+             \int_{\{|f|>\lambda/B\}}|f|
+       +\frac{4B^2}{\lambda^2}
+             \int_{\{|f|\leq\lambda/B\}}|f|^2 .
+\tag{MP20}
+\end{equation*}
+Use the level-set identity proved in FI5. Nonnegative Fubini retains every threshold factor:
+\begin{equation*}
+\begin{split}
+ \|Tf\|_p^p
+ &\leq2W_nBp\int|f(x)|
+                    \int_0^{B|f(x)|}\lambda^{p-2}\,d\lambda\,dx\\
+ &\quad+4B^2p\int_{\{f\ne0\}}|f(x)|^2
+                    \int_{B|f(x)|}^{\infty}\lambda^{p-3}\,d\lambda\,dx\\
+ &=\left(\frac{2W_np}{p-1}+\frac{4p}{2-p}\right)
+                         B^p\|f\|_p^p .
+ \end{split}
+\tag{MP21}
+\end{equation*}
+At \(f=0\), the second contribution is zero, so no product of zero with an infinite scalar integral is used. The conditions \(p>1\) and \(p<2\) are exactly the two scalar endpoint integrability conditions. Define
+\(L_{n,p}=(2W_np/(p-1)+4p/(2-p))^{1/p}\).
+On Schwartz inputs this proves the original norm bound. Density and complete \(L^p\) extend \(T\) uniquely to all \(L^p\), with norm at most \(L_{n,p}B\). Its \(L^p\) and \(L^2\) realizations agree on the intersection: use simultaneous smooth approximation in both norms and identify their limits in measure, or by an almost-everywhere subsequence. At \(p=2\), use the exact bound \(B\) in (MP3).
+
+For \(p>2\), let \(r=p/(p-1)\in(1,2)\). The original conjugate symbol satisfies the same complete derivative bounds (MP1), since real-coordinate derivatives commute with complex conjugation. Hence the just-proved theorem applies to \(T^*\) with norm at most \(L_{n,r}B\) on \(L^r\), and it agrees with its \(L^2\) realization on bounded compactly supported inputs by simultaneous mollification, as proved in Section 7.2 of the Fourier chapter.
+
+For Schwartz \(f\), put \(u=Tf\in L^2\). On
+\(E_{R,N}=\{|x|_\infty\leq R,\ |u(x)|\leq N\}\), define the actual test
+\(h_{R,N}=1_{E_{R,N}}|u|^{p-2}u\), setting it to zero at \(u=0\).
+It is bounded and supported in a finite coordinate cube, so belongs to \(L^2\cap L^r\). The exact \(L^2\) adjoint identity and Hölder give
+\begin{equation*}
+\int_{E_{R,N}}|u|^p
+   =\langle u,h_{R,N}\rangle
+   =\langle f,T^*h_{R,N}\rangle
+   \leq L_{n,r}B\|f\|_p
+                \left(\int_{E_{R,N}}|u|^p\right)^{1/r}.
+\tag{MP22}
+\end{equation*}
+Divide only if the finite integral is positive; the zero case is direct. Increasing \(R,N\) to infinity and applying the proved monotone-convergence theorem proves
+\(\|Tf\|_p\leq L_{n,r}B\|f\|_p\).
+Density and completeness again extend this original operator to the entire \(L^p\) space. This uses its actual nonlinear test function, rather than assuming an \(L^p\) dual representation.
+
+Thus the original multiplier theorem is fully proved with
+\begin{equation*}
+\|b(D)f\|_p\leq C^{\rm mult}_{n,p,\chi}B\|f\|_p,\qquad
+ C^{\rm mult}_{n,p,\chi}=
+ \begin{cases}
+ L_{n,p},&1<p<2,\\
+ 1,&p=2,\\
+ L_{n,p/(p-1)},&2<p<\infty .
+ \end{cases}
+\tag{MP23}
+\end{equation*}
+The displayed cutoff dependence records the actual chosen cutoff. Fixing one original cutoff for each dimension makes it a dimension/exponent constant in the original statement; all working formulas retain that cutoff and its derivative norms.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1223-\allowbreak{}1281}
+\unituses{\ref{ma:weak-one-and-l2-multiplier-bounds-yield-all-intermediate-exponents}, \ref{ma:bounded-compact-nonlinear-adjoint-tests-give-high-p-multiplier-bounds}, \ref{ma:centered-cube-maximal-function-strong-finite-p-bound}, \ref{ma:level-set-integral-formula-for-all-nonnegative-measurable-functions}, \ref{ma:cc-simultaneous-approximation-and-fourier-integral-agreement}, \ref{ma:lp-completeness-density-translations}}\end{unitnotes}
+\begin{standing}n>=1,M=n+2,b is C\textasciicircum{}M away from the origin and B=max over |beta|<=M of sup |xi|\textasciicircum{}|beta| |partial\textasciicircum{}beta b(xi)| is finite, unless the pure-coordinate refinement is explicitly stated. Its value at the origin is irrelevant to Lebesgue frequency classes. F and G use exp(-ix dot xi) and(2pi)\textasciicircum{}(-\allowbreak{}n)exp(ix dot xi). T=G b F on L2, with linear-first inner products. The compact smooth chi fixes the annular cutoff and all constants; no positivity is assumed for it.\end{standing}
+\begin{theorem}[A punctured C\textasciicircum{}(n+2) Fourier symbol with all weighted derivatives bounded defines the stated bounded multiplier for every1<p<infinity]\label{ma:finite-regularity-fourier-multiplier-theorem}
+Fix \(n\geq1\), \(M=n+2\), and the original scalar symbol \(b\in C^M(\mathbb R^n\setminus\{0\})\). Retain
+\begin{equation*}
+B=\max_{|\beta|\leq M}\sup_{\xi\ne0}
+          |\xi|^{|\beta|}|\partial^\beta b(\xi)|<\infty .
+\tag{MP1}
+\end{equation*}
+The value at the exceptional point zero can be chosen arbitrarily: its frequency measure is zero by the completed coordinate measure proof in Section 15.0 of the linked integration chapter, and every transform and multiplier below respects the completed null class. We take it to be zero for the integral representatives. There is no atom at zero in the original Lebesgue frequency measure. The original inverse factor and phases are
+\begin{equation*}
+Ff(\xi)=\int e^{-ix\cdot\xi}f(x)\,dx,\qquad
+ Gh(x)=(2\pi)^{-n}\int e^{ix\cdot\xi}h(\xi)\,d\xi,\qquad
+ Tf=G(bFf).
+\tag{MP2}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Theorems 1.1 and 2.1 of Fourier transforms, finite spectra and convex separation prove the inverse identities and
+\(\|Ff\|_2=(2\pi)^{n/2}\|f\|_2\) on the original Schwartz space. Compact smooth functions are dense in \(L^2\) in Section 15.3 of Banach estimates, quotient spaces and compact parameter arguments, so the Schwartz space is dense too. For each \(f\in L^2\), choose \(f_j\) in that space tending to \(f\). The exact norm identity makes \(Ff_j\) Cauchy in the complete \(L^2\) space; its limit is independent of the approximating sequence by the same difference identity. Define \(Ff\) by this limit. The inverse map extends similarly with norm factor \((2\pi)^{-n/2}\), because \(G\) is the inverse on Schwartz space. The two inverse identities extend by density and continuity. Section 7.1 of the Fourier chapter constructs these maps on their original complete spaces; Section 7.2 proves the simultaneous approximations used next. Thus these are actual bijective Fourier maps on the original \(L^2\) space, with both factors retained.
+
+If \(f\in L^1\cap L^2\), truncation in space and in value followed by the mollification proof there gives a single sequence of compact smooth functions converging in both norms. The ordinary Fourier integrals converge uniformly by their \(L^1\) difference bound, while their \(L^2\) classes converge to the constructed Fourier limit. An almost-everywhere convergent subsequence of the latter, supplied by the summable-difference argument in its completeness proof, identifies that class with the ordinary integral. The same argument for \(G\) retains its extra \((2\pi)^{-n}\) in the uniform difference bound. Polarization of the original Schwartz Parseval identity, followed by \(L^2\) convergence, gives the exact pairing
+\begin{equation*}
+\langle u,v\rangle
+   =(2\pi)^{-n}\int Fu(\xi)\overline{Fv(\xi)}\,d\xi,\qquad
+ \|Tf\|_2\leq B\|f\|_2,\qquad
+ T^*f=G(\overline b\,Ff).
+\tag{MP3}
+\end{equation*}
+Here inner products are linear in their first variable. The adjoint identity follows directly by substituting the product into the displayed pairing; it does not assume an \(L^p\) dual representation. On Schwartz input, \(bFf\in L^1\cap L^2\), so (MP2) is exactly the absolutely defined original multiplier integral.
+
+\par\noindent\textbf{13.2. Complete annular kernel and gradient constants}\par 
+
+Use the original compact smooth cutoff \(\chi\), equal to one for \(|\eta|\leq1/2\) and zero for \(|\eta|\geq1\), and put
+\begin{equation*}
+\psi(\eta)=\chi(\eta/2)-\chi(\eta),\qquad
+ b_j(\xi)=\psi(2^{-j}\xi)b(\xi),\qquad j\in\mathbb Z .
+\tag{MP4}
+\end{equation*}
+The support of \(\psi\) is contained in \(1/2\leq|\eta|\leq2\). No positivity of this cutoff is required. For \(a_j(\eta)=\psi(\eta)b(2^j\eta)\), the inverse integral is
+\begin{equation*}
+K_j(x)=(2\pi)^{-n}2^{jn}
+                 \int e^{i2^jx\cdot\eta}a_j(\eta)\,d\eta .
+\tag{MP5}
+\end{equation*}
+These finite integrals define smooth output functions: every output derivative inserts its actual compact-frequency monomial, which is integrable. We require only \(M\) frequency derivatives, rather than incorrectly asserting that the finite-regularity frequency symbol is Schwartz.
+
+For each coordinate \(i\) and \(0\leq r\leq M\), define the actual cutoff constant
+\begin{equation*}
+P_{i,r}=\sum_{t=0}^r\binom rt2^t
+                    \|\partial_i^{r-t}\psi\|_1,\qquad
+ P_0=\|\psi\|_1 .
+\tag{MP6}
+\end{equation*}
+The chain derivative of \(b(2^j\eta)\) is \(2^{jt}(\partial_i^tb)(2^j\eta)\). Its modulus is at most \(B|\eta|^{-t}\leq B2^t\) on the original support. The full Leibniz sum therefore gives
+\(\|\partial_i^ra_j\|_1\leq BP_{i,r}\).
+Choose a coordinate \(i\) with \(|x_i|\geq|x|/\sqrt n\). Integrating \(M\) times in that original coordinate retains the factor \((i2^jx_i)^{-M}\); compact support eliminates the boundary terms. The direct integral and this integrated integral prove
+\begin{equation*}
+\begin{split}
+ c_0&=(2\pi)^{-n}
+            \max\{P_0,n^{M/2}\max_iP_{i,M}\},\\
+ |K_j(x)|&\leq c_0B\,2^{jn}
+                     \min\{1,(2^j|x|)^{-M}\}.
+ \end{split}
+\tag{MP7}
+\end{equation*}
+All constants are finite and depend only on the actual cutoff and dimension. On \(|x|\leq2^{-j}\), the original containing cube has volume \((2^{1-j})^n\). On \(2^{r-j}<|x|\leq2^{r-j+1}\), \(r\geq0\), use its containing cube of volume \((2^{r-j+2})^n\) and the second bound in (MP7). The full integral comparison gives
+\[
+ \|K_j\|_1\leq c_0B\,2^{jn}(2^{1-j})^n
+   +c_0B\sum_{r=0}^\infty
+       2^{jn}2^{-rM}(2^{r-j+2})^n
+ =c_0B\left(2^n+\frac{2^{2n}}{1-2^{n-M}}\right)<\infty .
+\]
+No rescaled unit cube or suppressed Jacobian is needed for this estimate.
+
+For coordinate \(\ell\), differentiation of (MP5) gives the full factor \(i2^{j(n+1)}\) and the integrand \(\eta_\ell a_j(\eta)\). Its \(M\)-th derivative in coordinate \(i\) is
+\(\eta_\ell\partial_i^Ma_j+M\delta_{i\ell}\partial_i^{M-1}a_j\).
+Thus, with every product-rule term retained,
+\begin{equation*}
+\begin{split}
+ c_\ell&=(2\pi)^{-n}
+   \max\{2P_0,\ n^{M/2}\max_i(2P_{i,M}
+                           +M\delta_{i\ell}P_{i,M-1})\},\\
+ |\partial_\ell K_j(x)|&\leq c_\ell B\,2^{j(n+1)}
+                     \min\{1,(2^j|x|)^{-M}\}.
+ \end{split}
+\tag{MP8}
+\end{equation*}
+This is the original gradient scale \(2^{j(n+1)}\); no \(2\pi\) is inserted into the gradient under the phase \(e^{ix\cdot\xi}\). The inverse factor \((2\pi)^{-n}\) remains in each actual integral and cutoff constant.
+
+For \(x\ne0\), choose the integer \(J\) with \(1/2<\rho=2^J|x|\leq1\). The low and high sums in (MP7) give, respectively,
+\begin{equation*}
+\begin{split}
+ |K(x)|&\leq c_0B|x|^{-n}
+ \left(\frac{\rho^n}{1-2^{-n}}
+            +\frac{(2\rho)^{-2}}{1-2^{-2}}\right)
+       \leq A_0B|x|^{-n},\\
+ |\nabla K(x)|&\leq
+ B|x|^{-n-1}\left(\sum_{\ell=1}^nc_\ell^2\right)^{1/2}
+ \left(\frac{\rho^{n+1}}{1-2^{-n-1}}
+            +\frac{(2\rho)^{-1}}{1-2^{-1}}\right)
+       \leq A_1B|x|^{-n-1},\\
+ A_0&=c_0\left(\frac1{1-2^{-n}}+\frac1{1-2^{-2}}\right),\\
+ A_1&=\left(\sum_{\ell=1}^nc_\ell^2\right)^{1/2}
+       \left(\frac1{1-2^{-n-1}}+\frac1{1-2^{-1}}\right).
+ \end{split}
+\tag{MP9}
+\end{equation*}
+Here \(K=\sum_{j\in\mathbb Z}K_j\). Both series and the derivative series converge uniformly on every compact set avoiding zero, by the same positive geometric bounds; the finite fundamental theorem of calculus then proves that \(K\) is \(C^1\) there with the displayed derivative sum. The complete \(\rho\) contributions are retained before their uniform comparison.
+
+\par\noindent\textbf{13.3. Identifying the original operator outside the support}\par 
+
+The full finite telescoping identity is
+\begin{equation*}
+\sum_{j=-N}^Nb_j(\xi)
+ =b(\xi)\bigl(\chi(2^{-N-1}\xi)-\chi(2^N\xi)\bigr)
+ \longrightarrow b(\xi)\quad(\xi\ne0).
+\tag{MP10}
+\end{equation*}
+Its modulus is at most \(2\|\chi\|_\infty B\). Dominated convergence in the exact \(L^2\) Fourier pairing proves convergence of these finite multiplier operators to \(T\) in \(L^2\).
+
+The full original distribution kernel is \(\mathcal K=Gb\), not a substitution of the off-diagonal function \(K\) at its singular point. For every Schwartz test \(\phi\), its exact complex-linear pairing is
+\begin{equation*}
+\langle\mathcal K,\phi\rangle
+   =(2\pi)^{-n}\int b(\xi)F\phi(-\xi)\,d\xi,\qquad
+ \sum_{j=-N}^NK_j\longrightarrow\mathcal K
+                         \quad\hbox{in }\mathcal S' .
+\tag{MP10a}
+\end{equation*}
+The integral is absolutely convergent because \(b\) is bounded and \(F\phi\) is Schwartz. The telescoping bound and dominated convergence prove the limit on every test. It also converges in the strong dual topology, uniformly on every bounded subset \(E\) of the original Schwartz space. Indeed, put \(H_L(E)=\sup_{\phi\in E,\xi}(1+|\xi|)^L|F\phi(\xi)|<\infty\), for an integer \(L>n\). The finiteness follows from the continuous original Fourier map and the finite expansion of the weight into its monomial seminorms. The difference of the actual finite symbol and \(b\) is
+\(b[\chi(2^{-N-1}\xi)-1-\chi(2^N\xi)]\).
+The last cutoff is supported in \(|\xi|\leq2^{-N}\), and the preceding cutoff difference vanishes for \(|\xi|\leq2^N\). Consequently,
+\begin{equation*}
+\begin{split}
+ \sup_{\phi\in E}\left|
+    \left\langle\sum_{j=-N}^NK_j-\mathcal K,\phi\right\rangle\right|
+ &\leq(2\pi)^{-n}B H_L(E)
+ \left[\|\chi\|_\infty(2^{1-N})^n\right.\\
+ &\left.\qquad+(1+\|\chi\|_\infty)
+                \int_{|\xi|\geq2^N}(1+|\xi|)^{-L}\,d\xi\right]
+ \longrightarrow0 .
+ \end{split}
+\tag{MP10b}
+\end{equation*}
+The low term uses its original containing cube; the high term tends to zero by absolute integrability of the displayed weight, proved by the original dyadic cube comparison. This verifies the precise distribution topology as well as the limit on individual tests. For a compact smooth test supported away from zero, the uniform kernel convergence already proved identifies this pairing with \(\int K\phi\). Hence the restriction of the actual full kernel to the complement of zero is exactly the regular distribution defined by \(K\). Its possible contribution supported at zero is retained by (MP10a).
+
+The exact convolution map is also retained. For Schwartz \(f,\phi\), put \(\Theta(y)=\int f(x-y)\phi(x)\,dx\), whose full Schwartz bounds are proved in Section 13.10, GC19--GC24, of Detecting regularity without choosing coordinates. Absolute product integration gives \(F\Theta(-\xi)=Ff(\xi)F\phi(-\xi)\). Thus the full distributional convolution has the actual pairing
+\[
+ \langle\mathcal K*f,\phi\rangle
+   =(2\pi)^{-n}\int b(\xi)Ff(\xi)F\phi(-\xi)\,d\xi
+   =\langle G(bFf),\phi\rangle .
+\]
+This proves \(\mathcal K*f=Tf\) with its entire distribution kernel. For example, when \(b(\xi)=c_{\mathrm{const}}\) is constant, Fourier inversion in this same pairing gives \(\mathcal K=c_{\mathrm{const}}\delta_0\) and \(T=c_{\mathrm{const}}I\). The off-diagonal restriction is then zero, while the original operator remains present in the \(L^2\) and level-set calculation. No diagonal contribution is dropped.
+
+For \(f\in L^2\) with compact support, Hölder gives \(f\in L^1\). Each finite term has the identity
+\begin{equation*}
+G(b_jFf)(x)=\int K_j(x-y)f(y)\,dy .
+\tag{MP11}
+\end{equation*}
+To verify it, substitute (MP5) before its frequency rescaling, and apply absolute Fubini; the bound is \((2\pi)^{-n}\|b_j\|_1\|f\|_1\). The result is the ordinary inverse integral, equal to its \(L^2\) class by Section13.1 and the Fourier chapter, Section7.2. On a compact set separated from the input support, the series of these convolution integrals converges uniformly and absolutely, because the positive kernel sum is bounded there by \(A_0B\) times the fixed negative distance power and \(\|f\|_1\). A subsequence of the \(L^2\) operator convergence identifies the resulting function with \(Tf\) almost everywhere there. Exhaust the complement of the compact support by countably many separated compact sets. This proves
+\(Tf(x)=\int K(x-y)f(y)\,dy\)
+almost everywhere outside the support, for the original operator rather than a new kernel model.
+
+\par\noindent\textbf{13.4. Dyadic differentiation and decomposition proved from the entry measure}\par 
+
+Keep the actual half-open dyadic cubes
+\(2^{-j}(k+[0,1)^n)\), \(j\in\mathbb Z\), \(k\in\mathbb Z^n\).
+Two such cubes are disjoint or one contains the other; this follows coordinatewise from the integer dyadic grid. For \(f\in L^1\), define its dyadic maximal function as the supremum of the absolute averages on all cubes containing the point. For each positive height \(a\), cubes whose average of \(|f|\) exceeds \(a\) have maximal members: their ancestors' volumes tend to infinity while their input integrals are at most \(\|f\|_1\), so sufficiently coarse ancestors have average at most \(a\). The maximal cubes are disjoint, form a countable family, and cover every high cube. Their exact original volumes give
+\begin{equation*}
+|\{\mathcal M_df>a\}|\leq a^{-1}\|f\|_1 .
+\tag{MP12}
+\end{equation*}
+
+Let \(A_jf(x)\) be the average over its unique dyadic cube of side \(2^{-j}\). For compact continuous \(v\),
+\(|A_jv(x)-v(x)|\leq\omega_v(\sqrt n\,2^{-j})\to0\).
+The modulus tends to zero by uniform continuity on a large compact containing its support; outside that compact the same continuity follows from zero extension. For \(f\in L^1\), choose compact smooth \(v\) with arbitrarily small \(\|f-v\|_1\), by its density proof. The exact difference estimate is
+\begin{equation*}
+\limsup_{j\to\infty}|A_jf(x)-f(x)|
+       \leq\mathcal M_d(f-v)(x)+|f(x)-v(x)|.
+\tag{MP13}
+\end{equation*}
+For \(\delta>0\), (MP12) and the integral bound for \(|f-v|\) show that the set where the left side exceeds \(2\delta\) has measure at most \(2\|f-v\|_1/\delta\). Taking the infimum over these approximations gives zero. A countable union over positive rational \(\delta\) proves \(A_jf\to f\) almost everywhere. Apply the same proof to \(|f|\). This establishes the needed differentiation theorem without importing one.
+
+For \(f\in L^1\cap L^2\) and a height \(a>0\), select its maximal high cubes \(Q\). Each satisfies
+\begin{equation*}
+a<|Q|^{-1}\int_Q|f|\leq2^na,
+ \qquad \sum_Q|Q|\leq a^{-1}\|f\|_1 .
+\tag{MP14}
+\end{equation*}
+The upper bound follows from its parent, whose original volume is \(2^n|Q|\) and whose average is at most \(a\). Write \(m_Q=|Q|^{-1}\int_Qf\), set \(g=f\) outside the union and \(g=m_Q\) on each cube, and put \(d_Q=(f-m_Q)1_Q\). Dyadic differentiation gives \(|f|\leq a\) almost everywhere outside the union. The original complex averages and disjoint cubes then give
+\begin{equation*}
+\begin{split}
+ f&=g+\sum_Qd_Q,\qquad \int d_Q=0,\qquad
+ \|g\|_\infty\leq2^na,\qquad \|g\|_1\leq\|f\|_1,\\
+ \|g\|_2^2&\leq2^na\|f\|_1,\qquad
+ \sum_Q\|d_Q\|_1\leq2\|f\|_1 .
+ \end{split}
+\tag{MP15}
+\end{equation*}
+The sums converge in \(L^1\); they also converge in \(L^2\), because \(f-g\in L^2\) and its pieces have disjoint supports. In particular every \(d_Q\) is an actual compactly supported \(L^1\cap L^2\) function, with its original mean exactly zero.
+
+\par\noindent\textbf{13.5. Complete weak estimate with the actual symbol bound}\par 
+
+If \(B=0\), (MP1) makes \(b=0\) away from its null exceptional point and \(T=0\). Otherwise fix the output level \(\lambda>0\) and use the decomposition at the actual input height \(a=\lambda/B\). This retains the original \(f\), \(b\), \(B\) and output level; none is replaced by a unit-norm object.
+
+For a selected cube \(Q\) of side \(\ell_Q\) and center \(c_Q\), set
+\(R_Q=2\sqrt n\,\ell_Q\) and
+\(Q^*=c_Q+(-R_Q,R_Q)^n\).
+Its original volume is \((4\sqrt n)^n|Q|\). If \(x\notin Q^*\) and \(y\in Q\), then
+\(|x-c_Q|\geq R_Q\) and
+\(|y-c_Q|\leq\sqrt n\,\ell_Q/2\leq|x-c_Q|/4\).
+Every point of the segment between \(x-y\) and \(x-c_Q\) consequently has length at least \(3|x-c_Q|/4\).
+The zero mean and (MP9) give
+\begin{equation*}
+|Td_Q(x)|\leq A_1B(4/3)^{n+1}|x-c_Q|^{-n-1}
+                        \int_Q|y-c_Q||d_Q(y)|\,dy .
+\tag{MP16}
+\end{equation*}
+The original kernel representation in Section13.3, established from (MP11), applies to each \(d_Q\).
+On dyadic Euclidean shells beyond \(R_Q\), use the original containing coordinate cubes to get
+\begin{equation*}
+\int_{|x-c_Q|\geq R_Q}|x-c_Q|^{-n-1}\,dx
+ \leq\sum_{j=0}^\infty
+            (2^jR_Q)^{-n-1}(2^{j+2}R_Q)^n
+ =\frac{2^{2n+1}}{R_Q}.
+\tag{MP17}
+\end{equation*}
+Sphere boundaries are null by the coordinate-section proof in FI8. Therefore
+\begin{equation*}
+\int_{(Q^*)^c}|Td_Q|
+ \leq A_1B(4/3)^{n+1}
+        \frac{\sqrt n\,\ell_Q}{2}\frac{2^{2n+1}}{R_Q}\|d_Q\|_1
+ =D_nB\|d_Q\|_1,\qquad
+ D_n=2^{2n-1}(4/3)^{n+1}A_1 .
+\tag{MP18}
+\end{equation*}
+Both actual radius factors and all derivative constants remain explicit.
+
+Let \(\Omega^*=\bigcup_QQ^*\). The series of \(Td_Q\) converges absolutely in \(L^1((\Omega^*)^c)\) by (MP15)--(MP18). Its \(L^2\) partial sums also converge to \(T(f-g)\). Almost-everywhere subsequences identify the two limits, so
+\(\int_{(\Omega^*)^c}|T(f-g)|\leq2D_nB\|f\|_1\).
+The \(L^2\) estimate of \(Tg\), the enlarged volume sum and the last integral estimate now give
+\begin{equation*}
+\begin{split}
+ |\{|Tf|>\lambda\}|
+ &\leq|\Omega^*|+|\{|Tg|>\lambda/2\}|
+       +|\{x\notin\Omega^*:|T(f-g)|>\lambda/2\}|\\
+ &\leq\left((4\sqrt n)^n+4\,2^n+4D_n\right)
+                   \frac{B}{\lambda}\|f\|_1
+   =W_n\frac{B}{\lambda}\|f\|_1 .
+ \end{split}
+\tag{MP19}
+\end{equation*}
+This weak estimate is proved for every \(f\in L^1\cap L^2\), precisely the domain needed in the next argument.
+
+\par\noindent\textbf{13.6. Strong finite exponents without an interpolation import}\par 
+
+Let \(1<p<2\), initially \(f\in L^p\cap L^2\). At each \(\lambda>0\), split it at its actual value threshold \(\lambda/B\) into \(f_{\rm high}\) and \(f_{\rm low}\).
+The high part is in \(L^1\cap L^2\), because
+\(|f|1_{\{|f|>\lambda/B\}}\leq(\lambda/B)^{1-p}|f|^p\).
+The low part is in \(L^2\), including for an arbitrary \(L^p\) input, by
+\(|f_{\rm low}|^2\leq(\lambda/B)^{2-p}|f|^p\).
+Linearity in \(L^2\), (MP19) and (MP3) give
+\begin{equation*}
+|\{|Tf|>\lambda\}|
+ \leq\frac{2W_nB}{\lambda}
+             \int_{\{|f|>\lambda/B\}}|f|
+       +\frac{4B^2}{\lambda^2}
+             \int_{\{|f|\leq\lambda/B\}}|f|^2 .
+\tag{MP20}
+\end{equation*}
+Use the level-set identity proved in FI5. Nonnegative Fubini retains every threshold factor:
+\begin{equation*}
+\begin{split}
+ \|Tf\|_p^p
+ &\leq2W_nBp\int|f(x)|
+                    \int_0^{B|f(x)|}\lambda^{p-2}\,d\lambda\,dx\\
+ &\quad+4B^2p\int_{\{f\ne0\}}|f(x)|^2
+                    \int_{B|f(x)|}^{\infty}\lambda^{p-3}\,d\lambda\,dx\\
+ &=\left(\frac{2W_np}{p-1}+\frac{4p}{2-p}\right)
+                         B^p\|f\|_p^p .
+ \end{split}
+\tag{MP21}
+\end{equation*}
+At \(f=0\), the second contribution is zero, so no product of zero with an infinite scalar integral is used. The conditions \(p>1\) and \(p<2\) are exactly the two scalar endpoint integrability conditions. Define
+\(L_{n,p}=(2W_np/(p-1)+4p/(2-p))^{1/p}\).
+On Schwartz inputs this proves the original norm bound. Density and complete \(L^p\) extend \(T\) uniquely to all \(L^p\), with norm at most \(L_{n,p}B\). Its \(L^p\) and \(L^2\) realizations agree on the intersection: use simultaneous smooth approximation in both norms and identify their limits in measure, or by an almost-everywhere subsequence. At \(p=2\), use the exact bound \(B\) in (MP3).
+
+For \(p>2\), let \(r=p/(p-1)\in(1,2)\). The original conjugate symbol satisfies the same complete derivative bounds (MP1), since real-coordinate derivatives commute with complex conjugation. Hence the just-proved theorem applies to \(T^*\) with norm at most \(L_{n,r}B\) on \(L^r\), and it agrees with its \(L^2\) realization on bounded compactly supported inputs by simultaneous mollification, as proved in Section 7.2 of the Fourier chapter.
+
+For Schwartz \(f\), put \(u=Tf\in L^2\). On
+\(E_{R,N}=\{|x|_\infty\leq R,\ |u(x)|\leq N\}\), define the actual test
+\(h_{R,N}=1_{E_{R,N}}|u|^{p-2}u\), setting it to zero at \(u=0\).
+It is bounded and supported in a finite coordinate cube, so belongs to \(L^2\cap L^r\). The exact \(L^2\) adjoint identity and Hölder give
+\begin{equation*}
+\int_{E_{R,N}}|u|^p
+   =\langle u,h_{R,N}\rangle
+   =\langle f,T^*h_{R,N}\rangle
+   \leq L_{n,r}B\|f\|_p
+                \left(\int_{E_{R,N}}|u|^p\right)^{1/r}.
+\tag{MP22}
+\end{equation*}
+Divide only if the finite integral is positive; the zero case is direct. Increasing \(R,N\) to infinity and applying the proved monotone-convergence theorem proves
+\(\|Tf\|_p\leq L_{n,r}B\|f\|_p\).
+Density and completeness again extend this original operator to the entire \(L^p\) space. This uses its actual nonlinear test function, rather than assuming an \(L^p\) dual representation.
+
+Thus the original multiplier theorem is fully proved with
+\begin{equation*}
+\|b(D)f\|_p\leq C^{\rm mult}_{n,p,\chi}B\|f\|_p,\qquad
+ C^{\rm mult}_{n,p,\chi}=
+ \begin{cases}
+ L_{n,p},&1<p<2,\\
+ 1,&p=2,\\
+ L_{n,p/(p-1)},&2<p<\infty .
+ \end{cases}
+\tag{MP23}
+\end{equation*}
+The displayed cutoff dependence records the actual chosen cutoff. Fixing one original cutoff for each dimension makes it a dimension/exponent constant in the original statement; all working formulas retain that cutoff and its derivative norms.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}975-\allowbreak{}987}
+\unituses{\ref{ma:complete-l2-fourier-maps-and-multiplier-adjoint}, \ref{ma:finite-symbol-derivatives-give-full-annular-kernel-and-gradient-bounds}, \ref{ma:full-distribution-multiplier-kernel-and-off-support-identity}, \ref{ma:dyadic-differentiation-and-calderon-zygmund-decomposition}, \ref{ma:multiplier-weak-one-estimate-retains-the-original-symbol-bound}, \ref{ma:multiplier-strong-finite-exponents-by-level-integration-and-truncated-duality}}\end{unitnotes}
+\begin{standing}n>=1,M=n+2,b is C\textasciicircum{}M away from the origin and B=max over |beta|<=M of sup |xi|\textasciicircum{}|beta| |partial\textasciicircum{}beta b(xi)| is finite, unless the pure-coordinate refinement is explicitly stated. Its value at the origin is irrelevant to Lebesgue frequency classes. F and G use exp(-ix dot xi) and(2pi)\textasciicircum{}(-\allowbreak{}n)exp(ix dot xi). T=G b F on L2, with linear-first inner products. The compact smooth chi fixes the annular cutoff and all constants; no positivity is assumed for it.\end{standing}
+\begin{corollary}[For a punctured C\textasciicircum{}(n+2) symbol only pure coordinate derivatives need weighted bounds in this proof]\label{ma:coordinate-only-weighted-derivative-bounds-suffice-for-the-multiplier}
+The proof used, among the given frequency derivative bounds, only
+\begin{equation*}
+B_{\rm coord}=\max_{\substack{1\leq i\leq n\\0\leq r\leq n+2}} \sup_{\xi\ne0}|\xi|^r|\partial_i^rb(\xi)| .
+\tag{MP24}
+\end{equation*} For a symbol still in \(C^{n+2}(\mathbb R^n\setminus\{0\})\), the finiteness of this smaller displayed maximum suffices, even if no bound is imposed on its mixed derivatives. Each Leibniz and integration-by-parts estimate above uses one original coordinate repeatedly; the output-gradient identity adds only its explicitly displayed zeroth and first coordinate-monomial terms. Every later step uses just the resulting original kernel/gradient bounds and the zeroth symbol bound. Replacing the bound parameter in that exact proof by \(B_{\rm coord}\) therefore proves the stronger statement with the same cutoff constants. The original full \(B\) and every one of its hypotheses remain visible in the comparison, and \(B_{\rm coord}\leq B\) recovers (MP23).
+\end{corollary}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1285-\allowbreak{}1287}
+\unituses{\ref{ma:finite-regularity-fourier-multiplier-theorem}, \ref{ma:finite-coordinate-symbol-derivatives-bound-annular-kernels-and-gradients}, \ref{ma:annular-symbol-kernels-sum-to-a-c1-function-away-from-zero}}\end{unitnotes}

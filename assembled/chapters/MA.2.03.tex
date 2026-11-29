@@ -251,6 +251,23 @@ For \(|z|\le1\), the ordinary integral bound supplies the same estimate with an 
 \end{proof}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}finite-\allowbreak{}order-\allowbreak{}convolution-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}windows.\allowbreak{}md:\allowbreak{}529-\allowbreak{}533}
 \unituses{\ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}Dimension n>=1 except the expressly one-dimensional examples. Distributions are complex linear and duality is bilinear, without conjugating the test. The Fourier exponential is negative and inverse factor is (2pi)\textasciicircum{}(-n); ordinary derivatives transform by i xi. For domain claims, mu is compactly supported and the nonempty open sets satisfy X2-supp(mu) subset X1. Neither convexity nor connectedness is assumed. Universal compact smooth forcing and universal smooth forcing are separate hypotheses, imposed only where stated. Invertibility means the slow-\allowbreak{}decrease/\allowbreak{}entire-\allowbreak{}division conditions, not a compact convolution inverse or a zero-free transform. \end{standing}
+\begin{lemma}[Complex integration by parts retains the support-radius exponential for every derivative order]\label{ma:complex-integration-by-parts-retains-the-support-radius-exponential-for-every-derivative-order-cc-l169}
+This kernel is not invertible. Fix any candidate \(A>0\). Integration by parts \(m\) times gives
+\begin{equation*}
+|F_\mu(\zeta)|\le \|b^{(m)}\|_1|\zeta|^{-m}
+                       e^{|\operatorname{Im}\zeta|/2}.
+\tag{L15}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+\emph{Solution.} The support radius is \(1/2\). Take \(m=7>3A/2=6\). For complex \(\zeta\ne0\), integration by parts gives
+\((i\zeta)^mF_b(\zeta)=F_{b^{(m)}}(\zeta)\).
+All boundary terms vanish because the density and every derivative are flat at the support endpoints. The right side is bounded by
+\(\|b^{(m)}\|_1e^{|\operatorname{Im}\zeta|/2}\), yielding (L15). In the \(A=4\) logarithmic window, \(|\zeta|\ge c/2\) for all sufficiently large positive \(c\), so the supremum is at most \(2^7\|b^{(7)}\|_1c^{-7}(2+c)^2=O(c^{-5})\). This is smaller than \((4+c)^{-4}\) for sufficiently large \(c\). An arbitrary \(A>0\) is defeated by any integer \(m>3A/2\), so failure is not restricted to the chosen constant.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}forcing-\allowbreak{}invertible-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}support-\allowbreak{}confinement.\allowbreak{}md:\allowbreak{}146-\allowbreak{}151}
+\unituses{\ref{ma:compact-smooth-transforms-have-arbitrary-whole-complex-decay-and-finite-tube-seminorms}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
 \begin{standing}The abstract spaces are real or complex and Hausdorff where specified; duals are continuous linear and all pairings are bilinear. Fréchet spaces retain every original countable separating seminorm, including null directions. Summable lifting assumes only its source complete: its Hausdorff metrizable locally convex target may be incomplete. Weak-star compactness means full topological compactness, without separability or sequential substitutes. For convolution, n>=1, negative Fourier exponential and inverse (2pi)\textasciicircum{}(-n), a compact kernel and nonempty open domains satisfy X2-supp(mu) subset X1. Smooth forcing remains smooth even when its solution is only distributional. \end{standing}
 \begin{lemma}[A basic polar has a sharp Fourier growth bound with its original compact support function]\label{ma:a-basic-polar-has-a-sharp-fourier-growth-bound-with-its-original-compact-support-function-an01}
 Evaluate (7.2) on the exponential, with a cutoff constant near \(K_1\):
@@ -1244,6 +1261,164 @@ For every \(A>m\), multiplication by \(Q^A\) makes this lower bound tend to infi
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}finite-\allowbreak{}order-\allowbreak{}convolution-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}windows.\allowbreak{}md:\allowbreak{}809-\allowbreak{}820}
 \unituses{\ref{ma:a-finite-order-inverse-bounds-point-evaluation-by-a-weighted-fourier-integral-of-the-test-image-an01}, \ref{ma:scaled-convolution-powers-create-compact-tests-with-a-polynomial-lower-bound-at-the-origin-an01}, \ref{ma:the-concentrated-fourier-test-separates-a-real-window-contribution-from-an-exponentially-small-far-contribution-an01}}\end{unitnotes}
 
+\section{Entire annihilator division}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{example}[The reflected kernel itself annihilates every homogeneous solution and has quotient one]\label{ma:the-reflected-kernel-itself-annihilates-every-homogeneous-solution-and-has-quotient-one-l167-run3}
+Define \(\check\mu\) by \(\check\mu(\phi)=\mu(\phi(-\,\cdot))\), and take \(v=\check\mu\). Then \(F_v(\zeta)=F_\mu(-\zeta)=B(\zeta)\), so its quotient is \(G=1\). Directly, for every homogeneous solution \(h\), \(v(h)=\langle\mu,h(-y)\rangle=(\mu*h)(0)=0\). Using \(F_\mu(\zeta)\) as the divisor would lose this identity for a general nonsymmetric \(\mu\).
+\end{example}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}409-\allowbreak{}409}
+\unituses{\ref{ma:compact-fourier-transpose-conventions-and-exact-support-indicators-an01}, \ref{ma:convolution-on-properly-summing-supports}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{lemma}[Directional characteristic multiplicities force the matching Fourier derivatives of an annihilator]\label{ma:directional-characteristic-multiplicities-force-the-matching-fourier-derivatives-of-an-annihilator-l167-run3}
+Suppose \(t=\tau\) is such a zero of order \(m\), and put \(\zeta=\zeta_0+T(s,\tau)\). For \(0\leq k<m\), consider
+\begin{equation*}
+h_k(x)=(-ix\cdot\theta)^k e^{-ix\cdot\zeta}.
+\tag{1.6}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Compact-distribution continuity permits differentiating the exponential identity
+\begin{equation*}
+\mu*e^{-ix\cdot(\zeta+t\theta)}
+       =B(\zeta+t\theta)e^{-ix\cdot(\zeta+t\theta)}
+\tag{1.7}
+\end{equation*}
+in \(t\). Every derivative of \(B\) of order at most \(k\) vanishes at \(t=0\), so \(\mu*h_k=0\). These functions belong to \(E_\mu\), with frequency \(-\zeta\). The annihilator hypothesis gives
+\begin{equation*}
+\partial_\theta^k A(\zeta)=v(h_k)=0,\qquad 0\leq k<m.
+\tag{1.8}
+\end{equation*}
+Thus, for each fixed \(s\), every zero of the denominator in the disk occurs in the numerator with at least the same order. The one-variable quotient extends holomorphically across all of them.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}339-\allowbreak{}355}
+\unituses{\ref{ma:compact-fourier-transpose-conventions-and-exact-support-indicators-an01}, \ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{lemma}[Compact convolution on a polynomial exponential is the exact finite operator B(zeta+i partial)]\label{ma:compact-convolution-on-a-polynomial-exponential-is-the-exact-finite-operator-b-zeta-i-partial-l167-run3}
+\emph{Proof of 2 implying 1.} This direction must handle every polynomial solution, rather than only the directional monomials used above. Write \(h(x)=f(x)e^{-ix\cdot\zeta_0}\). Taylor expansion of the polynomial \(f(x-y)\) inside the convolution gives
+\begin{equation*}
+\mu*h(x)=e^{-ix\cdot\zeta_0}Q(x),\qquad
+ Q(x)=\sum_\beta
+   \frac{i^{|\beta|}}{\beta!}
+   (\partial_\zeta^\beta B)(\zeta_0)
+   \partial_x^\beta f(x)
+   =B(\zeta_0+i\partial_x)f(x).
+\tag{1.10}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The sum is finite because derivatives beyond the degree of \(f\) vanish. For the sign, \(\partial_\zeta^\beta B(\zeta_0)=\langle\mu,(iy)^\beta e^{iy\cdot\zeta_0}\rangle\), and the coefficient \((-y)^\beta\) in \(f(x-y)\) gives precisely \(i^{|\beta|}\partial_\zeta^\beta B\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}368-\allowbreak{}378}
+\unituses{\ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{theorem}[Annihilating all compact-kernel exponential-polynomial solutions is equivalent to an entire reflected quotient]\label{ma:annihilating-all-compact-kernel-exponential-polynomial-solutions-is-equivalent-to-an-entire-reflected-quotient-l167-run3}
+For \(v\in\mathcal E'(\mathbb R^n)\), the following are equivalent:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(v(h)=0\) for every \(h\in E_\mu\).
+\item
+  There is an entire function \(G\) on \(\mathbb C^n\) such that
+  \begin{equation*}
+F_v(\zeta)=B(\zeta)G(\zeta)=F_\mu(-\zeta)G(\zeta).
+\tag{1.3}
+\end{equation*}
+  The quotient is unique. This assertion supplies no polynomial growth bound on \(G\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Write \(A=F_v\). Fix \(\zeta_0\). If \(B(\zeta_0)\ne0\), ordinary division is holomorphic near that point. Otherwise choose a real vector \(\theta\ne0\) such that \(t\mapsto B(\zeta_0+t\theta)\) is not identically zero. Such a vector exists: the first nonzero homogeneous term \(P\) of the Taylor series at \(\zeta_0\) cannot vanish on every real vector. A complex polynomial vanishing on \(\mathbb R^n\) is zero, as follows by applying the one-variable polynomial identity successively in each coordinate.
+
+Complete \(\theta\) to a real linear basis. Its complexification gives coordinates
+\begin{equation*}
+\zeta=\zeta_0+T(s,t),\qquad s\in\mathbb C^{n-1},\quad t\in\mathbb C,
+ \qquad T(0,t)=t\theta.
+\tag{1.4}
+\end{equation*}
+In dimension one there is no \(s\) variable. Choose \(\rho>0\) so that \(B(\zeta_0+T(0,t))\) has no zero on \(|t|=\rho\). The zeros of a nonzero one-variable holomorphic function are isolated: factor the first nonzero Taylor term at each zero. By compactness and continuity, there is a neighborhood \(S\) of \(0\) such that
+\begin{equation*}
+B(\zeta_0+T(s,t))\ne0,\qquad s\in S,\quad |t|=\rho.
+\tag{1.5}
+\end{equation*}
+Shrink it if necessary to give a positive lower bound on every smaller compact parameter set. For each fixed \(s\), this one-variable function is nonzero and has only finitely many zeros in \(|t|<\rho\), since it is holomorphic past the closed disk and nonzero on its boundary.
+
+Suppose \(t=\tau\) is such a zero of order \(m\), and put \(\zeta=\zeta_0+T(s,\tau)\). For \(0\leq k<m\), consider
+\begin{equation*}
+h_k(x)=(-ix\cdot\theta)^k e^{-ix\cdot\zeta}.
+\tag{1.6}
+\end{equation*}
+Compact-distribution continuity permits differentiating the exponential identity
+\begin{equation*}
+\mu*e^{-ix\cdot(\zeta+t\theta)}
+       =B(\zeta+t\theta)e^{-ix\cdot(\zeta+t\theta)}
+\tag{1.7}
+\end{equation*}
+in \(t\). Every derivative of \(B\) of order at most \(k\) vanishes at \(t=0\), so \(\mu*h_k=0\). These functions belong to \(E_\mu\), with frequency \(-\zeta\). The annihilator hypothesis gives
+\begin{equation*}
+\partial_\theta^k A(\zeta)=v(h_k)=0,\qquad 0\leq k<m.
+\tag{1.8}
+\end{equation*}
+Thus, for each fixed \(s\), every zero of the denominator in the disk occurs in the numerator with at least the same order. The one-variable quotient extends holomorphically across all of them.
+
+Joint holomorphy does not require choosing the roots smoothly, or supposing that they are simple. Define on \(S\times\{|t|<\rho\}\)
+\begin{equation*}
+G_0(s,t)=\frac1{2\pi i}\int_{|w|=\rho}
+ \frac{A(\zeta_0+T(s,w))}
+      {B(\zeta_0+T(s,w))(w-t)}\,dw.
+\tag{1.9}
+\end{equation*}
+Equation (1.5), local compact bounds and the Cauchy formula make this holomorphic jointly in \(s,t\). For example, on each smaller polydisk all parameter derivatives pass under the compact integral, and its local power series converge uniformly there. For fixed \(s\), the Cauchy formula for the extended one-variable quotient makes (1.9) equal to that quotient inside the disk. Hence \(B G_0=A\) there.
+
+These local quotients agree on overlaps: on the open set where \(B\ne0\) each is \(A/B\), and that set is dense in every overlap, since a nonzero entire function cannot vanish on an open set. Continuity then gives equality across its zeros. They glue to an entire \(G\) satisfying (1.3).
+
+\emph{Proof of 2 implying 1.} This direction must handle every polynomial solution, rather than only the directional monomials used above. Write \(h(x)=f(x)e^{-ix\cdot\zeta_0}\). Taylor expansion of the polynomial \(f(x-y)\) inside the convolution gives
+\begin{equation*}
+\mu*h(x)=e^{-ix\cdot\zeta_0}Q(x),\qquad
+ Q(x)=\sum_\beta
+   \frac{i^{|\beta|}}{\beta!}
+   (\partial_\zeta^\beta B)(\zeta_0)
+   \partial_x^\beta f(x)
+   =B(\zeta_0+i\partial_x)f(x).
+\tag{1.10}
+\end{equation*}
+The sum is finite because derivatives beyond the degree of \(f\) vanish. For the sign, \(\partial_\zeta^\beta B(\zeta_0)=\langle\mu,(iy)^\beta e^{iy\cdot\zeta_0}\rangle\), and the coefficient \((-y)^\beta\) in \(f(x-y)\) gives precisely \(i^{|\beta|}\partial_\zeta^\beta B\).
+
+For a holomorphic germ \(H\), put
+\begin{equation*}
+\Lambda_f(H)=
+       \left.f(i\partial_\zeta)H(\zeta)\right|_{\zeta=\zeta_0}.
+\tag{1.11}
+\end{equation*}
+The product rule yields the finite identity
+\begin{equation*}
+\Lambda_f(BG)=\Lambda_Q(G).
+\tag{1.12}
+\end{equation*}
+To see every coefficient, if \(f(x)=\sum_\alpha f_\alpha x^\alpha\), the term indexed by \(\beta\leq\alpha\) on either side is
+\begin{equation*}
+f_\alpha\binom{\alpha}{\beta}i^{|\alpha|}
+   (\partial_\zeta^\beta B)(\zeta_0)
+   (\partial_\zeta^{\alpha-\beta}G)(\zeta_0).
+\tag{1.13}
+\end{equation*}
+Since \(\mu*h=0\), (1.10) says \(Q=0\). Now
+\begin{equation*}
+v(h)=\Lambda_f(A)=\Lambda_f(BG)=\Lambda_Q(G)=0.
+\tag{1.14}
+\end{equation*}
+This proves annihilation of each generator of \(E_\mu\), and hence of its span. If two entire quotients existed, their difference would vanish on the nonempty open set \(B\ne0\) and therefore everywhere. This proves uniqueness.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}314-\allowbreak{}322}
+\unituses{\ref{ma:a-nonzero-holomorphic-germ-admits-a-real-transverse-direction-and-one-stable-zero-free-boundary-circle-l167-run3}, \ref{ma:directional-characteristic-multiplicities-force-the-matching-fourier-derivatives-of-an-annihilator-l167-run3}, \ref{ma:a-fixed-circle-quotient-integral-is-jointly-holomorphic-through-colliding-roots-l167-run3}, \ref{ma:local-quotients-by-a-nonzero-entire-divisor-glue-uniquely-across-its-zero-set-l167-run3}, \ref{ma:compact-convolution-on-a-polynomial-exponential-is-the-exact-finite-operator-b-zeta-i-partial-l167-run3}, \ref{ma:the-complete-finite-polynomial-jet-product-identity-gives-the-annihilator-converse-l167-run3}, \ref{ma:compact-fourier-transpose-conventions-and-exact-support-indicators-an01}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{example}[A translation difference has infinitely many simple characteristic frequencies]\label{ma:a-translation-difference-has-infinitely-many-simple-characteristic-frequencies-l167-run3}
+\textbf{Example 1. A translation difference has infinitely many characteristic frequencies.} For \(a>0\), let \(\mu=\delta_0-\delta_a\) on \(\mathbb R\). Then \(B(\zeta)=1-e^{ia\zeta}\), whose zeros \(2\pi k/a\), \(k\in\mathbb Z\), are simple. The entire quotient criterion is equivalent to \(F_v(2\pi k/a)=0\) for every \(k\). The corresponding solutions \(e^{-2\pi ikx/a}\) are \(a\)-periodic. A nonconstant polynomial factor cannot give another solution at one of these frequencies: the difference \(f(x)-f(x-a)\) has degree one less than \(f\), with nonzero leading coefficient \(a\,\deg(f)\) times that of \(f\). Thus the kernel among those polynomials consists of constants. This example has an entire symbol rather than a polynomial one.
+\end{example}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}407-\allowbreak{}407}
+\unituses{\ref{ma:annihilating-all-compact-kernel-exponential-polynomial-solutions-is-equivalent-to-an-entire-reflected-quotient-l167-run3}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
 \section{Entire extensions}
 \begin{standing}Use Ff(xi)=integral e\textasciicircum{}(-ix xi)f(x)dx, inverse factor1/(2pi), complex-linear distribution pairings without conjugation, and ordinary derivative partial\_x with its transpose minus sign. Fourier support is whole tempered-\allowbreak{}distribution support. Bounded band inputs use their unique canonical smooth/entire representative; weak-derivative inputs use the unique locally absolutely continuous representative proved in \#19. Essential and pointwise supremum bounds coincide for these continuous representatives. eta is one compact smooth frequency cutoff equal one near[-\allowbreak{}lambda,lambda]; f(z)=(2pi)\textasciicircum{}-1 integral e\textasciicircum{}(iz xi)eta(xi)dxi, Z is any complex compact set, and L is a nonnegative integer.\end{standing}
 \begin{lemma}[a smooth spectral cutoff decays rapidly in real translates uniformly on complex compacts]\label{ma:a-smooth-spectral-cutoff-decays-rapidly-in-real-translates-uniformly-on-complex-compacts}
@@ -1278,6 +1453,46 @@ The integrals \(\int p_j(s)f(z-s)ds\) and \(\int u(s)f(z-s)ds\) are entire by (1
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}cosine-\allowbreak{}crossings-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}gap-\allowbreak{}bounds.\allowbreak{}md:\allowbreak{}77-\allowbreak{}89}
 \unituses{\ref{ma:a-smooth-spectral-cutoff-decays-rapidly-in-real-translates-uniformly-on-complex-compacts}, \ref{ma:compact-spectrum-schwartz-convolution-fixed-points}, \ref{ma:compact-spectrum-entire-construction}, \ref{ma:entire-uniqueness-from-real-subspace}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:uniform-differentiation-exponential-series}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
+
+\section{Entire fourier transforms}
+\begin{standing}n>=1,p is a nonzero complex polynomial of degree m>=0 and D=-i partial. The full strength tilde p is the square root of the sum of absolute squares of all polynomial derivatives, including order zero. V\_p consists of all q with bounded ratio tilde q/tilde p, with that exact supremum norm. Fourier uses exp(-ix dot xi), inverse factor(2pi)\textasciicircum{}(-n), and complex bilinear distribution pairings. The original continuous family is p\_x=p+sum c\_nu(x)p\_nu, with p\_nu in V\_p and c\_nu(x0)=0. Every local operator acts on the stated original U; coefficient multiplication occurs only on controlled L2 derivatives. The frozen p is nonzero with degree m. For m>=1,W=\{0,1/\allowbreak{}m,.\allowbreak{}.\allowbreak{}.\allowbreak{},1\}\textasciicircum{}n,M=(m+1)\textasciicircum{}n,A\_\allowbreak{}(w,alpha)=w\textasciicircum{}alpha,L=||A\textasciicircum{}-\allowbreak{}1||2,H=m!L sqrt(M),radii1+l/\allowbreak{}m,epsilon1/\allowbreak{}(3m),kappa=(1/\allowbreak{}(24m))\textasciicircum{}m/\allowbreak{}[H(m+1)].\allowbreak{} Theta is the first maximizing grid point and rho the first admissible radius; zeta=rho exp(it)theta. Degree zero uses theta0,rho1,kappa1.\allowbreak{} Every coordinate of zeta has modulus<=2.\end{standing}
+\begin{lemma}[The entire Fourier transform of a compact smooth test has the exact uniform real-frequency decay under bounded complex shifts]\label{ma:bounded-complex-fourier-shifts-have-uniform-compact-test-decay}
+We prove this is a distribution rather than merely writing an oscillatory expression. Fix a compact set \(K\subset[-R,R]^n\), an integer \(N\) with \(2N>n\), and the seminorm
+
+\[
+ s_{2N,K}(\varphi)=\max_{|\beta|\leq2N}\sup_{y\in K}
+                                      |\partial^\beta\varphi(y)|.
+\]
+\end{lemma}
+\begin{proof}
+The function \(\widehat\varphi(-\xi-\zeta)\) is the Fourier transform at \(-\xi\) of \(e^{iy\cdot\zeta}\varphi(y)\). Integration by parts with \((1-\Delta_y)^N\) gives
+
+\begin{equation*}
+|\widehat\varphi(-\xi-\zeta)|
+       \leq C_{N,K,R}\,s_{2N,K}(\varphi)(1+|\xi|^2)^{-N},
+\tag{CS23}
+\end{equation*}
+
+uniformly in (CS19), where one explicit finite constant is
+
+\begin{equation*}
+C_{N,K,R}=|K|e^{2nR}
+   \sum_{j=0}^N\binom Nj\sum_{|\gamma|=j}\frac{j!}{\gamma!}
+          \sum_{\delta\leq2\gamma}\binom{2\gamma}{\delta}2^{|\delta|}.
+\tag{CS24}
+\end{equation*}
+
+Indeed \((1-\Delta)^N=\sum_{j=0}^N\binom Nj(-1)^j
+\sum_{|\gamma|=j}(j!/\gamma!)\partial^{2\gamma}\); the last sum in (CS24) is exactly the product-rule bound when derivatives of the exponential have absolute value at most \(2^{|\delta|}e^{2nR}\). Test functions supported in \(K\) have no boundary term in this integration by parts.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1655-\allowbreak{}1679}
+\unituses{\ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:continuous-partials-and-higher-derivatives}, \ref{ma:higher-products-higher-compositions-and-complete-taylor-remainders}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:uniform-differentiation-exponential-series}}\end{unitnotes}
+\begin{standing}n>=1,p is a nonzero complex polynomial of degree m>=0 and D=-i partial. The full strength tilde p is the square root of the sum of absolute squares of all polynomial derivatives, including order zero. V\_p consists of all q with bounded ratio tilde q/tilde p, with that exact supremum norm. Fourier uses exp(-ix dot xi), inverse factor(2pi)\textasciicircum{}(-n), and complex bilinear distribution pairings. The original continuous family is p\_x=p+sum c\_nu(x)p\_nu, with p\_nu in V\_p and c\_nu(x0)=0. Every local operator acts on the stated original U; coefficient multiplication occurs only on controlled L2 derivatives. The frozen p is nonzero with degree m. For m>=1,W=\{0,1/\allowbreak{}m,.\allowbreak{}.\allowbreak{}.\allowbreak{},1\}\textasciicircum{}n,M=(m+1)\textasciicircum{}n,A\_\allowbreak{}(w,alpha)=w\textasciicircum{}alpha,L=||A\textasciicircum{}-\allowbreak{}1||2,H=m!L sqrt(M),radii1+l/\allowbreak{}m,epsilon1/\allowbreak{}(3m),kappa=(1/\allowbreak{}(24m))\textasciicircum{}m/\allowbreak{}[H(m+1)].\allowbreak{} Theta is the first maximizing grid point and rho the first admissible radius; zeta=rho exp(it)theta. Degree zero uses theta0,rho1,kappa1.\allowbreak{} Every coordinate of zeta has modulus<=2.\end{standing}
+\begin{lemma}[The compact-test Fourier transform restricted to any retained complex line has its exact normalized circle mean]\label{ma:entire-compact-test-fourier-transform-has-the-exact-complex-line-circle-mean}
+For each fixed \(\xi\), the integrand is the restriction to the circle of the entire one-variable function \(z\mapsto\widehat\varphi(-\xi-z\theta(\xi))\). Its circle average equals its value at zero. This can be proved directly by its uniformly convergent power series on the circle: the integral of \(e^{ikt}\) is zero for every positive integer \(k\), and is one for \(k=0\) after dividing by \(2\pi\). The averages therefore equal \(\widehat\varphi(-\xi)\). The absolute bound (CS23) justifies integration. Fourier inversion at zero yields
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1708-\allowbreak{}1708}
+\unituses{\ref{ma:uniform-differentiation-exponential-series}, \ref{ma:trigonometry-arctangent-circle-length}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
 
 \section{Entire growth support}
 \begin{standing}All distributions and pairings are complex bilinear, without conjugation. D\_j=-i partial\_j; Fourier phase is exp(-ix dot xi), inverse normalization(2pi)\textasciicircum{}(-\allowbreak{}n), and F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection. E-prime denotes compact distributions, S and S-prime use the increasing Schwartz seminorms P\_N from28–35, and D-prime is the unrestricted distribution space. Compact-factor classification and finite-zero factorization are on R; coordinate, homogeneity and moment theorems allow any n>=1. Trivial factors are all nonzero scalar shifted masses, which are the convolution units. Homogeneous P may have complex coefficients, repeated factors, be zero, or be a nonzero constant where explicitly included; conditional compact uniqueness and hull preservation require only P nonzero, not homogeneous. N\_P is the global smooth nullspace. A radial exponential bound has A>=0 and a nonnegative integer polynomial order N. Homogeneous distribution degree a is complex, dilation t is positive real, and t\textasciicircum{}a=exp(a log t). Punctured homogeneity permits arbitrary point-supported terms; global homogeneity is separately required for the degree flip. In finite-data approximation J is continuous complex linear with finite-dimensional target, and prescribed data are Jv of the actual null solution.\end{standing}
@@ -1527,6 +1742,21 @@ Continuity on the compact circle supplies this persistence. Cauchy's formula app
 Given \(\varepsilon>0\), choose \(N\) so \(\|\Phi_j-\Phi_k\|_{\mathcal B_D}\le\varepsilon\) for \(j,k\ge N\). For each \(\zeta\), pass to the limit \(k\to\infty\) in the weighted pointwise inequality. Taking the supremum gives \(\|\Phi_j-\Phi\|_{\mathcal B_D}\le\varepsilon\) for \(j\ge N\). One such \(j\) also proves that \(\Phi\) has finite norm. This proves completeness and convergence in the original norm. \(\square\)
 \end{lemma}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}389-\allowbreak{}389}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{lemma}[Regularizing a nonzero compact kernel by any nonzero smooth compact factor gives a nonzero smooth multiplier]\label{ma:regularizing-a-nonzero-compact-kernel-by-any-nonzero-smooth-compact-factor-gives-a-nonzero-smooth-multiplier-cc-l168}
+Fix a nonzero \(\psi\in C_c^\infty(\mathbb R^n)\) and put
+\begin{equation*}
+\rho=\check\mu*\psi,\quad
+ A=F_\rho=F_\mu(-\,\cdot)F_\psi,\quad
+ L=\operatorname{conv}\operatorname{supp}\rho .
+\tag{2.3}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The function \(\rho\) is smooth and compactly supported. It is nonzero: both factors of its entire transform are nonzero by Fourier injectivity, their product is nonzero, and injectivity applies again. Thus \(A\not\equiv0\), and \(L\) is nonempty and compact. Finite-dimensional affine dependence reduces convex combinations to at most \(n+1\) points; this proves compactness of the hull.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}336-\allowbreak{}343}
+\unituses{\ref{ma:convolution-with-a-regular-factor}, \ref{ma:exact-compact-convex-paley-wiener-growth-characterizes-a-unique-compact-distribution-an01}, \ref{ma:the-convex-hull-of-a-compact-set-in-finite-dimension-is-compact-through-at-most-d-plus-one-point-representations-an01}, \ref{ma:several-variable-holomorphic-identity}}\end{unitnotes}
 \begin{standing}The ambient dimension is n>=1 and functions are complex entire on C\textasciicircum{}n. The printed multiplier A is the nonzero entire Fourier transform of the compact regular convolution rho=check-mu*psi, with mu nonzero and compact and psi nonzero compact smooth. The selected proof of the compact estimate uses only that A is a nonzero entire function; this exact removal of unused standing hypotheses is separately recorded. D and L in the printed weighted space are nonempty compact convex real sets. The Fourier and reflection conventions are bilinear, with negative Fourier exponential. \end{standing}
 \begin{lemma}[Finitely many local line circles give one compact receiver and one quotient-estimate constant]\label{ma:finitely-many-local-line-circles-give-one-compact-receiver-and-one-quotient-estimate-constant-an01}
 Cover \(Q\) by finitely many interiors of such \(Q_0\). Their finitely many translated circles form a compact \(Q'\); the maximum of the finitely many reciprocal lower bounds proves (2.4). This proof does not divide at a zero or assume a lower bound for \(A\) on \(Q\). \(\square\)
@@ -1544,6 +1774,20 @@ Cauchy's formula on slightly larger compact polydisks gives the corresponding bo
 \end{lemma}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}382-\allowbreak{}387}
 \unituses{\ref{ma:a-nonzero-compact-fourier-multiplier-controls-entire-quotients-on-every-compact-an01}, \ref{ma:compact-convex-support-indicators-are-subadditive-and-acquire-exactly-r-times-the-euclidean-norm-under-thickening-an01}, \ref{ma:polydisk-cauchy-power-series}}\end{unitnotes}
+\begin{standing}Entire functions use the negative Fourier exponential. D is a nonempty compact convex real carrier. A is the nonzero entire transform of the fixed nonzero compact smooth density rho, L is its compact convex support hull, and B\_D has the exact weight exp(-H\_L(Im z)-H\_D(Im z)). Analytic functionals are complex linear; their neighborhood constants may depend on the neighborhood. \end{standing}
+\begin{lemma}[Actual compact smooth tests lie in the quotient Banach space with norm bounded by their regularized L1 image]\label{ma:actual-compact-smooth-tests-lie-in-the-quotient-banach-space-with-norm-bounded-by-their-regularized-l1-image-cc-l168}
+For \(\phi\in C_c^\infty(Y_\mu)\), take \(\Phi=F_\phi\) and
+\(q=\rho*\phi=\check\mu*\psi*\phi\). Its support is contained in \(L+D\), so direct integration gives
+\begin{equation*}
+|A(\zeta)\Phi(\zeta)|=|F_q(\zeta)|
+       \le\|q\|_1e^{H_L(\operatorname{Im}\zeta)+H_D(\operatorname{Im}\zeta)}.
+\tag{4.6}
+\end{equation*}
+Consequently \(\Phi\in\mathcal B_D\) and
+\(\|\Phi\|_{\mathcal B_D}\le\|q\|_1\). The compact smooth distribution \(\phi\) itself is an analytic functional carried by \(D\) with transform \(F_\phi\). Uniqueness in Theorem AF1 identifies it with \(v_\Phi\). Its germ action is ordinary integration. Formula (4.5) becomes
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}498-\allowbreak{}506}
+\unituses{\ref{ma:regularizing-a-nonzero-compact-kernel-by-any-nonzero-smooth-compact-factor-gives-a-nonzero-smooth-multiplier-cc-l168}, \texttt{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}fourier-\allowbreak{}transforms-\allowbreak{}of-\allowbreak{}analytic-\allowbreak{}functionals-\allowbreak{}on-\allowbreak{}a-\allowbreak{}real-\allowbreak{}convex-\allowbreak{}carrier\#\allowbreak{}18}, \ref{ma:convolution-on-properly-summing-supports}, \ref{ma:associativity-under-proper-triple-addition}, \ref{ma:compact-convex-support-indicators-are-subadditive-and-acquire-exactly-r-times-the-euclidean-norm-under-thickening-an01}}\end{unitnotes}
 \begin{standing}The ambient dimension is n>=1 and functions are complex entire on C\textasciicircum{}n. The printed multiplier A is the nonzero entire Fourier transform of the compact regular convolution rho=check-mu*psi, with mu nonzero and compact and psi nonzero compact smooth. The selected proof of the compact estimate uses only that A is a nonzero entire function; this exact removal of unused standing hypotheses is separately recorded. D and L in the printed weighted space are nonempty compact convex real sets. The Fourier and reflection conventions are bilinear, with negative Fourier exponential. \end{standing}
 \begin{lemma}[The support-function weighted space of entire quotients is Banach and controls all compact derivatives]\label{ma:the-support-function-weighted-space-of-entire-quotients-is-banach-and-controls-all-compact-derivatives-an01}
 Formula (2.7) is a norm and makes \(\mathcal B_D\) complete. Its norm convergence implies locally uniform convergence of the entire functions and of all their derivatives.
@@ -1562,6 +1806,17 @@ Given \(\varepsilon>0\), choose \(N\) so \(\|\Phi_j-\Phi_k\|_{\mathcal B_D}\le\v
 \end{proof}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}378-\allowbreak{}378}
 \unituses{\ref{ma:a-nonzero-compact-fourier-multiplier-controls-entire-quotients-on-every-compact-an01}, \ref{ma:the-support-function-quotient-norm-bounds-every-fixed-derivative-on-each-compact-an01}, \ref{ma:a-pointwise-limit-of-a-weighted-supremum-norm-cauchy-sequence-converges-in-its-original-norm-an01}, \ref{ma:several-variable-holomorphic-identity}, \ref{ma:cauchy-bounds-cc-12-a-compact-uniform-limit-of-holomorphic-functions-is-holomorphic-with-compact-uniform-convergence-of-every-fixed-derivative}}\end{unitnotes}
+\begin{standing}Entire functions use the negative Fourier exponential. D is a nonempty compact convex real carrier. A is the nonzero entire transform of the fixed nonzero compact smooth density rho, L is its compact convex support hull, and B\_D has the exact weight exp(-H\_L(Im z)-H\_D(Im z)). Analytic functionals are complex linear; their neighborhood constants may depend on the neighborhood. \end{standing}
+\begin{exercise}[Exercise4: compact receiver estimates prove quotient completeness even at multiplier zeros]\label{ma:exercise4-compact-receiver-estimates-prove-quotient-completeness-even-at-multiplier-zeros-cc-l168}
+Explain why a norm-Cauchy sequence for (L3) converges as entire quotients, even when \(A\) vanishes at zero. Identify what fails if \(A\equiv0\).
+\end{exercise}
+\begin{proof}
+\emph{Solution.} Choose a direction \(\theta\) at each center for which the first nonzero Taylor term of \(A\) does not vanish. A circle in that complex line avoids the isolated zeros of \(A\), and its positive minimum persists for nearby centers. Cauchy's formula bounds the quotient there by its product on the circle. A finite cover proves \(\sup_Q|\Phi|\le C_Q\|\Phi\|\) on every compact \(Q\), including those containing zeros of \(A\).
+
+A norm-Cauchy sequence is therefore uniformly Cauchy on each compact. Cauchy's integral formula on slightly larger polydisks gives convergence of all derivatives and ensures that the limit is entire. Fixing \(\zeta\), passing to the limit in the original weighted inequality for \(\Phi_j-\Phi_k\), and then taking the supremum proves convergence in the norm itself. Its limit has finite norm by the triangle inequality with one term of the sequence. If \(A\equiv0\), every entire function has displayed value zero; it is not a norm, the nonzero Taylor direction does not exist, and none of these quotient estimates follows.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}215-\allowbreak{}215}
+\unituses{\ref{ma:a-nonzero-compact-fourier-multiplier-controls-entire-quotients-on-every-compact-an01}, \ref{ma:the-support-function-weighted-space-of-entire-quotients-is-banach-and-controls-all-compact-derivatives-an01}, \ref{ma:a-nonzero-entire-multiplier-controls-every-compact-quotient-supremum-on-a-larger-compact-an01}}\end{unitnotes}
 
 \section{Fixed derivative loss}
 \begin{standing}Dimension n>=1, complex-linear distribution pairing, negative Fourier exponential and inverse factor (2pi)\textasciicircum{}(-n), reflection without conjugation. The compact kernel has order at most M and support in the closed radius-C ball. D-prime-k uses one fixed nonnegative derivative index on every compact, with compact-dependent constants. Very slow decrease fixes A before every positive real logarithmic-window width; the lower constant and threshold may depend on the width. PSH profiles use their canonical upper-\allowbreak{}semicontinuous representatives, zeros have logarithm minus infinity, and collapse is uniform on compact parameter sets. Arbitrary-domain conclusions additionally assume full support sampling X2-supp(mu) subset X1 and support convexity. \end{standing}
@@ -3020,7 +3275,7 @@ s_j=\max\{k\leq j:J_k\leq j\}.
 This finite set is nonempty. For every fixed \(k\), all \(j\geq J_k\) have \(s_j\geq k\), so \(s_j\to\infty\). The chosen maximum itself satisfies \(J_{s_j}\leq j\), giving (3.6) or (3.7) with \(k=s_j\). Assign any positive integer to the finitely many earlier indices.
 \end{proof}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}changing-\allowbreak{}centers-\allowbreak{}in-\allowbreak{}fourier-\allowbreak{}windows.\allowbreak{}md:\allowbreak{}503-\allowbreak{}514}
-\unituses{\ref{ma:moving-maxima-and-fixed-radial-smoothing-prove-hartogs-compact-comparison}, \texttt{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}plurisubharmonic-\allowbreak{}envelopes-\allowbreak{}and-\allowbreak{}support-\allowbreak{}functions\#\allowbreak{}5}}\end{unitnotes}
+\unituses{\ref{ma:moving-maxima-and-fixed-radial-smoothing-prove-hartogs-compact-comparison}, \ref{ma:finite-convex-linear-growth-gives-a-sublinear-recession-function-exact-increments-and-basepoint-independent-slopes}}\end{unitnotes}
 \begin{standing}Complex dimension n>=1; real dimension is 2n. PSH functions are upper semicontinuous with values in [-\allowbreak{}infinity,infinity), and may be identically -infinity. Proper means not identically -infinity on the connected domain under consideration. All locally integrable limits are identified by their canonical representatives, not arbitrary null-set modifications. Compact Fourier phase is exp(-i*x dot zeta), pairings are bilinear, L\_\allowbreak{}u(z,c)=log|F\_\allowbreak{}u(c+z log|c|)|/log|c| for real |c|>2. Collapsed means uniform convergence to -infinity on each complex parameter compact; proper means canonical local-L1 convergence. Every extraction preserves the given real frequency sequence by taking a subsequence. Each initial center and radius is finite.\end{standing}
 \begin{lemma}[tail neighborhood bounds pass to the full union and moving parameter limits]\label{ma:tail-neighborhood-bounds-pass-to-the-full-union-and-moving-parameter-limits}
 It remains to pass from individual neighborhoods to their union with the correct quantifiers. For any fixed \(J\), the union of the first \(J\) frequency neighborhoods is bounded: each has a finite center and finite radius. Therefore, as \(d\in E\) tends to infinity, every index witnessing its membership eventually exceeds \(J\). Choose \(J\) so that (3.12) holds and the error in (3.13) is below the prescribed \(\varepsilon\) for all \(j>J\). Then choose \(T\) exceeding the norms of the first \(J\) neighborhoods. This proves (3.4). The same argument with the bound \(-s_j/2\) proves uniform collapse throughout the union.
@@ -3298,7 +3553,7 @@ Set \(r_K=\max_{x\in K}|x|\). Then \(v(z)\le N+r_K|\operatorname{Im}z|\), so the
 For clarity, this order of support functions implies inclusion of the sets. If \(q\notin K\), choose a closest point \(p\in K\). Convexity gives \((q-p)\cdot(x-p)\le0\) for every \(x\in K\), by differentiating the squared distance along the segment from \(p\) to \(x\) at its minimum. Thus \(q\cdot(q-p)>H_K(q-p)\). No point of \(C_v\), whose every pairing is at most \(h_v\le H_K\), can equal \(q\). Therefore \(C_v\subset K\). The collapsed convention and the finite-constant calculation follow directly from their definitions.
 \end{proof}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}joint-\allowbreak{}logarithmic-\allowbreak{}frequency-\allowbreak{}limits.\allowbreak{}md:\allowbreak{}220-\allowbreak{}229}
-\unituses{\ref{ma:compact-fourier-growth-gives-explicit-local-upper-bounds-for-all-normalized-logarithms}, \ref{ma:a-proper-profile-retains-the-exact-canonical-support-function-upper-bound}, \ref{ma:ordering-compact-convex-support-functions-implies-carrier-inclusion}, \ref{ma:compact-frequency-logarithms-have-a-proper-or-collapsed-subsequence-without-carrier-conclusions}, \ref{ma:a-nonzero-entire-scalar-function-has-a-proper-locally-integrable-psh-logarithm}, \ref{ma:local-upper-bounds-give-the-psh-compactness-alternative-and-hartogs-comparison}, \ref{ma:compact-support-yields-the-exact-support-function-exponential-bound-without-doubling-finite-order-an01}, \texttt{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}plurisubharmonic-\allowbreak{}envelopes-\allowbreak{}and-\allowbreak{}support-\allowbreak{}functions\#\allowbreak{}1}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
+\unituses{\ref{ma:compact-fourier-growth-gives-explicit-local-upper-bounds-for-all-normalized-logarithms}, \ref{ma:a-proper-profile-retains-the-exact-canonical-support-function-upper-bound}, \ref{ma:ordering-compact-convex-support-functions-implies-carrier-inclusion}, \ref{ma:compact-frequency-logarithms-have-a-proper-or-collapsed-subsequence-without-carrier-conclusions}, \ref{ma:a-nonzero-entire-scalar-function-has-a-proper-locally-integrable-psh-logarithm}, \ref{ma:local-upper-bounds-give-the-psh-compactness-alternative-and-hartogs-comparison}, \ref{ma:compact-support-yields-the-exact-support-function-exponential-bound-without-doubling-finite-order-an01}, \ref{ma:a-linearly-bounded-entire-plurisubharmonic-function-has-a-finite-convex-envelope-and-a-compact-recession-support-set}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
 \begin{standing}Complex dimension n>=1; real dimension is 2n. PSH functions are upper semicontinuous with values in [-\allowbreak{}infinity,infinity), and may be identically -infinity. Proper means not identically -infinity on the connected domain under consideration. All locally integrable limits are identified by their canonical representatives, not arbitrary null-set modifications. Compact Fourier phase is exp(-i*x dot zeta), pairings are bilinear, L\_\allowbreak{}u(z,c)=log|F\_\allowbreak{}u(c+z log|c|)|/log|c| for real |c|>2. Collapsed means uniform convergence to -infinity on each complex parameter compact; proper means canonical local-L1 convergence. Every extraction preserves the given real frequency sequence by taking a subsequence. \end{standing}
 \begin{corollary}[real profile translation preserves its indicator and carrier]\label{ma:real-profile-translation-preserves-its-indicator-and-carrier}
 All proper profiles in Theorem 2.2 have the same indicator and compact convex carrier as \(v\).
@@ -3315,7 +3570,7 @@ For a real vector \(a\), the imaginary-height envelope satisfies
 The real translation permutes the whole real space. Thus the envelopes and their recession support functions coincide. Compact convex carrier uniqueness gives the same carrier. In the collapsed case both indicators are \(-\infty\) and both carriers are empty.
 \end{proof}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}changing-\allowbreak{}centers-\allowbreak{}in-\allowbreak{}fourier-\allowbreak{}windows.\allowbreak{}md:\allowbreak{}450-\allowbreak{}450}
-\unituses{\ref{ma:bounded-logarithmic-center-shifts-translate-proper-profiles-and-preserve-collapse}, \texttt{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}plurisubharmonic-\allowbreak{}envelopes-\allowbreak{}and-\allowbreak{}support-\allowbreak{}functions\#\allowbreak{}1}}\end{unitnotes}
+\unituses{\ref{ma:bounded-logarithmic-center-shifts-translate-proper-profiles-and-preserve-collapse}, \ref{ma:a-linearly-bounded-entire-plurisubharmonic-function-has-a-finite-convex-envelope-and-a-compact-recession-support-set}}\end{unitnotes}
 \begin{standing}Complex dimension n>=1; real dimension is 2n. PSH functions are upper semicontinuous with values in [-\allowbreak{}infinity,infinity), and may be identically -infinity. Proper means not identically -infinity on the connected domain under consideration. All locally integrable limits are identified by their canonical representatives, not arbitrary null-set modifications. Compact Fourier phase is exp(-i*x dot zeta), pairings are bilinear, L\_\allowbreak{}u(z,c)=log|F\_\allowbreak{}u(c+z log|c|)|/log|c| for real |c|>2. Collapsed means uniform convergence to -infinity on each complex parameter compact; proper means canonical local-L1 convergence. Every extraction preserves the given real frequency sequence by taking a subsequence. The proof cut contains the adjacent proper branch, which was read but is not imported into this narrower assertion.\end{standing}
 \begin{theorem}[a collapsed profile remains uniformly collapsed throughout expanding logarithmic neighborhoods]\label{ma:a-collapsed-profile-remains-uniformly-collapsed-throughout-expanding-logarithmic-neighborhoods}
 In the collapsed case, \(L_u(\cdot,d)\to-\infty\) uniformly on every compact set as \(d\in E\) escapes. Formula (3.5) then has right side \(-\infty\). The conclusion therefore includes the regularized upper limit, not only the value at a fixed parameter point.
@@ -3611,7 +3866,7 @@ It remains to pass from individual neighborhoods to their union with the correct
 Finally, for \(w\to z\), place these parameter points in one compact neighborhood and use the continuous support function in (3.4). First let the escaping frequency and parameter approach their limits, and then let \(\varepsilon\downarrow0\). This proves (3.5), including moving parameter points.
 \end{proof}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}changing-\allowbreak{}centers-\allowbreak{}in-\allowbreak{}fourier-\allowbreak{}windows.\allowbreak{}md:\allowbreak{}471-\allowbreak{}501}
-\unituses{\ref{ma:changing-a-real-fourier-center-is-an-exact-affine-reparametrization}, \ref{ma:small-relative-center-displacements-control-both-logarithmic-ratios-uniformly}, \ref{ma:fixed-compact-profile-bounds-admit-a-quantified-growing-ball-diagonal}, \ref{ma:a-collapsed-profile-remains-uniformly-collapsed-throughout-expanding-logarithmic-neighborhoods}, \ref{ma:the-proper-neighborhood-ceiling-retains-the-growth-order-with-a-vanishing-error}, \ref{ma:tail-neighborhood-bounds-pass-to-the-full-union-and-moving-parameter-limits}, \ref{ma:the-minimum-radius-cap-grows-while-controlling-affine-errors-uniformly}, \texttt{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}plurisubharmonic-\allowbreak{}envelopes-\allowbreak{}and-\allowbreak{}support-\allowbreak{}functions\#\allowbreak{}1}, \texttt{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}plurisubharmonic-\allowbreak{}envelopes-\allowbreak{}and-\allowbreak{}support-\allowbreak{}functions\#\allowbreak{}5}}\end{unitnotes}
+\unituses{\ref{ma:changing-a-real-fourier-center-is-an-exact-affine-reparametrization}, \ref{ma:small-relative-center-displacements-control-both-logarithmic-ratios-uniformly}, \ref{ma:fixed-compact-profile-bounds-admit-a-quantified-growing-ball-diagonal}, \ref{ma:a-collapsed-profile-remains-uniformly-collapsed-throughout-expanding-logarithmic-neighborhoods}, \ref{ma:the-proper-neighborhood-ceiling-retains-the-growth-order-with-a-vanishing-error}, \ref{ma:tail-neighborhood-bounds-pass-to-the-full-union-and-moving-parameter-limits}, \ref{ma:the-minimum-radius-cap-grows-while-controlling-affine-errors-uniformly}, \ref{ma:a-linearly-bounded-entire-plurisubharmonic-function-has-a-finite-convex-envelope-and-a-compact-recession-support-set}, \ref{ma:finite-convex-linear-growth-gives-a-sublinear-recession-function-exact-increments-and-basepoint-independent-slopes}}\end{unitnotes}
 \begin{standing}Complex dimension n>=1; real dimension is 2n. PSH functions are upper semicontinuous with values in [-\allowbreak{}infinity,infinity), and may be identically -infinity. Proper means not identically -infinity on the connected domain under consideration. All locally integrable limits are identified by their canonical representatives, not arbitrary null-set modifications. Compact Fourier phase is exp(-i*x dot zeta), pairings are bilinear, L\_\allowbreak{}u(z,c)=log|F\_\allowbreak{}u(c+z log|c|)|/log|c| for real |c|>2. Collapsed means uniform convergence to -infinity on each complex parameter compact; proper means canonical local-L1 convergence. Every extraction preserves the given real frequency sequence by taking a subsequence. \end{standing}
 \begin{theorem}[finite joint profile families are nonempty and coordinate dropping is surjective]\label{ma:finite-joint-profile-families-are-nonempty-and-coordinate-dropping-is-surjective}
 This family is nonempty. For \(1\le\ell<k\), dropping the last \(k-\ell\) coordinates gives a surjection
@@ -3642,6 +3897,84 @@ For each fixed \(k\), take the maximum of the finitely many thresholds \(J_{i,k}
 \end{proof}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}changing-\allowbreak{}centers-\allowbreak{}in-\allowbreak{}fourier-\allowbreak{}windows.\allowbreak{}md:\allowbreak{}587-\allowbreak{}587}
 \unituses{\ref{ma:a-proper-or-collapsed-profile-controls-one-union-of-expanding-logarithmic-neighborhoods}, \ref{ma:fixed-compact-profile-bounds-admit-a-quantified-growing-ball-diagonal}}\end{unitnotes}
+
+\section{Quotient support carriers}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{lemma}[One nonzero compact smooth factor makes both annihilator and reflected-kernel transforms nonzero measure transforms]\label{ma:one-nonzero-compact-smooth-factor-makes-both-annihilator-and-reflected-kernel-transforms-nonzero-measure-transforms-l167-run3}
+Choose any nonzero \(\phi\in C_c^\infty(\mathbb R^n)\) and set \(K_\phi=\operatorname{conv}\operatorname{supp}\phi\). The compact convolutions \(\phi*\check\mu\) and \(\phi*v\) are nonzero smooth functions. They are nonzero because their Fourier transforms are products of nonzero entire functions, and Fourier injectivity applies. Their logarithmic transforms
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}750-\allowbreak{}750}
+\unituses{\ref{ma:regularizing-a-nonzero-compact-kernel-by-any-nonzero-smooth-compact-factor-gives-a-nonzero-smooth-multiplier-cc-l168}, \ref{ma:convolution-with-a-regular-factor}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{lemma}[The shifted derivative annihilator quotient is a translated interval-measure transform]\label{ma:the-shifted-derivative-annihilator-quotient-is-a-translated-interval-measure-transform-l167-run3}
+For \(v=\delta_{-1}-\delta_1\), the transform is \(2i\sin\zeta\), and its quotient is
+\begin{equation*}
+G(\zeta)=-2e^{-ia\zeta}\frac{\sin\zeta}{\zeta}.
+\tag{L9}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The apparent singularity at zero is removable. The quotient's carrier is \([a-1,a+1]\), because \(\sin\zeta/\zeta\) is the transform of the probability measure with constant density \(1/2\) on \([-1,1]\). Multiplication by \(-2e^{-ia\zeta}\) scales and translates that measure. The reflected derivative carrier is \(\{-a\}\), and their sum is \([-1,1]=\operatorname{conv}\operatorname{supp}v\). All signs locate the carrier correctly.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}71-\allowbreak{}76}
+\unituses{\ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:compact-convex-support-indicators-are-subadditive-and-acquire-exactly-r-times-the-euclidean-norm-under-thickening-an01}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{lemma}[The positive three-rectangle convolution has the stated actual support and pentagonal convex hull]\label{ma:the-positive-three-rectangle-convolution-has-the-stated-actual-support-and-pentagonal-convex-hull-l167-run3}
+Each sine quotient takes value one at zero. The reflected support triangle has vertices \((0,0),(-2,0),(0,-1)\) and support function
+\begin{equation*}
+H_{K_-}(\eta)=\max\{0,-2\eta_1,-\eta_2\}.
+\tag{L17}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Positive weights make the actual support of \(v\) the union of the three translated rectangles. Its convex hull is the pentagon with vertices
+\begin{equation*}
+(-5/2,-1/4),\ (-1/2,-5/4),\ (1/2,-5/4),\
+ (1/2,1/4),\ (-5/2,1/4).
+\tag{L18}
+\end{equation*}
+Its support function is \(H_{K_2}+H_{K_-}\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}136-\allowbreak{}147}
+\unituses{\ref{ma:convolution-on-properly-summing-supports}, \ref{ma:compact-convex-support-indicators-are-subadditive-and-acquire-exactly-r-times-the-euclidean-norm-under-thickening-an01}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{lemma}[Measure indicators and ordinary convolution hulls identify and cancel the auxiliary support function]\label{ma:measure-indicators-and-ordinary-convolution-hulls-identify-and-cancel-the-auxiliary-support-function-l167-run3}
+Regard the two smooth compact functions as finite complex measures. The exact measure-indicator theorem gives the imaginary-growth bounds for \(p_1,p_3\) and identifies their indicators. The compact-distribution convolution support theorem, Theorem 3.1 in Convex supports and convolution cancellation, gives
+\begin{equation*}
+H_1=H_{K_\phi}+H_{K_-},\qquad
+ H_3=H_{K_\phi}+H_{K_v}.
+\tag{5.6}
+\end{equation*}
+These statements use ordinary support, not singular support. The logarithm remains proper through characteristic zeros by Lemma Z2 in Fourier endpoints and the asymptotic density of zeros.
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}758-\allowbreak{}764}
+\unituses{\ref{ma:one-nonzero-compact-smooth-factor-makes-both-annihilator-and-reflected-kernel-transforms-nonzero-measure-transforms-l167-run3}, \ref{ma:the-three-regularized-quotient-logarithms-are-proper-psh-and-additive-even-at-zeros-l167-run3}, \texttt{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}fourier-\allowbreak{}indicators-\allowbreak{}and-\allowbreak{}the-\allowbreak{}convex-\allowbreak{}hull-\allowbreak{}of-\allowbreak{}a-\allowbreak{}measures-\allowbreak{}support\#\allowbreak{}14}, \ref{ma:compact-distribution-convolution-has-the-sum-of-the-two-support-hulls-an01}, \ref{ma:compact-convex-support-indicators-are-subadditive-and-acquire-exactly-r-times-the-euclidean-norm-under-thickening-an01}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{lemma}[An entire compact-convolution quotient has a convex analytic carrier with an exact reflected Minkowski identity]\label{ma:an-entire-compact-convolution-quotient-has-a-convex-analytic-carrier-with-an-exact-reflected-minkowski-identity-l167-run3}
+Apply Theorem 3.1. The difference
+\begin{equation*}
+H_2=H_{K_v}-H_{K_-}
+\tag{5.7}
+\end{equation*}
+is the support function of a nonempty compact convex \(K_2\), and
+\begin{equation*}
+|G(\zeta)|\leq C_\varepsilon
+       e^{H_{K_2}(\operatorname{Im}\zeta)+\varepsilon|\zeta|}
+       \quad\hbox{for every }\varepsilon>0.
+\tag{5.8}
+\end{equation*}
+The constants may depend on \(\varepsilon\).
+Equality of support functions and their proved uniqueness give the exact sum
+\begin{equation*}
+K_2+K_-=K_v\subset X.
+\tag{5.9}
+\end{equation*}
+In particular every \(a\in K_2\) has
+\(a-\operatorname{supp}\mu\subset X\), so \(K_2\subset X_\mu\).
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}766-\allowbreak{}785}
+\unitcredit{Lars Hörmander, \emph{Convolution Equations in Convex Domains} (1968)}
+\unituses{\ref{ma:annihilating-all-compact-kernel-exponential-polynomial-solutions-is-equivalent-to-an-entire-reflected-quotient-l167-run3}, \ref{ma:an-additive-proper-psh-quotient-has-the-exact-difference-support-function-and-every-small-linear-growth-loss-l167-run3}, \ref{ma:the-convex-hull-of-a-compact-annihilator-support-remains-compactly-inside-its-convex-solution-domain-l167-run3}, \ref{ma:measure-indicators-and-ordinary-convolution-hulls-identify-and-cancel-the-auxiliary-support-function-l167-run3}, \ref{ma:finite-dominated-linear-extension-constructs-the-compact-convex-recession-support-set}, \ref{ma:compact-convex-support-indicators-are-subadditive-and-acquire-exactly-r-times-the-euclidean-norm-under-thickening-an01}}\end{unitnotes}
 
 \section{Sharp complex translations}
 \begin{standing}Use Ff(xi)=integral exp(-i*x dot xi)f(x)dx, G=(2*pi)\textasciicircum{}(-n)*R*F, D=-i*partial, and bilinear distribution pairings. Lebesgue measure is the original real-coordinate measure. Compact spectral support is the actual distributional support, including band endpoints. All Lp statements include1<=p<=infinity with the canonical smooth representative supplied by the compact-spectrum cutoff theorem. Bandwidth lambda is strictly positive. The actual support function is used only for a nonempty spectrum and may be negative; empty spectrum is handled by u=0. Atom sums are absolute in the stated norms; a signed measure means finite real weights unless an explicit modulation gives complex weights. Entire extensions are jointly entire on C\textasciicircum{}n. No finite-p membership is asserted for a nonzero plane wave.\end{standing}
@@ -3982,12 +4315,44 @@ Thresholds and positive lower constants may depend on \(\varepsilon\). The expon
 \end{definition}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}finite-\allowbreak{}order-\allowbreak{}convolution-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}windows.\allowbreak{}md:\allowbreak{}367-\allowbreak{}374}
 \unitcredit{Lars Hörmander, \emph{On the range of differential and convolution operators} (1962)}\end{unitnotes}
+\begin{standing}Dimension n>=1 except the expressly one-dimensional examples. Distributions are complex linear and duality is bilinear, without conjugating the test. The Fourier exponential is negative and inverse factor is (2pi)\textasciicircum{}(-n); ordinary derivatives transform by i xi. For domain claims, mu is compactly supported and the nonempty open sets satisfy X2-supp(mu) subset X1. Neither convexity nor connectedness is assumed. Universal compact smooth forcing and universal smooth forcing are separate hypotheses, imposed only where stated. Invertibility means the slow-\allowbreak{}decrease/\allowbreak{}entire-\allowbreak{}division conditions, not a compact convolution inverse or a zero-free transform. \end{standing}
+\begin{lemma}[A translated point mass has a strict slow-decrease bound from each real center]\label{ma:a-translated-point-mass-has-a-strict-slow-decrease-bound-from-each-real-center-cc-l169}
+Its transform is \(F_\mu(\zeta)=e^{-ia\zeta}\), of modulus one on the real axis. In (L3), choose \(A=2\) and use \(\zeta=c\). Then \(1>(2+|c|)^{-2}\), with a positive window radius, proving slow decrease directly.
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}forcing-\allowbreak{}invertible-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}support-\allowbreak{}confinement.\allowbreak{}md:\allowbreak{}92-\allowbreak{}92}
+\unituses{\ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}}\end{unitnotes}
+\begin{standing}Dimension n>=1 except the expressly one-dimensional examples. Distributions are complex linear and duality is bilinear, without conjugating the test. The Fourier exponential is negative and inverse factor is (2pi)\textasciicircum{}(-n); ordinary derivatives transform by i xi. For domain claims, mu is compactly supported and the nonempty open sets satisfy X2-supp(mu) subset X1. Neither convexity nor connectedness is assumed. Universal compact smooth forcing and universal smooth forcing are separate hypotheses, imposed only where stated. Invertibility means the slow-\allowbreak{}decrease/\allowbreak{}entire-\allowbreak{}division conditions, not a compact convolution inverse or a zero-free transform. \end{standing}
+\begin{lemma}[The averaging sinc transform satisfies an all-center logarithmic-window lower bound with constant three]\label{ma:the-averaging-sinc-transform-satisfies-an-all-center-logarithmic-window-lower-bound-with-constant-three-cc-l169}
+For each real \(c\), choose a nearest point \(t=\pi/2+k\pi\). Then \(|t-c|\le\pi/2\), \(|\sin t|=1\), and
+\begin{equation*}
+|F_\mu(t)|=\frac1{|t|}
+       \ge\frac1{|c|+\pi/2}>(3+|c|)^{-3}.
+\tag{L11}
+\end{equation*}
+The inequality is strict because \(|c|+\pi/2<|c|+3<(3+|c|)^3\). The point lies in the complex window with \(A=3\), since \(3\log(2+|c|)\ge3\log2>\pi/2\). Thus the kernel is invertible despite its infinitely many real zeros.
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}forcing-\allowbreak{}invertible-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}support-\allowbreak{}confinement.\allowbreak{}md:\allowbreak{}107-\allowbreak{}113}\end{unitnotes}
+\begin{standing}Dimension n>=1 except the expressly one-dimensional examples. Distributions are complex linear and duality is bilinear, without conjugating the test. The Fourier exponential is negative and inverse factor is (2pi)\textasciicircum{}(-n); ordinary derivatives transform by i xi. For domain claims, mu is compactly supported and the nonempty open sets satisfy X2-supp(mu) subset X1. Neither convexity nor connectedness is assumed. Universal compact smooth forcing and universal smooth forcing are separate hypotheses, imposed only where stated. Invertibility means the slow-\allowbreak{}decrease/\allowbreak{}entire-\allowbreak{}division conditions, not a compact convolution inverse or a zero-free transform. \end{standing}
+\begin{lemma}[The chosen nonzero compact smooth density fails every slow-decrease window condition]\label{ma:the-chosen-nonzero-compact-smooth-density-fails-every-slow-decrease-window-condition-cc-l169}
+This kernel is not invertible. Fix any candidate \(A>0\). Integration by parts \(m\) times gives
+\begin{equation*}
+|F_\mu(\zeta)|\le \|b^{(m)}\|_1|\zeta|^{-m}
+                       e^{|\operatorname{Im}\zeta|/2}.
+\tag{L15}
+\end{equation*}
+For large real \(c>0\) and \(|\zeta-c|<A\log(2+c)\), one has \(|\zeta|\ge c/2\). Therefore the window supremum is at most
+\(2^m\|b^{(m)}\|_1c^{-m}(2+c)^{A/2}\).
+Choose an integer \(m>3A/2\). This is \(o(c^{-A})\), violating the lower bound in (L3) for large \(c\). Since \(A\) was arbitrary, the kernel is not slowly decreasing.
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}forcing-\allowbreak{}invertible-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}support-\allowbreak{}confinement.\allowbreak{}md:\allowbreak{}146-\allowbreak{}154}
+\unituses{\ref{ma:complex-integration-by-parts-retains-the-support-radius-exponential-for-every-derivative-order-cc-l169}}\end{unitnotes}
 \begin{standing}The abstract spaces are real or complex and Hausdorff where specified; duals are continuous linear and all pairings are bilinear. Fréchet spaces retain every original countable separating seminorm, including null directions. Summable lifting assumes only its source complete: its Hausdorff metrizable locally convex target may be incomplete. Weak-star compactness means full topological compactness, without separability or sequential substitutes. For convolution, n>=1, negative Fourier exponential and inverse (2pi)\textasciicircum{}(-n), a compact kernel and nonempty open domains satisfy X2-supp(mu) subset X1. Smooth forcing remains smooth even when its solution is only distributional. \end{standing}
 \begin{lemma}[Reflection preserves compact-kernel invertibility and the slow-decrease window condition]\label{ma:reflection-preserves-compact-kernel-invertibility-and-the-slow-decrease-window-condition-an01}
 Reflection preserves the slow-decrease window bounds by replacing both the real center and the complex argument by their negatives. Thus \(\check\mu\) is invertible too, and \(A\not\equiv0\).
 \end{lemma}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}frechet-\allowbreak{}duality-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solvability.\allowbreak{}md:\allowbreak{}462-\allowbreak{}462}
-\unituses{\ref{ma:absence-of-collapsed-profiles-logarithmic-lower-bounds-and-compact-entire-division-are-equivalent-an01}, \ref{ma:the-real-restriction-determines-an-entire-compact-transform-and-fourier-inversion-gives-uniqueness-an01}}\end{unitnotes}
+\unituses{\ref{ma:absence-of-collapsed-profiles-logarithmic-lower-bounds-and-compact-entire-division-are-equivalent-an01}, \ref{ma:the-real-restriction-determines-an-entire-compact-transform-and-fourier-inversion-gives-uniqueness-an01}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}forcing-\allowbreak{}invertible-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}support-\allowbreak{}confinement.\allowbreak{}md:\allowbreak{}434-\allowbreak{}434}\end{unitnotes}
 \begin{standing}Dimension n>=1, complex-linear distribution pairing, negative Fourier exponential and inverse factor (2pi)\textasciicircum{}(-n), reflection without conjugation. The compact kernel has order at most M and support in the closed radius-C ball. D-prime-k uses one fixed nonnegative derivative index on every compact, with compact-dependent constants. Very slow decrease fixes A before every positive real logarithmic-window width; the lower constant and threshold may depend on the width. PSH profiles use their canonical upper-\allowbreak{}semicontinuous representatives, zeros have logarithm minus infinity, and collapse is uniform on compact parameter sets. Arbitrary-domain conclusions additionally assume full support sampling X2-supp(mu) subset X1 and support convexity. \end{standing}
 \begin{lemma}[Very slow decrease implies ordinary slow decrease and compact-kernel invertibility]\label{ma:very-slow-decrease-implies-ordinary-slow-decrease-and-compact-kernel-invertibility-an01}
 Very slow decrease implies ordinary slow decrease. For completeness, for each chosen window width (1.4) gives a positive polynomial lower bound on a large tail. A nonzero entire \(F\) cannot vanish on an open real ball, by successive one-variable identity principles. The window supremum is positive and continuous in its real center, so has a positive minimum on every remaining compact range. These facts extend the lower bound to every center; the elementary constant-absorption Lemma 2.2 in the linked entire-division chapter puts it in the precise form of its Theorem 1.1. Hence \(\mu\) is invertible.
@@ -4006,6 +4371,27 @@ This is a slow-decrease window bound with constant \(2\), so the kernel is inver
 \end{lemma}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}frechet-\allowbreak{}duality-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solvability.\allowbreak{}md:\allowbreak{}278-\allowbreak{}284}
 \unituses{\ref{ma:absence-of-collapsed-profiles-logarithmic-lower-bounds-and-compact-entire-division-are-equivalent-an01}}\end{unitnotes}
+\begin{standing}Dimension n>=1 except the expressly one-dimensional examples. Distributions are complex linear and duality is bilinear, without conjugating the test. The Fourier exponential is negative and inverse factor is (2pi)\textasciicircum{}(-n); ordinary derivatives transform by i xi. For domain claims, mu is compactly supported and the nonempty open sets satisfy X2-supp(mu) subset X1. Neither convexity nor connectedness is assumed. Universal compact smooth forcing and universal smooth forcing are separate hypotheses, imposed only where stated. Invertibility means the slow-\allowbreak{}decrease/\allowbreak{}entire-\allowbreak{}division conditions, not a compact convolution inverse or a zero-free transform. \end{standing}
+\begin{exercise}[Exercise3: the sinc lower bound uses a nearby sine maximum even at a transform zero]\label{ma:exercise3-the-sinc-lower-bound-uses-a-nearby-sine-maximum-even-at-a-transform-zero-cc-l169}
+Show directly that the averaging kernel satisfies (L3) with \(A=3\). At the center \(c=\pi\), identify a point of its window where its transform is nonzero.
+\end{exercise}
+\begin{proof}
+\emph{Solution.} The grid \(\pi/2+k\pi\) has spacing \(\pi\), so every real \(c\) lies within \(\pi/2\) of some grid point \(t\). Its sine has modulus one, and \(|t|\le|c|+\pi/2\). Since \(3\log2>\pi/2\), the point is strictly inside the window. Inequality (L11) gives the required strict lower bound. At \(c=\pi\), either \(t=\pi/2\) or \(t=3\pi/2\) works. Although \(F_\mu(\pi)=0\), these nearby values are \(2/\pi\) and \(-2/(3\pi)\), respectively. The theorem concerns a window supremum, not the value at its center.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}forcing-\allowbreak{}invertible-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}support-\allowbreak{}confinement.\allowbreak{}md:\allowbreak{}211-\allowbreak{}211}
+\unituses{\ref{ma:the-averaging-sinc-transform-satisfies-an-all-center-logarithmic-window-lower-bound-with-constant-three-cc-l169}}\end{unitnotes}
+\begin{standing}Dimension n>=1 except the expressly one-dimensional examples. Distributions are complex linear and duality is bilinear, without conjugating the test. The Fourier exponential is negative and inverse factor is (2pi)\textasciicircum{}(-n); ordinary derivatives transform by i xi. For domain claims, mu is compactly supported and the nonempty open sets satisfy X2-supp(mu) subset X1. Neither convexity nor connectedness is assumed. Universal compact smooth forcing and universal smooth forcing are separate hypotheses, imposed only where stated. Invertibility means the slow-\allowbreak{}decrease/\allowbreak{}entire-\allowbreak{}division conditions, not a compact convolution inverse or a zero-free transform. \end{standing}
+\begin{exercise}[Exercise9: seven complex integrations by parts defeat the fourth logarithmic-window lower bound]\label{ma:exercise9-seven-complex-integrations-by-parts-defeat-the-fourth-logarithmic-window-lower-bound-cc-l169}
+For the smooth density in (L14), choose a derivative order that defeats a proposed slow-decrease constant \(A=4\). Explain why the integration-by-parts bound is valid for complex frequencies.
+\end{exercise}
+\begin{proof}
+\emph{Solution.} The support radius is \(1/2\). Take \(m=7>3A/2=6\). For complex \(\zeta\ne0\), integration by parts gives
+\((i\zeta)^mF_b(\zeta)=F_{b^{(m)}}(\zeta)\).
+All boundary terms vanish because the density and every derivative are flat at the support endpoints. The right side is bounded by
+\(\|b^{(m)}\|_1e^{|\operatorname{Im}\zeta|/2}\), yielding (L15). In the \(A=4\) logarithmic window, \(|\zeta|\ge c/2\) for all sufficiently large positive \(c\), so the supremum is at most \(2^7\|b^{(7)}\|_1c^{-7}(2+c)^2=O(c^{-5})\). This is smaller than \((4+c)^{-4}\) for sufficiently large \(c\). An arbitrary \(A>0\) is defeated by any integer \(m>3A/2\), so failure is not restricted to the chosen constant.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}forcing-\allowbreak{}invertible-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}support-\allowbreak{}confinement.\allowbreak{}md:\allowbreak{}252-\allowbreak{}252}
+\unituses{\ref{ma:the-chosen-nonzero-compact-smooth-density-fails-every-slow-decrease-window-condition-cc-l169}, \ref{ma:complex-integration-by-parts-retains-the-support-radius-exponential-for-every-derivative-order-cc-l169}}\end{unitnotes}
 
 \section{Slow decrease and division}
 \begin{standing}Dimension n>=1, complex-linear distributions, negative Fourier exponential and inverse(2pi)\textasciicircum{}(-n). D in the examples is the ordinary distribution derivative, so F\_(D u)=i z F\_u. Entire division requires removal with the full analytic multiplicity. Logarithms at zeros are minus infinity; normalized profiles use log|c| for real |c|>2. Slow decrease permits zeros and means compact entire-division equivalence, not a compact convolution inverse. A compact C\textasciicircum{}r perturbation may have arbitrary size and support, while r depends only on the original invertible kernel. \end{standing}

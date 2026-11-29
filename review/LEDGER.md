@@ -261,3 +261,47 @@ MA_REFERENCE_checkpoint_10.zip was created at 2026-11-28T07:35:53.287921+00:00 a
 Last formal review3 at2026-11-28T07:22:48.184170+00:00: 376 existing-row transitions, 599 new rows excluded, no-movement streak0. Next review is not before2026-11-28T08:22:48.184170+00:00.
 
 Full root-order, mixed-cone, support and point-continuation readings now have exact component records. The original full matrix, weak skew cancellation, derivative-transfer maximum order and cutoff-limit sequence are preserved. Parallel convolution, quadratic geometry, transversals, weighted duality and half-space necessity batches are integrated with scoped primary comparisons. Structural validation has zero errors and warnings. No part,chapter,gap audit or whole recursive proof certificate is complete. This script creates no archive.
+
+### Checkpoint11 continuation restored — 29 November 2026, 03:44:38 Europe/Berlin (02:44:38 UTC)
+
+Run MA-20261129-03; GPT-6 Astra Pro; effort not disclosed by runtime. The supplied archive was extracted once into the source tree MA_REFERENCE/ and work/. Only the supplied prompt and archive establish prior state. The source snapshot and earlier checkpoint archives remain unchanged.
+
+Baseline: 6,777 proposed units, comprising 3,242 original records and 3,535 recovered results; 8,985 original records still await review. There are 25,759 reviewed edges, 5,535 adjudicated input bindings and 305 resolved original references. All 12,227 original rows remain accounted for. No part, chapter, absence audit or prescribed recursive whole-proof check is certified complete.
+
+Checkpoint12 is due no earlier than 03:29:38 UTC (04:29:38 Europe/Berlin), 45 minutes after this continuation began. The next formal review is number4, due after three hours of this continuation at05:44:38 UTC (06:44:38 Europe/Berlin), then hourly. Earlier review snapshots and their zero no-movement streak remain intact. Inactive time between sessions is not working time. Saving a checkpoint does not end work.
+
+Ownership: kernel continues confinement and support-domain convolution; homogeneous continues local images and differential/change-of-variables prerequisites; positivity continues the Poisson remainder; root continues the elliptic provider chain and integration. All source excerpts stay outside archived logs; fetched primary sources stay outside work/. Original attribution and full recursive proof gates remain explicit rather than inferred from a targeted check.
+
+### Checkpoint12 prepared state — 2026-11-29T03:27:35.509082+00:00
+
+7,544 proposed units: 3,498 original records and 4,046 recovered results. Original records pending: 8,729. Reviewed edges: 28,075; input bindings adjudicated: 5,902; pending: 19,906. References resolved: 449; pending: 1,801. Internal duplicate pointers: 798; OA pointers: 37. Check events: 7,762. Source states: {"not-reported-read": 538, "full-source-read": 225, "partial-or-comparison-read": 71}.
+
+The complete elliptic solver, multiplier and constant-strength source, full Fourier prerequisite, selected exact distribution operations, Sobolev approximation and lattice entries are now recorded. Twenty-four guarded provider refinements remove broad application-section dependencies and identify the real spectral and entire-series inputs. Parallel analytic convolution, support, PSH and integration sources have advanced. All cuts checked for the new root batches pass; aggregate structural validation is clean. Original attribution, whole recursive proof certificates, chapter gap audits and global completion remain open. This is preparation only, not an early archive.
+
+## Checkpoint12 stable writer boundary — 2026-11-29T03:29:23.045509+00:00
+
+The final integrated boundary has7642units,3528reviewed original records,4114recovered results,28380edges,5931adjudicated original bindings,453resolved references and7860check events. Structural errors0; warnings0. The three parallel owners confirmed their files stable before the archive.
+
+Kernel has now sealed exponential_approximation_run3:79units(24original+55recovered),254edges,22bindings,158cuts passing; full837lines/all10solutions read. This supersedes the earlier in-progress L167 description. convex1968_primary_run3 includes3guarded L168credits(1,17,23),5primary comparisons and all12original1968article pages individually read as facsimiles. Earlier Malgrange/Ehrenpreis whole-space cases are explicitly distinguished. A separate exact rational calculation artifact mentioned for L167#73 remains to be written after the snapshot; the source argument itself is recorded, and this boundary does not claim that additional computation exists.
+
+Positivity has sealed halfline_inverse_v3:13units(4original+9recovered),43edges,5bindings and3comparisons. The entire208-line source and3solutions are read; preserved HL5/6 have coverage-only amendments. This supersedes its earlier in-progress status. The primary1963 book PDF was retrieved outside work with SHA256f18f210c68e21d1a8b71ec927418974865bef2446525c61bdd1590ea0a1e6a8d. Its introduction says section3 contains no new results, so matching envelope exposition alone does not establish original priority.
+
+Homogeneous has sealed compact_integral_remainder03:24units(7original+17recovered),54uses,11bindings and11references. The full455-line source is read, preserving earlier2,8,10–13. Endpoint extension and signed substitution include endpoint contacts; the derivative domain is explicitly nondegenerate. elementary_extrema03 adds6units(2original+4recovered),8uses,2bindings and4references for the required complete-ordered-field extrema operations; only its selected exact passages are newly read. This supersedes those earlier in-progress descriptions.
+
+Resume substantive work immediately after creation/save. Root next serializes the already read geometric13.1–13.5 and compares actual kernel/test-space homes. Kernel completes the explicitly pending exact example computation then its owned L141 remainder; positivity continues historical scope comparisons and its assigned analytic providers; homogeneous continues the foundation frontier. No full recursive proof certificate or completed part is inferred from these targeted checks.
+
+### L167#73 boundary erratum
+
+Boundary erratum: the earlier sentence that a separate exact rational convex-hull calculation was retained is premature. At this boundary the source geometry was checked by reasoning; the separate computational artifact had not yet been run or written. No computation PASS or full recursive certificate is claimed. The owning reviewer explicitly reported this correction before packaging; the later computation must receive its actual date and output. The affected file hashes and exact sentence are preserved in agents/continuation_root/exponential_example_boundary_erratum.json.
+
+## Checkpoint12 stable writer boundary — 2026-11-29T03:30:01.202685+00:00
+
+The final integrated boundary has7642units,3528reviewed original records,4114recovered results,28380edges,5931adjudicated original bindings,453resolved references and7861check events. Structural errors0; warnings0. The three parallel owners confirmed their files stable before the archive.
+
+Kernel has now sealed exponential_approximation_run3:79units(24original+55recovered),254edges,22bindings,158cuts passing; full837lines/all10solutions read. This supersedes the earlier in-progress L167 description. convex1968_primary_run3 includes3guarded L168credits(1,17,23),5primary comparisons and all12original1968article pages individually read as facsimiles. Earlier Malgrange/Ehrenpreis whole-space cases are explicitly distinguished. A separate exact rational calculation artifact mentioned for L167#73 remains to be written after the snapshot; the source argument itself is recorded, and this boundary does not claim that additional computation exists.
+
+Positivity has sealed halfline_inverse_v3:13units(4original+9recovered),43edges,5bindings and3comparisons. The entire208-line source and3solutions are read; preserved HL5/6 have coverage-only amendments. This supersedes its earlier in-progress status. The primary1963 book PDF was retrieved outside work with SHA256f18f210c68e21d1a8b71ec927418974865bef2446525c61bdd1590ea0a1e6a8d. Its introduction says section3 contains no new results, so matching envelope exposition alone does not establish original priority.
+
+Homogeneous has sealed compact_integral_remainder03:24units(7original+17recovered),54uses,11bindings and11references. The full455-line source is read, preserving earlier2,8,10–13. Endpoint extension and signed substitution include endpoint contacts; the derivative domain is explicitly nondegenerate. elementary_extrema03 adds6units(2original+4recovered),8uses,2bindings and4references for the required complete-ordered-field extrema operations; only its selected exact passages are newly read. This supersedes those earlier in-progress descriptions.
+
+Resume substantive work immediately after creation/save. Root next serializes the already read geometric13.1–13.5 and compares actual kernel/test-space homes. Kernel completes the explicitly pending exact example computation then its owned L141 remainder; positivity continues historical scope comparisons and its assigned analytic providers; homogeneous continues the foundation frontier. No full recursive proof certificate or completed part is inferred from these targeted checks.

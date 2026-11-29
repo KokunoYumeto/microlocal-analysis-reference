@@ -284,6 +284,304 @@ Set \(F=\|f\|_p\) and \(G=\|f\|_\infty\). The same inner-shell argument, using \
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}estimates-\allowbreak{}and-\allowbreak{}weak-\allowbreak{}gradient-\allowbreak{}embeddings.\allowbreak{}md:\allowbreak{}240-\allowbreak{}245}
 \unituses{\ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:holder-minkowski-euclidean-young}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}n>=1,0<s<n; the original kernel is |x-y|\textasciicircum{}(s-n) with no normalizing factor. Lebesgue measure is completed and functions are identified almost everywhere. The centered cube is Q(x,r)=x+(-r,r)\textasciicircum{}n and its maximal average uses volume(2r)\textasciicircum{}n. For the strong finite endpoint1<p<n/s, q=np/(n-sp); the weak first endpoint uses p1 and sigma=n/(n-s). The statement of each unit identifies which range applies.\end{standing}
+\begin{unit}[Inputs and scope for the fractional-integration proof]\label{ma:fractional-integration-proof-roadmap}
+We now prove the fractional-integration prerequisite in Section 1. The kernel is the original \(|x|^{s-n}\); no constant is absorbed into it and no input norm is set to one. The proof uses the completed coordinate measure, product integration, Hölder, finite-\(p\) translation continuity and monotone convergence from Section 15 of Banach estimates, quotient spaces and compact parameter arguments. Its finite-cube compactness is proved in Section 15.0 there. We do not assume an interpolation theorem, a dual representation theorem or a Lorentz-space theorem in this proof.
+\end{unit}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}702-\allowbreak{}702}\end{unitnotes}
+\begin{standing}n>=1,0<s<n; the original kernel is |x-y|\textasciicircum{}(s-n) with no normalizing factor. Lebesgue measure is completed and functions are identified almost everywhere. The centered cube is Q(x,r)=x+(-r,r)\textasciicircum{}n and its maximal average uses volume(2r)\textasciicircum{}n. For the strong finite endpoint1<p<n/s, q=np/(n-sp); the weak first endpoint uses p1 and sigma=n/(n-s). The statement of each unit identifies which range applies.\end{standing}
+\begin{lemma}[The near part of the original fractional potential is bounded by its exact maximal constant and radius power]\label{ma:fractional-potential-near-part-is-controlled-by-the-cube-maximal-function}
+For \(R>0\), split the original integral into \(0<|x-y|\leq R\) and \(|x-y|>R\). Decompose the first part into the annuli
+\(2^{-j-1}R<|x-y|\leq2^{-j}R\), \(j\geq0\).
+Since \(s-n<0\), the kernel on the \(j\)-th annulus is at most
+\((2^{-j-1}R)^{s-n}\).
+Its input integral is bounded by the integral on \(Q(x,2^{-j}R)\); sphere and cube boundary choices have no effect here. The defining cube average gives
+\begin{equation*}
+\begin{split}
+ \int_{0<|x-y|\leq R}|x-y|^{s-n}|f(y)|\,dy
+ &\leq\sum_{j=0}^\infty
+       (2^{-j-1}R)^{s-n}(2\,2^{-j}R)^n\mathcal Mf(x)\\
+ &=\frac{2^{2n-s}}{1-2^{-s}}R^s\mathcal Mf(x)
+   =A_{n,s}R^s\mathcal Mf(x),\\
+ A_{n,s}&=\frac{2^{2n-s}}{1-2^{-s}} .
+ \end{split}
+\tag{FI8}
+\end{equation*}
+To justify the boundary comment without a higher-dimensional polar formula, every fixed sphere is null: for a fixed first \(n-1\) coordinates its last-coordinate section has at most two points, hence one-dimensional measure zero. Nonnegative product integration (LP4) gives zero total measure. When \(n=1\) the sphere is itself at most two points. All the sets and integrands are Borel apart from the input's already treated completed null modification.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}791-\allowbreak{}806}
+\unituses{\ref{ma:centered-cube-maximal-averages-are-continuous-in-center-and-radius}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}n>=1,0<s<n; the original kernel is |x-y|\textasciicircum{}(s-n) with no normalizing factor. Lebesgue measure is completed and functions are identified almost everywhere. The centered cube is Q(x,r)=x+(-r,r)\textasciicircum{}n and its maximal average uses volume(2r)\textasciicircum{}n. For the strong finite endpoint1<p<n/s, q=np/(n-sp); the weak first endpoint uses p1 and sigma=n/(n-s). The statement of each unit identifies which range applies.\end{standing}
+\begin{lemma}[The far part of the fractional kernel has the required decay with the full geometric-series constant]\label{ma:fractional-potential-far-part-has-the-exact-holder-decay}
+For the far part use Hölder, and split the kernel's \(p'\)-th power into annuli \(2^jR<|z|\leq2^{j+1}R\). Each is contained in the coordinate cube of radius \(2^{j+1}R\), whose full volume is \((2^{j+2}R)^n\). Therefore
+\begin{equation*}
+\begin{split}
+ \int_{|z|>R}|z|^{(s-n)p'}\,dz
+ &\leq\sum_{j=0}^\infty
+           (2^jR)^{(s-n)p'}(2^{j+2}R)^n
+   =\frac{2^{2n}}{1-2^{-\gamma}}R^{-\gamma},\\
+ \int_{|x-y|>R}|x-y|^{s-n}|f(y)|\,dy
+ &\leq B_{n,s,p}F R^{s-n/p},\\
+ B_{n,s,p}
+ &=\left(\frac{2^{2n}}{1-2^{-\gamma}}\right)^{1/p'},
+ \qquad -\frac{\gamma}{p'}=s-\frac np .
+ \end{split}
+\tag{FI9}
+\end{equation*}
+The last exponent identity retains the calculation
+\(-\gamma/p'=-(n-s)+n/p'=s-n/p\).
+The convergence of the full geometric series uses the actual \(\gamma>0\).
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}808-\allowbreak{}824}
+\unituses{\ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:holder-minkowski-euclidean-young}}\end{unitnotes}
+\begin{standing}n>=1,0<s<n; the original kernel is |x-y|\textasciicircum{}(s-n) with no normalizing factor. Lebesgue measure is completed and functions are identified almost everywhere. The centered cube is Q(x,r)=x+(-r,r)\textasciicircum{}n and its maximal average uses volume(2r)\textasciicircum{}n. For the strong finite endpoint1<p<n/s, q=np/(n-sp); the weak first endpoint uses p1 and sigma=n/(n-s). The statement of each unit identifies which range applies.\end{standing}
+\begin{example}[A cube indicator has a fractional potential outside the strong first-endpoint space]\label{ma:cube-indicator-refutes-strong-first-fractional-endpoint}
+The strong \(L^\sigma\) assertion at this endpoint is false. Take the original
+\(f=1_{[-1,1]^n}\), whose integral is \(2^n\). On
+\(2^j<|x|_\infty\leq2^{j+1}\), \(j\geq0\), each \(y\) in its support satisfies
+\(|x-y|\leq\sqrt n(2^{j+1}+1)\).
+The negative kernel exponent consequently gives
+\begin{equation*}
+\begin{split}
+ I_sf(x)&\geq 2^n
+                  [\sqrt n(2^{j+1}+1)]^{s-n},\\
+ \int_{\{2^j<|x|_\infty\leq2^{j+1}\}}|I_sf(x)|^\sigma\,dx
+ &\geq(2^n)^\sigma n^{-n/2}
+             \frac{(2^{j+2})^n-(2^{j+1})^n}{(2^{j+1}+1)^n}\\
+ &\geq(2^n)^\sigma n^{-n/2}\frac{4^n-2^n}{3^n}>0.
+ \end{split}
+\tag{FI13}
+\end{equation*}
+We used \((s-n)\sigma=-n\) and \(2^{j+1}+1\leq3\,2^j\), retaining both shell volumes. The shells are disjoint, so their infinite sum diverges. This disproves the strong first endpoint.
+\end{example}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}872-\allowbreak{}887}
+\unituses{\ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}n>=1,0<s<n; the original kernel is |x-y|\textasciicircum{}(s-n) with no normalizing factor. Lebesgue measure is completed and functions are identified almost everywhere. The centered cube is Q(x,r)=x+(-r,r)\textasciicircum{}n and its maximal average uses volume(2r)\textasciicircum{}n. For the strong finite endpoint1<p<n/s, q=np/(n-sp); the weak first endpoint uses p1 and sigma=n/(n-s). The statement of each unit identifies which range applies.\end{standing}
+\begin{lemma}[Balancing near and far fractional potentials gives the pointwise maximal-function inequality with its original norm powers]\label{ma:balanced-fractional-potential-pointwise-maximal-bound}
+If \(F=0\), the input vanishes almost everywhere and its potential is zero. Suppose \(F>0\). At a point where \(0<\mathcal Mf(x)<\infty\), choose the actual radius
+\(R=(F/\mathcal Mf(x))^{p/n}\).
+Combining (FI8)--(FI9) gives
+\begin{equation*}
+\begin{split}
+ I_s|f|(x)
+ &\leq A_{n,s}\mathcal Mf(x)R^s
+           +B_{n,s,p}F R^{s-n/p}\\
+ &=(A_{n,s}+B_{n,s,p})
+                F^{sp/n}(\mathcal Mf(x))^{1-sp/n}.
+ \end{split}
+\tag{FI10}
+\end{equation*}
+At a point where \(\mathcal Mf(x)=0\), the near bound is zero for every \(R\); the far bound tends to zero as \(R\to\infty\), because \(s-n/p<0\). Thus the same conclusion holds there. The remaining points, where the maximal function is infinite, form a null set by (FI6).
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}826-\allowbreak{}838}
+\unituses{\ref{ma:fractional-potential-near-part-is-controlled-by-the-cube-maximal-function}, \ref{ma:fractional-potential-far-part-has-the-exact-holder-decay}, \ref{ma:centered-cube-maximal-function-strong-finite-p-bound}}\end{unitnotes}
+\begin{standing}n>=1,0<s<n; the original kernel is |x-y|\textasciicircum{}(s-n) with no normalizing factor. Lebesgue measure is completed and functions are identified almost everywhere. The centered cube is Q(x,r)=x+(-r,r)\textasciicircum{}n and its maximal average uses volume(2r)\textasciicircum{}n. For the strong finite endpoint1<p<n/s, q=np/(n-sp); the weak first endpoint uses p1 and sigma=n/(n-s). The statement of each unit identifies which range applies.\end{standing}
+\begin{lemma}[The original fractional potential maps L1 to weak L\textasciicircum{}(n/(n-s)) with its full constant]\label{ma:fractional-potential-weak-l1-endpoint-with-explicit-constant}
+For \(f\in L^1\), put \(F=\|f\|_1\). The near estimate (FI8) is unchanged. On \(|x-y|>R\), the original decreasing kernel is at most \(R^{s-n}\), so the far estimate is \(FR^{s-n}\). If \(F>0\) and \(0<\mathcal Mf(x)<\infty\), choose \(R=(F/\mathcal Mf(x))^{1/n}\). Treat zero maximal values as above; its infinite values are null by (FI3). With \(\sigma=n/(n-s)>1\), the resulting bound and its level estimate are
+\begin{equation*}
+\begin{split}
+ I_s|f|(x)&\leq(A_{n,s}+1)F^{s/n}
+                          (\mathcal Mf(x))^{1-s/n},\\
+ |\{x:|I_sf(x)|>\tau\}|
+ &\leq3^n(A_{n,s}+1)^\sigma(F/\tau)^\sigma,
+                       \qquad \tau>0 .
+ \end{split}
+\tag{FI12}
+\end{equation*}
+Indeed the level implication requires
+\(\mathcal Mf>(\tau/((A_{n,s}+1)F^{s/n}))^\sigma\).
+Insert this value into (FI3); the remaining norm exponent is
+\(1+s\sigma/n=\sigma\).
+The case \(F=0\) gives a zero potential directly. Thus this is a proved weak \(L^1\)-to-\(L^\sigma\) bound, and also proves that the absolutely defined potential is finite almost everywhere for \(L^1\) input.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}856-\allowbreak{}870}
+\unituses{\ref{ma:fractional-potential-near-part-is-controlled-by-the-cube-maximal-function}, \ref{ma:centered-cube-maximal-function-weak-one-bound}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}n>=1,0<s<n; the original kernel is |x-y|\textasciicircum{}(s-n) with no normalizing factor. Lebesgue measure is completed and functions are identified almost everywhere. The centered cube is Q(x,r)=x+(-r,r)\textasciicircum{}n and its maximal average uses volume(2r)\textasciicircum{}n. For the strong finite endpoint1<p<n/s, q=np/(n-sp); the weak first endpoint uses p1 and sigma=n/(n-s). The statement of each unit identifies which range applies.\end{standing}
+\begin{theorem}[The original Riesz kernel has its finite Hardy–Littlewood–Sobolev endpoint with every near, far and maximal constant retained]\label{ma:fractional-potential-strong-finite-endpoint-with-full-constants}
+Fix \(0<s<n\) and \(1<p<n/s\). Write
+\(p'=p/(p-1)\), \(F=\|f\|_p\), and
+\begin{equation*}
+\theta=1-\frac{sp}{n}>0,\qquad
+ q=\frac p\theta=\frac{np}{n-sp},\qquad
+ \gamma=(n-s)p'-n>0.
+\tag{FI7}
+\end{equation*}
+Thus \(1/q=1/p-s/n\), \(q>p\), and \(\theta q=p\).
+The sign of \(\gamma\) follows by multiplying \(p<n/s\) by its positive denominators. For a measurable \(f\in L^p\), consider the nonnegative potential
+\[
+ I_s|f|(x)=\int_{\mathbb R^n}|x-y|^{s-n}|f(y)|\,dy .
+\]
+Its integrand at \(y=x\) may be set to zero, as that singleton is null. The function is measurable by completed nonnegative product integration. Local integrability of \(f\) follows from Hölder on each bounded coordinate cube.
+\end{theorem}
+\begin{proof}
+For \(R>0\), split the original integral into \(0<|x-y|\leq R\) and \(|x-y|>R\). Decompose the first part into the annuli
+\(2^{-j-1}R<|x-y|\leq2^{-j}R\), \(j\geq0\).
+Since \(s-n<0\), the kernel on the \(j\)-th annulus is at most
+\((2^{-j-1}R)^{s-n}\).
+Its input integral is bounded by the integral on \(Q(x,2^{-j}R)\); sphere and cube boundary choices have no effect here. The defining cube average gives
+\begin{equation*}
+\begin{split}
+ \int_{0<|x-y|\leq R}|x-y|^{s-n}|f(y)|\,dy
+ &\leq\sum_{j=0}^\infty
+       (2^{-j-1}R)^{s-n}(2\,2^{-j}R)^n\mathcal Mf(x)\\
+ &=\frac{2^{2n-s}}{1-2^{-s}}R^s\mathcal Mf(x)
+   =A_{n,s}R^s\mathcal Mf(x),\\
+ A_{n,s}&=\frac{2^{2n-s}}{1-2^{-s}} .
+ \end{split}
+\tag{FI8}
+\end{equation*}
+To justify the boundary comment without a higher-dimensional polar formula, every fixed sphere is null: for a fixed first \(n-1\) coordinates its last-coordinate section has at most two points, hence one-dimensional measure zero. Nonnegative product integration (LP4) gives zero total measure. When \(n=1\) the sphere is itself at most two points. All the sets and integrands are Borel apart from the input's already treated completed null modification.
+
+For the far part use Hölder, and split the kernel's \(p'\)-th power into annuli \(2^jR<|z|\leq2^{j+1}R\). Each is contained in the coordinate cube of radius \(2^{j+1}R\), whose full volume is \((2^{j+2}R)^n\). Therefore
+\begin{equation*}
+\begin{split}
+ \int_{|z|>R}|z|^{(s-n)p'}\,dz
+ &\leq\sum_{j=0}^\infty
+           (2^jR)^{(s-n)p'}(2^{j+2}R)^n
+   =\frac{2^{2n}}{1-2^{-\gamma}}R^{-\gamma},\\
+ \int_{|x-y|>R}|x-y|^{s-n}|f(y)|\,dy
+ &\leq B_{n,s,p}F R^{s-n/p},\\
+ B_{n,s,p}
+ &=\left(\frac{2^{2n}}{1-2^{-\gamma}}\right)^{1/p'},
+ \qquad -\frac{\gamma}{p'}=s-\frac np .
+ \end{split}
+\tag{FI9}
+\end{equation*}
+The last exponent identity retains the calculation
+\(-\gamma/p'=-(n-s)+n/p'=s-n/p\).
+The convergence of the full geometric series uses the actual \(\gamma>0\).
+
+If \(F=0\), the input vanishes almost everywhere and its potential is zero. Suppose \(F>0\). At a point where \(0<\mathcal Mf(x)<\infty\), choose the actual radius
+\(R=(F/\mathcal Mf(x))^{p/n}\).
+Combining (FI8)--(FI9) gives
+\begin{equation*}
+\begin{split}
+ I_s|f|(x)
+ &\leq A_{n,s}\mathcal Mf(x)R^s
+           +B_{n,s,p}F R^{s-n/p}\\
+ &=(A_{n,s}+B_{n,s,p})
+                F^{sp/n}(\mathcal Mf(x))^{1-sp/n}.
+ \end{split}
+\tag{FI10}
+\end{equation*}
+At a point where \(\mathcal Mf(x)=0\), the near bound is zero for every \(R\); the far bound tends to zero as \(R\to\infty\), because \(s-n/p<0\). Thus the same conclusion holds there. The remaining points, where the maximal function is infinite, form a null set by (FI6).
+
+Raise (FI10) to the \(q\)-th power and use \(\theta q=p\). The complete bound is
+\begin{equation*}
+\begin{split}
+ \|I_s|f|\|_q
+ &\leq(A_{n,s}+B_{n,s,p})
+                 F^{sp/n}\|\mathcal Mf\|_p^\theta\\
+ &\leq H_{n,s,p}\|f\|_p,\qquad
+ H_{n,s,p}=(A_{n,s}+B_{n,s,p})\bigl(C^{\mathcal M}_{n,p}\bigr)^{\,1-sp/n}.
+ \end{split}
+\tag{FI11}
+\end{equation*}
+Here \(sp/n+\theta=1\) accounts for the final input norm; both geometric-series constants and the whole maximal constant remain explicit.
+
+In particular the original integral for \(I_sf\) converges absolutely almost everywhere for real or complex \(f\), and \(|I_sf|\leq I_s|f|\). Inputs equal almost everywhere give equal output classes: translate the input null set at each fixed \(x\) and use the completed integral, with the kernel value at its singular singleton as specified. Integral linearity gives a linear map \(I_s:L^p\to L^q\), and (FI11) proves its boundedness. This proves the whole original fractional-integration contract, with its actual kernel and finite endpoint.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}777-\allowbreak{}852}
+\unituses{\ref{ma:fractional-potential-near-part-is-controlled-by-the-cube-maximal-function}, \ref{ma:fractional-potential-far-part-has-the-exact-holder-decay}, \ref{ma:balanced-fractional-potential-pointwise-maximal-bound}, \ref{ma:centered-cube-maximal-function-strong-finite-p-bound}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}n>=1,0<s<n; the original kernel is |x-y|\textasciicircum{}(s-n) with no normalizing factor. Lebesgue measure is completed and functions are identified almost everywhere. The centered cube is Q(x,r)=x+(-r,r)\textasciicircum{}n and its maximal average uses volume(2r)\textasciicircum{}n. For the strong finite endpoint1<p<n/s, q=np/(n-sp); the weak first endpoint uses p1 and sigma=n/(n-s). The statement of each unit identifies which range applies.\end{standing}
+\begin{example}[A critical-Lp shell input has a fractional potential of infinite essential supremum]\label{ma:small-shell-input-refutes-critical-fractional-infinity-endpoint}
+The other excluded assertion is strong \(L^{n/s}\)-to-\(L^\infty\). Put
+\(p_0=n/s>1\), choose \(1/p_0<a\leq1\), and keep the original shells and coefficients
+\begin{equation*}
+\begin{split}
+ A_j&=\{y:2^{-j-1}<|y|_\infty\leq2^{-j}\},\qquad j\geq1,\\
+ f(y)&=\sum_{j=1}^\infty j^{-a}2^{js}1_{A_j}(y),\\
+ \|f\|_{p_0}^{p_0}
+ &=\sum_{j=1}^\infty j^{-ap_0}2^{jsp_0}
+             \bigl((2^{1-j})^n-(2^{-j})^n\bigr)
+   =(2^n-1)\sum_{j=1}^\infty j^{-ap_0}<\infty .
+ \end{split}
+\tag{FI14}
+\end{equation*}
+The series converges because \(ap_0>1\), by comparison with the elementary integral of \(t^{-ap_0}\). If \(|x|_\infty\leq2^{-J}\) and \(j\leq J\), then
+\(|x-y|\leq2\sqrt n\,2^{-j}\) for \(y\in A_j\).
+Using \(s-n<0\), the full lower bound is
+\begin{equation*}
+\begin{split}
+ I_sf(x)
+ &\geq\sum_{j=1}^J
+      (2\sqrt n\,2^{-j})^{s-n}j^{-a}2^{js}
+          \bigl((2^{1-j})^n-(2^{-j})^n\bigr)\\
+ &=(2\sqrt n)^{s-n}(2^n-1)\sum_{j=1}^Jj^{-a}.
+ \end{split}
+\tag{FI15}
+\end{equation*}
+The finite sums tend to infinity because \(a\leq1\), again by the elementary integral comparison. Each lower bound holds on a cube of positive measure \((2^{1-J})^n\). Hence the output has infinite essential supremum, rather than merely an infinite value at one exceptional point. Hölder on the supporting cube gives \(\|f\|_1\leq(2\,2^{-1})^{n(1-1/p_0)}\|f\|_{p_0}<\infty\). Its far integral is harmless for this compactly supported \(L^1\) input; local absolute convergence almost everywhere also follows from the weak estimate just proved. Thus it gives an actual measurable potential with unbounded essential supremum. The original elliptic statements still exclude this strong infinity endpoint.
+\end{example}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}889-\allowbreak{}913}
+\unituses{\ref{ma:fractional-potential-weak-l1-endpoint-with-explicit-constant}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:holder-minkowski-euclidean-young}}\end{unitnotes}
+\begin{standing}n>=1,0<s<n; the original kernel is |x-y|\textasciicircum{}(s-n) with no normalizing factor. Lebesgue measure is completed and functions are identified almost everywhere. The centered cube is Q(x,r)=x+(-r,r)\textasciicircum{}n and its maximal average uses volume(2r)\textasciicircum{}n. For the strong finite endpoint1<p<n/s, q=np/(n-sp); the weak first endpoint uses p1 and sigma=n/(n-s). The statement of each unit identifies which range applies.\end{standing}
+\begin{lemma}[The fractional potential has a weak first endpoint and explicit failures of both excluded strong endpoints]\label{ma:fractional-potential-weak-one-endpoint-and-two-strong-obstructions}
+For \(f\in L^1\), put \(F=\|f\|_1\). The near estimate (FI8) is unchanged. On \(|x-y|>R\), the original decreasing kernel is at most \(R^{s-n}\), so the far estimate is \(FR^{s-n}\). If \(F>0\) and \(0<\mathcal Mf(x)<\infty\), choose \(R=(F/\mathcal Mf(x))^{1/n}\). Treat zero maximal values as above; its infinite values are null by (FI3). With \(\sigma=n/(n-s)>1\), the resulting bound and its level estimate are
+\begin{equation*}
+\begin{split}
+ I_s|f|(x)&\leq(A_{n,s}+1)F^{s/n}
+                          (\mathcal Mf(x))^{1-s/n},\\
+ |\{x:|I_sf(x)|>\tau\}|
+ &\leq3^n(A_{n,s}+1)^\sigma(F/\tau)^\sigma,
+                       \qquad \tau>0 .
+ \end{split}
+\tag{FI12}
+\end{equation*}
+Indeed the level implication requires
+\(\mathcal Mf>(\tau/((A_{n,s}+1)F^{s/n}))^\sigma\).
+Insert this value into (FI3); the remaining norm exponent is
+\(1+s\sigma/n=\sigma\).
+The case \(F=0\) gives a zero potential directly. Thus this is a proved weak \(L^1\)-to-\(L^\sigma\) bound, and also proves that the absolutely defined potential is finite almost everywhere for \(L^1\) input.
+
+The strong \(L^\sigma\) assertion at this endpoint is false. Take the original
+\(f=1_{[-1,1]^n}\), whose integral is \(2^n\). On
+\(2^j<|x|_\infty\leq2^{j+1}\), \(j\geq0\), each \(y\) in its support satisfies
+\(|x-y|\leq\sqrt n(2^{j+1}+1)\).
+The negative kernel exponent consequently gives
+\begin{equation*}
+\begin{split}
+ I_sf(x)&\geq 2^n
+                  [\sqrt n(2^{j+1}+1)]^{s-n},\\
+ \int_{\{2^j<|x|_\infty\leq2^{j+1}\}}|I_sf(x)|^\sigma\,dx
+ &\geq(2^n)^\sigma n^{-n/2}
+             \frac{(2^{j+2})^n-(2^{j+1})^n}{(2^{j+1}+1)^n}\\
+ &\geq(2^n)^\sigma n^{-n/2}\frac{4^n-2^n}{3^n}>0.
+ \end{split}
+\tag{FI13}
+\end{equation*}
+We used \((s-n)\sigma=-n\) and \(2^{j+1}+1\leq3\,2^j\), retaining both shell volumes. The shells are disjoint, so their infinite sum diverges. This disproves the strong first endpoint.
+
+The other excluded assertion is strong \(L^{n/s}\)-to-\(L^\infty\). Put
+\(p_0=n/s>1\), choose \(1/p_0<a\leq1\), and keep the original shells and coefficients
+\begin{equation*}
+\begin{split}
+ A_j&=\{y:2^{-j-1}<|y|_\infty\leq2^{-j}\},\qquad j\geq1,\\
+ f(y)&=\sum_{j=1}^\infty j^{-a}2^{js}1_{A_j}(y),\\
+ \|f\|_{p_0}^{p_0}
+ &=\sum_{j=1}^\infty j^{-ap_0}2^{jsp_0}
+             \bigl((2^{1-j})^n-(2^{-j})^n\bigr)
+   =(2^n-1)\sum_{j=1}^\infty j^{-ap_0}<\infty .
+ \end{split}
+\tag{FI14}
+\end{equation*}
+The series converges because \(ap_0>1\), by comparison with the elementary integral of \(t^{-ap_0}\). If \(|x|_\infty\leq2^{-J}\) and \(j\leq J\), then
+\(|x-y|\leq2\sqrt n\,2^{-j}\) for \(y\in A_j\).
+Using \(s-n<0\), the full lower bound is
+\begin{equation*}
+\begin{split}
+ I_sf(x)
+ &\geq\sum_{j=1}^J
+      (2\sqrt n\,2^{-j})^{s-n}j^{-a}2^{js}
+          \bigl((2^{1-j})^n-(2^{-j})^n\bigr)\\
+ &=(2\sqrt n)^{s-n}(2^n-1)\sum_{j=1}^Jj^{-a}.
+ \end{split}
+\tag{FI15}
+\end{equation*}
+The finite sums tend to infinity because \(a\leq1\), again by the elementary integral comparison. Each lower bound holds on a cube of positive measure \((2^{1-J})^n\). Hence the output has infinite essential supremum, rather than merely an infinite value at one exceptional point. Hölder on the supporting cube gives \(\|f\|_1\leq(2\,2^{-1})^{n(1-1/p_0)}\|f\|_{p_0}<\infty\). Its far integral is harmless for this compactly supported \(L^1\) input; local absolute convergence almost everywhere also follows from the weak estimate just proved. Thus it gives an actual measurable potential with unbounded essential supremum. The original elliptic statements still exclude this strong infinity endpoint.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}856-\allowbreak{}913}
+\unituses{\ref{ma:fractional-potential-weak-l1-endpoint-with-explicit-constant}, \ref{ma:cube-indicator-refutes-strong-first-fractional-endpoint}, \ref{ma:small-shell-input-refutes-critical-fractional-infinity-endpoint}}\end{unitnotes}
 
 \section{Fractional integration alternative proofs}
 \begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. This proves precisely the weak-endpoint component of Theorem3.1 by another route; it does not restate the full compound theorem.\end{standing}
@@ -505,7 +803,8 @@ For every integer \(s\geq0\), the multinomial identity and differentiation under
 Indeed expand \((1+\xi_1^2+\cdots+\xi_d^2)^s\), multiply by \(|Fu|^2\), integrate the finite sum and apply Theorem 2.1 to each derivative. All coefficients are positive, so this also proves both norm comparisons, with constants depending only on \(d,s\). For \(s=0\) the sum has one term.
 \end{proof}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}prerequisite-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}77-\allowbreak{}82}
-\unituses{\ref{ma:cc-schwartz-plancherel-norm}, \ref{ma:cc-schwartz-fourier-differentiation-and-continuity}, \ref{ma:complex-field-and-finite-bases}}\end{unitnotes}
+\unituses{\ref{ma:cc-schwartz-plancherel-norm}, \ref{ma:cc-schwartz-fourier-differentiation-and-continuity}, \ref{ma:complex-field-and-finite-bases}}
+\unitalso{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}prerequisite-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}77-\allowbreak{}82}\end{unitnotes}
 
 \section{Lebesgue duality}
 \begin{standing}Complex-linear functionals; the sesquilinear density convention is L(f)=integral f*conjugate(g), with inner products linear in the first argument. Equality of measurable functions means almost everywhere. 1<=p<infinity for full dual identification, and p-prime is conjugate, including infinity when p=1. No assertion about all functionals on L-infinity or B\_(infinity,k) is made. For weighted Fourier assertions n>=1, Fourier phase is exp(-i*x dot xi), inverse factor (2*pi)\textasciicircum{}(-n), D=-i partial. A moderate weight is strictly positive and satisfies k(xi+h)<=(1+C|h|)\textasciicircum{}N*k(xi); hence k is continuous and both k and 1/k have polynomial growth. The norm is (2*pi)\textasciicircum{}(-\allowbreak{}n/\allowbreak{}p)||k*F\_\allowbreak{}u||\_\allowbreak{}p, with 1/infinity=0. Weights need not be even; k-vee(xi)=k(-xi). The formula has factor one when p-prime=infinity; uniqueness follows from the Lp representation and Fourier inversion.\end{standing}
@@ -791,7 +1090,26 @@ When \(s>d/2\), Cauchy--Schwarz yields
 The first norm is finite: the integral inside the unit ball is bounded; the annulus \(2^k\leq|\xi|<2^{k+1}\) contributes at most a constant times \(2^{k(d-2s)}\), whose sum converges. This is the precise integer-derivative control used in the local multiplier estimate.
 \end{proof}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}prerequisite-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}85-\allowbreak{}90}
-\unituses{\ref{ma:dyadic-shell-integrability-of-fourier-weights}, \texttt{OA:\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools\#\allowbreak{}7}}\end{unitnotes}
+\unituses{\ref{ma:dyadic-shell-integrability-of-fourier-weights}, \texttt{OA:\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools\#\allowbreak{}7}}
+\unitalso{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}prerequisite-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}85-\allowbreak{}90}\end{unitnotes}
+
+\section{Sobolev endpoint examples}
+\begin{standing}On a sufficiently small disk in R2, use smooth cutoffs away from zero; L(r)=log(e/\allowbreak{}r),w=L\textasciicircum{}(1/\allowbreak{}4),a=r\textasciicircum{}(-\allowbreak{}1)L\textasciicircum{}(-\allowbreak{}5/\allowbreak{}8).\allowbreak{} Weak Sobolev derivatives use Lebesgue measure and the actual puncture-boundary limit.\end{standing}
+\begin{exercise}[An L2 coefficient and a W12 function can have a product outside L2 at the critical gap]\label{ma:critical-lp-sobolev-product-counterexample}
+\textbf{Problem 2: why \(L^p\) alone is insufficient in the critical multiplication step.} In a small disk in \(\mathbb R^2\), construct \(a\in L^2\) and \(w\in W^{1,2}\) such that \(aw\notin L^2\). Relate this to the critical row of the table.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Near zero write \(L(r)=\log(e/r)\) and take
+\[
+w(x)=L(|x|)^{1/4},\qquad
+a(x)=|x|^{-1}L(|x|)^{-5/8},
+\]
+with smooth cutoffs away from zero. The integral for \(|a|^2\) near zero is a constant times \(\int_0^r t^{-1}L(t)^{-5/4}\,dt\), which is finite. The function \(w\) is square-integrable, and its gradient has squared radial integral bounded by \(C\int_0^r t^{-1}L(t)^{-3/2}\,dt<\infty\). These classical derivatives off zero are also its weak derivatives: integration by parts outside a disk of radius \(\delta\) produces a boundary term bounded by \(C\delta L(\delta)^{1/4}\), tending to zero. Thus \(w\in W^{1,2}\). But \(|aw|^2\) has radial integral \(\int_0^r t^{-1}L(t)^{-3/4}\,dt=\infty\).
+
+Here \(k=1=n/p\). The example disproves the unrestricted multiplication estimate \(L^2\cdot W^{1,2}\subset L^2\), which would be needed to use just \(a\in L^p\) at the critical gap. It does not purport to be a nonexistence example for every elliptic equation. The stronger coefficient space \(L^{2+\varepsilon}\), paired with a sufficiently large finite derivative exponent, is exactly what makes (L19) valid. The displayed \(a\) belongs to no \(L^{2+\varepsilon}\), as its extra radial power already forces divergence.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}519-\allowbreak{}519}
+\unituses{\ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:full-weak-derivative-limits-sobolev-completeness-and-finite-p-approximation}, \ref{ma:signed-substitution-and-integration-by-parts}}\end{unitnotes}
 
 \section{Sobolev fourier estimates}
 \begin{standing}n>=1 is an integer. Distribution and Fourier-transpose pairings are complex bilinear. Delta is the point mass at the origin and Delta\_x=sum partial\_j\textasciicircum{}2 is the positive-sign differential expression, with Fourier symbol -|xi|\textasciicircum{}2. Fourier transform uses exp(-i x dot xi), inverse uses (2 pi)\textasciicircum{}-n exp(i x dot xi). B and A are complex symmetric invertible matrices whose entrywise real parts are positive semidefinite; strict positivity is specified when required. g is the matrix-domain square root of the determinant, positive on real positive definite matrices, extended from that domain to its invertible semidefinite boundary. It is not the scalar principal square root of det. t>0. N(h)=||h||\_\allowbreak{}1+||h||\_\allowbreak{}infinity.\allowbreak{} Fixed-B estimates do not assert a uniform constant in B. All compact tests are supported in Euclidean space; compact C\textasciicircum{}k tests are extended by zero.\end{standing}
@@ -942,6 +1260,135 @@ Explain why the locally truncated kernels in Theorem 4.1 have one common order \
 \end{lemma}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}modulo-\allowbreak{}smooth-\allowbreak{}functions-\allowbreak{}and-\allowbreak{}compact-\allowbreak{}singularity-\allowbreak{}bounds.\allowbreak{}md:\allowbreak{}475-\allowbreak{}475}
 \unituses{\ref{ma:convolution-with-a-regular-factor}, \ref{ma:a-compact-smooth-convolution-kernel-has-every-sobolev-test-bound}}\end{unitnotes}
+
+\section{Weak derivatives and sobolev approximation}
+\begin{standing}Completed Euclidean Lebesgue measure; distribution pairings are complex bilinear and D=-i partial. Sobolev order s is a nonnegative integer;1<=p<=infinity for closed derivative limits and completeness,1<=p<infinity for the stated norm approximation. All original derivative components and component-count factors are retained. Schwartz topology uses p\_\allowbreak{}(alpha,beta)=sup|x\textasciicircum{}alpha partial\textasciicircum{}beta u|. The lattice sum is over the actual integer lattice with the exact displayed cutoff radii; R0 has one point of mass one.\end{standing}
+\begin{lemma}[The original full and homogeneous Sobolev arrays have exact finite-sum norm comparisons with their full binomial component counts]\label{ma:complete-sobolev-array-norms-retain-the-exact-binomial-component-count}
+For an integer \(s\geq0\), use the original derivative array \((D^\alpha f)_{|\alpha|\leq s}\). For finite \(p\), its norm is \(N_{s,p}(f)=(\sum_{|\alpha|\leq s}\|D^\alpha f\|_p^p)^{1/p}\); for \(p=\infty\), use the maximum of the component essential bounds. These are precisely the component \(L^p\) norms of the pointwise \(\ell^p\) array, by Tonelli. If one uses the sum of component norms as well, its comparison retains the entire component count \(M_s=\binom{n+s}{s}\):
+\begin{equation*}
+N_{s,p}(f)\leq\sum_{|\alpha|\leq s}\|D^\alpha f\|_p
+       \leq M_s^{1-1/p}N_{s,p}(f),
+             \qquad 1\leq p\leq\infty.
+\tag{LP17}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+At infinity the exponent is one. The finite count follows by introducing a slack coordinate to turn \(|\alpha|\leq s\) into an \((n+1)\)-coordinate nonnegative tuple of sum \(s\); placing its separators gives the displayed binomial count. For the homogeneous array \(|\alpha|=j\), the same separator count without the slack coordinate gives \(\binom{n+j-1}{j}\), so its two norm comparisons have exactly this component count in place of \(M_s\). The first comparison follows from the finite-sum triangle inequality and the second from (LP6) on that finite counting measure. A Cauchy Sobolev sequence has an \(L^p\) limit in every component by Section 15.3. Equation (LP16) identifies every component with the corresponding derivative of the zeroth component. The finite array converges in its original norm. This proves completeness of \(W^{s,p}(\Omega)\) for every open \(\Omega\), including disconnected and empty sets, at every displayed \(p\).
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}847-\allowbreak{}854}
+\unituses{\ref{ma:holder-minkowski-euclidean-young}, \ref{ma:sigma-finite-tonelli-fubini}}\end{unitnotes}
+\begin{standing}Completed Euclidean Lebesgue measure; distribution pairings are complex bilinear and D=-i partial. Sobolev order s is a nonnegative integer;1<=p<=infinity for closed derivative limits and completeness,1<=p<infinity for the stated norm approximation. All original derivative components and component-count factors are retained. Schwartz topology uses p\_\allowbreak{}(alpha,beta)=sup|x\textasciicircum{}alpha partial\textasciicircum{}beta u|. The lattice sum is over the actual integer lattice with the exact displayed cutoff radii; R0 has one point of mass one.\end{standing}
+\begin{lemma}[The scaled cutoff chi(x/R) has the complete distributional Leibniz formula with every binomial and R power retained]\label{ma:scaled-sobolev-cutoff-products-have-the-full-original-leibniz-array}
+For global \(f\in W^{s,p}(\mathbb R^n)\), \(1\leq p<\infty\), choose a fixed compact smooth \(\chi\), equal to one on \(B_1\), and set \(\chi_R(x)=\chi(x/R)\), \(R\geq1\). The distributional product rule has its full test proof as follows. For any smooth \(a\), distribution \(f\) and compact test \(\phi\), \(\langle D_i(af),\phi\rangle=-\langle f,aD_i\phi\rangle=-\langle f,D_i(a\phi)-(D_i a)\phi\rangle=\langle aD_i f+(D_i a)f,\phi\rangle\). Thus every \(-i\) factor agrees with the original derivative convention. Suppose the multi-index rule holds at \(\alpha\), and apply this first-derivative rule in coordinate \(i\) to every term. The coefficients for a fixed \(\beta\) add as \(\binom{\alpha}{\beta}+\binom{\alpha}{\beta-e_i}=\binom{\alpha+e_i}{\beta}\), with an out-of-range term zero; coefficients in the other coordinates remain unchanged. Induction from \(\alpha=0\), and the exact chain-rule factor \(D^\beta\chi_R=R^{-|\beta|}(D^\beta\chi)(x/R)\), give the entire expression
+\begin{equation*}
+D^\alpha(\chi_R f)
+ =\sum_{\beta\leq\alpha}\binom{\alpha}{\beta}
+         R^{-|\beta|}(D^\beta\chi)(x/R)D^{\alpha-\beta}f.
+\tag{LP18}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}856-\allowbreak{}862}
+\unituses{\ref{ma:distribution-derivatives-and-smooth-products-have-the-full-leibniz-rule}, \ref{ma:continuous-partials-and-higher-derivatives}}\end{unitnotes}
+\begin{standing}Completed Euclidean Lebesgue measure; distribution pairings are complex bilinear and D=-i partial. Sobolev order s is a nonnegative integer;1<=p<=infinity for closed derivative limits and completeness,1<=p<infinity for the stated norm approximation. All original derivative components and component-count factors are retained. Schwartz topology uses p\_\allowbreak{}(alpha,beta)=sup|x\textasciicircum{}alpha partial\textasciicircum{}beta u|. The lattice sum is over the actual integer lattice with the exact displayed cutoff radii; R0 has one point of mass one.\end{standing}
+\begin{lemma}[The original compact mollifier commutes with every weak derivative and converges in the entire Sobolev array for finite p]\label{ma:mollification-commutes-with-every-original-weak-derivative-and-approximates-its-array}
+If \(D^\alpha f=g\in L^p\), testing its derivative identity against the compact kernel \(y\mapsto r_\varepsilon(x-y)\) gives
+\begin{equation*}
+D^\alpha(r_\varepsilon*f)=r_\varepsilon*(D^\alpha f).
+\tag{LP19}
+\end{equation*}
+The derivative in the input kernel contributes \((-1)^{|\alpha|}\), which cancels the sign from the distributional test derivative; the \((-i)^{|\alpha|}\) factors are unchanged. Formula (LP15) identifies the result with the classical smooth output derivative. Equation (LP14) applies separately to every original derivative component, so smoothing converges in the entire \(W^{s,p}\) norm. Apply this to the compactly supported \(\chi_R f\). Its convolution is compact smooth, with support in \(\operatorname{supp}\chi_R+\varepsilon\operatorname{supp}r\). First let its smoothing error tend to zero for fixed \(R\), then the cutoff error tend to zero as \(R\) grows. This proves density of \(C_c^\infty\) in global \(W^{s,p}(\mathbb R^n)\) for every finite \(p\).
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}865-\allowbreak{}870}
+\unituses{\ref{ma:smooth-approximate-identities-lp}, \ref{ma:local-lp-weak-derivative-identities-are-closed-at-both-endpoints}}\end{unitnotes}
+\begin{standing}Completed Euclidean Lebesgue measure; distribution pairings are complex bilinear and D=-i partial. Sobolev order s is a nonnegative integer;1<=p<=infinity for closed derivative limits and completeness,1<=p<infinity for the stated norm approximation. All original derivative components and component-count factors are retained. Schwartz topology uses p\_\allowbreak{}(alpha,beta)=sup|x\textasciicircum{}alpha partial\textasciicircum{}beta u|. The lattice sum is over the actual integer lattice with the exact displayed cutoff radii; R0 has one point of mass one.\end{standing}
+\begin{lemma}[Every W\textasciicircum{}(s,p) on an arbitrary open set is complete in its original full array norm, including p1 and infinity]\label{ma:sobolev-spaces-on-arbitrary-open-sets-are-complete-in-the-original-array-norm}
+For an integer \(s\geq0\), use the original derivative array \((D^\alpha f)_{|\alpha|\leq s}\). For finite \(p\), its norm is \(N_{s,p}(f)=(\sum_{|\alpha|\leq s}\|D^\alpha f\|_p^p)^{1/p}\); for \(p=\infty\), use the maximum of the component essential bounds. These are precisely the component \(L^p\) norms of the pointwise \(\ell^p\) array, by Tonelli. If one uses the sum of component norms as well, its comparison retains the entire component count \(M_s=\binom{n+s}{s}\):
+\begin{equation*}
+N_{s,p}(f)\leq\sum_{|\alpha|\leq s}\|D^\alpha f\|_p
+       \leq M_s^{1-1/p}N_{s,p}(f),
+             \qquad 1\leq p\leq\infty.
+\tag{LP17}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+At infinity the exponent is one. The finite count follows by introducing a slack coordinate to turn \(|\alpha|\leq s\) into an \((n+1)\)-coordinate nonnegative tuple of sum \(s\); placing its separators gives the displayed binomial count. For the homogeneous array \(|\alpha|=j\), the same separator count without the slack coordinate gives \(\binom{n+j-1}{j}\), so its two norm comparisons have exactly this component count in place of \(M_s\). The first comparison follows from the finite-sum triangle inequality and the second from (LP6) on that finite counting measure. A Cauchy Sobolev sequence has an \(L^p\) limit in every component by Section 15.3. Equation (LP16) identifies every component with the corresponding derivative of the zeroth component. The finite array converges in its original norm. This proves completeness of \(W^{s,p}(\Omega)\) for every open \(\Omega\), including disconnected and empty sets, at every displayed \(p\).
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}847-\allowbreak{}854}
+\unituses{\ref{ma:local-lp-weak-derivative-identities-are-closed-at-both-endpoints}, \ref{ma:complete-sobolev-array-norms-retain-the-exact-binomial-component-count}, \ref{ma:lp-completeness-density-translations}}\end{unitnotes}
+\begin{standing}Completed Euclidean Lebesgue measure; distribution pairings are complex bilinear and D=-i partial. Sobolev order s is a nonnegative integer;1<=p<=infinity for closed derivative limits and completeness,1<=p<infinity for the stated norm approximation. All original derivative components and component-count factors are retained. Schwartz topology uses p\_\allowbreak{}(alpha,beta)=sup|x\textasciicircum{}alpha partial\textasciicircum{}beta u|. The lattice sum is over the actual integer lattice with the exact displayed cutoff radii; R0 has one point of mass one.\end{standing}
+\begin{lemma}[The original scaled compact cutoffs approximate every global Sobolev function in its full array norm for finite p]\label{ma:scaled-cutoffs-approximate-the-full-global-sobolev-array-for-finite-p}
+For global \(f\in W^{s,p}(\mathbb R^n)\), \(1\leq p<\infty\), choose a fixed compact smooth \(\chi\), equal to one on \(B_1\), and set \(\chi_R(x)=\chi(x/R)\), \(R\geq1\). The distributional product rule has its full test proof as follows. For any smooth \(a\), distribution \(f\) and compact test \(\phi\), \(\langle D_i(af),\phi\rangle=-\langle f,aD_i\phi\rangle=-\langle f,D_i(a\phi)-(D_i a)\phi\rangle=\langle aD_i f+(D_i a)f,\phi\rangle\). Thus every \(-i\) factor agrees with the original derivative convention. Suppose the multi-index rule holds at \(\alpha\), and apply this first-derivative rule in coordinate \(i\) to every term. The coefficients for a fixed \(\beta\) add as \(\binom{\alpha}{\beta}+\binom{\alpha}{\beta-e_i}=\binom{\alpha+e_i}{\beta}\), with an out-of-range term zero; coefficients in the other coordinates remain unchanged. Induction from \(\alpha=0\), and the exact chain-rule factor \(D^\beta\chi_R=R^{-|\beta|}(D^\beta\chi)(x/R)\), give the entire expression
+\begin{equation*}
+D^\alpha(\chi_R f)
+ =\sum_{\beta\leq\alpha}\binom{\alpha}{\beta}
+         R^{-|\beta|}(D^\beta\chi)(x/R)D^{\alpha-\beta}f.
+\tag{LP18}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The \(\beta=0\) difference from \(D^\alpha f\) tends to zero in \(L^p\) by dominated convergence, because \(\chi(x/R)\to1\). Every remaining term is bounded by \(\binom{\alpha}{\beta}R^{-|\beta|}\|D^\beta\chi\|_\infty\|D^{\alpha-\beta}f\|_p\), which tends to zero. These finitely many original terms prove \(\chi_R f\to f\) in the entire Sobolev norm.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}856-\allowbreak{}863}
+\unituses{\ref{ma:scaled-sobolev-cutoff-products-have-the-full-original-leibniz-array}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
+\begin{standing}Completed Euclidean Lebesgue measure; distribution pairings are complex bilinear and D=-i partial. Sobolev order s is a nonnegative integer;1<=p<=infinity for closed derivative limits and completeness,1<=p<infinity for the stated norm approximation. All original derivative components and component-count factors are retained. Schwartz topology uses p\_\allowbreak{}(alpha,beta)=sup|x\textasciicircum{}alpha partial\textasciicircum{}beta u|. The lattice sum is over the actual integer lattice with the exact displayed cutoff radii; R0 has one point of mass one.\end{standing}
+\begin{lemma}[A compact smooth cutoff of a locally Sobolev function extends by zero to global Sobolev space with the exact interior product derivatives and no boundary term]\label{ma:compact-sobolev-cutoffs-extend-by-zero-with-no-boundary-derivative}
+Local approximation retains the actual open domain and the restriction \(1\leq p<\infty\). For a compact \(K\subset\Omega\), choose \(\chi\in C_c^\infty(\Omega)\) equal to one near \(K\). If \(f\in W^{s,p}_{\rm loc}(\Omega)\), formula (LP18), with the fixed cutoff and no scale factors, proves that its cutoff product, extended by zero, belongs to global \(W^{s,p}\). To check every boundary contribution, choose \(\zeta\in C_c^\infty(\Omega)\) equal to one near \(\operatorname{supp}\chi\). In the global derivative pairing for a test \(\phi\), replace \(\phi\) by \(\zeta\phi\); all terms containing derivatives of \(\zeta\) vanish on the support of the original cutoff product and of every term in its product-rule derivative. The pairing is therefore exactly the interior derivative pairing, with the finite sum from (LP18) extended by zero and no boundary term. Smoothing that extension then approximates \(f\) and all its original derivatives on \(K\). To obtain one sequence for the whole open set, exhaust \(\Omega\) by increasing compact \(K_j\)'s with interiors covering it, choose such \(\chi_j\), and choose \(\varepsilon_j\) so the smoothing error on \(K_j\), for the entire finite derivative array, is at most \(2^{-j}\). The limits just proved supply each such positive choice. The resulting globally smooth functions converge in \(W^{s,p}\) on every fixed compact subset of \(\Omega\). This is local smooth approximation, without an unproved global boundary-extension assertion.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}872-\allowbreak{}872}
+\unituses{\ref{ma:scaled-sobolev-cutoff-products-have-the-full-original-leibniz-array}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
+\begin{standing}Completed Euclidean Lebesgue measure; distribution pairings are complex bilinear and D=-i partial. Sobolev order s is a nonnegative integer;1<=p<=infinity for closed derivative limits and completeness,1<=p<infinity for the stated norm approximation. All original derivative components and component-count factors are retained. Schwartz topology uses p\_\allowbreak{}(alpha,beta)=sup|x\textasciicircum{}alpha partial\textasciicircum{}beta u|. The lattice sum is over the actual integer lattice with the exact displayed cutoff radii; R0 has one point of mass one.\end{standing}
+\begin{lemma}[Compact smooth functions are dense in global W\textasciicircum{}(s,p)(Rn) for every finite p with the entire derivative array retained]\label{ma:compact-smooth-functions-are-dense-in-global-finite-p-sobolev-space}
+The derivative in the input kernel contributes \((-1)^{|\alpha|}\), which cancels the sign from the distributional test derivative; the \((-i)^{|\alpha|}\) factors are unchanged. Formula (LP15) identifies the result with the classical smooth output derivative. Equation (LP14) applies separately to every original derivative component, so smoothing converges in the entire \(W^{s,p}\) norm. Apply this to the compactly supported \(\chi_R f\). Its convolution is compact smooth, with support in \(\operatorname{supp}\chi_R+\varepsilon\operatorname{supp}r\). First let its smoothing error tend to zero for fixed \(R\), then the cutoff error tend to zero as \(R\) grows. This proves density of \(C_c^\infty\) in global \(W^{s,p}(\mathbb R^n)\) for every finite \(p\).
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}870-\allowbreak{}870}
+\unituses{\ref{ma:scaled-cutoffs-approximate-the-full-global-sobolev-array-for-finite-p}, \ref{ma:mollification-commutes-with-every-original-weak-derivative-and-approximates-its-array}}\end{unitnotes}
+\begin{standing}Completed Euclidean Lebesgue measure; distribution pairings are complex bilinear and D=-i partial. Sobolev order s is a nonnegative integer;1<=p<=infinity for closed derivative limits and completeness,1<=p<infinity for the stated norm approximation. All original derivative components and component-count factors are retained. Schwartz topology uses p\_\allowbreak{}(alpha,beta)=sup|x\textasciicircum{}alpha partial\textasciicircum{}beta u|. The lattice sum is over the actual integer lattice with the exact displayed cutoff radii; R0 has one point of mass one.\end{standing}
+\begin{lemma}[A single sequence of globally smooth functions approximates locally Sobolev data on every compact subset of the original open set for finite p]\label{ma:one-global-smooth-sequence-approximates-local-sobolev-data-on-every-compact}
+Local approximation retains the actual open domain and the restriction \(1\leq p<\infty\). For a compact \(K\subset\Omega\), choose \(\chi\in C_c^\infty(\Omega)\) equal to one near \(K\). If \(f\in W^{s,p}_{\rm loc}(\Omega)\), formula (LP18), with the fixed cutoff and no scale factors, proves that its cutoff product, extended by zero, belongs to global \(W^{s,p}\). To check every boundary contribution, choose \(\zeta\in C_c^\infty(\Omega)\) equal to one near \(\operatorname{supp}\chi\). In the global derivative pairing for a test \(\phi\), replace \(\phi\) by \(\zeta\phi\); all terms containing derivatives of \(\zeta\) vanish on the support of the original cutoff product and of every term in its product-rule derivative. The pairing is therefore exactly the interior derivative pairing, with the finite sum from (LP18) extended by zero and no boundary term. Smoothing that extension then approximates \(f\) and all its original derivatives on \(K\). To obtain one sequence for the whole open set, exhaust \(\Omega\) by increasing compact \(K_j\)'s with interiors covering it, choose such \(\chi_j\), and choose \(\varepsilon_j\) so the smoothing error on \(K_j\), for the entire finite derivative array, is at most \(2^{-j}\). The limits just proved supply each such positive choice. The resulting globally smooth functions converge in \(W^{s,p}\) on every fixed compact subset of \(\Omega\). This is local smooth approximation, without an unproved global boundary-extension assertion.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}872-\allowbreak{}872}
+\unituses{\ref{ma:compact-sobolev-cutoffs-extend-by-zero-with-no-boundary-derivative}, \ref{ma:mollification-commutes-with-every-original-weak-derivative-and-approximates-its-array}, \ref{ma:smooth-test-space-completeness}}\end{unitnotes}
+\begin{standing}Completed Euclidean Lebesgue measure; distribution pairings are complex bilinear and D=-i partial. Sobolev order s is a nonnegative integer;1<=p<=infinity for closed derivative limits and completeness,1<=p<infinity for the stated norm approximation. All original derivative components and component-count factors are retained. Schwartz topology uses p\_\allowbreak{}(alpha,beta)=sup|x\textasciicircum{}alpha partial\textasciicircum{}beta u|. The lattice sum is over the actual integer lattice with the exact displayed cutoff radii; R0 has one point of mass one.\end{standing}
+\begin{theorem}[Weak-derivative limits, the complete Sobolev array norm and the full global and local finite-p approximation statements hold on their original domains]\label{ma:full-weak-derivative-limits-sobolev-completeness-and-finite-p-approximation}
+An \(L^p_{\rm loc}(\Omega)\) function defines a distribution through the original integral against compact smooth tests. For \(1\leq p\leq\infty\), Hölder on a compact test support proves continuity and gives the exact passage to limits. If \(f_j\to f\) and \(g_j\to g\) in local \(L^p\), and \(D^\alpha f_j=g_j\) distributionally, then for every compact test \(\phi\),
+\begin{equation*}
+\int g\phi
+ =\lim_j\int g_j\phi
+ =(-1)^{|\alpha|}\lim_j\int f_jD^\alpha\phi
+ =(-1)^{|\alpha|}\int fD^\alpha\phi.
+\tag{LP16}
+\end{equation*}
+Here \(D=-i\partial\) and every factor \((-i)^{|\alpha|}\) is retained inside \(D^\alpha\phi\); the resulting pairing coefficient is \(i^{|\alpha|}\). The test belongs to the conjugate Lebesgue space, including the \(L^\infty\) test bound when \(p=1\) and the \(L^1\) test bound when \(p=\infty\). Thus the integrals converge and (LP16) proves \(D^\alpha f=g\), not merely a prospective derivative identity.
+
+For an integer \(s\geq0\), use the original derivative array \((D^\alpha f)_{|\alpha|\leq s}\). For finite \(p\), its norm is \(N_{s,p}(f)=(\sum_{|\alpha|\leq s}\|D^\alpha f\|_p^p)^{1/p}\); for \(p=\infty\), use the maximum of the component essential bounds. These are precisely the component \(L^p\) norms of the pointwise \(\ell^p\) array, by Tonelli. If one uses the sum of component norms as well, its comparison retains the entire component count \(M_s=\binom{n+s}{s}\):
+\begin{equation*}
+N_{s,p}(f)\leq\sum_{|\alpha|\leq s}\|D^\alpha f\|_p
+       \leq M_s^{1-1/p}N_{s,p}(f),
+             \qquad 1\leq p\leq\infty.
+\tag{LP17}
+\end{equation*}
+At infinity the exponent is one. The finite count follows by introducing a slack coordinate to turn \(|\alpha|\leq s\) into an \((n+1)\)-coordinate nonnegative tuple of sum \(s\); placing its separators gives the displayed binomial count. For the homogeneous array \(|\alpha|=j\), the same separator count without the slack coordinate gives \(\binom{n+j-1}{j}\), so its two norm comparisons have exactly this component count in place of \(M_s\). The first comparison follows from the finite-sum triangle inequality and the second from (LP6) on that finite counting measure. A Cauchy Sobolev sequence has an \(L^p\) limit in every component by Section 15.3. Equation (LP16) identifies every component with the corresponding derivative of the zeroth component. The finite array converges in its original norm. This proves completeness of \(W^{s,p}(\Omega)\) for every open \(\Omega\), including disconnected and empty sets, at every displayed \(p\).
+
+For global \(f\in W^{s,p}(\mathbb R^n)\), \(1\leq p<\infty\), choose a fixed compact smooth \(\chi\), equal to one on \(B_1\), and set \(\chi_R(x)=\chi(x/R)\), \(R\geq1\). The distributional product rule has its full test proof as follows. For any smooth \(a\), distribution \(f\) and compact test \(\phi\), \(\langle D_i(af),\phi\rangle=-\langle f,aD_i\phi\rangle=-\langle f,D_i(a\phi)-(D_i a)\phi\rangle=\langle aD_i f+(D_i a)f,\phi\rangle\). Thus every \(-i\) factor agrees with the original derivative convention. Suppose the multi-index rule holds at \(\alpha\), and apply this first-derivative rule in coordinate \(i\) to every term. The coefficients for a fixed \(\beta\) add as \(\binom{\alpha}{\beta}+\binom{\alpha}{\beta-e_i}=\binom{\alpha+e_i}{\beta}\), with an out-of-range term zero; coefficients in the other coordinates remain unchanged. Induction from \(\alpha=0\), and the exact chain-rule factor \(D^\beta\chi_R=R^{-|\beta|}(D^\beta\chi)(x/R)\), give the entire expression
+\begin{equation*}
+D^\alpha(\chi_R f)
+ =\sum_{\beta\leq\alpha}\binom{\alpha}{\beta}
+         R^{-|\beta|}(D^\beta\chi)(x/R)D^{\alpha-\beta}f.
+\tag{LP18}
+\end{equation*}
+The \(\beta=0\) difference from \(D^\alpha f\) tends to zero in \(L^p\) by dominated convergence, because \(\chi(x/R)\to1\). Every remaining term is bounded by \(\binom{\alpha}{\beta}R^{-|\beta|}\|D^\beta\chi\|_\infty\|D^{\alpha-\beta}f\|_p\), which tends to zero. These finitely many original terms prove \(\chi_R f\to f\) in the entire Sobolev norm.
+
+If \(D^\alpha f=g\in L^p\), testing its derivative identity against the compact kernel \(y\mapsto r_\varepsilon(x-y)\) gives
+\begin{equation*}
+D^\alpha(r_\varepsilon*f)=r_\varepsilon*(D^\alpha f).
+\tag{LP19}
+\end{equation*}
+The derivative in the input kernel contributes \((-1)^{|\alpha|}\), which cancels the sign from the distributional test derivative; the \((-i)^{|\alpha|}\) factors are unchanged. Formula (LP15) identifies the result with the classical smooth output derivative. Equation (LP14) applies separately to every original derivative component, so smoothing converges in the entire \(W^{s,p}\) norm. Apply this to the compactly supported \(\chi_R f\). Its convolution is compact smooth, with support in \(\operatorname{supp}\chi_R+\varepsilon\operatorname{supp}r\). First let its smoothing error tend to zero for fixed \(R\), then the cutoff error tend to zero as \(R\) grows. This proves density of \(C_c^\infty\) in global \(W^{s,p}(\mathbb R^n)\) for every finite \(p\).
+
+Local approximation retains the actual open domain and the restriction \(1\leq p<\infty\). For a compact \(K\subset\Omega\), choose \(\chi\in C_c^\infty(\Omega)\) equal to one near \(K\). If \(f\in W^{s,p}_{\rm loc}(\Omega)\), formula (LP18), with the fixed cutoff and no scale factors, proves that its cutoff product, extended by zero, belongs to global \(W^{s,p}\). To check every boundary contribution, choose \(\zeta\in C_c^\infty(\Omega)\) equal to one near \(\operatorname{supp}\chi\). In the global derivative pairing for a test \(\phi\), replace \(\phi\) by \(\zeta\phi\); all terms containing derivatives of \(\zeta\) vanish on the support of the original cutoff product and of every term in its product-rule derivative. The pairing is therefore exactly the interior derivative pairing, with the finite sum from (LP18) extended by zero and no boundary term. Smoothing that extension then approximates \(f\) and all its original derivatives on \(K\). To obtain one sequence for the whole open set, exhaust \(\Omega\) by increasing compact \(K_j\)'s with interiors covering it, choose such \(\chi_j\), and choose \(\varepsilon_j\) so the smoothing error on \(K_j\), for the entire finite derivative array, is at most \(2^{-j}\). The limits just proved supply each such positive choice. The resulting globally smooth functions converge in \(W^{s,p}\) on every fixed compact subset of \(\Omega\). This is local smooth approximation, without an unproved global boundary-extension assertion.
+\end{theorem}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}837-\allowbreak{}872}
+\unituses{\ref{ma:local-lp-weak-derivative-identities-are-closed-at-both-endpoints}, \ref{ma:complete-sobolev-array-norms-retain-the-exact-binomial-component-count}, \ref{ma:sobolev-spaces-on-arbitrary-open-sets-are-complete-in-the-original-array-norm}, \ref{ma:scaled-sobolev-cutoff-products-have-the-full-original-leibniz-array}, \ref{ma:scaled-cutoffs-approximate-the-full-global-sobolev-array-for-finite-p}, \ref{ma:mollification-commutes-with-every-original-weak-derivative-and-approximates-its-array}, \ref{ma:compact-smooth-functions-are-dense-in-global-finite-p-sobolev-space}, \ref{ma:compact-sobolev-cutoffs-extend-by-zero-with-no-boundary-derivative}, \ref{ma:one-global-smooth-sequence-approximates-local-sobolev-data-on-every-compact}, \ref{ma:lp-completeness-density-translations}}\end{unitnotes}
 
 \section{Weak gradient representatives}
 \begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. X is any open set; all coordinate weak derivatives have one common exponent 1<=p<=infinity. No prior assumption that u is a function is made.\end{standing}

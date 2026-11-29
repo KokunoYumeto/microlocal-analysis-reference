@@ -41,6 +41,33 @@ Its \(s\)-column in the state block is \((-q,-r)\); that column need not vanish.
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}oriented-\allowbreak{}coordinate-\allowbreak{}normal-\allowbreak{}form.\allowbreak{}md:\allowbreak{}116-\allowbreak{}121}
 \unituses{\ref{ma:the-augmented-division-field-has-one-common-smooth-local-flow-for-nearby-initial-states-and-parameters-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
 
+\section{Changevars03}
+\begin{standing}Fixed finite-dimensional real Euclidean spaces, with n>=1 unless the zero-dimensional clause is invoked. Integrals here are compact Riemann/Jordan integrals and their absolutely convergent improper limits from P17-P18; general Lebesgue convergence theorems are not presumed. \end{standing}
+\begin{lemma}[Actual row elimination writes every invertible matrix as a finite product of swaps, nonzero scalings and shears]\label{ma:an-04-change-of-variables-prerequisite-completions-46-actual-row-elimination-writes-every-invertible-matrix-as-a-finite-product-of-swaps-nonzero-scalings-and-shears}
+Every invertible matrix is a product of these elementary matrices.
+\end{lemma}
+\begin{proof}
+For completeness, eliminate its first column by selecting a nonzero
+entry, interchanging it into the first position, scaling the pivot to 1
+and subtracting multiples of its row from the other rows. A nonzero
+entry exists because an invertible matrix has no zero column.
+The resulting matrix has block form
+\(\begin{pmatrix}1&v\\0&B\end{pmatrix}\), with \(B\) invertible:
+if \(Bw=0\), then \((-vw,w)\) lies in the kernel of the whole matrix,
+so \(w=0\); finite-dimensional injectivity implies invertibility by
+Proposition 8.1.18, with its linear-algebra omissions completed in
+P9.1. Induction reduces \(B\) to the identity, and subtraction of the
+remaining first-row entries reduces the whole matrix to the identity.
+The inverses of the row operations are operations of the same three
+types. Apply them to \(R\) in the resulting order. Every intermediate
+set remains compact, convex and Jordan measurable, so the preceding
+section calculation applies at every stage. Determinant multiplication
+from Proposition 8.2.9, with permutation parity supplied by P7, then
+proves (P21.1).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261004-\allowbreak{}free-\allowbreak{}stationary-\allowbreak{}phase/\allowbreak{}change-\allowbreak{}of-\allowbreak{}variables-\allowbreak{}prerequisite-\allowbreak{}completions.\allowbreak{}md:\allowbreak{}402-\allowbreak{}419}
+\unituses{\ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-rank-nullity-and-quotients}, \ref{ma:finite-determinant-and-elimination}, \ref{ma:an-04-differential-prerequisite-completions-6-injectivity-bounds-finite-dimension-and-bijections-preserve-it}}\end{unitnotes}
+
 \section{Clean lagrangian pairs}
 \begin{standing}Real smooth finite-dimensional symplectic geometry with omega=sum(dp wedge dq), i\_Hf omega=-df and \{f,g\}=H\_f g. Nonlinear conclusions are local equalities of germs. \end{standing}
 \begin{lemma}[The alternating form pairs the two Lagrangian quotients perfectly]\label{ma:an-04-clean-lagrangian-pairs-and-common-transversals-32-the-alternating-form-pairs-the-two-lagrangian-quotients-perfectly}
@@ -1157,6 +1184,243 @@ Choose an orthonormal tangent basis by the finite Gram procedure. The resulting 
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}two-\allowbreak{}boundary-\allowbreak{}points-\allowbreak{}and-\allowbreak{}lattice-\allowbreak{}counts.\allowbreak{}md:\allowbreak{}62-\allowbreak{}62}
 \unituses{\texttt{OA:\allowbreak{}NCG-\allowbreak{}FOLIATIONS/\allowbreak{}characteristic-\allowbreak{}classes-\allowbreak{}and-\allowbreak{}the-\allowbreak{}weil-\allowbreak{}homomorphism\#\allowbreak{}7}, \ref{ma:finite-rank-nullity-and-quotients}, \ref{ma:finite-gram-residuals-and-projection}}\end{unitnotes}
 
+\section{Differential03}
+\begin{standing}Ordered complete real-field axioms, natural-number induction, real vector spaces and the stated definitions of norms, limits and derivatives. Empty sums are0, empty products1, the zero space has its empty basis and its unique linear map has operator norm0. \end{standing}
+\begin{lemma}[Injectivity bounds finite dimension and bijections preserve it]\label{ma:an-04-differential-prerequisite-completions-6-injectivity-bounds-finite-dimension-and-bijections-preserve-it}
+If a linear map \(A:V\to W\) is injective, the images of any independent
+list in \(V\) are independent: a relation among the images gives a vector
+in \(\ker A\), which is zero, and independence then sets each coefficient
+to zero. Proposition 8.1.14 now gives \(\dim V\leq\dim W\) for
+finite-dimensional spaces. Consequently, when \(\dim V>\dim W\),
+the kernel is nonzero. A bijection preserves dimension by applying this
+inequality to it and its inverse. These facts justify both the projection
+kernel and preservation-of-dimension steps in P5. \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261004-\allowbreak{}free-\allowbreak{}stationary-\allowbreak{}phase/\allowbreak{}differential-\allowbreak{}prerequisite-\allowbreak{}completions.\allowbreak{}md:\allowbreak{}180-\allowbreak{}187}
+\unituses{\ref{ma:complex-field-and-finite-bases}}\end{unitnotes}
+\begin{standing}Ordered complete real-field axioms, natural-number induction, real vector spaces and the stated definitions of norms, limits and derivatives. Empty sums are0, empty products1, the zero space has its empty basis and its unique linear map has operator norm0. \end{standing}
+\begin{lemma}[A nonempty addition-and-scalar-closed subset is a subspace; kernels and images meet that criterion]\label{ma:an-04-differential-prerequisite-completions-14-a-nonempty-addition-and-scalar-closed-subset-is-a-subspace-kernels-and-images-meet-that-criterion}
+A nonempty subset closed under addition and scalar multiplication inherits
+all vector-space identities from the ambient space. It contains zero because
+\((0+0)x=0x+0x\) implies \(0x=0\) by cancellation, and it contains
+\(-x=(-1)x\) because \((-1)x+x=(-1+1)x=0\).
+This proves the subspace criterion used for spans, kernels and images.
+The kernel of a linear map is closed under these operations because
+\(A(ax+by)=aAx+bAy\); its image is closed because
+\(aAx+bAy=A(ax+by)\).
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261004-\allowbreak{}free-\allowbreak{}stationary-\allowbreak{}phase/\allowbreak{}differential-\allowbreak{}prerequisite-\allowbreak{}completions.\allowbreak{}md:\allowbreak{}28-\allowbreak{}35}\end{unitnotes}
+\begin{standing}Ordered complete real-field axioms, natural-number induction, real vector spaces and the stated definitions of norms, limits and derivatives. Empty sums are0, empty products1, the zero space has its empty basis and its unique linear map has operator norm0. \end{standing}
+\begin{lemma}[The zero value, sums, scalar multiples, compositions and inverse of linear maps are linear as appropriate]\label{ma:an-04-differential-prerequisite-completions-15-the-zero-value-sums-scalar-multiples-compositions-and-inverse-of-linear-maps-are-linear-as-appropriate}
+For a linear map, \(A0=A(0+0)=A0+A0\), so cancellation gives
+\(A0=0\). For scalars \(a,b,c\),
+\[
+ (A+B)(ax+by)=a(A+B)x+b(A+B)y,
+ \qquad
+ (cA)(ax+by)=a(cA)x+b(cA)y.
+\]
+Also \((BA)(ax+by)=B(aAx+bAy)=aBAx+bBAy\).
+These identities fill the first four parts left as exercises in Proposition
+8.1.16. The source already proves linearity of the inverse of a bijective
+linear map.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261004-\allowbreak{}free-\allowbreak{}stationary-\allowbreak{}phase/\allowbreak{}differential-\allowbreak{}prerequisite-\allowbreak{}completions.\allowbreak{}md:\allowbreak{}37-\allowbreak{}47}
+\unituses{\texttt{ext:\allowbreak{}Lebl-\allowbreak{}Basic-\allowbreak{}Analysis-\allowbreak{}II-\allowbreak{}v6.\allowbreak{}3-\allowbreak{}2026-\allowbreak{}Prop8.\allowbreak{}1.\allowbreak{}16}}\end{unitnotes}
+\begin{standing}Ordered complete real-field axioms, natural-number induction, real vector spaces and the stated definitions of norms, limits and derivatives. Empty sums are0, empty products1, the zero space has its empty basis and its unique linear map has operator norm0. The target is an arbitrary real vector space; the empty basis gives the unique zero-domain map.\end{standing}
+\begin{lemma}[Arbitrary prescribed values on a finite basis define a unique linear extension]\label{ma:an-04-differential-prerequisite-completions-16-arbitrary-prescribed-values-on-a-finite-basis-define-a-unique-linear-extension}
+For the extension in Proposition 8.1.17, let \(b_1,\ldots,b_n\) be a
+basis and prescribe vectors \(v_1,\ldots,v_n\). Unique coordinates,
+proved in Proposition 8.1.13, make
+\(A(\sum_j x_jb_j)=\sum_j x_jv_j\) well defined. The coordinates
+of \(ax+by\) are \(ax_j+by_j\); distributing the finite sum proves
+\(A(ax+by)=aAx+bAy\). Thus the extension is linear, the check omitted
+in the source proof.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261004-\allowbreak{}free-\allowbreak{}stationary-\allowbreak{}phase/\allowbreak{}differential-\allowbreak{}prerequisite-\allowbreak{}completions.\allowbreak{}md:\allowbreak{}49-\allowbreak{}55}
+\unituses{\ref{ma:finite-coordinate-matrix-comparison}}\end{unitnotes}
+\begin{standing}Ordered complete real-field axioms, natural-number induction, real vector spaces and the stated definitions of norms, limits and derivatives. Empty sums are0, empty products1, the zero space has its empty basis and its unique linear map has operator norm0. \end{standing}
+\begin{lemma}[Isolating a vector in a nontrivial linear dependence uses the same chosen nonzero denominator in every term]\label{ma:an-04-differential-prerequisite-completions-18-isolating-a-vector-in-a-nontrivial-linear-dependence-uses-the-same-chosen-nonzero-denominator-in-every-term}
+The dependency-solving line before Proposition 8.1.13 contains a denominator
+typo. If \(\sum_{j=1}^m a_jx_j=0\) and \(a_k\ne0\), the correct
+identity is
+\begin{equation*}
+x_k=-\sum_{j\ne k}\frac{a_j}{a_k}x_j.
+\tag{P9.1}
+\end{equation*}
+In particular the denominator of its last term is \(a_k\). Subtracting
+the other terms and dividing by \(a_k\) proves the displayed identity.
+The complete exchange and basis-extension proofs of Proposition 8.1.14
+are retained. If an independent list is empty, its size is 0 and the
+dimension inequality is immediate; the exchange argument applies to
+nonempty lists. \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261004-\allowbreak{}free-\allowbreak{}stationary-\allowbreak{}phase/\allowbreak{}differential-\allowbreak{}prerequisite-\allowbreak{}completions.\allowbreak{}md:\allowbreak{}65-\allowbreak{}76}\end{unitnotes}
+\begin{standing}Ordered complete real-field axioms, natural-number induction, real vector spaces and the stated definitions of norms, limits and derivatives. Empty sums are0, empty products1, the zero space has its empty basis and its unique linear map has operator norm0. \end{standing}
+\begin{lemma}[Starting with a chosen unit vector, Gram residuals give an orthonormal basis with unchanged initial spans]\label{ma:an-04-differential-prerequisite-completions-26-starting-with-a-chosen-unit-vector-gram-residuals-give-an-orthonormal-basis-with-unchanged-initial-spans}
+This completes the induction step in Q5 using the source's basis-extension
+theorem and Euclidean inner product. Given a unit vector \(e_1=v\),
+extend it to a basis \(b_1=v,b_2,\ldots,b_n\) by Proposition 8.1.14.
+\end{lemma}
+\begin{proof}
+Recursively set
+\begin{equation*}
+u_j=b_j-\sum_{i<j}(b_j\mathbin{\cdot}e_i)e_i,
+ \qquad e_j=u_j/|u_j|.
+\tag{P9.5}
+\end{equation*}
+Suppose the preceding \(e_i\)'s are orthonormal and span
+\(b_1,\ldots,b_{j-1}\). Taking the inner product of \(u_j\) with
+\(e_k\), \(k<j\), gives
+\(b_j\cdot e_k-b_j\cdot e_k=0\). Also \(u_j\ne0\), since otherwise
+\(b_j\) would belong to the span of the preceding basis vectors. Its norm
+is positive by the Euclidean norm properties and the positive-root proof P8.
+Thus \(e_j\) is a unit vector perpendicular to its predecessors.
+The formula for \(u_j\) proves that the first \(j\) new vectors and the
+first \(j\) old vectors have the same span. This proves every induction
+assertion. The resulting list is an orthonormal basis.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261004-\allowbreak{}free-\allowbreak{}stationary-\allowbreak{}phase/\allowbreak{}differential-\allowbreak{}prerequisite-\allowbreak{}completions.\allowbreak{}md:\allowbreak{}147-\allowbreak{}164}
+\unituses{\ref{ma:complex-field-and-finite-bases}, \ref{ma:euclidean-norm-and-completeness}}\end{unitnotes}
+\begin{standing}Ordered complete real-field axioms, natural-number induction, real vector spaces and the stated definitions of norms, limits and derivatives. Empty sums are0, empty products1, the zero space has its empty basis and its unique linear map has operator norm0. \end{standing}
+\begin{lemma}[The adjugate quotient proves smooth finite matrix inversion without an inverse-function theorem]\label{ma:an-04-differential-prerequisite-completions-47-the-adjugate-quotient-proves-smooth-finite-matrix-inversion-without-an-inverse-function-theorem}
+polynomial is smooth. The adjugate formula in P2 consequently proves smooth
+matrix inversion on \(\det A\ne0\), with no appeal to the inverse
+function theorem. P8's derivative \(1/(2\sqrt u)\), together with the
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261004-\allowbreak{}free-\allowbreak{}stationary-\allowbreak{}phase/\allowbreak{}differential-\allowbreak{}prerequisite-\allowbreak{}completions.\allowbreak{}md:\allowbreak{}349-\allowbreak{}351}
+\unituses{\ref{ma:finite-determinant-and-elimination}, \ref{ma:an-04-differential-prerequisite-completions-45-the-scalar-reciprocal-is-smooth-on-its-exact-nonzero-domain-by-recursive-product-induction}, \ref{ma:an-04-differential-prerequisite-completions-46-constants-coordinates-and-every-finite-polynomial-are-smooth-under-the-recursive-definition}, \ref{ma:an-04-differential-prerequisite-completions-44-finite-sums-products-and-compositions-preserve-every-recursive-ck-class-by-simultaneous-induction}}\end{unitnotes}
+\begin{standing}Ordered complete real-field axioms, natural-number induction, real vector spaces and the stated definitions of norms, limits and derivatives. Empty sums are0, empty products1, the zero space has its empty basis and its unique linear map has operator norm0. \end{standing}
+\begin{lemma}[The elementary maps Eij form a basis of Hom(X,Y), of dimension dimX times dimY]\label{ma:an-04-differential-prerequisite-completions-17-the-elementary-maps-eij-form-a-basis-of-hom-x-y-of-dimension-dimx-times-dimy}
+If the target has a basis \(c_1,\ldots,c_m\), define \(E_{ij}\) by
+\(E_{ij}b_k=0\) for \(k\ne j\) and \(E_{ij}b_j=c_i\).
+Write \(Ab_j=\sum_i a_{ij}c_i\). The preceding uniqueness gives
+\(A=\sum_{i,j}a_{ij}E_{ij}\). If that sum is zero, apply it to each
+\(b_j\); independence of the \(c_i\)'s forces every \(a_{ij}=0\).
+Hence the \(E_{ij}\)'s form a basis and \(\dim L(X,Y)=mn\), including
+the empty-basis cases. This proves the exercise in Proposition 8.1.19.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261004-\allowbreak{}free-\allowbreak{}stationary-\allowbreak{}phase/\allowbreak{}differential-\allowbreak{}prerequisite-\allowbreak{}completions.\allowbreak{}md:\allowbreak{}57-\allowbreak{}63}
+\unituses{\ref{ma:an-04-differential-prerequisite-completions-16-arbitrary-prescribed-values-on-a-finite-basis-define-a-unique-linear-extension}, \ref{ma:finite-coordinate-matrix-comparison}}\end{unitnotes}
+\begin{standing}Ordered complete real-field axioms, natural-number induction, real vector spaces and the stated definitions of norms, limits and derivatives. Empty sums are0, empty products1, the zero space has its empty basis and its unique linear map has operator norm0. \end{standing}
+\begin{lemma}[The remaining orthonormal vectors coordinatize a unit-vector complement and preserve symmetry of an invariant restriction]\label{ma:an-04-differential-prerequisite-completions-27-the-remaining-orthonormal-vectors-coordinatize-a-unit-vector-complement-and-preserve-symmetry-of-an-invariant-restriction}
+Taking the inner product with each \(e_j\) identifies the coordinates in
+this basis as \(x\cdot e_j\). Consequently \(v^\perp\) has the basis
+\(e_2,\ldots,e_n\): a vector
+\(x=\sum_j(x\cdot e_j)e_j\) is perpendicular to \(v=e_1\) precisely
+when its first coefficient vanishes. If a symmetric matrix \(H\) leaves
+\(v^\perp\) invariant, its matrix there has entries
+\(e_i\cdot He_j=e_j\cdot He_i\). It is therefore a real symmetric
+\((n-1)\)-by-\((n-1)\) matrix, to which Q5's induction hypothesis
+applies. The base cases are the empty basis for \(n=0\) and a single unit
+vector for \(n=1\). This supplies the previously implicit choice of
+coordinates on the complement. \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261004-\allowbreak{}free-\allowbreak{}stationary-\allowbreak{}phase/\allowbreak{}differential-\allowbreak{}prerequisite-\allowbreak{}completions.\allowbreak{}md:\allowbreak{}166-\allowbreak{}176}
+\unituses{\ref{ma:an-04-differential-prerequisite-completions-26-starting-with-a-chosen-unit-vector-gram-residuals-give-an-orthonormal-basis-with-unchanged-initial-spans}}\end{unitnotes}
+\begin{standing}Ordered complete real-field axioms, natural-number induction, real vector spaces and the stated definitions of norms, limits and derivatives. Empty sums are0, empty products1, the zero space has its empty basis and its unique linear map has operator norm0. \end{standing}
+\begin{lemma}[A finite dimension excess forces a nonzero kernel, and a linear bijection preserves dimension]\label{ma:an-04-differential-prerequisite-completions-28-a-finite-dimension-excess-forces-a-nonzero-kernel-and-a-linear-bijection-preserves-dimension}
+to zero. Proposition 8.1.14 now gives \(\dim V\leq\dim W\) for
+finite-dimensional spaces. Consequently, when \(\dim V>\dim W\),
+the kernel is nonzero. A bijection preserves dimension by applying this
+inequality to it and its inverse. These facts justify both the projection
+kernel and preservation-of-dimension steps in P5. \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261004-\allowbreak{}free-\allowbreak{}stationary-\allowbreak{}phase/\allowbreak{}differential-\allowbreak{}prerequisite-\allowbreak{}completions.\allowbreak{}md:\allowbreak{}183-\allowbreak{}187}
+\unituses{\ref{ma:an-04-differential-prerequisite-completions-6-injectivity-bounds-finite-dimension-and-bijections-preserve-it}}\end{unitnotes}
+\begin{standing}Ordered complete real-field axioms, natural-number induction, real vector spaces and the stated definitions of norms, limits and derivatives. Empty sums are0, empty products1, the zero space has its empty basis and its unique linear map has operator norm0. \end{standing}
+\begin{lemma}[Elementary linear-map checks, basis prescription, matrix units and correction of a dependency identity]\label{ma:an-04-differential-prerequisite-completions-2-elementary-linear-map-checks-basis-prescription-matrix-units-and-correction-of-a-dependency-identity}
+A nonempty subset closed under addition and scalar multiplication inherits
+all vector-space identities from the ambient space. It contains zero because
+\((0+0)x=0x+0x\) implies \(0x=0\) by cancellation, and it contains
+\(-x=(-1)x\) because \((-1)x+x=(-1+1)x=0\).
+This proves the subspace criterion used for spans, kernels and images.
+The kernel of a linear map is closed under these operations because
+\(A(ax+by)=aAx+bAy\); its image is closed because
+\(aAx+bAy=A(ax+by)\).
+
+For a linear map, \(A0=A(0+0)=A0+A0\), so cancellation gives
+\(A0=0\). For scalars \(a,b,c\),
+\[
+ (A+B)(ax+by)=a(A+B)x+b(A+B)y,
+ \qquad
+ (cA)(ax+by)=a(cA)x+b(cA)y.
+\]
+Also \((BA)(ax+by)=B(aAx+bAy)=aBAx+bBAy\).
+These identities fill the first four parts left as exercises in Proposition
+8.1.16. The source already proves linearity of the inverse of a bijective
+linear map.
+
+For the extension in Proposition 8.1.17, let \(b_1,\ldots,b_n\) be a
+basis and prescribe vectors \(v_1,\ldots,v_n\). Unique coordinates,
+proved in Proposition 8.1.13, make
+\(A(\sum_j x_jb_j)=\sum_j x_jv_j\) well defined. The coordinates
+of \(ax+by\) are \(ax_j+by_j\); distributing the finite sum proves
+\(A(ax+by)=aAx+bAy\). Thus the extension is linear, the check omitted
+in the source proof.
+
+If the target has a basis \(c_1,\ldots,c_m\), define \(E_{ij}\) by
+\(E_{ij}b_k=0\) for \(k\ne j\) and \(E_{ij}b_j=c_i\).
+Write \(Ab_j=\sum_i a_{ij}c_i\). The preceding uniqueness gives
+\(A=\sum_{i,j}a_{ij}E_{ij}\). If that sum is zero, apply it to each
+\(b_j\); independence of the \(c_i\)'s forces every \(a_{ij}=0\).
+Hence the \(E_{ij}\)'s form a basis and \(\dim L(X,Y)=mn\), including
+the empty-basis cases. This proves the exercise in Proposition 8.1.19.
+
+The dependency-solving line before Proposition 8.1.13 contains a denominator
+typo. If \(\sum_{j=1}^m a_jx_j=0\) and \(a_k\ne0\), the correct
+identity is
+\begin{equation*}
+x_k=-\sum_{j\ne k}\frac{a_j}{a_k}x_j.
+\tag{P9.1}
+\end{equation*}
+In particular the denominator of its last term is \(a_k\). Subtracting
+the other terms and dividing by \(a_k\) proves the displayed identity.
+The complete exchange and basis-extension proofs of Proposition 8.1.14
+are retained. If an independent list is empty, its size is 0 and the
+dimension inequality is immediate; the exchange argument applies to
+nonempty lists. \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261004-\allowbreak{}free-\allowbreak{}stationary-\allowbreak{}phase/\allowbreak{}differential-\allowbreak{}prerequisite-\allowbreak{}completions.\allowbreak{}md:\allowbreak{}28-\allowbreak{}76}
+\unituses{\ref{ma:an-04-differential-prerequisite-completions-14-a-nonempty-addition-and-scalar-closed-subset-is-a-subspace-kernels-and-images-meet-that-criterion}, \ref{ma:an-04-differential-prerequisite-completions-15-the-zero-value-sums-scalar-multiples-compositions-and-inverse-of-linear-maps-are-linear-as-appropriate}, \ref{ma:an-04-differential-prerequisite-completions-16-arbitrary-prescribed-values-on-a-finite-basis-define-a-unique-linear-extension}, \ref{ma:an-04-differential-prerequisite-completions-17-the-elementary-maps-eij-form-a-basis-of-hom-x-y-of-dimension-dimx-times-dimy}, \ref{ma:an-04-differential-prerequisite-completions-18-isolating-a-vector-in-a-nontrivial-linear-dependence-uses-the-same-chosen-nonzero-denominator-in-every-term}}\end{unitnotes}
+\begin{standing}Ordered complete real-field axioms, natural-number induction, real vector spaces and the stated definitions of norms, limits and derivatives. Empty sums are0, empty products1, the zero space has its empty basis and its unique linear map has operator norm0. \end{standing}
+\begin{lemma}[Gram construction supplies orthonormal coordinates on a unit vector complement and a symmetric restricted matrix]\label{ma:an-04-differential-prerequisite-completions-5-gram-construction-supplies-orthonormal-coordinates-on-a-unit-vector-complement-and-a-symmetric-restricted-matrix}
+This completes the induction step in Q5 using the source's basis-extension
+theorem and Euclidean inner product. Given a unit vector \(e_1=v\),
+extend it to a basis \(b_1=v,b_2,\ldots,b_n\) by Proposition 8.1.14.
+\end{lemma}
+\begin{proof}
+Recursively set
+\begin{equation*}
+u_j=b_j-\sum_{i<j}(b_j\mathbin{\cdot}e_i)e_i,
+ \qquad e_j=u_j/|u_j|.
+\tag{P9.5}
+\end{equation*}
+Suppose the preceding \(e_i\)'s are orthonormal and span
+\(b_1,\ldots,b_{j-1}\). Taking the inner product of \(u_j\) with
+\(e_k\), \(k<j\), gives
+\(b_j\cdot e_k-b_j\cdot e_k=0\). Also \(u_j\ne0\), since otherwise
+\(b_j\) would belong to the span of the preceding basis vectors. Its norm
+is positive by the Euclidean norm properties and the positive-root proof P8.
+Thus \(e_j\) is a unit vector perpendicular to its predecessors.
+The formula for \(u_j\) proves that the first \(j\) new vectors and the
+first \(j\) old vectors have the same span. This proves every induction
+assertion. The resulting list is an orthonormal basis.
+
+Taking the inner product with each \(e_j\) identifies the coordinates in
+this basis as \(x\cdot e_j\). Consequently \(v^\perp\) has the basis
+\(e_2,\ldots,e_n\): a vector
+\(x=\sum_j(x\cdot e_j)e_j\) is perpendicular to \(v=e_1\) precisely
+when its first coefficient vanishes. If a symmetric matrix \(H\) leaves
+\(v^\perp\) invariant, its matrix there has entries
+\(e_i\cdot He_j=e_j\cdot He_i\). It is therefore a real symmetric
+\((n-1)\)-by-\((n-1)\) matrix, to which Q5's induction hypothesis
+applies. The base cases are the empty basis for \(n=0\) and a single unit
+vector for \(n=1\). This supplies the previously implicit choice of
+coordinates on the complement.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261004-\allowbreak{}free-\allowbreak{}stationary-\allowbreak{}phase/\allowbreak{}differential-\allowbreak{}prerequisite-\allowbreak{}completions.\allowbreak{}md:\allowbreak{}147-\allowbreak{}149}
+\unituses{\ref{ma:an-04-differential-prerequisite-completions-26-starting-with-a-chosen-unit-vector-gram-residuals-give-an-orthonormal-basis-with-unchanged-initial-spans}, \ref{ma:an-04-differential-prerequisite-completions-27-the-remaining-orthonormal-vectors-coordinatize-a-unit-vector-complement-and-preserve-symmetry-of-an-invariant-restriction}}\end{unitnotes}
+
 \section{Euler chains and gaussian coordinate operators}
 \begin{standing}r is any integer and i is the fixed imaginary unit.\end{standing}
 \begin{lemma}[The fourth roots of unity satisfy the exact finite orthogonality sum]\label{ma:euler-fourier-component-21}
@@ -1509,7 +1773,8 @@ Let \(V\) be the polynomial null space. Theorem 2.1 gives \(s_j\in V\) convergin
 The convex hull is compact in finite dimension. Indeed affine dependence lets one eliminate positive coefficients until at most \(d+1\) points remain in dimension \(d\); it is then the image of a compact simplex times \(S^{d+1}\).
 \end{lemma}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}geometry-\allowbreak{}of-\allowbreak{}singular-\allowbreak{}supports.\allowbreak{}md:\allowbreak{}217-\allowbreak{}217}
-\unituses{\ref{ma:euclidean-compactness-equivalences}, \ref{ma:complex-field-and-finite-bases}}\end{unitnotes}
+\unituses{\ref{ma:euclidean-compactness-equivalences}, \ref{ma:complex-field-and-finite-bases}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}support-\allowbreak{}distances-\allowbreak{}and-\allowbreak{}admissible-\allowbreak{}convolution-\allowbreak{}domains.\allowbreak{}md:\allowbreak{}387-\allowbreak{}387}\end{unitnotes}
 \begin{standing}The dimension is n>=1, pairings are complex-linear, D=-i partial, and P is a nonzero polynomial with arbitrary complex coefficients. The localization invariant sigma\_P(W) is measured on real frequency subspaces; physical subspaces V enter through V-perp. Singular support is the complement of the smooth locus. Distances from empty sets are infinity; the whole-space boundary-distance value is infinity and empty-domain assertions are vacuous. A minimum principle on an affine plane uses relative boundary. A bad normal nu is nonzero with sigma\_P(R nu)=0. Lineality of a nonempty closed convex set I is the largest V with I+V=I. \end{standing}
 \begin{lemma}[Quotienting a closed convex set by its lineality gives a closed line-free orthogonal section]\label{ma:quotienting-a-closed-convex-set-by-its-lineality-gives-a-closed-line-free-orthogonal-section-an01}
 For proper \(I\), translate an exterior point to zero. The orthogonal projection \(C=\pi_WI\) equals \(I\cap W\), because \(I+V=I\). It is therefore closed and convex, misses zero, and has no lines. Indeed, if \(z+\mathbb Rw\subset C\), convexity gives \((1-s/t)y+(s/t)(z+tw)\in C\) for every \(y\in C\), fixed \(s\geq0\), and large \(t\). Closedness gives \(y+sw\in C\); the negative direction follows as well. Thus \(w\) would be a lineality direction, contradicting the removal of \(V\). Lemma 5.1 places \(C\) in a pointed cone with estimate (14).
@@ -1810,6 +2075,21 @@ assuming it in order to differentiate the inverse.
 \begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261004-\allowbreak{}free-\allowbreak{}stationary-\allowbreak{}phase/\allowbreak{}prerequisite-\allowbreak{}completions.\allowbreak{}md:\allowbreak{}63-\allowbreak{}75}
 \unituses{\ref{ma:finite-prerequisite-an04-6-the-scalar-reciprocal-has-every-derivative-on-its-exact-nonzero-domain}, \ref{ma:finite-determinant-and-elimination}, \ref{ma:all-ordered-derivatives-of-matrix-inversion}}\end{unitnotes}
 
+\section{Finite polynomial differences}
+\begin{standing}One variable, a>0, and a complex polynomial of finite degree d. No distribution, Fourier transform or open solution domain is needed for the finite difference coefficient calculation.\end{standing}
+\begin{lemma}[A second polynomial difference lowers positive degree by two with leading coefficient a squared d times d minus one]\label{ma:a-second-polynomial-difference-lowers-positive-degree-by-two-with-leading-coefficient-a-squared-d-times-d-minus-one-l167-run3}
+To see that there are no higher-degree polynomial factors, the second difference of a polynomial of degree \(d\geq2\) has leading coefficient \(a^2d(d-1)\) times its original leading coefficient and degree \(d-2\).
+\end{lemma}
+\begin{proof}
+\textbf{Solution.} Taylor's finite expansion gives
+\(f(x-a)=f(x)-a f'(x)+a^2f''(x)/2+\cdots\)
+and
+\(f(x-2a)=f(x)-2a f'(x)+2a^2f''(x)+\cdots\).
+In \(f(x)-2f(x-a)+f(x-2a)\), the constant and first-derivative terms cancel and the second-derivative coefficient is \(a^2\). Higher derivatives have smaller degree. For degree \(d\geq2\), the leading coefficient is therefore \(a^2d(d-1)\) times the original one. The polynomial kernel has degree at most one.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}89-\allowbreak{}89}
+\unituses{\ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
 \section{Finite polynomial root orbits}
 \begin{standing}q>=3 is an integer, beta is a nonzero complex number, and omega=exp(2*pi*i/\allowbreak{}q).\allowbreak{} The orbit consists of beta*omega\textasciicircum{}j for0<=j<q; no polynomial or parameter is needed.\end{standing}
 \begin{lemma}[Every nonzero complex rotation orbit of length at least three contains a point in the upper half-plane]\label{ma:a-nonzero-rotation-orbit-of-length-at-least-three-has-an-upper-point}
@@ -1918,6 +2198,39 @@ Thus \(c_j(A_t,u)\) is a polynomial in \(t\) of degree at most \(j(r-1)\). Deter
 \end{lemma}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}finite-\allowbreak{}stationary-\allowbreak{}jets-\allowbreak{}and-\allowbreak{}quadratic-\allowbreak{}exchange.\allowbreak{}md:\allowbreak{}327-\allowbreak{}328}
 \unituses{\ref{ma:finite-stationary-component-29}, \ref{ma:finite-stationary-component-30}, \ref{ma:jacobi-determinant-differentiation}}\end{unitnotes}
+
+\section{Finite tensor norms}
+\begin{standing}n>=1,p is a nonzero complex polynomial of degree m>=0 and D=-i partial. The full strength tilde p is the square root of the sum of absolute squares of all polynomial derivatives, including order zero. V\_p consists of all q with bounded ratio tilde q/tilde p, with that exact supremum norm. Fourier uses exp(-ix dot xi), inverse factor(2pi)\textasciicircum{}(-n), and complex bilinear distribution pairings. The original continuous family is p\_x=p+sum c\_nu(x)p\_nu, with p\_nu in V\_p and c\_nu(x0)=0. Every local operator acts on the stated original U; coefficient multiplication occurs only on controlled L2 derivatives. Here n=m=2,p(xi)=xi1²+i xi2,frequency sample xi*=(1,0),spatial frozen point x0=(0,0),and the lexicographic grid is\{0,1/2,1\}². The positive matrix C has rows(14,-\allowbreak{}20,7),(-\allowbreak{}20,32,-\allowbreak{}12),(7,-\allowbreak{}12,5),lambda* is its largest eigenvalue,kappa=1/\allowbreak{}(41472lambda*),J=sqrt33.\allowbreak{} The explicit variable-\allowbreak{}coefficient example alone fixes R1/\allowbreak{}4,U=(-\allowbreak{}1/\allowbreak{}4,1/\allowbreak{}4)²,a=sqrt((sqrt2-\allowbreak{}1)/\allowbreak{}2),K=41472lambda*sqrt33 exp2,epsilon2/\allowbreak{}(Ka),c=epsilon x1.\end{standing}
+\begin{lemma}[The original product-grid inverse has norm equal to the largest eigenvalue of the displayed positive Gram matrix]\label{ma:tensor-grid-inverse-norm-is-the-largest-eigenvalue-of-the-original-gram-matrix}
+The construction's global constant uses the entire interpolation grid, not merely this one sample. The one-variable evaluation matrix and its inverse are
+
+\begin{equation*}
+V=\begin{pmatrix}1&0&0\\1&1/2&1/4\\1&1&1\end{pmatrix},
+ \qquad
+ V^{-1}=\begin{pmatrix}1&0&0\\-3&4&-1\\2&-4&2\end{pmatrix}.
+\tag{CE6}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Their product is the identity by direct multiplication. With the product grid and product monomial ordering, CS10's full \(9\times9\) matrix is \(A=V\otimes V\). Put
+
+\begin{equation*}
+C=(V^{-1})^*V^{-1}
+  =\begin{pmatrix}14&-20&7\\-20&32&-12\\7&-12&5\end{pmatrix},
+ \qquad \lambda_*:=\text{the largest eigenvalue of }C.
+\tag{CE7}
+\end{equation*}
+
+The matrix \(C\) is positive definite because \(V^{-1}\) is invertible. The eigenvalues of \(C\otimes C\) are all products of eigenvalues of \(C\): if \(Cu_j=\lambda_j u_j\) for an orthonormal eigenbasis, then \((C\otimes C)(u_j\otimes u_k)=\lambda_j\lambda_k(u_j\otimes u_k)\), and these nine vectors form an orthonormal basis. Consequently
+
+\begin{equation*}
+L=\|A^{-1}\|_{2\to2}=\lambda_*,\qquad
+ H=2!\,L\sqrt9=6\lambda_*.
+\tag{CE8}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}2027-\allowbreak{}2049}
+\unituses{\ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-gram-residuals-and-projection}, \ref{ma:finite-inner-product-explicit-bounds}, \ref{ma:cc-real-finite-dimensional-spectral-theorem}}\end{unitnotes}
 
 \section{First contact geometry}
 \begin{standing}The ambient dimension is n>=1. A convex body is nonempty compact convex with nonempty interior; the original approximated set may have empty interior and need not contain zero. Smooth positively curved means smooth boundary and positive definite derivative of the outward unit normal on tangent vectors. In dimension one the tangent spaces are zero-dimensional and positive definiteness is vacuous. Support functions may be negative. Endpoint bodies satisfy strict compact containment. All entry and normal formulas use outward, positively scaled normals; the first-contact set is closed in a neighborhood of the outer compact body. \end{standing}
@@ -2545,7 +2858,8 @@ The derivative budget is exact: a total of \(d\) derivatives in any parameters l
 The following triangular-matrix facts retain the zero-dimensional case and the order of multiplication. Its induction includes dimension zero with the empty matrix. Products of upper triangular matrices are upper triangular: when \(i>j\), in each term \(a_{ik}b_{kj}\), either \(k<i\) or \(k\geq i>j\), so one factor vanishes. An invertible upper triangular matrix preserves every coordinate flag space \(E_j\); its restriction to that finite-dimensional space is injective and therefore onto. Its inverse preserves the same flag and is upper triangular. The diagonal equation in \(AA^{-1}=I\) gives \((A^{-1})_{jj}=a_{jj}^{-1}\).
 \end{lemma}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}prerequisite-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}114-\allowbreak{}114}
-\unituses{\ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-rank-nullity-and-quotients}, \ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
+\unituses{\ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-rank-nullity-and-quotients}, \ref{ma:finite-determinant-and-elimination}}
+\unitalso{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}prerequisite-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}114-\allowbreak{}114}\end{unitnotes}
 
 \section{Matrix calculus}
 \begin{standing}Finite complex matrices, with independent symmetric entries where symmetry is specified. Inverse identities require invertibility. Hermitian positivity uses v*Av for arbitrary complex v. Polynomial differential pairing is bilinear, without conjugation.\end{standing}
@@ -2957,6 +3271,308 @@ is isotropic. Its symplectic orthogonal imposes equality of the two middle tange
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}phase-\allowbreak{}space/\allowbreak{}phase-\allowbreak{}space-\allowbreak{}and-\allowbreak{}generating-\allowbreak{}families.\allowbreak{}md:\allowbreak{}321-\allowbreak{}327}
 \unituses{\ref{ma:an-04-phase-space-and-generating-families-24-an-isotropic-subspace-is-exactly-the-radical-of-its-symplectic-orthogonal}, \ref{ma:an-04-phase-space-and-generating-families-25-the-image-of-a-lagrangian-under-isotropic-reduction-has-the-exact-half-dimension}, \ref{ma:finite-rank-nullity-and-quotients}}\end{unitnotes}
+
+\section{Plurisubharmonic envelopes}
+\begin{standing}n>=1; Euclidean norms and dot products, z=x+i*y. PSH means upper semicontinuous with values in[-\allowbreak{}infinity,infinity), with every nonconstant complex affine line pullback subharmonic or identically minus infinity. The latter case is allowed; constant line maps give finite constants or minus infinity. Only a finite convex M with the displayed symmetric ball upper bounds is needed; no differentiability is assumed.\end{standing}
+\begin{lemma}[symmetric local bounds and three point secants make the convex envelope locally lipschitz]\label{ma:symmetric-local-bounds-and-three-point-secants-make-the-convex-envelope-locally-lipschitz}
+One can also check continuity at this stage without invoking a general convex-function theorem. For \(|y|\le R\), convexity at the midpoint of \(y,-y\) and the upper bound give
+
+\begin{equation*}
+2M(0)-C_0-BR\le M(y)\le C_0+BR.
+\tag{E13}
+\end{equation*}
+On the radius-\(r\) ball, compare the secant from \(u\) to \(w\) with the next secant of length one in the same direction, ending at \(w+(w-u)/|w-u|\). All three points are in the radius-\(r+1\) ball. The usual three-point rearrangement of convexity bounds
+\((M(w)-M(u))/|w-u|\) by the difference between the upper and lower bounds in (E13) for \(R=r+1\). Reversing \(u,w\) gives a bound for its negative. This proves local Lipschitz continuity. A sharper global bound follows from (E4) below.
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}plurisubharmonic-\allowbreak{}envelopes-\allowbreak{}and-\allowbreak{}support-\allowbreak{}functions.\allowbreak{}md:\allowbreak{}129-\allowbreak{}137}
+\unituses{\ref{ma:suprema-of-the-scalar-convex-line-envelopes-give-convexity-in-every-real-direction}}\end{unitnotes}
+\begin{standing}n>=1; Euclidean norms and dot products, z=x+i*y. PSH means upper semicontinuous with values in[-\allowbreak{}infinity,infinity), with every nonconstant complex affine line pullback subharmonic or identically minus infinity. The latter case is allowed; constant line maps give finite constants or minus infinity. Only a finite convex M on R\textasciicircum{}n with M(y)<=C0+C1*|y| is required. The monotone limit uses real order completeness.\end{standing}
+\begin{lemma}[monotone ray secants of a finite convex linear growth function have finite limits]\label{ma:monotone-ray-secants-of-a-finite-convex-linear-growth-function-have-finite-limits}
+For each fixed \(y\), convexity makes the secant quotient
+
+\begin{equation*}
+Q_y(t)=\frac{M(ty)-M(0)}t,\qquad t>0,
+\tag{E14}
+\end{equation*}
+nondecreasing: if \(0<s<t\), express \(sy\) as the convex combination \((s/t)ty+(1-s/t)0\). For \(t\ge1\), the quotient has the finite lower bound \(Q_y(1)\). It also satisfies
+
+\begin{equation*}
+Q_y(t)\le C_1|y|+\frac{C_0-M(0)}t.
+\tag{E15}
+\end{equation*}
+It therefore has a finite real limit. The difference between \(Q_y(t)\) and \(M(ty)/t\) is \(-M(0)/t\), proving existence of (E3). In particular \(H(0)=0\) and \(H(y)\le C_1|y|\).
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}plurisubharmonic-\allowbreak{}envelopes-\allowbreak{}and-\allowbreak{}support-\allowbreak{}functions.\allowbreak{}md:\allowbreak{}143-\allowbreak{}157}
+\unituses{\ref{ma:suprema-of-the-scalar-convex-line-envelopes-give-convexity-in-every-real-direction}}\end{unitnotes}
+\begin{standing}n>=1; Euclidean norms and dot products, z=x+i*y. PSH means upper semicontinuous with values in[-\allowbreak{}infinity,infinity), with every nonconstant complex affine line pullback subharmonic or identically minus infinity. The latter case is allowed; constant line maps give finite constants or minus infinity. h:R\textasciicircum{}n→R finite and sublinear, h(0)=0; y0 is nonzero.\end{standing}
+\begin{lemma}[a finite sublinear function has a dominated linear functional saturating each prescribed line]\label{ma:a-finite-sublinear-function-has-a-dominated-linear-functional-saturating-each-prescribed-line}
+We prove the finite-dimensional support-function converse needed for (E6). Let \(h:\mathbb R^n\to\mathbb R\) be any finite sublinear function, with \(h(0)=0\). For a chosen \(y_0\ne0\), define a linear functional on \(V=\operatorname{span}\{y_0\}\) by
+
+\begin{equation*}
+\ell(t y_0)=t h(y_0),\qquad t\in\mathbb R.
+\tag{E21}
+\end{equation*}
+For \(t\ge0\) it equals \(h(t y_0)\). For \(t<0\), the inequality \(-h(y_0)\le h(-y_0)\), which follows from subadditivity, proves \(\ell(t y_0)\le h(t y_0)\). Thus \(\ell\le h\) on \(V\).
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}plurisubharmonic-\allowbreak{}envelopes-\allowbreak{}and-\allowbreak{}support-\allowbreak{}functions.\allowbreak{}md:\allowbreak{}206-\allowbreak{}213}\end{unitnotes}
+\begin{standing}n>=1; Euclidean norms and dot products, z=x+i*y. PSH means upper semicontinuous with values in[-\allowbreak{}infinity,infinity), with every nonconstant complex affine line pullback subharmonic or identically minus infinity. The latter case is allowed; constant line maps give finite constants or minus infinity. Finite real sublinear h on R\textasciicircum{}n, V any linear subspace, ell linear and dominated on V, q outside V. No norm, completeness, topology or Zorn maximality is used.\end{standing}
+\begin{lemma}[one real dimension can be adjoined to a dominated sublinear functional]\label{ma:one-real-dimension-can-be-adjoined-to-a-dominated-sublinear-functional}
+Here is a complete one-dimension extension step. If a linear \(\ell\) on a subspace \(V\) is dominated by \(h\) there, and \(q\notin V\), set
+
+\begin{equation*}
+A=\sup_{u\in V}\{\ell(u)-h(u-q)\},
+\qquad
+B=\inf_{w\in V}\{h(w+q)-\ell(w)\}.
+\tag{E22}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+For every \(u,w\in V\),
+
+\begin{equation*}
+\ell(u)+\ell(w)=\ell(u+w)
+\le h(u+w)\le h(u-q)+h(w+q).
+\tag{E23}
+\end{equation*}
+It follows that each quantity in the supremum for \(A\) is at most each quantity in the infimum for \(B\). Taking \(u=0\) and \(w=0\) also proves
+\(-h(-q)\le A\le B\le h(q)\).
+Thus \(A,B\) are finite, and we may choose a real \(\alpha\in[A,B]\). Define
+
+\begin{equation*}
+\ell'(u+tq)=\ell(u)+t\alpha\qquad(u\in V,\ t\in\mathbb R).
+\tag{E24}
+\end{equation*}
+The decomposition is unique because \(q\notin V\), so this is linear and extends \(\ell\). For \(t>0\), write \(u=tw\); the upper bound for \(\alpha\) gives
+\(\ell'(u+tq)=t(\ell(w)+\alpha)\le t h(w+q)=h(u+tq)\).
+For \(t=-s<0\), write \(u=sw\); the lower bound for \(\alpha\) gives
+\(\ell'(u-sq)=s(\ell(w)-\alpha)\le s h(w-q)=h(u-sq)\).
+For \(t=0\) use the original domination. This proves the extension step.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}plurisubharmonic-\allowbreak{}envelopes-\allowbreak{}and-\allowbreak{}support-\allowbreak{}functions.\allowbreak{}md:\allowbreak{}215-\allowbreak{}245}\end{unitnotes}
+\begin{standing}n>=1; Euclidean norms and dot products, z=x+i*y. PSH means upper semicontinuous with values in[-\allowbreak{}infinity,infinity), with every nonconstant complex affine line pullback subharmonic or identically minus infinity. The latter case is allowed; constant line maps give finite constants or minus infinity. D is nonempty compact convex in finite-dimensional Euclidean space; the separation is strict for each point outside D.\end{standing}
+\begin{theorem}[nearest point separation recovers a nonempty compact convex set from all support inequalities]\label{ma:nearest-point-separation-recovers-a-nonempty-compact-convex-set-from-all-support-inequalities}
+Show that a nonempty compact convex set is determined by its support function. Use this to justify the convex hull identity in Examples B--C.
+\end{theorem}
+\begin{proof}
+\textbf{Solution.} Let \(D\) be such a set, and define \(K\) by \(\xi\cdot y\le h_D(y)\) in every direction. Clearly \(D\subset K\). If \(q\notin D\), choose \(p\in D\) minimizing \(|q-p|\), which exists by compactness. For any \(d\in D\), differentiate the squared distance along \(p+t(d-p)\), \(0\le t\le1\), at its minimum. It gives \((q-p)\cdot(d-p)\le0\). Thus, for \(\eta=q-p\ne0\), \(h_D(\eta)=p\cdot\eta<q\cdot\eta\), excluding \(q\) from \(K\). Hence \(K=D\). A finite convex hull is the continuous image of the compact coefficient simplex, so it is compact; its support function is the maximum of its vertex pairings, as computed in (E28). The identity follows.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}plurisubharmonic-\allowbreak{}envelopes-\allowbreak{}and-\allowbreak{}support-\allowbreak{}functions.\allowbreak{}md:\allowbreak{}380-\allowbreak{}382}
+\unituses{\ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}n>=1; Euclidean norms and dot products, z=x+i*y. PSH means upper semicontinuous with values in[-\allowbreak{}infinity,infinity), with every nonconstant complex affine line pullback subharmonic or identically minus infinity. The latter case is allowed; constant line maps give finite constants or minus infinity. At least one vertex, finitely many real Euclidean vectors.\end{standing}
+\begin{lemma}[a finite convex hull is compact and its support function is the largest vertex pairing]\label{ma:a-finite-convex-hull-is-compact-and-its-support-function-is-the-largest-vertex-pairing}
+Let \(D\) be such a set, and define \(K\) by \(\xi\cdot y\le h_D(y)\) in every direction. Clearly \(D\subset K\). If \(q\notin D\), choose \(p\in D\) minimizing \(|q-p|\), which exists by compactness. For any \(d\in D\), differentiate the squared distance along \(p+t(d-p)\), \(0\le t\le1\), at its minimum. It gives \((q-p)\cdot(d-p)\le0\). Thus, for \(\eta=q-p\ne0\), \(h_D(\eta)=p\cdot\eta<q\cdot\eta\), excluding \(q\) from \(K\). Hence \(K=D\). A finite convex hull is the continuous image of the compact coefficient simplex, so it is compact; its support function is the maximum of its vertex pairings, as computed in (E28). The identity follows.
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}plurisubharmonic-\allowbreak{}envelopes-\allowbreak{}and-\allowbreak{}support-\allowbreak{}functions.\allowbreak{}md:\allowbreak{}382-\allowbreak{}382}
+\unituses{\ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}n>=1; Euclidean norms and dot products, z=x+i*y. PSH means upper semicontinuous with values in[-\allowbreak{}infinity,infinity), with every nonconstant complex affine line pullback subharmonic or identically minus infinity. The latter case is allowed; constant line maps give finite constants or minus infinity. H is the recession limit of the preceding finite convex M; negative H values in some directions are permitted.\end{standing}
+\begin{lemma}[the recession limit is sublinear and globally lipschitz and forces the growth coefficient nonnegative]\label{ma:the-recession-limit-is-sublinear-and-globally-lipschitz-and-forces-the-growth-coefficient-nonnegative}
+For \(\lambda>0\), a change of scale in (E3) proves positive homogeneity; the case \(\lambda=0\) uses \(H(0)=0\). Passing to the limit in the convexity inequality for \(M\), divided by \(t\), proves convexity of \(H\). Homogeneity and convexity at a midpoint give subadditivity. In particular
+
+\begin{equation*}
+0=H(0)\le H(y)+H(-y)\le2C_1|y|.
+\tag{E16}
+\end{equation*}
+There is a nonzero \(y\), since \(n\ge1\), so \(C_1\ge0\) is forced. Also \(H(y)\ge-H(-y)\ge-C_1|y|\). Subadditivity gives
+\(H(y)-H(w)\le H(y-w)\le C_1|y-w|\); interchanging \(y,w\) proves the Lipschitz estimate in (E4). The support function can have negative values in some directions; this does not conflict with (E16).
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}plurisubharmonic-\allowbreak{}envelopes-\allowbreak{}and-\allowbreak{}support-\allowbreak{}functions.\allowbreak{}md:\allowbreak{}159-\allowbreak{}167}
+\unituses{\ref{ma:monotone-ray-secants-of-a-finite-convex-linear-growth-function-have-finite-limits}}\end{unitnotes}
+\begin{standing}n>=1; Euclidean norms and dot products, z=x+i*y. PSH means upper semicontinuous with values in[-\allowbreak{}infinity,infinity), with every nonconstant complex affine line pullback subharmonic or identically minus infinity. The latter case is allowed; constant line maps give finite constants or minus infinity. Real finite-dimensional ambient R\textasciicircum{}n, finite sublinear h, arbitrary initial dominated linear functional on a subspace. This is the finite-dimensional specialization of the broader OA real Hahn–Banach theorem.\end{standing}
+\begin{theorem}[dominated real linear functionals extend through a finite dimensional space]\label{ma:dominated-real-linear-functionals-extend-through-a-finite-dimensional-space}
+Here is a complete one-dimension extension step. If a linear \(\ell\) on a subspace \(V\) is dominated by \(h\) there, and \(q\notin V\), set
+
+\begin{equation*}
+A=\sup_{u\in V}\{\ell(u)-h(u-q)\},
+\qquad
+B=\inf_{w\in V}\{h(w+q)-\ell(w)\}.
+\tag{E22}
+\end{equation*}
+For every \(u,w\in V\),
+
+\begin{equation*}
+\ell(u)+\ell(w)=\ell(u+w)
+\le h(u+w)\le h(u-q)+h(w+q).
+\tag{E23}
+\end{equation*}
+It follows that each quantity in the supremum for \(A\) is at most each quantity in the infimum for \(B\). Taking \(u=0\) and \(w=0\) also proves
+\(-h(-q)\le A\le B\le h(q)\).
+Thus \(A,B\) are finite, and we may choose a real \(\alpha\in[A,B]\). Define
+
+\begin{equation*}
+\ell'(u+tq)=\ell(u)+t\alpha\qquad(u\in V,\ t\in\mathbb R).
+\tag{E24}
+\end{equation*}
+The decomposition is unique because \(q\notin V\), so this is linear and extends \(\ell\). For \(t>0\), write \(u=tw\); the upper bound for \(\alpha\) gives
+\(\ell'(u+tq)=t(\ell(w)+\alpha)\le t h(w+q)=h(u+tq)\).
+For \(t=-s<0\), write \(u=sw\); the lower bound for \(\alpha\) gives
+\(\ell'(u-sq)=s(\ell(w)-\alpha)\le s h(w-q)=h(u-sq)\).
+For \(t=0\) use the original domination. This proves the extension step.
+\end{theorem}
+\begin{proof}
+Successively adjoining vectors from a finite basis extends (E21) to a linear functional on all of \(\mathbb R^n\), still dominated by \(h\) and still equal to \(h(y_0)\) at \(y_0\). In standard coordinates it is \(\ell(y)=\xi\cdot y\) for some vector \(\xi\). If no particular nonzero \(y_0\) is prescribed, start instead on the zero subspace with its zero functional and apply the same steps. This also proves existence of a dominated linear functional.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}plurisubharmonic-\allowbreak{}envelopes-\allowbreak{}and-\allowbreak{}support-\allowbreak{}functions.\allowbreak{}md:\allowbreak{}215-\allowbreak{}247}
+\unituses{\ref{ma:one-real-dimension-can-be-adjoined-to-a-dominated-sublinear-functional}}\end{unitnotes}
+\begin{standing}n>=1; Euclidean norms and dot products, z=x+i*y. PSH means upper semicontinuous with values in[-\allowbreak{}infinity,infinity), with every nonconstant complex affine line pullback subharmonic or identically minus infinity. The latter case is allowed; constant line maps give finite constants or minus infinity. No differentiability, attained slice supremum or supporting hyperplane is used.\end{standing}
+\begin{lemma}[the recession function gives the exact convex increment bound at every basepoint]\label{ma:the-recession-function-gives-the-exact-convex-increment-bound-at-every-basepoint}
+The quotient monotonicity at \(t=1\) gives
+
+\begin{equation*}
+M(u)\le M(0)+H(u)\qquad(u\in\mathbb R^n).
+\tag{E17}
+\end{equation*}
+At any base point \(y\), convexity along \(y+t w\) implies, for \(t>1\),
+
+\begin{equation*}
+M(y+w)-M(y)\le\frac{M(y+t w)-M(y)}t.
+\tag{E18}
+\end{equation*}
+Using (E17) and then subadditivity on its right side gives
+
+\begin{equation*}
+\frac{M(y+t w)-M(y)}t
+\le H(w)+\frac{M(0)+H(y)-M(y)}t.
+\tag{E19}
+\end{equation*}
+Letting \(t\to\infty\) proves the increment inequality in (E4). Apply it in the reverse direction as well, and use \(H(\pm w)\le C_1|w|\); this proves the global Lipschitz bound for \(M\).
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}plurisubharmonic-\allowbreak{}envelopes-\allowbreak{}and-\allowbreak{}support-\allowbreak{}functions.\allowbreak{}md:\allowbreak{}169-\allowbreak{}191}
+\unituses{\ref{ma:suprema-of-the-scalar-convex-line-envelopes-give-convexity-in-every-real-direction}, \ref{ma:monotone-ray-secants-of-a-finite-convex-linear-growth-function-have-finite-limits}, \ref{ma:the-recession-limit-is-sublinear-and-globally-lipschitz-and-forces-the-growth-coefficient-nonnegative}}\end{unitnotes}
+\begin{standing}n>=1; Euclidean norms and dot products, z=x+i*y. PSH means upper semicontinuous with values in[-\allowbreak{}infinity,infinity), with every nonconstant complex affine line pullback subharmonic or identically minus infinity. The latter case is allowed; constant line maps give finite constants or minus infinity. H is the finite recession function above with H(y)<=C1|y| and C1>=0. The entire argument also applies to a finite sublinear h with this linear bound.\end{standing}
+\begin{theorem}[a linearly bounded recession function is the exact support function of a nonempty compact convex set]\label{ma:a-linearly-bounded-recession-function-is-the-exact-support-function-of-a-nonempty-compact-convex-set}
+Apply this construction to \(h=H\). It gives an element of \(K_H\), proving nonemptiness, and for each nonzero \(y_0\) gives an element satisfying \(\xi\cdot y_0=H(y_0)\). At \(y_0=0\) every such vector gives equality. By definition every element of \(K_H\) gives the reverse inequality, proving (E6).
+
+Each constraint in (E5) is a closed half-space, so their intersection is closed and convex. If \(\xi\in K_H\), choosing \(y=\xi\) gives
+
+\begin{equation*}
+|\xi|^2\le H(\xi)\le C_1|\xi|.
+\tag{E25}
+\end{equation*}
+Thus \(|\xi|\le C_1\), including \(\xi=0\). Finite-dimensional closed bounded sets are compact, so the maxima in (E6) are indeed attained. No infinite-dimensional extension theorem was invoked.
+\end{theorem}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}plurisubharmonic-\allowbreak{}envelopes-\allowbreak{}and-\allowbreak{}support-\allowbreak{}functions.\allowbreak{}md:\allowbreak{}249-\allowbreak{}258}
+\unituses{\ref{ma:the-recession-limit-is-sublinear-and-globally-lipschitz-and-forces-the-growth-coefficient-nonnegative}, \ref{ma:a-finite-sublinear-function-has-a-dominated-linear-functional-saturating-each-prescribed-line}, \ref{ma:dominated-real-linear-functionals-extend-through-a-finite-dimensional-space}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}n>=1; Euclidean norms and dot products, z=x+i*y. PSH means upper semicontinuous with values in[-\allowbreak{}infinity,infinity), with every nonconstant complex affine line pullback subharmonic or identically minus infinity. The latter case is allowed; constant line maps give finite constants or minus infinity. The extension argument is finite dimensional and uses real sublinear functions. The final compactness bound uses H(y)<=C1*|y|.\end{standing}
+\begin{construction}[finite dominated linear extension constructs the compact convex recession support set]\label{ma:finite-dominated-linear-extension-constructs-the-compact-convex-recession-support-set}
+We prove the finite-dimensional support-function converse needed for (E6). Let \(h:\mathbb R^n\to\mathbb R\) be any finite sublinear function, with \(h(0)=0\). For a chosen \(y_0\ne0\), define a linear functional on \(V=\operatorname{span}\{y_0\}\) by
+
+\begin{equation*}
+\ell(t y_0)=t h(y_0),\qquad t\in\mathbb R.
+\tag{E21}
+\end{equation*}
+For \(t\ge0\) it equals \(h(t y_0)\). For \(t<0\), the inequality \(-h(y_0)\le h(-y_0)\), which follows from subadditivity, proves \(\ell(t y_0)\le h(t y_0)\). Thus \(\ell\le h\) on \(V\).
+
+Here is a complete one-dimension extension step. If a linear \(\ell\) on a subspace \(V\) is dominated by \(h\) there, and \(q\notin V\), set
+
+\begin{equation*}
+A=\sup_{u\in V}\{\ell(u)-h(u-q)\},
+\qquad
+B=\inf_{w\in V}\{h(w+q)-\ell(w)\}.
+\tag{E22}
+\end{equation*}
+For every \(u,w\in V\),
+
+\begin{equation*}
+\ell(u)+\ell(w)=\ell(u+w)
+\le h(u+w)\le h(u-q)+h(w+q).
+\tag{E23}
+\end{equation*}
+It follows that each quantity in the supremum for \(A\) is at most each quantity in the infimum for \(B\). Taking \(u=0\) and \(w=0\) also proves
+\(-h(-q)\le A\le B\le h(q)\).
+Thus \(A,B\) are finite, and we may choose a real \(\alpha\in[A,B]\). Define
+
+\begin{equation*}
+\ell'(u+tq)=\ell(u)+t\alpha\qquad(u\in V,\ t\in\mathbb R).
+\tag{E24}
+\end{equation*}
+The decomposition is unique because \(q\notin V\), so this is linear and extends \(\ell\). For \(t>0\), write \(u=tw\); the upper bound for \(\alpha\) gives
+\(\ell'(u+tq)=t(\ell(w)+\alpha)\le t h(w+q)=h(u+tq)\).
+For \(t=-s<0\), write \(u=sw\); the lower bound for \(\alpha\) gives
+\(\ell'(u-sq)=s(\ell(w)-\alpha)\le s h(w-q)=h(u-sq)\).
+For \(t=0\) use the original domination. This proves the extension step.
+
+Successively adjoining vectors from a finite basis extends (E21) to a linear functional on all of \(\mathbb R^n\), still dominated by \(h\) and still equal to \(h(y_0)\) at \(y_0\). In standard coordinates it is \(\ell(y)=\xi\cdot y\) for some vector \(\xi\). If no particular nonzero \(y_0\) is prescribed, start instead on the zero subspace with its zero functional and apply the same steps. This also proves existence of a dominated linear functional.
+
+Apply this construction to \(h=H\). It gives an element of \(K_H\), proving nonemptiness, and for each nonzero \(y_0\) gives an element satisfying \(\xi\cdot y_0=H(y_0)\). At \(y_0=0\) every such vector gives equality. By definition every element of \(K_H\) gives the reverse inequality, proving (E6).
+
+Each constraint in (E5) is a closed half-space, so their intersection is closed and convex. If \(\xi\in K_H\), choosing \(y=\xi\) gives
+
+\begin{equation*}
+|\xi|^2\le H(\xi)\le C_1|\xi|.
+\tag{E25}
+\end{equation*}
+Thus \(|\xi|\le C_1\), including \(\xi=0\). Finite-dimensional closed bounded sets are compact, so the maxima in (E6) are indeed attained. No infinite-dimensional extension theorem was invoked.
+\end{construction}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}plurisubharmonic-\allowbreak{}envelopes-\allowbreak{}and-\allowbreak{}support-\allowbreak{}functions.\allowbreak{}md:\allowbreak{}206-\allowbreak{}258}
+\unituses{\ref{ma:a-finite-sublinear-function-has-a-dominated-linear-functional-saturating-each-prescribed-line}, \ref{ma:one-real-dimension-can-be-adjoined-to-a-dominated-sublinear-functional}, \ref{ma:dominated-real-linear-functionals-extend-through-a-finite-dimensional-space}, \ref{ma:a-linearly-bounded-recession-function-is-the-exact-support-function-of-a-nonempty-compact-convex-set}}\end{unitnotes}
+\begin{standing}n>=1; Euclidean norms and dot products, z=x+i*y. PSH means upper semicontinuous with values in[-\allowbreak{}infinity,infinity), with every nonconstant complex affine line pullback subharmonic or identically minus infinity. The latter case is allowed; constant line maps give finite constants or minus infinity. \end{standing}
+\begin{corollary}[the finite convex recession slope is independent of basepoint]\label{ma:the-finite-convex-recession-slope-is-independent-of-basepoint}
+The recession limit is consequently independent of base point: the inequalities just obtained bound \(|M(y+t w)-M(t w)|\) by \(C_1|y|\). Dividing by \(t\) shows
+
+\begin{equation*}
+\lim_{t\to\infty}\frac{M(y+t w)-M(y)}t=H(w).
+\tag{E20}
+\end{equation*}
+This statement concerns an asymptotic slope, not a derivative of \(M\).
+\end{corollary}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}plurisubharmonic-\allowbreak{}envelopes-\allowbreak{}and-\allowbreak{}support-\allowbreak{}functions.\allowbreak{}md:\allowbreak{}193-\allowbreak{}200}
+\unituses{\ref{ma:monotone-ray-secants-of-a-finite-convex-linear-growth-function-have-finite-limits}, \ref{ma:the-recession-function-gives-the-exact-convex-increment-bound-at-every-basepoint}}\end{unitnotes}
+\begin{standing}n>=1; Euclidean norms and dot products, z=x+i*y. PSH means upper semicontinuous with values in[-\allowbreak{}infinity,infinity), with every nonconstant complex affine line pullback subharmonic or identically minus infinity. The latter case is allowed; constant line maps give finite constants or minus infinity. This component needs only a finite convex real M on R\textasciicircum{}n with M(y)<=C0+C1*|y|; the preceding PSH construction is one provider. Negative directional values of H are allowed.\end{standing}
+\begin{lemma}[finite convex linear growth gives a sublinear recession function exact increments and basepoint independent slopes]\label{ma:finite-convex-linear-growth-gives-a-sublinear-recession-function-exact-increments-and-basepoint-independent-slopes}
+For each fixed \(y\), convexity makes the secant quotient
+
+\begin{equation*}
+Q_y(t)=\frac{M(ty)-M(0)}t,\qquad t>0,
+\tag{E14}
+\end{equation*}
+nondecreasing: if \(0<s<t\), express \(sy\) as the convex combination \((s/t)ty+(1-s/t)0\). For \(t\ge1\), the quotient has the finite lower bound \(Q_y(1)\). It also satisfies
+
+\begin{equation*}
+Q_y(t)\le C_1|y|+\frac{C_0-M(0)}t.
+\tag{E15}
+\end{equation*}
+It therefore has a finite real limit. The difference between \(Q_y(t)\) and \(M(ty)/t\) is \(-M(0)/t\), proving existence of (E3). In particular \(H(0)=0\) and \(H(y)\le C_1|y|\).
+
+For \(\lambda>0\), a change of scale in (E3) proves positive homogeneity; the case \(\lambda=0\) uses \(H(0)=0\). Passing to the limit in the convexity inequality for \(M\), divided by \(t\), proves convexity of \(H\). Homogeneity and convexity at a midpoint give subadditivity. In particular
+
+\begin{equation*}
+0=H(0)\le H(y)+H(-y)\le2C_1|y|.
+\tag{E16}
+\end{equation*}
+There is a nonzero \(y\), since \(n\ge1\), so \(C_1\ge0\) is forced. Also \(H(y)\ge-H(-y)\ge-C_1|y|\). Subadditivity gives
+\(H(y)-H(w)\le H(y-w)\le C_1|y-w|\); interchanging \(y,w\) proves the Lipschitz estimate in (E4). The support function can have negative values in some directions; this does not conflict with (E16).
+
+The quotient monotonicity at \(t=1\) gives
+
+\begin{equation*}
+M(u)\le M(0)+H(u)\qquad(u\in\mathbb R^n).
+\tag{E17}
+\end{equation*}
+At any base point \(y\), convexity along \(y+t w\) implies, for \(t>1\),
+
+\begin{equation*}
+M(y+w)-M(y)\le\frac{M(y+t w)-M(y)}t.
+\tag{E18}
+\end{equation*}
+Using (E17) and then subadditivity on its right side gives
+
+\begin{equation*}
+\frac{M(y+t w)-M(y)}t
+\le H(w)+\frac{M(0)+H(y)-M(y)}t.
+\tag{E19}
+\end{equation*}
+Letting \(t\to\infty\) proves the increment inequality in (E4). Apply it in the reverse direction as well, and use \(H(\pm w)\le C_1|w|\); this proves the global Lipschitz bound for \(M\).
+
+The recession limit is consequently independent of base point: the inequalities just obtained bound \(|M(y+t w)-M(t w)|\) by \(C_1|y|\). Dividing by \(t\) shows
+
+\begin{equation*}
+\lim_{t\to\infty}\frac{M(y+t w)-M(y)}t=H(w).
+\tag{E20}
+\end{equation*}
+This statement concerns an asymptotic slope, not a derivative of \(M\).
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}plurisubharmonic-\allowbreak{}envelopes-\allowbreak{}and-\allowbreak{}support-\allowbreak{}functions.\allowbreak{}md:\allowbreak{}143-\allowbreak{}200}
+\unituses{\ref{ma:monotone-ray-secants-of-a-finite-convex-linear-growth-function-have-finite-limits}, \ref{ma:the-recession-limit-is-sublinear-and-globally-lipschitz-and-forces-the-growth-coefficient-nonnegative}, \ref{ma:the-recession-function-gives-the-exact-convex-increment-bound-at-every-basepoint}, \ref{ma:the-finite-convex-recession-slope-is-independent-of-basepoint}}\end{unitnotes}
 
 \section{Polynomial coefficient bounds}
 \begin{standing}n>=1, m>=0 and rho>0 are fixed. P\_m contains all complex polynomials of degree at most m, including degree drops. The Hermitian jet inner product is linear in its first variable. Smooth coefficient dependence is real smooth dependence; entire means jointly holomorphic on C\textasciicircum{}n. Lebesgue measure is real2n-\allowbreak{}dimensional.\allowbreak{} The separate n=0 endpoint uses unit mass and does not require punctured support. \end{standing}
@@ -3542,6 +4158,174 @@ Once every direction in \(\Gamma\) is hyperbolic, fix \(v\in\Gamma\) and a path 
 \end{lemma}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}real-\allowbreak{}roots-\allowbreak{}and-\allowbreak{}their-\allowbreak{}convex-\allowbreak{}component.\allowbreak{}md:\allowbreak{}212-\allowbreak{}212}\end{unitnotes}
 
+\section{Real skew adjoint blocks}
+\begin{standing}Finite-dimensional real inner-product space with its original positive metric h; complexification is used only when explicitly stated. Self-adjoint or skew-adjoint has its usual pairing meaning. Original coordinate matrix M and Gram matrix H are retained. Dimension zero has the empty basis, determinant1 and empty products.\end{standing}
+\begin{lemma}[The original negative square of a real skew-adjoint map is positive self-adjoint, has the same kernel and has invariant real eigenspaces]\label{ma:negative-square-of-a-real-skew-adjoint-map-is-positive-and-has-the-same-kernel}
+Put \(B=-A^2\). Two applications of SS1 give
+\begin{equation*}
+h(Bu,v)=h(Au,Av)=h(u,Bv),\qquad
+h(Bu,u)=h(Au,Au)\geq0.
+\tag{SS3}
+\end{equation*}
+The proved real self-adjoint theorem applies to this actual \(B\): its real eigenspaces give an orthogonal direct sum of \(V\), with every multiplicity retained. If \(Bu=\tau u\), \(u\ne0\), SS3 gives
+\(\tau h(u,u)=h(Au,Au)\geq0\), hence \(\tau\geq0\). Moreover
+\begin{equation*}
+\ker B=\ker A,\qquad AB=BA,\qquad
+A\ker(B-\tau I)\subset\ker(B-\tau I).
+\tag{SS4}
+\end{equation*}
+For the kernel equality one direction follows from \(B=-A^2\); in the other direction SS3 gives \(h(Au,Au)=0\), so \(Au=0\). The commuting identity is the full equality \(-A^3=-A^3\), and substitution proves the invariant-eigenspace assertion.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}prerequisite-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}133-\allowbreak{}146}
+\unituses{\ref{ma:cc-real-finite-dimensional-spectral-theorem}}\end{unitnotes}
+\begin{standing}Finite-dimensional real inner-product space with its original positive metric h; complexification is used only when explicitly stated. Self-adjoint or skew-adjoint has its usual pairing meaning. Original coordinate matrix M and Gram matrix H are retained. Dimension zero has the empty basis, determinant1 and empty products.\end{standing}
+\begin{lemma}[Each positive eigenspace of the negative square splits into orthonormal rotation pairs with every multiplicity retained]\label{ma:positive-negative-square-eigenspaces-split-into-all-original-rotation-pairs}
+For each positive eigenvalue \(\tau\), let \(\lambda=\sqrt{\tau}>0\), the positive real root constructed in the real-number chapter. Choose a vector \(u\) of original \(h\)-length one in its eigenspace; finite Gram--Schmidt provides such a vector. Define \(v=Au/\lambda\). Then SS1--SS3 give the complete identities
+\begin{equation*}
+\adjustbox{max width=\displaywidth}{$\displaystyle h(u,v)=\lambda^{-1}h(u,Au)=0,\qquad
+h(v,v)=\lambda^{-2}h(Au,Au)
+=\lambda^{-2}\tau h(u,u)=1,
+\qquad Au=\lambda v,\quad Av=-\lambda u.$} \tag{SS5}
+\end{equation*}
+Here \(h(u,Au)=-h(Au,u)=-h(u,Au)\), so it is zero over the original real field. The last identity uses the actual equation \(A^2u=-\tau u\), retaining both \(\lambda\) factors.
+
+The original \(h\)-orthogonal complement of \(\operatorname{span}\{u,v\}\) inside that eigenspace is \(A\)-invariant: for a vector \(w\) in the complement,
+\begin{equation*}
+h(Aw,u)=-h(w,Au)=-\lambda h(w,v)=0,\qquad
+h(Aw,v)=-h(w,Av)=\lambda h(w,u)=0.
+\tag{SS6}
+\end{equation*}
+Induction on its finite dimension constructs all pairs there. It cannot terminate in a positive-eigenvalue line, because SS5 would construct two orthogonal unit vectors in that line. Thus each positive eigenspace has even dimension, with one pair per two dimensions. Choose an \(h\)-orthonormal basis of \(\ker A\) by the proved Gram construction. Altogether there are \(k\) orthonormal kernel vectors and \(l\) ordered pairs, with \(k+2l=\dim V\). The actual operator is zero on those \(k\) vectors and has the full ordered block
+\begin{equation*}
+C_j=\begin{pmatrix}0&-\lambda_j\\ \lambda_j&0\end{pmatrix}
+\quad\hbox{on the ordered pair }(u_j,v_j),\qquad
+\lambda_j>0.
+\tag{SS7}
+\end{equation*}
+Equal positive numbers are allowed and all their pairs remain.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}prerequisite-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}148-\allowbreak{}171}
+\unituses{\ref{ma:negative-square-of-a-real-skew-adjoint-map-is-positive-and-has-the-same-kernel}, \ref{ma:finite-gram-residuals-and-projection}, \ref{ma:euclidean-norm-and-completeness}}\end{unitnotes}
+\begin{standing}Finite-dimensional real inner-product space with its original positive metric h; complexification is used only when explicitly stated. Self-adjoint or skew-adjoint has its usual pairing meaning. Original coordinate matrix M and Gram matrix H are retained. Dimension zero has the empty basis, determinant1 and empty products.\end{standing}
+\begin{lemma}[The block basis gives exact inverse and conjugation formulas for the original skew-adjoint coordinate matrix and metric]\label{ma:skew-adjoint-block-coordinate-map-retains-the-original-gram-factors}
+Let \(S\) have, in the original coordinates \(b\), the columns of this entire constructed basis, and put \(C=\operatorname{diag}(0_k,C_1,\ldots,C_l)\). Orthogonality and the actual images in SS5 prove
+\begin{equation*}
+S^{\mathsf T}HS=I,\qquad MS=SC,\qquad
+S^{-1}=S^{\mathsf T}H,\qquad
+M=SCS^{-1}=SC S^{\mathsf T}H.
+\tag{SS8}
+\end{equation*}
+The columns form a basis, so \(S\) is invertible; multiplying the first equation by \(S^{-1}\) proves the displayed inverse formula. These are exact morphisms between the original coordinates and the displayed blocks, preserving \(H\) and every coordinate coefficient. They do not identify \(M\) numerically with \(C\).
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}prerequisite-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}173-\allowbreak{}180}
+\unituses{\ref{ma:positive-negative-square-eigenspaces-split-into-all-original-rotation-pairs}, \ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-gram-residuals-and-projection}}\end{unitnotes}
+\begin{standing}Finite-dimensional real inner-product space with its original positive metric h; complexification is used only when explicitly stated. Self-adjoint or skew-adjoint has its usual pairing meaning. Original coordinate matrix M and Gram matrix H are retained. Dimension zero has the empty basis, determinant1 and empty products.\end{standing}
+\begin{lemma}[The full complex spectrum and characteristic polynomial of a real skew-adjoint map retain both imaginary signs, all zero modes and all multiplicities]\label{ma:real-skew-adjoint-complex-spectrum-and-characteristic-polynomial-retain-all-pairs}
+Complexify the original maps and inner product. In each pair,
+\begin{equation*}
+A(u_j+i v_j)=-i\lambda_j(u_j+i v_j),\qquad
+A(u_j-i v_j)=i\lambda_j(u_j-i v_j).
+\tag{SS9}
+\end{equation*}
+Both eigenvectors are nonzero and independent: their coefficients on the original real independent pair give determinant \(-2i\ne0\). They span its complexification, while each chosen kernel vector remains an eigenvector with eigenvalue zero. Each is nonzero, since its original squared norm is one. Thus the full complex spectrum is zero with multiplicity \(k\) and both signs \(i\lambda_j,-i\lambda_j\) for every pair. The real characteristic polynomial comparison retains the entire determinant factors:
+\begin{equation*}
+\begin{split}
+\det(tI-M)
+&=\det S\,\det(tI-C)\,\det(S^{-1})\\
+&=\det S\,t^k\prod_{j=1}^l(t^2+\lambda_j^2)\,\det(S^{-1}),\\
+\det S\,\det(S^{-1})&=\det(SS^{-1})=1.
+\end{split}
+\tag{SS10}
+\end{equation*}
+Every zero and repeated pair is accounted for. In dimension zero the basis is empty, both coordinate maps are the unique empty bijection, each determinant and empty product is one, and \(k=l=0\). This proves the entire real skew-adjoint decomposition used by the scalar positivity argument at its original finite-dimensional inner product.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}prerequisite-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}182-\allowbreak{}198}
+\unituses{\ref{ma:positive-negative-square-eigenspaces-split-into-all-original-rotation-pairs}, \ref{ma:skew-adjoint-block-coordinate-map-retains-the-original-gram-factors}, \ref{ma:finite-determinant-and-elimination}}\end{unitnotes}
+\begin{standing}Finite-dimensional real inner-product space(V,h),A is skew-adjoint, original coordinate basis b has Gram H and A matrix M. Retain M transpose H+HM=0, all zero and repeated frequencies, and the dimension-zero endpoint.\end{standing}
+\begin{theorem}[Every real skew-adjoint finite-dimensional operator has its full orthogonal kernel and ordered rotation blocks with exact coordinate comparisons]\label{ma:elliptic-real-skew-adjoint-decomposition-retains-the-original-metric}
+Let \(V\) be a finite-dimensional real vector space with its given positive-definite inner product \(h\), and let \(A:V\to V\) satisfy
+\begin{equation*}
+h(Au,v)=-h(u,Av)\qquad(u,v\in V).
+\tag{SS1}
+\end{equation*}
+Keep an original ordered coordinate basis \(b\), its full positive Gram matrix \(H\), and the original coordinate matrix \(M\) of \(A\). Thus
+\begin{equation*}
+h(J_bx,J_by)=x^{\mathsf T}Hy,\qquad
+AJ_bx=J_bMx,\qquad M^{\mathsf T}H+HM=0.
+\tag{SS2}
+\end{equation*}
+The last equality follows by substituting each original pair of coordinate vectors into SS1. No coefficient, Gram factor or coordinate of the working operator is replaced.
+\end{theorem}
+\begin{proof}
+Put \(B=-A^2\). Two applications of SS1 give
+\begin{equation*}
+h(Bu,v)=h(Au,Av)=h(u,Bv),\qquad
+h(Bu,u)=h(Au,Au)\geq0.
+\tag{SS3}
+\end{equation*}
+The proved real self-adjoint theorem applies to this actual \(B\): its real eigenspaces give an orthogonal direct sum of \(V\), with every multiplicity retained. If \(Bu=\tau u\), \(u\ne0\), SS3 gives
+\(\tau h(u,u)=h(Au,Au)\geq0\), hence \(\tau\geq0\). Moreover
+\begin{equation*}
+\ker B=\ker A,\qquad AB=BA,\qquad
+A\ker(B-\tau I)\subset\ker(B-\tau I).
+\tag{SS4}
+\end{equation*}
+For the kernel equality one direction follows from \(B=-A^2\); in the other direction SS3 gives \(h(Au,Au)=0\), so \(Au=0\). The commuting identity is the full equality \(-A^3=-A^3\), and substitution proves the invariant-eigenspace assertion.
+
+For each positive eigenvalue \(\tau\), let \(\lambda=\sqrt{\tau}>0\), the positive real root constructed in the real-number chapter. Choose a vector \(u\) of original \(h\)-length one in its eigenspace; finite Gram--Schmidt provides such a vector. Define \(v=Au/\lambda\). Then SS1--SS3 give the complete identities
+\begin{equation*}
+\adjustbox{max width=\displaywidth}{$\displaystyle h(u,v)=\lambda^{-1}h(u,Au)=0,\qquad
+h(v,v)=\lambda^{-2}h(Au,Au)
+=\lambda^{-2}\tau h(u,u)=1,
+\qquad Au=\lambda v,\quad Av=-\lambda u.$} \tag{SS5}
+\end{equation*}
+Here \(h(u,Au)=-h(Au,u)=-h(u,Au)\), so it is zero over the original real field. The last identity uses the actual equation \(A^2u=-\tau u\), retaining both \(\lambda\) factors.
+
+The original \(h\)-orthogonal complement of \(\operatorname{span}\{u,v\}\) inside that eigenspace is \(A\)-invariant: for a vector \(w\) in the complement,
+\begin{equation*}
+h(Aw,u)=-h(w,Au)=-\lambda h(w,v)=0,\qquad
+h(Aw,v)=-h(w,Av)=\lambda h(w,u)=0.
+\tag{SS6}
+\end{equation*}
+Induction on its finite dimension constructs all pairs there. It cannot terminate in a positive-eigenvalue line, because SS5 would construct two orthogonal unit vectors in that line. Thus each positive eigenspace has even dimension, with one pair per two dimensions. Choose an \(h\)-orthonormal basis of \(\ker A\) by the proved Gram construction. Altogether there are \(k\) orthonormal kernel vectors and \(l\) ordered pairs, with \(k+2l=\dim V\). The actual operator is zero on those \(k\) vectors and has the full ordered block
+\begin{equation*}
+C_j=\begin{pmatrix}0&-\lambda_j\\ \lambda_j&0\end{pmatrix}
+\quad\hbox{on the ordered pair }(u_j,v_j),\qquad
+\lambda_j>0.
+\tag{SS7}
+\end{equation*}
+Equal positive numbers are allowed and all their pairs remain.
+
+Let \(S\) have, in the original coordinates \(b\), the columns of this entire constructed basis, and put \(C=\operatorname{diag}(0_k,C_1,\ldots,C_l)\). Orthogonality and the actual images in SS5 prove
+\begin{equation*}
+S^{\mathsf T}HS=I,\qquad MS=SC,\qquad
+S^{-1}=S^{\mathsf T}H,\qquad
+M=SCS^{-1}=SC S^{\mathsf T}H.
+\tag{SS8}
+\end{equation*}
+The columns form a basis, so \(S\) is invertible; multiplying the first equation by \(S^{-1}\) proves the displayed inverse formula. These are exact morphisms between the original coordinates and the displayed blocks, preserving \(H\) and every coordinate coefficient. They do not identify \(M\) numerically with \(C\).
+
+Complexify the original maps and inner product. In each pair,
+\begin{equation*}
+A(u_j+i v_j)=-i\lambda_j(u_j+i v_j),\qquad
+A(u_j-i v_j)=i\lambda_j(u_j-i v_j).
+\tag{SS9}
+\end{equation*}
+Both eigenvectors are nonzero and independent: their coefficients on the original real independent pair give determinant \(-2i\ne0\). They span its complexification, while each chosen kernel vector remains an eigenvector with eigenvalue zero. Each is nonzero, since its original squared norm is one. Thus the full complex spectrum is zero with multiplicity \(k\) and both signs \(i\lambda_j,-i\lambda_j\) for every pair. The real characteristic polynomial comparison retains the entire determinant factors:
+\begin{equation*}
+\begin{split}
+\det(tI-M)
+&=\det S\,\det(tI-C)\,\det(S^{-1})\\
+&=\det S\,t^k\prod_{j=1}^l(t^2+\lambda_j^2)\,\det(S^{-1}),\\
+\det S\,\det(S^{-1})&=\det(SS^{-1})=1.
+\end{split}
+\tag{SS10}
+\end{equation*}
+Every zero and repeated pair is accounted for. In dimension zero the basis is empty, both coordinate maps are the unique empty bijection, each determinant and empty product is one, and \(k=l=0\). This proves the entire real skew-adjoint decomposition used by the scalar positivity argument at its original finite-dimensional inner product.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}prerequisite-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}120-\allowbreak{}131}
+\unituses{\ref{ma:cc-real-finite-dimensional-spectral-theorem}, \ref{ma:negative-square-of-a-real-skew-adjoint-map-is-positive-and-has-the-same-kernel}, \ref{ma:positive-negative-square-eigenspaces-split-into-all-original-rotation-pairs}, \ref{ma:skew-adjoint-block-coordinate-map-retains-the-original-gram-factors}, \ref{ma:real-skew-adjoint-complex-spectrum-and-characteristic-polynomial-retain-all-pairs}}\end{unitnotes}
+
 \section{Real spectral theorem}
 \begin{standing}V is a finite-dimensional real inner-product space, A:V->V is real-linear and self-adjoint. Eigenvectors and orthonormal bases are real unless the displayed complexification is explicitly invoked. Dimension zero uses the empty basis and never a maximum on an empty sphere.\end{standing}
 \begin{theorem}[Every finite-dimensional real self-adjoint map has a real orthonormal eigenbasis]\label{ma:cc-real-finite-dimensional-spectral-theorem}
@@ -3551,7 +4335,8 @@ Every self-adjoint endomorphism of a finite-dimensional real inner-product space
 In dimension zero the empty basis suffices. Otherwise maximize \(\langle Av,v\rangle\) over the compact unit sphere, and call a maximizer \(v\). For each \(w\perp v\), differentiate \(\langle A(v+tw),v+tw\rangle/\langle v+tw,v+tw\rangle\) at \(t=0\). Its derivative vanishes, so \(\langle Av,w\rangle=0\); hence \(Av=\lambda v\) for \(\lambda=\langle Av,v\rangle\). Self-adjointness makes \(v^\perp\) invariant, since \(\langle Aw,v\rangle=\langle w,Av\rangle=0\) for \(w\perp v\). Induction on dimension gives an orthonormal eigenbasis of \(v^\perp\). Together with \(v\) it gives the asserted basis, with no distinct-eigenvalue assumption.
 \end{proof}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}prerequisite-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}95-\allowbreak{}95}
-\unituses{\texttt{OA:\allowbreak{}NCG-\allowbreak{}FOLIATIONS/\allowbreak{}characteristic-\allowbreak{}classes-\allowbreak{}and-\allowbreak{}the-\allowbreak{}weil-\allowbreak{}homomorphism\#\allowbreak{}7}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:finite-gram-residuals-and-projection}}\end{unitnotes}
+\unituses{\texttt{OA:\allowbreak{}NCG-\allowbreak{}FOLIATIONS/\allowbreak{}characteristic-\allowbreak{}classes-\allowbreak{}and-\allowbreak{}the-\allowbreak{}weil-\allowbreak{}homomorphism\#\allowbreak{}7}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:finite-gram-residuals-and-projection}}
+\unitalso{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}prerequisite-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}95-\allowbreak{}95}\end{unitnotes}
 \begin{standing}V is a finite-dimensional real inner-product space, A:V->V is real-linear and self-adjoint. Eigenvectors and orthonormal bases are real unless the displayed complexification is explicitly invoked. Dimension zero uses the empty basis and never a maximum on an empty sphere.\end{standing}
 \begin{lemma}[Real symmetric eigenspaces complexify exactly and distinct real eigenvalues have orthogonal eigenspaces]\label{ma:real-symmetric-eigenspaces-complexify-exactly}
 In dimension zero take the empty basis. Otherwise use Gram--Schmidt to choose real orthonormal coordinates. The real symmetric matrix \(A\), regarded as a complex matrix, is Hermitian. The real basis just proved complexifies to an eigenbasis of \(\mathbb C^d\), and every eigenvalue remains real. For real \(\lambda\), taking real and imaginary parts proves
@@ -3568,7 +4353,8 @@ Decompose a real vector into complex eigenvectors and take real parts. Thus the 
 Distinct eigenspaces are orthogonal. Choosing an orthonormal basis in each gives the required real basis, with all multiplicities retained.
 \end{lemma}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}prerequisite-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}101-\allowbreak{}112}
-\unituses{\ref{ma:cc-real-finite-dimensional-spectral-theorem}, \ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-gram-residuals-and-projection}}\end{unitnotes}
+\unituses{\ref{ma:cc-real-finite-dimensional-spectral-theorem}, \ref{ma:finite-coordinate-matrix-comparison}, \ref{ma:finite-gram-residuals-and-projection}}
+\unitalso{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}prerequisite-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}101-\allowbreak{}112}\end{unitnotes}
 
 \section{Semialgebraic asymptotics}
 \begin{standing}Semialgebraic means a finite Boolean combination of real polynomial equalities and strict inequalities. Parameters and quantified variables are real; complex coefficient spaces use their real and imaginary coordinates. A semialgebraic function is finite-valued on the stated final interval. A compact fiber is nonempty wherever a minimum or selection is asserted. Fractional expansions are after increasing the lower endpoint and contain finitely many positive powers. \end{standing}

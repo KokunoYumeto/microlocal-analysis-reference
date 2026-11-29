@@ -6,6 +6,608 @@
 The planned chapter studies convolution equations using the support, transform and division tools developed earlier. It records the additional conditions needed for global solutions and approximation.
 \end{chapterintro}
 
+\section{Analytic convolution solvability}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{example}[A translated first-derivative kernel solves an exponential datum with the positive differentiation sign]\label{ma:a-translated-first-derivative-kernel-solves-an-exponential-datum-with-the-positive-differentiation-sign-cc-l168}
+Take \(a=3/4\), \(X=(-2,2)\), \(\mu=\delta'_a\), and \(f(x)=e^{2x}\). By the distributional derivative convention,
+\end{example}
+\begin{proof}
+\begin{equation*}
+(\delta'_a*u)(x)
+ =-\left.\frac{d}{dy}u(x-y)\right|_{y=a}
+ =u'(x-a).
+\tag{L7}
+\end{equation*}
+Here \(X_\mu=X+a=(-5/4,11/4)\). Set
+\begin{equation*}
+u(t)=\frac12e^{2(t+a)}.
+\tag{L8}
+\end{equation*}
+Then \(u'(x-a)=e^{2x}=f(x)\) throughout \(X_\mu\). Both the plus sign and the translation by \(+a\) in (L8) matter. Every constant can be added to \(u\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}68-\allowbreak{}80}
+\unituses{\ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{example}[A resonant averaging kernel solves cosine forcing by a linear exponential prefactor]\label{ma:a-resonant-averaging-kernel-solves-cosine-forcing-by-a-linear-exponential-prefactor-cc-l168}
+Let \(\mu\) have density \(1/2\) on \([-1,1]\), take \(X=(-3,3)\), and let \(f(x)=\cos(\pi x)\) on \(X_\mu=(-2,2)\). For a complex parameter \(\lambda\),
+\begin{equation*}
+\mu*e^{\lambda x}=b(\lambda)e^{\lambda x},\qquad
+ b(\lambda)=\frac{\sinh\lambda}{\lambda},\quad b(0)=1.
+\tag{L9}
+\end{equation*}
+\end{example}
+\begin{proof}
+This follows by directly integrating \(e^{-\lambda y}/2\) over \([-1,1]\). At \(\lambda=i\pi\), \(b=0\), so a constant multiple of \(e^{i\pi x}\) cannot produce that forcing. Differentiate the integral identity with respect to \(\lambda\):
+\begin{equation*}
+\mu*(xe^{\lambda x})
+     =[b'(\lambda)+xb(\lambda)]e^{\lambda x}.
+\tag{L10}
+\end{equation*}
+Since \(b'(i\pi)=i/\pi\), the function \(-i\pi xe^{i\pi x}\) produces \(e^{i\pi x}\). Taking real parts gives the real smooth solution
+\begin{equation*}
+u(x)=\pi x\sin(\pi x),\qquad
+ \frac12\int_{-1}^{1}u(x-y)\,dy=\cos(\pi x).
+\tag{L11}
+\end{equation*}
+Resonance adds a polynomial factor; it does not obstruct this analytic right-hand side.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}84-\allowbreak{}102}
+\unituses{\ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{exercise}[Exercise1: a shifted second derivative solves exponential forcing and has exactly affine homogeneous freedom]\label{ma:exercise1-a-shifted-second-derivative-solves-exponential-forcing-and-has-exactly-affine-homogeneous-freedom-cc-l168}
+For \(X=(-3,5)\), \(\mu=\delta''_{-1/2}\), and \(f(x)=e^{3x}\), determine \(X_\mu\), the sign of \(\mu*u\), and one solution. Describe the homogeneous freedom for this kernel.
+\end{exercise}
+\begin{proof}
+\emph{Solution.} The support is \(\{-1/2\}\), so \(X_\mu=X-1/2=(-7/2,9/2)\). Two distributional derivatives give
+\begin{equation*}
+(\delta''_{-1/2}*u)(x)=
+ \left.\partial_y^2u(x-y)\right|_{y=-1/2}
+ =u''(x+1/2).
+\tag{S1}
+\end{equation*}
+The two chain-rule minus signs cancel. Taking \(u(t)=e^{3(t-1/2)}/9\) gives \(u''(x+1/2)=e^{3x}\). The difference of any two smooth solutions has second derivative zero on all of \(X\), because \(x+1/2\) ranges through \(X\). Its derivative is constant by the fundamental theorem of calculus, so the difference is affine. Every affine addition indeed leaves the equation unchanged.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}179-\allowbreak{}179}
+\unituses{\ref{ma:a-smooth-function-with-zero-second-derivative-on-an-interval-is-affine-cc-l168}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{exercise}[Exercise3: the closure of an asymmetric eroded interval remains compactly inside the larger equation domain]\label{ma:exercise3-the-closure-of-an-asymmetric-eroded-interval-remains-compactly-inside-the-larger-equation-domain-cc-l168}
+Let \(Y=(-7/3,5/2)\) and let the kernel support be \(\{-2/3,4/3\}\). Determine \(Y_\mu\) and its closure. If \(\overline Y\subset X\), prove that this closure is a compact subset of \(X_\mu\).
+\end{exercise}
+\begin{proof}
+\emph{Solution.} The two conditions are \(x+2/3\in Y\) and \(x-4/3\in Y\). Their intervals are \((-3,11/6)\) and \((-1,23/6)\), respectively, so
+\begin{equation*}
+Y_\mu=(-1,11/6),\qquad D=[-1,11/6].
+\tag{S4}
+\end{equation*}
+For every \(x\in D\), both \(x+2/3\) and \(x-4/3\) are in \(\overline Y\), hence in \(X\). Thus \(D\subset X_\mu\). It is closed and bounded, hence compact. Since \(X_\mu\) is open by the compact-support argument, compactness gives a positive neighborhood of \(D\) inside \(X_\mu\). The endpoints of \(D\) do not belong to \(Y_\mu\); using the closure does not change the domain where the local equation is asserted.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}206-\allowbreak{}206}
+\unituses{\ref{ma:the-closure-of-a-nonempty-eroded-bounded-convex-subdomain-is-a-compact-carrier-inside-the-full-equation-domain-cc-l168}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{lemma}[Analytic forcing has one L1 estimate against every regularized transpose test]\label{ma:analytic-forcing-has-one-l1-estimate-against-every-regularized-transpose-test-cc-l168}
+\begin{equation*}
+\left|\int f(x)\phi(x)\,dx\right|
+ \le C_K\sup_K|\widetilde f|\
+                 \|\check\mu*\psi*\phi\|_1.
+\tag{4.7}
+\end{equation*}
+This is a uniform estimate over every test function in \(Y_\mu\); the constants do not depend on its support, order or individual Fourier quotient.
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}507-\allowbreak{}513}
+\unituses{\ref{ma:the-common-analytic-functional-estimate-passes-from-entire-approximants-to-the-local-forcing-germ-cc-l168}, \ref{ma:actual-compact-smooth-tests-lie-in-the-quotient-banach-space-with-norm-bounded-by-their-regularized-l1-image-cc-l168}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{example}[The chosen even probability bump has exponential multiplier strictly between one and cosh two]\label{ma:the-chosen-even-probability-bump-has-exponential-multiplier-strictly-between-one-and-cosh-two-cc-l168}
+\emph{Solution.} The kernel density is strictly positive in \((-1,1)\), normalized to integral one, and even. Therefore \(c\) is its average of \(\cosh(2y)\). This continuous function equals one only at zero and is strictly between one and \(\cosh2\) for \(0<|y|<1\). Integrating over an interval where the strict inequalities hold proves \(1<c<\cosh2\). The kernel is nonzero and compact, so the theorem applies. Its smoothing of a point mass shows that it does not preserve every singularity; the analytic-forcing theorem requires no such preservation. The explicitly verified solution \(e^{2x}/c\) confirms this distinction for the chosen forcing.
+\end{example}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}269-\allowbreak{}269}
+\unituses{\ref{ma:the-positive-flat-exponential-bump-extends-smoothly-by-zero-and-has-positive-finite-mass-cc-l168}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{example}[A four-term smooth telescoping sum solves the specified boundary difference equation]\label{ma:a-four-term-smooth-telescoping-sum-solves-the-specified-boundary-difference-equation-cc-l168}
+Take \(X=(-2,2)\), \(\mu=\delta_0-\delta_1\), and \(f(x)=1/(2-x)\). Then \(X_\mu=(-1,2)\). The forcing is analytic on this interval and becomes unbounded as \(x\uparrow2\).
+
+Choose a smooth \(h\) with \(h(t)=0\) for \(t\le-7/4\) and \(h(t)=1\) for \(t\ge-5/4\). One explicit choice is
+\begin{equation*}
+B(s)=
+ \begin{cases}e^{-1/s},&s>0,\\0,&s\le0,\end{cases}
+ \qquad
+ h(t)=\frac{B(t+7/4)}{B(t+7/4)+B(-5/4-t)}.
+\tag{L14}
+\end{equation*}
+The denominator is positive everywhere, and the same flat-exponential argument as in Example 3 proves smoothness. On \(X\), set
+\end{example}
+\begin{proof}
+\begin{equation*}
+u(x)=\sum_{k=0}^{3}\frac{h(x-k)}{2-x+k}.
+\tag{L15}
+\end{equation*}
+All denominators are positive for \(x<2\), so \(u\) is smooth on \(X\). Subtracting the same sum at \(x-1\) telescopes:
+\begin{equation*}
+u(x)-u(x-1)=\frac{h(x)}{2-x}
+       -\frac{h(x-4)}{6-x}=\frac1{2-x}
+             \quad(-1<x<2).
+\tag{L16}
+\end{equation*}
+Indeed \(h(x)=1\) for \(x>-1\), and \(h(x-4)=0\) for \(x<2\). This example needs no control at the excluded endpoint \(x=2\). It also shows why bounded local solutions need not give a bounded solution on the whole domain.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}135-\allowbreak{}157}
+\unituses{\ref{ma:a-quotient-of-two-flat-exponentials-gives-the-exact-boundary-telescoping-cutoff-cc-l168}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{example}[No bounded function on the stated interval can solve the boundary finite-difference forcing]\label{ma:no-bounded-function-on-the-stated-interval-can-solve-the-boundary-finite-difference-forcing-cc-l168}
+For the explicit sum in (L15), subtract the sum with \(x\) replaced by \(x-1\). Relabel its index \(k+1\). The terms with indices \(1,2,3\) cancel, leaving exactly the two end terms in (L16). For \(-1<x<2\), their cutoff values are one and zero, respectively, so the difference is \(1/(2-x)\). All four denominators stay positive on \(X\), and the cutoff is smooth, so this is a smooth solution on the full domain. If another solution \(u\) were bounded by \(M\) throughout \(X\), then \(|u(x)-u(x-1)|\le2M\) on \(X_\mu=(-1,2)\). Its required value \(1/(2-x)\) tends to infinity as \(x\uparrow2\), a contradiction. Thus the global smooth conclusion cannot in general be strengthened to boundedness, even for this finite-support kernel.
+\end{example}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}275-\allowbreak{}275}
+\unituses{\ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{example}[Omitting smoothing reflection can change the result to its opposite nonzero function]\label{ma:omitting-smoothing-reflection-can-change-the-result-to-its-opposite-nonzero-function-cc-l168}
+For \(v(t)=e^{it}\), (S7)'s reflected smoothing is
+\((v*\check\psi)(x)=e^{ix}F_\psi(-1)\); unreflected smoothing is
+\((v*\psi)(x)=e^{ix}F_\psi(1)\).
+These need not agree. For example take a nonnegative even compact smooth bump \(\beta\) supported in \((-1/4,1/4)\), not zero, and \(\psi(t)=\beta(t-\pi/2)\). Its real \(F_\beta(1)>0\), since \(\cos t>0\) on the support. Then \(F_\psi(1)=-iF_\beta(1)\), whereas \(F_\psi(-1)=iF_\beta(1)\). The two smoothings are opposite nonzero functions. No evenness of \(\psi\) is assumed in the theorem.
+\end{example}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}252-\allowbreak{}255}
+\unituses{\ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{example}[A compact smooth probability kernel erases a point singularity and still solves an exponential analytic datum]\label{ma:a-compact-smooth-probability-kernel-erases-a-point-singularity-and-still-solves-an-exponential-analytic-datum-cc-l168}
+Let
+\begin{equation*}
+\beta(y)=
+ \begin{cases}
+ e^{-1/(1-y^2)},&|y|<1,\\
+ 0,&|y|\ge1,
+ \end{cases}
+ \quad Z=\int_{-1}^{1}\beta(y)\,dy,\quad
+ d\mu(y)=Z^{-1}\beta(y)\,dy .
+\tag{L12}
+\end{equation*}
+\end{example}
+\begin{proof}
+Every derivative of the inside expression is an exponential times a rational function whose only singular factors are powers of \(1-y^2\). As \(y\to\pm1\), \(e^{-1/(1-y^2)}(1-y^2)^{-m}\to0\) for each \(m\), by the exponential series or repeated elementary comparison. Thus all derivatives extend by zero, and \(\beta\in C_c^\infty\). Also \(Z>0\).
+
+For \(f(x)=e^{2x}\) on the full real line, define
+\begin{equation*}
+c=Z^{-1}\int_{-1}^{1}\beta(y)e^{-2y}\,dy
+   =Z^{-1}\int_{-1}^{1}\beta(y)\cosh(2y)\,dy>1.
+\tag{L13}
+\end{equation*}
+Evenness gives the second equality. The strict inequality follows because \(\cosh(2y)>1\) away from zero and \(\beta>0\) throughout \((-1,1)\). Then \(u(x)=e^{2x}/c\) is an entire solution by direct integration.
+
+This kernel erases a compact singularity: \(\mu*\delta_0=\mu\) is smooth, whereas \(\delta_0\) is not a smooth distribution. The last claim follows, for example, by testing smooth bumps of height one whose supports shrink to zero: \(\delta_0\) takes value one, whereas a locally bounded smooth density has integrals tending to zero. Nevertheless the analytic forcing above is solvable. Its solution is unbounded on the line, which is allowed by the global theorem.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}110-\allowbreak{}131}
+\unituses{\ref{ma:the-positive-flat-exponential-bump-extends-smoothly-by-zero-and-has-positive-finite-mass-cc-l168}, \ref{ma:the-chosen-even-probability-bump-has-exponential-multiplier-strictly-between-one-and-cosh-two-cc-l168}, \ref{ma:a-compact-smooth-kernel-smooths-delta0-although-delta0-is-not-a-smooth-distribution-cc-l168}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{example}[An analytic boundary blow-up has an explicit smooth finite-difference solution]\label{ma:an-analytic-boundary-blow-up-has-an-explicit-smooth-finite-difference-solution-cc-l168}
+Take \(X=(-2,2)\), \(\mu=\delta_0-\delta_1\), and \(f(x)=1/(2-x)\). Then \(X_\mu=(-1,2)\). The forcing is analytic on this interval and becomes unbounded as \(x\uparrow2\).
+\end{example}
+\begin{proof}
+Choose a smooth \(h\) with \(h(t)=0\) for \(t\le-7/4\) and \(h(t)=1\) for \(t\ge-5/4\). One explicit choice is
+\begin{equation*}
+B(s)=
+ \begin{cases}e^{-1/s},&s>0,\\0,&s\le0,\end{cases}
+ \qquad
+ h(t)=\frac{B(t+7/4)}{B(t+7/4)+B(-5/4-t)}.
+\tag{L14}
+\end{equation*}
+The denominator is positive everywhere, and the same flat-exponential argument as in Example 3 proves smoothness. On \(X\), set
+\begin{equation*}
+u(x)=\sum_{k=0}^{3}\frac{h(x-k)}{2-x+k}.
+\tag{L15}
+\end{equation*}
+All denominators are positive for \(x<2\), so \(u\) is smooth on \(X\). Subtracting the same sum at \(x-1\) telescopes:
+\begin{equation*}
+u(x)-u(x-1)=\frac{h(x)}{2-x}
+       -\frac{h(x-4)}{6-x}=\frac1{2-x}
+             \quad(-1<x<2).
+\tag{L16}
+\end{equation*}
+Indeed \(h(x)=1\) for \(x>-1\), and \(h(x-4)=0\) for \(x<2\). This example needs no control at the excluded endpoint \(x=2\). It also shows why bounded local solutions need not give a bounded solution on the whole domain.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}135-\allowbreak{}157}
+\unituses{\ref{ma:a-quotient-of-two-flat-exponentials-gives-the-exact-boundary-telescoping-cutoff-cc-l168}, \ref{ma:a-four-term-smooth-telescoping-sum-solves-the-specified-boundary-difference-equation-cc-l168}, \ref{ma:no-bounded-function-on-the-stated-interval-can-solve-the-boundary-finite-difference-forcing-cc-l168}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{exercise}[Exercise2: a squared averaging multiplier needs a quadratic resonant prefactor]\label{ma:exercise2-a-squared-averaging-multiplier-needs-a-quadratic-resonant-prefactor-cc-l168}
+Let the uniform averaging kernel of Example 2 be convolved with itself, and call the resulting kernel \(\nu\). Find a real solution of \(\nu*u=\cos(\pi x)\), and verify why the linear prefactor from Example 2 is insufficient.
+\end{exercise}
+\begin{proof}
+\emph{Solution.} Its exponential multiplier is \(c(\lambda)=b(\lambda)^2\), where \(b(\lambda)=\sinh\lambda/\lambda\). At \(\lambda_0=i\pi\), \(b=0\), \(b'=i/\pi\). Thus \(c(\lambda_0)=c'(\lambda_0)=0\) and
+\begin{equation*}
+c''(\lambda_0)=2b'(\lambda_0)^2=-2/\pi^2.
+\tag{S2}
+\end{equation*}
+Twice differentiating \(\nu*e^{\lambda x}=c(\lambda)e^{\lambda x}\) gives
+\(\nu*(x^2e^{\lambda_0x})=c''(\lambda_0)e^{\lambda_0x}\).
+Consequently
+\begin{equation*}
+u(x)=-\frac{\pi^2}{2}x^2\cos(\pi x)
+\tag{S3}
+\end{equation*}
+solves the real equation. The transform calculation is justified by parameter differentiation over the compact kernel support. For every affine polynomial \(a+dx\), convolution of \((a+dx)e^{\lambda_0x}\) is zero because both \(c\) and \(c'\) vanish. A degree-one prefactor therefore cannot produce the nonzero forcing. On a chosen open domain the equation is asserted only where the support \([-2,2]\) fits.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}190-\allowbreak{}190}
+\unituses{\ref{ma:a-resonant-averaging-kernel-solves-cosine-forcing-by-a-linear-exponential-prefactor-cc-l168}, \ref{ma:associativity-under-proper-triple-addition}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{exercise}[Exercise10: complex-neighborhood convergence is needed and the boundary example has no bounded solution]\label{ma:exercise10-complex-neighborhood-convergence-is-needed-and-the-boundary-example-has-no-bounded-solution-cc-l168}
+Explain why uniform entire approximation of \(f\) on the complex compact \(K\), rather than only smooth convergence on real \(D\), is used in the local estimate. Then verify the boundary solution of Example 4 and prove that no bounded \(u\) on \((-2,2)\) can solve that example.
+\end{exercise}
+\begin{proof}
+\emph{Solution.} For each \(\Phi\), the analytic functional has a supremum bound on a complex neighborhood of its carrier. Lemma 3.2 has the common bound on \(K\) for entire tests. Gaussian entire approximants converge uniformly to the local holomorphic extension \(\widetilde f\) on this very compact neighborhood. Continuity of the germ action permits their functional values to converge to \(v_\Phi(\widetilde f)\), while the uniform moment estimate yields \(|v_\Phi(\widetilde f)|\le C_K\|\Phi\|\sup_K|\widetilde f|\). Smooth convergence on the real carrier alone does not establish convergence in that holomorphic supremum topology. Analytic functionals can depend on arbitrarily high derivative information; their continuity has the precise complex-neighborhood hypothesis proved in the analytic-functional lesson.
+
+For the explicit sum in (L15), subtract the sum with \(x\) replaced by \(x-1\). Relabel its index \(k+1\). The terms with indices \(1,2,3\) cancel, leaving exactly the two end terms in (L16). For \(-1<x<2\), their cutoff values are one and zero, respectively, so the difference is \(1/(2-x)\). All four denominators stay positive on \(X\), and the cutoff is smooth, so this is a smooth solution on the full domain. If another solution \(u\) were bounded by \(M\) throughout \(X\), then \(|u(x)-u(x-1)|\le2M\) on \(X_\mu=(-1,2)\). Its required value \(1/(2-x)\) tends to infinity as \(x\uparrow2\), a contradiction. Thus the global smooth conclusion cannot in general be strengthened to boundedness, even for this finite-support kernel.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}271-\allowbreak{}271}
+\unituses{\ref{ma:the-common-analytic-functional-estimate-passes-from-entire-approximants-to-the-local-forcing-germ-cc-l168}, \ref{ma:a-four-term-smooth-telescoping-sum-solves-the-specified-boundary-difference-equation-cc-l168}, \ref{ma:no-bounded-function-on-the-stated-interval-can-solve-the-boundary-finite-difference-forcing-cc-l168}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{lemma}[The uniform transpose estimate extends to a bounded bilinear L1 functional represented by an L-infinity function]\label{ma:the-uniform-transpose-estimate-extends-to-a-bounded-bilinear-l1-functional-represented-by-an-l-infinity-function-cc-l168}
+On the linear subspace
+\(\mathcal R=\{\check\mu*\psi*\phi:\phi\in C_c^\infty(Y_\mu)\}\)
+of \(L^1(\mathbb R^n)\), define
+\begin{equation*}
+T(\check\mu*\psi*\phi)=\int f\phi .
+\tag{4.8}
+\end{equation*}
+Inequality (4.7) makes this well-defined, including two tests giving the same image, and bounds its norm by \(C_K\sup_K|\widetilde f|\). Normed complex Hahn--Banach extends it to all of \(L^1\). The full \(p=1\) representation in the linked Lebesgue-duality theorem gives a \(v\in L^\infty\) such that
+\begin{equation*}
+T(q)=\int v(x)q(x)\,dx,\qquad
+ \|v\|_\infty\le C_K\sup_K|\widetilde f|.
+\tag{4.9}
+\end{equation*}
+That theorem writes a conjugate on its representing density; absorb it into \(v\). Our distribution pairing remains bilinear.
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}515-\allowbreak{}528}
+\unituses{\ref{ma:analytic-forcing-has-one-l1-estimate-against-every-regularized-transpose-test-cc-l168}, \texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}hahn-\allowbreak{}banach-\allowbreak{}baire-\allowbreak{}and-\allowbreak{}the-\allowbreak{}basic-\allowbreak{}theorems-\allowbreak{}on-\allowbreak{}banach-\allowbreak{}spaces\#\allowbreak{}4}, \ref{ma:the-L1-dual-on-euclidean-space-is-Linfinity-with-exact-norm}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{lemma}[Two bilinear convolution transposes convert the bounded representative into the required local smooth solution]\label{ma:two-bilinear-convolution-transposes-convert-the-bounded-representative-into-the-required-local-smooth-solution-cc-l168}
+For a test \(\phi\) in \(Y_\mu\), compact supports, finite order of \(\mu\), and boundedness of \(v\) justify the two transposes below. Equivalently first differentiate the compact smooth kernels, use their uniform integrable bounds, and then apply the finite-order pairing:
+\begin{equation*}
+\begin{aligned}
+ \langle\mu*U,\phi\rangle
+ &=\int U(x)(\check\mu*\phi)(x)\,dx\\
+ &=\int v(t)(\psi*\check\mu*\phi)(t)\,dt\\
+ &=T(\check\mu*\psi*\phi)=\int f\phi.
+\end{aligned}
+\tag{4.12}
+\end{equation*}
+In the middle equality the inner integral is
+\(\int\psi(t-x)(\check\mu*\phi)(x)\,dx\);
+it uses \(\psi\), whereas \(U\) uses \(\check\psi\). Thus \(\mu*U=f\) distributionally on \(Y_\mu\). Both sides are smooth there, so the equality is pointwise. \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}546-\allowbreak{}558}
+\unituses{\ref{ma:the-uniform-transpose-estimate-extends-to-a-bounded-bilinear-l1-functional-represented-by-an-l-infinity-function-cc-l168}, \ref{ma:convolving-a-bounded-function-with-a-reflected-compact-smooth-kernel-gives-all-global-derivative-bounds-cc-l168}, \ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:associativity-under-proper-triple-addition}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{unit}[A weighted entire-quotient norm gives one analytic transpose estimate and a reflected smooth solution]\label{ma:a-weighted-entire-quotient-norm-gives-one-analytic-transpose-estimate-and-a-reflected-smooth-solution-cc-l168}
+Fix a nonzero compact smooth \(\psi\). Put
+\begin{equation*}
+\rho=\check\mu*\psi,\quad A=F_\rho,\quad
+ L=\operatorname{conv}\operatorname{supp}\rho,\quad
+ D=\overline{Y_\mu}.
+\tag{L2}
+\end{equation*}
+The norm in the full proof is
+\begin{equation*}
+\|\Phi\|=\sup_{\zeta\in\mathbb C^n}
+ |A(\zeta)\Phi(\zeta)|
+ e^{-H_L(\operatorname{Im}\zeta)-H_D(\operatorname{Im}\zeta)} .
+\tag{L3}
+\end{equation*}
+\end{unit}
+\begin{proof}
+Zeros of \(A\) do not make this norm degenerate. A nonzero entire multiplier is nonzero on some open set, and holomorphic identity then determines the entire quotient everywhere. More strongly, Cauchy's formula on a suitable translated circle bounds each quotient on a compact set by its product on a larger compact set. This proves completeness of the space in (L3).
+
+The convex quotient theorem places the analytic functional associated to \(\Phi\) on the real carrier \(D\). Its polynomial moments are
+\begin{equation*}
+v_\Phi(P)=P(i\partial_\zeta)\Phi(0).
+\tag{L4}
+\end{equation*}
+Every individual functional has a local holomorphic supremum bound. Baire's theorem in the complete quotient space turns those separate bounds into one bound valid for every \(\Phi\). Gaussian approximation in a fixed complex neighborhood then allows evaluation on \(f\), even when \(f\) is not entire.
+
+For an actual test \(\phi\) in \(Y_\mu\), this gives
+\begin{equation*}
+\left|\int f\phi\right|
+ \le C\sup_K|\widetilde f|\,
+                 \|\check\mu*\psi*\phi\|_1 .
+\tag{L5}
+\end{equation*}
+The test support and its derivative order do not change \(C\). Hahn--Banach extends the functional on these smoothed tests to \(L^1\). Its bounded representing function \(v\) yields
+\begin{equation*}
+U=v*\check\psi,\qquad
+ \|\partial^\alpha U\|_\infty
+ \le \|v\|_\infty\|\partial^\alpha\psi\|_1 .
+\tag{L6}
+\end{equation*}
+The two reflections have different roles: \(\check\mu\) enters the test, and \(\check\psi\) enters the solution. The full proof checks both transposes.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}25-\allowbreak{}62}
+\unituses{\ref{ma:the-support-function-weighted-space-of-entire-quotients-is-banach-and-controls-all-compact-derivatives-an01}, \ref{ma:every-weighted-entire-quotient-is-the-transform-of-a-unique-analytic-functional-on-the-specified-real-carrier-cc-l168}, \ref{ma:polynomial-and-entire-analytic-functional-moments-have-one-uniform-bound-on-the-weighted-quotient-space-cc-l168}, \ref{ma:the-common-analytic-functional-estimate-passes-from-entire-approximants-to-the-local-forcing-germ-cc-l168}, \ref{ma:analytic-forcing-has-one-l1-estimate-against-every-regularized-transpose-test-cc-l168}, \ref{ma:the-uniform-transpose-estimate-extends-to-a-bounded-bilinear-l1-functional-represented-by-an-l-infinity-function-cc-l168}, \ref{ma:convolving-a-bounded-function-with-a-reflected-compact-smooth-kernel-gives-all-global-derivative-bounds-cc-l168}, \ref{ma:two-bilinear-convolution-transposes-convert-the-bounded-representative-into-the-required-local-smooth-solution-cc-l168}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{exercise}[Exercise7: the two convolution transposes require reflection of the smoothing kernel]\label{ma:exercise7-the-two-convolution-transposes-require-reflection-of-the-smoothing-kernel-cc-l168}
+Starting from \(T(q)=\int vq\), prove both convolution transposes in (4.12) and the reflected smoothing \(U=v*\check\psi\). Show the difference between \(v*\check\psi\) and \(v*\psi\) on the bounded function \(v(t)=e^{it}\).
+\end{exercise}
+\begin{proof}
+\emph{Solution.} By definition,
+\((v*\check\psi)(x)=\int v(t)\psi(t-x)\,dt\).
+Pair it with \(\check\mu*\phi\), change the order of the absolutely integrable compact-kernel integral, and obtain
+\begin{equation*}
+\int U(x)(\check\mu*\phi)(x)\,dx
+ =\int v(t)\left[\int\psi(t-x)(\check\mu*\phi)(x)\,dx\right]dt
+ =\int v(t)(\psi*\check\mu*\phi)(t)\,dt.
+\tag{S7}
+\end{equation*}
+The first transpose is \(\langle\mu*U,\phi\rangle=\langle U,\check\mu*\phi\rangle\), obtained by changing \(x-y\) to the new \(x\) in the compact-distribution pairing. Finite order justifies that change using the corresponding finitely many smooth derivatives of the compact tests.
+
+For \(v(t)=e^{it}\), (S7)'s reflected smoothing is
+\((v*\check\psi)(x)=e^{ix}F_\psi(-1)\); unreflected smoothing is
+\((v*\psi)(x)=e^{ix}F_\psi(1)\).
+These need not agree. For example take a nonnegative even compact smooth bump \(\beta\) supported in \((-1/4,1/4)\), not zero, and \(\psi(t)=\beta(t-\pi/2)\). Its real \(F_\beta(1)>0\), since \(\cos t>0\) on the support. Then \(F_\psi(1)=-iF_\beta(1)\), whereas \(F_\psi(-1)=iF_\beta(1)\). The two smoothings are opposite nonzero functions. No evenness of \(\psi\) is assumed in the theorem.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}239-\allowbreak{}239}
+\unituses{\ref{ma:two-bilinear-convolution-transposes-convert-the-bounded-representative-into-the-required-local-smooth-solution-cc-l168}, \ref{ma:omitting-smoothing-reflection-can-change-the-result-to-its-opposite-nonzero-function-cc-l168}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{theorem}[Every smaller convex domain admits a globally bounded smooth solution with all derivatives controlled by a chosen smoothing kernel]\label{ma:every-smaller-convex-domain-admits-a-globally-bounded-smooth-solution-with-all-derivatives-controlled-by-a-chosen-smoothing-kernel-cc-l168}
+Let \(Y\) be bounded, open and convex, with \(\overline Y\subset X\). For every nonzero \(\psi\in C_c^\infty(\mathbb R^n)\), there is a bounded smooth function \(U\) on \(\mathbb R^n\) such that
+\begin{equation*}
+\mu*U=f\ \hbox{on }Y_\mu,\qquad
+ \|\partial^\alpha U\|_\infty\le
+       C\sup_K|\widetilde f|\,\|\partial^\alpha\psi\|_1
+             \quad(\alpha\in\mathbb N^n).
+\tag{4.1}
+\end{equation*}
+Here \(\widetilde f\) is a holomorphic extension near
+\(D=\overline{Y_\mu}\), \(K\) is a sufficiently small compact complex neighborhood of \(D\), and \(C\) depends on \(\mu,\psi,D,K\), but not on \(\alpha\). If \(Y_\mu\) is empty, take \(U=0\) and omit \(D,K\).
+\end{theorem}
+\begin{proof}
+Assume \(Y_\mu\ne\varnothing\). Since \(S\ne\varnothing\), choosing \(s_0\in S\) gives \(Y_\mu\subset Y+s_0\), so its closure \(D\) is bounded. It is compact and convex. Also
+\begin{equation*}
+D-S\subset\overline Y\subset X,\qquad D\subset X_\mu.
+\tag{4.2}
+\end{equation*}
+The first inclusion follows by taking limits in \(x-s\in Y\) for each fixed \(s\). The second uses the definition (1.2); compactness then supplies a positive margin inside the open set \(X_\mu\).
+
+Real-analytic power series extend \(f\) to a complex neighborhood of \(D\). They agree on overlapping sufficiently small real-centered polydisks: their real values agree, and repeated one-variable identity theorems extend that agreement to the connected complex intersections. The gluing argument and the Gaussian conclusion are proved in Lemma 4.1 of the preceding approximation lesson.
+
+Choose \(\chi\in C_c^\infty(X_\mu)\) equal to one near \(D\), and extend \(g=\chi f\) by zero to a smooth compactly supported function on the real space. The Gaussian entire functions
+\begin{equation*}
+G_j(z)=\left(\frac j\pi\right)^{n/2}
+       \int_{\mathbb R^n}e^{-j\sum_k(z_k-t_k)^2}g(t)\,dt
+\tag{4.3}
+\end{equation*}
+converge uniformly to \(\widetilde f\) on a fixed complex neighborhood of \(D\). Lemma 4.1 of the preceding lesson proves this for a general nonzero germ, including all vertical contour faces. Thus for sufficiently small \(\delta>0\), the compact convex set
+\begin{equation*}
+K=D+\{z\in\mathbb C^n:|z|\le\delta\}
+\tag{4.4}
+\end{equation*}
+is contained in that neighborhood and in the domain of \(\widetilde f\), and \(G_j\to\widetilde f\) uniformly on \(K\). The set \(D\) lies in its interior.
+
+Use this \(D\) in \(\mathcal B_D\). Lemma 3.1 gives continuity of \(v_\Phi\) on the holomorphic germs near \(D\). Pass to the limit in (3.8), with \(F=G_j\), to obtain the single bound
+\begin{equation*}
+|v_\Phi(\widetilde f)|
+       \le C_K\|\Phi\|_{\mathcal B_D}\sup_K|\widetilde f|.
+\tag{4.5}
+\end{equation*}
+For \(\phi\in C_c^\infty(Y_\mu)\), take \(\Phi=F_\phi\) and
+\(q=\rho*\phi=\check\mu*\psi*\phi\). Its support is contained in \(L+D\), so direct integration gives
+\begin{equation*}
+|A(\zeta)\Phi(\zeta)|=|F_q(\zeta)|
+       \le\|q\|_1e^{H_L(\operatorname{Im}\zeta)+H_D(\operatorname{Im}\zeta)}.
+\tag{4.6}
+\end{equation*}
+Consequently \(\Phi\in\mathcal B_D\) and
+\(\|\Phi\|_{\mathcal B_D}\le\|q\|_1\). The compact smooth distribution \(\phi\) itself is an analytic functional carried by \(D\) with transform \(F_\phi\). Uniqueness in Theorem AF1 identifies it with \(v_\Phi\). Its germ action is ordinary integration. Formula (4.5) becomes
+\begin{equation*}
+\left|\int f(x)\phi(x)\,dx\right|
+ \le C_K\sup_K|\widetilde f|\
+                 \|\check\mu*\psi*\phi\|_1.
+\tag{4.7}
+\end{equation*}
+This is a uniform estimate over every test function in \(Y_\mu\); the constants do not depend on its support, order or individual Fourier quotient.
+
+On the linear subspace
+\(\mathcal R=\{\check\mu*\psi*\phi:\phi\in C_c^\infty(Y_\mu)\}\)
+of \(L^1(\mathbb R^n)\), define
+\begin{equation*}
+T(\check\mu*\psi*\phi)=\int f\phi .
+\tag{4.8}
+\end{equation*}
+Inequality (4.7) makes this well-defined, including two tests giving the same image, and bounds its norm by \(C_K\sup_K|\widetilde f|\). Normed complex Hahn--Banach extends it to all of \(L^1\). The full \(p=1\) representation in the linked Lebesgue-duality theorem gives a \(v\in L^\infty\) such that
+\begin{equation*}
+T(q)=\int v(x)q(x)\,dx,\qquad
+ \|v\|_\infty\le C_K\sup_K|\widetilde f|.
+\tag{4.9}
+\end{equation*}
+That theorem writes a conjugate on its representing density; absorb it into \(v\). Our distribution pairing remains bilinear.
+
+Set
+\begin{equation*}
+U=v*\check\psi,\qquad
+ U(x)=\int v(t)\psi(t-x)\,dt.
+\tag{4.10}
+\end{equation*}
+Every derivative of the translated compact kernel is integrable. Difference quotients converge in \(L^1\), by the fundamental theorem of calculus and translation continuity, so differentiation under (4.10) gives
+\begin{equation*}
+\partial^\alpha U(x)=(-1)^{|\alpha|}
+       \int v(t)(\partial^\alpha\psi)(t-x)\,dt,\qquad
+ \|\partial^\alpha U\|_\infty\le
+              \|v\|_\infty\|\partial^\alpha\psi\|_1.
+\tag{4.11}
+\end{equation*}
+Translation continuity of these \(L^1\) kernels makes every derivative continuous. This proves smoothness and (4.1).
+
+For a test \(\phi\) in \(Y_\mu\), compact supports, finite order of \(\mu\), and boundedness of \(v\) justify the two transposes below. Equivalently first differentiate the compact smooth kernels, use their uniform integrable bounds, and then apply the finite-order pairing:
+\begin{equation*}
+\begin{aligned}
+ \langle\mu*U,\phi\rangle
+ &=\int U(x)(\check\mu*\phi)(x)\,dx\\
+ &=\int v(t)(\psi*\check\mu*\phi)(t)\,dt\\
+ &=T(\check\mu*\psi*\phi)=\int f\phi.
+\end{aligned}
+\tag{4.12}
+\end{equation*}
+In the middle equality the inner integral is
+\(\int\psi(t-x)(\check\mu*\phi)(x)\,dx\);
+it uses \(\psi\), whereas \(U\) uses \(\check\psi\). Thus \(\mu*U=f\) distributionally on \(Y_\mu\). Both sides are smooth there, so the equality is pointwise.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}459-\allowbreak{}468}
+\unituses{\ref{ma:the-closure-of-a-nonempty-eroded-bounded-convex-subdomain-is-a-compact-carrier-inside-the-full-equation-domain-cc-l168}, \ref{ma:local-real-analytic-extensions-glue-near-the-compact-real-carrier-cc-l168}, \ref{ma:gaussian-entire-regularizations-approximate-the-analytic-forcing-on-one-fixed-complex-neighborhood-cc-l168}, \ref{ma:the-common-analytic-functional-estimate-passes-from-entire-approximants-to-the-local-forcing-germ-cc-l168}, \ref{ma:actual-compact-smooth-tests-lie-in-the-quotient-banach-space-with-norm-bounded-by-their-regularized-l1-image-cc-l168}, \ref{ma:analytic-forcing-has-one-l1-estimate-against-every-regularized-transpose-test-cc-l168}, \ref{ma:the-uniform-transpose-estimate-extends-to-a-bounded-bilinear-l1-functional-represented-by-an-l-infinity-function-cc-l168}, \ref{ma:convolving-a-bounded-function-with-a-reflected-compact-smooth-kernel-gives-all-global-derivative-bounds-cc-l168}, \ref{ma:two-bilinear-convolution-transposes-convert-the-bounded-representative-into-the-required-local-smooth-solution-cc-l168}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{lemma}[Homogeneous exponential-polynomial corrections make consecutive local solutions summably close]\label{ma:homogeneous-exponential-polynomial-corrections-make-consecutive-local-solutions-summably-close-cc-l168}
+Theorem 4.1 supplies a global smooth \(V_j\) satisfying
+\(\mu*V_j=f\) on \(Z_j\). If \(Z_j\) is empty, use \(V_j=0\). Set \(u_1=V_1\) and \(u_2=V_2\). For \(j\ge3\), suppose \(u_{j-1}\) is globally smooth and satisfies the equation on \(Z_{j-1}\). Then
+\begin{equation*}
+\mu*(V_j-u_{j-1})=0\quad\hbox{on }Z_{j-1}.
+\tag{5.4}
+\end{equation*}
+Apply Theorem 5.1 of the preceding approximation lesson on the domain \(Y_{j-1}\). Its compact set is \(K_{j-2}\subset Y_{j-1}\), its derivative order is \(j\), and its tolerance is \(2^{-j}\). It gives a finite exponential-polynomial global homogeneous solution \(h_j\) such that
+\begin{equation*}
+\max_{|\alpha|\le j}\sup_{K_{j-2}}
+       |\partial^\alpha(V_j-u_{j-1}-h_j)|<2^{-j}.
+\tag{5.5}
+\end{equation*}
+Define \(u_j=V_j-h_j\). Subtracting \(h_j\) preserves the equation on \(Z_j\), and (5.5) says precisely that the successive corrected solutions differ by a summable amount on the indicated compact set.
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}585-\allowbreak{}597}
+\unituses{\ref{ma:every-smaller-convex-domain-admits-a-globally-bounded-smooth-solution-with-all-derivatives-controlled-by-a-chosen-smoothing-kernel-cc-l168}, \ref{ma:every-nonempty-open-convex-euclidean-set-has-an-explicit-bounded-convex-exhaustion-with-strict-compact-nesting-cc-l168}, \ref{ma:maximal-equation-domains-inherit-strict-nesting-and-exhaust-the-full-convolution-domain-cc-l168}, \ref{ma:exponential-polynomial-homogeneous-solutions-are-dense-on-every-open-convex-domain-l167-run3}, \ref{ma:an-empty-compact-convolution-equation-domain-gives-density-in-the-whole-smooth-space-l167-run3}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{lemma}[Summable correction errors give convergence in every smooth seminorm to one smooth function]\label{ma:summable-correction-errors-give-convergence-in-every-smooth-seminorm-to-one-smooth-function-cc-l168}
+Fix any compact \(Q\subset X\) and derivative order \(m\). There is \(J\ge\max(3,m)\) with \(Q\subset K_{J-2}\). For \(j\ge J\), nesting and (5.5) give the bound \(2^{-j}\) for each derivative of order at most \(m\) on \(Q\). Therefore, for \(b>a\ge J-1\),
+\begin{equation*}
+\max_{|\alpha|\le m}\sup_Q
+       |\partial^\alpha(u_b-u_a)|
+       \le \sum_{j=a+1}^{b}2^{-j}\le2^{-a}.
+\tag{5.6}
+\end{equation*}
+The sequence is Cauchy in every \(C^\infty(X)\) seminorm. The full completeness proof in Section 14.2 of the Banach foundation, obtained from uniform limits of derivatives on small balls and the fundamental theorem of calculus, gives a smooth limit \(u\) on all of \(X\). Equivalently the same small-ball argument shows that the limiting derivative fields are the derivatives of the limiting function. There is no need for a common global bound on the \(u_j\).
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}599-\allowbreak{}606}
+\unituses{\ref{ma:homogeneous-exponential-polynomial-corrections-make-consecutive-local-solutions-summably-close-cc-l168}, \ref{ma:smooth-test-space-completeness}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{exercise}[Exercise8: summable correction errors give a one-over-2048 tail with the necessary two-step domain margin]\label{ma:exercise8-summable-correction-errors-give-a-one-over-2048-tail-with-the-necessary-two-step-domain-margin-cc-l168}
+Give a numerical tail bound from (L17). If all relevant compact and derivative conditions hold for \(j\ge12\), bound the distance between \(u_{11}\) and the limit in that smooth seminorm. Explain the use of \(K_{j-2}\).
+\end{exercise}
+\begin{proof}
+\emph{Solution.} Sum the inequalities over \(j=12,13,\ldots\):
+\begin{equation*}
+\|u-u_{11}\|_{Q,m}\le\sum_{j=12}^{\infty}2^{-j}
+           =2^{-11}=1/2048.
+\tag{S8}
+\end{equation*}
+The difference before correction is homogeneous on the domain \(Y_{j-1}\). Its approximation compact set must lie inside that domain. The inclusion \(K_{j-2}\subset Y_{j-1}\) guarantees this. The closed set \(K_{j-1}\) can touch the boundary of \(Y_{j-1}\), so replacing \(K_{j-2}\) by it is not justified by the stated approximation theorem. Every fixed compact eventually lies in \(K_{j-2}\), which makes the smaller index sufficient for full convergence.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}257-\allowbreak{}257}
+\unituses{\ref{ma:homogeneous-exponential-polynomial-corrections-make-consecutive-local-solutions-summably-close-cc-l168}, \ref{ma:summable-correction-errors-give-convergence-in-every-smooth-seminorm-to-one-smooth-function-cc-l168}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{lemma}[Compact convolution preserves the local smooth limit and yields the equation on every compact equation carrier]\label{ma:compact-convolution-preserves-the-local-smooth-limit-and-yields-the-equation-on-every-compact-equation-carrier-cc-l168}
+Finally take a compact \(Q\subset X_\mu\). The compact set \(Q-S\) lies in \(X\), and hence \(Q\subset Z_N\) for some \(N\). All \(j\ge N\) satisfy \(\mu*u_j=f\) near \(Q\). A slightly larger compact neighborhood of \(Q\) inside \(X_\mu\), together with a fixed cutoff near \(S\), bounds each derivative of \(\mu*(u_j-u)\) by finitely many derivatives of \(u_j-u\) on a compact subset of \(X\). Their limits are zero. Thus \(\mu*u=f\) on \(Q\). As \(Q\) was arbitrary, (1.4) holds everywhere on \(X_\mu\). This completes the proof for every nonzero compact kernel. \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}608-\allowbreak{}608}
+\unituses{\ref{ma:compact-distribution-convolution-is-smooth-on-its-maximal-compatible-convex-equation-domain-cc-l168}, \ref{ma:maximal-equation-domains-inherit-strict-nesting-and-exhaust-the-full-convolution-domain-cc-l168}, \ref{ma:summable-correction-errors-give-convergence-in-every-smooth-seminorm-to-one-smooth-function-cc-l168}, \ref{ma:localization-gluing-and-support-relative-pairings}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{theorem}[Every nonzero compact convolution kernel admits smooth solutions for analytic data on convex domains]\label{ma:every-nonzero-compact-convolution-kernel-admits-smooth-solutions-for-analytic-data-on-convex-domains-cc-l168}
+Every real-analytic, possibly complex-valued function \(f\) on \(X_\mu\) has a solution \(u\in C^\infty(X)\) satisfying
+\begin{equation*}
+\mu*u=f\quad\hbox{on }X_\mu.
+\tag{1.4}
+\end{equation*}
+The distribution \(\mu\) need not be invertible and need not have finite support. The domain need not be bounded. The conclusion concerns smooth solutions; it imposes no uniform bound on their growth and no analytic regularity on them.
+
+Empty \(X\) or empty \(X_\mu\) gives the assertion by taking the zero function. We prove the remaining case in Section 5 after establishing the local estimate.
+\end{theorem}
+\begin{proof}
+We give the domain and convergence details. If \(X=\mathbb R^n\), interpret distance to its empty complement as \(+\infty\). Choose an integer \(N\) so the following sets are nonempty, and put \(r_j=N+j\):
+\begin{equation*}
+Y_j=\{x:|x|<r_j,\ 
+             \operatorname{dist}(x,\mathbb R^n\setminus X)>1/r_j\},
+ \qquad K_j=\overline{Y_j}.
+\tag{5.1}
+\end{equation*}
+Each \(Y_j\) is open, bounded and convex. For the last assertion, its distance condition is equivalent to
+\(x+\overline B(0,1/r_j)\subset X\), an intersection of translates of the convex set \(X\); intersect with the open ball. Compactness of the closed ball makes the strict distance condition open. Closure satisfies \(|x|\le r_j\) and distance at least \(1/r_j\), so
+\begin{equation*}
+K_j\subset Y_{j+1},\qquad \bigcup_jY_j=X.
+\tag{5.2}
+\end{equation*}
+The union assertion follows from positive distance at each point of the open set and \(r_j\to\infty\).
+
+Write \(Z_j=(Y_j)_\mu\). They are nested open convex sets and
+\begin{equation*}
+\overline{Z_j}\subset Z_{j+1},\qquad
+ \bigcup_j Z_j=X_\mu .
+\tag{5.3}
+\end{equation*}
+Indeed \(\overline{Z_j}-S\subset K_j\subset Y_{j+1}\). For \(x\in X_\mu\), its entire compact set \(x-S\) is contained in \(X\), hence in one \(Y_j\) by a finite subcover of this nested exhaustion. This proves the union. The same argument applies to \(Q-S\) for any compact \(Q\subset X_\mu\).
+
+Theorem 4.1 supplies a global smooth \(V_j\) satisfying
+\(\mu*V_j=f\) on \(Z_j\). If \(Z_j\) is empty, use \(V_j=0\). Set \(u_1=V_1\) and \(u_2=V_2\). For \(j\ge3\), suppose \(u_{j-1}\) is globally smooth and satisfies the equation on \(Z_{j-1}\). Then
+\begin{equation*}
+\mu*(V_j-u_{j-1})=0\quad\hbox{on }Z_{j-1}.
+\tag{5.4}
+\end{equation*}
+Apply Theorem 5.1 of the preceding approximation lesson on the domain \(Y_{j-1}\). Its compact set is \(K_{j-2}\subset Y_{j-1}\), its derivative order is \(j\), and its tolerance is \(2^{-j}\). It gives a finite exponential-polynomial global homogeneous solution \(h_j\) such that
+\begin{equation*}
+\max_{|\alpha|\le j}\sup_{K_{j-2}}
+       |\partial^\alpha(V_j-u_{j-1}-h_j)|<2^{-j}.
+\tag{5.5}
+\end{equation*}
+Define \(u_j=V_j-h_j\). Subtracting \(h_j\) preserves the equation on \(Z_j\), and (5.5) says precisely that the successive corrected solutions differ by a summable amount on the indicated compact set.
+
+Fix any compact \(Q\subset X\) and derivative order \(m\). There is \(J\ge\max(3,m)\) with \(Q\subset K_{J-2}\). For \(j\ge J\), nesting and (5.5) give the bound \(2^{-j}\) for each derivative of order at most \(m\) on \(Q\). Therefore, for \(b>a\ge J-1\),
+\begin{equation*}
+\max_{|\alpha|\le m}\sup_Q
+       |\partial^\alpha(u_b-u_a)|
+       \le \sum_{j=a+1}^{b}2^{-j}\le2^{-a}.
+\tag{5.6}
+\end{equation*}
+The sequence is Cauchy in every \(C^\infty(X)\) seminorm. The full completeness proof in Section 14.2 of the Banach foundation, obtained from uniform limits of derivatives on small balls and the fundamental theorem of calculus, gives a smooth limit \(u\) on all of \(X\). Equivalently the same small-ball argument shows that the limiting derivative fields are the derivatives of the limiting function. There is no need for a common global bound on the \(u_j\).
+
+Finally take a compact \(Q\subset X_\mu\). The compact set \(Q-S\) lies in \(X\), and hence \(Q\subset Z_N\) for some \(N\). All \(j\ge N\) satisfy \(\mu*u_j=f\) near \(Q\). A slightly larger compact neighborhood of \(Q\) inside \(X_\mu\), together with a fixed cutoff near \(S\), bounds each derivative of \(\mu*(u_j-u)\) by finitely many derivatives of \(u_j-u\) on a compact subset of \(X\). Their limits are zero. Thus \(\mu*u=f\) on \(Q\). As \(Q\) was arbitrary, (1.4) holds everywhere on \(X_\mu\). This completes the proof for every nonzero compact kernel. \(\square\)
+
+The local construction controls derivatives through the chosen smooth kernel \(\psi\). The summable corrections impose compatibility on compact sets, not a global boundedness or analytic-regularity conclusion. Homogeneous solutions may be added to any solution.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}315-\allowbreak{}322}
+\unitcredit{Lars Hörmander, \emph{Convolution Equations in Convex Domains} (1968)}
+\unituses{\ref{ma:every-smaller-convex-domain-admits-a-globally-bounded-smooth-solution-with-all-derivatives-controlled-by-a-chosen-smoothing-kernel-cc-l168}, \ref{ma:every-nonempty-open-convex-euclidean-set-has-an-explicit-bounded-convex-exhaustion-with-strict-compact-nesting-cc-l168}, \ref{ma:maximal-equation-domains-inherit-strict-nesting-and-exhaust-the-full-convolution-domain-cc-l168}, \ref{ma:homogeneous-exponential-polynomial-corrections-make-consecutive-local-solutions-summably-close-cc-l168}, \ref{ma:summable-correction-errors-give-convergence-in-every-smooth-seminorm-to-one-smooth-function-cc-l168}, \ref{ma:compact-convolution-preserves-the-local-smooth-limit-and-yields-the-equation-on-every-compact-equation-carrier-cc-l168}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}562-\allowbreak{}610}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{lemma}[The local-to-global solution mechanism needs a compact domain gap and summable homogeneous corrections]\label{ma:the-local-to-global-solution-mechanism-needs-a-compact-domain-gap-and-summable-homogeneous-corrections-cc-l168}
+Choose bounded convex \(Y_j\) with compact closure \(K_j\), \(K_j\subset Y_{j+1}\), and union \(X\). Let \(Z_j=(Y_j)_\mu\). Their closures fit inside the next \(Z_j\), and their union is \(X_\mu\). Compactness of the entire translated kernel support proves that union assertion.
+\end{lemma}
+\begin{proof}
+Take local global smooth solutions \(V_j\). The difference \(V_j-u_{j-1}\) solves the homogeneous equation on \(Z_{j-1}\). Approximate it on \(K_{j-2}\), through derivative order \(j\), by a global homogeneous exponential-polynomial \(h_j\). Then \(u_j=V_j-h_j\) still solves the equation on \(Z_j\), and
+\begin{equation*}
+\max_{|\alpha|\le j}\sup_{K_{j-2}}
+       |\partial^\alpha(u_j-u_{j-1})|<2^{-j}.
+\tag{L17}
+\end{equation*}
+The two-index separation ensures that the approximation compact set is inside the domain on which the difference is homogeneous. Every fixed compact set and derivative order eventually fit these bounds. Summing the geometric tail proves convergence in every smooth seminorm. Convolution with the fixed compact distribution is continuous for those seminorms, so the limit solves the equation throughout \(X_\mu\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}161-\allowbreak{}169}
+\unituses{\ref{ma:homogeneous-exponential-polynomial-corrections-make-consecutive-local-solutions-summably-close-cc-l168}, \ref{ma:summable-correction-errors-give-convergence-in-every-smooth-seminorm-to-one-smooth-function-cc-l168}, \ref{ma:compact-convolution-preserves-the-local-smooth-limit-and-yields-the-equation-on-every-compact-equation-carrier-cc-l168}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{unit}[Every analytic forcing on the maximal equation domain of a convex set has a smooth convolution solution]\label{ma:every-analytic-forcing-on-the-maximal-equation-domain-of-a-convex-set-has-a-smooth-convolution-solution-cc-l168}
+Our convention is
+\begin{equation*}
+(\mu*u)(x)=\mu_y(u(x-y)),\qquad
+ X_\mu=\{x:x-\operatorname{supp}\mu\subset X\}.
+\tag{L1}
+\end{equation*}
+For \(0\ne\mu\in\mathcal E'(\mathbb R^n)\), an open convex \(X\), and every real-analytic \(f\) on \(X_\mu\), there is a smooth \(u\) on \(X\) satisfying \(\mu*u=f\) on \(X_\mu\). ``Real analytic'' allows complex values. The input need not extend to an entire function. The output is smooth; no analytic regularity or global boundedness is asserted.
+
+If \(X_\mu\) is empty, the equation has no points at which it must hold, and \(u=0\) suffices. A nonempty \(X\) can still have empty \(X_\mu\): the translations demanded by the entire support of the kernel may not fit.
+\end{unit}
+\begin{proof}
+The construction has two scales. On every smaller convex domain \(Y\) with compact closure inside \(X\), a transpose estimate gives a globally defined bounded smooth solution of the equation on \(Y_\mu\). On successively larger \(Y\), homogeneous exponential-polynomial corrections make the local solutions converge on every compact subset of \(X\). Their global bounds need not stay uniform.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}11-\allowbreak{}21}
+\unitcredit{Lars Hörmander, \emph{Convolution Equations in Convex Domains} (1968)}
+\unituses{\ref{ma:every-nonzero-compact-convolution-kernel-admits-smooth-solutions-for-analytic-data-on-convex-domains-cc-l168}, \ref{ma:compact-distribution-convolution-is-smooth-on-its-maximal-compatible-convex-equation-domain-cc-l168}}\end{unitnotes}
+\begin{standing}Dimension n>=1, complex-linear bilinear distribution pairings, and negative Fourier exponential. The kernel mu is any nonzero compact distribution, with S its full support. X is open and convex, possibly empty or unbounded, and X\_mu=\{x:x-S subset X\}; empty equation domains are permitted and then the equation is vacuous. The forcing is possibly complex-valued real analytic on X\_mu, without an entire extension assumption. The asserted solution is smooth on X, with no global growth or analytic-\allowbreak{}regularity guarantee. In the local construction psi is any fixed nonzero compact smooth function, not necessarily even and without a small-support restriction. rho=check(mu)*psi is nonzero compact smooth; A is its entire transform and L its compact convex support hull. The quotient space uses a nonempty compact convex real D and the exact pure support-function weight, without an additional polynomial factor. \end{standing}
+\begin{exercise}[Exercise9: the compact probability kernel has exponential multiplier strictly between one and cosh two]\label{ma:exercise9-the-compact-probability-kernel-has-exponential-multiplier-strictly-between-one-and-cosh-two-cc-l168}
+For the compact smooth probability kernel of Example 3, prove \(1<c<\cosh2\). Decide whether its smoothing of \(\delta_0\) prevents the analytic-forcing theorem from applying.
+\end{exercise}
+\begin{proof}
+\emph{Solution.} The kernel density is strictly positive in \((-1,1)\), normalized to integral one, and even. Therefore \(c\) is its average of \(\cosh(2y)\). This continuous function equals one only at zero and is strictly between one and \(\cosh2\) for \(0<|y|<1\). Integrating over an interval where the strict inequalities hold proves \(1<c<\cosh2\). The kernel is nonzero and compact, so the theorem applies. Its smoothing of a point mass shows that it does not preserve every singularity; the analytic-forcing theorem requires no such preservation. The explicitly verified solution \(e^{2x}/c\) confirms this distinction for the chosen forcing.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}forcing-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}convolution-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}267-\allowbreak{}267}
+\unituses{\ref{ma:the-chosen-even-probability-bump-has-exponential-multiplier-strictly-between-one-and-cosh-two-cc-l168}, \ref{ma:a-compact-smooth-kernel-smooths-delta0-although-delta0-is-not-a-smooth-distribution-cc-l168}, \ref{ma:every-nonzero-compact-convolution-kernel-admits-smooth-solutions-for-analytic-data-on-convex-domains-cc-l168}}\end{unitnotes}
+
 \section{Anisotropic gaussian resolvents}
 \begin{standing}Euclidean dimension n>=1 unless the line is specified; all distributions and Fourier transpose pairings are complex linear. F uses exp(-i x dot xi), G uses (2pi)\textasciicircum{}(-n) exp(i x dot xi). P\_N is the maximum of bracket-weight N and derivatives through order N. Functions integrated against Lebesgue measure are measurable; the polynomial-growth assertion concerns such functions, and the more general cited provider allows an integrable compact part. Positive-half-line support means closed support contained in [0,infinity), including point-supported distributions. Convolution in that theorem is the actual proper D-prime convolution, identified with its unique tempered extension. Gaussian k is a positive integer; rho may be complex where stated and is real in (0,1) for positivity, mass and critical peaks. The logarithmic model has a>0, is smooth on all x>0, equals log(1/x)\textasciicircum{}(-a) on (0,1/2), and is zero outside [0,1]; its value at zero is immaterial. B is a fixed real symmetric positive definite matrix, and the full factor D=sqrt(det B)>0 is retained. No uniform-in-B bound, solution at a forbidden spectral denominator, or convergence of the Gaussian series outside the open unit disk is asserted. \end{standing}
 \begin{exercise}[An anisotropic Gaussian resolvent retains its full determinant factor in every derivative limit and critical peak]\label{ma:an-anisotropic-gaussian-resolvent-retains-its-full-determinant-factor-in-every-derivative-limit-and-critical-peak-an01}
@@ -136,6 +738,459 @@ The weights are never zero. At each support point choose a test supported close 
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}causal-\allowbreak{}point-\allowbreak{}sources-\allowbreak{}and-\allowbreak{}characteristic-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}518-\allowbreak{}518}
 \unituses{\ref{ma:repeated-exponentially-weighted-causal-integral}, \ref{ma:locally-finite-lattice-point-masses-and-their-derivatives}, \ref{ma:convolution-on-properly-summing-supports}, \ref{ma:associativity-under-proper-triple-addition}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}}\end{unitnotes}
+
+\section{Convex convolution approximation}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{example}[An empty local equation domain still admits dense period-two exponential approximants]\label{ma:an-empty-local-equation-domain-still-admits-dense-period-two-exponential-approximants-l167-run3}
+Let \(\mu=\delta_0-\delta_2\) and \(X=(-3/4,3/4)\). Then
+\begin{equation*}
+X_\mu=X\cap(X+2)=\varnothing.
+\tag{L21}
+\end{equation*}
+The local equation imposes no condition. Nevertheless the restrictions of the two-periodic exponentials \(e^{i\pi kx}\) are dense in all smooth functions on \(X\).
+\end{example}
+\begin{proof}
+Here is a direct construction. For a compact observation set \(K\subset X\), choose \(\chi\in C_c^\infty(X)\) equal to one near \(K\), and extend \(w=\chi u\) by zero. Its periodization
+\begin{equation*}
+p(x)=\sum_{\ell\in\mathbb Z}w(x-2\ell)
+\tag{L22}
+\end{equation*}
+is smooth and two-periodic. The supports in different translates are disjoint and the sum is locally finite. On \(X\) only the term \(\ell=0\) can occur, so \(p=u\) near \(K\). For
+\begin{equation*}
+c_k=\frac12\int_{-1}^{1}p(x)e^{-i\pi kx}\,dx,
+\tag{L23}
+\end{equation*}
+integration by parts \(N\) times, with all periodic endpoint terms canceling, gives
+\(|c_k|\leq C_N|k|^{-N}\) for \(k\ne0\).
+For any fixed derivative order \(m\), choosing \(N>m+1\) makes the differentiated Fourier series absolutely and uniformly convergent. To identify its sum, use the period-two Fejér kernel
+\begin{equation*}
+K_N(t)=\frac1{2(N+1)}
+                 \left|\sum_{k=0}^N e^{i\pi kt}\right|^2.
+\tag{L24}
+\end{equation*}
+It is nonnegative, and integrating its finite expansion on \([-1,1]\) gives integral one: unequal frequencies integrate to zero and the \(N+1\) diagonal terms each integrate to two. If \(\delta\leq|t|\leq1\), the finite geometric sum gives
+\begin{equation*}
+K_N(t)\leq
+       \frac1{2(N+1)\sin^2(\pi\delta/2)}.
+\tag{L25}
+\end{equation*}
+Thus its mass outside any neighborhood of zero tends to zero. Splitting its convolution with the uniformly continuous periodic \(p\) at that neighborhood proves uniform convergence to \(p\). Expanding the same finite kernel shows these convolutions are the Cesàro means of the Fourier partial sums. The already absolutely convergent Fourier series has the same Cesàro limit as its ordinary sum, so that sum is \(p\). Uniform convergence of every differentiated series and the fundamental theorem of calculus identify the corresponding derivatives with those of \(p\). Fourier partial sums therefore approximate \(u\) with every prescribed finite collection of derivatives on \(K\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}177-\allowbreak{}182}
+\unituses{\ref{ma:a-compact-cutoff-on-the-short-interval-periodizes-smoothly-and-preserves-every-prescribed-local-germ-l167-run3}, \ref{ma:fourier-partial-sums-of-a-smooth-periodic-function-converge-with-every-fixed-derivative-l167-run3}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{exercise}[Exercise1: derivative-kernel signs and every polynomial-exponential homogeneous solution]\label{ma:exercise1-derivative-kernel-signs-and-every-polynomial-exponential-homogeneous-solution-l167-run3}
+For \(\mu=\delta'_a\), derive all three identities in (L8), including the reflected symbol, and identify every polynomial-exponential homogeneous solution.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Since \(\partial_yu(x-y)=-u'(x-y)\), pairing with \(\delta'_a\) gives \(u'(x-a)\). Pairing with \(e^{-iy\zeta}\) gives \(i\zeta e^{-ia\zeta}\), and replacing \(\zeta\) by \(-\zeta\) gives \(-i\zeta e^{ia\zeta}\). A homogeneous \(f(x)e^{ix\lambda}\) has derivative zero everywhere, so it is constant. More explicitly, its derivative equation is \(f'+i\lambda f=0\). If \(\lambda\ne0\), the highest coefficient of a nonzero polynomial \(f\) cannot vanish in this equation. If \(\lambda=0\), \(f'=0\), so \(f\) is constant. The zero polynomial gives the zero solution at any frequency.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}213-\allowbreak{}213}
+\unituses{\ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{lemma}[Eroding an open convex set by a nonempty compact support gives an open convex equation domain]\label{ma:eroding-an-open-convex-set-by-a-nonempty-compact-support-gives-an-open-convex-equation-domain-l167-run3}
+Let \(X\subset\mathbb R^n\) be open and convex and set
+\begin{equation*}
+X_\mu=\{x:x-\operatorname{supp}\mu\subset X\},\qquad
+ N_\mu(X)=\{u\in C^\infty(X):\mu*u=0\text{ in }X_\mu\}.
+\tag{2.1}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The set \(X_\mu\) may be empty. It is open: at a point in it, the compact set \(x-\operatorname{supp}\mu\) has positive distance from the complement of \(X\), and a sufficiently small translation remains inside \(X\). It is convex because each set \(X+y\), \(y\in\operatorname{supp}\mu\), is convex and \(X_\mu\) is their intersection.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}413-\allowbreak{}419}
+\unituses{\ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:compact-kernel-support-makes-the-maximal-compatible-equation-domain-open-cc-l170}, \ref{ma:the-maximal-compatible-equation-domain-is-convex-when-the-solution-domain-is-convex-cc-l170}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{lemma}[The local homogeneous solution space is closed and is all smooth functions for an empty equation domain]\label{ma:the-local-homogeneous-solution-space-is-closed-and-is-all-smooth-functions-for-an-empty-equation-domain-l167-run3}
+Consequently \(N_\mu(X)\) is a closed subspace of \(C^\infty(X)\), and the restrictions of \(E_\mu\) lie in it. If \(X_\mu=\varnothing\), the condition is empty and \(N_\mu(X)=C^\infty(X)\).
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}423-\allowbreak{}423}
+\unituses{\ref{ma:finite-order-compact-convolution-is-continuous-between-the-two-local-smooth-spaces-l167-run3}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{lemma}[The convex hull of a compact annihilator support remains compactly inside its convex solution domain]\label{ma:the-convex-hull-of-a-compact-annihilator-support-remains-compactly-inside-its-convex-solution-domain-l167-run3}
+Define the nonempty compact convex sets
+\begin{equation*}
+K_v=\operatorname{conv}\operatorname{supp}v,\qquad
+ K_-=\operatorname{conv}\operatorname{supp}\check\mu
+                 =-\operatorname{conv}\operatorname{supp}\mu.
+\tag{5.4}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Their compactness follows by reducing each finite convex combination in \(\mathbb R^n\) to at most \(n+1\) points using affine dependence. The resulting hull is the continuous image of a compact support product and the closed coefficient simplex. Since \(X\) is convex and contains the support of \(v\), it contains \(K_v\); compactness then gives a positive neighborhood of \(K_v\) inside \(X\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}741-\allowbreak{}748}
+\unituses{\ref{ma:the-convex-hull-of-a-compact-set-in-finite-dimension-is-compact-through-at-most-d-plus-one-point-representations-an01}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{lemma}[Every global smooth solution of a double translation difference is p plus xq with periodic smooth p and q]\label{ma:every-global-smooth-solution-of-a-double-translation-difference-is-p-plus-xq-with-periodic-smooth-p-and-q-l167-run3}
+A smooth global homogeneous solution has the form
+\begin{equation*}
+u(x)=p(x)+xq(x),\qquad p,q\text{ smooth and }a\text{-periodic}.
+\tag{L12}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Indeed \(g(x)=u(x)-u(x-a)\) is periodic by the homogeneous equation. Set \(q=g/a\) and \(p=u-xq\). Then
+\(p(x)-p(x-a)=g(x)-a q(x)=0\).
+Conversely the second difference of (L12) is zero. Fourier partial sums for \(p,q\) converge with every fixed derivative: integrating their coefficients by parts arbitrarily many times gives bounds by every negative power of the integer frequency. On a bounded interval, multiplying the second sum by \(x\) preserves each fixed derivative convergence. This gives an explicit approximation by (L11).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}91-\allowbreak{}98}
+\unituses{\ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{lemma}[The asymmetric planar atomic kernel erodes the displayed rectangle to the open unit square]\label{ma:the-asymmetric-planar-atomic-kernel-erodes-the-displayed-rectangle-to-the-open-unit-square-l167-run3}
+The three membership conditions are \((x_1,x_2)\in X\), \((x_1-2,x_2)\in X\), and \((x_1,x_2-1)\in X\). They give
+\[
+ x_1\in(-3,1)\cap(-1,3)=(-1,1),\qquad
+ x_2\in(-2,1)\cap(-1,2)=(-1,1).
+\]
+Thus \(X_\mu=(-1,1)^2\). The rectangle has coordinate margins \(1/2\) and \(3/4\) inside it. The pentagon has coordinate ranges \([-5/2,1/2]\) and \([-5/4,1/4]\); their distances from the four sides of \(X\) are \(1/2,1/2,3/4,3/4\). Convexity includes every point between the listed vertices with the same coordinate bounds.
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}228-\allowbreak{}233}
+\unituses{\ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}, \ref{ma:euclidean-compactness-equivalences}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{example}[A shifted first derivative has constant homogeneous solutions and the reflected quotient carrier]\label{ma:a-shifted-first-derivative-has-constant-homogeneous-solutions-and-the-reflected-quotient-carrier-l167-run3}
+Let \(\mu=\delta'_a\) on the line, with \(a=3/4\). The derivative distribution acts by \(\delta'_a(\phi)=-\phi'(a)\). Consequently
+\begin{equation*}
+\mu*u(x)=u'(x-a),\qquad
+ F_\mu(\zeta)=i\zeta e^{-ia\zeta},\qquad
+ B(\zeta)=-i\zeta e^{ia\zeta}.
+\tag{L8}
+\end{equation*}
+\end{example}
+\begin{proof}
+Take \(X=(-2,2)\). Then \(X_\mu=(a-2,a+2)\), and the local equation says \(u'=0\) throughout \(X\). Its solutions are constants.
+At a characteristic frequency the polynomial factor must also be constant: the only zero of \(B\) is the simple zero at the origin. Thus \(E_\mu\) consists exactly of constants, and approximation is equality in this example.
+
+For \(v=\delta_{-1}-\delta_1\), the transform is \(2i\sin\zeta\), and its quotient is
+\begin{equation*}
+G(\zeta)=-2e^{-ia\zeta}\frac{\sin\zeta}{\zeta}.
+\tag{L9}
+\end{equation*}
+The apparent singularity at zero is removable. The quotient's carrier is \([a-1,a+1]\), because \(\sin\zeta/\zeta\) is the transform of the probability measure with constant density \(1/2\) on \([-1,1]\). Multiplication by \(-2e^{-ia\zeta}\) scales and translates that measure. The reflected derivative carrier is \(\{-a\}\), and their sum is \([-1,1]=\operatorname{conv}\operatorname{supp}v\). All signs locate the carrier correctly.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}61-\allowbreak{}76}
+\unituses{\ref{ma:exercise1-derivative-kernel-signs-and-every-polynomial-exponential-homogeneous-solution-l167-run3}, \ref{ma:the-shifted-derivative-annihilator-quotient-is-a-translated-interval-measure-transform-l167-run3}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{example}[A double translation difference has affine exponential modes and periodic affine decomposition]\label{ma:a-double-translation-difference-has-affine-exponential-modes-and-periodic-affine-decomposition-l167-run3}
+Let \(a>0\) and
+\begin{equation*}
+\mu=(\delta_0-\delta_a)*(\delta_0-\delta_a)
+             =\delta_0-2\delta_a+\delta_{2a}.
+\tag{L10}
+\end{equation*}
+The reflected symbol is \(B(\zeta)=(1-e^{ia\zeta})^2\). Its zeros \(2\pi k/a\) have order two, so the polynomial solutions at each frequency have the form
+\begin{equation*}
+(A+Bx)e^{2\pi ikx/a}.
+\tag{L11}
+\end{equation*}
+\end{example}
+\begin{proof}
+To see that there are no higher-degree polynomial factors, the second difference of a polynomial of degree \(d\geq2\) has leading coefficient \(a^2d(d-1)\) times its original leading coefficient and degree \(d-2\).
+
+A smooth global homogeneous solution has the form
+\begin{equation*}
+u(x)=p(x)+xq(x),\qquad p,q\text{ smooth and }a\text{-periodic}.
+\tag{L12}
+\end{equation*}
+Indeed \(g(x)=u(x)-u(x-a)\) is periodic by the homogeneous equation. Set \(q=g/a\) and \(p=u-xq\). Then
+\(p(x)-p(x-a)=g(x)-a q(x)=0\).
+Conversely the second difference of (L12) is zero. Fourier partial sums for \(p,q\) converge with every fixed derivative: integrating their coefficients by parts arbitrarily many times gives bounds by every negative power of the integer frequency. On a bounded interval, multiplying the second sum by \(x\) preserves each fixed derivative convergence. This gives an explicit approximation by (L11).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}78-\allowbreak{}98}
+\unituses{\ref{ma:every-global-smooth-solution-of-a-double-translation-difference-is-p-plus-xq-with-periodic-smooth-p-and-q-l167-run3}, \ref{ma:a-second-polynomial-difference-lowers-positive-degree-by-two-with-leading-coefficient-a-squared-d-times-d-minus-one-l167-run3}, \ref{ma:fourier-partial-sums-of-a-smooth-periodic-function-converge-with-every-fixed-derivative-l167-run3}, \ref{ma:associativity-under-proper-triple-addition}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{example}[Three positive translated rectangles have an exact reflected pentagonal carrier]\label{ma:three-positive-translated-rectangles-have-an-exact-reflected-pentagonal-carrier-l167-run3}
+In two dimensions take
+\begin{equation*}
+\mu=\delta_{(0,0)}+2\delta_{(2,0)}+3\delta_{(0,1)},\qquad
+ K_2=[-1/2,1/2]\times[-1/4,1/4].
+\tag{L15}
+\end{equation*}
+\end{example}
+\begin{proof}
+Let \(\sigma\) be the probability measure with constant density on \(K_2\), and set \(v=\sigma*\check\mu\). Direct convolution pairing gives
+\(v(h)=\sigma(\mu*h)=0\) for every entire homogeneous solution.
+Its quotient is
+\begin{equation*}
+G(\zeta)=
+ \frac{\sin(\zeta_1/2)}{\zeta_1/2}
+ \frac{\sin(\zeta_2/4)}{\zeta_2/4},
+ \qquad
+ H_{K_2}(\eta)=\tfrac12|\eta_1|+\tfrac14|\eta_2|.
+\tag{L16}
+\end{equation*}
+Each sine quotient takes value one at zero. The reflected support triangle has vertices \((0,0),(-2,0),(0,-1)\) and support function
+\begin{equation*}
+H_{K_-}(\eta)=\max\{0,-2\eta_1,-\eta_2\}.
+\tag{L17}
+\end{equation*}
+Positive weights make the actual support of \(v\) the union of the three translated rectangles. Its convex hull is the pentagon with vertices
+\begin{equation*}
+(-5/2,-1/4),\ (-1/2,-5/4),\ (1/2,-5/4),\
+ (1/2,1/4),\ (-5/2,1/4).
+\tag{L18}
+\end{equation*}
+Its support function is \(H_{K_2}+H_{K_-}\).
+For \(X=(-3,1)\times(-2,1)\), every vertex and the whole pentagon lie in \(X\). The exact convolution domain is \(X_\mu=(-1,1)^2\), which contains \(K_2\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}119-\allowbreak{}148}
+\unituses{\ref{ma:the-positive-three-rectangle-convolution-has-the-stated-actual-support-and-pentagonal-convex-hull-l167-run3}, \ref{ma:the-asymmetric-planar-atomic-kernel-erodes-the-displayed-rectangle-to-the-open-unit-square-l167-run3}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:convolution-on-properly-summing-supports}, \ref{ma:compact-convex-support-indicators-are-subadditive-and-acquire-exactly-r-times-the-euclidean-norm-under-thickening-an01}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{unit}[The maximal compact-convolution domain is open and convex and its smooth kernel is closed]\label{ma:the-maximal-compact-convolution-domain-is-open-and-convex-and-its-smooth-kernel-is-closed-l167-run3}
+Let \(X\subset\mathbb R^n\) be open and convex and set
+\begin{equation*}
+X_\mu=\{x:x-\operatorname{supp}\mu\subset X\},\qquad
+ N_\mu(X)=\{u\in C^\infty(X):\mu*u=0\text{ in }X_\mu\}.
+\tag{2.1}
+\end{equation*}
+\end{unit}
+\begin{proof}
+The set \(X_\mu\) may be empty. It is open: at a point in it, the compact set \(x-\operatorname{supp}\mu\) has positive distance from the complement of \(X\), and a sufficiently small translation remains inside \(X\). It is convex because each set \(X+y\), \(y\in\operatorname{supp}\mu\), is convex and \(X_\mu\) is their intersection.
+
+The convolution is continuous from \(C^\infty(X)\) to \(C^\infty(X_\mu)\). Indeed, for any compact \(K\subset X_\mu\), the compact set \(K-\operatorname{supp}\mu\) lies in \(X\). Choose a compact neighborhood of it in \(X\). Finite-order continuity of \(\mu\), with fixed cutoffs on a small neighborhood of its support, bounds each derivative of \(\mu*u\) on \(K\) by finitely many derivatives of \(u\) on that compact neighborhood. Differentiation in \(x\) passes through the pairing in those same smooth seminorms. These are exactly the compact seminorm estimates for the two Fréchet topologies.
+
+Consequently \(N_\mu(X)\) is a closed subspace of \(C^\infty(X)\), and the restrictions of \(E_\mu\) lie in it. If \(X_\mu=\varnothing\), the condition is empty and \(N_\mu(X)=C^\infty(X)\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}413-\allowbreak{}423}
+\unituses{\ref{ma:eroding-an-open-convex-set-by-a-nonempty-compact-support-gives-an-open-convex-equation-domain-l167-run3}, \ref{ma:finite-order-compact-convolution-is-continuous-between-the-two-local-smooth-spaces-l167-run3}, \ref{ma:the-local-homogeneous-solution-space-is-closed-and-is-all-smooth-functions-for-an-empty-equation-domain-l167-run3}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{lemma}[One cutoff on the whole reflected support hull transfers the local homogeneous equation to the analytic carrier]\label{ma:one-cutoff-on-the-whole-reflected-support-hull-transfers-the-local-homogeneous-equation-to-the-analytic-carrier-l167-run3}
+Finally take \(u\in N_\mu(X)\). Choose a compact smooth cutoff
+\end{lemma}
+\begin{proof}
+\(\chi\in C_c^\infty(X)\) equal to one near the whole compact convex set \(K_v=K_2+K_-\), and extend \(w=\chi u\) by zero to \(\mathbb R^n\). It is compact and smooth. The cutoff equals one near both \(\operatorname{supp}v\) and \(K_2-\operatorname{supp}\mu\), which are subsets of \(K_v\). Thus
+\begin{equation*}
+v(u)=v(w),\qquad \mu*w=0
+                     \quad\hbox{in a real neighborhood of }K_2.
+\tag{5.14}
+\end{equation*}
+For the second assertion, compactness supplies a common neighborhood on which every translated point \(x-y\), \(y\in\operatorname{supp}\mu\), lies in the region \(\chi=1\). This neighborhood is also contained in \(X_\mu\). On a neighborhood of the support in the \(y\)-variable, \(w(x-y)=u(x-y)\); the finite-order distributional pairing is therefore unchanged. The homogeneous equation for \(u\) gives the zero.
+Equation (5.13) now gives \(v(u)=0\), as required.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}816-\allowbreak{}824}
+\unituses{\ref{ma:the-convex-hull-of-a-compact-annihilator-support-remains-compactly-inside-its-convex-solution-domain-l167-run3}, \ref{ma:an-entire-compact-convolution-quotient-has-a-convex-analytic-carrier-with-an-exact-reflected-minkowski-identity-l167-run3}, \ref{ma:gaussian-localization-extends-the-transpose-identity-to-compact-smooth-tests-with-analytic-convolution-germs-l167-run3}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:localization-gluing-and-support-relative-pairings}}\end{unitnotes}
+\begin{standing}The explicit nonconvex open set X=(-2,-1) union(1,2), kernel delta-prime0, and a smooth locally constant u taking0and1on the respective components. Complex constants are allowed as approximants. This is outside the convex theorem hypothesis.\end{standing}
+\begin{example}[A disconnected derivative equation has local solutions that no global exponential-polynomial solution approximates]\label{ma:a-disconnected-derivative-equation-has-local-solutions-that-no-global-exponential-polynomial-solution-approximates-l167-run3}
+For the second part take \(X=(-2,-1)\cup(1,2)\) and \(\mu=\delta'_0\). Then \(X_\mu=X\), and the equation is \(u'=0\) on each component. Let \(u=0\) on the first and \(u=1\) on the second. The only global polynomial-exponential homogeneous solutions are constants, by Exercise 1. At the two-point compact set \(\{-3/2,3/2\}\), every complex constant \(c\) has
+\(\max\{|c|,|1-c|\}\geq1/2\), since \(1\leq|c|+|1-c|\).
+No constants approximate \(u\) with arbitrarily small even zeroth-derivative error. This gives a concrete failure on a nonconvex open set without altering the convex theorem.
+\end{example}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}280-\allowbreak{}282}
+\unituses{\ref{ma:exercise1-derivative-kernel-signs-and-every-polynomial-exponential-homogeneous-solution-l167-run3}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{exercise}[Exercise2: a double difference forces exactly two Fourier jets at each characteristic frequency]\label{ma:exercise2-a-double-difference-forces-exactly-two-fourier-jets-at-each-characteristic-frequency-l167-run3}
+For the double difference in Example 2, prove the polynomial degree assertion and give the two transform conditions imposed on an annihilator at each characteristic frequency.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Taylor's finite expansion gives
+\(f(x-a)=f(x)-a f'(x)+a^2f''(x)/2+\cdots\)
+and
+\(f(x-2a)=f(x)-2a f'(x)+2a^2f''(x)+\cdots\).
+In \(f(x)-2f(x-a)+f(x-2a)\), the constant and first-derivative terms cancel and the second-derivative coefficient is \(a^2\). Higher derivatives have smaller degree. For degree \(d\geq2\), the leading coefficient is therefore \(a^2d(d-1)\) times the original one. The polynomial kernel has degree at most one.
+Writing \(A=F_v\) and \(\zeta_k=2\pi k/a\), the conditions are \(A(\zeta_k)=A'(\zeta_k)=0\). Indeed \(A'(\zeta_k)=v(-ix e^{-ix\zeta_k})\), so annihilating both \(e^{-ix\zeta_k}\) and \(x e^{-ix\zeta_k}\) gives exactly those two zeros. All double zeros of \(B\) are then removable in \(A/B\), which is entire in one variable.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}217-\allowbreak{}217}
+\unituses{\ref{ma:a-double-translation-difference-has-affine-exponential-modes-and-periodic-affine-decomposition-l167-run3}, \ref{ma:directional-characteristic-multiplicities-force-the-matching-fourier-derivatives-of-an-annihilator-l167-run3}, \ref{ma:a-second-polynomial-difference-lowers-positive-degree-by-two-with-leading-coefficient-a-squared-d-times-d-minus-one-l167-run3}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{exercise}[Exercise3: exact eroded rectangle and strict carrier margins]\label{ma:exercise3-exact-eroded-rectangle-and-strict-carrier-margins-l167-run3}
+Compute \(X_\mu\) for Example 3, and verify both \(K_2\subset X_\mu\) and \(K_v\subset X\) with strict margins.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The three membership conditions are \((x_1,x_2)\in X\), \((x_1-2,x_2)\in X\), and \((x_1,x_2-1)\in X\). They give
+\[
+ x_1\in(-3,1)\cap(-1,3)=(-1,1),\qquad
+ x_2\in(-2,1)\cap(-1,2)=(-1,1).
+\]
+Thus \(X_\mu=(-1,1)^2\). The rectangle has coordinate margins \(1/2\) and \(3/4\) inside it. The pentagon has coordinate ranges \([-5/2,1/2]\) and \([-5/4,1/4]\); their distances from the four sides of \(X\) are \(1/2,1/2,3/4,3/4\). Convexity includes every point between the listed vertices with the same coordinate bounds.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}226-\allowbreak{}226}
+\unituses{\ref{ma:three-positive-translated-rectangles-have-an-exact-reflected-pentagonal-carrier-l167-run3}, \ref{ma:the-asymmetric-planar-atomic-kernel-erodes-the-displayed-rectangle-to-the-open-unit-square-l167-run3}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{exercise}[Exercise10: one full-carrier cutoff is necessary in the proof and disconnected domains can defeat density]\label{ma:exercise10-one-full-carrier-cutoff-is-necessary-in-the-proof-and-disconnected-domains-can-defeat-density-l167-run3}
+Explain why the cutoff in the density proof is taken equal to one near the whole \(K_v\) (10 points). Then show that convexity cannot simply be dropped by taking a derivative kernel on a disconnected open subset of the line (10 points).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Equation (5.9) gives
+\[
+ \operatorname{supp}v\subset K_v,\qquad
+ K_2-\operatorname{supp}\mu\subset K_2+K_-=K_v.
+\]
+Thus one cutoff equal to one near \(K_v\) simultaneously preserves the pairing with \(v\) and every translated germ used by the convolution near \(K_2\). A cutoff known only on one translated piece would not justify both assertions. The entire convex hull is compact inside \(X\), so such a compact cutoff exists. A common margin from its plateau, together with compactness of the carrier and kernel support, makes \(\mu*(\chi u)=\mu*u=0\) in a neighborhood of \(K_2\).
+
+For the second part take \(X=(-2,-1)\cup(1,2)\) and \(\mu=\delta'_0\). Then \(X_\mu=X\), and the equation is \(u'=0\) on each component. Let \(u=0\) on the first and \(u=1\) on the second. The only global polynomial-exponential homogeneous solutions are constants, by Exercise 1. At the two-point compact set \(\{-3/2,3/2\}\), every complex constant \(c\) has
+\(\max\{|c|,|1-c|\}\geq1/2\), since \(1\leq|c|+|1-c|\).
+No constants approximate \(u\) with arbitrarily small even zeroth-derivative error. This gives a concrete failure on a nonconvex open set without altering the convex theorem.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}271-\allowbreak{}271}
+\unituses{\ref{ma:one-cutoff-on-the-whole-reflected-support-hull-transfers-the-local-homogeneous-equation-to-the-analytic-carrier-l167-run3}, \ref{ma:a-disconnected-derivative-equation-has-local-solutions-that-no-global-exponential-polynomial-solution-approximates-l167-run3}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{lemma}[Closed-subspace separation upgrades annihilator equality to local smooth density]\label{ma:closed-subspace-separation-upgrades-annihilator-equality-to-local-smooth-density-l167-run3}
+Locally convex separation proves that the closure of the restricted exponential-polynomial space contains \(N_\mu(X)\). Its closure is also contained there because the kernel is closed, as proved in Section 2. The two spaces are equal. A neighborhood in the smooth topology uses finitely many compact derivative seminorms; combining their compacts and derivative orders gives (5.1). This proves the theorem. \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}826-\allowbreak{}826}
+\unituses{\ref{ma:the-local-homogeneous-solution-space-is-closed-and-is-all-smooth-functions-for-an-empty-equation-domain-l167-run3}, \ref{ma:compact-distributions-as-smooth-dual}, \ref{ma:one-cutoff-on-the-whole-reflected-support-hull-transfers-the-local-homogeneous-equation-to-the-analytic-carrier-l167-run3}, \ref{ma:a-point-outside-a-closed-locally-convex-linear-subspace-is-separated-by-a-normalized-continuous-linear-functional-an01}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{theorem}[Exponential-polynomial homogeneous solutions are dense on every open convex domain]\label{ma:exponential-polynomial-homogeneous-solutions-are-dense-on-every-open-convex-domain-l167-run3}
+For every nonzero \(\mu\in\mathcal E'(\mathbb R^n)\) and every open convex \(X\subset\mathbb R^n\), the restrictions of \(E_\mu\) are dense in \(N_\mu(X)\) in the \(C^\infty(X)\) topology. Explicitly, if \(u\in N_\mu(X)\), \(K\subset X\) is compact, \(m\) is a nonnegative integer, and \(\varepsilon>0\), there is a finite exponential-polynomial solution \(h\in E_\mu\) such that
+\begin{equation*}
+\max_{|\alpha|\leq m}\ \sup_{x\in K}
+                          |\partial^\alpha(u-h)(x)|<\varepsilon.
+\tag{5.1}
+\end{equation*}
+The convolution kernel can be a distribution of any finite order and need not be invertible.
+\end{theorem}
+\begin{proof}
+Empty \(X\) is immediate, so assume \(X\ne\varnothing\).
+We use the locally convex separation proved in Proposition 1.2 of Continuous functionals, test families and compact limits.
+It suffices to prove that every continuous linear functional on \(C^\infty(X)\) annihilating the restrictions of \(E_\mu\) also annihilates \(N_\mu(X)\).
+Such a functional is a compact distribution \(v\in\mathcal E'(X)\).
+Here is the relevant dual identification. Continuity bounds the functional by finitely many compact derivative seminorms, which may be combined into
+\begin{equation*}
+|v(u)|\leq C\max_{|\alpha|\leq m}\sup_Q|\partial^\alpha u|
+                 \quad(u\in C^\infty(X))
+\tag{5.2}
+\end{equation*}
+for one compact \(Q\subset X\). Restrict to compact smooth tests to obtain a distribution supported in \(Q\). Conversely, for arbitrary \(u\in C^\infty(X)\), insert a cutoff equal to one near \(Q\); (5.2) makes the value unchanged. This gives its compact distributional extension to the real space and its usual action on all smooth functions near the support.
+
+If \(v=0\), there is nothing to prove. Otherwise Theorem 1.1 gives the unique nonzero entire \(G\) such that
+\begin{equation*}
+F_v(\zeta)=F_{\check\mu}(\zeta)G(\zeta),\qquad
+ F_{\check\mu}(\zeta)=F_\mu(-\zeta).
+\tag{5.3}
+\end{equation*}
+Define the nonempty compact convex sets
+\begin{equation*}
+K_v=\operatorname{conv}\operatorname{supp}v,\qquad
+ K_-=\operatorname{conv}\operatorname{supp}\check\mu
+                 =-\operatorname{conv}\operatorname{supp}\mu.
+\tag{5.4}
+\end{equation*}
+Their compactness follows by reducing each finite convex combination in \(\mathbb R^n\) to at most \(n+1\) points using affine dependence. The resulting hull is the continuous image of a compact support product and the closed coefficient simplex. Since \(X\) is convex and contains the support of \(v\), it contains \(K_v\); compactness then gives a positive neighborhood of \(K_v\) inside \(X\).
+
+Choose any nonzero \(\phi\in C_c^\infty(\mathbb R^n)\) and set \(K_\phi=\operatorname{conv}\operatorname{supp}\phi\). The compact convolutions \(\phi*\check\mu\) and \(\phi*v\) are nonzero smooth functions. They are nonzero because their Fourier transforms are products of nonzero entire functions, and Fourier injectivity applies. Their logarithmic transforms
+\begin{equation*}
+p_1=\log|F_\phi F_{\check\mu}|,\qquad
+ p_2=\log|G|,\qquad
+ p_3=\log|F_\phi F_v|
+\tag{5.5}
+\end{equation*}
+are proper PSH and satisfy \(p_3=p_1+p_2\), including at their zeros.
+Regard the two smooth compact functions as finite complex measures. The exact measure-indicator theorem gives the imaginary-growth bounds for \(p_1,p_3\) and identifies their indicators. The compact-distribution convolution support theorem, Theorem 3.1 in Convex supports and convolution cancellation, gives
+\begin{equation*}
+H_1=H_{K_\phi}+H_{K_-},\qquad
+ H_3=H_{K_\phi}+H_{K_v}.
+\tag{5.6}
+\end{equation*}
+These statements use ordinary support, not singular support. The logarithm remains proper through characteristic zeros by Lemma Z2 in Fourier endpoints and the asymptotic density of zeros.
+
+Apply Theorem 3.1. The difference
+\begin{equation*}
+H_2=H_{K_v}-H_{K_-}
+\tag{5.7}
+\end{equation*}
+is the support function of a nonempty compact convex \(K_2\), and
+\begin{equation*}
+|G(\zeta)|\leq C_\varepsilon
+       e^{H_{K_2}(\operatorname{Im}\zeta)+\varepsilon|\zeta|}
+       \quad\hbox{for every }\varepsilon>0.
+\tag{5.8}
+\end{equation*}
+The constants may depend on \(\varepsilon\).
+Equality of support functions and their proved uniqueness give the exact sum
+\begin{equation*}
+K_2+K_-=K_v\subset X.
+\tag{5.9}
+\end{equation*}
+In particular every \(a\in K_2\) has
+\(a-\operatorname{supp}\mu\subset X\), so \(K_2\subset X_\mu\).
+
+The precise analytic-functional theorem in Fourier transforms of analytic functionals on a real convex carrier, Theorem AF1, now gives an analytic functional \(\sigma\) carried by \(K_2\) with
+\begin{equation*}
+F_\sigma=G.
+\tag{5.10}
+\end{equation*}
+Section AF8 of that lesson proves its unique action on holomorphic germs near this real convex carrier. For each complex neighborhood \(\Omega\) of \(K_2\), a constant bounds this action by \(C_\Omega\sup_\Omega|h|\) for holomorphic \(h\) there. We use that proved local action below; we do not regard \(\sigma\) as a real distribution.
+
+First, for every entire \(h\),
+\begin{equation*}
+v(h)=\sigma(\mu*h).
+\tag{5.11}
+\end{equation*}
+To prove the identity on the actual test space, the convolution of an entire test with \(\mu\) is entire, by finite-order differentiation through the pairing. Both sides of (5.11) are continuous for uniform holomorphic convergence on sufficiently large bounded complex sets. On the right choose a bounded complex neighborhood of \(K_2\); finite-order continuity of \(\mu\) and the Cauchy estimates control the convolution there by the supremum of \(h\) on a larger bounded complex set containing all the relevant translated points. On the left the same Cauchy estimates control the finitely many derivatives required by \(v\).
+
+For \(h(x)=e^{-ix\cdot\zeta}\), the right side is
+\begin{equation*}
+\sigma\bigl(F_\mu(-\zeta)e^{-ix\cdot\zeta}\bigr)
+                 =F_\mu(-\zeta)G(\zeta)=F_v(\zeta).
+\tag{5.12}
+\end{equation*}
+Differentiate this identity at \(\zeta=0\), with uniform exponential series on the bounded complex sets just described. It gives equality on every monomial and hence every polynomial. The Taylor polynomials of an arbitrary entire \(h\) converge uniformly on a larger polydisk, and Cauchy estimates give convergence of each required derivative on the smaller compact sets. The two continuity bounds pass polynomial equality to \(h\). This proves (5.11) for every entire test.
+
+Next let \(w\in C_c^\infty(\mathbb R^n)\) and suppose \(g=\mu*w\) is analytic near \(K_2\). Lemma 4.2 gives entire \(w_j=E_j*w\), real smooth convergence \(w_j\to w\), and uniform complex convergence \(\mu*w_j\to\widetilde g\) on a fixed neighborhood of \(K_2\). Finite-order continuity of \(v\) and the local holomorphic bound for \(\sigma\) pass (5.11) to the limit:
+\begin{equation*}
+v(w)=\sigma(\widetilde{\mu*w}).
+\tag{5.13}
+\end{equation*}
+Here the right side is the germ action on the analytic extension near \(K_2\). In particular it is zero if \(\mu*w=0\) near \(K_2\).
+
+Finally take \(u\in N_\mu(X)\). Choose a compact smooth cutoff
+\(\chi\in C_c^\infty(X)\) equal to one near the whole compact convex set \(K_v=K_2+K_-\), and extend \(w=\chi u\) by zero to \(\mathbb R^n\). It is compact and smooth. The cutoff equals one near both \(\operatorname{supp}v\) and \(K_2-\operatorname{supp}\mu\), which are subsets of \(K_v\). Thus
+\begin{equation*}
+v(u)=v(w),\qquad \mu*w=0
+                     \quad\hbox{in a real neighborhood of }K_2.
+\tag{5.14}
+\end{equation*}
+For the second assertion, compactness supplies a common neighborhood on which every translated point \(x-y\), \(y\in\operatorname{supp}\mu\), lies in the region \(\chi=1\). This neighborhood is also contained in \(X_\mu\). On a neighborhood of the support in the \(y\)-variable, \(w(x-y)=u(x-y)\); the finite-order distributional pairing is therefore unchanged. The homogeneous equation for \(u\) gives the zero.
+Equation (5.13) now gives \(v(u)=0\), as required.
+
+Locally convex separation proves that the closure of the restricted exponential-polynomial space contains \(N_\mu(X)\). Its closure is also contained there because the kernel is closed, as proved in Section 2. The two spaces are equal. A neighborhood in the smooth topology uses finitely many compact derivative seminorms; combining their compacts and derivative orders gives (5.1). This proves the theorem.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}715-\allowbreak{}721}
+\unitcredit{Lars Hörmander, \emph{Convolution Equations in Convex Domains} (1968)}
+\unituses{\ref{ma:annihilating-all-compact-kernel-exponential-polynomial-solutions-is-equivalent-to-an-entire-reflected-quotient-l167-run3}, \ref{ma:the-maximal-compact-convolution-domain-is-open-and-convex-and-its-smooth-kernel-is-closed-l167-run3}, \ref{ma:compact-distributions-as-smooth-dual}, \ref{ma:the-convex-hull-of-a-compact-annihilator-support-remains-compactly-inside-its-convex-solution-domain-l167-run3}, \ref{ma:one-nonzero-compact-smooth-factor-makes-both-annihilator-and-reflected-kernel-transforms-nonzero-measure-transforms-l167-run3}, \ref{ma:the-three-regularized-quotient-logarithms-are-proper-psh-and-additive-even-at-zeros-l167-run3}, \ref{ma:measure-indicators-and-ordinary-convolution-hulls-identify-and-cancel-the-auxiliary-support-function-l167-run3}, \ref{ma:an-entire-compact-convolution-quotient-has-a-convex-analytic-carrier-with-an-exact-reflected-minkowski-identity-l167-run3}, \ref{ma:the-quotient-defines-an-analytic-functional-with-continuous-action-on-every-carrier-germ-l167-run3}, \ref{ma:the-reflected-transform-identity-gives-the-transpose-identity-on-every-entire-test-l167-run3}, \ref{ma:gaussian-localization-extends-the-transpose-identity-to-compact-smooth-tests-with-analytic-convolution-germs-l167-run3}, \ref{ma:one-cutoff-on-the-whole-reflected-support-hull-transfers-the-local-homogeneous-equation-to-the-analytic-carrier-l167-run3}, \ref{ma:closed-subspace-separation-upgrades-annihilator-equality-to-local-smooth-density-l167-run3}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{unit}[Global exponential-polynomial solutions approximate local homogeneous solutions on a convex domain]\label{ma:global-exponential-polynomial-solutions-approximate-local-homogeneous-solutions-on-a-convex-domain-l167-run3}
+For a nonzero compact distribution \(\mu\), put
+\begin{equation*}
+X_\mu=\{x:x-\operatorname{supp}\mu\subset X\}.
+\tag{L1}
+\end{equation*}
+Every point used in the convolution must belong to \(X\). This condition, together with a neighborhood of the compact translated support, lets the finite-order distribution act on \(y\mapsto u(x-y)\). The set \(X_\mu\) is open. It is convex when \(X\) is convex.
+
+The homogeneous solution space is
+\begin{equation*}
+N_\mu(X)=\{u\in C^\infty(X):\mu*u=0\text{ in }X_\mu\}.
+\tag{L2}
+\end{equation*}
+The approximating space \(E_\mu\) consists of finite linear combinations of
+\begin{equation*}
+f(x)e^{ix\cdot\lambda},\qquad
+ f\text{ a polynomial},\quad\lambda\in\mathbb C^n,
+ \quad\mu*(f e^{ix\cdot\lambda})=0\text{ everywhere}.
+\tag{L3}
+\end{equation*}
+\end{unit}
+\begin{proof}
+The polynomial factors remember zero multiplicities. Theorem 5.1 says that for each compact \(K\subset X\), derivative order \(m\), and tolerance \(\varepsilon>0\), a single such finite sum satisfies
+\begin{equation*}
+\max_{|\alpha|\leq m}\sup_K|\partial^\alpha(u-h)|<\varepsilon.
+\tag{L4}
+\end{equation*}
+An approximation on one compact set does not impose a global growth bound on \(u\), and the finite sum can change when the set, derivative order or tolerance changes.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}11-\allowbreak{}35}
+\unituses{\ref{ma:the-maximal-compact-convolution-domain-is-open-and-convex-and-its-smooth-kernel-is-closed-l167-run3}, \ref{ma:exponential-polynomial-homogeneous-solutions-are-dense-on-every-open-convex-domain-l167-run3}}\end{unitnotes}
+\begin{standing}Dimension n>=1; distributions and their pairings are complex linear, without conjugation. The negative-\allowbreak{}exponential Fourier transform is used, so the homogeneous negative-\allowbreak{}exponential multiplier is B(zeta)=F\_\allowbreak{}mu(-\allowbreak{}zeta)=F\_\allowbreak{}check(mu)(zeta).\allowbreak{} Unless a row supplies its independent setting, mu is a nonzero compact distribution of arbitrary finite order; X is open and convex, possibly empty or unbounded; X\_mu=\{x:x-supp(mu) subset X\}. The homogeneous equation is imposed only on X\_mu and is vacuous when this set is empty. E\_mu is the finite span of all global polynomial-\allowbreak{}exponential homogeneous solutions, with complex frequencies and arbitrary polynomial factors, including mixed jets and multiplicities. Density is in the local C-infinity topology, with no growth bound on the local solution or invertibility hypothesis on mu. \end{standing}
+\begin{corollary}[An empty compact-convolution equation domain gives density in the whole smooth space]\label{ma:an-empty-compact-convolution-equation-domain-gives-density-in-the-whole-smooth-space-l167-run3}
+If \(X\) is open and convex and \(X_\mu=\varnothing\), the restrictions of \(E_\mu\) are dense in all of \(C^\infty(X)\).
+\end{corollary}
+\begin{proof}
+The homogeneous equation imposes no condition on the empty set, so \(N_\mu(X)=C^\infty(X)\). Apply Theorem 5.1.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}exponential-\allowbreak{}polynomial-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}828-\allowbreak{}828}
+\unitcredit{Lars Hörmander, \emph{Convolution Equations in Convex Domains} (1968)}
+\unituses{\ref{ma:exponential-polynomial-homogeneous-solutions-are-dense-on-every-open-convex-domain-l167-run3}, \ref{ma:the-local-homogeneous-solution-space-is-closed-and-is-all-smooth-functions-for-an-empty-equation-domain-l167-run3}}\end{unitnotes}
 
 \section{Critical convolution obstructions}
 \begin{standing}Euclidean dimension n>=1 unless the line is specified; all distributions and Fourier transpose pairings are complex linear. F uses exp(-i x dot xi), G uses (2pi)\textasciicircum{}(-n) exp(i x dot xi). P\_N is the maximum of bracket-weight N and derivatives through order N. Functions integrated against Lebesgue measure are measurable; the polynomial-growth assertion concerns such functions, and the more general cited provider allows an integrable compact part. Positive-half-line support means closed support contained in [0,infinity), including point-supported distributions. Convolution in that theorem is the actual proper D-prime convolution, identified with its unique tempered extension. Gaussian k is a positive integer; rho may be complex where stated and is real in (0,1) for positivity, mass and critical peaks. The logarithmic model has a>0, is smooth on all x>0, equals log(1/x)\textasciicircum{}(-a) on (0,1/2), and is zero outside [0,1]; its value at zero is immaterial. B is a fixed real symmetric positive definite matrix, and the full factor D=sqrt(det B)>0 is retained. No uniform-in-B bound, solution at a forbidden spectral denominator, or convergence of the Gaussian series outside the open unit disk is asserted. \end{standing}
