@@ -1135,6 +1135,90 @@ For compact \(C^k\) tests, the U008 approximation has a common compact support a
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}point-\allowbreak{}sources-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}gaussian-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}174-\allowbreak{}195}
 \unituses{\ref{ma:semidefinite-matrix-gaussian-transform}, \ref{ma:gaussian-multiplier-test-pairing}, \ref{ma:smooth-gaussian-pairing-uniform-bound}, \ref{ma:gaussian-finite-test-approximation}}\end{unitnotes}
 
+\section{Normalized packets and finite derivative continuity}
+\begin{standing}n>=1, ordinary Lebesgue density, forward Fourier phase exp(-ix dot xi). The Gaussian is exp(-|x|²/2); the packet window is g=pi\textasciicircum{}(-\allowbreak{}n/\allowbreak{}4)exp(-\allowbreak{}|x|²/\allowbreak{}2).\allowbreak{}\end{standing}
+\begin{lemma}[the normalized Gaussian has its actual mass and Fourier transform]\label{ma:an06-finite-derivative-the-normalized-Gaussian-has-its-actual-mass-and-Fourier-transform}
+The preceding bounds make the one-variable Gaussian integral finite and positive. Its value is \(\int e^{-x^2/2}\,dx=\sqrt{2\pi}\): square the integral, use polar coordinates in the nonnegative two-dimensional integral, and obtain \(2\pi\int_0^\infty re^{-r^2/2}\,dr=2\pi\). For its Fourier transform \(G\), differentiation and integration by parts give \(G'(\xi)=-\xi G(\xi)\) and \(G(0)=\sqrt{2\pi}\), hence \(G(\xi)=\sqrt{2\pi}e^{-\xi^2/2}\). Explicitly, the product and chain rules make the derivative of \(e^{\xi^2/2}G(\xi)\) zero; scalar mean value makes it constant. The radial integral above is one by the primitive \(-e^{-r^2/2}\) and its vanishing limit. All limiting radial integrals use monotone convergence. Product interchange proves the \(n\)-variable formula.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}finite-\allowbreak{}derivative-\allowbreak{}l2.\allowbreak{}md:\allowbreak{}233-\allowbreak{}233}
+\unituses{\ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:coordinate-energy-completed-planar-polar-substitution-uses-the-actual-period-and-null-omitted-ray}, \ref{ma:completed-product-the-complete-product-completion-adapter-retains-every-needed-factor-hypothesis}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
+\begin{standing}phi\_\allowbreak{}(y,eta)(x)=exp(i eta dot x)g(x-y), with real y,eta in Rn and the norm 1 window from 19. The target is the original complete L2(Rn).\end{standing}
+\begin{lemma}[the original Gaussian packet map is norm continuous and strongly measurable]\label{ma:an06-finite-derivative-the-original-Gaussian-packet-map-is-norm-continuous-and-strongly-measurable}
+Here are the integral and representative details. The map \((y,\eta)\mapsto\phi_{y,\eta}\) is norm-continuous into \(L^2\). On a compact parameter set its pointwise differences tend to zero, and their squared absolute values are dominated by \(C e^{-|x|^2/2}\): for bounded \(|y|\), \(|x-y|^2\ge |x|^2/2-|y|^2\). Scalar dominated convergence therefore gives norm continuity. Thus \(F(y,\eta)\phi_{y,\eta}\) is continuous with compact support into the complete space \(L^2\), hence strongly measurable and Bochner integrable by the exact integral construction, Sections 1--2. Pairing with a Schwartz test commutes with the integral and absolute scalar interchange gives exactly the adjoint identity (5).
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}finite-\allowbreak{}derivative-\allowbreak{}l2.\allowbreak{}md:\allowbreak{}297-\allowbreak{}297}
+\unituses{\ref{ma:an06-finite-derivative-the-normalized-Gaussian-has-its-actual-mass-and-Fourier-transform}, \ref{ma:general-measure-completion-convergence}, \ref{ma:an06-norm-integration-finite-nearest-value-approximants-have-the-exact-zero-candidate-bounds}}\end{unitnotes}
+\begin{standing}n>=1; the Hilbert inner product is linear first. V u(y,eta)=(u,phi\_\allowbreak{}(y,eta)) and W=(2pi)\textasciicircum{}(-n/2)V. The phase-space L2 measure is ordinary dy deta, not (2pi)\textasciicircum{}(-n)dy deta.\end{standing}
+\begin{lemma}[packet analysis is an isometry with the full two pi normalization]\label{ma:an06-finite-derivative-packet-analysis-is-an-isometry-with-the-full-two-pi-normalization}
+Fix the real Gaussian \(g(x)=\pi^{-n/4}e^{-|x|^2/2}\), so \(\|g\|_2=1\), and put
+\[
+ \phi_{y,\eta}(x)=e^{i\eta\cdot x}g(x-y),\qquad
+ Vu(y,\eta)=\langle u,\phi_{y,\eta}\rangle.
+\]
+\end{lemma}
+\begin{proof}
+The inner product is linear in the first variable. For Schwartz \(u\), (3) in the \(\eta\) variable and nonnegative interchange give
+\begin{equation*}
+\int |Vu(y,\eta)|^2\,dy\,d\eta
+ =(2\pi)^n\int\int |u(x)|^2|g(x-y)|^2\,dx\,dy
+ =(2\pi)^n\|u\|_2^2.
+\tag{4}
+\end{equation*}
+Therefore \(W=(2\pi)^{-n/2}V\) extends to an isometry \(L^2(\mathbb R^n)\to L^2(\mathbb R^{2n})\). Polarization of (4) gives \(W^*W=I\); for a compactly supported smooth phase-space function \(F\),
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}finite-\allowbreak{}derivative-\allowbreak{}l2.\allowbreak{}md:\allowbreak{}280-\allowbreak{}292}
+\unituses{\ref{ma:an06-finite-derivative-the-normalized-Gaussian-has-its-actual-mass-and-Fourier-transform}, \ref{ma:euclidean-l2-fourier-extension-from-parseval}, \ref{ma:completed-product-the-complete-product-completion-adapter-retains-every-needed-factor-hypothesis}, \texttt{OA:\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools\#\allowbreak{}8}}\end{unitnotes}
+\begin{standing}u is an arbitrary L2(Rn) class. Packet norms equal 1, W has the normalization of 21, and phase-space Lebesgue equivalence classes retain their usual almost-everywhere meaning.\end{standing}
+\begin{lemma}[the continuous packet pairing is the L2 analysis representative]\label{ma:an06-finite-derivative-the-continuous-packet-pairing-is-the-L2-analysis-representative}
+For any \(u\in L^2\) the formula \((2\pi)^{-n/2}(u,\phi_{y,\eta})\) is the representative of \(Wu\). Indeed Schwartz approximants converge in each such pairing, uniformly in \((y,\eta)\) by Cauchy--Schwarz and \(\|\phi_{y,\eta}\|_2=1\). Their images also converge in phase-space \(L^2\) by (4). A summable subsequence has the same almost-everywhere limit by the already proved \(L^2\) completeness argument, identifying the two representatives. Finally, polarization can be checked directly by expanding (4) for \(u+v\) and \(u+iv\): both real and imaginary parts of \((Wu,Wv)\) equal those of \((u,v)\). Hence \((W^*Wu,v)=(u,v)\) for all \(v\), proving \(W^*W=I\). The adjoint norm is one. No spectral theorem enters.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}finite-\allowbreak{}derivative-\allowbreak{}l2.\allowbreak{}md:\allowbreak{}299-\allowbreak{}299}
+\unituses{\ref{ma:an06-finite-derivative-the-original-Gaussian-packet-map-is-norm-continuous-and-strongly-measurable}, \ref{ma:an06-finite-derivative-packet-analysis-is-an-isometry-with-the-full-two-pi-normalization}, \texttt{OA:\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools\#\allowbreak{}8}}\end{unitnotes}
+\begin{standing}F belongs to compact smooth functions on R\textasciicircum{}(2n), and W is the analysis isometry in 21. Hilbert inner products are linear first. No compact-operator spectral theorem is assumed.\end{standing}
+\begin{lemma}[packet synthesis is the adjoint and the actual Bochner integral on compact tests]\label{ma:an06-finite-derivative-packet-synthesis-is-the-adjoint-and-the-actual-Bochner-integral-on-compact-tests}
+Therefore \(W=(2\pi)^{-n/2}V\) extends to an isometry \(L^2(\mathbb R^n)\to L^2(\mathbb R^{2n})\). Polarization of (4) gives \(W^*W=I\); for a compactly supported smooth phase-space function \(F\),
+\begin{equation*}
+W^*F=(2\pi)^{-n/2}\int F(y,\eta)\phi_{y,\eta}\,dy\,d\eta.
+\tag{5}
+\end{equation*}
+Here are the integral and representative details. The map \((y,\eta)\mapsto\phi_{y,\eta}\) is norm-continuous into \(L^2\). On a compact parameter set its pointwise differences tend to zero, and their squared absolute values are dominated by \(C e^{-|x|^2/2}\): for bounded \(|y|\), \(|x-y|^2\ge |x|^2/2-|y|^2\). Scalar dominated convergence therefore gives norm continuity. Thus \(F(y,\eta)\phi_{y,\eta}\) is continuous with compact support into the complete space \(L^2\), hence strongly measurable and Bochner integrable by the exact integral construction, Sections 1--2. Pairing with a Schwartz test commutes with the integral and absolute scalar interchange gives exactly the adjoint identity (5).
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}finite-\allowbreak{}derivative-\allowbreak{}l2.\allowbreak{}md:\allowbreak{}292-\allowbreak{}297}
+\unituses{\ref{ma:an06-finite-derivative-the-original-Gaussian-packet-map-is-norm-continuous-and-strongly-measurable}, \ref{ma:an06-finite-derivative-packet-analysis-is-an-isometry-with-the-full-two-pi-normalization}, \ref{ma:an06-norm-integration-the-Bochner-integral-exists-exactly-for-strongly-measurable-integrable-norm-functions}, \ref{ma:an06-norm-integration-bounded-linear-maps-and-fixed-linear-first-Hilbert-pairings-commute-with-the-integral}, \ref{ma:dirichlet-domain-a-continuous-conjugate-linear-Hilbert-functional-has-its-unique-representing-vector}}\end{unitnotes}
+\begin{standing}W and Wstar are the original analysis isometry and its bounded adjoint between the two Hilbert L2 spaces; n>=1.\end{standing}
+\begin{lemma}[polarization gives Wstar W equals the identity and the exact adjoint norm]\label{ma:an06-finite-derivative-polarization-gives-Wstar-W-equals-the-identity-and-the-exact-adjoint-norm}
+For any \(u\in L^2\) the formula \((2\pi)^{-n/2}(u,\phi_{y,\eta})\) is the representative of \(Wu\). Indeed Schwartz approximants converge in each such pairing, uniformly in \((y,\eta)\) by Cauchy--Schwarz and \(\|\phi_{y,\eta}\|_2=1\). Their images also converge in phase-space \(L^2\) by (4). A summable subsequence has the same almost-everywhere limit by the already proved \(L^2\) completeness argument, identifying the two representatives. Finally, polarization can be checked directly by expanding (4) for \(u+v\) and \(u+iv\): both real and imaginary parts of \((Wu,Wv)\) equal those of \((u,v)\). Hence \((W^*Wu,v)=(u,v)\) for all \(v\), proving \(W^*W=I\). The adjoint norm is one. No spectral theorem enters.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}finite-\allowbreak{}derivative-\allowbreak{}l2.\allowbreak{}md:\allowbreak{}299-\allowbreak{}299}
+\unituses{\ref{ma:an06-finite-derivative-packet-analysis-is-an-isometry-with-the-full-two-pi-normalization}, \ref{ma:an06-finite-derivative-packet-synthesis-is-the-adjoint-and-the-actual-Bochner-integral-on-compact-tests}}\end{unitnotes}
+\begin{standing}The original Gaussian window is real and has L2 norm 1; all phases and densities are those of 19–24. Hilbert pairings are linear first; n>=1.\end{standing}
+\begin{theorem}[the complete Gaussian packet resolution includes representatives and norm synthesis]\label{ma:an06-finite-derivative-the-complete-Gaussian-packet-resolution-includes-representatives-and-norm-synthesis}
+Fix the real Gaussian \(g(x)=\pi^{-n/4}e^{-|x|^2/2}\), so \(\|g\|_2=1\), and put
+\[
+ \phi_{y,\eta}(x)=e^{i\eta\cdot x}g(x-y),\qquad
+ Vu(y,\eta)=\langle u,\phi_{y,\eta}\rangle.
+\]
+\end{theorem}
+\begin{proof}
+The inner product is linear in the first variable. For Schwartz \(u\), (3) in the \(\eta\) variable and nonnegative interchange give
+\begin{equation*}
+\int |Vu(y,\eta)|^2\,dy\,d\eta
+ =(2\pi)^n\int\int |u(x)|^2|g(x-y)|^2\,dx\,dy
+ =(2\pi)^n\|u\|_2^2.
+\tag{4}
+\end{equation*}
+Therefore \(W=(2\pi)^{-n/2}V\) extends to an isometry \(L^2(\mathbb R^n)\to L^2(\mathbb R^{2n})\). Polarization of (4) gives \(W^*W=I\); for a compactly supported smooth phase-space function \(F\),
+\begin{equation*}
+W^*F=(2\pi)^{-n/2}\int F(y,\eta)\phi_{y,\eta}\,dy\,d\eta.
+\tag{5}
+\end{equation*}
+Here are the integral and representative details. The map \((y,\eta)\mapsto\phi_{y,\eta}\) is norm-continuous into \(L^2\). On a compact parameter set its pointwise differences tend to zero, and their squared absolute values are dominated by \(C e^{-|x|^2/2}\): for bounded \(|y|\), \(|x-y|^2\ge |x|^2/2-|y|^2\). Scalar dominated convergence therefore gives norm continuity. Thus \(F(y,\eta)\phi_{y,\eta}\) is continuous with compact support into the complete space \(L^2\), hence strongly measurable and Bochner integrable by the exact integral construction, Sections 1--2. Pairing with a Schwartz test commutes with the integral and absolute scalar interchange gives exactly the adjoint identity (5).
+
+For any \(u\in L^2\) the formula \((2\pi)^{-n/2}(u,\phi_{y,\eta})\) is the representative of \(Wu\). Indeed Schwartz approximants converge in each such pairing, uniformly in \((y,\eta)\) by Cauchy--Schwarz and \(\|\phi_{y,\eta}\|_2=1\). Their images also converge in phase-space \(L^2\) by (4). A summable subsequence has the same almost-everywhere limit by the already proved \(L^2\) completeness argument, identifying the two representatives. Finally, polarization can be checked directly by expanding (4) for \(u+v\) and \(u+iv\): both real and imaginary parts of \((Wu,Wv)\) equal those of \((u,v)\). Hence \((W^*Wu,v)=(u,v)\) for all \(v\), proving \(W^*W=I\). The adjoint norm is one. No spectral theorem enters.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}finite-\allowbreak{}derivative-\allowbreak{}l2.\allowbreak{}md:\allowbreak{}280-\allowbreak{}299}
+\unituses{\ref{ma:an06-finite-derivative-the-normalized-Gaussian-has-its-actual-mass-and-Fourier-transform}, \ref{ma:an06-finite-derivative-the-original-Gaussian-packet-map-is-norm-continuous-and-strongly-measurable}, \ref{ma:an06-finite-derivative-packet-analysis-is-an-isometry-with-the-full-two-pi-normalization}, \ref{ma:an06-finite-derivative-the-continuous-packet-pairing-is-the-L2-analysis-representative}, \ref{ma:an06-finite-derivative-packet-synthesis-is-the-adjoint-and-the-actual-Bochner-integral-on-compact-tests}, \ref{ma:an06-finite-derivative-polarization-gives-Wstar-W-equals-the-identity-and-the-exact-adjoint-norm}}\end{unitnotes}
+
 \section{Periodic comparisons}
 \begin{standing}Use Ff(xi)=integral e\textasciicircum{}(-ix xi)f(x)dx, inverse factor 1/(2pi), complex-linear distribution pairings without conjugation, and ordinary derivative partial\_x with its transpose minus sign. Fourier support is whole tempered-\allowbreak{}distribution support. Bounded band inputs use their unique canonical smooth/entire representative; weak-derivative inputs use the unique locally absolutely continuous representative proved in \#19. Essential and pointwise supremum bounds coincide for these continuous representatives. Use\#21 with L=q<1. The triangle h\_mu has slopes plus/minus 1, amplitude pi/(2mu), shorter period T/N, and an arbitrary real translation s.\end{standing}
 \begin{lemma}[every translated triangle has one strict crossing in every cell against a subunit lipschitz gap input]\label{ma:every-translated-triangle-has-one-strict-crossing-in-every-cell-against-a-subunit-lipschitz-gap-input}
@@ -2286,6 +2370,14 @@ by integration by parts with vanishing \(r e^{-r^2/2}\) endpoints and the Gaussi
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tempered-\allowbreak{}tensors-\allowbreak{}and-\allowbreak{}stationary-\allowbreak{}gaussian-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}195-\allowbreak{}195}
 \unituses{\ref{ma:tempered-tensor-component-31}, \ref{ma:tempered-tensor-component-32}, \ref{ma:tempered-tensor-component-21}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
+\section{Two packet scales and weighted localization}
+\begin{standing}G\_r is the phase-space Gaussian of 11, n>=1 and r>0. Integrals use ordinary Lebesgue measure in both variable groups.\end{standing}
+\begin{lemma}[the normalized Gaussian has zero first and exact second moments]\label{ma:an06-weighted-packets-the-normalized-Gaussian-has-zero-first-and-exact-second-moments}
+The Gaussian (P8) has mass one, zero first moments, second position moments \(r^2/2\), and second frequency moments \(1/(2r^2)\) in each coordinate. The mass follows by the Gaussian integral in each variable, and oddness gives the first moments. For the second moments, integration of \(\partial_{t_j}(t_j e^{-|t|^2/r^2})\) over the whole space gives \(\int t_j^2e^{-|t|^2/r^2}\,dt=(r^2/2)\int e^{-|t|^2/r^2}\,dt\); the boundary term vanishes by Gaussian decay. Applying the same calculation with \(r\) replaced by \(r^{-1}\) proves the frequency moment. Apply Taylor's formula with its integral second-order remainder separately to convolution in position and in frequency. Convolution does not increase a supremum norm. For every fixed pair of multi-indices this proves
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}weighted-\allowbreak{}positivity.\allowbreak{}md:\allowbreak{}107-\allowbreak{}107}
+\unituses{\ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:completed-product-the-complete-product-completion-adapter-retains-every-needed-factor-hypothesis}, \ref{ma:an06-norm-primitive-continuous-scalar-Lebesgue-primitives-obey-the-fundamental-theorem}}\end{unitnotes}
 
 \section{Virtual critical points and contours}
 \begin{standing}M complex symmetric with Re M>0; directional derivatives are in symmetric complex directions, interpreted in real coordinates if needed.\end{standing}
