@@ -557,3 +557,45 @@ Compared with Previous immutable formal review snapshot. There are 72 status cha
 15,335 reviewed = 5,280 original + 10,055 recovered; 6,947 original pending. 52,960 edges; 7,998 inherited bindings adjudicated / 17,810 pending. 678 references resolved / 1,572 pending; 1,289 internal duplicates / 46 OA pointers; 17,141 scoped events.
 
 Direct global-calculus, sharp-form, normal-energy, quadratic-error and same-space regularization gates have advanced. WC opening units are assembled and the complete PC source/figure is read. Parallel conormal/common-collar, weak-source/gauge and diffractive reflection/propagation work has advanced. No part, chapter-wide gap certification or full recursive certificate is complete. Continue after the scheduled ZIP save.
+
+### Checkpoint 29 persistence confirmed
+
+MA_REFERENCE_checkpoint_29.zip was created at 2026-11-29T16:47:04.505721+00:00 and persistently saved with identifier libfile_3bc56cd856948191a1c34b6789ecfb7c. Its digest is 7d8e041b7a4f01e01d792630bfeb6d1df7c71ad7f2c0f949c8b3a9b1c4af9b51. Returned version attributes were applied to the local file in the same tool transaction. The archive is immutable. The aggregate was structurally validated before packaging. To avoid an early next checkpoint, checkpoint30 is not before 2026-11-29T17:32:04.505721+00:00 (2026-11-29T18:32:04.505721+01:00 locally),45minutes after this archive creation.
+
+### Formal progress review 15 — 2026-11-29T18:11:14.102890+01:00
+
+Every open part, chapter and known unit is listed in `progress/review_015/OPEN_ROWS.tsv`, with its actual state and remaining gate. There are 10 part rows, 65 chapter rows and 22401 unit rows. The dated main questions and strongest recorded reductions are in `progress/review_015/MAIN_GATES.jsonl`.
+
+Compared with Previous immutable formal review snapshot. There are 66 status changes of already-known rows, recorded individually in `progress/review_015/STATUS_TRANSITIONS.tsv`. Newly discovered rows (292), packaging and bibliography additions are not counted as movement. Movement=True; consecutive no-movement reviews=0; decision=continue-substantive-work. All changes are editorial/proposed; no part or chapter is complete and zero recursive whole-proof certificates are claimed.
+
+## 2026-11-29T17:31:46.822339+00:00 — checkpoint30 boundary
+
+15,655 reviewed = 5,336 original + 10,319 recovered; 6,891 original pending. 54,254 edges; 8,142 inherited bindings adjudicated / 17,666 pending. 679 references resolved / 1,571 pending; 1,291 internal duplicates / 48 OA pointers; 17,492 scoped events.
+
+WC53,PC69 andCG74 are fully assembled, including the finite-order compensated estimate, both oriented smooth-window arguments and the independent elliptic boundary/interior receivers. Parallel exact scalar/matrix Cauchy, projected-front/common-collar and diffractive finite transport/regularizer work advanced. Review15 recorded66 existing-row transitions withstreak0. No part,chapter-widegapcertification orrecursivecertificatecomplete. ContinueNC/CGreceiverclosures andpreciseplacementreview afterscheduledsave.
+
+### Checkpoint 30 persistence confirmed
+
+MA_REFERENCE_checkpoint_30.zip was created at 2026-11-29T17:32:05.412537+00:00 and persistently saved with identifier libfile_073448ae856c81919890d68b52c84c25. Its digest is 69b94305c13fb4a865b38b0333393106cd24cd9355e3d52144910ed1440d1fa0. Returned version attributes were applied to the local file in the same tool transaction. The archive is immutable. The aggregate was structurally validated before packaging. To avoid an early next checkpoint, checkpoint31 is not before 2026-11-29T18:17:05.412537+00:00 (2026-11-29T19:17:05.412537+01:00 locally),45minutes after this archive creation.
+
+### Formal progress review 16 — 2026-11-29T19:11:20.566909+01:00
+
+Every open part, chapter and known unit is listed in `progress/review_016/OPEN_ROWS.tsv`, with its actual state and remaining gate. There are 10 part rows, 65 chapter rows and 22780 unit rows. The dated main questions and strongest recorded reductions are in `progress/review_016/MAIN_GATES.jsonl`.
+
+Compared with Previous immutable formal review snapshot. There are 87 status changes of already-known rows, recorded individually in `progress/review_016/STATUS_TRANSITIONS.tsv`. Newly discovered rows (379), packaging and bibliography additions are not counted as movement. Movement=True; consecutive no-movement reviews=0; decision=continue-substantive-work. All changes are editorial/proposed; no part or chapter is complete and zero recursive whole-proof certificates are claimed.
+
+## 2026-11-29T18:17:52.791594+00:00 — checkpoint31 boundary
+
+15,987 reviewed units = 5,397 original + 10,590 recovered; 6,830 original pending. 55,376 edges; 8,246 inherited bindings adjudicated / 17,562 pending. 679 references resolved / 1,571 pending. 1,291 internal duplicate pointers / 48 OA pointers; 17,849 scoped events.
+
+The exact NC/CG normalized-window and PW5 geometric trajectory receivers close;93 GGL units now include full compressed compactness,closed-set construction,clock-volume existence and allfour exercises. Only general quadratic preparation1 remains unassembled in that source. Parallel boundary inverse/halfspace,Cauchy uniform energy and diffractive ellipticity/normal cutoffs advanced. Review16 found87 existing-row transitions,streak0. No part,chapter-widegapcertification orrecursivecertificatecomplete. Continueafterthescheduledsave.
+
+### Checkpoint 31 persistence confirmed
+
+MA_REFERENCE_checkpoint_31.zip was created at 2026-11-29T18:17:53.814764+00:00 and persistently saved with identifier libfile_edcd0e28c8588191b154cef84c0a4c7b. Its digest is 521c311c6d91c3526c93c4ddeb2762318d9417acb0d92bc4e831813cc7d4dd7d. Returned version attributes were applied to the local file in the same tool transaction. The archive is immutable. The aggregate was structurally validated before packaging. To avoid an early next checkpoint, checkpoint32 is not before 2026-11-29T19:02:53.814764+00:00 (2026-11-29T20:02:53.814764+01:00 locally),45minutes after this archive creation.
+
+## 2026-11-29T19:02:32.443883+00:00 — checkpoint32 boundary
+
+16,297 reviewed units = 5,468 original + 10,829 recovered; 6,759 original pending. 56,478 edges; 8,392 inherited bindings adjudicated / 17,416 pending. 679 references resolved / 1,571 pending. 1,292 internal duplicate pointers / 48 OA pointers; 18,182 scoped events.
+
+GGL preparation and allSC elementary scale proofs are assembled;PW6 direct scale receiver closes with full source/remainder hypotheses. Complete paired/global-collar/halfspace constructions reduce actual volume receivers;Cauchy incoming-domain counterexample and exact joint symbol action are separated from wider propagation gates;diffractive sign/square/bulk/shifted/forcing chains advance. Root returns to the actual remaining Part1 source frontier with the full covering-dimension read and located missing sweep anchors. Every acceptance gate remains explicit. Continue after scheduled save.
