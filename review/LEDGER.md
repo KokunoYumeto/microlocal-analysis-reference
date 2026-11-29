@@ -319,3 +319,63 @@ The SHA256f18f210c68e21d1a8b71ec927418974865bef2446525c61bdd1590ea0a1e6a8d sourc
 8,108 proposed units, comprising3,644 original records and4,464 recovered units;8,583 original records remain pending. Reviewed edges29,864; adjudicated input bindings6,097, pending19,711. References resolved484, pending1,766. Internal duplicate pointers823; OA pointers37; check events8,383. Source-read states:{"not-reported-read": 535, "full-source-read": 234, "partial-or-comparison-read": 65}.
 
 The scalar kernel components, entire1160-line polynomial/contour provider, general-measure convergence and exact finite-operator exponential are now serialized. The previous high-use factorization gate has a complete reviewed provider route, while original-priority and whole recursive proof gates remain explicit. Parallel directional averages, dilation, weighted Fourier, scalar foundations and complex exponential sources advanced. The Schwartz1952 primary statement was compared with precise scope and a deferred-proof limitation. No part, chapter absence audit or whole recursive certificate is complete. Preparation alone creates no archive.
+
+### Checkpoint 13 persistence confirmed
+
+MA_REFERENCE_checkpoint_13.zip was created at 2026-11-29T04:17:29.677935+00:00 and persistently saved with identifier libfile_eda74e4adcf4819183cfd8823feac0ae. Its digest is 5d2edc68fd2f9faeb5270fe2fe669d79ca6256255c318e134fba1ef5ad7831ec. Returned version attributes were applied to the local file in the same tool transaction. The archive is immutable. The aggregate was structurally validated before packaging. To avoid an early next checkpoint, checkpoint14 is not before 2026-11-29T05:02:29.677935+00:00 (2026-11-29T06:02:29.677935+01:00 locally),45minutes after this archive creation.
+
+## 2026-11-29T05:01:49.921347+00:00 — checkpoint14 boundary preparation
+
+8,595 reviewed proposed units = 3,791 original records + 4,804 recovered units; 8,436 original records remain pending. There are 31,798 reviewed edges, 6,301 adjudicated input bindings and 19,507 pending bindings. References: 495 resolved and 1,755 pending. Internal duplicate pointers: 832; OA pointers: 37; check events: 8,940.
+
+The full metric and fundamental-source original records have moved to reviewed proposed rows; the exact unbounded Runge compactness and distance-exhaustion gates are closed by the printed arguments and independent comparison. All prescribed whole recursive certificates and chapter gap audits remain open. The full topology-cutoffs selection is read with retained pre-read reconstructions, but its nine original rows are not yet assembled. Agents continue their recorded frontiers after the immutable archive is created. This boundary is not a stopping point. Checkpoint14 gate: 2026-11-29T05:02:29.677935+00:00.
+
+### Checkpoint 14 persistence confirmed
+
+MA_REFERENCE_checkpoint_14.zip was created at 2026-11-29T05:02:33.795112+00:00 and persistently saved with identifier libfile_aa5a8b6aa2f08191917fb47d129e2fb7. Its digest is 757fb63cb0ea0e11b034d85e9ef7d16513f8ab023608b52ebf8e4315f62462d3. Returned version attributes were applied to the local file in the same tool transaction. The archive is immutable. The aggregate was structurally validated before packaging. To avoid an early next checkpoint, checkpoint15 is not before 2026-11-29T05:47:33.795112+00:00 (2026-11-29T06:47:33.795112+01:00 locally),45minutes after this archive creation.
+
+### Formal progress review 4 — 2026-11-29T06:47:21.218543+01:00
+
+Every open part, chapter and known unit is listed in `progress/review_004/OPEN_ROWS.tsv`, with its actual state and remaining gate. There are 10 part rows, 65 chapter rows and 17267 unit rows. The dated main questions and strongest recorded reductions are in `progress/review_004/MAIN_GATES.jsonl`.
+
+Compared with Previous immutable formal review snapshot. There are 934 status changes of already-known rows, recorded individually in `progress/review_004/STATUS_TRANSITIONS.tsv`. Newly discovered rows (1922), packaging and bibliography additions are not counted as movement. Movement=True; consecutive no-movement reviews=0; decision=continue-substantive-work. All changes are editorial/proposed; no part or chapter is complete and zero recursive whole-proof certificates are claimed.
+
+## 2026-11-29T05:47:39.360506+00:00 — checkpoint15 boundary preparation
+
+8,898 reviewed proposed units (3,858 original plus 5,040 recovered); 8,369 original rows pending. 32,866 edges; 6,393 input bindings adjudicated and 19,415 pending. 629 references resolved and 1,621 pending. 842 internal duplicate pointers, 43 OA pointers and 9,329 check events.
+
+The topology and measure/Riesz chains have exact source reads, corrected references, scoped historical credits and seven exact OA whole homes. The new measurable-representative counterexample settles an incomplete-space interpretation; the local proof graph has no missing internal provider. Kernel has a strictly smaller elementary semialgebraic route in place of an unnecessary full Puiseux gate. Wave and the conormal analytic provider seals are integrated. No completed part, chapter gap audit or recursive certificate is claimed. Root continues the symbol-calculus source from line1215. This boundary is not a stopping point.
+
+### Checkpoint 15 persistence confirmed
+
+MA_REFERENCE_checkpoint_15.zip was created at 2026-11-29T05:47:56.895259+00:00 and persistently saved with identifier libfile_4aa282f784fc8191899458ca1068fe31. Its digest is 7993d8711918d3a878de6c2600cbdaf3db1cd6effcb02264ad47281f8f2a26f1. Returned version attributes were applied to the local file in the same tool transaction. The archive is immutable. The aggregate was structurally validated before packaging. To avoid an early next checkpoint, checkpoint16 is not before 2026-11-29T06:32:56.895259+00:00 (2026-11-29T07:32:56.895259+01:00 locally),45minutes after this archive creation.
+
+## 2026-11-29T06:35:40.644548+00:00 — checkpoint16 boundary preparation
+
+9,434 reviewed proposed units: 3,958 original plus 5,476 recovered. 8,269 original rows pending. 34,769 edges; 6,464 inherited edge occurrences adjudicated and 19,344 pending. 629 references resolved and 1,621 pending. 846 internal duplicate pointers, 43 OA pointers, 9,931 check events.
+
+Euclidean156units are fully assembled with an explicit repaired HC6 cutoff gap, exact parameter scopes and all inherited bindings. Gauss72, metric49 and Schur24 close most shared pending provider routes. Full Weyl1198lines is now read, with honest pre-print comparisons and a preserved failed unbounded-weight candidate; assembly is the next root action. No part, chapter-gap audit or recursive certificate is complete. Formal review5 remains due at06:47:21.218543 UTC. This checkpoint does not stop work.
+
+### Checkpoint 16 persistence confirmed
+
+MA_REFERENCE_checkpoint_16.zip was created at 2026-11-29T06:35:40.907143+00:00 and persistently saved with identifier libfile_d5e6ffd02f8c8191a2fbf3b9849b1f4f. Its digest is df619045cc227ded3de16c46ba848b2c353f0cb36326ac9204e14ed0e7cc468e. Returned version attributes were applied to the local file in the same tool transaction. The archive is immutable. The aggregate was structurally validated before packaging. To avoid an early next checkpoint, checkpoint17 is not before 2026-11-29T07:20:40.907143+00:00 (2026-11-29T08:20:40.907143+01:00 locally),45minutes after this archive creation.
+
+### Formal progress review 5 — 2026-11-29T07:47:29.924978+01:00
+
+Every open part, chapter and known unit is listed in `progress/review_005/OPEN_ROWS.tsv`, with its actual state and remaining gate. There are 10 part rows, 65 chapter rows and 17744 unit rows. The dated main questions and strongest recorded reductions are in `progress/review_005/MAIN_GATES.jsonl`.
+
+Compared with Previous immutable formal review snapshot. There are 123 status changes of already-known rows, recorded individually in `progress/review_005/STATUS_TRANSITIONS.tsv`. Newly discovered rows (477), packaging and bibliography additions are not counted as movement. Movement=True; consecutive no-movement reviews=0; decision=continue-substantive-work. All changes are editorial/proposed; no part or chapter is complete and zero recursive whole-proof certificates are claimed.
+
+## 2026-11-29T07:15:46.674021+00:00 — complete Weyl editorial assembly
+
+All1198lines, all20 original records and146 recovered components now have166proposed units. All five exercise solutions were exposed before checking and remain targeted. All19 inherited edge occurrences are adjudicated. The dated integrated route has328clean nonempty cuts,380reviewed providers and1172dependency occurrences, with no missing internal provider or cycle. Twelve finite exact algebra groups passed, including36full matrix-coordinate comparisons and16left-output coefficient expansions. Nineteen scoped before-print reconstructions and five used-and-rechecked events retain their exact exposure limits; zero full recursive certificates are claimed. The failed unbounded-weight guess and the insufficient formal polynomial restriction route remain preserved, while the correct rank weight and actual uniform-time receiving proof are recorded. The general arbitrary-metric operator-composition gate remains distinct from the proved full classical Schwartz and strong-tempered calculus.
+
+## 2026-11-29T07:20:02.175102+00:00 — checkpoint17 boundary preparation
+
+9,945 reviewed proposed units, comprising 4,102 original and 5,843 recovered. 8,125 originals pending. 36,396 reviewed edges; 6,582 original edge occurrences adjudicated and 19,226 pending. 630 unresolved-input references resolved and 1,620 pending. 855 internal duplicate pointers; 45 OA pointers; 10,528 accurately scoped events.
+
+Weyl166and Euclidean156now have no missing internal reviewed-provider route and clean cuts. TC, measure-indicator, joint-frequency and nonconvex-carrier sources have additional exact proof units and scoped corrections; the L159 product display remains an explicitly unrefuted gap with the proved additive repair. Part1 acceptance, chapter absence audits, attribution and the prescribed recursive checking standard remain open. Checkpoint17 must respect its actual45minute gate, and work continues after it.
+
+## 2026-11-29T07:21:02.052357+00:00 — Part1 pending-placement audit
+
+The current reviewed chapter field is blank for every unreviewed original. A filter on that field alone cannot establish completion of Part1. The separate sweep_chapter_evidence provisionally assigns586pending originals toPart1: {"MA.1.05": 139, "MA.1.10": 123, "MA.1.02": 34, "MA.1.04": 162, "MA.1.08": 70, "MA.1.03": 58}. These labels are retrieval evidence only and must be corrected by reading. The next root action is this actual source/placement frontier and its acceptance gates, not a premature claim that all Part1 original rows are reviewed.

@@ -1,6 +1,6 @@
 # MA reference — work in progress
 
-Generated 2026-11-29T05:17:13.220558+01:00. Run MA-20261129-03; continued from MA-20261127-01. Every reviewed item remains proposed.
+Generated 2026-11-29T08:19:27.126076+01:00. Run MA-20261129-03; continued from MA-20261127-01. Every reviewed item remains proposed.
 
 ## Scope and meaning of the counts
 
@@ -10,90 +10,91 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 
 | Measure | Count |
 |---|---:|
-| OA_provider_pointers | 37 |
+| OA_provider_pointers | 45 |
 | chapters_gap_certified | 0 |
-| check_events | 8383 |
+| check_events | 10528 |
 | confirmed_gap_rows | 0 |
-| duplicate_pointers_internal | 823 |
+| duplicate_pointers_internal | 855 |
 | full_check_standard_satisfied | 0 |
-| input_edges_adjudicated | 6097 |
-| input_edges_pending | 19711 |
-| newly_identified_units | 4464 |
-| references_pending | 1766 |
-| references_resolved | 484 |
-| reviewed_edges | 29864 |
-| reviewed_original_records | 3644 |
-| reviewed_units | 8108 |
+| input_edges_adjudicated | 6582 |
+| input_edges_pending | 19226 |
+| newly_identified_units | 5843 |
+| references_pending | 1620 |
+| references_resolved | 630 |
+| reviewed_edges | 36396 |
+| reviewed_original_records | 4102 |
+| reviewed_units | 9945 |
 | structural_errors | 0 |
-| unreviewed_original_records | 8583 |
+| unreviewed_original_records | 8125 |
 | validation_warnings | 0 |
 
 ## Units by kind
 
 | Kind | Count |
 |---|---:|
-| construction | 86 |
-| corollary | 263 |
-| definition | 123 |
-| example | 347 |
-| exercise | 1439 |
-| lemma | 4413 |
-| other | 355 |
-| proposition | 195 |
-| remark | 49 |
-| theorem | 838 |
+| construction | 91 |
+| corollary | 315 |
+| definition | 162 |
+| example | 448 |
+| exercise | 1568 |
+| lemma | 5421 |
+| other | 385 |
+| problem | 6 |
+| proposition | 243 |
+| remark | 66 |
+| theorem | 1240 |
 
 ## Units by chapter
 
 | Chapter | Reviewed units |
 |---|---:|
-| MA.1.01 | 176 |
-| MA.1.02 | 187 |
-| MA.1.03 | 381 |
-| MA.1.04 | 396 |
-| MA.1.05 | 190 |
-| MA.1.06 | 86 |
-| MA.1.07 | 204 |
+| MA.1.01 | 205 |
+| MA.1.02 | 207 |
+| MA.1.03 | 401 |
+| MA.1.04 | 415 |
+| MA.1.05 | 273 |
+| MA.1.06 | 106 |
+| MA.1.07 | 219 |
 | MA.1.08 | 327 |
-| MA.1.09 | 202 |
-| MA.1.10 | 67 |
-| MA.10.01 | 183 |
-| MA.10.02 | 149 |
-| MA.10.03 | 280 |
-| MA.10.04 | 1057 |
-| MA.10.05 | 390 |
-| MA.2.01 | 139 |
-| MA.2.02 | 481 |
-| MA.2.03 | 249 |
-| MA.2.04 | 185 |
-| MA.2.05 | 120 |
-| MA.2.06 | 85 |
-| MA.2.07 | 278 |
+| MA.1.09 | 284 |
+| MA.1.10 | 88 |
+| MA.10.01 | 289 |
+| MA.10.02 | 187 |
+| MA.10.03 | 498 |
+| MA.10.04 | 1193 |
+| MA.10.05 | 456 |
+| MA.2.01 | 151 |
+| MA.2.02 | 497 |
+| MA.2.03 | 390 |
+| MA.2.04 | 193 |
+| MA.2.05 | 158 |
+| MA.2.06 | 113 |
+| MA.2.07 | 366 |
 | MA.2.08 | 16 |
-| MA.3.01 | 238 |
+| MA.3.01 | 279 |
 | MA.3.02 | 376 |
 | MA.3.03 | 98 |
-| MA.3.04 | 225 |
+| MA.3.04 | 259 |
 | MA.3.05 | 205 |
-| MA.3.06 | 66 |
-| MA.4.01 | 56 |
-| MA.4.02 | 47 |
-| MA.4.03 | 36 |
+| MA.3.06 | 74 |
+| MA.4.01 | 66 |
+| MA.4.02 | 68 |
+| MA.4.03 | 78 |
 | MA.4.04 | 91 |
 | MA.4.05 | 0 |
 | MA.4.06 | 106 |
-| MA.4.07 | 148 |
+| MA.4.07 | 166 |
 | MA.4.08 | 83 |
-| MA.5.01 | 12 |
-| MA.5.02 | 14 |
-| MA.5.03 | 44 |
+| MA.5.01 | 274 |
+| MA.5.02 | 49 |
+| MA.5.03 | 83 |
 | MA.5.04 | 0 |
-| MA.5.05 | 0 |
+| MA.5.05 | 43 |
 | MA.5.06 | 0 |
 | MA.5.07 | 0 |
-| MA.5.08 | 2 |
+| MA.5.08 | 46 |
 | MA.6.01 | 242 |
-| MA.6.02 | 26 |
+| MA.6.02 | 62 |
 | MA.6.03 | 0 |
 | MA.6.04 | 38 |
 | MA.6.05 | 3 |
@@ -118,13 +119,13 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 | Evidence | Count |
 |---|---:|
 | actual-complete-proof-and-standing-assumptions | 288 |
-| display-tag | 104 |
-| explicit-id | 48 |
-| link-anchor | 6 |
-| link-label | 83 |
-| model | 28415 |
+| display-tag | 106 |
+| explicit-id | 55 |
+| link-anchor | 9 |
+| link-label | 90 |
+| model | 34830 |
 | relative-label | 18 |
-| same-file-label | 901 |
+| same-file-label | 999 |
 | title-label | 1 |
 
 ## Original-credit fields by basis
@@ -132,8 +133,8 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 | Basis | Count |
 |---|---:|
 | lesson | 26 |
-| literature | 164 |
-| original credit unresolved | 7918 |
+| literature | 185 |
+| original credit unresolved | 9734 |
 
 A nonempty credit field may still have a restricted historical scope. Read its role and the unit’s credit_status or review flags. Exposition authors and comparison sources are separated under expository_credit or expository_source and do not count as original attribution. Exact original attribution remains an open gate wherever the supplied evidence does not settle it.
 
@@ -142,13 +143,13 @@ A nonempty credit field may still have a restricted historical scope. Read its r
 
 | State | Count |
 |---|---:|
-| complete | 7855 |
-| conditional | 3 |
+| complete | 9642 |
+| conditional | 4 |
 | later-in-text | 18 |
 | not applicable | 2 |
-| not-applicable | 187 |
-| provider-elsewhere | 38 |
-| statement-only | 5 |
+| not-applicable | 222 |
+| provider-elsewhere | 48 |
+| statement-only | 9 |
 
 Here complete describes the argument printed in the source relative to its named inputs. It is not a certificate that the requested full independent dependency audit has occurred. Refutations and refinements are retained in the unit correction fields and check events.
 
@@ -157,11 +158,12 @@ Here complete describes the argument printed in the source relative to its named
 
 | Type | Events |
 |---|---:|
-| carried as background without fault found | 300 |
-| computation or formal certificate | 37 |
-| refuted, with the refined statement's id | 6 |
-| targeted proof check | 7886 |
-| used and rechecked in this run | 154 |
+| carried as background without fault found | 351 |
+| computation or formal certificate | 110 |
+| independent re-proof | 39 |
+| refuted, with the refined statement's id | 9 |
+| targeted proof check | 9824 |
+| used and rechecked in this run | 195 |
 
 ## References still unresolved, by original resolver reason
 
@@ -171,8 +173,8 @@ Here complete describes the argument printed in the source relative to its named
 | anchor-not-found | 5 |
 | label-not-found-in-target | 38 |
 | result-id-not-found | 88 |
-| same-file-label-not-found-in-target | 742 |
-| same-file-section-not-found | 488 |
+| same-file-label-not-found-in-target | 637 |
+| same-file-section-not-found | 447 |
 | section-not-found | 13 |
 | section-without-record | 19 |
 | tag-outside-records | 252 |
@@ -209,9 +211,3 @@ Every one of the 65 chapter codes is retained. Chapter introductions describe th
 Use the source tree at the top level of the attached MA_REFERENCE_continuation_from_cp03.zip. Programs are under programs/ and agents/. logs/COMMANDS.jsonl records exact argument vectors, working directories, exit codes and captured output paths for logged runs. Earlier agent commands and outputs also appear in their notes and build-output files. SOURCE_MANIFEST and SOURCES contain hashes and source locators; source files and paper extracts are excluded from the deliverable ZIP.
 
 Next: continue the Part 1 source queue; finish chapter coverage and original-credit decisions; reconcile cross-file duplicate candidates; then conduct the prescribed proof pass with the completed dependency graph. VALIDATION lists structural defects separately from open mathematical gates. No part is yet declared finished.
-
-## Checkpoint13 continuation context
-
-8,108 proposed units, comprising3,644 original records and4,464 recovered units;8,583 original records remain pending. Reviewed edges29,864; adjudicated input bindings6,097, pending19,711. References resolved484, pending1,766. Internal duplicate pointers823; OA pointers37; check events8,383. Source-read states:{"not-reported-read": 535, "full-source-read": 234, "partial-or-comparison-read": 65}.
-
-Every row remains proposed. Graph acyclicity, symbolic component computations and source reading are reported separately from the required recursive proof standard. RESUME.md preserves exact ownership, scope corrections, source hashes, remaining gates and timing.

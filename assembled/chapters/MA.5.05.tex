@@ -1,0 +1,819 @@
+% MA MA.5.05: Elliptic boundary problems: Calderon projector, boundary conditions, transmission. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Elliptic boundary problems: Calderon projector, boundary conditions, transmission}
+\chaptermark{Elliptic boundary problems}
+\label{ma:MA.5.05}
+\begin{chapterintro}
+The planned chapter treats elliptic boundary problems through Calderón projectors, transmission conditions and admissible boundary operators. Interior ellipticity is combined with the additional boundary requirements.
+\end{chapterintro}
+
+\section{Reflection and actual boundary layer traces}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. The example is one-dimensional of orderzero and is localized with proper support.\end{standing}
+\begin{unit}[conormal final vanishing boundary values of symbol components do not replace normal base jets]\label{ma:conormal-final-vanishing-boundary-values-of-symbol-components-do-not-replace-normal-base-jets}
+Why is it insufficient to check only the values of homogeneous components at the boundary normal rays, without their base derivatives? Give a one-dimensional order-zero example and identify its first nonsmooth output term on an ordinary input.
+\end{unit}
+\begin{proof}
+\textbf{Solution.} Let \(a(\tau)\) be smooth, equal to one for large positive \(\tau\), and zero for large negative \(\tau\). Near the boundary take \(p(t,\tau)=t a(\tau)\), and arrange compact local support and proper support. Its order-zero homogeneous term vanishes at \(t=0\) on both rays, but its first normal base derivative has values one and zero. It fails (T10). Choose an ordinary smooth input equal to one near zero on the positive side and compactly supported. Formula (T9) gives Fourier leading term \(-i\tau^{-1}\); all further boundary jets vanish. The positive-frequency part of its output is consequently
+\((2\pi)^{-1}t\int_1^\infty e^{it\tau}(-i\tau^{-1})d\tau\) modulo smooth terms. At \(v=-1\), (T5) gives leading term \(i(2\pi)^{-1}t\log t\). This is not smooth up to zero, although the undifferentiated boundary-ray test passed.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}684-\allowbreak{}684}
+\unituses{\ref{ma:conormal-boundary-zero-extension-has-the-complete-normal-fourier-symbol-with-its-exact-order-and-jets}, \ref{ma:conormal-boundary-all-negative-integer-frequency-degrees-have-the-exact-logarithmic-obstruction}, \ref{ma:conormal-boundary-proper-single-component-subtraction-recovers-every-lower-homogeneous-jet}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{theorem}[conormal final full transmission is exactly the inward and outward reflection flatness condition]\label{ma:conormal-final-full-transmission-is-exactly-the-inward-and-outward-reflection-flatness-condition}
+Call a symbol flat on a conic submanifold when every derivative of every homogeneous component vanishes there. Differentiating (T11) shows that (T10) is equivalently
+\begin{equation*}
+\widetilde p-e^{2\pi i\mu}p
+\text{ is flat on the inward conormal ray of }\partial Y.
+\tag{T14}
+\end{equation*}
+On the outward ray the equivalent expression is
+\(e^{-2\pi i(m+\mu)}p-\widetilde p\). This follows either by reflecting (T14) twice or by reversing the two rays in (T10). In particular type depends only on \(\mu\) modulo \(\mathbb Z\). For the opposite side, a type \(\mu'\) is guaranteed by the same relations if
+\end{theorem}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}530-\allowbreak{}537}
+\unituses{\ref{ma:conormal-final-every-reflected-classical-formal-symbol-has-an-all-order-realization}, \ref{ma:conormal-final-reflection-commutes-with-coordinate-density-and-frame-changes-modulo-smoothing}, \ref{ma:conormal-boundary-the-full-complex-transmission-property-is-equivalent-to-every-symbol-jet-phase}, \ref{ma:uniform-differentiation-exponential-series}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. Ordinary transmission means exp(2pi*i*mu)=1. The parameters(z,eta) stay in fixed compact neighborhoods when constructing the subtraction.\end{standing}
+\begin{theorem}[conormal final every transmission boundary jet has an exact finite upper analytic subtraction]\label{ma:conormal-final-every-transmission-boundary-jet-has-an-exact-finite-upper-analytic-subtraction}
+Assume ordinary transmission, equivalently (T10) with the factor \(e^{2\pi i\mu}=1\). Write \(\xi=(\tau,\eta)\), with \(\tau\) normal and \(\eta\) tangential. For every fixed \(z,\eta\), the full symbol \(p(0,z,\tau,\eta)\) admits an analytic subtraction as in (T16). Indeed Taylor-expand each homogeneous component at the positive normal ray:
+\begin{equation*}
+p_j(0,z,\tau,\eta)\sim
+\sum_\alpha \frac{(\partial_\eta^\alpha p_j)(0,z,1,0)}{\alpha!}
+\eta^\alpha\tau^{m-j-|\alpha|}\quad(\tau\to+\infty).
+\tag{T18}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+On the negative ray its coefficients agree with the upper-half-plane values of these powers by (T10). Choose finitely many terms, for instance all \(j+|\alpha|<N\) with \(N>\operatorname{Re}m+2\), and use the branch \(0\leq\arg\zeta\leq\pi\). Their sum is a suitable \(Q\); the remainder is \(O(|\tau|^{-2})\) on both tails. Taylor's formula and the classical remainders prove this uniformly with any fixed finite set of tangential or base derivatives on compact sets of \((z,\eta)\), by choosing enough terms. The identical statement holds for every normal base derivative of \(p\) at \(t=0\), because the transmission hypothesis contains those jets.
+
+The minimal indicated truncation is also valid: retaining exactly \(j+|\alpha|<2+\operatorname{Re}m\) leaves \(O(|\tau|^{-2})\), since every omitted integer index has real degree at most \(-2\). The larger truncations are useful when derivatives of the remainder are required.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}581-\allowbreak{}590}
+\unituses{\ref{ma:conormal-boundary-the-full-complex-transmission-property-is-equivalent-to-every-symbol-jet-phase}, \ref{ma:conormal-boundary-normal-base-and-tangential-frequency-tests-are-exactly-equivalent-to-all-boundary-jets}, \ref{ma:conormal-analytic-the-three-piece-upper-subtraction-is-an-actual-convergent-integral}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. k,l are nonnegative integers; composition order isD\_t\textasciicircum{}k P D\_t\textasciicircum{}l.\end{standing}
+\begin{theorem}[conormal final every two sided normal derivative layer has the exact full leibniz symbol]\label{ma:conormal-final-every-two-sided-normal-derivative-layer-has-the-exact-full-leibniz-symbol}
+There is no restriction to simple layers. For any integers \(k,l\geq0\), the complete left symbol of \(D_t^kPD_t^l\) is
+\begin{equation*}
+p_{k,l}(t,z,\tau,\eta)=
+\sum_{r=0}^k\binom{k}{r}
+(D_t^{k-r}p)(t,z,\tau,\eta)\tau^{r+l}.
+\tag{T25}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+This is the ordinary Leibniz rule applied to the kernel, and is exact. Its order is \(m+k+l\). Each homogeneous term obeys ordinary transmission: a normal base derivative preserves the phase, and multiplication by \(\tau^{r+l}\) supplies exactly its integer degree parity. Thus the preceding theorem applies to it. The boundary operator
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}644-\allowbreak{}651}
+\unituses{\ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:conormal-boundary-the-full-complex-transmission-property-is-equivalent-to-every-symbol-jet-phase}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{theorem}[conormal final the opposite side type guarantee is the real integer sum condition with its flat jet exception]\label{ma:conormal-final-the-opposite-side-type-guarantee-is-the-real-integer-sum-condition-with-its-flat-jet-exception}
+\(e^{-2\pi i(m+\mu)}p-\widetilde p\). This follows either by reflecting (T14) twice or by reversing the two rays in (T10). In particular type depends only on \(\mu\) modulo \(\mathbb Z\). For the opposite side, a type \(\mu'\) is guaranteed by the same relations if
+\begin{equation*}
+m+\mu+\mu'\in\mathbb Z.
+\tag{T15}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Indeed its desired phase is the inverse of (T10), and their product is \(e^{2\pi i(m+\mu+\mu')}\). For complex parameters this equals one exactly when the sum is a real integer. This is a sufficient equivalence of the two systems of jet conditions; an operator whose relevant jets all vanish may of course satisfy more than one otherwise distinct type condition. In particular ordinary transmission is independent of the side for integer-order operators. Formula (T14) and the intrinsic mapping characterization prove invariance under boundary charts and arbitrary bundle trivializations.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}537-\allowbreak{}542}
+\unituses{\ref{ma:conormal-final-full-transmission-is-exactly-the-inward-and-outward-reflection-flatness-condition}, \ref{ma:conormal-boundary-the-full-complex-transmission-property-is-equivalent-to-every-symbol-jet-phase}, \ref{ma:uniform-differentiation-exponential-series}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. The ambient dimension isone; bundle ranks remain finite.\end{standing}
+\begin{lemma}[conormal final one dimensional ambient space has a finite boundary map with no nonzero tangential frequency]\label{ma:conormal-final-one-dimensional-ambient-space-has-a-finite-boundary-map-with-no-nonzero-tangential-frequency}
+If the ambient dimension is one, the boundary is zero dimensional. Formula (T19) then gives the finite-dimensional boundary map directly; there is no nonzero tangential frequency at which (T20) needs to be specified.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}606-\allowbreak{}606}
+\unituses{\ref{ma:conormal-final-every-transmission-boundary-jet-has-an-exact-finite-upper-analytic-subtraction}, \ref{ma:conormal-final-bounded-holomorphic-factors-give-the-exact-closed-parameter-endpoint-limit}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{theorem}[conormal final normal integration proves every tangential symbol remainder with exact order one gain]\label{ma:conormal-final-normal-integration-proves-every-tangential-symbol-remainder-with-exact-order-one-gain}
+Here are the full remainder estimates. On \(|\eta|>1\), no low-frequency cutoff is needed in the homogeneous terms of \(p\), since \(|(\tau,\eta)|>1\). For any integer \(N>\operatorname{Re}m+2\), the remainder \(R_N=p-\sum_{j<N}p_j\) has an absolutely convergent normal integral, and
+\begin{equation*}
+\left|\partial_z^\beta\partial_\eta^\alpha
+\int R_N(0,z,\tau,\eta)d\tau\right|
+\leq C\langle\eta\rangle^{\operatorname{Re}m+1-N-|\alpha|}.
+\tag{T21}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+This follows by integrating the symbol bound
+\(C\langle(\tau,\eta)\rangle^{\operatorname{Re}m-N-|\alpha|}\) and setting \(\tau=\langle\eta\rangle s\). Its exponent is less than \(-1\). For this integrable remainder choose \(Q=0\) in (T16), so its plus integral is its ordinary integral. This proves (T21) for the difference in (T19)--(T20). Arbitrarily large \(N\) give the expansion at every requested order; a shorter truncation is that long remainder plus the intervening homogeneous symbols, with precisely its stated order. Thus no finite number of symbol seminorms or remainder orders has been omitted.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}608-\allowbreak{}616}
+\unituses{\ref{ma:conormal-final-every-transmission-boundary-jet-has-an-exact-finite-upper-analytic-subtraction}, \ref{ma:conormal-analytic-the-three-piece-upper-subtraction-is-an-actual-convergent-integral}, \ref{ma:conormal-final-bounded-holomorphic-factors-give-the-exact-closed-parameter-endpoint-limit}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:signed-substitution-and-integration-by-parts}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{lemma}[conormal final freezing normal base jets gives the valid continuous coefficient limits]\label{ma:conormal-final-freezing-normal-base-jets-gives-the-valid-continuous-coefficient-limits}
+Only the boundary jets of \(p\), rather than its values for positive \(t\), satisfy (T18). We therefore justify the limit by normal Taylor expansion. For a chosen integer \(L\), write
+\begin{equation*}
+p(t,z,\xi)=\sum_{l<L}\frac{t^l}{l!}\partial_t^l p(0,z,\xi)
++t^L r_L(t,z,\xi).
+\tag{T23}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The remainder is a symbol of the same order, locally uniformly in \(t\). Each frozen coefficient has an analytic subtraction. By Section 12 its oscillatory normal integral is \(\mathcal I_+(e^{it\cdot}\partial_t^l p(0,z,\cdot,\eta))\), continuous down to \(t=0\), with polynomial bounds in \(\eta\). Thus all terms with \(l>0\) tend to zero and the first gives (T19).
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}625-\allowbreak{}631}
+\unituses{\ref{ma:conormal-final-every-transmission-boundary-jet-has-an-exact-finite-upper-analytic-subtraction}, \ref{ma:conormal-final-bounded-holomorphic-factors-give-the-exact-closed-parameter-endpoint-limit}, \ref{ma:conormal-final-the-upper-subtraction-of-an-exponential-equals-the-actual-classical-oscillatory-inverse}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{theorem}[conormal final the reflected classical operator has its full coordinate algebra and opposite type laws]\label{ma:conormal-final-the-reflected-classical-operator-has-its-full-coordinate-algebra-and-opposite-type-laws}
+For an operator of fixed complex order \(m\), define, modulo smoothing operators,
+\begin{equation*}
+\widetilde p(x,\xi)\sim
+\sum_{j\geq0}e^{-i\pi(m-j)}p_j(x,-\xi).
+\tag{T11}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Such a classical symbol exists. To see the asymptotic realization explicitly, multiply the \(j\)-th homogeneous term by \(\chi(\xi/R_j)\), where \(\chi\) vanishes near zero and is one near infinity. Choose \(R_j\to\infty\) so that each later term is at most \(2^{-j}\) in the first \(j\) compact symbol seminorms of order \(\operatorname{Re}m-j/2\). Homogeneity makes this possible; a fixed lower target order only involves finitely many excluded indices. The series then converges with precisely the required remainders. The construction is local in the base and glues by a partition. Two realizations differ by \(S^{-\infty}\). Directly from (T11),
+\(\widetilde{\widetilde P}=e^{-2\pi im}P\) modulo smoothing, so \(e^{i\pi m}\widetilde{\phantom P}\) is an involution when the order label \(m\) is fixed.
+
+We prove that (T11) is intrinsic. Here are the needed full coordinate estimates, including their remainder. For a coordinate change \(\kappa\), write near the diagonal
+\(\kappa(x)-\kappa(y)=\Psi(x,y)(x-y)\), using the integral of its derivative along the segment. The matrix \(\Psi\) is invertible on a sufficiently small diagonal neighborhood. Choose a compact base cutoff \(\chi(x,y)\) supported there and equal to one near the working diagonal; extend the resulting amplitude by zero. Pullback of this localized operator kernel and the change \(\eta=\Psi(x,y)^T\theta\) give the global amplitude
+\begin{equation*}
+A(x,y,\eta)=\chi(x,y)p(\kappa(x),\Psi(x,y)^{-T}\eta)
+\frac{|\det\kappa'(y)|}{|\det\Psi(x,y)|}
+\tag{T12}
+\end{equation*}
+for functions. For half-densities the numerator is
+\(|\det\kappa'(x)\det\kappa'(y)|^{1/2}\); frame changes insert the corresponding smooth matrices on the two sides. All these extra factors have frequency degree zero. Each base derivative falling on \(\Psi^{-T}\eta\) brings a linear frequency factor paired with a symbol derivative, so \(A\) has order \(m\) with all amplitude estimates.
+
+Its left symbol is the reduction
+\([ e^{i\langle D_y,D_\eta\rangle}A(x,y,\eta)]_{y=x}\), with expansion
+\(\sum_\alpha\partial_\eta^\alpha D_y^\alpha A(x,x,\eta)/\alpha!\) and remainder of order \(\operatorname{Re}m-N\) after \(|\alpha|<N\). For Schwartz amplitudes this follows by inserting the Fourier kernel and Fourier inversion; the sign also follows by moving \((y-x)^\alpha\) from a Taylor expansion onto the frequency derivative of the amplitude. For general amplitudes it is the same Gauss restriction as (C5), with the opposite sign and passive \(x\), metric \(|dy|^2+\langle\eta\rangle^{-2}|d\eta|^2\), and parameter \(1/(2\langle\eta\rangle)\). Thus Quadratic Fourier multipliers at a moving scale supplies every finite-seminorm remainder and the weak extension. A cutoff away from the diagonal gives a smooth kernel by repeated frequency integration by parts. This proves the full local coordinate formula needed here: all derivatives of the cutoff vanish on the working diagonal, and its value there is one. The discarded kernel pieces are smooth on the working chart and give smoothing symbol terms.
+
+Let \(A_j\) be the homogeneous component of (T12) of degree \(m-j\). A reduced term with index \(\alpha\) has degree \(m-j-|\alpha|\). Reflecting the reduced term with (T11) supplies the factor \(e^{-i\pi(m-j-|\alpha|)}\). Reflecting \(p_j\) first supplies \(e^{-i\pi(m-j)}\); differentiating \(A_j(x,y,-\eta)\) supplies \((-1)^{|\alpha|}\). These factors agree. All remainders can be taken arbitrarily low, so (T11) commutes with coordinates, density choices and bundle frames modulo smoothing.
+
+It is useful also to check the algebra statement. Apply the same compact chart cutoffs and global extensions before each reduction, retaining the smooth off-diagonal pieces as smoothing terms. For local left symbols the full product and adjoint expansions are
+\begin{equation*}
+p\circ q\sim\sum_\alpha\frac{\partial_\xi^\alpha p\,D_x^\alpha q}{\alpha!},
+\qquad
+p^{\mathrm{adj}}\sim\sum_\alpha
+\frac{\partial_\xi^\alpha D_x^\alpha p^*}{\alpha!}.
+\tag{T13}
+\end{equation*}
+The first formula follows by inserting two kernels: the remaining integral is
+\((2\pi)^{-n}\iint e^{i(x-y)\cdot\eta}p(x,\xi+\eta)q(y,\xi)dy\,d\eta\).
+The tangential reduction argument in Section 7, with \(\xi\) as its retained frequency, gives the expansion and remainder of order \(\operatorname{Re}(m+m')-N\). The adjoint kernel has amplitude \(p(y,\xi)^*\); the reduction just proved gives its formula and remainder of order \(\operatorname{Re}m-N\). Schwartz identities pass to proper classical operators on distributions by the same Schwartz-adjoint convergence argument used after (C24). Thus these formulas do not assume the unresolved general-metric operator-composition extension.
+
+For a product term with component indices \(j,l\), reflection contributes
+\(e^{-i\pi(m+m'-j-l-|\alpha|)}\), equal to the two separate reflection factors times \((-1)^{|\alpha|}\). Hence reflection is multiplicative with the summed order label. In the order-zero algebra its factors are the real numbers \((-1)^j\); the same calculation in the adjoint formula gives \(\widetilde{P^{\mathrm{adj}}}=(\widetilde P)^{\mathrm{adj}}\). Therefore it is an involution of that algebra commuting with adjoints, all modulo smoothing. No such unqualified adjoint assertion is made for an arbitrary complex order label.
+
+Call a symbol flat on a conic submanifold when every derivative of every homogeneous component vanishes there. Differentiating (T11) shows that (T10) is equivalently
+\begin{equation*}
+\widetilde p-e^{2\pi i\mu}p
+\text{ is flat on the inward conormal ray of }\partial Y.
+\tag{T14}
+\end{equation*}
+On the outward ray the equivalent expression is
+\(e^{-2\pi i(m+\mu)}p-\widetilde p\). This follows either by reflecting (T14) twice or by reversing the two rays in (T10). In particular type depends only on \(\mu\) modulo \(\mathbb Z\). For the opposite side, a type \(\mu'\) is guaranteed by the same relations if
+\begin{equation*}
+m+\mu+\mu'\in\mathbb Z.
+\tag{T15}
+\end{equation*}
+Indeed its desired phase is the inverse of (T10), and their product is \(e^{2\pi i(m+\mu+\mu')}\). For complex parameters this equals one exactly when the sum is a real integer. This is a sufficient equivalence of the two systems of jet conditions; an operator whose relevant jets all vanish may of course satisfy more than one otherwise distinct type condition. In particular ordinary transmission is independent of the side for integer-order operators. Formula (T14) and the intrinsic mapping characterization prove invariance under boundary charts and arbitrary bundle trivializations.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}490-\allowbreak{}542}
+\unituses{\ref{ma:conormal-final-every-reflected-classical-formal-symbol-has-an-all-order-realization}, \ref{ma:conormal-final-the-reflection-square-and-normalized-involution-retain-the-fixed-complex-order-label}, \ref{ma:conormal-final-operator-coordinate-pullback-has-the-full-function-density-and-frame-amplitude}, \ref{ma:conormal-final-operator-amplitude-left-reduction-has-the-positive-quadratic-sign-and-every-local-remainder}, \ref{ma:conormal-final-reflection-commutes-with-coordinate-density-and-frame-changes-modulo-smoothing}, \ref{ma:conormal-final-proper-classical-products-have-the-complete-ordered-left-symbol-and-all-remainders}, \ref{ma:conormal-final-proper-classical-adjoints-have-the-complete-left-symbol-with-ordered-matrix-conjugation}, \ref{ma:conormal-final-reflection-is-multiplicative-with-the-summed-complex-order-label}, \ref{ma:conormal-final-only-the-stated-order-zero-reflection-algebra-is-an-adjoint-commuting-involution}, \ref{ma:conormal-final-full-transmission-is-exactly-the-inward-and-outward-reflection-flatness-condition}, \ref{ma:conormal-final-the-opposite-side-type-guarantee-is-the-real-integer-sum-condition-with-its-flat-jet-exception}, \ref{ma:conormal-the-first-action-reduction-has-its-actual-passive-variable-metric-and-zero-phase-endpoint}, \ref{ma:conormal-bounded-symbol-approximation-and-proper-localization-prove-the-exact-distributional-action}, \ref{ma:gauss-quadratic-symbol-remainders-have-their-small-finite-and-unbounded-phase-targets}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. m=1/2+i and inwardmu=1/3-2i.\end{standing}
+\begin{unit}[conormal final the specified complex type has no real guaranteed opposite side type]\label{ma:conormal-final-the-specified-complex-type-has-no-real-guaranteed-opposite-side-type}
+Fix \(m=1/2+i\) and inward type \(\mu=1/3-2i\). Describe every opposite-side type guaranteed solely by the phase relation. Is there a real such type?
+\end{unit}
+\begin{proof}
+\textbf{Solution.} Equation (T15) gives
+\(\mu'=N-m-\mu=N-5/6+i\), \(N\in\mathbb Z\). These differ by integers and hence give the same opposite-side phase. Every one has imaginary part one, so none is real. Requiring only the real part of \(m+\mu+\mu'\) to be integral would leave an exponential of nonunit modulus and would not give the inverse jet relation. An operator flat at all relevant conormal jets is an exceptional case satisfying every phase, which is why the question asks what the phase relation alone guarantees.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}693-\allowbreak{}693}
+\unituses{\ref{ma:conormal-final-the-opposite-side-type-guarantee-is-the-real-integer-sum-condition-with-its-flat-jet-exception}, \ref{ma:uniform-differentiation-exponential-series}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{theorem}[conormal final the full boundary symbol is smooth at zero and has the exact complex homogeneous components]\label{ma:conormal-final-the-full-boundary-symbol-is-smooth-at-zero-and-has-the-exact-complex-homogeneous-components}
+Define
+\begin{equation*}
+q(z,\eta)=\frac1{2\pi}\mathcal I_+\big(p(0,z,\cdot,\eta)\big).
+\tag{T19}
+\end{equation*}
+It is a classical tangential symbol of degree \(m+1\), with homogeneous components
+\begin{equation*}
+q_j(z,\eta)=\frac1{2\pi}\mathcal I_+\big(p_j(0,z,\cdot,\eta)\big),
+\qquad \eta\ne0,
+\quad \deg q_j=m+1-j.
+\tag{T20}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+For smoothness away from \(\eta=0\), choose an exterior radius larger than the parameters in a compact \(\eta\)-neighborhood and differentiate (T16), using the uniform remainders in (T18). Rescaling \(\tau\) and the radius together proves the asserted homogeneity, including the extra factor of the scale from \(d\tau\). At small \(\eta\), the full symbol (T19) remains smooth by the same parameter argument applied to the full smooth \(p\); the components (T20) need only be defined away from zero.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}592-\allowbreak{}604}
+\unituses{\ref{ma:conormal-final-every-transmission-boundary-jet-has-an-exact-finite-upper-analytic-subtraction}, \ref{ma:conormal-final-bounded-holomorphic-factors-give-the-exact-closed-parameter-endpoint-limit}, \ref{ma:conormal-final-normal-integration-proves-every-tangential-symbol-remainder-with-exact-order-one-gain}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. The model is one-dimensional with complex orderm=i; only the stated properly localized working neighborhood is asserted.\end{standing}
+\begin{example}[conormal final a purely imaginary classical order separates ordinary transmission on the two sides]\label{ma:conormal-final-a-purely-imaginary-classical-order-separates-ordinary-transmission-on-the-two-sides}
+In one dimension let a classical symbol have homogeneous tails \(p_0(\tau)=\tau^i\) for \(\tau>0\) and \(p_0(\tau)=e^{-\pi}|\tau|^i\) for \(\tau<0\); smooth it near zero and localize its kernel properly. It satisfies ordinary transmission into \(t>0\): the ratio is \(e^{i\pi i}=e^{-\pi}\), and differentiation gives every higher frequency condition. There are no tangential frequencies, and the local symbol is independent of the base, so the other jets vanish. Into the opposite side, ordinary transmission would require \(1=e^{-2\pi}\), which fails. Type \(\mu'=-i\) does work on that side, since \(m+0+\mu'=0\) in (T15). The imaginary part of the type is mathematically active.
+\end{example}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}659-\allowbreak{}659}
+\unituses{\ref{ma:conormal-boundary-the-full-complex-transmission-property-is-equivalent-to-every-symbol-jet-phase}, \ref{ma:conormal-final-the-opposite-side-type-guarantee-is-the-real-integer-sum-condition-with-its-flat-jet-exception}, \ref{ma:uniform-differentiation-exponential-series}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. v is smooth and compactly supported in the tangential chart; P is the properly localized ordinary-\allowbreak{}transmission classical operator.\end{standing}
+\begin{theorem}[conormal final the classical plus symbol is the actual positive trace of the simple layer]\label{ma:conormal-final-the-classical-plus-symbol-is-the-actual-positive-trace-of-the-simple-layer}
+We next prove that (T19) actually is the trace of the simple layer. For \(v\) smooth and compactly supported tangentially, set \(u=\delta(t)v(z)\). It belongs to \(C_0^\infty\), whose phase is ordinary transmission, so \(Pu|_{t>0}\) is already known to be smooth up to the boundary. Its local normal-frequency formula away from zero is
+\begin{equation*}
+Pu(t,z)=(2\pi)^{-n}\int e^{iz\cdot\eta}
+\left(\int e^{it\tau}p(t,z,\tau,\eta)d\tau\right)
+\widehat v(\eta)d\eta.
+\tag{T22}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Only the boundary jets of \(p\), rather than its values for positive \(t\), satisfy (T18). We therefore justify the limit by normal Taylor expansion. For a chosen integer \(L\), write
+\begin{equation*}
+p(t,z,\xi)=\sum_{l<L}\frac{t^l}{l!}\partial_t^l p(0,z,\xi)
++t^L r_L(t,z,\xi).
+\tag{T23}
+\end{equation*}
+The remainder is a symbol of the same order, locally uniformly in \(t\). Each frozen coefficient has an analytic subtraction. By Section 12 its oscillatory normal integral is \(\mathcal I_+(e^{it\cdot}\partial_t^l p(0,z,\cdot,\eta))\), continuous down to \(t=0\), with polynomial bounds in \(\eta\). Thus all terms with \(l>0\) tend to zero and the first gives (T19).
+
+For explicit control of the remainder, a symbol \(r\) of fixed order has, away from \(t=0\), the bound
+\(\left|\int e^{it\tau}r(t,z,\tau,\eta)d\tau\right|
+\leq Ct^{-K}\langle\eta\rangle^M\), \(0<t<1\), for some \(K,M\). This follows by a dyadic partition in \(\tau\): the block of size \(R\) is bounded by a fixed power of \(R\) times a fixed power of \(\langle\eta\rangle\); after \(a\) frequency integrations by parts it has the additional factor \((tR)^{-a}\). Sum blocks below and above \(R=1/t\), choosing \(a\) larger than the growth exponent plus one. A possible logarithm at zero exponent is bounded by a slightly larger power of \(t^{-1}\). The same proof treats any fixed number of derivatives. Crucially these exponents depend on the symbol order and the requested derivative count, not on the Taylor length \(L\); its constants may depend on \(L\). Choose \(L>K\). Then the last term of (T23) tends to zero with a polynomial tangential bound. Taking larger \(L\) after each desired derivative proves all corresponding boundary limits. The rapid decrease of \(\widehat v\) justifies their integration in (T22). Consequently
+\begin{equation*}
+\left.P(\delta(t)v)\right|_{t=0+}=q(z,D_z)v.
+\tag{T24}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}618-\allowbreak{}639}
+\unituses{\ref{ma:conormal-final-the-full-boundary-symbol-is-smooth-at-zero-and-has-the-exact-complex-homogeneous-components}, \ref{ma:conormal-final-one-dimensional-ambient-space-has-a-finite-boundary-map-with-no-nonzero-tangential-frequency}, \ref{ma:conormal-final-normal-integration-proves-every-tangential-symbol-remainder-with-exact-order-one-gain}, \ref{ma:conormal-final-freezing-normal-base-jets-gives-the-valid-continuous-coefficient-limits}, \ref{ma:conormal-final-a-normal-symbol-has-a-fixed-order-dyadic-off-zero-blowup-bound-independent-of-taylor-length}, \ref{ma:conormal-boundary-nonnegative-integer-supported-types-are-exactly-smooth-zero-extensions-plus-finitely-many-layers}, \ref{ma:conormal-boundary-the-full-complex-transmission-property-is-equivalent-to-every-symbol-jet-phase}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. 0<=epsilon<=t nearzero; phi need not be nonnegative.\end{standing}
+\begin{theorem}[conormal final genuine smooth layers give the same joint trace uniformly for epsilon between zero and t]\label{ma:conormal-final-genuine-smooth-layers-give-the-same-joint-trace-uniformly-for-epsilon-between-zero-and-t}
+One can verify the same trace through genuine smooth layers, which also fixes the distributional meaning of (T22). Choose \(\varphi\in C_c^\infty(-1,1)\), \(\int\varphi=1\), and replace \(\delta\) by \(\varphi_\epsilon(t)=\epsilon^{-1}\varphi(t/\epsilon)\). The inner integral in (T22) acquires \(\widehat\varphi(\epsilon\tau)\). For \(\operatorname{Im}\zeta\geq0\) and \(t\geq\epsilon\),
+\(e^{it\zeta}\widehat\varphi(\epsilon\zeta)=\int\varphi(s)e^{i(t-\epsilon s)\zeta}ds\) has modulus at most \(\|\varphi\|_1\). It is holomorphic and jointly continuous, including \((t,\epsilon)=(0,0)\) on compact frequency sets. The parameter lemma therefore gives the uniform frozen-coefficient limit. For the Taylor remainder choose \(a<1\) with \(\operatorname{supp}\varphi\subset[-a,a]\). On the full range \(t\geq\epsilon\), the preceding off-zero estimate applies at distances \(t-\epsilon s\geq(1-a)t\), uniformly in \(s\). Thus its contribution still tends to zero after the chosen \(t^L\) factor. At fixed \(t>0\), the mollified layers converge distributionally and in the displayed smooth off-boundary formula to \(P(\delta v)\). This proves the joint limiting construction and all the tangential derivative bounds used in (T24), with polynomial tangential growth uniformly for \(0\leq\epsilon\leq t\) near zero.
+\end{theorem}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}641-\allowbreak{}642}
+\unituses{\ref{ma:conormal-final-bounded-holomorphic-factors-give-the-exact-closed-parameter-endpoint-limit}, \ref{ma:conormal-final-the-upper-subtraction-of-an-exponential-equals-the-actual-classical-oscillatory-inverse}, \ref{ma:conormal-final-freezing-normal-base-jets-gives-the-valid-continuous-coefficient-limits}, \ref{ma:conormal-final-a-normal-symbol-has-a-fixed-order-dyadic-off-zero-blowup-bound-independent-of-taylor-length}, \ref{ma:conormal-final-the-classical-plus-symbol-is-the-actual-positive-trace-of-the-simple-layer}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{theorem}[conormal final all higher layer traces have full tangential order and every homogeneous remainder]\label{ma:conormal-final-all-higher-layer-traces-have-full-tangential-order-and-every-homogeneous-remainder}
+This is the ordinary Leibniz rule applied to the kernel, and is exact. Its order is \(m+k+l\). Each homogeneous term obeys ordinary transmission: a normal base derivative preserves the phase, and multiplication by \(\tau^{r+l}\) supplies exactly its integer degree parity. Thus the preceding theorem applies to it. The boundary operator
+\(v\mapsto[D_t^kP(D_t^l\delta\,v)]_{t=0+}\)
+is a classical tangential operator of order \(m+k+l+1\), with full symbol \((2\pi)^{-1}\mathcal I_+(p_{k,l}(0,z,\cdot,\eta))\) and every homogeneous remainder given as above. Normal coefficient derivatives in (T25) affect its lower homogeneous terms and cannot be dropped. All constructions are local and compatible with coordinate and frame changes because they are traces of the intrinsic operators just proved; a partition of unity yields the corresponding layer operators for bundles on a smooth boundary.
+\end{theorem}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}651-\allowbreak{}653}
+\unituses{\ref{ma:conormal-final-every-two-sided-normal-derivative-layer-has-the-exact-full-leibniz-symbol}, \ref{ma:conormal-final-the-classical-plus-symbol-is-the-actual-positive-trace-of-the-simple-layer}, \ref{ma:conormal-final-the-full-boundary-symbol-is-smooth-at-zero-and-has-the-exact-complex-homogeneous-components}, \ref{ma:conormal-final-normal-integration-proves-every-tangential-symbol-remainder-with-exact-order-one-gain}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{theorem}[conormal final the proved layer trace constructions patch with their actual coordinate and frame transformations]\label{ma:conormal-final-the-proved-layer-trace-constructions-patch-with-their-actual-coordinate-and-frame-transformations}
+is a classical tangential operator of order \(m+k+l+1\), with full symbol \((2\pi)^{-1}\mathcal I_+(p_{k,l}(0,z,\cdot,\eta))\) and every homogeneous remainder given as above. Normal coefficient derivatives in (T25) affect its lower homogeneous terms and cannot be dropped. All constructions are local and compatible with coordinate and frame changes because they are traces of the intrinsic operators just proved; a partition of unity yields the corresponding layer operators for bundles on a smooth boundary.
+\end{theorem}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}653-\allowbreak{}653}
+\unituses{\ref{ma:conormal-final-operator-coordinate-pullback-has-the-full-function-density-and-frame-amplitude}, \ref{ma:conormal-final-reflection-commutes-with-coordinate-density-and-frame-changes-modulo-smoothing}, \ref{ma:conormal-final-the-classical-plus-symbol-is-the-actual-positive-trace-of-the-simple-layer}, \ref{ma:conormal-final-all-higher-layer-traces-have-full-tangential-order-and-every-homogeneous-remainder}, \ref{ma:the-original-smooth-atlas-has-smooth-compact-partitions-with-all-quotient-derivatives-cutoffs-and-positive-radius-minorants}, \ref{ma:tangent-cotangent-density-and-half-density-transitions-retain-the-full-inverse-and-absolute-Jacobian-factors}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{example}[conormal final the rational layer model has the exact simple first and second normal trace symbols]\label{ma:conormal-final-the-rational-layer-model-has-the-exact-simple-first-and-second-normal-trace-symbols}
+At nonzero tangential frequency put \(a=|\eta|\) and take
+\end{example}
+\begin{proof}
+\(p(\tau,\eta)=(\tau^2+a^2)^{-1}\). A smooth low-frequency extension makes a classical symbol of order \(-2\); proper localization changes only the local smoothing ambiguity. It has ordinary transmission, since each frequency derivative has the parity of its integer degree. The pole at \(\tau=ia\) has residue \((2ia)^{-1}\), so (T20) gives principal boundary symbol \(1/(2|\eta|)\), of order \(-1\). One normal derivative gives the principal symbol \(i/2\), and two give \(-|\eta|/2\). Directly, the inverse normal transform is \(e^{-a t}/(2a)\) for \(t>0\), and applying \(D_t=-i\partial_t\) confirms each value and sign. The polynomial part of \(\tau^2/(\tau^2+a^2)\) has plus integral zero, as (T17) requires.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}661-\allowbreak{}662}
+\unituses{\ref{ma:conormal-analytic-rational-upper-subtraction-is-the-sum-of-all-upper-residues-and-can-differ-from-principal-value}, \ref{ma:conormal-final-the-full-boundary-symbol-is-smooth-at-zero-and-has-the-exact-complex-homogeneous-components}, \ref{ma:conormal-final-every-two-sided-normal-derivative-layer-has-the-exact-full-leibniz-symbol}, \ref{ma:conormal-final-all-higher-layer-traces-have-full-tangential-order-and-every-homogeneous-remainder}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{theorem}[conormal final every layer trace has its actual limit full classical symbol and coefficient derivatives]\label{ma:conormal-final-every-layer-trace-has-its-actual-limit-full-classical-symbol-and-coefficient-derivatives}
+Assume ordinary transmission, equivalently (T10) with the factor \(e^{2\pi i\mu}=1\). Write \(\xi=(\tau,\eta)\), with \(\tau\) normal and \(\eta\) tangential. For every fixed \(z,\eta\), the full symbol \(p(0,z,\tau,\eta)\) admits an analytic subtraction as in (T16). Indeed Taylor-expand each homogeneous component at the positive normal ray:
+\begin{equation*}
+p_j(0,z,\tau,\eta)\sim
+\sum_\alpha \frac{(\partial_\eta^\alpha p_j)(0,z,1,0)}{\alpha!}
+\eta^\alpha\tau^{m-j-|\alpha|}\quad(\tau\to+\infty).
+\tag{T18}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+On the negative ray its coefficients agree with the upper-half-plane values of these powers by (T10). Choose finitely many terms, for instance all \(j+|\alpha|<N\) with \(N>\operatorname{Re}m+2\), and use the branch \(0\leq\arg\zeta\leq\pi\). Their sum is a suitable \(Q\); the remainder is \(O(|\tau|^{-2})\) on both tails. Taylor's formula and the classical remainders prove this uniformly with any fixed finite set of tangential or base derivatives on compact sets of \((z,\eta)\), by choosing enough terms. The identical statement holds for every normal base derivative of \(p\) at \(t=0\), because the transmission hypothesis contains those jets.
+
+The minimal indicated truncation is also valid: retaining exactly \(j+|\alpha|<2+\operatorname{Re}m\) leaves \(O(|\tau|^{-2})\), since every omitted integer index has real degree at most \(-2\). The larger truncations are useful when derivatives of the remainder are required.
+
+Define
+\begin{equation*}
+q(z,\eta)=\frac1{2\pi}\mathcal I_+\big(p(0,z,\cdot,\eta)\big).
+\tag{T19}
+\end{equation*}
+It is a classical tangential symbol of degree \(m+1\), with homogeneous components
+\begin{equation*}
+q_j(z,\eta)=\frac1{2\pi}\mathcal I_+\big(p_j(0,z,\cdot,\eta)\big),
+\qquad \eta\ne0,
+\quad \deg q_j=m+1-j.
+\tag{T20}
+\end{equation*}
+For smoothness away from \(\eta=0\), choose an exterior radius larger than the parameters in a compact \(\eta\)-neighborhood and differentiate (T16), using the uniform remainders in (T18). Rescaling \(\tau\) and the radius together proves the asserted homogeneity, including the extra factor of the scale from \(d\tau\). At small \(\eta\), the full symbol (T19) remains smooth by the same parameter argument applied to the full smooth \(p\); the components (T20) need only be defined away from zero.
+
+If the ambient dimension is one, the boundary is zero dimensional. Formula (T19) then gives the finite-dimensional boundary map directly; there is no nonzero tangential frequency at which (T20) needs to be specified.
+
+Here are the full remainder estimates. On \(|\eta|>1\), no low-frequency cutoff is needed in the homogeneous terms of \(p\), since \(|(\tau,\eta)|>1\). For any integer \(N>\operatorname{Re}m+2\), the remainder \(R_N=p-\sum_{j<N}p_j\) has an absolutely convergent normal integral, and
+\begin{equation*}
+\left|\partial_z^\beta\partial_\eta^\alpha
+\int R_N(0,z,\tau,\eta)d\tau\right|
+\leq C\langle\eta\rangle^{\operatorname{Re}m+1-N-|\alpha|}.
+\tag{T21}
+\end{equation*}
+This follows by integrating the symbol bound
+\(C\langle(\tau,\eta)\rangle^{\operatorname{Re}m-N-|\alpha|}\) and setting \(\tau=\langle\eta\rangle s\). Its exponent is less than \(-1\). For this integrable remainder choose \(Q=0\) in (T16), so its plus integral is its ordinary integral. This proves (T21) for the difference in (T19)--(T20). Arbitrarily large \(N\) give the expansion at every requested order; a shorter truncation is that long remainder plus the intervening homogeneous symbols, with precisely its stated order. Thus no finite number of symbol seminorms or remainder orders has been omitted.
+
+We next prove that (T19) actually is the trace of the simple layer. For \(v\) smooth and compactly supported tangentially, set \(u=\delta(t)v(z)\). It belongs to \(C_0^\infty\), whose phase is ordinary transmission, so \(Pu|_{t>0}\) is already known to be smooth up to the boundary. Its local normal-frequency formula away from zero is
+\begin{equation*}
+Pu(t,z)=(2\pi)^{-n}\int e^{iz\cdot\eta}
+\left(\int e^{it\tau}p(t,z,\tau,\eta)d\tau\right)
+\widehat v(\eta)d\eta.
+\tag{T22}
+\end{equation*}
+Only the boundary jets of \(p\), rather than its values for positive \(t\), satisfy (T18). We therefore justify the limit by normal Taylor expansion. For a chosen integer \(L\), write
+\begin{equation*}
+p(t,z,\xi)=\sum_{l<L}\frac{t^l}{l!}\partial_t^l p(0,z,\xi)
++t^L r_L(t,z,\xi).
+\tag{T23}
+\end{equation*}
+The remainder is a symbol of the same order, locally uniformly in \(t\). Each frozen coefficient has an analytic subtraction. By Section 12 its oscillatory normal integral is \(\mathcal I_+(e^{it\cdot}\partial_t^l p(0,z,\cdot,\eta))\), continuous down to \(t=0\), with polynomial bounds in \(\eta\). Thus all terms with \(l>0\) tend to zero and the first gives (T19).
+
+For explicit control of the remainder, a symbol \(r\) of fixed order has, away from \(t=0\), the bound
+\(\left|\int e^{it\tau}r(t,z,\tau,\eta)d\tau\right|
+\leq Ct^{-K}\langle\eta\rangle^M\), \(0<t<1\), for some \(K,M\). This follows by a dyadic partition in \(\tau\): the block of size \(R\) is bounded by a fixed power of \(R\) times a fixed power of \(\langle\eta\rangle\); after \(a\) frequency integrations by parts it has the additional factor \((tR)^{-a}\). Sum blocks below and above \(R=1/t\), choosing \(a\) larger than the growth exponent plus one. A possible logarithm at zero exponent is bounded by a slightly larger power of \(t^{-1}\). The same proof treats any fixed number of derivatives. Crucially these exponents depend on the symbol order and the requested derivative count, not on the Taylor length \(L\); its constants may depend on \(L\). Choose \(L>K\). Then the last term of (T23) tends to zero with a polynomial tangential bound. Taking larger \(L\) after each desired derivative proves all corresponding boundary limits. The rapid decrease of \(\widehat v\) justifies their integration in (T22). Consequently
+\begin{equation*}
+\left.P(\delta(t)v)\right|_{t=0+}=q(z,D_z)v.
+\tag{T24}
+\end{equation*}
+
+One can verify the same trace through genuine smooth layers, which also fixes the distributional meaning of (T22). Choose \(\varphi\in C_c^\infty(-1,1)\), \(\int\varphi=1\), and replace \(\delta\) by \(\varphi_\epsilon(t)=\epsilon^{-1}\varphi(t/\epsilon)\). The inner integral in (T22) acquires \(\widehat\varphi(\epsilon\tau)\). For \(\operatorname{Im}\zeta\geq0\) and \(t\geq\epsilon\),
+\(e^{it\zeta}\widehat\varphi(\epsilon\zeta)=\int\varphi(s)e^{i(t-\epsilon s)\zeta}ds\) has modulus at most \(\|\varphi\|_1\). It is holomorphic and jointly continuous, including \((t,\epsilon)=(0,0)\) on compact frequency sets. The parameter lemma therefore gives the uniform frozen-coefficient limit. For the Taylor remainder choose \(a<1\) with \(\operatorname{supp}\varphi\subset[-a,a]\). On the full range \(t\geq\epsilon\), the preceding off-zero estimate applies at distances \(t-\epsilon s\geq(1-a)t\), uniformly in \(s\). Thus its contribution still tends to zero after the chosen \(t^L\) factor. At fixed \(t>0\), the mollified layers converge distributionally and in the displayed smooth off-boundary formula to \(P(\delta v)\). This proves the joint limiting construction and all the tangential derivative bounds used in (T24), with polynomial tangential growth uniformly for \(0\leq\epsilon\leq t\) near zero.
+
+There is no restriction to simple layers. For any integers \(k,l\geq0\), the complete left symbol of \(D_t^kPD_t^l\) is
+\begin{equation*}
+p_{k,l}(t,z,\tau,\eta)=
+\sum_{r=0}^k\binom{k}{r}
+(D_t^{k-r}p)(t,z,\tau,\eta)\tau^{r+l}.
+\tag{T25}
+\end{equation*}
+This is the ordinary Leibniz rule applied to the kernel, and is exact. Its order is \(m+k+l\). Each homogeneous term obeys ordinary transmission: a normal base derivative preserves the phase, and multiplication by \(\tau^{r+l}\) supplies exactly its integer degree parity. Thus the preceding theorem applies to it. The boundary operator
+\(v\mapsto[D_t^kP(D_t^l\delta\,v)]_{t=0+}\)
+is a classical tangential operator of order \(m+k+l+1\), with full symbol \((2\pi)^{-1}\mathcal I_+(p_{k,l}(0,z,\cdot,\eta))\) and every homogeneous remainder given as above. Normal coefficient derivatives in (T25) affect its lower homogeneous terms and cannot be dropped. All constructions are local and compatible with coordinate and frame changes because they are traces of the intrinsic operators just proved; a partition of unity yields the corresponding layer operators for bundles on a smooth boundary.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}581-\allowbreak{}653}
+\unituses{\ref{ma:conormal-final-every-transmission-boundary-jet-has-an-exact-finite-upper-analytic-subtraction}, \ref{ma:conormal-final-the-full-boundary-symbol-is-smooth-at-zero-and-has-the-exact-complex-homogeneous-components}, \ref{ma:conormal-final-one-dimensional-ambient-space-has-a-finite-boundary-map-with-no-nonzero-tangential-frequency}, \ref{ma:conormal-final-normal-integration-proves-every-tangential-symbol-remainder-with-exact-order-one-gain}, \ref{ma:conormal-final-freezing-normal-base-jets-gives-the-valid-continuous-coefficient-limits}, \ref{ma:conormal-final-a-normal-symbol-has-a-fixed-order-dyadic-off-zero-blowup-bound-independent-of-taylor-length}, \ref{ma:conormal-final-the-classical-plus-symbol-is-the-actual-positive-trace-of-the-simple-layer}, \ref{ma:conormal-final-genuine-smooth-layers-give-the-same-joint-trace-uniformly-for-epsilon-between-zero-and-t}, \ref{ma:conormal-final-every-two-sided-normal-derivative-layer-has-the-exact-full-leibniz-symbol}, \ref{ma:conormal-final-all-higher-layer-traces-have-full-tangential-order-and-every-homogeneous-remainder}, \ref{ma:conormal-final-the-proved-layer-trace-constructions-patch-with-their-actual-coordinate-and-frame-transformations}, \ref{ma:conormal-final-bounded-holomorphic-factors-give-the-exact-closed-parameter-endpoint-limit}, \ref{ma:conormal-final-the-upper-subtraction-of-an-exponential-equals-the-actual-classical-oscillatory-inverse}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{example}[conormal final three complete models separate sequence endpoints complex sides and boundary residues]\label{ma:conormal-final-three-complete-models-separate-sequence-endpoints-complex-sides-and-boundary-residues}
+Let \(g\) be a nonzero smooth compactly supported function of \(z\), and set \(u=\delta(t)g(z)\) with \(k\) normal variables. On large frequency annuli its squared Fourier mass is comparable to \(R^k\). The upper estimate follows from (C7); for the lower estimate restrict \(\eta\) to a fixed ball on which \(\widehat g\) has positive squared integral and restrict \(\tau\) to a fixed subannulus of radius \(R\). Thus its dyadic sequence at \(s=-k/2\) is bounded above and below by positive constants. It belongs to \(B^{-k/2}_{2,\infty}\) and to no \(B^{-k/2}_{2,p}\) with finite \(p\); it belongs to every \(H^{-k/2-\epsilon}\), \(\epsilon>0\). The amplitude is order zero, so its intrinsic conormal order is \((2k-n)/4\). These are three compatible facts, not three different conventions for a Sobolev exponent.
+
+\textbf{A complex order that distinguishes the two sides.} In one dimension let a classical symbol have homogeneous tails \(p_0(\tau)=\tau^i\) for \(\tau>0\) and \(p_0(\tau)=e^{-\pi}|\tau|^i\) for \(\tau<0\); smooth it near zero and localize its kernel properly. It satisfies ordinary transmission into \(t>0\): the ratio is \(e^{i\pi i}=e^{-\pi}\), and differentiation gives every higher frequency condition. There are no tangential frequencies, and the local symbol is independent of the base, so the other jets vanish. Into the opposite side, ordinary transmission would require \(1=e^{-2\pi}\), which fails. Type \(\mu'=-i\) does work on that side, since \(m+0+\mu'=0\) in (T15). The imaginary part of the type is mathematically active.
+
+\textbf{Residues give a boundary operator.} At nonzero tangential frequency put \(a=|\eta|\) and take
+\(p(\tau,\eta)=(\tau^2+a^2)^{-1}\). A smooth low-frequency extension makes a classical symbol of order \(-2\); proper localization changes only the local smoothing ambiguity. It has ordinary transmission, since each frequency derivative has the parity of its integer degree. The pole at \(\tau=ia\) has residue \((2ia)^{-1}\), so (T20) gives principal boundary symbol \(1/(2|\eta|)\), of order \(-1\). One normal derivative gives the principal symbol \(i/2\), and two give \(-|\eta|/2\). Directly, the inverse normal transform is \(e^{-a t}/(2a)\) for \(t>0\), and applying \(D_t=-i\partial_t\) confirms each value and sign. The polynomial part of \(\tau^2/(\tau^2+a^2)\) has plus integral zero, as (T17) requires.
+\end{example}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}657-\allowbreak{}662}
+\unituses{\ref{ma:conormal-final-a-normal-delta-has-the-sharp-sequence-endpoint-and-the-exact-intrinsic-order}, \ref{ma:conormal-final-a-purely-imaginary-classical-order-separates-ordinary-transmission-on-the-two-sides}, \ref{ma:conormal-final-the-rational-layer-model-has-the-exact-simple-first-and-second-normal-trace-symbols}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. P=b(t,z)Q and the full local homogeneous model ofQ is(tau\textasciicircum{}2+|eta|\textasciicircum{}2)\textasciicircum{}(-\allowbreak{}1), with eta nonzero.\end{standing}
+\begin{unit}[conormal final the normal layer trace retains the derivative of the operator coefficient]\label{ma:conormal-final-the-normal-layer-trace-retains-the-derivative-of-the-operator-coefficient}
+Put \(P=b(t,z)Q\), where the leading symbol of \(Q\) is \((\tau^2+|\eta|^2)^{-1}\), and suppose this is its full homogeneous model near the point. Find the two contributions to the full normal derivative trace of its simple layer. Which would be missed by using only \(\tau p\)?
+\end{unit}
+\begin{proof}
+\textbf{Solution.} Formula (T25) with \(k=1,l=0\) is \(p_{1,0}=\tau p+D_t p\). Its plus integral therefore has homogeneous terms \(ib(0,z)/2\), of order zero, and \((D_tb)(0,z)/(2|\eta|)\), of order \(-1\), with any other lower symbol terms treated in the same way. Direct differentiation of \(b(t,z)e^{-|\eta|t}/(2|\eta|)\) gives both. The second term is the normal derivative of the coefficient and would be lost by keeping only \(\tau p\).
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}689-\allowbreak{}689}
+\unituses{\ref{ma:conormal-final-every-two-sided-normal-derivative-layer-has-the-exact-full-leibniz-symbol}, \ref{ma:conormal-final-all-higher-layer-traces-have-full-tangential-order-and-every-homogeneous-remainder}, \ref{ma:conormal-final-the-rational-layer-model-has-the-exact-simple-first-and-second-normal-trace-symbols}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
+\section{Supported powers and all jet transmission}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. The amplitude is step-one polyhomogeneous of complex degreev. Every coefficient must obey b\_\allowbreak{}j(z,-\allowbreak{}1)=exp(i*pi*(v-\allowbreak{}j))*b\_\allowbreak{}j(z,1).\allowbreak{}\end{standing}
+\begin{theorem}[conormal boundary every classical normal coefficient obeys the ray phase exactly when the inverse is smooth up to boundary]\label{ma:conormal-boundary-every-classical-normal-coefficient-obeys-the-ray-phase-exactly-when-the-inverse-is-smooth-up-to-boundary}
+Suppose now that \(b(z,\tau)\) is polyhomogeneous of complex degree \(v\), with components \(b_j\) of degree \(v-j\). Then
+\begin{equation*}
+\int e^{it\tau}b(z,\tau)d\tau\text{ is smooth up to }t=0+
+\quad\Longleftrightarrow\quad
+b_j(z,-1)=e^{i\pi(v-j)}b_j(z,1)
+\text{ for every }j.
+\tag{T6}
+\end{equation*}
+These conditions also say that every homogeneous component extends holomorphically to the upper half-plane: use \(b_j(z,1)\zeta^{v-j}\) with \(0\leq\arg\zeta\leq\pi\).
+\end{theorem}
+\begin{proof}
+To verify that the expansion proves the equivalence, a remainder of order \(\operatorname{Re}v-N\) has a \(C^q\) inverse integral whenever \(N>\operatorname{Re}v+q+1\), by absolute integration after up to \(q\) derivatives. If every condition holds, (T3)--(T5) and this estimate give arbitrary regularity. Conversely take the first component violating (T4). If its power is \(t^\lambda\), where \(\lambda=-v+j-1\) is not a nonnegative integer, choose an integer \(q>\operatorname{Re}\lambda\). Differentiate \(q\) times and multiply by \(t^{q-\lambda}\). Smooth terms tend to zero; every later singular term tends to zero because it has an additional positive integer power of \(t\); the first term tends to its nonzero coefficient times \(\lambda(\lambda-1)\cdots(\lambda-q+1)\). Choose the truncation remainder to be \(C^q\). This contradicts smoothness. For a logarithm \(t^{\ell-1}\log t\), differentiate \(\ell\) times and multiply by \(t\); exactly the first logarithm has a nonzero limit. The same argument after tangential differentiation is uniform on compact sets. In particular a power with nonzero imaginary part and integer real part is covered: its critical derivative oscillates, and is not silently treated as a smooth integer power.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}340-\allowbreak{}350}
+\unituses{\ref{ma:conormal-boundary-a-cutoff-homogeneous-frequency-tail-has-the-exact-unnormalized-inverse-singular-coefficient}, \ref{ma:conormal-boundary-the-nonexceptional-homogeneous-tail-is-smooth-on-the-positive-side-exactly-at-the-upper-ray-phase}, \ref{ma:conormal-boundary-all-negative-integer-frequency-degrees-have-the-exact-logarithmic-obstruction}, \ref{ma:conormal-boundary-continuous-one-sided-limits-of-all-derivatives-give-an-ambient-smooth-extension}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{definition}[conormal boundary the supported complex conormal type retains its original order and step one convention]\label{ma:conormal-boundary-the-supported-complex-conormal-type-retains-its-original-order-and-step-one-convention}
+Let \(\overline Y\) be a smooth manifold with boundary inside a smooth ambient manifold \(X\). In this boundary discussion \(Y\) denotes its interior. For a complex number \(\mu\), define
+\begin{equation*}
+C_\mu^\infty(\overline Y;E)
+=\{u\in I_{\mathrm{phg}}^{\mu-(n-2)/4}(X,\partial Y;E):
+\operatorname{supp}u\subset\overline Y\}.
+\tag{T7}
+\end{equation*}
+The order refers to a step-one polyhomogeneous normal form and its real-part estimates. Smooth terms supported in \(\overline Y\) are included. In a boundary chart the normal amplitude has degree \(\mu\). By (T6) applied on the negative side, its homogeneous coefficients satisfy
+\end{definition}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}357-\allowbreak{}364}
+\unituses{\ref{ma:conormal-intrinsic-conormality-is-exactly-the-normal-symbol-form-with-its-full-topology}, \ref{ma:conormal-all-coordinate-and-action-formulas-preserve-a-common-reciprocal-integer-homogeneous-step}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{lemma}[conormal boundary the leading supported fiber coefficient can be prescribed arbitrarily]\label{ma:conormal-boundary-the-leading-supported-fiber-coefficient-can-be-prescribed-arbitrarily}
+Conversely these relations allow an expansion by distributions supported on the positive side; a general amplitude satisfying them has a smooth inverse on the negative side, and subtracting a smooth extension of that part produces a supported representative with the same asymptotic coefficients. Formula (T2) gives a supported representative of each homogeneous term directly. In particular every smooth leading coefficient in the bundle fiber can be prescribed independently: multiply \(e_{-\mu}(t)\) by that coefficient and by a cutoff equal to one near zero. Its Fourier leading coefficient on the positive ray is \(e^{i\pi\mu/2}\), which never vanishes, so rescaling gives the desired normalization.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}369-\allowbreak{}369}
+\unituses{\ref{ma:conormal-boundary-the-normalized-supported-power-family-is-entire-with-every-exact-delta-derivative}, \ref{ma:conormal-boundary-the-supported-power-fourier-transform-has-the-full-lower-halfplane-boundary-value}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{theorem}[conormal boundary arbitrary infinite supported power expansions have controlled realizations]\label{ma:conormal-boundary-arbitrary-infinite-supported-power-expansions-have-controlled-realizations}
+To prove these descriptions, match successive Fourier coefficients using \(e_{j-\mu}\) in (T1)--(T2). Multiplication by a normal cutoff changes each Fourier expansion by lower terms only, which are matched successively; equivalently its cutoff is constant near the entire singular support, so the complementary part has a rapidly decreasing Fourier transform after compact localization. The difference after \(N\) terms has amplitude order \(\operatorname{Re}\mu-N\), hence is \(C^q\) for \(N>\operatorname{Re}\mu+q+1\). When \(\mu\) is not an integer, the gamma factors are nonzero and are absorbed in the coefficients of the stated powers. At integer \(\mu\), (T1) gives precisely the listed delta derivatives and nonnegative powers on the positive side. The smooth jet construction at the end of Section 8 realizes the latter coefficients by one smooth function on \(\overline Y\). The remaining amplitude is of every negative order, so its inverse is smooth; support makes it flat on the boundary. This proves exact membership statements, including their converses. One can also realize arbitrary infinite power expansions by multiplying the \(j\)-th term by a shrinking cutoff: the same \(2^{-j}\) construction is applied in successively weaker symbol orders, and then in each fixed finite distributional seminorm. This gives all the asserted asymptotic remainders.
+\end{theorem}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}380-\allowbreak{}380}
+\unituses{\ref{ma:conormal-boundary-the-normalized-supported-power-family-is-entire-with-every-exact-delta-derivative}, \ref{ma:conormal-boundary-arbitrary-smooth-boundary-jets-have-a-smooth-ambient-realization}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:uniform-differentiation-exponential-series}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{theorem}[conormal boundary zero extension has the complete normal fourier symbol with its exact order and jets]\label{ma:conormal-boundary-zero-extension-has-the-complete-normal-fourier-symbol-with-its-exact-order-and-jets}
+For clarity, if \(f\) is smooth up to \(t=0\), compactly supported in a boundary chart, and \(f_0\) is its zero extension, its normal Fourier transform is
+\begin{equation*}
+\widehat {f_0}(z,\tau)=\int_0^\infty e^{-it\tau}f(t,z)dt
+\sim-i\sum_{j\geq0}\tau^{-1-j}D_t^j f(0,z).
+\tag{T9}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Integrating by parts \(N\) times proves this expansion and its remainder. To differentiate it in \(\tau\), apply the same integration by parts to \((-it)^\alpha f\); its vanishing jets give the extra \(\alpha\) powers of decay. Tangential derivatives commute with the integral. Consequently (T9) is a full symbol expansion of degree \(-1\). The reduced amplitude in (C4) is \((2\pi)^{-1}\widehat {f_0}\), so the conormal order is exactly \(-(n+2)/4\), and these inputs form \(C_{-1}^\infty\). Arbitrary jets in (T9) can be prescribed by the smooth extension construction; two such amplitudes with identical jets differ by \(S^{-\infty}\).
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}382-\allowbreak{}388}
+\unituses{\ref{ma:conormal-boundary-arbitrary-smooth-boundary-jets-have-a-smooth-ambient-realization}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{theorem}[conormal boundary normal base and tangential frequency tests are exactly equivalent to all boundary jets]\label{ma:conormal-boundary-normal-base-and-tangential-frequency-tests-are-exactly-equivalent-to-all-boundary-jets}
+The full condition (T10) can be checked using fewer separately prescribed derivatives, while recovering every jet. Keep the original homogeneous maps \(p_j\), complex orders \(m,\mu\), coordinates \(x=(t,z)\), \(\xi=(\tau,\eta)\), and both points \((0,z,\pm1,0)\). Then (T10) is equivalent to the following identities, for every \(j\geq0\), normal base order \(b\geq0\), tangential frequency multi-index \(a\), and every boundary point \(z\):
+\begin{equation*}
+(\partial_t^b\partial_\eta^a p_j)(0,z,-1,0)
+ =e^{i\pi(m-j-|a|+2\mu)}
+   (\partial_t^b\partial_\eta^a p_j)(0,z,1,0).
+\tag{TJ1}
+\end{equation*}
+The equality is between the same bundle fibers in a fixed smooth frame. It must hold at every boundary point, so it can be differentiated in every tangential base direction. This does not discard any base jet.
+\end{theorem}
+\begin{proof}
+Fix a tangential base multi-index \(d\), and write
+\begin{equation*}
+g(\tau)=(\partial_z^d\partial_t^b\partial_\eta^a p_j)(0,z,\tau,0),
+ \qquad v=m-j-|a|.
+\tag{TJ2}
+\end{equation*}
+Differentiating the original homogeneity law in \(\eta\) contributes exactly the factor \(s^{-|a|}\); base differentiation leaves the degree unchanged. Hence, for every real \(s>0\),
+\begin{equation*}
+g(s)=s^v g(1),\qquad g(-s)=s^v g(-1),
+ \qquad s^v=\exp(v\log s).
+\tag{TJ3}
+\end{equation*}
+There is no branch change in this positive real logarithm. Repeated differentiation on each open ray gives, for every integer \(c\geq0\),
+\begin{equation*}
+g^{(c)}(1)=(v)_c g(1),\qquad
+ g^{(c)}(-1)=(-1)^c(v)_c g(-1),\qquad
+ (v)_c=\prod_{r=0}^{c-1}(v-r),\quad(v)_0=1.
+\tag{TJ4}
+\end{equation*}
+The negative-ray sign follows at each differentiation from \(s=-\tau\). Differentiating (TJ1) in \(z\), substituting it into (TJ4), and retaining the entire falling factorial yields
+\begin{equation*}
+g^{(c)}(-1)=(-1)^c(v)_c e^{i\pi(v+2\mu)}g(1)
+           =e^{i\pi(v-c+2\mu)}g^{(c)}(1).
+\tag{TJ5}
+\end{equation*}
+The scalar phases agree because their quotient is \(e^{2\pi i c}=1\). If any factor in \((v)_c\) is zero, both sides vanish; no division by that product has occurred. Set \(\alpha=(c,a)\), \(\beta=(b,d)\). Then \(|\alpha|=c+|a|\), and (TJ5) is exactly (T10) for those original indices. They range over every required derivative. Conversely (T10), restricted to \(c=0,d=0\), gives (TJ1). This proves both implications, for complex \(m,\mu\), all matrix entries and dimension one, where \(a,d\) are empty multi-indices. The previously proved mapping property, invariant reflection and all higher trace consequences therefore receive precisely the same full jets.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}423-\allowbreak{}457}
+\unitcredit{Lars Hörmander, \emph{Seminar Notes on Pseudo-Differential Operators and Boundary Problems}}
+\unituses{\ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:uniform-differentiation-exponential-series}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{lemma}[conormal boundary the original supported power parameter identifies every transmission phase and index]\label{ma:conormal-boundary-the-original-supported-power-parameter-identifies-every-transmission-phase-and-index}
+\href{https://arxiv.org/abs/1310.0951v5}{Gerd Grubb, \emph{Fractional Laplacians on domains}, arXiv 1310.0951v5, October 1, 2014}, Theorem 2.6, equations (2.11), (2.17), and the paragraph immediately following its proof, already gives this equivalent family. This is an explicit proof of that criterion, with no novelty claim. Her supported-power exponent \(\nu\) corresponds to \(\nu=-\mu-1\) here: her distribution \(I^\nu=t_+^\nu/\Gamma(\nu+1)\) is exactly \(e_{\nu+1}=e_{-\mu}\) from (T1), initially where the integral converges and then by the same derivative continuation. Its integer delta terms and lower-half-plane branch are retained. The source phase becomes
+\begin{equation*}
+e^{i\pi(m-2\nu-j-|\alpha|)}
+ =e^{i\pi(m+2\mu+2-j-|\alpha|)}
+ =e^{i\pi(m-j-|\alpha|+2\mu)}.
+\tag{TJ6}
+\end{equation*}
+The last equality records the full factor \(e^{2\pi i}=1\). Thus the comparison identifies the original supported distributions as well as every phase and index; it does not replace the course's symbols or proofs.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}459-\allowbreak{}466}
+\unituses{\ref{ma:conormal-boundary-the-normalized-supported-power-family-is-entire-with-every-exact-delta-derivative}, \ref{ma:conormal-boundary-the-supported-power-fourier-transform-has-the-full-lower-halfplane-boundary-value}, \ref{ma:uniform-differentiation-exponential-series}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{theorem}[conormal boundary normal frequency tails have the complete complex power logarithm and smooth extension test]\label{ma:conormal-boundary-normal-frequency-tails-have-the-complete-complex-power-logarithm-and-smooth-extension-test}
+The entire family of supported distributions
+\begin{equation*}
+e_\lambda(t)=\frac{t_+^{\lambda-1}}{\Gamma(\lambda)},\qquad
+\partial_t e_\lambda=e_{\lambda-1},\qquad
+e_0=\delta,
+\quad e_{-j}=\delta^{(j)}
+\tag{T1}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+is initially defined by the integral when \(\operatorname{Re}\lambda>0\). Here is a construction at the remaining parameters. In its pairing with a test function subtract a Taylor polynomial at zero inside a cutoff. The subtracted integral converges on successively larger left half-planes; the integrals of the subtracted powers give simple poles at the nonpositive integers. These are precisely canceled by \(1/\Gamma(\lambda)\). Integration by parts proves the derivative identity on the initial half-plane and then on every continuation. At \(\lambda=1\) this is the Heaviside distribution, so differentiation gives the last two identities. This proves the asserted distributional normalization, rather than assigning a value to a divergent power integral.
+
+The elementary properties of \(\Gamma\) used here can be obtained from its Euler integral. Integrating the beta integral repeatedly gives
+\(\int_0^1 s^{z-1}(1-s)^Nds=N!/[z(z+1)\cdots(z+N)]\).
+After the substitution \(s=y/N\), dominated convergence gives the usual product limit for \(\Gamma(z)\) when \(\operatorname{Re}z>0\). Taking logarithms of its factors, and subtracting their linear terms, leaves a uniformly convergent series on compact sets avoiding the nonpositive integers. Thus the continued function has no zeros; its only poles are simple, and the recursion \(\Gamma(z+1)=z\Gamma(z)\) gives residue \((-1)^j/j!\) at \(-j\). These facts justify the cancellations above.
+
+Laplace damping and the Euler integral give, in our Fourier convention,
+\begin{equation*}
+\widehat {e_\lambda}(\tau)
+=\lim_{\epsilon\downarrow0}(\epsilon+i\tau)^{-\lambda}.
+\tag{T2}
+\end{equation*}
+First prove this for \(\operatorname{Re}\lambda>0\) by integrating \(e^{-(\epsilon+i\tau)t}t^{\lambda-1}\). Passage to distributions follows by pairing with a Schwartz function and dominated convergence on the original \(t\)-integral. Differentiation and the continuation construction then give all \(\lambda\). On the positive and negative frequency rays the values in (T2) have ratio \(e^{i\pi\lambda}\). They are the boundary values of a homogeneous holomorphic function in the lower half-plane. Reflection in \(t\) gives the corresponding upper-half-plane function and a distribution supported in \(t\leq0\).
+
+For a more explicit smoothness test, let a frequency function have homogeneous tails
+\(c_+\tau^v\) for \(\tau>0\) and \(c_-|\tau|^v\) for \(\tau<0\), cut off near zero. The singular part on \(t>0\) of its inverse oscillatory integral \emph{without} the inverse Fourier coefficient is
+\begin{equation*}
+\Gamma(v+1)
+\big[c_+e^{i\pi(v+1)/2}+c_-e^{-i\pi(v+1)/2}\big]
+t^{-v-1}.
+\tag{T3}
+\end{equation*}
+For \(\operatorname{Re}v>-1\), insert \(e^{-\epsilon|\tau|}\) on the two rays, apply the Euler integral, and let \(\epsilon\downarrow0\) at a fixed \(t>0\). Removing the low-frequency part changes the answer by a smooth function. Both this cutoff tail and its distributional inverse depend holomorphically on \(v\) on each vertical strip. Taylor subtraction at frequency zero therefore continues the displayed expression; any polar subtractions have inverse transforms that are polynomials in \(t\), hence smooth.
+
+Away from negative integers, (T3) has a nonsmooth coefficient unless its bracket vanishes. That vanishing is exactly
+\begin{equation*}
+c_-=e^{i\pi v}c_+.
+\tag{T4}
+\end{equation*}
+At \(v=-\ell\), \(\ell=1,2,\ldots\), put \(v=-\ell+w\) and expand \(t^{-w}=1-w\log t+O(w^2)\). If \(B(v)\) denotes the bracket in (T3), the nonsmooth term is
+\begin{equation*}
+-\frac{(-1)^{\ell-1}}{(\ell-1)!}
+B(-\ell)t^{\ell-1}\log t.
+\tag{T5}
+\end{equation*}
+It vanishes precisely under (T4) again. Terms arising from differentiating \(B\), or from the finite part of \(\Gamma\), are multiples of \(t^{\ell-1}\) and are smooth. Thus the exceptional integral exponents do not create an exception to the phase test; they replace a power singularity by a logarithm.
+
+Suppose now that \(b(z,\tau)\) is polyhomogeneous of complex degree \(v\), with components \(b_j\) of degree \(v-j\). Then
+\begin{equation*}
+\int e^{it\tau}b(z,\tau)d\tau\text{ is smooth up to }t=0+
+\quad\Longleftrightarrow\quad
+b_j(z,-1)=e^{i\pi(v-j)}b_j(z,1)
+\text{ for every }j.
+\tag{T6}
+\end{equation*}
+These conditions also say that every homogeneous component extends holomorphically to the upper half-plane: use \(b_j(z,1)\zeta^{v-j}\) with \(0\leq\arg\zeta\leq\pi\).
+
+To verify that the expansion proves the equivalence, a remainder of order \(\operatorname{Re}v-N\) has a \(C^q\) inverse integral whenever \(N>\operatorname{Re}v+q+1\), by absolute integration after up to \(q\) derivatives. If every condition holds, (T3)--(T5) and this estimate give arbitrary regularity. Conversely take the first component violating (T4). If its power is \(t^\lambda\), where \(\lambda=-v+j-1\) is not a nonnegative integer, choose an integer \(q>\operatorname{Re}\lambda\). Differentiate \(q\) times and multiply by \(t^{q-\lambda}\). Smooth terms tend to zero; every later singular term tends to zero because it has an additional positive integer power of \(t\); the first term tends to its nonzero coefficient times \(\lambda(\lambda-1)\cdots(\lambda-q+1)\). Choose the truncation remainder to be \(C^q\). This contradicts smoothness. For a logarithm \(t^{\ell-1}\log t\), differentiate \(\ell\) times and multiply by \(t\); exactly the first logarithm has a nonzero limit. The same argument after tangential differentiation is uniform on compact sets. In particular a power with nonzero imaginary part and integer real part is covered: its critical derivative oscillates, and is not silently treated as a smooth integer power.
+
+We will also use two elementary extension facts. Arbitrary smooth boundary jets \(f_j(z)\) are realized by a smooth function. Locally, sum
+\(\chi(t/\epsilon_j)t^j f_j(z)/j!\), where \(\chi=1\) near zero. Choose \(\epsilon_j\downarrow0\) so that the \(j\)-th term has every prescribed compact \(C^N\) seminorm at most \(2^{-j}\) for \(N\leq j/2\); this is possible because its bound contains \(\epsilon_j^{j-N}\). The finitely many small indices are harmless, all derivative series converge, and the desired jets follow at zero. Exhausting tangential compact sets and then using a partition of unity proves the full assertion. Second, if all derivatives of a function on \(t>0\) have continuous one-sided limits, it is smooth up to the boundary. The fundamental theorem of calculus, using bounded next normal derivatives, proves existence and compatibility of these jets; the preceding construction supplies matching jets on \(t<0\). Their difference is flat at zero, so gluing gives a smooth extension.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}295-\allowbreak{}353}
+\unitcredit{Lars Hörmander, \emph{Seminar Notes on Pseudo-Differential Operators and Boundary Problems}}
+\unituses{\ref{ma:conormal-boundary-the-normalized-supported-power-family-is-entire-with-every-exact-delta-derivative}, \ref{ma:conormal-boundary-the-supported-power-fourier-transform-has-the-full-lower-halfplane-boundary-value}, \ref{ma:conormal-boundary-a-cutoff-homogeneous-frequency-tail-has-the-exact-unnormalized-inverse-singular-coefficient}, \ref{ma:conormal-boundary-the-nonexceptional-homogeneous-tail-is-smooth-on-the-positive-side-exactly-at-the-upper-ray-phase}, \ref{ma:conormal-boundary-all-negative-integer-frequency-degrees-have-the-exact-logarithmic-obstruction}, \ref{ma:conormal-boundary-every-classical-normal-coefficient-obeys-the-ray-phase-exactly-when-the-inverse-is-smooth-up-to-boundary}, \ref{ma:conormal-boundary-arbitrary-smooth-boundary-jets-have-a-smooth-ambient-realization}, \ref{ma:conormal-boundary-continuous-one-sided-limits-of-all-derivatives-give-an-ambient-smooth-extension}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. Keep the original p\_j,complexm,mu and every boundary point; reduced derivatives are all normal base powers and all tangential frequency multiindices. The correction is the entire original two-ray integral fort>0.\end{standing}
+\begin{theorem}[conormal boundary reduced boundary tests recover all jets with the exact human source parameter and logarithm correction]\label{ma:conormal-boundary-reduced-boundary-tests-recover-all-jets-with-the-exact-human-source-parameter-and-logarithm-correction}
+The full condition (T10) can be checked using fewer separately prescribed derivatives, while recovering every jet. Keep the original homogeneous maps \(p_j\), complex orders \(m,\mu\), coordinates \(x=(t,z)\), \(\xi=(\tau,\eta)\), and both points \((0,z,\pm1,0)\). Then (T10) is equivalent to the following identities, for every \(j\geq0\), normal base order \(b\geq0\), tangential frequency multi-index \(a\), and every boundary point \(z\):
+\begin{equation*}
+(\partial_t^b\partial_\eta^a p_j)(0,z,-1,0)
+ =e^{i\pi(m-j-|a|+2\mu)}
+   (\partial_t^b\partial_\eta^a p_j)(0,z,1,0).
+\tag{TJ1}
+\end{equation*}
+The equality is between the same bundle fibers in a fixed smooth frame. It must hold at every boundary point, so it can be differentiated in every tangential base direction. This does not discard any base jet.
+\end{theorem}
+\begin{proof}
+Fix a tangential base multi-index \(d\), and write
+\begin{equation*}
+g(\tau)=(\partial_z^d\partial_t^b\partial_\eta^a p_j)(0,z,\tau,0),
+ \qquad v=m-j-|a|.
+\tag{TJ2}
+\end{equation*}
+Differentiating the original homogeneity law in \(\eta\) contributes exactly the factor \(s^{-|a|}\); base differentiation leaves the degree unchanged. Hence, for every real \(s>0\),
+\begin{equation*}
+g(s)=s^v g(1),\qquad g(-s)=s^v g(-1),
+ \qquad s^v=\exp(v\log s).
+\tag{TJ3}
+\end{equation*}
+There is no branch change in this positive real logarithm. Repeated differentiation on each open ray gives, for every integer \(c\geq0\),
+\begin{equation*}
+g^{(c)}(1)=(v)_c g(1),\qquad
+ g^{(c)}(-1)=(-1)^c(v)_c g(-1),\qquad
+ (v)_c=\prod_{r=0}^{c-1}(v-r),\quad(v)_0=1.
+\tag{TJ4}
+\end{equation*}
+The negative-ray sign follows at each differentiation from \(s=-\tau\). Differentiating (TJ1) in \(z\), substituting it into (TJ4), and retaining the entire falling factorial yields
+\begin{equation*}
+g^{(c)}(-1)=(-1)^c(v)_c e^{i\pi(v+2\mu)}g(1)
+           =e^{i\pi(v-c+2\mu)}g^{(c)}(1).
+\tag{TJ5}
+\end{equation*}
+The scalar phases agree because their quotient is \(e^{2\pi i c}=1\). If any factor in \((v)_c\) is zero, both sides vanish; no division by that product has occurred. Set \(\alpha=(c,a)\), \(\beta=(b,d)\). Then \(|\alpha|=c+|a|\), and (TJ5) is exactly (T10) for those original indices. They range over every required derivative. Conversely (T10), restricted to \(c=0,d=0\), gives (TJ1). This proves both implications, for complex \(m,\mu\), all matrix entries and dimension one, where \(a,d\) are empty multi-indices. The previously proved mapping property, invariant reflection and all higher trace consequences therefore receive precisely the same full jets.
+
+\textbf{Human source and parameter correspondence.} \href{https://arxiv.org/abs/1310.0951v5}{Gerd Grubb, \emph{Fractional Laplacians on domains}, arXiv 1310.0951v5, October 1, 2014}, Theorem 2.6, equations (2.11), (2.17), and the paragraph immediately following its proof, already gives this equivalent family. This is an explicit proof of that criterion, with no novelty claim. Her supported-power exponent \(\nu\) corresponds to \(\nu=-\mu-1\) here: her distribution \(I^\nu=t_+^\nu/\Gamma(\nu+1)\) is exactly \(e_{\nu+1}=e_{-\mu}\) from (T1), initially where the integral converges and then by the same derivative continuation. Its integer delta terms and lower-half-plane branch are retained. The source phase becomes
+\begin{equation*}
+e^{i\pi(m-2\nu-j-|\alpha|)}
+ =e^{i\pi(m+2\mu+2-j-|\alpha|)}
+ =e^{i\pi(m-j-|\alpha|+2\mu)}.
+\tag{TJ6}
+\end{equation*}
+The last equality records the full factor \(e^{2\pi i}=1\). Thus the comparison identifies the original supported distributions as well as every phase and index; it does not replace the course's symbols or proofs.
+
+\textbf{Editorial correction to one source integral.} In the proof of Grubb's Lemma 2.7, the displayed \(\sigma=-2\) calculation omits \(i\) and uses the wrong transformed lower endpoint. This source-only error is already avoided in Problem 3. Retain both boundary values and the entire original integral. For \(t>0\),
+\begin{equation*}
+\begin{split}
+ \int_{|\tau|>1}e^{it\tau}(\tau^\pm)^{-3}|\tau|\,d\tau
+ &=\int_1^\infty\tau^{-2}(e^{it\tau}-e^{-it\tau})\,d\tau\\
+ &=2i\int_1^\infty\tau^{-2}\sin(t\tau)\,d\tau
+ =2it\int_t^\infty s^{-2}\sin s\,ds.
+ \end{split}
+\tag{TJ7}
+\end{equation*}
+On the negative ray both branches contribute \(-|\tau|^{-2}\), since \(e^{\pm3\pi i}=-1\). Both original integrals converge absolutely. The substitution \(s=t\tau\) has \(d\tau=ds/t\), giving the factor \(t\) and lower endpoint \(t\). For \(0<t<1\), the last integral is
+\begin{equation*}
+\int_t^\infty s^{-2}\sin s\,ds
+ =-\log t+C-\int_0^t\frac{\sin s-s}{s^2}\,ds,
+ \quad C=\int_0^1\frac{\sin s-s}{s^2}\,ds+
+             \int_1^\infty\frac{\sin s}{s^2}\,ds.
+\tag{TJ8}
+\end{equation*}
+The first integrand extends analytically to zero, with value zero, and the second integral converges absolutely. Consequently the complete singular contribution is \(-2it\log t\), with the remaining term smooth at zero. The source's conclusion that this example has a nonzero logarithmic term survives. Neither this correction nor (TJ1) changes the already valid full-jet theorem.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}423-\allowbreak{}486}
+\unitcredit{Lars Hörmander, \emph{Seminar Notes on Pseudo-Differential Operators and Boundary Problems}; Gerd Grubb, \emph{Fractional Laplacians on domains, a development of Hörmander's theory of mu-transmission pseudodifferential operators}}
+\unituses{\ref{ma:conormal-boundary-normal-base-and-tangential-frequency-tests-are-exactly-equivalent-to-all-boundary-jets}, \ref{ma:conormal-boundary-the-original-supported-power-parameter-identifies-every-transmission-phase-and-index}, \ref{ma:conormal-boundary-the-two-ray-minus-two-tail-has-the-correct-i-factor-lower-limit-and-logarithmic-coefficient}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{theorem}[conormal boundary the opposite ray phase gives supported representatives with the same full expansion]\label{ma:conormal-boundary-the-opposite-ray-phase-gives-supported-representatives-with-the-same-full-expansion}
+The order refers to a step-one polyhomogeneous normal form and its real-part estimates. Smooth terms supported in \(\overline Y\) are included. In a boundary chart the normal amplitude has degree \(\mu\). By (T6) applied on the negative side, its homogeneous coefficients satisfy
+\begin{equation*}
+a_j(z,-1)=e^{-i\pi(\mu-j)}a_j(z,1).
+\tag{T8}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Conversely these relations allow an expansion by distributions supported on the positive side; a general amplitude satisfying them has a smooth inverse on the negative side, and subtracting a smooth extension of that part produces a supported representative with the same asymptotic coefficients. Formula (T2) gives a supported representative of each homogeneous term directly. In particular every smooth leading coefficient in the bundle fiber can be prescribed independently: multiply \(e_{-\mu}(t)\) by that coefficient and by a cutoff equal to one near zero. Its Fourier leading coefficient on the positive ray is \(e^{i\pi\mu/2}\), which never vanishes, so rescaling gives the desired normalization.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}364-\allowbreak{}369}
+\unituses{\ref{ma:conormal-boundary-the-supported-power-fourier-transform-has-the-full-lower-halfplane-boundary-value}, \ref{ma:conormal-boundary-every-classical-normal-coefficient-obeys-the-ray-phase-exactly-when-the-inverse-is-smooth-up-to-boundary}, \ref{ma:conormal-boundary-continuous-one-sided-limits-of-all-derivatives-give-an-ambient-smooth-extension}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. mu is not an integer; the powers are defined by distributional continuation.\end{standing}
+\begin{theorem}[conormal boundary noninteger supported types have the full continued power expansion with arbitrary finite smoothness]\label{ma:conormal-boundary-noninteger-supported-types-have-the-full-continued-power-expansion-with-arbitrary-finite-smoothness}
+Here is a concrete description of all its members, not only their leading terms:
+
+\begin{itemize}
+\tightlist
+\item
+  If \(\mu\notin\mathbb Z\), they have expansions
+  \(\sum_{j\geq0}u_j(z)t_+^{j-\mu-1}\), with these powers interpreted by distributional continuation. After sufficiently many terms the remainder has any prescribed finite smoothness.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+To prove these descriptions, match successive Fourier coefficients using \(e_{j-\mu}\) in (T1)--(T2). Multiplication by a normal cutoff changes each Fourier expansion by lower terms only, which are matched successively; equivalently its cutoff is constant near the entire singular support, so the complementary part has a rapidly decreasing Fourier transform after compact localization. The difference after \(N\) terms has amplitude order \(\operatorname{Re}\mu-N\), hence is \(C^q\) for \(N>\operatorname{Re}\mu+q+1\). When \(\mu\) is not an integer, the gamma factors are nonzero and are absorbed in the coefficients of the stated powers. At integer \(\mu\), (T1) gives precisely the listed delta derivatives and nonnegative powers on the positive side. The smooth jet construction at the end of Section 8 realizes the latter coefficients by one smooth function on \(\overline Y\). The remaining amplitude is of every negative order, so its inverse is smooth; support makes it flat on the boundary. This proves exact membership statements, including their converses. One can also realize arbitrary infinite power expansions by multiplying the \(j\)-th term by a shrinking cutoff: the same \(2^{-j}\) construction is applied in successively weaker symbol orders, and then in each fixed finite distributional seminorm. This gives all the asserted asymptotic remainders.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}373-\allowbreak{}376}
+\unituses{\ref{ma:conormal-boundary-the-normalized-supported-power-family-is-entire-with-every-exact-delta-derivative}, \ref{ma:conormal-boundary-the-supported-power-fourier-transform-has-the-full-lower-halfplane-boundary-value}, \ref{ma:conormal-boundary-every-classical-normal-coefficient-obeys-the-ray-phase-exactly-when-the-inverse-is-smooth-up-to-boundary}, \ref{ma:conormal-boundary-arbitrary-smooth-boundary-jets-have-a-smooth-ambient-realization}, \ref{ma:conormal-boundary-arbitrary-infinite-supported-power-expansions-have-controlled-realizations}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. mu is an integer<=-1; jets of every order less than-mu-1 vanish, with no condition whenmu=-1.\end{standing}
+\begin{theorem}[conormal boundary negative integer supported types are exactly zero extensions with the listed vanishing jets]\label{ma:conormal-boundary-negative-integer-supported-types-are-exactly-zero-extensions-with-the-listed-vanishing-jets}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  If \(\mu\leq-1\) is an integer, they are exactly the zero extensions of smooth functions on \(\overline Y\) whose normal jets of orders less than \(-\mu-1\) vanish.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+To prove these descriptions, match successive Fourier coefficients using \(e_{j-\mu}\) in (T1)--(T2). Multiplication by a normal cutoff changes each Fourier expansion by lower terms only, which are matched successively; equivalently its cutoff is constant near the entire singular support, so the complementary part has a rapidly decreasing Fourier transform after compact localization. The difference after \(N\) terms has amplitude order \(\operatorname{Re}\mu-N\), hence is \(C^q\) for \(N>\operatorname{Re}\mu+q+1\). When \(\mu\) is not an integer, the gamma factors are nonzero and are absorbed in the coefficients of the stated powers. At integer \(\mu\), (T1) gives precisely the listed delta derivatives and nonnegative powers on the positive side. The smooth jet construction at the end of Section 8 realizes the latter coefficients by one smooth function on \(\overline Y\). The remaining amplitude is of every negative order, so its inverse is smooth; support makes it flat on the boundary. This proves exact membership statements, including their converses. One can also realize arbitrary infinite power expansions by multiplying the \(j\)-th term by a shrinking cutoff: the same \(2^{-j}\) construction is applied in successively weaker symbol orders, and then in each fixed finite distributional seminorm. This gives all the asserted asymptotic remainders.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}377-\allowbreak{}377}
+\unituses{\ref{ma:conormal-boundary-the-normalized-supported-power-family-is-entire-with-every-exact-delta-derivative}, \ref{ma:conormal-boundary-the-supported-power-fourier-transform-has-the-full-lower-halfplane-boundary-value}, \ref{ma:conormal-boundary-every-classical-normal-coefficient-obeys-the-ray-phase-exactly-when-the-inverse-is-smooth-up-to-boundary}, \ref{ma:conormal-boundary-arbitrary-smooth-boundary-jets-have-a-smooth-ambient-realization}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. mu is a nonnegative integer; each delta coefficient is a smooth tangential bundle section.\end{standing}
+\begin{theorem}[conormal boundary nonnegative integer supported types are exactly smooth zero extensions plus finitely many layers]\label{ma:conormal-boundary-nonnegative-integer-supported-types-are-exactly-smooth-zero-extensions-plus-finitely-many-layers}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  If \(\mu\geq0\) is an integer, they are exactly a zero extension of a smooth function plus a finite sum \(\sum_{j=0}^{\mu}v_j(z)\delta^{(j)}(t)\), locally at the boundary.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+To prove these descriptions, match successive Fourier coefficients using \(e_{j-\mu}\) in (T1)--(T2). Multiplication by a normal cutoff changes each Fourier expansion by lower terms only, which are matched successively; equivalently its cutoff is constant near the entire singular support, so the complementary part has a rapidly decreasing Fourier transform after compact localization. The difference after \(N\) terms has amplitude order \(\operatorname{Re}\mu-N\), hence is \(C^q\) for \(N>\operatorname{Re}\mu+q+1\). When \(\mu\) is not an integer, the gamma factors are nonzero and are absorbed in the coefficients of the stated powers. At integer \(\mu\), (T1) gives precisely the listed delta derivatives and nonnegative powers on the positive side. The smooth jet construction at the end of Section 8 realizes the latter coefficients by one smooth function on \(\overline Y\). The remaining amplitude is of every negative order, so its inverse is smooth; support makes it flat on the boundary. This proves exact membership statements, including their converses. One can also realize arbitrary infinite power expansions by multiplying the \(j\)-th term by a shrinking cutoff: the same \(2^{-j}\) construction is applied in successively weaker symbol orders, and then in each fixed finite distributional seminorm. This gives all the asserted asymptotic remainders.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}378-\allowbreak{}378}
+\unituses{\ref{ma:conormal-boundary-the-normalized-supported-power-family-is-entire-with-every-exact-delta-derivative}, \ref{ma:conormal-boundary-the-supported-power-fourier-transform-has-the-full-lower-halfplane-boundary-value}, \ref{ma:conormal-boundary-every-classical-normal-coefficient-obeys-the-ray-phase-exactly-when-the-inverse-is-smooth-up-to-boundary}, \ref{ma:conormal-boundary-arbitrary-smooth-boundary-jets-have-a-smooth-ambient-realization}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. N is a nonnegative integer; mu is complex.\end{standing}
+\begin{theorem}[conormal boundary supported types have the exact integer inclusions and normal versus tangential action]\label{ma:conormal-boundary-supported-types-have-the-exact-integer-inclusions-and-normal-versus-tangential-action}
+For each integer \(N\geq0\), \(C_{\mu-N}^\infty\subset C_\mu^\infty\). Smooth multiplication preserves \(C_\mu^\infty\), by (C5) and support; a first-order derivative maps it into \(C_{\mu+1}^\infty\), by (C22) or direct differentiation of the power family. Tangential derivatives in a fixed boundary chart actually preserve its normal order. These inclusions will let us recover every jet in a transmission condition from an operator mapping property.
+\end{theorem}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}390-\allowbreak{}390}
+\unituses{\ref{ma:conormal-global-normal-reduction-has-negative-quadratic-sign-and-the-full-order-drop}, \ref{ma:conormal-successive-action-and-normal-reductions-give-the-single-exponential-with-full-finite-remainders}, \ref{ma:conormal-boundary-the-normalized-supported-power-family-is-entire-with-every-exact-delta-derivative}, \ref{ma:conormal-boundary-the-supported-complex-conormal-type-retains-its-original-order-and-step-one-convention}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{definition}[conormal boundary complex transmission is the proper operator mapping on the exact supported space]\label{ma:conormal-boundary-complex-transmission-is-the-proper-operator-mapping-on-the-exact-supported-space}
+Let \(P:E\to F\) be properly supported, with a classical full left symbol
+\(p\sim\sum_{j\geq0}p_j\), where \(p_j\) is homogeneous of complex degree \(m-j\). We say that \(P\) has transmission of type \(\mu\) into \(Y\) if \(Pu|_Y\) is smooth up to the boundary for every \(u\in C_\mu^\infty(\overline Y;E)\). The ordinary transmission property means that zero extensions of arbitrary smooth functions have this property; it is type \(-1\), or equivalently the phase type zero. Proper support is the hypothesis ensuring these local distributions can be acted on without a global compact-support restriction.
+\end{definition}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}394-\allowbreak{}395}
+\unituses{\ref{ma:conormal-boundary-the-supported-complex-conormal-type-retains-its-original-order-and-step-one-convention}, \ref{ma:conormal-boundary-zero-extension-has-the-complete-normal-fourier-symbol-with-its-exact-order-and-jets}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{lemma}[conormal boundary arbitrary leading supported vectors force the entire leading matrix phase]\label{ma:conormal-boundary-arbitrary-leading-supported-vectors-force-the-entire-leading-matrix-phase}
+For necessity, first prescribe an arbitrary leading input coefficient using (T2). The leading output coefficient is the product \(p_0(0,z,\tau,0)a_0(z,\tau)\). Its upper-half-plane relation and the input's lower-half-plane relation give
+\(p_0(0,z,-1,0)=e^{i\pi(m+2\mu)}p_0(0,z,1,0)\).
+Arbitrary input vectors prove the entire matrix equality.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}409-\allowbreak{}411}
+\unituses{\ref{ma:conormal-boundary-the-leading-supported-fiber-coefficient-can-be-prescribed-arbitrarily}, \ref{ma:conormal-boundary-every-classical-normal-coefficient-obeys-the-ray-phase-exactly-when-the-inverse-is-smooth-up-to-boundary}, \ref{ma:conormal-successive-action-and-normal-reductions-give-the-single-exponential-with-full-finite-remainders}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{theorem}[conormal boundary supported complex type is independent of ambient boundary chart extension and frame]\label{ma:conormal-boundary-supported-complex-type-is-independent-of-ambient-boundary-chart-extension-and-frame}
+The space (T7) does not depend on the ambient extension of a boundary chart. The conormal change-of-coordinate proof in Section 6 gives the same polyhomogeneous class under any smooth extension, and support is intrinsic. Equivalently the local description just given glues by the bundle transition law. This treats arbitrary smooth vector bundles; finite-order Taylor coefficients and all constructions are taken componentwise in a frame.
+\end{theorem}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}371-\allowbreak{}371}
+\unituses{\ref{ma:conormal-normal-coordinate-change-has-the-full-amplitude-and-exact-half-density-leading-law}, \ref{ma:conormal-all-coordinate-and-action-formulas-preserve-a-common-reciprocal-integer-homogeneous-step}, \ref{ma:conormal-boundary-the-opposite-ray-phase-gives-supported-representatives-with-the-same-full-expansion}, \ref{ma:a-smooth-finite-rank-complex-transition-cocycle-glues-the-full-Hausdorff-second-countable-bundle-and-its-sections-and-maps}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{theorem}[conormal boundary the full symbol jet phase implies smooth positive side output for every supported input]\label{ma:conormal-boundary-the-full-symbol-jet-phase-implies-smooth-positive-side-output-for-every-supported-input}
+The complete criterion is, for every \(j\), every pair of multi-indices \(\alpha,\beta\), and every boundary point,
+\begin{equation*}
+(\partial_x^\beta\partial_\xi^\alpha p_j)(0,z,-1,0)
+=e^{i\pi(m-j-|\alpha|+2\mu)}
+(\partial_x^\beta\partial_\xi^\alpha p_j)(0,z,1,0).
+\tag{T10}
+\end{equation*}
+It is an equality of maps between the bundle fibers. In particular it includes every normal base jet and every tangential frequency jet, not just the two values of the leading symbol.
+\end{theorem}
+\begin{proof}
+We first prove sufficiency. Apply the full amplitude formula (C22) to a supported input. Each homogeneous output term is a finite sum of products of a base/frequency derivative of some \(p_j\), of frequency degree \(d_p\), with a derivative of an input coefficient, of normal degree \(d_a=\mu-r\), \(r\) an integer. At the two normal rays, (T10) gives the first factor the ratio \(e^{i\pi(d_p+2\mu)}\); (T8), including its differentiated version, gives the second the ratio \(e^{-i\pi d_a}\). Their product is
+\(e^{i\pi(d_p+2\mu-d_a)}=e^{i\pi(d_p+d_a)}\), because \(\mu-d_a\) is an integer. Matrix multiplication has the same scalar phase and preserves its order. Thus each output coefficient obeys the upper-half-plane relation in (T6). All remainder orders in (C22) are available, so (T6) proves the desired smoothness with all derivatives. Localizing and summing in charts proves it globally.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}397-\allowbreak{}407}
+\unituses{\ref{ma:conormal-successive-action-and-normal-reductions-give-the-single-exponential-with-full-finite-remainders}, \ref{ma:conormal-all-coordinate-and-action-formulas-preserve-a-common-reciprocal-integer-homogeneous-step}, \ref{ma:conormal-boundary-every-classical-normal-coefficient-obeys-the-ray-phase-exactly-when-the-inverse-is-smooth-up-to-boundary}, \ref{ma:conormal-boundary-the-opposite-ray-phase-gives-supported-representatives-with-the-same-full-expansion}, \ref{ma:the-original-smooth-atlas-has-smooth-compact-partitions-with-all-quotient-derivatives-cutoffs-and-positive-radius-minorants}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{lemma}[conormal boundary smaller supported input classes make all nested commutator tests admissible]\label{ma:conormal-boundary-smaller-supported-input-classes-make-all-nested-commutator-tests-admissible}
+Although derivatives need not preserve a particular \(C_\mu^\infty\), this commutator still has the required mapping property on a sufficiently smaller such space. Expand its finite nested commutator as a sum of words with one occurrence of \(P\). If \(N\) is at least the total number of first-order differential factors, every word to the right of \(P\) takes \(C_{\mu-N}^\infty\) into \(C_\mu^\infty\); every word to its left preserves smoothness on the interior up to the boundary. The preceding leading-coefficient argument therefore applies to this commutator with input parameter \(\mu-N\). Since \(e^{2\pi i(\mu-N)}=e^{2\pi i\mu}\), it gives exactly (T10) for \(p_0\) and all \(\alpha,\beta\).
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}415-\allowbreak{}415}
+\unituses{\ref{ma:conormal-boundary-supported-types-have-the-exact-integer-inclusions-and-normal-versus-tangential-action}, \ref{ma:conormal-boundary-arbitrary-leading-supported-vectors-force-the-entire-leading-matrix-phase}, \ref{ma:conormal-boundary-coordinate-and-derivative-commutators-recover-the-exact-full-symbol-derivatives}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. mu is arbitrary complex; for integer case distinctions the inequalities apply to real integers. The intrinsic conormal order is mu-(n-2)/4 and the normal amplitude degree is mu.\end{standing}
+\begin{theorem}[conormal boundary supported complex types have their exact members arbitrary jets and coordinate law]\label{ma:conormal-boundary-supported-complex-types-have-their-exact-members-arbitrary-jets-and-coordinate-law}
+Let \(\overline Y\) be a smooth manifold with boundary inside a smooth ambient manifold \(X\). In this boundary discussion \(Y\) denotes its interior. For a complex number \(\mu\), define
+\begin{equation*}
+C_\mu^\infty(\overline Y;E)
+=\{u\in I_{\mathrm{phg}}^{\mu-(n-2)/4}(X,\partial Y;E):
+\operatorname{supp}u\subset\overline Y\}.
+\tag{T7}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+The order refers to a step-one polyhomogeneous normal form and its real-part estimates. Smooth terms supported in \(\overline Y\) are included. In a boundary chart the normal amplitude has degree \(\mu\). By (T6) applied on the negative side, its homogeneous coefficients satisfy
+\begin{equation*}
+a_j(z,-1)=e^{-i\pi(\mu-j)}a_j(z,1).
+\tag{T8}
+\end{equation*}
+Conversely these relations allow an expansion by distributions supported on the positive side; a general amplitude satisfying them has a smooth inverse on the negative side, and subtracting a smooth extension of that part produces a supported representative with the same asymptotic coefficients. Formula (T2) gives a supported representative of each homogeneous term directly. In particular every smooth leading coefficient in the bundle fiber can be prescribed independently: multiply \(e_{-\mu}(t)\) by that coefficient and by a cutoff equal to one near zero. Its Fourier leading coefficient on the positive ray is \(e^{i\pi\mu/2}\), which never vanishes, so rescaling gives the desired normalization.
+
+The space (T7) does not depend on the ambient extension of a boundary chart. The conormal change-of-coordinate proof in Section 6 gives the same polyhomogeneous class under any smooth extension, and support is intrinsic. Equivalently the local description just given glues by the bundle transition law. This treats arbitrary smooth vector bundles; finite-order Taylor coefficients and all constructions are taken componentwise in a frame.
+
+Here is a concrete description of all its members, not only their leading terms:
+
+\begin{itemize}
+\tightlist
+\item
+  If \(\mu\notin\mathbb Z\), they have expansions
+  \(\sum_{j\geq0}u_j(z)t_+^{j-\mu-1}\), with these powers interpreted by distributional continuation. After sufficiently many terms the remainder has any prescribed finite smoothness.
+\item
+  If \(\mu\leq-1\) is an integer, they are exactly the zero extensions of smooth functions on \(\overline Y\) whose normal jets of orders less than \(-\mu-1\) vanish.
+\item
+  If \(\mu\geq0\) is an integer, they are exactly a zero extension of a smooth function plus a finite sum \(\sum_{j=0}^{\mu}v_j(z)\delta^{(j)}(t)\), locally at the boundary.
+\end{itemize}
+
+To prove these descriptions, match successive Fourier coefficients using \(e_{j-\mu}\) in (T1)--(T2). Multiplication by a normal cutoff changes each Fourier expansion by lower terms only, which are matched successively; equivalently its cutoff is constant near the entire singular support, so the complementary part has a rapidly decreasing Fourier transform after compact localization. The difference after \(N\) terms has amplitude order \(\operatorname{Re}\mu-N\), hence is \(C^q\) for \(N>\operatorname{Re}\mu+q+1\). When \(\mu\) is not an integer, the gamma factors are nonzero and are absorbed in the coefficients of the stated powers. At integer \(\mu\), (T1) gives precisely the listed delta derivatives and nonnegative powers on the positive side. The smooth jet construction at the end of Section 8 realizes the latter coefficients by one smooth function on \(\overline Y\). The remaining amplitude is of every negative order, so its inverse is smooth; support makes it flat on the boundary. This proves exact membership statements, including their converses. One can also realize arbitrary infinite power expansions by multiplying the \(j\)-th term by a shrinking cutoff: the same \(2^{-j}\) construction is applied in successively weaker symbol orders, and then in each fixed finite distributional seminorm. This gives all the asserted asymptotic remainders.
+
+For clarity, if \(f\) is smooth up to \(t=0\), compactly supported in a boundary chart, and \(f_0\) is its zero extension, its normal Fourier transform is
+\begin{equation*}
+\widehat {f_0}(z,\tau)=\int_0^\infty e^{-it\tau}f(t,z)dt
+\sim-i\sum_{j\geq0}\tau^{-1-j}D_t^j f(0,z).
+\tag{T9}
+\end{equation*}
+Integrating by parts \(N\) times proves this expansion and its remainder. To differentiate it in \(\tau\), apply the same integration by parts to \((-it)^\alpha f\); its vanishing jets give the extra \(\alpha\) powers of decay. Tangential derivatives commute with the integral. Consequently (T9) is a full symbol expansion of degree \(-1\). The reduced amplitude in (C4) is \((2\pi)^{-1}\widehat {f_0}\), so the conormal order is exactly \(-(n+2)/4\), and these inputs form \(C_{-1}^\infty\). Arbitrary jets in (T9) can be prescribed by the smooth extension construction; two such amplitudes with identical jets differ by \(S^{-\infty}\).
+
+For each integer \(N\geq0\), \(C_{\mu-N}^\infty\subset C_\mu^\infty\). Smooth multiplication preserves \(C_\mu^\infty\), by (C5) and support; a first-order derivative maps it into \(C_{\mu+1}^\infty\), by (C22) or direct differentiation of the power family. Tangential derivatives in a fixed boundary chart actually preserve its normal order. These inclusions will let us recover every jet in a transmission condition from an operator mapping property.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}357-\allowbreak{}390}
+\unitcredit{Lars Hörmander, \emph{Seminar Notes on Pseudo-Differential Operators and Boundary Problems}}
+\unituses{\ref{ma:conormal-boundary-the-supported-complex-conormal-type-retains-its-original-order-and-step-one-convention}, \ref{ma:conormal-boundary-the-opposite-ray-phase-gives-supported-representatives-with-the-same-full-expansion}, \ref{ma:conormal-boundary-the-leading-supported-fiber-coefficient-can-be-prescribed-arbitrarily}, \ref{ma:conormal-boundary-supported-complex-type-is-independent-of-ambient-boundary-chart-extension-and-frame}, \ref{ma:conormal-boundary-noninteger-supported-types-have-the-full-continued-power-expansion-with-arbitrary-finite-smoothness}, \ref{ma:conormal-boundary-negative-integer-supported-types-are-exactly-zero-extensions-with-the-listed-vanishing-jets}, \ref{ma:conormal-boundary-nonnegative-integer-supported-types-are-exactly-smooth-zero-extensions-plus-finitely-many-layers}, \ref{ma:conormal-boundary-arbitrary-infinite-supported-power-expansions-have-controlled-realizations}, \ref{ma:conormal-boundary-zero-extension-has-the-complete-normal-fourier-symbol-with-its-exact-order-and-jets}, \ref{ma:conormal-boundary-supported-types-have-the-exact-integer-inclusions-and-normal-versus-tangential-action}, \ref{ma:conormal-normal-coordinate-change-has-the-full-amplitude-and-exact-half-density-leading-law}, \ref{ma:conormal-boundary-every-classical-normal-coefficient-obeys-the-ray-phase-exactly-when-the-inverse-is-smooth-up-to-boundary}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. \end{standing}
+\begin{theorem}[conormal boundary proper single component subtraction recovers every lower homogeneous jet]\label{ma:conormal-boundary-proper-single-component-subtraction-recovers-every-lower-homogeneous-jet}
+Finally pass through all lower homogeneous degrees. Choose a frequency cutoff equal to one near infinity and properly quantize the single homogeneous symbol \(p_0\). Its sole homogeneous component satisfies every condition just proved, so the already established sufficiency shows that this operator has the mapping property. A cutoff of the kernel near the diagonal makes it proper and changes its local full symbol only by \(S^{-\infty}\), as follows by integration by parts off that diagonal. Subtract it from \(P\). The remainder has order \(m-1\) and the same mapping property. Apply the leading argument and the commutator argument to this remainder to obtain every jet of \(p_1\). Induction gives every \(p_j\), proving necessity in full.
+\end{theorem}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}417-\allowbreak{}417}
+\unituses{\ref{ma:conormal-boundary-the-full-symbol-jet-phase-implies-smooth-positive-side-output-for-every-supported-input}, \ref{ma:conormal-boundary-arbitrary-leading-supported-vectors-force-the-entire-leading-matrix-phase}, \ref{ma:conormal-boundary-smaller-supported-input-classes-make-all-nested-commutator-tests-admissible}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. N0 is any fixed nonnegative integer; the tests are zero extensions of arbitrary smooth functions with those initial vanishing normal jets.\end{standing}
+\begin{corollary}[conormal boundary any fixed finite boundary vanishing test class still detects all ordinary transmission jets]\label{ma:conormal-boundary-any-fixed-finite-boundary-vanishing-test-class-still-detects-all-ordinary-transmission-jets}
+The proof also shows why testing only functions with a fixed finite order of boundary vanishing still detects ordinary transmission. Such tests form \(C_{-1-N_0}^\infty\) for a fixed nonnegative integer \(N_0\). The phase is unchanged. In the commutator step choose inputs in still smaller \(C_{-1-N}^\infty\), so every right-hand word remains among the permitted tests. The same subtraction induction recovers all jets of all homogeneous terms. Finite boundary vanishing therefore cannot remove a failed transmission jet.
+\end{corollary}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}419-\allowbreak{}419}
+\unituses{\ref{ma:conormal-boundary-negative-integer-supported-types-are-exactly-zero-extensions-with-the-listed-vanishing-jets}, \ref{ma:conormal-boundary-supported-types-have-the-exact-integer-inclusions-and-normal-versus-tangential-action}, \ref{ma:conormal-boundary-smaller-supported-input-classes-make-all-nested-commutator-tests-admissible}, \ref{ma:conormal-boundary-proper-single-component-subtraction-recovers-every-lower-homogeneous-jet}}\end{unitnotes}
+\begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. P is properly supported, classical of complex orderm with degreesm-j, and acts between arbitrary smooth finite-rank complex bundles. All jets are required at every boundary point. Ordinary transmission uses C\_-1 inputs and the same phase as typezero.\end{standing}
+\begin{theorem}[conormal boundary the full complex transmission property is equivalent to every symbol jet phase]\label{ma:conormal-boundary-the-full-complex-transmission-property-is-equivalent-to-every-symbol-jet-phase}
+Let \(P:E\to F\) be properly supported, with a classical full left symbol
+\(p\sim\sum_{j\geq0}p_j\), where \(p_j\) is homogeneous of complex degree \(m-j\). We say that \(P\) has transmission of type \(\mu\) into \(Y\) if \(Pu|_Y\) is smooth up to the boundary for every \(u\in C_\mu^\infty(\overline Y;E)\). The ordinary transmission property means that zero extensions of arbitrary smooth functions have this property; it is type \(-1\), or equivalently the phase type zero. Proper support is the hypothesis ensuring these local distributions can be acted on without a global compact-support restriction.
+
+The complete criterion is, for every \(j\), every pair of multi-indices \(\alpha,\beta\), and every boundary point,
+\begin{equation*}
+(\partial_x^\beta\partial_\xi^\alpha p_j)(0,z,-1,0)
+=e^{i\pi(m-j-|\alpha|+2\mu)}
+(\partial_x^\beta\partial_\xi^\alpha p_j)(0,z,1,0).
+\tag{T10}
+\end{equation*}
+It is an equality of maps between the bundle fibers. In particular it includes every normal base jet and every tangential frequency jet, not just the two values of the leading symbol.
+\end{theorem}
+\begin{proof}
+We first prove sufficiency. Apply the full amplitude formula (C22) to a supported input. Each homogeneous output term is a finite sum of products of a base/frequency derivative of some \(p_j\), of frequency degree \(d_p\), with a derivative of an input coefficient, of normal degree \(d_a=\mu-r\), \(r\) an integer. At the two normal rays, (T10) gives the first factor the ratio \(e^{i\pi(d_p+2\mu)}\); (T8), including its differentiated version, gives the second the ratio \(e^{-i\pi d_a}\). Their product is
+\(e^{i\pi(d_p+2\mu-d_a)}=e^{i\pi(d_p+d_a)}\), because \(\mu-d_a\) is an integer. Matrix multiplication has the same scalar phase and preserves its order. Thus each output coefficient obeys the upper-half-plane relation in (T6). All remainder orders in (C22) are available, so (T6) proves the desired smoothness with all derivatives. Localizing and summing in charts proves it globally.
+
+For necessity, first prescribe an arbitrary leading input coefficient using (T2). The leading output coefficient is the product \(p_0(0,z,\tau,0)a_0(z,\tau)\). Its upper-half-plane relation and the input's lower-half-plane relation give
+\(p_0(0,z,-1,0)=e^{i\pi(m+2\mu)}p_0(0,z,1,0)\).
+Arbitrary input vectors prove the entire matrix equality.
+
+Next recover every derivative of \(p_0\). A commutator with multiplication by a coordinate has full symbol a fixed nonzero constant times the corresponding frequency derivative; a commutator with \(D_{x_i}\) has full symbol \(D_{x_i}p\). These are exact local identities obtained by differentiating the Fourier kernel; coordinate cutoffs equal to the coordinates near the point only add locally smooth kernels. Therefore an iterated commutator has full symbol a nonzero constant times \(\partial_x^\beta\partial_\xi^\alpha p\), with leading degree \(m-|\alpha|\).
+
+Although derivatives need not preserve a particular \(C_\mu^\infty\), this commutator still has the required mapping property on a sufficiently smaller such space. Expand its finite nested commutator as a sum of words with one occurrence of \(P\). If \(N\) is at least the total number of first-order differential factors, every word to the right of \(P\) takes \(C_{\mu-N}^\infty\) into \(C_\mu^\infty\); every word to its left preserves smoothness on the interior up to the boundary. The preceding leading-coefficient argument therefore applies to this commutator with input parameter \(\mu-N\). Since \(e^{2\pi i(\mu-N)}=e^{2\pi i\mu}\), it gives exactly (T10) for \(p_0\) and all \(\alpha,\beta\).
+
+Finally pass through all lower homogeneous degrees. Choose a frequency cutoff equal to one near infinity and properly quantize the single homogeneous symbol \(p_0\). Its sole homogeneous component satisfies every condition just proved, so the already established sufficiency shows that this operator has the mapping property. A cutoff of the kernel near the diagonal makes it proper and changes its local full symbol only by \(S^{-\infty}\), as follows by integration by parts off that diagonal. Subtract it from \(P\). The remainder has order \(m-1\) and the same mapping property. Apply the leading argument and the commutator argument to this remainder to obtain every jet of \(p_1\). Induction gives every \(p_j\), proving necessity in full.
+
+The proof also shows why testing only functions with a fixed finite order of boundary vanishing still detects ordinary transmission. Such tests form \(C_{-1-N_0}^\infty\) for a fixed nonnegative integer \(N_0\). The phase is unchanged. In the commutator step choose inputs in still smaller \(C_{-1-N}^\infty\), so every right-hand word remains among the permitted tests. The same subtraction induction recovers all jets of all homogeneous terms. Finite boundary vanishing therefore cannot remove a failed transmission jet.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}394-\allowbreak{}419}
+\unitcredit{Lars Hörmander, \emph{Seminar Notes on Pseudo-Differential Operators and Boundary Problems}}
+\unituses{\ref{ma:conormal-boundary-complex-transmission-is-the-proper-operator-mapping-on-the-exact-supported-space}, \ref{ma:conormal-boundary-the-full-symbol-jet-phase-implies-smooth-positive-side-output-for-every-supported-input}, \ref{ma:conormal-boundary-arbitrary-leading-supported-vectors-force-the-entire-leading-matrix-phase}, \ref{ma:conormal-boundary-coordinate-and-derivative-commutators-recover-the-exact-full-symbol-derivatives}, \ref{ma:conormal-boundary-smaller-supported-input-classes-make-all-nested-commutator-tests-admissible}, \ref{ma:conormal-boundary-proper-single-component-subtraction-recovers-every-lower-homogeneous-jet}, \ref{ma:conormal-boundary-any-fixed-finite-boundary-vanishing-test-class-still-detects-all-ordinary-transmission-jets}, \ref{ma:conormal-boundary-every-classical-normal-coefficient-obeys-the-ray-phase-exactly-when-the-inverse-is-smooth-up-to-boundary}, \ref{ma:conormal-boundary-supported-types-have-the-exact-integer-inclusions-and-normal-versus-tangential-action}, \ref{ma:conormal-successive-action-and-normal-reductions-give-the-single-exponential-with-full-finite-remainders}}\end{unitnotes}

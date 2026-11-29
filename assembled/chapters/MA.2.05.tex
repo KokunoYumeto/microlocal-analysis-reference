@@ -71,6 +71,109 @@ whose radial integrand at infinity is comparable to \(r^{-1}\), so it diverges l
 \unituses{\ref{ma:smooth-dyadic-resolution-and-endpoint-definition}, \ref{ma:smooth-dyadic-square-sum-sobolev-comparison}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:euclidean-l2-fourier-extension-from-parseval}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:euclidean-integrability-of-a-decaying-bracket-weight}}
 \unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}oscillatory-\allowbreak{}distributions-\allowbreak{}and-\allowbreak{}order.\allowbreak{}md:\allowbreak{}556-\allowbreak{}556; AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}oscillatory/\allowbreak{}oscillatory-\allowbreak{}distributions-\allowbreak{}and-\allowbreak{}order.\allowbreak{}md:\allowbreak{}501-\allowbreak{}509; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}oscillatory-\allowbreak{}distributions-\allowbreak{}and-\allowbreak{}order.\allowbreak{}md:\allowbreak{}501-\allowbreak{}509}\end{unitnotes}
 
+\section{Dyadic hilbert sequence spaces}
+\begin{standing}The Fourier transform uses exp(-ix.xi) with inverse factor(2pi)\textasciicircum{}-n on Rn, n>=0. The real order s is arbitrary. The annuli and positive-\allowbreak{}coordinate Fourier weights are exactly those of the source; fixed finite-dimensional vector values have their original Hilbert norm. These are Fourier function-space results and impose no pseudodifferential symbol hypothesis. The annular sequence exponent satisfies1<=p<=infinity.\allowbreak{} Fourier transforms are locally L2 and p is not a spatial Lp exponent.\end{standing}
+\begin{definition}[Sharp dyadic annuli realize B\textasciicircum{}s\_(2,p) as a weighted sequence of Hilbert spaces for1<=p<=infinity]\label{ma:euclidean-annular-besov-banach-realization}
+The relevant Besov scale uses an \(\ell^p\) index, not an \(L^p\) index in the base variable. Its domain consists of tempered distributions with locally square-integrable Fourier transforms. Set
+\(A_0=\{|\xi|<1\}\), \(A_j=\{2^{j-1}\leq|\xi|<2^j\}\) for \(j\geq1\), and let \(\Pi_j\) be their sharp Fourier projections. For \(1\leq p\leq\infty\), define
+\begin{equation*}
+\|u\|_{B^s_{2,p}}=
+\left\|(2^{js}\|\Pi_ju\|_2)_{j\geq0}\right\|_{\ell^p},
+\tag{E38}
+\end{equation*}
+\end{definition}
+\begin{proof}
+with the supremum when \(p=\infty\). A distribution in this space has a locally \(L^2\) Fourier transform. The sharp projections are consequently well defined; conversely a sequence of \(L^2\) functions on these annuli with at most polynomial growth defines a tempered distribution by summation. Cauchy--Schwarz on each annulus and rapid decay of a Schwartz test function make that series convergent. Thus (E38) is a Banach norm, by completeness of the weighted \(\ell^p\) sum of the Hilbert spaces \(L^2(A_j)\). It is equivalent to the norm using \(\|\Pi_ju\|_{H^s}\), since \(\langle\xi\rangle\asymp2^j\) on each annulus. The latter is the convention often denoted \({}^pH_{(s)}\). In particular \(B^s_{2,2}=H^s\) with equivalent norms. Smooth dyadic cutoffs give the same spaces: each smooth piece meets finitely many sharp annuli and vice versa, so the two finite-overlap triangle estimates give norm equivalence.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}euclidean-\allowbreak{}symbol-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}622-\allowbreak{}629}
+\unituses{\ref{ma:partial-fourier-complete-l2-maps-and-unitary-comparison}, \ref{ma:lp-completeness-density-translations}}\end{unitnotes}
+\begin{standing}The Fourier transform uses exp(-ix.xi) with inverse factor(2pi)\textasciicircum{}-n on Rn, n>=0. The real order s is arbitrary. The annuli and positive-\allowbreak{}coordinate Fourier weights are exactly those of the source; fixed finite-dimensional vector values have their original Hilbert norm. These are Fourier function-space results and impose no pseudodifferential symbol hypothesis. The sequence exponent satisfies0<p<1. The pth power of the stated quasi-norm is used as a metric, and no norm triangle inequality is assumed.\end{standing}
+\begin{lemma}[For0<p<1 the pth power of the dyadic quasi-norm is a translation-invariant vector-space metric]\label{ma:euclidean-subunit-sequence-metric}
+The restriction \(p\ge1\) in (E38)--(E40) is unnecessary for the mapping theorem. The smaller exponents give complete metric vector spaces, with the following exact proofs. Retain every original annulus \(A_j\), sharp projection \(\Pi_j\), Fourier convention, and weight \(2^{js}\). For \(0<p<1\), put
+\begin{equation*}
+N_{s,p}(u)=\left(\sum_{j\ge0}(2^{js}\|\Pi_ju\|_2)^p\right)^{1/p},
+\qquad d_{s,p}(u,v)=N_{s,p}(u-v)^p.
+\tag{BQ1}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The domain is the same locally square-integrable Fourier domain as in (E38), with finite displayed sum. For \(a,b\ge0\), \((a+b)^p\le a^p+b^p\): after treating \(a=0\) separately, differentiate \((1+t)^p-1-t^p\) for \(t>0\). Its derivative is \(p((1+t)^{p-1}-t^{p-1})<0\), and its limit at zero is zero. The original \(L^2\) triangle inequality, followed by this inequality and summation, proves
+\begin{equation*}
+N_{s,p}(u+v)^p\le N_{s,p}(u)^p+N_{s,p}(v)^p,
+\qquad N_{s,p}(zu)=|z|N_{s,p}(u).
+\tag{BQ2}
+\end{equation*}
+If the sum vanishes, every original Fourier piece vanishes, hence the distribution vanishes. Thus \(d_{s,p}\) is a translation-invariant metric; scalar multiplication is continuous because of homogeneity and (BQ2). No norm triangle inequality is required for this assertion.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}euclidean-\allowbreak{}symbol-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}654-\allowbreak{}666}\end{unitnotes}
+\begin{standing}The Fourier transform uses exp(-ix.xi) with inverse factor(2pi)\textasciicircum{}-n on Rn, n>=0. The real order s is arbitrary. The annuli and positive-\allowbreak{}coordinate Fourier weights are exactly those of the source; fixed finite-dimensional vector values have their original Hilbert norm. These are Fourier function-space results and impose no pseudodifferential symbol hypothesis. The sequence exponent satisfies0<p<1. The pth power of the stated quasi-norm is used as a metric, and no norm triangle inequality is assumed.\end{standing}
+\begin{lemma}[Every weighted lp sequence of annular L2 functions for0<p<1 reconstructs its actual tempered distribution with exact Fourier normalization]\label{ma:euclidean-exact-annular-distribution-reconstruction}
+Here is the exact annular reconstruction and completeness argument. Choose arbitrary \(F_j\in L^2(A_j)\), extended by zero, with
+\(v_j=2^{js}(2\pi)^{-n/2}\|F_j\|_2\) in \(\ell^p\). Then \(v_j\le\|v\|_{\ell^p}\). Define \(F=\sum_jF_j\) on the disjoint original annuli, and define its inverse Fourier distribution by
+\begin{equation*}
+\langle u,\varphi\rangle=(2\pi)^{-n}\sum_{j\ge0}
+       \int_{A_j}F_j(\xi)\widehat\varphi(-\xi)\,d\xi.
+\tag{BQ3}
+\end{equation*}
+For \(j\ge1\), retain the actual volume bound \(|A_j|\le\omega_n2^{jn}\). If \(C_N=\sup_\xi\langle\xi\rangle^N|\widehat\varphi(-\xi)|\), Cauchy--Schwarz bounds the absolute value of the \(j\)-th summand, including its Fourier factor, by
+\((2\pi)^{-n/2}\omega_n^{1/2}2^NC_N2^{j(n/2-s-N)}v_j\).
+Choose an integer \(N>n/2-s\). The complete geometric tail converges. The \(j=0\) term is at most \((2\pi)^{-n/2}v_0\|\widehat\varphi\|_{L^2(A_0)}\). These estimates also prove continuity in a finite Schwartz seminorm and continuous passage from the displayed sequence metric to \(\mathcal S'\). The actual Fourier transform is \(F\); every compact frequency set meets finitely many original annuli, so it is locally \(L^2\). Plancherel gives \(\|\Pi_ju\|_2=(2\pi)^{-n/2}\|F_j\|_2\), with the original factor retained. This is an onto isometry for (BQ1) between its domain and the weighted sequence of original Hilbert spaces.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}euclidean-\allowbreak{}symbol-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}668-\allowbreak{}677}
+\unituses{\ref{ma:partial-fourier-duality-retains-both-distribution-topologies-and-all-signs}, \ref{ma:partial-fourier-complete-l2-maps-and-unitary-comparison}}\end{unitnotes}
+\begin{standing}The fixed dimension n is finite, including n=0 when the formulas have their stated empty-coordinate meaning. Symbols are scalar or matrices between fixed finite-dimensional complex Hermitian spaces; all matrix products retain their order and adjoints are conjugate transposes. The symbol bounds are global, uniform in every base point x. Unless a unit explicitly imposes more,0<rho<=1,0<=delta<1 and m is real. The Fourier kernel is exp(-ix dot xi), its inverse factor is(2pi)\textasciicircum{}(-n), and D=-i partial. The sesquilinear Hilbert pairing is linear in its first entry; distributional transposes use the stated complex-linear test pairing. Only the unit-specific parameter restriction is imposed; no infinite-\allowbreak{}dimensional operator-valued extension is asserted. Here n>=1,0<p<1 and1/2<a<=1/p. The exponent p indexes the annular sequence.\end{standing}
+\begin{example}[For n>=1 an explicit annular power sequence belongs to H0 but not B\textasciicircum{}0\_(2,p) when0<p<1]\label{ma:euclidean-besov-subunit-space-distinction}
+The added exponents do change the space. For \(n\ge1\), choose \(F_j\) supported in the original \(A_j\), with \((2\pi)^{-n/2}\|F_j\|_2=(1+j)^{-a}\), \(j\ge1\), and \(F_0=0\). The annular reconstruction is (BQ3). Its \(H^0\) norm squared is exactly \(\sum_{j\ge1}(1+j)^{-2a}\), whereas its \(B^0_{2,p}\) metric to zero is exactly \(\sum_{j\ge1}(1+j)^{-ap}\). Comparing each decreasing power with its integral on consecutive unit intervals proves convergence precisely when the exponent is greater than one. Thus \(1/2<a\le1/p\) gives an actual \(H^0\) element outside \(B^0_{2,p}\).
+\end{example}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}euclidean-\allowbreak{}symbol-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}739-\allowbreak{}739}
+\unituses{\ref{ma:euclidean-fourier-sobolev-isometry}, \ref{ma:partial-fourier-complete-l2-maps-and-unitary-comparison}}\end{unitnotes}
+\begin{standing}The Fourier transform uses exp(-ix.xi) with inverse factor(2pi)\textasciicircum{}-n on Rn, n>=0. The real order s is arbitrary. The annuli and positive-\allowbreak{}coordinate Fourier weights are exactly those of the source; fixed finite-dimensional vector values have their original Hilbert norm. These are Fourier function-space results and impose no pseudodifferential symbol hypothesis. The sequence exponent satisfies0<p<1. The pth power of the stated quasi-norm is used as a metric, and no norm triangle inequality is assumed.\end{standing}
+\begin{theorem}[The metric Besov space for0<p<1 is complete on its original locally-L2 Fourier domain]\label{ma:euclidean-subunit-besov-completeness}
+For a Cauchy sequence \(u^{(r)}\) in \(d_{s,p}\), each weighted Fourier piece is Cauchy in its actual Hilbert norm. Let \(F_j\) be its limit. For every fixed \(r\), finite partial sums and their increasing limit give
+\begin{equation*}
+\sum_j\left(2^{js}(2\pi)^{-n/2}
+       \|\widehat{\Pi_ju^{(r)}}-F_j\|_2\right)^p
+\le\liminf_{t\to\infty}N_{s,p}(u^{(r)}-u^{(t)})^p.
+\tag{BQ4}
+\end{equation*}
+One fixed \(r\) and (BQ2) show that the limiting sequence has finite sum. Equation (BQ3) constructs its distribution \(u\). The Cauchy bound in (BQ4) then gives \(d_{s,p}(u^{(r)},u)\to0\). Thus the metric is complete, with the full original Fourier domain, rather than a completion containing unidentified objects. Finite annular sums converge in this metric by the tail of the actual \(\ell^p\) sum.
+\end{theorem}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}euclidean-\allowbreak{}symbol-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}679-\allowbreak{}686}
+\unituses{\ref{ma:euclidean-subunit-sequence-metric}, \ref{ma:euclidean-exact-annular-distribution-reconstruction}, \ref{ma:lp-completeness-density-translations}}\end{unitnotes}
+\begin{standing}The Fourier transform uses exp(-ix.xi) with inverse factor(2pi)\textasciicircum{}-n on Rn, n>=0. The real order s is arbitrary. The annuli and positive-\allowbreak{}coordinate Fourier weights are exactly those of the source; fixed finite-dimensional vector values have their original Hilbert norm. These are Fourier function-space results and impose no pseudodifferential symbol hypothesis.\allowbreak{}0<p<=infinity and s-minus<s. The annular sequence has finite stated Besov norm, with the supremum convention when p=infinity.\end{standing}
+\begin{lemma}[Every positive-exponent annular Besov input embeds into each strictly lower Sobolev space with an explicit geometric denominator]\label{ma:euclidean-besov-explicit-lower-sobolev-embedding}
+All earlier comparisons retain their original constants. On each \(A_j\), \(2^{-j}\langle\xi\rangle\) lies between \(1/2\) and \(\sqrt2\), also when \(j=0\). For every real \(t\), set
+\[
+a_t=\min(2^{-t},2^{t/2}),\qquad b_t=\max(2^{-t},2^{t/2}).
+\]
+Then \(a_t2^{jt}\|\Pi_ju\|_2\le\|\Pi_ju\|_{H^t}\le b_t2^{jt}\|\Pi_ju\|_2\). In particular, for \(\varepsilon=s-s_->0\), disjointness of the original annuli gives
+\begin{equation*}
+\|u\|_{H^{s_-}}^2
+ =\sum_j\|\Pi_ju\|_{H^{s_-}}^2
+ \le {b_{s_-}^2\over1-2^{-2\varepsilon}}N_{s,p}(u)^2.
+\tag{BQ5}
+\end{equation*}
+The same bound for tails proves convergence of the annular sum in the actual lower-endpoint Sobolev space.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}euclidean-\allowbreak{}symbol-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}688-\allowbreak{}699}
+\unituses{\ref{ma:euclidean-fourier-sobolev-isometry}, \ref{ma:euclidean-annular-besov-banach-realization}, \ref{ma:euclidean-exact-annular-distribution-reconstruction}}\end{unitnotes}
+\begin{standing}The Fourier transform uses exp(-ix.xi) with inverse factor(2pi)\textasciicircum{}-n on Rn, n>=0. The real order s is arbitrary. The annuli and positive-\allowbreak{}coordinate Fourier weights are exactly those of the source; fixed finite-dimensional vector values have their original Hilbert norm. These are Fourier function-space results and impose no pseudodifferential symbol hypothesis. The sequence exponent satisfies0<p<1. The pth power of the stated quasi-norm is used as a metric, and no norm triangle inequality is assumed.\end{standing}
+\begin{lemma}[Smooth and sharp dyadic definitions remain equivalent for0<p<1 with all overlap and multiplier constants]\label{ma:euclidean-subunit-smooth-dyadic-equivalence}
+For completeness, take smooth dyadic multipliers \(\phi_k\) with \(\sum_k\phi_k=1\), \(\sup_k\|\phi_k\|_\infty\le M\), and \(\phi_k|_{A_j}=0\) unless \(|k-j|\le L\), including the low piece. The original Fourier multiplier and the \(L^2\) triangle inequality give
+\begin{equation*}
+\begin{aligned}
+\sum_k(2^{ks}\|\phi_k(D)u\|_2)^p
+ &\le M^p2^{p|s|L}(2L+1)\sum_j(2^{js}\|\Pi_ju\|_2)^p,\\
+\sum_j(2^{js}\|\Pi_ju\|_2)^p
+ &\le 2^{p|s|L}(2L+1)\sum_k(2^{ks}\|\phi_k(D)u\|_2)^p.
+\end{aligned}
+\tag{BQ6}
+\end{equation*}
+The first uses \(\phi_k(D)u=\sum_{|j-k|\le L}\phi_k(D)\Pi_ju\); the second uses \(\Pi_ju=\sum_{|k-j|\le L}\Pi_j\phi_k(D)u\). Each sum is finite. Apply (BQ2) to each sum, then count at most \(2L+1\) appearances of each input. Thus the same smooth-cutoff space is obtained for these exponents as well.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}euclidean-\allowbreak{}symbol-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}701-\allowbreak{}711}
+\unituses{\ref{ma:euclidean-subunit-sequence-metric}}\end{unitnotes}
+
 \section{Fixed cutoff sobolev estimates}
 \begin{standing}Use completed Lebesgue measure on R\textasciicircum{}n, D=-i*partial, Fourier phase exp(-i*x dot xi), inverse factor(2pi)\textasciicircum{}(-n), and bracket<xi>=(1+|xi|\textasciicircum{}2)\textasciicircum{}(1/\allowbreak{}2).\allowbreak{} Define||v||Hn=(2pi)\textasciicircum{}(-\allowbreak{}n/\allowbreak{}2)||<xi>\textasciicircum{}n*Fv||2 using the completed Fourier map. For n0 the space has one point of measure1 and Fourier is the identity. The explicit A\_n formula is used only for n>=1. K is compact in the stated open U and chi is one fixed compact smooth function in U equal to1 near K; gamma is an arbitrary multi-index. Empty K has zero supremum by the source convention.\end{standing}
 \begin{lemma}[Every Hn class has integrable Fourier transform and its continuous representative is the ordinary inverse integral]\label{ma:completed-hn-classes-have-an-ordinary-continuous-inverse}
@@ -200,6 +303,22 @@ Formula (2) has \(A_1^2=2+4/(1-1/2)=10\). Multiplying the larger of these two co
 \end{proof}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}fixed-\allowbreak{}support-\allowbreak{}derivatives-\allowbreak{}and-\allowbreak{}fourier-\allowbreak{}graphs.\allowbreak{}md:\allowbreak{}255-\allowbreak{}255}
 \unituses{\ref{ma:explicit-integer-sobolev-supremum-constant}, \ref{ma:dimension-order-sobolev-norm-exact-derivative-array}, \ref{ma:fixed-cutoff-leibniz-array-has-uniform-high-order-cost}}\end{unitnotes}
+
+\section{Fourier sobolev spaces}
+\begin{standing}The Fourier transform uses exp(-ix.xi) with inverse factor(2pi)\textasciicircum{}-n on Rn, n>=0. The real order s is arbitrary. The annuli and positive-\allowbreak{}coordinate Fourier weights are exactly those of the source; fixed finite-dimensional vector values have their original Hilbert norm. These are Fourier function-space results and impose no pseudodifferential symbol hypothesis. Hs consists of tempered distributions with the stated weighted L2 Fourier transform.\end{standing}
+\begin{definition}[Japanese-bracket Fourier weights define Hilbert Sobolev spaces with exact isometry J\textasciicircum{}s to L2]\label{ma:euclidean-fourier-sobolev-isometry}
+For real \(s\), let \(H^s\) be the tempered distributions whose Fourier transforms are locally square integrable and satisfy
+\begin{equation*}
+\|u\|_{H^s}^2=(2\pi)^{-n}
+\int\langle\xi\rangle^{2s}|\widehat u(\xi)|^2\,d\xi<\infty.
+\tag{E36}
+\end{equation*}
+\end{definition}
+\begin{proof}
+The multiplier \(J^s=\langle D\rangle^s\) is an isometric isomorphism \(H^s\to L^2\), by the Fourier \(L^2\) contract. Its symbol belongs to \(S^s_{\rho,\delta}\) in (E1): actual frequency derivatives lose one order, which is at least the required loss \(\rho\), and all nonzero base derivatives vanish.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}euclidean-\allowbreak{}symbol-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}604-\allowbreak{}610}
+\unituses{\ref{ma:partial-fourier-complete-l2-maps-and-unitary-comparison}}\end{unitnotes}
 
 \section{Fractional endpoints}
 \begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. The remaining sentences of source line100 give this recovered result; the delta-kernel example is a separate component.\end{standing}
@@ -714,6 +833,537 @@ For \(n=3\), \(a=3/2\), the same unnormalized kernel \(|x|^{-2}\) maps \(L^{6/5}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}estimates-\allowbreak{}and-\allowbreak{}weak-\allowbreak{}gradient-\allowbreak{}embeddings.\allowbreak{}md:\allowbreak{}250-\allowbreak{}251}
 \unituses{\ref{ma:fractional-convolution-has-its-strong-range-weak-endpoint-and-excluded-endpoints-an01}, \ref{ma:fractional-convolution-interpolates-input-lp-and-supremum-norms-pointwise-an01}}\end{unitnotes}
 
+\section{Geometric sobolev besov and kernel receivers}
+\begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and2\textasciicircum{}(j-\allowbreak{}1)<=|xi|<2\textasciicircum{}j.\allowbreak{} B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. The original displayed range is1<=p<=infinity.\end{standing}
+\begin{definition}[the sharp annular Hilbert Besov norm and its Sobolev equivalence retain the sequence exponent]\label{ma:the-sharp-annular-Hilbert-Besov-norm-and-its-Sobolev-equivalence-retain-the-sequence-exponent}
+Let \(\mathcal B^s_p=B^s_{2,p}\), \(1\leq p\leq\infty\), be the dyadic Hilbert-based Besov space of Section 8 of From symbol estimates to operators on every Sobolev scale. Explicitly, with sharp annular Fourier projections \(\Pi_j\),
+\begin{equation*}
+\|u\|_{\mathcal B^s_p}
+=\left\|(2^{js}\|\Pi_j u\|_{L^2})_{j\geq0}\right\|_{\ell^p},
+\qquad \mathcal B^s_2=H^s
+\tag{G30}
+\end{equation*}
+up to equivalent norms. At \(p=\infty\) the norm is a supremum. This is the scale also denoted \({}^pH_{(s)}\), and the exponent \(p\) is not a spatial \(L^p\) exponent.
+\end{definition}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}351-\allowbreak{}358}
+\unituses{\ref{ma:euclidean-sobolev-and-complete-besov-scales}}\end{unitnotes}
+\begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and2\textasciicircum{}(j-\allowbreak{}1)<=|xi|<2\textasciicircum{}j.\allowbreak{} B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. k is a nonnegative integer; both original coordinate charts and smooth cutoffs are fixed.\end{standing}
+\begin{lemma}[a compact coordinate pullback is bounded at every nonnegative integer Sobolev order]\label{ma:a-compact-coordinate-pullback-is-bounded-at-every-nonnegative-integer-Sobolev-order}
+We prove invariance under compactly localized coordinate changes for every real \(s\) and every displayed \(p\). Let
+\end{lemma}
+\begin{proof}
+\(Tu(z)=\phi(z)\,u(\kappa^{-1}(z))\), with compact smooth \(\phi\) inside a coordinate image, inserting an input cutoff equal to one on its inverse image. For an integer \(k\geq0\), the chain rule and change of variables bound its \(H^k\) norm by the input \(H^k\) norm: by Plancherel, the sum of the \(L^2\) norms of derivatives of orders at most \(k\) is an equivalent norm. All coefficient functions and Jacobians are bounded on the fixed compact supports. The \(L^2\) transpose of \(T\) is the reverse coordinate pullback times the smooth density Jacobian and cutoffs, so it has the same positive-integer estimates. Duality gives the estimates on \(H^{-k}\). This duality follows directly from the weighted Fourier pairing:
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}360-\allowbreak{}361}
+\unituses{\ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:diffeomorphic-distribution-pullback-retains-the-full-absolute-jacobian}}\end{unitnotes}
+\begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and2\textasciicircum{}(j-\allowbreak{}1)<=|xi|<2\textasciicircum{}j.\allowbreak{} B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. \end{standing}
+\begin{lemma}[a compact smooth kernel improves between arbitrary Sobolev endpoints and their Besov intermediate orders]\label{ma:a-compact-smooth-kernel-improves-between-arbitrary-Sobolev-endpoints-and-their-Besov-intermediate-orders}
+continuously. Fix an output compact set and use properness to choose an input cutoff. A finite chart partition and (G15) express the localized map as finitely many global symbols of order \(m\), plus a compactly localized smooth kernel. From symbol estimates to operators on every Sobolev scale proves the desired bound for each symbol. A compact smooth kernel maps any fixed lower Sobolev space into any higher one: its Fourier transform decreases rapidly in both variables, and Cauchy--Schwarz with weights proves this bound. Applying the same dyadic endpoint argument proves its Besov bound. This handles every summand and every local output seminorm. Properness also bounds output support on each fixed input support, which proves the compact-space continuity. Without properness, the same proof gives the meaningful map \(\mathcal B^{s,\mathrm{comp}}_p\to\mathcal B^{s-m,\mathrm{loc}}_p\), and a local symbol on \(U\) maps \(\mathcal S'(\mathbb R^n)\to\mathcal D'(U)\), as follows by multiplying each output by a compact cutoff and using From symbol estimates to operators on every Sobolev scale.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}381-\allowbreak{}381}
+\unituses{\ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:holder-minkowski-euclidean-young}, \ref{ma:euclidean-sobolev-and-complete-besov-scales}}\end{unitnotes}
+\begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and2\textasciicircum{}(j-\allowbreak{}1)<=|xi|<2\textasciicircum{}j.\allowbreak{} B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. The finite coordinate Hilbert fiber is C\textasciicircum{}r with its original norm. For0<p<1 the metric is N(u-v)\textasciicircum{}p; for p>=1 the displayed N is a norm.\end{standing}
+\begin{theorem}[the original finite vector annular domain is complete for every positive sequence exponent]\label{ma:the-original-finite-vector-annular-domain-is-complete-for-every-positive-sequence-exponent}
+Keep every original sharp annulus \(A_0=\{|\xi|<1\}\), \(A_j=\{2^{j-1}\le|\xi|<2^j\}\) for \(j\ge1\), and projection \(\Pi_j\). For a finite coordinate fiber \(H=\mathbb C^r\), with its original Euclidean Hilbert norm, put
+\begin{equation*}
+N_{s,p,H}(u)=\left(\sum_{j\ge0}
+       (2^{js}\|\Pi_j u\|_{L^2(H)})^p\right)^{1/p}
+       \quad(0<p<\infty),\qquad
+ N_{s,\infty,H}(u)=\sup_{j\ge0}2^{js}\|\Pi_j u\|_{L^2(H)}.
+\tag{GB1}
+\end{equation*}
+The actual domain is the \(H\)-valued tempered distributions whose Fourier transforms are locally \(L^2(H)\) and have this finite quantity. For \(0<p<1\), its distance is \(N_{s,p,H}(u-v)^p\). The inequality \((a+b)^p\le a^p+b^p\), proved in BQ1--BQ2 of the Euclidean chapter, gives the metric triangle inequality.
+\end{theorem}
+\begin{proof}
+The scalar reconstruction BQ3 applies to the finitely many original components, keeping their full vector:
+\begin{equation*}
+u(\varphi)=(2\pi)^{-n}\sum_{j\ge0}
+       \int_{A_j}F_j(\xi)\widehat\varphi(-\xi)\,d\xi,\qquad
+ v_j=2^{js}(2\pi)^{-n/2}\|F_j\|_{L^2(H)}.
+\tag{GB2}
+\end{equation*}
+For \(j\ge1\), its vector norm is bounded by
+\((2\pi)^{-n/2}\omega_n^{1/2}2^L C_L
+2^{j(n/2-s-L)}v_j\), where
+\(C_L=\sup_\xi\langle\xi\rangle^L|\widehat\varphi(-\xi)|\) and an integer \(L>n/2-s\) is chosen. The low term is bounded by
+\((2\pi)^{-n/2}v_0\|\widehat\varphi\|_{L^2(A_0)}\).
+These are the same Cauchy--Schwarz bounds on the original vector-valued integrals. They prove absolute convergence, continuity into tempered distributions, and identification of the Fourier transform with the locally \(L^2\) function \(\sum F_j\). Plancherel retains \((2\pi)^{-n/2}\) in each piece. Component Hilbert limits and increasing finite sums give BQ4 with this vector norm; for infinity take the supremum of the component limits. Thus every domain in (GB1) is complete. BQ6's finite-overlap proof uses the Hilbert triangle inequality and the scalar \(p\)-power inequality, so its two displayed constants apply unchanged to these original vectors.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}437-\allowbreak{}459}
+\unituses{\ref{ma:euclidean-sobolev-and-complete-besov-scales}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:holder-minkowski-euclidean-young}, \ref{ma:lp-completeness-density-translations}}\end{unitnotes}
+\begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and2\textasciicircum{}(j-\allowbreak{}1)<=|xi|<2\textasciicircum{}j.\allowbreak{} B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. The matrix M is smooth f-by-e and may be rectangular; chi is real, compact smooth, and1 on the stated neighborhood.\end{standing}
+\begin{lemma}[the full localized coordinate and rectangular matrix map retains the input cutoff and original Jacobian]\label{ma:the-full-localized-coordinate-and-rectangular-matrix-map-retains-the-input-cutoff-and-original-Jacobian}
+Here are the coordinate bounds, with the entire derivative and measure factors. Let \(\kappa:U\to V\) be the original smooth coordinate diffeomorphism, \(\psi=\kappa^{-1}\), \(\phi\in C_c^\infty(V)\), and \(\chi\in C_c^\infty(U)\) real and equal to one near \(\psi(\operatorname{supp}\phi)\). Let \(M(z)\) be an arbitrary smooth \(f\times e\) matrix on \(V\). Its localized map is
+\begin{equation*}
+Tu(z)=A(z)u(\psi(z)),\qquad
+ A(z)=\phi(z)M(z)\chi(\psi(z)),\qquad
+ J_\kappa(x)=|\det D\kappa(x)|.
+\tag{GB3}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+It is extended by zero outside \(V\). This is the original pullback applied to \(\chi u\), followed by the displayed multiplication; its scalar distribution pairing includes the Jacobian in (GK26). Because \(\chi=1\) on a neighborhood of the relevant compact set, \(\chi(\psi(z))=1\) wherever \(\phi\) or any derivative of \(\phi\) is nonzero. Its derivative contributions there are exactly zero. This proves agreement with the original map (G31), rather than dropping an input cutoff without explanation.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}461-\allowbreak{}468}
+\unituses{\ref{ma:diffeomorphic-distribution-pullback-retains-the-full-absolute-jacobian}, \ref{ma:distribution-derivatives-and-smooth-products-have-the-full-leibniz-rule}, \ref{ma:a-smooth-finite-rank-complex-transition-cocycle-glues-the-full-Hausdorff-second-countable-bundle-and-its-sections-and-maps}}\end{unitnotes}
+\begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and2\textasciicircum{}(j-\allowbreak{}1)<=|xi|<2\textasciicircum{}j.\allowbreak{} B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. N is a nonnegative integer and the fiber is finite-dimensional Hilbert. This is an exact identity; it is distinct from equivalence of sharp-annular and continuous Fourier Sobolev norms.\end{standing}
+\begin{lemma}[the integer vector Sobolev norm has the exact full multinomial derivative coefficients]\label{ma:the-integer-vector-Sobolev-norm-has-the-exact-full-multinomial-derivative-coefficients}
+For an integer \(N\ge0\), set
+\begin{equation*}
+c_{N,\alpha}=\frac{N!}{(N-|\alpha|)!\alpha!},\qquad
+ \|u\|_{H^N(H)}^2=(2\pi)^{-n}
+       \int\langle\xi\rangle^{2N}\|\widehat u(\xi)\|_H^2\,d\xi
+       =\sum_{|\alpha|\le N}c_{N,\alpha}
+          \|\partial^\alpha u\|_{L^2(H)}^2.
+\tag{GB6}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The last equality is the full multinomial expansion of \((1+\sum_i\xi_i^2)^N\) and Plancherel: the derivative transform is \((i\xi)^\alpha\widehat u\), whose squared norm keeps precisely \(\xi^{2\alpha}\).
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}495-\allowbreak{}502}
+\unituses{\ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:finite-coordinate-matrix-comparison}}\end{unitnotes}
+\begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and2\textasciicircum{}(j-\allowbreak{}1)<=|xi|<2\textasciicircum{}j.\allowbreak{} B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. n>=1. The zero-dimensional one-piece case is separate.\end{standing}
+\begin{lemma}[the point mass has exact low and high annular L2 masses with the original Fourier factor]\label{ma:the-point-mass-has-exact-low-and-high-annular-L2-masses-with-the-original-Fourier-factor}
+The retained point-mass example makes the endpoint distinction exact. For \(n\ge1\), \(\widehat{\delta_0}=1\), so
+\begin{equation*}
+\|\Pi_0\delta_0\|_2=(2\pi)^{-n/2}\omega_n^{1/2},\qquad
+ \|\Pi_j\delta_0\|_2=(2\pi)^{-n/2}
+       \bigl(\omega_n(1-2^{-n})\bigr)^{1/2}2^{jn/2}
+       \quad(j\ge1).
+\tag{GB15}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+These are the original annular volumes and Plancherel factor. At \(s=-n/2\) the tail sequence is the same strictly positive constant, hence belongs to infinity and to no finite positive sequence exponent. At \(s<-n/2\), every finite \(p>0\) has the full norm
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}606-\allowbreak{}613}
+\unituses{\ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and2\textasciicircum{}(j-\allowbreak{}1)<=|xi|<2\textasciicircum{}j.\allowbreak{} B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. Real s0 and beta; nonzero annular pieces in dimension n>=1. The same power-series criterion applies to the positive-exponent extension; p is not a spatial exponent.\end{standing}
+\begin{exercise}[the annular logarithmic sequence has exact finite and infinite exponent endpoints and a fixed global Sobolev supremum]\label{ma:the-annular-logarithmic-sequence-has-exact-finite-and-infinite-exponent-endpoints-and-a-fixed-global-Sobolev-supremum}
+Let \(v_j\) be \(L^2\) Fourier functions on disjoint dyadic annuli with \(\|v_j\|_2=2^{-js_0}(1+j)^{-\beta}\), and let \(u\) be the tempered distribution with Fourier transform \(\sum_{j\geq1}v_j\). Determine its global \(B^{s_0}_{2,p}\) membership and its supremum of global Sobolev orders.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Polynomial growth of the annular \(L^2\) norms makes the sum a tempered distribution: pairing each annulus with a Schwartz function and applying Cauchy--Schwarz yields a summable geometric majorant. With the sharp annular projections in (G30), its order-\(s_0\) Besov sequence is \((2\pi)^{-n/2}(1+j)^{-\beta}\), by Plancherel in the stated Fourier convention. For finite \(p\), membership holds exactly when \(\beta p>1\); for \(p=\infty\), exactly when \(\beta\geq0\). The squared \(H^s\) norm is comparable to the sum of \(2^{2j(s-s_0)}(1+j)^{-2\beta}\), by disjoint Fourier supports and comparability of \(\langle\xi\rangle\) with \(2^j\) on each annulus. This series is summable for every \(s<s_0\), and not summable for any \(s>s_0\), since its terms then fail to tend to zero. Thus the supremum is \(s_0\) for every real \(\beta\), while endpoint Hilbert membership holds precisely when \(\beta>1/2\). This is a global calculation and makes no unsupported claim about the spatial location of its wavefront.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}1162-\allowbreak{}1162}
+\unituses{\ref{ma:the-original-finite-vector-annular-domain-is-complete-for-every-positive-sequence-exponent}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and2\textasciicircum{}(j-\allowbreak{}1)<=|xi|<2\textasciicircum{}j.\allowbreak{} B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. \end{standing}
+\begin{lemma}[the actual coordinate transpose and weighted Fourier duality give all negative integer bounds]\label{ma:the-actual-coordinate-transpose-and-weighted-Fourier-duality-give-all-negative-integer-bounds}
+\(Tu(z)=\phi(z)\,u(\kappa^{-1}(z))\), with compact smooth \(\phi\) inside a coordinate image, inserting an input cutoff equal to one on its inverse image. For an integer \(k\geq0\), the chain rule and change of variables bound its \(H^k\) norm by the input \(H^k\) norm: by Plancherel, the sum of the \(L^2\) norms of derivatives of orders at most \(k\) is an equivalent norm. All coefficient functions and Jacobians are bounded on the fixed compact supports. The \(L^2\) transpose of \(T\) is the reverse coordinate pullback times the smooth density Jacobian and cutoffs, so it has the same positive-integer estimates. Duality gives the estimates on \(H^{-k}\). This duality follows directly from the weighted Fourier pairing:
+\(\|u\|_{H^{-k}}=\sup_{\|v\|_{H^k}\leq1}|\langle u,v\rangle|\), first for Schwartz functions and then by completion.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}361-\allowbreak{}362}
+\unituses{\ref{ma:a-compact-coordinate-pullback-is-bounded-at-every-nonnegative-integer-Sobolev-order}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:holder-minkowski-euclidean-young}}\end{unitnotes}
+\begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and2\textasciicircum{}(j-\allowbreak{}1)<=|xi|<2\textasciicircum{}j.\allowbreak{} B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. \end{standing}
+\begin{lemma}[every coordinate derivative has the complete labeled partition coefficients in original matrix order]\label{ma:every-coordinate-derivative-has-the-complete-labeled-partition-coefficients-in-original-matrix-order}
+For a multi-index \(\gamma\), retain a labeled list \(h_1,\ldots,h_k\), \(k=|\gamma|\), containing \(\gamma_i\) copies of the original coordinate direction \(e_i\). Let \(D_B\) mean differentiation in the directions with labels in \(B\), and \(\mathfrak P(S)\) all partitions of a label set \(S\) into nonempty blocks; the empty set has its one empty partition. For \(|\alpha|\le k\), the entire coefficient of \((\partial^\alpha u)(\psi(z))\) is
+\begin{equation*}
+Q_{\gamma,\alpha}(z)=
+ \sum_{J\subset\{1,\ldots,k\}}
+ \sum_{\Pi\in\mathfrak P(J^c)}
+ \sum_{\substack{\nu:\Pi\to\{1,\ldots,n\}\\
+       \#\{B:\nu(B)=i\}=\alpha_i\ (\text{all }i)}}
+       (D_J A)(z)\prod_{B\in\Pi}D_B\psi^{\nu(B)}(z).
+\tag{GB4}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The sum over \(\nu\) is zero unless \(|\Pi|=|\alpha|\). In \(D_J A\) the full product rule is
+\begin{equation*}
+D_J A=\sum_{J_1\sqcup J_2\sqcup J_3=J}
+        (D_{J_1}\phi)(D_{J_2}M)D_{J_3}(\chi\circ\psi).
+\tag{GB5}
+\end{equation*}
+For a nonempty \(J_3\), its last derivative is the full chain sum
+\(\sum_{\Theta\in\mathfrak P(J_3)}
+D^{|\Theta|}\chi(\psi)[D_B\psi:B\in\Theta]\);
+for an empty \(J_3\) it is \(\chi(\psi)\).
+The finite-coordinate chain and product rules, proved with these same labeled partitions in Sections16.1 and16.5, give exactly
+\(\partial^\gamma Tu=\sum_{|\alpha|\le|\gamma|}
+Q_{\gamma,\alpha}(\partial^\alpha u)\circ\psi\).
+Repeated coordinate directions keep every multiplicity. The matrix coefficient acts on the left and is never commuted with another matrix.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}470-\allowbreak{}493}
+\unituses{\ref{ma:the-full-localized-coordinate-and-rectangular-matrix-map-retains-the-input-cutoff-and-original-Jacobian}, \ref{ma:the-full-higher-composition-chain-rule-is-indexed-by-partitions-of-the-actual-direction-labels}, \ref{ma:continuous-partials-and-higher-derivatives}}\end{unitnotes}
+\begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and2\textasciicircum{}(j-\allowbreak{}1)<=|xi|<2\textasciicircum{}j.\allowbreak{} B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. \end{standing}
+\begin{lemma}[the localized coordinate map has the full Hilbert adjoint with reversed variables and positive Jacobian]\label{ma:the-localized-coordinate-map-has-the-full-Hilbert-adjoint-with-reversed-variables-and-positive-Jacobian}
+The actual Hilbert adjoint on the original coordinate measures is
+\begin{equation*}
+T^*v(x)=
+ \chi(x)J_\kappa(x)\overline{\phi(\kappa(x))}
+          M(\kappa(x))^*v(\kappa(x)).
+\tag{GB8}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Substitution in the compact integral proves this identity, including its order and its whole positive Jacobian. Applying (GB4)--(GB7) to this reverse map, with \(\psi\) replaced by \(\kappa\) and with the entire coefficient in (GB8), gives its positive-integer constants \(E_N(T^*)\). Weighted Fourier duality retains
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}523-\allowbreak{}528}
+\unituses{\ref{ma:the-full-localized-coordinate-and-rectangular-matrix-map-retains-the-input-cutoff-and-original-Jacobian}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:finite-coordinate-matrix-comparison}}\end{unitnotes}
+\begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and2\textasciicircum{}(j-\allowbreak{}1)<=|xi|<2\textasciicircum{}j.\allowbreak{} B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. 0<p,r<=infinity, epsilon>0, real s, and the same finite Hilbert fiber and sharp annuli.\end{standing}
+\begin{lemma}[an arbitrarily small positive order loss embeds every positive sequence exponent into every other]\label{ma:an-arbitrarily-small-positive-order-loss-embeds-every-positive-sequence-exponent-into-every-other}
+Finally there is a stronger exact threshold statement. For any \(0<p,r\le\infty\) and \(\epsilon>0\), the same original annuli give
+\begin{equation*}
+\begin{aligned}
+ N_{s-\epsilon,r,H}(u)&\le
+       (1-2^{-\epsilon r})^{-1/r}N_{s,p,H}(u)
+                                  &&(0<r<\infty),\\
+ N_{s-\epsilon,\infty,H}(u)&\le N_{s,p,H}(u).
+ \end{aligned}
+\tag{GB14}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Each \(v_j=2^{js}\|\Pi_j u\|_2\) is at most its sequence norm for every \(p\), and the entire \(r\)-power sum is bounded by
+\(\sum_{j\ge0}2^{-j\epsilon r}\sup_jv_j^r\);
+this is precisely the constant in (GB14), with its low term retained. Apply it to each compact cutoff for local membership and to the regular part of a microlocal decomposition for directional membership. If one exponent admits an order greater than \(t\), choose a loss \(\epsilon\) smaller than the difference from that order to \(t\). Every other exponent then admits order \(t\). Reversing the exponents proves that all supremum thresholds coincide, including \(+\infty\). In particular they are exactly the Sobolev thresholds (G35), since the \(p=2\) norm is equivalent to the original \(H^s\) norm. Their lower semicontinuity, base/cosphere infimum identity (G36), and the proper-operator inequality and elliptic equality (G37) therefore hold for every positive sequence exponent with these same thresholds. There is still no assertion of membership at the supremum.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}592-\allowbreak{}601}
+\unituses{\ref{ma:the-original-finite-vector-annular-domain-is-complete-for-every-positive-sequence-exponent}}\end{unitnotes}
+\begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and2\textasciicircum{}(j-\allowbreak{}1)<=|xi|<2\textasciicircum{}j.\allowbreak{} B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. n>=1, every0<p<=infinity, with the explicit finite-p norm formula when s<-n/2.\end{standing}
+\begin{proposition}[the point mass has the full geometric Besov norm and an exponent dependent critical endpoint]\label{ma:the-point-mass-has-the-full-geometric-Besov-norm-and-an-exponent-dependent-critical-endpoint}
+These are the original annular volumes and Plancherel factor. At \(s=-n/2\) the tail sequence is the same strictly positive constant, hence belongs to infinity and to no finite positive sequence exponent. At \(s<-n/2\), every finite \(p>0\) has the full norm
+\begin{equation*}
+N_{s,p}(\delta_0)^p=(2\pi)^{-np/2}\omega_n^{p/2}
+ \left(1+(1-2^{-n})^{p/2}
+       \frac{2^{p(s+n/2)}}{1-2^{p(s+n/2)}}\right).
+\tag{GB16}
+\end{equation*}
+At \(s>-n/2\) the annular sequence is unbounded. Thus every global supremum is \(-n/2\), although its endpoint depends on the exponent. Dimension zero has one Fourier piece with empty determinant and inverse factor one, and all finite-coordinate maps reduce to the actual matrix map at a point. The local discrete manifold statements follow on finite compact sets; wavefront sets are empty and the regularity thresholds are \(+\infty\). No sphere of negative dimension, zero denominator, infinite-rank bundle extension or assertion about spatial \(L^p\) exponents is introduced.
+\end{proposition}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}614-\allowbreak{}621}
+\unituses{\ref{ma:the-point-mass-has-exact-low-and-high-annular-L2-masses-with-the-original-Fourier-factor}}\end{unitnotes}
+\begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and2\textasciicircum{}(j-\allowbreak{}1)<=|xi|<2\textasciicircum{}j.\allowbreak{} B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. \end{standing}
+\begin{proposition}[zero dimensional coordinate regularity has one Fourier piece and no wavefront directions]\label{ma:zero-dimensional-coordinate-regularity-has-one-Fourier-piece-and-no-wavefront-directions}
+At \(s>-n/2\) the annular sequence is unbounded. Thus every global supremum is \(-n/2\), although its endpoint depends on the exponent. Dimension zero has one Fourier piece with empty determinant and inverse factor one, and all finite-coordinate maps reduce to the actual matrix map at a point. The local discrete manifold statements follow on finite compact sets; wavefront sets are empty and the regularity thresholds are \(+\infty\). No sphere of negative dimension, zero denominator, infinite-rank bundle extension or assertion about spatial \(L^p\) exponents is introduced.
+\end{proposition}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}621-\allowbreak{}621}
+\unituses{\ref{ma:the-original-finite-vector-annular-domain-is-complete-for-every-positive-sequence-exponent}, \ref{ma:finite-coordinate-matrix-comparison}}\end{unitnotes}
+\begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and2\textasciicircum{}(j-\allowbreak{}1)<=|xi|<2\textasciicircum{}j.\allowbreak{} B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. This original component has1<=p<=infinity.\end{standing}
+\begin{theorem}[two consistent integer endpoints give every real order coordinate map including infinite sequence exponent]\label{ma:two-consistent-integer-endpoints-give-every-real-order-coordinate-map-including-infinite-sequence-exponent}
+Choose integers \(k_-<s<k_+\). The annular two-endpoint argument (E39) of Section 8 of From symbol estimates to operators on every Sobolev scale, with order shift zero, now yields
+\begin{equation*}
+T:\mathcal B^s_p\longrightarrow\mathcal B^s_p
+\quad\text{continuously},\qquad1\leq p\leq\infty.
+\tag{G31}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Its proof uses a summable convolution sequence in the dyadic indices and consistency of \(T\) on the two Sobolev endpoints. Distributional pullback supplies that consistency. At \(p=\infty\) the input annular sums are taken in the lower Sobolev space, not incorrectly asserted to converge in the Besov norm. Applying (G31) to the inverse diffeomorphism proves equivalence of chart norms. Thus this argument also proves real-order Sobolev coordinate invariance, without importing it as an extra theorem.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}364-\allowbreak{}369}
+\unituses{\ref{ma:a-compact-coordinate-pullback-is-bounded-at-every-nonnegative-integer-Sobolev-order}, \ref{ma:the-actual-coordinate-transpose-and-weighted-Fourier-duality-give-all-negative-integer-bounds}, \ref{ma:euclidean-sobolev-and-complete-besov-scales}, \ref{ma:diffeomorphic-distribution-pullback-retains-the-full-absolute-jacobian}}\end{unitnotes}
+\begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and2\textasciicircum{}(j-\allowbreak{}1)<=|xi|<2\textasciicircum{}j.\allowbreak{} B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. \end{standing}
+\begin{lemma}[the positive integer coordinate bound retains every derivative count coefficient and Jacobian]\label{ma:the-positive-integer-coordinate-bound-retains-every-derivative-count-coefficient-and-Jacobian}
+If the coordinate opens are empty, or the localized coefficient is identically zero, the actual map is zero and every endpoint bound is zero. Otherwise choose a nonempty compact \(K\Subset U\) containing \(\psi(\operatorname{supp}\phi)\). Let \(J_*=\sup_K J_\kappa\) and \(t_\gamma=\#\{\alpha:|\alpha|\le|\gamma|\}=\binom{n+|\gamma|}{n}\). All norms of \(Q\) below are supremums on \(V\), finite by their compact support. Change of variables retains \(dz=J_\kappa(x)\,dx\); Cauchy--Schwarz in the finite \(\alpha\)-sum therefore gives
+\begin{equation*}
+\begin{aligned}
+ \|Tu\|_{H^N(\mathbb C^f)}&\le E_N(T)
+                       \|u\|_{H^N(\mathbb C^e)},\\
+ E_N(T)^2&=
+ J_*\sum_{|\gamma|\le N}c_{N,\gamma}t_\gamma
+      \sum_{|\alpha|\le|\gamma|}
+        \frac{\|Q_{\gamma,\alpha}\|_\infty^2}{c_{N,\alpha}}.
+ \end{aligned}
+\tag{GB7}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+To verify the bound, square the displayed derivative sum, bound it by
+\(t_\gamma\sum_\alpha\|Q_{\gamma,\alpha}\|_\infty^2
+\|(\partial^\alpha u)\circ\psi\|^2\), integrate with the original Jacobian, and use
+\(\|\partial^\alpha u\|_2^2\le c_{N,\alpha}^{-1}\|u\|_{H^N}^2\)
+for every retained \(\alpha\). This proves the full finite constant, including \(N=0\). A zero coefficient contributes zero to that sum.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}505-\allowbreak{}515}
+\unituses{\ref{ma:every-coordinate-derivative-has-the-complete-labeled-partition-coefficients-in-original-matrix-order}, \ref{ma:the-integer-vector-Sobolev-norm-has-the-exact-full-multinomial-derivative-coefficients}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:holder-minkowski-euclidean-young}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and2\textasciicircum{}(j-\allowbreak{}1)<=|xi|<2\textasciicircum{}j.\allowbreak{} B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. \end{standing}
+\begin{theorem}[compact local Hilbert Besov and finite bundle norms are independent of charts and cutoffs]\label{ma:compact-local-Hilbert-Besov-and-finite-bundle-norms-are-independent-of-charts-and-cutoffs}
+Define \(\mathcal B^{s,\mathrm{loc}}_p(X)\) by requiring every compact coordinate cutoff of a distribution, expressed in that chart and extended by zero, to have finite norm (G30). Its topology consists of those seminorms. Define \(\mathcal B^{s,\mathrm{comp}}_p(X)\) by adding compact support, with the inductive-limit topology over compact supports. Formula (G31), multiplication boundedness from From symbol estimates to operators on every Sobolev scale, and finite partitions on each compact set show independence of coordinates and cutoff families. The same definitions apply to finitely many components of a vector bundle; changing frame multiplies by a smooth invertible matrix, bounded on every compact set together with its derivatives, and hence preserves these local spaces. No globally chosen bundle norm or volume form is required.
+\end{theorem}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}372-\allowbreak{}372}
+\unituses{\ref{ma:two-consistent-integer-endpoints-give-every-real-order-coordinate-map-including-infinite-sequence-exponent}, \ref{ma:euclidean-sobolev-and-complete-besov-scales}, \ref{ma:the-original-smooth-atlas-has-smooth-compact-partitions-with-all-quotient-derivatives-cutoffs-and-positive-radius-minorants}, \ref{ma:a-smooth-finite-rank-complex-transition-cocycle-glues-the-full-Hausdorff-second-countable-bundle-and-its-sections-and-maps}}\end{unitnotes}
+\begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and2\textasciicircum{}(j-\allowbreak{}1)<=|xi|<2\textasciicircum{}j.\allowbreak{} B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. \end{standing}
+\begin{lemma}[the original weighted Fourier dual vector proves the negative integer coordinate bound and consistency]\label{ma:the-original-weighted-Fourier-dual-vector-proves-the-negative-integer-coordinate-bound-and-consistency}
+Substitution in the compact integral proves this identity, including its order and its whole positive Jacobian. Applying (GB4)--(GB7) to this reverse map, with \(\psi\) replaced by \(\kappa\) and with the entire coefficient in (GB8), gives its positive-integer constants \(E_N(T^*)\). Weighted Fourier duality retains
+\((2\pi)^{-n}\int\widehat u\cdot\overline{\widehat v}\,d\xi\);
+Cauchy--Schwarz and the inverse weights show
+\(\|u\|_{H^{-N}}=\sup_{\|v\|_{H^N}\le1}|(u,v)|\).
+The reverse inequality is obtained by the actual weighted Fourier vector, or its truncated \(L^2\) approximations. Thus
+\(\|Tu\|_{H^{-N}}\le E_N(T^*)\|u\|_{H^{-N}}\).
+The completions agree with the original distribution pullback, since all formulas agree on Schwartz functions and converge into distributions. These give consistent bounds at every integer endpoint, with no assumption of real-order coordinate invariance.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}530-\allowbreak{}536}
+\unituses{\ref{ma:the-positive-integer-coordinate-bound-retains-every-derivative-count-coefficient-and-Jacobian}, \ref{ma:the-localized-coordinate-map-has-the-full-Hilbert-adjoint-with-reversed-variables-and-positive-Jacobian}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:holder-minkowski-euclidean-young}, \ref{ma:lp-completeness-density-translations}}\end{unitnotes}
+\begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and2\textasciicircum{}(j-\allowbreak{}1)<=|xi|<2\textasciicircum{}j.\allowbreak{} B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. Strict integers kminus<s<kplus; the original map has order shiftzero.\end{standing}
+\begin{lemma}[the two original integer endpoints give the exact annular matrix block estimate]\label{ma:the-two-original-integer-endpoints-give-the-exact-annular-matrix-block-estimate}
+For any real \(s\), choose integers \(k_-<s<k_+\), and write \(M_-,M_+\) for these proved endpoint norms. Put
+\begin{equation*}
+\begin{aligned}
+ a_t&=\min(2^{-t},2^{t/2}),&
+ b_t&=\max(2^{-t},2^{t/2}),\\
+ C&=\max(M_-b_{k_-}/a_{k_-},
+                  M_+b_{k_+}/a_{k_+}),&
+ c_l&=\min(2^{l(s-k_-)},2^{l(s-k_+)}).
+ \end{aligned}
+\tag{GB9}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+On every original annulus \(2^{-j}\langle\xi\rangle\in[1/2,\sqrt2]\), including \(j=0\). Applying both endpoint estimates to \(\Pi_j u\) gives
+\begin{equation*}
+2^{ks}\|\Pi_kT\Pi_j u\|_2
+       \le Cc_{k-j}\,2^{js}\|\Pi_j u\|_2.
+\tag{GB10}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}538-\allowbreak{}554}
+\unituses{\ref{ma:the-positive-integer-coordinate-bound-retains-every-derivative-count-coefficient-and-Jacobian}, \ref{ma:the-original-weighted-Fourier-dual-vector-proves-the-negative-integer-coordinate-bound-and-consistency}, \ref{ma:the-original-finite-vector-annular-domain-is-complete-for-every-positive-sequence-exponent}}\end{unitnotes}
+\begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and2\textasciicircum{}(j-\allowbreak{}1)<=|xi|<2\textasciicircum{}j.\allowbreak{} B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. \end{standing}
+\begin{lemma}[the entire two sided dyadic geometric sum gives all positive exponent coordinate constants]\label{ma:the-entire-two-sided-dyadic-geometric-sum-gives-all-positive-exponent-coordinate-constants}
+For finite annular sums apply the target Hilbert triangle inequality. For \(0<p<1\), take the \(p\)-th power, use its subadditivity, and sum over both nonnegative indices. For \(1\le p<\infty\), use the sequence triangle inequality on the translated sequences; for infinity use the supremum directly. The complete resulting constants are
+\begin{equation*}
+\begin{aligned}
+ N_{s,p,\mathbb C^f}(Tu)&\le CD_pN_{s,p,\mathbb C^e}(u),\\
+ D_p^p&=1+\frac{2^{-p(s-k_-)}}{1-2^{-p(s-k_-)}}
+             +\frac{2^{-p(k_+-s)}}{1-2^{-p(k_+-s)}}
+                         &&(0<p<1),\\
+ D_p&=1+\frac{2^{-(s-k_-)}}{1-2^{-(s-k_-)}}
+             +\frac{2^{-(k_+-s)}}{1-2^{-(k_+-s)}}
+                         &&(1\le p\le\infty).
+ \end{aligned}
+\tag{GB11}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Indeed the two tails are respectively \(l<0\) and \(l>0\), and the retained \(l=0\) term is one. For an arbitrary input in (GB1),
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}555-\allowbreak{}567}
+\unituses{\ref{ma:the-two-original-integer-endpoints-give-the-exact-annular-matrix-block-estimate}, \ref{ma:euclidean-sobolev-and-complete-besov-scales}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:holder-minkowski-euclidean-young}}\end{unitnotes}
+\begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and2\textasciicircum{}(j-\allowbreak{}1)<=|xi|<2\textasciicircum{}j.\allowbreak{} B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. \end{standing}
+\begin{lemma}[every Besov input is the actual lower Sobolev limit and the coordinate output is identified even at infinity]\label{ma:every-Besov-input-is-the-actual-lower-Sobolev-limit-and-the-coordinate-output-is-identified-even-at-infinity}
+Indeed the two tails are respectively \(l<0\) and \(l>0\), and the retained \(l=0\) term is one. For an arbitrary input in (GB1),
+\begin{equation*}
+\|u\|_{H^{k_-}}^2\le
+       \frac{b_{k_-}^2}{1-2^{-2(s-k_-)}}
+          N_{s,p,H}(u)^2.
+\tag{GB12}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Sum the disjoint original Fourier squares and bound each weighted annular norm by its sequence norm to obtain this inequality; the same geometric tail proves convergence of the input partial sums in \(H^{k_-}\). Hence \(Tu\) is the already defined endpoint distribution. Each fixed output projection converges in \(L^2\). Increasing finite sums, or a supremum, pass (GB11) to that actual limit. This proves all positive sequence exponents, including infinity, without claiming Besov-norm density at infinity. Applying the same proof to a localized inverse coordinate map and inverse frame matrix gives the actual inverse local maps and the equivalence of chart norms.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}568-\allowbreak{}575}
+\unituses{\ref{ma:the-original-finite-vector-annular-domain-is-complete-for-every-positive-sequence-exponent}, \ref{ma:the-two-original-integer-endpoints-give-the-exact-annular-matrix-block-estimate}, \ref{ma:the-entire-two-sided-dyadic-geometric-sum-gives-all-positive-exponent-coordinate-constants}, \ref{ma:the-original-weighted-Fourier-dual-vector-proves-the-negative-integer-coordinate-bound-and-consistency}}\end{unitnotes}
+\begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and2\textasciicircum{}(j-\allowbreak{}1)<=|xi|<2\textasciicircum{}j.\allowbreak{} B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. \end{standing}
+\begin{theorem}[finite q power sums patch all positive exponent coordinate cutoff and frame spaces]\label{ma:finite-q-power-sums-patch-all-positive-exponent-coordinate-cutoff-and-frame-spaces}
+Consequently the local and compact spaces in Section11 extend to every \(0<p\le\infty\), on the same distributions and bundles. For \(p<1\), use the finite local quasi-norm conditions \(N_{s,p}(\phi u)\), rather than calling them locally convex seminorms. With \(q=\min(1,p)\) and \(q=1\) at infinity, finite sums satisfy
+\begin{equation*}
+N_{s,p}\left(\sum_{\ell=1}^L u_\ell\right)^q
+       \le\sum_{\ell=1}^L N_{s,p}(u_\ell)^q.
+\tag{GB13}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+For \(p<1\) this follows from the Hilbert triangle inequality on each annulus and scalar subadditivity; otherwise it is the norm triangle inequality. Compactness makes each local partition sum finite. Thus (GB11), its inverse and (GB13) prove independence of every chart, cutoff and smooth invertible finite-rank frame, preserving all transition matrices.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}577-\allowbreak{}583}
+\unituses{\ref{ma:every-Besov-input-is-the-actual-lower-Sobolev-limit-and-the-coordinate-output-is-identified-even-at-infinity}, \ref{ma:the-original-smooth-atlas-has-smooth-compact-partitions-with-all-quotient-derivatives-cutoffs-and-positive-radius-minorants}, \ref{ma:a-smooth-finite-rank-complex-transition-cocycle-glues-the-full-Hausdorff-second-countable-bundle-and-its-sections-and-maps}, \ref{ma:euclidean-sobolev-and-complete-besov-scales}}\end{unitnotes}
+\begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and2\textasciicircum{}(j-\allowbreak{}1)<=|xi|<2\textasciicircum{}j.\allowbreak{} B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. 0<p<=infinity. For p<1 use the actual complete translation-\allowbreak{}invariant metric N(u-v)\textasciicircum{}p and finite quasi-norm neighborhoods, not locally convex seminorm terminology.\end{standing}
+\begin{theorem}[every positive sequence exponent has the original coordinate bundle microlocal maps and the same supremum threshold]\label{ma:every-positive-sequence-exponent-has-the-original-coordinate-bundle-microlocal-maps-and-the-same-supremum-threshold}
+The restrictions on the sequence exponent in (G30)--(G34) can be removed. The original statements remain above; this extension proves the actual coordinate, bundle and microlocal maps for \(0<p\le\infty\). It also proves that the supremum thresholds are independent of this sequence exponent, while keeping endpoint membership distinct.
+
+Keep every original sharp annulus \(A_0=\{|\xi|<1\}\), \(A_j=\{2^{j-1}\le|\xi|<2^j\}\) for \(j\ge1\), and projection \(\Pi_j\). For a finite coordinate fiber \(H=\mathbb C^r\), with its original Euclidean Hilbert norm, put
+\begin{equation*}
+N_{s,p,H}(u)=\left(\sum_{j\ge0}
+       (2^{js}\|\Pi_j u\|_{L^2(H)})^p\right)^{1/p}
+       \quad(0<p<\infty),\qquad
+ N_{s,\infty,H}(u)=\sup_{j\ge0}2^{js}\|\Pi_j u\|_{L^2(H)}.
+\tag{GB1}
+\end{equation*}
+The actual domain is the \(H\)-valued tempered distributions whose Fourier transforms are locally \(L^2(H)\) and have this finite quantity. For \(0<p<1\), its distance is \(N_{s,p,H}(u-v)^p\). The inequality \((a+b)^p\le a^p+b^p\), proved in BQ1--BQ2 of the Euclidean chapter, gives the metric triangle inequality.
+\end{theorem}
+\begin{proof}
+The scalar reconstruction BQ3 applies to the finitely many original components, keeping their full vector:
+\begin{equation*}
+u(\varphi)=(2\pi)^{-n}\sum_{j\ge0}
+       \int_{A_j}F_j(\xi)\widehat\varphi(-\xi)\,d\xi,\qquad
+ v_j=2^{js}(2\pi)^{-n/2}\|F_j\|_{L^2(H)}.
+\tag{GB2}
+\end{equation*}
+For \(j\ge1\), its vector norm is bounded by
+\((2\pi)^{-n/2}\omega_n^{1/2}2^L C_L
+2^{j(n/2-s-L)}v_j\), where
+\(C_L=\sup_\xi\langle\xi\rangle^L|\widehat\varphi(-\xi)|\) and an integer \(L>n/2-s\) is chosen. The low term is bounded by
+\((2\pi)^{-n/2}v_0\|\widehat\varphi\|_{L^2(A_0)}\).
+These are the same Cauchy--Schwarz bounds on the original vector-valued integrals. They prove absolute convergence, continuity into tempered distributions, and identification of the Fourier transform with the locally \(L^2\) function \(\sum F_j\). Plancherel retains \((2\pi)^{-n/2}\) in each piece. Component Hilbert limits and increasing finite sums give BQ4 with this vector norm; for infinity take the supremum of the component limits. Thus every domain in (GB1) is complete. BQ6's finite-overlap proof uses the Hilbert triangle inequality and the scalar \(p\)-power inequality, so its two displayed constants apply unchanged to these original vectors.
+
+Here are the coordinate bounds, with the entire derivative and measure factors. Let \(\kappa:U\to V\) be the original smooth coordinate diffeomorphism, \(\psi=\kappa^{-1}\), \(\phi\in C_c^\infty(V)\), and \(\chi\in C_c^\infty(U)\) real and equal to one near \(\psi(\operatorname{supp}\phi)\). Let \(M(z)\) be an arbitrary smooth \(f\times e\) matrix on \(V\). Its localized map is
+\begin{equation*}
+Tu(z)=A(z)u(\psi(z)),\qquad
+ A(z)=\phi(z)M(z)\chi(\psi(z)),\qquad
+ J_\kappa(x)=|\det D\kappa(x)|.
+\tag{GB3}
+\end{equation*}
+It is extended by zero outside \(V\). This is the original pullback applied to \(\chi u\), followed by the displayed multiplication; its scalar distribution pairing includes the Jacobian in (GK26). Because \(\chi=1\) on a neighborhood of the relevant compact set, \(\chi(\psi(z))=1\) wherever \(\phi\) or any derivative of \(\phi\) is nonzero. Its derivative contributions there are exactly zero. This proves agreement with the original map (G31), rather than dropping an input cutoff without explanation.
+
+For a multi-index \(\gamma\), retain a labeled list \(h_1,\ldots,h_k\), \(k=|\gamma|\), containing \(\gamma_i\) copies of the original coordinate direction \(e_i\). Let \(D_B\) mean differentiation in the directions with labels in \(B\), and \(\mathfrak P(S)\) all partitions of a label set \(S\) into nonempty blocks; the empty set has its one empty partition. For \(|\alpha|\le k\), the entire coefficient of \((\partial^\alpha u)(\psi(z))\) is
+\begin{equation*}
+Q_{\gamma,\alpha}(z)=
+ \sum_{J\subset\{1,\ldots,k\}}
+ \sum_{\Pi\in\mathfrak P(J^c)}
+ \sum_{\substack{\nu:\Pi\to\{1,\ldots,n\}\\
+       \#\{B:\nu(B)=i\}=\alpha_i\ (\text{all }i)}}
+       (D_J A)(z)\prod_{B\in\Pi}D_B\psi^{\nu(B)}(z).
+\tag{GB4}
+\end{equation*}
+The sum over \(\nu\) is zero unless \(|\Pi|=|\alpha|\). In \(D_J A\) the full product rule is
+\begin{equation*}
+D_J A=\sum_{J_1\sqcup J_2\sqcup J_3=J}
+        (D_{J_1}\phi)(D_{J_2}M)D_{J_3}(\chi\circ\psi).
+\tag{GB5}
+\end{equation*}
+For a nonempty \(J_3\), its last derivative is the full chain sum
+\(\sum_{\Theta\in\mathfrak P(J_3)}
+D^{|\Theta|}\chi(\psi)[D_B\psi:B\in\Theta]\);
+for an empty \(J_3\) it is \(\chi(\psi)\).
+The finite-coordinate chain and product rules, proved with these same labeled partitions in Sections16.1 and16.5, give exactly
+\(\partial^\gamma Tu=\sum_{|\alpha|\le|\gamma|}
+Q_{\gamma,\alpha}(\partial^\alpha u)\circ\psi\).
+Repeated coordinate directions keep every multiplicity. The matrix coefficient acts on the left and is never commuted with another matrix.
+
+For an integer \(N\ge0\), set
+\begin{equation*}
+c_{N,\alpha}=\frac{N!}{(N-|\alpha|)!\alpha!},\qquad
+ \|u\|_{H^N(H)}^2=(2\pi)^{-n}
+       \int\langle\xi\rangle^{2N}\|\widehat u(\xi)\|_H^2\,d\xi
+       =\sum_{|\alpha|\le N}c_{N,\alpha}
+          \|\partial^\alpha u\|_{L^2(H)}^2.
+\tag{GB6}
+\end{equation*}
+The last equality is the full multinomial expansion of \((1+\sum_i\xi_i^2)^N\) and Plancherel: the derivative transform is \((i\xi)^\alpha\widehat u\), whose squared norm keeps precisely \(\xi^{2\alpha}\).
+If the coordinate opens are empty, or the localized coefficient is identically zero, the actual map is zero and every endpoint bound is zero. Otherwise choose a nonempty compact \(K\Subset U\) containing \(\psi(\operatorname{supp}\phi)\). Let \(J_*=\sup_K J_\kappa\) and \(t_\gamma=\#\{\alpha:|\alpha|\le|\gamma|\}=\binom{n+|\gamma|}{n}\). All norms of \(Q\) below are supremums on \(V\), finite by their compact support. Change of variables retains \(dz=J_\kappa(x)\,dx\); Cauchy--Schwarz in the finite \(\alpha\)-sum therefore gives
+\begin{equation*}
+\begin{aligned}
+ \|Tu\|_{H^N(\mathbb C^f)}&\le E_N(T)
+                       \|u\|_{H^N(\mathbb C^e)},\\
+ E_N(T)^2&=
+ J_*\sum_{|\gamma|\le N}c_{N,\gamma}t_\gamma
+      \sum_{|\alpha|\le|\gamma|}
+        \frac{\|Q_{\gamma,\alpha}\|_\infty^2}{c_{N,\alpha}}.
+ \end{aligned}
+\tag{GB7}
+\end{equation*}
+To verify the bound, square the displayed derivative sum, bound it by
+\(t_\gamma\sum_\alpha\|Q_{\gamma,\alpha}\|_\infty^2
+\|(\partial^\alpha u)\circ\psi\|^2\), integrate with the original Jacobian, and use
+\(\|\partial^\alpha u\|_2^2\le c_{N,\alpha}^{-1}\|u\|_{H^N}^2\)
+for every retained \(\alpha\). This proves the full finite constant, including \(N=0\). A zero coefficient contributes zero to that sum.
+
+The actual Hilbert adjoint on the original coordinate measures is
+\begin{equation*}
+T^*v(x)=
+ \chi(x)J_\kappa(x)\overline{\phi(\kappa(x))}
+          M(\kappa(x))^*v(\kappa(x)).
+\tag{GB8}
+\end{equation*}
+Substitution in the compact integral proves this identity, including its order and its whole positive Jacobian. Applying (GB4)--(GB7) to this reverse map, with \(\psi\) replaced by \(\kappa\) and with the entire coefficient in (GB8), gives its positive-integer constants \(E_N(T^*)\). Weighted Fourier duality retains
+\((2\pi)^{-n}\int\widehat u\cdot\overline{\widehat v}\,d\xi\);
+Cauchy--Schwarz and the inverse weights show
+\(\|u\|_{H^{-N}}=\sup_{\|v\|_{H^N}\le1}|(u,v)|\).
+The reverse inequality is obtained by the actual weighted Fourier vector, or its truncated \(L^2\) approximations. Thus
+\(\|Tu\|_{H^{-N}}\le E_N(T^*)\|u\|_{H^{-N}}\).
+The completions agree with the original distribution pullback, since all formulas agree on Schwartz functions and converge into distributions. These give consistent bounds at every integer endpoint, with no assumption of real-order coordinate invariance.
+
+For any real \(s\), choose integers \(k_-<s<k_+\), and write \(M_-,M_+\) for these proved endpoint norms. Put
+\begin{equation*}
+\begin{aligned}
+ a_t&=\min(2^{-t},2^{t/2}),&
+ b_t&=\max(2^{-t},2^{t/2}),\\
+ C&=\max(M_-b_{k_-}/a_{k_-},
+                  M_+b_{k_+}/a_{k_+}),&
+ c_l&=\min(2^{l(s-k_-)},2^{l(s-k_+)}).
+ \end{aligned}
+\tag{GB9}
+\end{equation*}
+On every original annulus \(2^{-j}\langle\xi\rangle\in[1/2,\sqrt2]\), including \(j=0\). Applying both endpoint estimates to \(\Pi_j u\) gives
+\begin{equation*}
+2^{ks}\|\Pi_kT\Pi_j u\|_2
+       \le Cc_{k-j}\,2^{js}\|\Pi_j u\|_2.
+\tag{GB10}
+\end{equation*}
+For finite annular sums apply the target Hilbert triangle inequality. For \(0<p<1\), take the \(p\)-th power, use its subadditivity, and sum over both nonnegative indices. For \(1\le p<\infty\), use the sequence triangle inequality on the translated sequences; for infinity use the supremum directly. The complete resulting constants are
+\begin{equation*}
+\begin{aligned}
+ N_{s,p,\mathbb C^f}(Tu)&\le CD_pN_{s,p,\mathbb C^e}(u),\\
+ D_p^p&=1+\frac{2^{-p(s-k_-)}}{1-2^{-p(s-k_-)}}
+             +\frac{2^{-p(k_+-s)}}{1-2^{-p(k_+-s)}}
+                         &&(0<p<1),\\
+ D_p&=1+\frac{2^{-(s-k_-)}}{1-2^{-(s-k_-)}}
+             +\frac{2^{-(k_+-s)}}{1-2^{-(k_+-s)}}
+                         &&(1\le p\le\infty).
+ \end{aligned}
+\tag{GB11}
+\end{equation*}
+Indeed the two tails are respectively \(l<0\) and \(l>0\), and the retained \(l=0\) term is one. For an arbitrary input in (GB1),
+\begin{equation*}
+\|u\|_{H^{k_-}}^2\le
+       \frac{b_{k_-}^2}{1-2^{-2(s-k_-)}}
+          N_{s,p,H}(u)^2.
+\tag{GB12}
+\end{equation*}
+Sum the disjoint original Fourier squares and bound each weighted annular norm by its sequence norm to obtain this inequality; the same geometric tail proves convergence of the input partial sums in \(H^{k_-}\). Hence \(Tu\) is the already defined endpoint distribution. Each fixed output projection converges in \(L^2\). Increasing finite sums, or a supremum, pass (GB11) to that actual limit. This proves all positive sequence exponents, including infinity, without claiming Besov-norm density at infinity. Applying the same proof to a localized inverse coordinate map and inverse frame matrix gives the actual inverse local maps and the equivalence of chart norms.
+
+Consequently the local and compact spaces in Section11 extend to every \(0<p\le\infty\), on the same distributions and bundles. For \(p<1\), use the finite local quasi-norm conditions \(N_{s,p}(\phi u)\), rather than calling them locally convex seminorms. With \(q=\min(1,p)\) and \(q=1\) at infinity, finite sums satisfy
+\begin{equation*}
+N_{s,p}\left(\sum_{\ell=1}^L u_\ell\right)^q
+       \le\sum_{\ell=1}^L N_{s,p}(u_\ell)^q.
+\tag{GB13}
+\end{equation*}
+For \(p<1\) this follows from the Hilbert triangle inequality on each annulus and scalar subadditivity; otherwise it is the norm triangle inequality. Compactness makes each local partition sum finite. Thus (GB11), its inverse and (GB13) prove independence of every chart, cutoff and smooth invertible finite-rank frame, preserving all transition matrices.
+
+The mapping theorem (G32) and its elliptic converse hold for every such \(p\). For each localized symbol, apply the consistent Sobolev endpoints already proved in the Euclidean chapter, with shift \(m\); (GB9)--(GB12) then has \(a_{k_\pm-m}\) in its denominator and \(2^{k(s-m)}\) on its output. The geometric sums are unchanged. A compactly localized smooth kernel is bounded from every integer \(H^{k_\pm}\) to \(H^{k_\pm-m}\): its full two-variable Fourier transform decreases to every order, and weighted Cauchy--Schwarz retains the two original inverse factors. The same endpoint argument receives its actual distributional map. A finite chart partition and (GB13) combine these maps, with bound \((\sum_\ell C_\ell^q)^{1/q}\) when the individual bounds are \(C_\ell\). Properness gives the same input and output compact sets as (G17), and hence both local and compact maps. Without properness it gives exactly compact input to local output. The positive-gain parametrix gives \(u=BAu+Ru\) as before; multiplication by a local cutoff makes the smooth \(Ru\) belong to every space (GB1). This proves the converse, with compact support of the input still required for its compact-space version. In the coordinate-invariant range \(1-\rho\le\delta\le\rho\), \(\delta<1\), the forward mapping holds through equality; the inverse assertion still requires \(\delta<\rho\).
+
+The decomposition, fixed-order test and both microlocal implications (G33)--(G34) also extend to every \(p\). Given \(u=v+w\), choose the same compact conic test of order \(m\), elliptic at the selected covector and supported away from \(\operatorname{WF}(w)\). The extended (G32) sends \(v\) into the stated order \(s-m\) space, and (G24) makes the image of \(w\) smooth. Conversely the same proper conic parametrix gives \(v=BAu\) and \(w=(I-BA)u\); the first has order \(s\) regularity and the second has no wavefront at that covector. Applying any proper operator to this decomposition proves the forward implication, and its conic inverse proves the noncharacteristic converse. No convexity or sequence reflexivity is used.
+
+The finite-cosphere argument is valid for all these exponents too. In one fixed local frame, choose finitely many order-zero tests \(A_j\) whose elliptic sets cover the cosphere over the original point. Their principal matrices have
+\(\sum_j a_j^*a_j\ge cI\) on a smaller base/cosphere neighborhood: at each direction at least one original smallest singular value is positive; the finite cover and compactness give the common \(c>0\). Quantize \(a_j^*\) in that same frame with the original compact cutoffs, obtaining \(C_j\), and use the actual ordered sum \(P=\sum_j C_jA_j\). By (GB13), \(Pu\) has the required local Besov regularity. Its displayed principal matrix is invertible there, so the proper local inverse yields base-point regularity. Thus regularity at all nonzero directions over a point is exactly regularity at that point, for arbitrary finite rank as well as for scalars.
+
+Finally there is a stronger exact threshold statement. For any \(0<p,r\le\infty\) and \(\epsilon>0\), the same original annuli give
+\begin{equation*}
+\begin{aligned}
+ N_{s-\epsilon,r,H}(u)&\le
+       (1-2^{-\epsilon r})^{-1/r}N_{s,p,H}(u)
+                                  &&(0<r<\infty),\\
+ N_{s-\epsilon,\infty,H}(u)&\le N_{s,p,H}(u).
+ \end{aligned}
+\tag{GB14}
+\end{equation*}
+Each \(v_j=2^{js}\|\Pi_j u\|_2\) is at most its sequence norm for every \(p\), and the entire \(r\)-power sum is bounded by
+\(\sum_{j\ge0}2^{-j\epsilon r}\sup_jv_j^r\);
+this is precisely the constant in (GB14), with its low term retained. Apply it to each compact cutoff for local membership and to the regular part of a microlocal decomposition for directional membership. If one exponent admits an order greater than \(t\), choose a loss \(\epsilon\) smaller than the difference from that order to \(t\). Every other exponent then admits order \(t\). Reversing the exponents proves that all supremum thresholds coincide, including \(+\infty\). In particular they are exactly the Sobolev thresholds (G35), since the \(p=2\) norm is equivalent to the original \(H^s\) norm. Their lower semicontinuity, base/cosphere infimum identity (G36), and the proper-operator inequality and elliptic equality (G37) therefore hold for every positive sequence exponent with these same thresholds. There is still no assertion of membership at the supremum.
+
+The retained point-mass example makes the endpoint distinction exact. For \(n\ge1\), \(\widehat{\delta_0}=1\), so
+\begin{equation*}
+\|\Pi_0\delta_0\|_2=(2\pi)^{-n/2}\omega_n^{1/2},\qquad
+ \|\Pi_j\delta_0\|_2=(2\pi)^{-n/2}
+       \bigl(\omega_n(1-2^{-n})\bigr)^{1/2}2^{jn/2}
+       \quad(j\ge1).
+\tag{GB15}
+\end{equation*}
+These are the original annular volumes and Plancherel factor. At \(s=-n/2\) the tail sequence is the same strictly positive constant, hence belongs to infinity and to no finite positive sequence exponent. At \(s<-n/2\), every finite \(p>0\) has the full norm
+\begin{equation*}
+N_{s,p}(\delta_0)^p=(2\pi)^{-np/2}\omega_n^{p/2}
+ \left(1+(1-2^{-n})^{p/2}
+       \frac{2^{p(s+n/2)}}{1-2^{p(s+n/2)}}\right).
+\tag{GB16}
+\end{equation*}
+At \(s>-n/2\) the annular sequence is unbounded. Thus every global supremum is \(-n/2\), although its endpoint depends on the exponent. Dimension zero has one Fourier piece with empty determinant and inverse factor one, and all finite-coordinate maps reduce to the actual matrix map at a point. The local discrete manifold statements follow on finite compact sets; wavefront sets are empty and the regularity thresholds are \(+\infty\). No sphere of negative dimension, zero denominator, infinite-rank bundle extension or assertion about spatial \(L^p\) exponents is introduced.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}435-\allowbreak{}621}
+\unituses{\ref{ma:the-original-finite-vector-annular-domain-is-complete-for-every-positive-sequence-exponent}, \ref{ma:the-full-localized-coordinate-and-rectangular-matrix-map-retains-the-input-cutoff-and-original-Jacobian}, \ref{ma:every-coordinate-derivative-has-the-complete-labeled-partition-coefficients-in-original-matrix-order}, \ref{ma:the-integer-vector-Sobolev-norm-has-the-exact-full-multinomial-derivative-coefficients}, \ref{ma:the-positive-integer-coordinate-bound-retains-every-derivative-count-coefficient-and-Jacobian}, \ref{ma:the-localized-coordinate-map-has-the-full-Hilbert-adjoint-with-reversed-variables-and-positive-Jacobian}, \ref{ma:the-original-weighted-Fourier-dual-vector-proves-the-negative-integer-coordinate-bound-and-consistency}, \ref{ma:the-two-original-integer-endpoints-give-the-exact-annular-matrix-block-estimate}, \ref{ma:the-entire-two-sided-dyadic-geometric-sum-gives-all-positive-exponent-coordinate-constants}, \ref{ma:every-Besov-input-is-the-actual-lower-Sobolev-limit-and-the-coordinate-output-is-identified-even-at-infinity}, \ref{ma:finite-q-power-sums-patch-all-positive-exponent-coordinate-cutoff-and-frame-spaces}, \ref{ma:every-positive-sequence-exponent-has-the-original-proper-pseudodifferential-map-and-qualified-elliptic-converse}, \ref{ma:all-positive-exponent-microlocal-decompositions-and-fixed-order-tests-use-the-same-actual-conic-inverse}, \ref{ma:the-original-finite-matrix-cosphere-sum-recovers-local-regularity-for-every-positive-exponent}, \ref{ma:an-arbitrarily-small-positive-order-loss-embeds-every-positive-sequence-exponent-into-every-other}, \ref{ma:all-positive-exponent-base-and-microlocal-supremum-thresholds-equal-the-Sobolev-thresholds}, \ref{ma:the-point-mass-has-exact-low-and-high-annular-L2-masses-with-the-original-Fourier-factor}, \ref{ma:the-point-mass-has-the-full-geometric-Besov-norm-and-an-exponent-dependent-critical-endpoint}, \ref{ma:zero-dimensional-coordinate-regularity-has-one-Fourier-piece-and-no-wavefront-directions}, \ref{ma:euclidean-sobolev-and-complete-besov-scales}, \ref{ma:the-original-smooth-atlas-has-smooth-compact-partitions-with-all-quotient-derivatives-cutoffs-and-positive-radius-minorants}, \ref{ma:coordinate-invariant-local-and-compact-Hilbert-Besov-scales-have-the-exact-proper-operator-maps}}\end{unitnotes}
+
 \section{Higher sobolev embeddings}
 \begin{standing}Functions and distributions are complex valued. Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on R\textasciicircum{}n, n>=1, 1/infinity=0, and all Lp norms are essential norms. The Holder seminorm uses actual point values only after a representative is proved continuous. Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input. Fractional kernels are unnormalized k\_a(x)=|x|\textasciicircum{}(-n/a), 1<a<infinity, alpha=n(1-1/a), and a prime is the conjugate exponent. An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. m>=1, 1<p<infinity, X arbitrary open, and only the derivatives of exact order m are initially assumed Lp locally. Holder claims have 0<gamma<1 in the stated range.\end{standing}
 \begin{theorem}[All lower weak derivatives have the full local integrability and Holder ranges]\label{ma:all-lower-weak-derivatives-have-the-full-local-integrability-and-holder-ranges-an01}
@@ -950,6 +1600,94 @@ The gradient has \(L^\infty\) norm one and the function has Lipschitz seminorm o
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}convolution-\allowbreak{}estimates-\allowbreak{}and-\allowbreak{}weak-\allowbreak{}gradient-\allowbreak{}embeddings.\allowbreak{}md:\allowbreak{}365-\allowbreak{}367}
 \unituses{\ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:local-differentiation-and-multiplication-preserve-support-and-obey-the-full-product-rule-an01}, \ref{ma:point-masses-translations-and-constant-coefficient-differentiation-by-convolution}}\end{unitnotes}
 
+\section{Ordinary conormal amplitudes and endpoint regularity}
+\begin{standing}Fourier phase exp(-i*x dot xi), inverse coefficient (2*pi)\textasciicircum{}(-\allowbreak{}dimension), D=-i*partial. Locally x=(t,z) in R\textasciicircum{}k times R\textasciicircum{}(n-k), 1<=k<=n, Y=\{t=0\}; codimension zero is explicitly the smooth case. Ordinary S\textasciicircum{}r\_(1,0) bounds are uniform on each compact base set, or globally only when expressly stated. Sections 1–7 use ordinary symbols, with no unstated polyhomogeneous expansion. Complex homogeneous degrees use their real parts in ordinary estimates. The unnormalized normal integral C4 has no inverse coefficient; the half-density normalization C18 is introduced separately. s real and1<=p<=infinity; frequency partitions have the stated uniformly finite overlap.\end{standing}
+\begin{theorem}[conormal finite overlap dyadic partitions give the same besov norm for every sequence index]\label{ma:conormal-finite-overlap-dyadic-partitions-give-the-same-besov-norm-for-every-sequence-index}
+Partition frequency space into a low-frequency ball and dyadic annuli, and let \(\Pi_j\) be their Fourier projections, \(j\geq0\). For \(1\leq p\leq\infty\), define
+\begin{equation*}
+\|u\|_{B^s_{2,p}}
+=\left\|\big(2^{js}\|\Pi_j u\|_2\big)_{j\geq0}\right\|_{\ell^p}.
+\tag{C2}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Changing the first radius or using a smooth finite-overlap dyadic partition gives an equivalent norm. For the latter statement, each new frequency block is a sum of a fixed finite number of neighboring old blocks, with uniformly bounded multipliers; apply the triangle inequality in \(L^2\) and in \(\ell^p\), and reverse the two partitions. Sharp annuli give the same conclusion by their overlap with the smooth blocks. Plancherel and \(\langle\xi\rangle\asymp2^j\) on an annulus show that \(B^s_{2,2}=H^s\). The superscript \(p\) in the notation \({}^pH_{(s)}\) used in some accounts means this dyadic \(\ell^p\) index: it is \(B^s_{2,p}\), not an \(L^p\)-based Sobolev space.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}20-\allowbreak{}26}
+\unituses{\ref{ma:cc-completed-l2-parseval-pairing}, \ref{ma:lp-completeness-density-translations}}\end{unitnotes}
+\begin{standing}Fourier phase exp(-i*x dot xi), inverse coefficient (2*pi)\textasciicircum{}(-\allowbreak{}dimension), D=-i*partial. Locally x=(t,z) in R\textasciicircum{}k times R\textasciicircum{}(n-k), 1<=k<=n, Y=\{t=0\}; codimension zero is explicitly the smooth case. Ordinary S\textasciicircum{}r\_(1,0) bounds are uniform on each compact base set, or globally only when expressly stated. Sections 1–7 use ordinary symbols, with no unstated polyhomogeneous expansion. Complex homogeneous degrees use their real parts in ordinary estimates. The unnormalized normal integral C4 has no inverse coefficient; the half-density normalization C18 is introduced separately. s is real; the sequence index is exactly2.\end{standing}
+\begin{theorem}[conormal the dyadic sequence index two is exactly the sobolev space]\label{ma:conormal-the-dyadic-sequence-index-two-is-exactly-the-sobolev-space}
+Changing the first radius or using a smooth finite-overlap dyadic partition gives an equivalent norm. For the latter statement, each new frequency block is a sum of a fixed finite number of neighboring old blocks, with uniformly bounded multipliers; apply the triangle inequality in \(L^2\) and in \(\ell^p\), and reverse the two partitions. Sharp annuli give the same conclusion by their overlap with the smooth blocks. Plancherel and \(\langle\xi\rangle\asymp2^j\) on an annulus show that \(B^s_{2,2}=H^s\). The superscript \(p\) in the notation \({}^pH_{(s)}\) used in some accounts means this dyadic \(\ell^p\) index: it is \(B^s_{2,p}\), not an \(L^p\)-based Sobolev space.
+\end{theorem}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}26-\allowbreak{}26}
+\unituses{\ref{ma:cc-completed-l2-parseval-pairing}, \ref{ma:Schwartz-Plancherel-extends-to-both-inverse-L2-maps-and-identifies-B21-with-L2-in-its-original-norm}}\end{unitnotes}
+\begin{standing}Fourier phase exp(-i*x dot xi), inverse coefficient (2*pi)\textasciicircum{}(-\allowbreak{}dimension), D=-i*partial. Locally x=(t,z) in R\textasciicircum{}k times R\textasciicircum{}(n-k), 1<=k<=n, Y=\{t=0\}; codimension zero is explicitly the smooth case. Ordinary S\textasciicircum{}r\_(1,0) bounds are uniform on each compact base set, or globally only when expressly stated. Sections 1–7 use ordinary symbols, with no unstated polyhomogeneous expansion. Complex homogeneous degrees use their real parts in ordinary estimates. The unnormalized normal integral C4 has no inverse coefficient; the half-density normalization C18 is introduced separately. The balls are a fixed nested pair with positive separation, and the function is smooth on the larger ball. Each target derivative uses finitely many local L2 derivatives.\end{standing}
+\begin{lemma}[conormal fixed nested frequency balls give translation uniform pointwise sobolev bounds]\label{ma:conormal-fixed-nested-frequency-balls-give-translation-uniform-pointwise-sobolev-bounds}
+Third, local Sobolev estimates in frequency space will be used below. On a fixed pair of nested balls, any derivative of a smooth function at a point of the smaller ball is bounded by the \(L^2\) norms of finitely many derivatives on the larger ball. Multiply by a cutoff equal to one on the smaller ball and apply Fourier inversion, Cauchy--Schwarz with \(\langle\zeta\rangle^{-s}\), \(s>n/2\), and Plancherel, exactly as in Section 2 of Quadratic Fourier multipliers at a moving scale. Translation gives constants independent of the center. This proves the local estimate from the stated Fourier prerequisites.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}53-\allowbreak{}53}
+\unituses{\ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:cc-schwartz-plancherel-norm}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:lp-completeness-density-translations}}\end{unitnotes}
+\begin{standing}Fourier phase exp(-i*x dot xi), inverse coefficient (2*pi)\textasciicircum{}(-\allowbreak{}dimension), D=-i*partial. Locally x=(t,z) in R\textasciicircum{}k times R\textasciicircum{}(n-k), 1<=k<=n, Y=\{t=0\}; codimension zero is explicitly the smooth case. Ordinary S\textasciicircum{}r\_(1,0) bounds are uniform on each compact base set, or globally only when expressly stated. Sections 1–7 use ordinary symbols, with no unstated polyhomogeneous expansion. Complex homogeneous degrees use their real parts in ordinary estimates. The unnormalized normal integral C4 has no inverse coefficient; the half-density normalization C18 is introduced separately. s real and epsilon>0.\end{standing}
+\begin{lemma}[conormal every besov infinity endpoint embeds in each strictly lower sobolev space]\label{ma:conormal-every-besov-infinity-endpoint-embeds-in-each-strictly-lower-sobolev-space}
+After multiplication by \(2^{ls-js}\), the right side decays geometrically in \(|l-j|\): use \(a\) if \(j\geq l\) and \(b\) if \(j<l\). Summation in \(j\) proves the assertion. The series represents the original distribution, since \(B^s_{2,\infty}\subset H^{s-\epsilon}\) for every \(\epsilon>0\), directly by summing \(2^{-2j\epsilon}\). This also proves that the local Besov spaces are well defined in charts and frames.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}35-\allowbreak{}35}
+\unituses{\ref{ma:conormal-finite-overlap-dyadic-partitions-give-the-same-besov-norm-for-every-sequence-index}, \ref{ma:conormal-the-dyadic-sequence-index-two-is-exactly-the-sobolev-space}}\end{unitnotes}
+\begin{standing}Fourier phase exp(-i*x dot xi), inverse coefficient (2*pi)\textasciicircum{}(-\allowbreak{}dimension), D=-i*partial. Locally x=(t,z) in R\textasciicircum{}k times R\textasciicircum{}(n-k), 1<=k<=n, Y=\{t=0\}; codimension zero is explicitly the smooth case. Ordinary S\textasciicircum{}r\_(1,0) bounds are uniform on each compact base set, or globally only when expressly stated. Sections 1–7 use ordinary symbols, with no unstated polyhomogeneous expansion. Complex homogeneous degrees use their real parts in ordinary estimates. The unnormalized normal integral C4 has no inverse coefficient; the half-density normalization C18 is introduced separately. The smooth coordinate maps are diffeomorphisms between fixed compact working sets; all multipliers and derivatives are bounded there.\allowbreak{}1<=p<=infinity and s real.\end{standing}
+\begin{theorem}[conormal localized coordinate and multiplier maps preserve all dyadic sequence endpoints]\label{ma:conormal-localized-coordinate-and-multiplier-maps-preserve-all-dyadic-sequence-endpoints}
+First, a localized smooth change of coordinates or multiplication by a smooth function is bounded on \(B^s_{2,\infty}\) for every real \(s\). Here localized means that all relevant functions and derivatives are considered between fixed compact coordinate sets. For nonnegative integers \(a\), the chain and product rules prove boundedness on \(H^a\). The adjoint of a localized coordinate pullback is its inverse pullback times a smooth Jacobian factor; duality therefore proves the corresponding negative-integer bounds. To pass to the Besov index \(s\), choose integers \(a<s<b\). For such an operator \(T\), the two Sobolev bounds give
+\[
+\|\Pi_lT\Pi_j\|_{2\to2}
+\leq C\min\big(2^{(j-l)a},2^{(j-l)b}\big).
+\]
+After multiplication by \(2^{ls-js}\), the right side decays geometrically in \(|l-j|\): use \(a\) if \(j\geq l\) and \(b\) if \(j<l\). Summation in \(j\) proves the assertion. The series represents the original distribution, since \(B^s_{2,\infty}\subset H^{s-\epsilon}\) for every \(\epsilon>0\), directly by summing \(2^{-2j\epsilon}\). This also proves that the local Besov spaces are well defined in charts and frames.
+
+The same geometric matrix estimate proves boundedness for every \(1\leq p\leq\infty\), since convolution with an \(\ell^1\) sequence is bounded on each \(\ell^p\): apply the triangle inequality to its sum of shifted sequences. In particular both sequence endpoints are retained. The operator estimate in the next paragraph has the same summable matrix form and likewise holds for all these \(p\).
+\end{theorem}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}30-\allowbreak{}37}
+\unituses{\ref{ma:conormal-every-besov-infinity-endpoint-embeds-in-each-strictly-lower-sobolev-space}, \ref{ma:conormal-analytic-completed-nonlinear-change-of-variables-preserves-every-absolute-integrability-condition}, \ref{ma:cc-completed-l2-parseval-pairing}, \ref{ma:lp-completeness-density-translations}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
+\begin{standing}Fourier phase exp(-i*x dot xi), inverse coefficient (2*pi)\textasciicircum{}(-\allowbreak{}dimension), D=-i*partial. Locally x=(t,z) in R\textasciicircum{}k times R\textasciicircum{}(n-k), 1<=k<=n, Y=\{t=0\}; codimension zero is explicitly the smooth case. Ordinary S\textasciicircum{}r\_(1,0) bounds are uniform on each compact base set, or globally only when expressly stated. Sections 1–7 use ordinary symbols, with no unstated polyhomogeneous expansion. Complex homogeneous degrees use their real parts in ordinary estimates. The unnormalized normal integral C4 has no inverse coefficient; the half-density normalization C18 is introduced separately. s,d are real; the sequence index satisfies1<=p<=infinity.\allowbreak{} Every coordinate estimate uses fixed compact coordinate sets.\end{standing}
+\begin{theorem}[conormal the full dyadic endpoint calculus retains all sequence indices]\label{ma:conormal-the-full-dyadic-endpoint-calculus-retains-all-sequence-indices}
+Partition frequency space into a low-frequency ball and dyadic annuli, and let \(\Pi_j\) be their Fourier projections, \(j\geq0\). For \(1\leq p\leq\infty\), define
+\begin{equation*}
+\|u\|_{B^s_{2,p}}
+=\left\|\big(2^{js}\|\Pi_j u\|_2\big)_{j\geq0}\right\|_{\ell^p}.
+\tag{C2}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Changing the first radius or using a smooth finite-overlap dyadic partition gives an equivalent norm. For the latter statement, each new frequency block is a sum of a fixed finite number of neighboring old blocks, with uniformly bounded multipliers; apply the triangle inequality in \(L^2\) and in \(\ell^p\), and reverse the two partitions. Sharp annuli give the same conclusion by their overlap with the smooth blocks. Plancherel and \(\langle\xi\rangle\asymp2^j\) on an annulus show that \(B^s_{2,2}=H^s\). The superscript \(p\) in the notation \({}^pH_{(s)}\) used in some accounts means this dyadic \(\ell^p\) index: it is \(B^s_{2,p}\), not an \(L^p\)-based Sobolev space.
+
+We need three elementary continuity facts, including their endpoint versions.
+
+First, a localized smooth change of coordinates or multiplication by a smooth function is bounded on \(B^s_{2,\infty}\) for every real \(s\). Here localized means that all relevant functions and derivatives are considered between fixed compact coordinate sets. For nonnegative integers \(a\), the chain and product rules prove boundedness on \(H^a\). The adjoint of a localized coordinate pullback is its inverse pullback times a smooth Jacobian factor; duality therefore proves the corresponding negative-integer bounds. To pass to the Besov index \(s\), choose integers \(a<s<b\). For such an operator \(T\), the two Sobolev bounds give
+\[
+\|\Pi_lT\Pi_j\|_{2\to2}
+\leq C\min\big(2^{(j-l)a},2^{(j-l)b}\big).
+\]
+After multiplication by \(2^{ls-js}\), the right side decays geometrically in \(|l-j|\): use \(a\) if \(j\geq l\) and \(b\) if \(j<l\). Summation in \(j\) proves the assertion. The series represents the original distribution, since \(B^s_{2,\infty}\subset H^{s-\epsilon}\) for every \(\epsilon>0\), directly by summing \(2^{-2j\epsilon}\). This also proves that the local Besov spaces are well defined in charts and frames.
+
+The same geometric matrix estimate proves boundedness for every \(1\leq p\leq\infty\), since convolution with an \(\ell^1\) sequence is bounded on each \(\ell^p\): apply the triangle inequality to its sum of shifted sequences. In particular both sequence endpoints are retained. The operator estimate in the next paragraph has the same summable matrix form and likewise holds for all these \(p\).
+
+Second, a properly supported pseudodifferential operator with an ordinary \(S^d_{1,0}\) symbol of real order \(d\) maps \(B^s_{2,\infty,\mathrm{loc}}\) continuously to \(B^{s-d}_{2,\infty,\mathrm{loc}}\). We give the estimate rather than infer it from a Sobolev theorem at an endpoint. After localizing the output, its left symbol has compact base support. Integration by parts in that base variable gives the Fourier kernel bound
+\begin{equation*}
+|\widehat p(\xi-\theta,\theta)|
+\leq C_M\langle\theta\rangle^d\langle\xi-\theta\rangle^{-M}.
+\tag{C3}
+\end{equation*}
+On neighboring dyadic blocks, integrating the last factor in either variable and applying the \(L^2\) Schur estimate gives \(\|\Pi_lP\Pi_j\|\leq C2^{jd}\). On separated blocks, \(|\xi-\theta|\) is comparable to \(2^{\max(j,l)}\). The same Schur estimate, now using the two block volumes, gives
+\(C_M2^{jd}2^{-M\max(j,l)}2^{n(j+l)/2}\).
+Choosing \(M\) larger than the dimension and the fixed weights gives a summable bound after multiplying by \(2^{l(s-d)-js}\). Summing the blocks proves the assertion for compact input localization. Proper support permits that localization on any fixed output compact set. The omitted input is separated from the diagonal; integration by parts in \(\xi\) in the kernel then gives a smooth function, with all derivatives, on that output set. This completes the local proof. Matrix entries obey the same estimates, so arbitrary finite bundle ranks are allowed.
+
+For reference, the Schur estimate just used follows from Cauchy--Schwarz in the form
+\(|Tf(\xi)|^2\leq (\int|K(\xi,\theta)|d\theta)
+\int|K(\xi,\theta)||f(\theta)|^2d\theta\), followed by integration in \(\xi\). No pointwise positivity of the operator is assumed.
+
+Third, local Sobolev estimates in frequency space will be used below. On a fixed pair of nested balls, any derivative of a smooth function at a point of the smaller ball is bounded by the \(L^2\) norms of finitely many derivatives on the larger ball. Multiply by a cutoff equal to one on the smaller ball and apply Fourier inversion, Cauchy--Schwarz with \(\langle\zeta\rangle^{-s}\), \(s>n/2\), and Plancherel, exactly as in Section 2 of Quadratic Fourier multipliers at a moving scale. Translation gives constants independent of the center. This proves the local estimate from the stated Fourier prerequisites.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}20-\allowbreak{}53}
+\unituses{\ref{ma:conormal-finite-overlap-dyadic-partitions-give-the-same-besov-norm-for-every-sequence-index}, \ref{ma:conormal-the-dyadic-sequence-index-two-is-exactly-the-sobolev-space}, \ref{ma:conormal-every-besov-infinity-endpoint-embeds-in-each-strictly-lower-sobolev-space}, \ref{ma:conormal-localized-coordinate-and-multiplier-maps-preserve-all-dyadic-sequence-endpoints}, \ref{ma:conormal-proper-ordinary-operators-map-besov-spaces-at-every-sequence-index}, \ref{ma:conormal-the-two-sided-integral-kernel-bound-implies-the-l2-schur-estimate}, \ref{ma:conormal-fixed-nested-frequency-balls-give-translation-uniform-pointwise-sobolev-bounds}}\end{unitnotes}
+
 \section{Poincare foundations}
 \begin{standing}Euclidean dimensions d,n,m are positive integers except for the explicitly defined one-point R\textasciicircum{}0 graph base when n=1. Lebesgue measure is completed, and weak derivatives use complex-linear test pairings with the usual negative derivative sign. Lipschitz constants use Euclidean distances; a locally Lipschitz function is represented by its continuous version, not an arbitrary almost-everywhere modification. Q\_r(x)=x+[-r,r]\textasciicircum{}d and average\_Q f=|Q|\textasciicircum{}(-1) integral\_Q f. For boundary statements Y is open in an ambient Euclidean open X, and every relative boundary point has a rigid-motion chart in which Y lies on one side of a locally Lipschitz graph. In a below-graph chart q(xprime)=(xprime,gamma(xprime)), J=sqrt(1+|grad gamma|\textasciicircum{}2), dS=q\_*(J dxprime), and the outward normal is(-grad gamma,1)/J. The surface measure is locally finite and normal values on its null exceptional set do not affect integrals. Vector total variation uses the Euclidean norm; all partitions in its definition are finite measurable partitions before taking the supremum. Compact supports are compact subsets of the stated open set. The compact cube and a neighborhood lie inside B. h is real scalar with its locally bounded weak gradient; the proof is an L1 average inequality.\end{standing}
 \begin{lemma}[an average oscillation bound]\label{ma:the-cube-average-first-order-poincare-bound}
@@ -990,6 +1728,17 @@ Choose \(A\) depending only on the matrices so that \(\|\sum h_jT_j\|\leq A|h|\)
 The norm of \(J\) is exactly \(S_P\). Positivity was proved in the preceding lesson.
 \end{proof}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}weighted-\allowbreak{}fourier-\allowbreak{}spaces.\allowbreak{}md:\allowbreak{}44-\allowbreak{}44}\end{unitnotes}
+
+\section{Sobolev and besov sequence spaces}
+\begin{standing}The fixed dimension n is finite, including n=0 when the formulas have their stated empty-coordinate meaning. Symbols are scalar or matrices between fixed finite-dimensional complex Hermitian spaces; all matrix products retain their order and adjoints are conjugate transposes. The symbol bounds are global, uniform in every base point x. Unless a unit explicitly imposes more,0<rho<=1,0<=delta<1 and m is real. The Fourier kernel is exp(-ix dot xi), its inverse factor is(2pi)\textasciicircum{}(-n), and D=-i partial. The sesquilinear Hilbert pairing is linear in its first entry; distributional transposes use the stated complex-linear test pairing. Only the unit-specific parameter restriction is imposed; no infinite-\allowbreak{}dimensional operator-valued extension is asserted. n>=1. Besov spaces use the original disjoint annular L2 norm and sequence exponent infinity; H0 uses the same Fourier normalization.\end{standing}
+\begin{exercise}[A distribution with unit disjoint annular L2 norms lies in B\textasciicircum{}0\_(2,infinity) but not H0 and has positive distance from all Schwartz functions]\label{ma:euclidean-besov-infinity-not-schwartz-dense-exercise}
+Construct a distribution in \(B^0_{2,\infty}\) that does not belong to \(H^0\), and explain why Schwartz density must not be used in the \(B^0_{2,\infty}\) proof.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} For every \(j\geq1\), choose a smooth Fourier function \(f_j\) supported strictly inside \(A_j\), normalized so that the inverse Fourier transform has \(L^2\) norm one. The distribution with Fourier transform \(\sum_jf_j\) is tempered: on each annulus Cauchy--Schwarz bounds its pairing with a Schwartz function by that function's annular \(L^2\) norm, and those norms form a summable rapidly decreasing sequence. Every dyadic \(L^2\) norm is one, so its \(B^0_{2,\infty}\) norm is one, while its squared \(H^0\) norm is \(\sum_j1=\infty\). The tails of its finite annular sums all have Besov norm one. For any Schwartz function the annular norms tend to zero, so its distance from this distribution in that norm is at least one. The proof after (E39) instead uses convergence in a strictly weaker Sobolev space and estimates each fixed output band; it remains valid at the sequence endpoint.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}euclidean-\allowbreak{}symbol-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}1611-\allowbreak{}1611}
+\unituses{\ref{ma:euclidean-annular-besov-banach-realization}, \ref{ma:euclidean-fourier-sobolev-isometry}, \ref{ma:cc-schwartz-plancherel-norm}}\end{unitnotes}
 
 \section{Sobolev convolution}
 \begin{standing}For the constant-\allowbreak{}coefficient results, X is Euclidean open, P is a nonzero polynomial with complex coefficients, D=-i partial, and the complex-linear transpose is P(-D). Compact distributions have full compact support unless the statement expressly uses the cutoff extension to compact singular support inside X. Singular-support convexity means a uniform compact K-prime for each compact image singularity set K. Empty singular sets have distance infinity and empty convex hull; d\_X is infinity on the whole space. Sobolev exponents are real, with H\textasciicircum{}s=B\_(2,<xi>\textasciicircum{}s) and complex-linear distribution pairings. The variable-\allowbreak{}coefficient results instead use a second-countable smooth manifold M without boundary, a positive smooth density dV, a finite-order smooth-coefficient operator P and its full formal transpose Q, including coefficient and density derivatives. For them VC1 is the compact singularity bound and VC2 is the separate assertion that compact distributions with smooth Q-image are smooth. \end{standing}
