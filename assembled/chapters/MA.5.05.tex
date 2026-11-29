@@ -6,6 +6,293 @@
 The planned chapter treats elliptic boundary problems through Calderón projectors, transmission conditions and admissible boundary operators. Interior ellipticity is combined with the additional boundary requirements.
 \end{chapterintro}
 
+\section{Exact dirichlet domain and compact inverse}
+\begin{standing}Omega is a bounded open subset of R\textasciicircum{}n, n>=1, with smooth boundary; connectedness is not assumed. Empty Omega gives the zero Hilbert space. The original measure is Lebesgue, the inner product is linear first, H\textasciicircum{}k uses all weak derivatives through integer k, and H\_0\textasciicircum{}1 is the H\textasciicircum{}1 closure of compact smooth interior functions. x=psi(y) is the original smooth graph flattening on nested relatively compact patches, J=abs det Dpsi, and B=Dpsi\textasciicircum{}(-1) evaluated at x=psi(y). \end{standing}
+\begin{lemma}[smooth boundary flattening gives the exact positive divergence matrix and weak form]\label{ma:dirichlet-domain-smooth-boundary-flattening-gives-the-exact-positive-divergence-matrix-and-weak-form}
+Near a boundary point, write the smooth boundary as a graph after rotating coordinates, and use the graph map to flatten it. On nested, relatively compact coordinate patches it is a smooth diffeomorphism \(x=\psi(y)\) with \(y_n>0\) inside \(\Omega\), bounded derivatives and bounded inverse derivatives. Let \(w=u\circ\psi\), \(J=|\det D\psi|\), and \(B=D\psi^{-1}\), evaluated at \(x=\psi(y)\). Changing variables in the weak formulation gives
+\begin{equation*}
+\int A_{ij}\partial_iw\,\overline{\partial_jv}
+ =\int F\overline v,\qquad
+ A=JBB^T,\quad F=J(f\circ\psi).
+\tag{10}
+\end{equation*}
+Repeated indices are summed here. The matrix is real symmetric, its entries and first derivatives are bounded, and \(\xi^TA(y)\xi\geq\theta|\xi|^2\) for a common \(\theta>0\) on the chosen patch. These statements follow from the determinant being bounded above and below and the inverse matrix being bounded. All Sobolev change-of-variable identities in (10) follow by taking \(u_j\in C_c^\infty(\Omega)\) converging to \(u\) in \(H^1\), using the ordinary chain rule for \(u_j\), and passing to the limit. Test functions supported away from the patch's artificial edges and belonging to the zero-boundary energy space pull back to admissible tests in (3).
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}dirichlet-\allowbreak{}domain-\allowbreak{}and-\allowbreak{}compactness.\allowbreak{}md:\allowbreak{}108-\allowbreak{}115}
+\unituses{\ref{ma:nonlinear-change-of-variables-including-completed-lebesgue-measures-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}Omega is a bounded open subset of R\textasciicircum{}n, n>=1, with smooth boundary; connectedness is not assumed. Empty Omega gives the zero Hilbert space. The original measure is Lebesgue, the inner product is linear first, H\textasciicircum{}k uses all weak derivatives through integer k, and H\_0\textasciicircum{}1 is the H\textasciicircum{}1 closure of compact smooth interior functions. eta is smooth, 0<=eta<=1, compact away from artificial chart edges, and may meet the physical face. k<n and h is sufficiently small. \end{standing}
+\begin{lemma}[tangential difference quotient tests are admissible without a prior trace theorem]\label{ma:dirichlet-domain-tangential-difference-quotient-tests-are-admissible-without-a-prior-trace-theorem}
+Choose \(\eta\) smooth with \(0\leq\eta\leq1\), equal to one on the smaller patch and supported away from its artificial edges. It may meet \(y_n=0\). For each tangential index \(k<n\) and small \(h\), use
+\begin{equation*}
+v=-\delta_{-h}^k(\eta^2\delta_h^kw)
+\tag{11}
+\end{equation*}
+in (10). This is an admissible \(H_0^1\) test. To justify it without importing a trace theorem, multiply the transformed \(u_j\) by a cutoff equal to one around all supports in (11). They are compactly supported smooth functions in the half-space and converge in \(H^1\). Tangential translations preserve the half-space; for fixed \(h\), differences and multiplication by \(\eta\) are bounded operations on \(H^1\). Their corresponding tests therefore converge to (11) in \(H^1\). No normal translation across the boundary is used. At an interior patch the same test is admissible for every \(k\) by choosing its support a positive distance from the patch boundary.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}dirichlet-\allowbreak{}domain-\allowbreak{}and-\allowbreak{}compactness.\allowbreak{}md:\allowbreak{}117-\allowbreak{}122}
+\unituses{\ref{ma:dirichlet-domain-translations-and-difference-quotients-have-the-exact-weak-derivative-product-and-adjoint-signs}, \ref{ma:dirichlet-domain-smooth-boundary-flattening-gives-the-exact-positive-divergence-matrix-and-weak-form}}\end{unitnotes}
+\begin{standing}Omega is a bounded open subset of R\textasciicircum{}n, n>=1, with smooth boundary; connectedness is not assumed. Empty Omega gives the zero Hilbert space. The original measure is Lebesgue, the inner product is linear first, H\textasciicircum{}k uses all weak derivatives through integer k, and H\_0\textasciicircum{}1 is the H\textasciicircum{}1 closure of compact smooth interior functions. In the flattened patch A is real symmetric uniformly positive with bounded first derivatives, F is L2, w is H1 with the admitted zero-face tests, X\_h=||eta delta\_h\textasciicircum{}k gradient w||2, and W is its H1 norm on a fixed larger patch. \end{standing}
+\begin{lemma}[the tangential energy test gives a uniform first difference bound for the whole gradient]\label{ma:dirichlet-domain-the-tangential-energy-test-gives-a-uniform-first-difference-bound-for-the-whole-gradient}
+uniformly in \(h\). The converse to (9), applied to every \(\partial_iw\) where \(\eta=1\), now gives \(\partial_k\partial_iw\in L^2\). In the interior all second derivatives are obtained this way. At the boundary it gives every second derivative except \(\partial_n^2w\); commutation of distribution derivatives includes those with the tangential derivative written second.
+\end{lemma}
+\begin{proof}
+For clarity, put \(X_h=\|\eta\delta_h^k\nabla w\|_2\) and \(W=\|w\|_{H^1}\) on a fixed larger patch. Substituting (11), using (8), and expanding the derivative of \(\eta^2\delta_h^kw\) leaves the principal term
+\[
+ \int\eta^2 A_{ij}(y+he_k)
+       \delta_h^k\partial_iw\,
+       \overline{\delta_h^k\partial_jw}
+ \geq\theta X_h^2.
+\]
+The remaining terms contain either \(\delta_h^kA_{ij}\,\partial_iw\) or \(2\eta\partial_j\eta\,\delta_h^kw\). The coefficient differences are uniformly bounded by their first derivatives, and (9) bounds \(\|\delta_h^kw\|_2\) by \(W\) on the larger patch. Cauchy-Schwarz therefore bounds these terms by \(C(WX_h+W^2)\). The right side of (10) is bounded by
+\[
+ \|F\|_2\|\delta_{-h}^k(\eta^2\delta_h^kw)\|_2
+ \leq C\|F\|_2(X_h+W).
+\]
+For the last inequality apply (9) to \(\eta^2\delta_h^kw\) and expand its \(k\)th derivative; its derivative term is bounded by \(X_h\) because \(0\leq\eta\leq1\). Hence
+\[
+ \theta X_h^2\leq C(W+\|F\|_2)X_h
+                       +C(W^2+\|F\|_2W).
+\]
+The inequality \(ab\leq\varepsilon a^2+(4\varepsilon)^{-1}b^2\), with fixed small \(\varepsilon\), absorbs the terms linear in \(X_h\) and proves
+\begin{equation*}
+X_h\leq C(W+\|F\|_2),
+\tag{12}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}dirichlet-\allowbreak{}domain-\allowbreak{}and-\allowbreak{}compactness.\allowbreak{}md:\allowbreak{}124-\allowbreak{}146}
+\unituses{\ref{ma:dirichlet-domain-translations-and-difference-quotients-have-the-exact-weak-derivative-product-and-adjoint-signs}, \ref{ma:dirichlet-domain-an-H1-derivative-bounds-local-difference-quotients-on-the-full-segment-enlargement}, \ref{ma:dirichlet-domain-tangential-difference-quotient-tests-are-admissible-without-a-prior-trace-theorem}, \texttt{OA:\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools\#\allowbreak{}7}}\end{unitnotes}
+\begin{standing}Omega is a bounded open subset of R\textasciicircum{}n, n>=1, with smooth boundary; connectedness is not assumed. Empty Omega gives the zero Hilbert space. The original measure is Lebesgue, the inner product is linear first, H\textasciicircum{}k uses all weak derivatives through integer k, and H\_0\textasciicircum{}1 is the H\textasciicircum{}1 closure of compact smooth interior functions. The smaller patch lies where eta=1. \end{standing}
+\begin{lemma}[the tangential bound recovers every second derivative with at least one tangential index]\label{ma:dirichlet-domain-the-tangential-bound-recovers-every-second-derivative-with-at-least-one-tangential-index}
+uniformly in \(h\). The converse to (9), applied to every \(\partial_iw\) where \(\eta=1\), now gives \(\partial_k\partial_iw\in L^2\). In the interior all second derivatives are obtained this way. At the boundary it gives every second derivative except \(\partial_n^2w\); commutation of distribution derivatives includes those with the tangential derivative written second.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}dirichlet-\allowbreak{}domain-\allowbreak{}and-\allowbreak{}compactness.\allowbreak{}md:\allowbreak{}146-\allowbreak{}146}
+\unituses{\ref{ma:dirichlet-domain-uniform-local-L2-difference-quotient-bounds-produce-the-signed-weak-derivative}, \ref{ma:dirichlet-domain-the-tangential-energy-test-gives-a-uniform-first-difference-bound-for-the-whole-gradient}}\end{unitnotes}
+\begin{standing}Omega is a bounded open subset of R\textasciicircum{}n, n>=1, with smooth boundary; connectedness is not assumed. Empty Omega gives the zero Hilbert space. The original measure is Lebesgue, the inner product is linear first, H\textasciicircum{}k uses all weak derivatives through integer k, and H\_0\textasciicircum{}1 is the H\textasciicircum{}1 closure of compact smooth interior functions. Use the local divergence equation, its bounded first coefficient derivatives and A\_nn>=theta>0. \end{standing}
+\begin{lemma}[the positive normal coefficient recovers the last second weak derivative]\label{ma:dirichlet-domain-the-positive-normal-coefficient-recovers-the-last-second-weak-derivative}
+Equation (10) implies, in distributions on the smaller half-patch,
+\begin{equation*}
+A_{nn}\partial_n^2w
+ =-F-\sum_{(i,j)\ne(n,n)}A_{ij}\partial_j\partial_iw
+     -\sum_{i,j}(\partial_jA_{ij})\partial_iw.
+\tag{13}
+\end{equation*}
+The right side is in \(L^2\) by (12). Since \(A_{nn}\geq\theta\), multiplication by \(1/A_{nn}\) identifies the remaining distribution derivative with an \(L^2\) function of the same controlled norm. When \(n=1\) the first sum in (13) is empty and this step gives the entire second-derivative conclusion directly.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}dirichlet-\allowbreak{}domain-\allowbreak{}and-\allowbreak{}compactness.\allowbreak{}md:\allowbreak{}148-\allowbreak{}155}
+\unituses{\ref{ma:dirichlet-domain-smooth-boundary-flattening-gives-the-exact-positive-divergence-matrix-and-weak-form}, \ref{ma:dirichlet-domain-the-tangential-bound-recovers-every-second-derivative-with-at-least-one-tangential-index}}\end{unitnotes}
+\begin{standing}Omega is a bounded open subset of R\textasciicircum{}n, n>=1, with smooth boundary; connectedness is not assumed. Empty Omega gives the zero Hilbert space. The original measure is Lebesgue, the inner product is linear first, H\textasciicircum{}k uses all weak derivatives through integer k, and H\_0\textasciicircum{}1 is the H\textasciicircum{}1 closure of compact smooth interior functions. u is the actual H\_0\textasciicircum{}1 weak solution of -Delta u=f in L2. \end{standing}
+\begin{lemma}[a finite smooth boundary cover gives the global second order Dirichlet estimate]\label{ma:dirichlet-domain-a-finite-smooth-boundary-cover-gives-the-global-second-order-Dirichlet-estimate}
+The coefficients, their first derivatives and the Jacobians are uniformly bounded on the full smaller patch. The right side therefore belongs to \(L^2\) on that full patch with the asserted estimate. Exhausting its interior compact subpatches identifies it with the global weak second derivative, without requiring any \(H^2\) approximation across the boundary. A finite collection of these boundary patches and interior patches covers \(\overline\Omega\), which is compact. Local weak derivatives agree on overlaps since they represent the same distributions. Adding their estimates proves
+\[
+ \|u\|_{H^2(\Omega)}\leq C_\Omega(\|f\|_2+\|u\|_{H^1(\Omega)}).
+\]
+Equation (7) yields (6). \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}dirichlet-\allowbreak{}domain-\allowbreak{}and-\allowbreak{}compactness.\allowbreak{}md:\allowbreak{}166-\allowbreak{}170}
+\unituses{\ref{ma:dirichlet-domain-a-weak-Dirichlet-Laplacian-solution-has-the-required-H1-a-priori-bound}, \ref{ma:dirichlet-domain-the-tangential-energy-test-gives-a-uniform-first-difference-bound-for-the-whole-gradient}, \ref{ma:dirichlet-domain-the-tangential-bound-recovers-every-second-derivative-with-at-least-one-tangential-index}, \ref{ma:dirichlet-domain-the-positive-normal-coefficient-recovers-the-last-second-weak-derivative}, \ref{ma:dirichlet-domain-weak-H2-coordinate-transformation-is-justified-by-interior-mollification-and-exhaustion}, \ref{ma:euclidean-compactness-equivalences}}\end{unitnotes}
+\begin{standing}Omega is a bounded open subset of R\textasciicircum{}n, n>=1, with smooth boundary; connectedness is not assumed. Empty Omega gives the zero Hilbert space. The original measure is Lebesgue, the inner product is linear first, H\textasciicircum{}k uses all weak derivatives through integer k, and H\_0\textasciicircum{}1 is the H\textasciicircum{}1 closure of compact smooth interior functions. u belongs to H\_0\textasciicircum{}1 and -Delta u=f in L2. \end{standing}
+\begin{theorem}[the complete weak second order Dirichlet regularity and zero trace result]\label{ma:dirichlet-domain-the-complete-weak-second-order-Dirichlet-regularity-and-zero-trace-result}
+If \(u\in H_0^1(\Omega)\) and \(-\Delta u=f\in L^2(\Omega)\) in distributions, then
+\begin{equation*}
+u\in H^2(\Omega),\qquad
+ \|u\|_{H^2(\Omega)}\leq C_\Omega(\|f\|_2+\|u\|_2).
+\tag{6}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+The distribution equation extends to (3) by \(H^1\) approximation of tests. In particular
+\begin{equation*}
+\|\nabla u\|_2^2=(f,u)\leq\|f\|_2\|u\|_2,
+ \qquad \|u\|_{H^1}\leq C(\|f\|_2+\|u\|_2).
+\tag{7}
+\end{equation*}
+
+We first give the two difference-quotient facts used below. Set \(\delta_h^k q(y)=(q(y+he_k)-q(y))/h\). Translations commute with weak derivatives: substitute \(y'=y+he_k\) in the integral against a compact smooth test, use the original weak-derivative identity with the oppositely translated test, and substitute back. Taking the difference and dividing by \(h\) gives \(\partial_i\delta_h^kq=\delta_h^k\partial_iq\) wherever those derivatives are defined. Where supports and shifts fit in a larger coordinate patch, change of variable gives
+\begin{equation*}
+\int q\,\overline{\delta_{-h}^k r}
+ =-\int\delta_h^kq\,\overline r,
+ \qquad
+ \delta_h^k(bq)=b(y+he_k)\delta_h^kq+(\delta_h^kb)q.
+\tag{8}
+\end{equation*}
+For \(q\in H^1\), the fundamental theorem of calculus along lines, followed by Cauchy-Schwarz and Fubini, gives
+\begin{equation*}
+\|\delta_h^kq\|_{L^2(U)}\leq\|\partial_kq\|_{L^2(U_h)},
+\tag{9}
+\end{equation*}
+where \(U_h\) contains all intervening segments. This identity first holds for smooth functions and then for the \(H^1\) limits used here. Conversely, if the difference quotients of an \(L^2\) function are bounded by \(M\) on \(U\) for all sufficiently small \(h\), then it has weak \(k\)th derivative there of norm at most \(M\). For \(\phi\in C_c^\infty(U)\), (8) yields
+\[
+ \left|\int q\,\overline{\partial_k\phi}\right|
+ =\lim_{h\to0}\left|\int\delta_h^kq\,\overline\phi\right|
+ \leq M\|\phi\|_2.
+\]
+The Hilbert representation argument in Section 2 represents the functional \(\phi\mapsto-\int q\,\overline{\partial_k\phi}\) by an \(L^2\) function. That is exactly the weak derivative, including its sign. No assertion of differentiability is made before this argument.
+
+Near a boundary point, write the smooth boundary as a graph after rotating coordinates, and use the graph map to flatten it. On nested, relatively compact coordinate patches it is a smooth diffeomorphism \(x=\psi(y)\) with \(y_n>0\) inside \(\Omega\), bounded derivatives and bounded inverse derivatives. Let \(w=u\circ\psi\), \(J=|\det D\psi|\), and \(B=D\psi^{-1}\), evaluated at \(x=\psi(y)\). Changing variables in the weak formulation gives
+\begin{equation*}
+\int A_{ij}\partial_iw\,\overline{\partial_jv}
+ =\int F\overline v,\qquad
+ A=JBB^T,\quad F=J(f\circ\psi).
+\tag{10}
+\end{equation*}
+Repeated indices are summed here. The matrix is real symmetric, its entries and first derivatives are bounded, and \(\xi^TA(y)\xi\geq\theta|\xi|^2\) for a common \(\theta>0\) on the chosen patch. These statements follow from the determinant being bounded above and below and the inverse matrix being bounded. All Sobolev change-of-variable identities in (10) follow by taking \(u_j\in C_c^\infty(\Omega)\) converging to \(u\) in \(H^1\), using the ordinary chain rule for \(u_j\), and passing to the limit. Test functions supported away from the patch's artificial edges and belonging to the zero-boundary energy space pull back to admissible tests in (3).
+
+Choose \(\eta\) smooth with \(0\leq\eta\leq1\), equal to one on the smaller patch and supported away from its artificial edges. It may meet \(y_n=0\). For each tangential index \(k<n\) and small \(h\), use
+\begin{equation*}
+v=-\delta_{-h}^k(\eta^2\delta_h^kw)
+\tag{11}
+\end{equation*}
+in (10). This is an admissible \(H_0^1\) test. To justify it without importing a trace theorem, multiply the transformed \(u_j\) by a cutoff equal to one around all supports in (11). They are compactly supported smooth functions in the half-space and converge in \(H^1\). Tangential translations preserve the half-space; for fixed \(h\), differences and multiplication by \(\eta\) are bounded operations on \(H^1\). Their corresponding tests therefore converge to (11) in \(H^1\). No normal translation across the boundary is used. At an interior patch the same test is admissible for every \(k\) by choosing its support a positive distance from the patch boundary.
+
+For clarity, put \(X_h=\|\eta\delta_h^k\nabla w\|_2\) and \(W=\|w\|_{H^1}\) on a fixed larger patch. Substituting (11), using (8), and expanding the derivative of \(\eta^2\delta_h^kw\) leaves the principal term
+\[
+ \int\eta^2 A_{ij}(y+he_k)
+       \delta_h^k\partial_iw\,
+       \overline{\delta_h^k\partial_jw}
+ \geq\theta X_h^2.
+\]
+The remaining terms contain either \(\delta_h^kA_{ij}\,\partial_iw\) or \(2\eta\partial_j\eta\,\delta_h^kw\). The coefficient differences are uniformly bounded by their first derivatives, and (9) bounds \(\|\delta_h^kw\|_2\) by \(W\) on the larger patch. Cauchy-Schwarz therefore bounds these terms by \(C(WX_h+W^2)\). The right side of (10) is bounded by
+\[
+ \|F\|_2\|\delta_{-h}^k(\eta^2\delta_h^kw)\|_2
+ \leq C\|F\|_2(X_h+W).
+\]
+For the last inequality apply (9) to \(\eta^2\delta_h^kw\) and expand its \(k\)th derivative; its derivative term is bounded by \(X_h\) because \(0\leq\eta\leq1\). Hence
+\[
+ \theta X_h^2\leq C(W+\|F\|_2)X_h
+                       +C(W^2+\|F\|_2W).
+\]
+The inequality \(ab\leq\varepsilon a^2+(4\varepsilon)^{-1}b^2\), with fixed small \(\varepsilon\), absorbs the terms linear in \(X_h\) and proves
+\begin{equation*}
+X_h\leq C(W+\|F\|_2),
+\tag{12}
+\end{equation*}
+uniformly in \(h\). The converse to (9), applied to every \(\partial_iw\) where \(\eta=1\), now gives \(\partial_k\partial_iw\in L^2\). In the interior all second derivatives are obtained this way. At the boundary it gives every second derivative except \(\partial_n^2w\); commutation of distribution derivatives includes those with the tangential derivative written second.
+
+Equation (10) implies, in distributions on the smaller half-patch,
+\begin{equation*}
+A_{nn}\partial_n^2w
+ =-F-\sum_{(i,j)\ne(n,n)}A_{ij}\partial_j\partial_iw
+     -\sum_{i,j}(\partial_jA_{ij})\partial_iw.
+\tag{13}
+\end{equation*}
+The right side is in \(L^2\) by (12). Since \(A_{nn}\geq\theta\), multiplication by \(1/A_{nn}\) identifies the remaining distribution derivative with an \(L^2\) function of the same controlled norm. When \(n=1\) the first sum in (13) is empty and this step gives the entire second-derivative conclusion directly.
+
+To transform back explicitly, put \(\phi=\psi^{-1}\) and \(c_{ir}=\partial_{x_i}\phi_r\). On each compact subpatch in the interior of the half-patch, mollification approximates \(w\) in \(H^2\): derivatives commute with convolution there, and continuity of translations in \(L^2\) proves convergence of each derivative. The ordinary chain rule for these smooth approximants, followed by change of variables and passage in \(L^2\), gives
+\begin{equation*}
+\partial_{x_j}\partial_{x_i}u
+ =\sum_{r,s}c_{ir}c_{js}
+       (\partial_{y_s}\partial_{y_r}w)\circ\phi
+   +\sum_r(\partial_{x_j}c_{ir})
+       (\partial_{y_r}w)\circ\phi.
+\tag{14}
+\end{equation*}
+The coefficients, their first derivatives and the Jacobians are uniformly bounded on the full smaller patch. The right side therefore belongs to \(L^2\) on that full patch with the asserted estimate. Exhausting its interior compact subpatches identifies it with the global weak second derivative, without requiring any \(H^2\) approximation across the boundary. A finite collection of these boundary patches and interior patches covers \(\overline\Omega\), which is compact. Local weak derivatives agree on overlaps since they represent the same distributions. Adding their estimates proves
+\[
+ \|u\|_{H^2(\Omega)}\leq C_\Omega(\|f\|_2+\|u\|_{H^1(\Omega)}).
+\]
+Equation (7) yields (6). \(\square\)
+
+The zero-boundary condition is retained in the closure defining \(H_0^1\). It also gives zero Sobolev trace in the usual sense. In a flattened strip \(0<y_n<a\), a smooth \(v\) supported away from the lateral edges satisfies
+\[
+ \|v(\cdot,0)\|_2^2
+ \le a^{-1}\|v\|_2^2+2\|v\|_2\|\partial_nv\|_2
+ \le (a^{-1}+1)\|v\|_2^2+\|\partial_nv\|_2^2.
+\]
+For each fixed \(y'\), integrate the derivative of \(|v(y',t)|^2\) between zero and \(t\), average \(t\) over \((0,a)\), and then integrate in \(y'\); this proves the first inequality. Smooth functions on a neighborhood of the closed smaller half-strip are dense in its \(H^1\) space, locally away from the artificial edges. To see this directly, first translate the function and each of its weak derivatives by \(\delta e_n\) toward the interior and restrict to the smaller half-strip. Extend the original function and each derivative by zero only for comparing their \(L^2\) translations; translation continuity gives convergence as \(\delta\downarrow0\). For fixed \(\delta\), mollify with radius less than \(\delta/2\). Every convolution used on the smaller half-strip then lies strictly in the original open half-strip, so derivatives commute with convolution there. Choose that radius small enough to make all the finitely many \(L^2\) errors tend to zero. A cutoff away from the artificial edges supplies the stated local support. Thus the inequality extends boundary restriction continuously to \(H^1\), independently of the chosen approximation. Coordinate integration and the smooth chart bounds transfer it to the boundary patch. The approximating \(u_j\in C_c^\infty(\Omega)\) have trace zero, so their \(H^1\) limit does too. Only this implication is needed here.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}dirichlet-\allowbreak{}domain-\allowbreak{}and-\allowbreak{}compactness.\allowbreak{}md:\allowbreak{}69-\allowbreak{}74}
+\unituses{\ref{ma:dirichlet-domain-a-weak-Dirichlet-Laplacian-solution-has-the-required-H1-a-priori-bound}, \ref{ma:dirichlet-domain-translations-and-difference-quotients-have-the-exact-weak-derivative-product-and-adjoint-signs}, \ref{ma:dirichlet-domain-an-H1-derivative-bounds-local-difference-quotients-on-the-full-segment-enlargement}, \ref{ma:dirichlet-domain-uniform-local-L2-difference-quotient-bounds-produce-the-signed-weak-derivative}, \ref{ma:dirichlet-domain-smooth-boundary-flattening-gives-the-exact-positive-divergence-matrix-and-weak-form}, \ref{ma:dirichlet-domain-tangential-difference-quotient-tests-are-admissible-without-a-prior-trace-theorem}, \ref{ma:dirichlet-domain-the-tangential-energy-test-gives-a-uniform-first-difference-bound-for-the-whole-gradient}, \ref{ma:dirichlet-domain-the-tangential-bound-recovers-every-second-derivative-with-at-least-one-tangential-index}, \ref{ma:dirichlet-domain-the-positive-normal-coefficient-recovers-the-last-second-weak-derivative}, \ref{ma:dirichlet-domain-weak-H2-coordinate-transformation-is-justified-by-interior-mollification-and-exhaustion}, \ref{ma:dirichlet-domain-a-finite-smooth-boundary-cover-gives-the-global-second-order-Dirichlet-estimate}, \ref{ma:dirichlet-domain-inward-translation-and-small-mollification-approximate-H1-on-a-closed-half-strip}, \ref{ma:dirichlet-domain-the-strip-trace-bound-extends-to-H1-and-vanishes-for-the-closure-defined-energy-space}}\end{unitnotes}
+
+\section{Exact negative order dirichlet wave reduction}
+\begin{standing}X is the original compact smooth scalar Dirichlet manifold, dimension n>=1, with smooth boundary and no corners; the boundary may be empty and X need not be connected. P has smooth coefficients, real positive quadratic principal symbol p, is formally self-adjoint for its original positive density, and has its strictly positive homogeneous Dirichlet realization. e\_j is its proved orthonormal eigenbasis, P e\_j=lambda\_j e\_j, lambda\_j>0. A=1+P and a\_j=1+lambda\_j. Pairings with initial data are linear in the datum and conjugate-linear in the test. The collar is disjoint from the compact support of b. \end{standing}
+\begin{lemma}[nested local boundary estimates make the first inverse smooth on one fixed smaller collar]\label{ma:dirichlet-wave-nested-local-boundary-estimates-make-the-first-inverse-smooth-on-one-fixed-smaller-collar}
+The first right side is zero on a collar disjoint from the support. The local higher boundary estimate proved in Sections 2--3 of the smooth Dirichlet reading therefore makes \(w_1\) smooth on a smaller collar. Here is its use without a hidden global smoothness assumption. Start with \(w_1\in H^2\). On nested half patches, commute a cutoff through \(A\); its commutator has order one. If \(w_1\) is already in \(H^{r+1}\) on the larger patch, the commutator is in \(H^r\), and the local estimate raises regularity to \(H^{r+2}\) on the smaller patch. For any fixed derivative order a finite nested chain fits between the original collar and a fixed smaller one. This proves all orders there. For \(k>1\), induction gives a smooth right side near the boundary, and the same argument applies. The estimates also give continuous bounds for each fixed collar seminorm in terms of \(\|b\|_2\).
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}dirichlet-\allowbreak{}wave-\allowbreak{}regularization.\allowbreak{}md:\allowbreak{}189-\allowbreak{}189}
+\unituses{\ref{ma:dirichlet-wave-each-positive-inverse-step-solves-the-original-zero-value-Dirichlet-equation}, \ref{ma:smooth-dirichlet-the-local-zero-face-H2-estimate-does-not-require-formal-self-adjointness}, \ref{ma:smooth-dirichlet-the-tangential-differentiated-equation-has-a-commutator-of-order-at-most-r-plus-one}, \ref{ma:smooth-dirichlet-tangential-differentiation-recovers-all-highest-derivatives-with-at-most-two-normal-factors}, \ref{ma:smooth-dirichlet-a-second-induction-on-normal-count-recovers-all-remaining-highest-weak-derivatives}, \ref{ma:smooth-dirichlet-interior-patches-and-finite-weak-coordinate-transport-establish-global-higher-membership-before-absorption}}\end{unitnotes}
+\begin{standing}X is the original compact smooth scalar Dirichlet manifold, dimension n>=1, with smooth boundary and no corners; the boundary may be empty and X need not be connected. P has smooth coefficients, real positive quadratic principal symbol p, is formally self-adjoint for its original positive density, and has its strictly positive homogeneous Dirichlet realization. e\_j is its proved orthonormal eigenbasis, P e\_j=lambda\_j e\_j, lambda\_j>0. A=1+P and a\_j=1+lambda\_j. Pairings with initial data are linear in the datum and conjugate-linear in the test. k>=1 is fixed. \end{standing}
+\begin{lemma}[every further original inverse step has the same smooth zero trace collar property]\label{ma:dirichlet-wave-every-further-original-inverse-step-has-the-same-smooth-zero-trace-collar-property}
+The first right side is zero on a collar disjoint from the support. The local higher boundary estimate proved in Sections 2--3 of the smooth Dirichlet reading therefore makes \(w_1\) smooth on a smaller collar. Here is its use without a hidden global smoothness assumption. Start with \(w_1\in H^2\). On nested half patches, commute a cutoff through \(A\); its commutator has order one. If \(w_1\) is already in \(H^{r+1}\) on the larger patch, the commutator is in \(H^r\), and the local estimate raises regularity to \(H^{r+2}\) on the smaller patch. For any fixed derivative order a finite nested chain fits between the original collar and a fixed smaller one. This proves all orders there. For \(k>1\), induction gives a smooth right side near the boundary, and the same argument applies. The estimates also give continuous bounds for each fixed collar seminorm in terms of \(\|b\|_2\).
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}dirichlet-\allowbreak{}wave-\allowbreak{}regularization.\allowbreak{}md:\allowbreak{}189-\allowbreak{}189}
+\unituses{\ref{ma:dirichlet-wave-each-positive-inverse-step-solves-the-original-zero-value-Dirichlet-equation}, \ref{ma:dirichlet-wave-nested-local-boundary-estimates-make-the-first-inverse-smooth-on-one-fixed-smaller-collar}}\end{unitnotes}
+\begin{standing}X is the original compact smooth scalar Dirichlet manifold, dimension n>=1, with smooth boundary and no corners; the boundary may be empty and X need not be connected. P has smooth coefficients, real positive quadratic principal symbol p, is formally self-adjoint for its original positive density, and has its strictly positive homogeneous Dirichlet realization. e\_j is its proved orthonormal eigenbasis, P e\_j=lambda\_j e\_j, lambda\_j>0. A=1+P and a\_j=1+lambda\_j. Pairings with initial data are linear in the datum and conjugate-linear in the test. K is a fixed compact subset of the spatial interior, M>=0 is an integer, and f (and g when used) is supported in K and belongs to H\textasciicircum{}(-2M). All negative norms use fixed compatible local Sobolev charts and the original density. N>M. \end{standing}
+\begin{lemma}[regularized rough initial data are smooth near the boundary despite their nonlocality]\label{ma:dirichlet-wave-regularized-rough-initial-data-are-smooth-near-the-boundary-despite-their-nonlocality}
+Equation (W15) proves that \(A^{-N}f\) is smooth near \(\partial X\), with zero boundary value. More is true: every iterated compatibility condition holds there. For an integer \(j\geq0\), the coefficient identity is
+\end{lemma}
+\begin{proof}
+The first right side is zero on a collar disjoint from the support. The local higher boundary estimate proved in Sections 2--3 of the smooth Dirichlet reading therefore makes \(w_1\) smooth on a smaller collar. Here is its use without a hidden global smoothness assumption. Start with \(w_1\in H^2\). On nested half patches, commute a cutoff through \(A\); its commutator has order one. If \(w_1\) is already in \(H^{r+1}\) on the larger patch, the commutator is in \(H^r\), and the local estimate raises regularity to \(H^{r+2}\) on the smaller patch. For any fixed derivative order a finite nested chain fits between the original collar and a fixed smaller one. This proves all orders there. For \(k>1\), induction gives a smooth right side near the boundary, and the same argument applies. The estimates also give continuous bounds for each fixed collar seminorm in terms of \(\|b\|_2\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}dirichlet-\allowbreak{}wave-\allowbreak{}regularization.\allowbreak{}md:\allowbreak{}191-\allowbreak{}191}
+\unituses{\ref{ma:dirichlet-wave-the-rough-inverse-power-is-a-sum-of-original-positive-inverse-powers-of-interior-L2-data}, \ref{ma:dirichlet-wave-every-further-original-inverse-step-has-the-same-smooth-zero-trace-collar-property}}\end{unitnotes}
+\begin{standing}X is the original compact smooth scalar Dirichlet manifold, dimension n>=1, with smooth boundary and no corners; the boundary may be empty and X need not be connected. P has smooth coefficients, real positive quadratic principal symbol p, is formally self-adjoint for its original positive density, and has its strictly positive homogeneous Dirichlet realization. e\_j is its proved orthonormal eigenbasis, P e\_j=lambda\_j e\_j, lambda\_j>0. A=1+P and a\_j=1+lambda\_j. Pairings with initial data are linear in the datum and conjugate-linear in the test. K is a fixed compact subset of the spatial interior, M>=0 is an integer, and f (and g when used) is supported in K and belongs to H\textasciicircum{}(-2M). All negative norms use fixed compatible local Sobolev charts and the original density. j>=0 is an integer and N>M. \end{standing}
+\begin{lemma}[every A iterate of the regularized datum has a smooth collar representative with zero trace]\label{ma:dirichlet-wave-every-A-iterate-of-the-regularized-datum-has-a-smooth-collar-representative-with-zero-trace}
+Equation (W15) proves that \(A^{-N}f\) is smooth near \(\partial X\), with zero boundary value. More is true: every iterated compatibility condition holds there. For an integer \(j\geq0\), the coefficient identity is
+\end{lemma}
+\begin{proof}
+\begin{equation*}
+A^jA^{-N}f=A^{j+M-N}b+A^{j-N}c.
+\tag{W17}
+\end{equation*}
+
+When an exponent on the right is negative, (W16) makes that term smooth with zero boundary trace. When it is nonnegative, it is a differential operator applied to an interior-supported distribution, so it vanishes on the collar. Thus the right side always has a smooth collar representative with trace zero. Differential equality on interior tests from (W4) identifies it with the corresponding derivative of the smooth collar function \(A^{-N}f\). Since \(P=A-1\), the finite binomial expansion yields
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}dirichlet-\allowbreak{}wave-\allowbreak{}regularization.\allowbreak{}md:\allowbreak{}191-\allowbreak{}198}
+\unituses{\ref{ma:dirichlet-wave-coefficient-multiplication-by-A-and-its-integer-powers-agrees-with-the-interior-differential-action}, \ref{ma:dirichlet-wave-the-rough-inverse-power-is-a-sum-of-original-positive-inverse-powers-of-interior-L2-data}, \ref{ma:dirichlet-wave-every-further-original-inverse-step-has-the-same-smooth-zero-trace-collar-property}, \ref{ma:dirichlet-wave-regularized-rough-initial-data-are-smooth-near-the-boundary-despite-their-nonlocality}}\end{unitnotes}
+\begin{standing}X is the original compact smooth scalar Dirichlet manifold, dimension n>=1, with smooth boundary and no corners; the boundary may be empty and X need not be connected. P has smooth coefficients, real positive quadratic principal symbol p, is formally self-adjoint for its original positive density, and has its strictly positive homogeneous Dirichlet realization. e\_j is its proved orthonormal eigenbasis, P e\_j=lambda\_j e\_j, lambda\_j>0. A=1+P and a\_j=1+lambda\_j. Pairings with initial data are linear in the datum and conjugate-linear in the test. K is a fixed compact subset of the spatial interior, M>=0 is an integer, and f (and g when used) is supported in K and belongs to H\textasciicircum{}(-2M). All negative norms use fixed compatible local Sobolev charts and the original density. j is any nonnegative integer and N>M. \end{standing}
+\begin{lemma}[all iterated Dirichlet compatibility conditions hold for both regularized initial data]\label{ma:dirichlet-wave-all-iterated-Dirichlet-compatibility-conditions-hold-for-both-regularized-initial-data}
+\begin{equation*}
+\begin{gathered}
+ (P^jA^{-N}f)|_{\partial X}=0\\
+ \hbox{for every integer }j\geq0.
+ \end{gathered}
+\tag{W18}
+\end{equation*}
+
+Apply the same proof to \(g\). The regularized initial data may be nonzero away from their original supports, but they are smooth near the boundary and satisfy all these boundary compatibility conditions. No new singular initial covector has appeared at the wall.
+\end{lemma}
+\begin{proof}
+When an exponent on the right is negative, (W16) makes that term smooth with zero boundary trace. When it is nonnegative, it is a differential operator applied to an interior-supported distribution, so it vanishes on the collar. Thus the right side always has a smooth collar representative with trace zero. Differential equality on interior tests from (W4) identifies it with the corresponding derivative of the smooth collar function \(A^{-N}f\). Since \(P=A-1\), the finite binomial expansion yields
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}dirichlet-\allowbreak{}wave-\allowbreak{}regularization.\allowbreak{}md:\allowbreak{}200-\allowbreak{}208}
+\unituses{\ref{ma:dirichlet-wave-every-A-iterate-of-the-regularized-datum-has-a-smooth-collar-representative-with-zero-trace}}\end{unitnotes}
+\begin{standing}X is the original compact smooth scalar Dirichlet manifold, dimension n>=1, with smooth boundary and no corners; the boundary may be empty and X need not be connected. P has smooth coefficients, real positive quadratic principal symbol p, is formally self-adjoint for its original positive density, and has its strictly positive homogeneous Dirichlet realization. e\_j is its proved orthonormal eigenbasis, P e\_j=lambda\_j e\_j, lambda\_j>0. A=1+P and a\_j=1+lambda\_j. Pairings with initial data are linear in the datum and conjugate-linear in the test. K is a fixed compact subset of the spatial interior, M>=0 is an integer, and f (and g when used) is supported in K and belongs to H\textasciicircum{}(-2M). All negative norms use fixed compatible local Sobolev charts and the original density. N>M. \end{standing}
+\begin{theorem}[the full collar regularity and all iterate compatibility result]\label{ma:dirichlet-wave-the-full-collar-regularity-and-all-iterate-compatibility-result}
+Let \(b\in L^2\) be supported in a fixed compact interior set, and put \(w_k=A^{-k}b\), \(k\geq1\). Each \(w_k\) belongs to \(D(A)\) and solves
+
+\begin{equation*}
+\begin{gathered}
+ Aw_1=b,\qquad Aw_k=w_{k-1}\ (k>1),\\
+ w_k|_{\partial X}=0.
+ \end{gathered}
+\tag{W16}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+The first right side is zero on a collar disjoint from the support. The local higher boundary estimate proved in Sections 2--3 of the smooth Dirichlet reading therefore makes \(w_1\) smooth on a smaller collar. Here is its use without a hidden global smoothness assumption. Start with \(w_1\in H^2\). On nested half patches, commute a cutoff through \(A\); its commutator has order one. If \(w_1\) is already in \(H^{r+1}\) on the larger patch, the commutator is in \(H^r\), and the local estimate raises regularity to \(H^{r+2}\) on the smaller patch. For any fixed derivative order a finite nested chain fits between the original collar and a fixed smaller one. This proves all orders there. For \(k>1\), induction gives a smooth right side near the boundary, and the same argument applies. The estimates also give continuous bounds for each fixed collar seminorm in terms of \(\|b\|_2\).
+
+Equation (W15) proves that \(A^{-N}f\) is smooth near \(\partial X\), with zero boundary value. More is true: every iterated compatibility condition holds there. For an integer \(j\geq0\), the coefficient identity is
+
+\begin{equation*}
+A^jA^{-N}f=A^{j+M-N}b+A^{j-N}c.
+\tag{W17}
+\end{equation*}
+
+When an exponent on the right is negative, (W16) makes that term smooth with zero boundary trace. When it is nonnegative, it is a differential operator applied to an interior-supported distribution, so it vanishes on the collar. Thus the right side always has a smooth collar representative with trace zero. Differential equality on interior tests from (W4) identifies it with the corresponding derivative of the smooth collar function \(A^{-N}f\). Since \(P=A-1\), the finite binomial expansion yields
+
+\begin{equation*}
+\begin{gathered}
+ (P^jA^{-N}f)|_{\partial X}=0\\
+ \hbox{for every integer }j\geq0.
+ \end{gathered}
+\tag{W18}
+\end{equation*}
+
+Apply the same proof to \(g\). The regularized initial data may be nonzero away from their original supports, but they are smooth near the boundary and satisfy all these boundary compatibility conditions. No new singular initial covector has appeared at the wall.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}dirichlet-\allowbreak{}wave-\allowbreak{}regularization.\allowbreak{}md:\allowbreak{}179-\allowbreak{}208}
+\unituses{\ref{ma:dirichlet-wave-each-positive-inverse-step-solves-the-original-zero-value-Dirichlet-equation}, \ref{ma:dirichlet-wave-nested-local-boundary-estimates-make-the-first-inverse-smooth-on-one-fixed-smaller-collar}, \ref{ma:dirichlet-wave-every-further-original-inverse-step-has-the-same-smooth-zero-trace-collar-property}, \ref{ma:dirichlet-wave-regularized-rough-initial-data-are-smooth-near-the-boundary-despite-their-nonlocality}, \ref{ma:dirichlet-wave-every-A-iterate-of-the-regularized-datum-has-a-smooth-collar-representative-with-zero-trace}, \ref{ma:dirichlet-wave-all-iterated-Dirichlet-compatibility-conditions-hold-for-both-regularized-initial-data}}\end{unitnotes}
+
 \section{Reflection and actual boundary layer traces}
 \begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. The example is one-dimensional of orderzero and is localized with proper support.\end{standing}
 \begin{unit}[conormal final vanishing boundary values of symbol components do not replace normal base jets]\label{ma:conormal-final-vanishing-boundary-values-of-symbol-components-do-not-replace-normal-base-jets}
@@ -366,6 +653,266 @@ Put \(P=b(t,z)Q\), where the leading symbol of \(Q\) is \((\tau^2+|\eta|^2)^{-1}
 \end{proof}
 \begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}conormal-\allowbreak{}transmission.\allowbreak{}md:\allowbreak{}689-\allowbreak{}689}
 \unituses{\ref{ma:conormal-final-every-two-sided-normal-derivative-layer-has-the-exact-full-leibniz-symbol}, \ref{ma:conormal-final-all-higher-layer-traces-have-full-tangential-order-and-every-homogeneous-remainder}, \ref{ma:conormal-final-the-rational-layer-model-has-the-exact-simple-first-and-second-normal-trace-symbols}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
+\section{Smooth dirichlet boundary induction and original domains}
+\begin{standing}X is a compact smooth n-dimensional manifold, n>=1, with smooth boundary and no corners. The boundary may be empty and X need not be connected. The zero Hilbert space is handled separately. A fixed smooth positive density rho trivializes half densities as h=u rho\textasciicircum{}(1/2); all L2 norms and inner products use rho and are linear first. Local Fourier transforms are unitary. P is the original scalar smooth second-order operator, formally symmetric on half densities, with real strictly positive quadratic principal symbol; its homogeneous Dirichlet realization is assumed strictly positive. H\_0\textasciicircum{}1 is the H1 closure of smooth interior functions, and all Sobolev orders in the boundary induction are nonnegative integers. \end{standing}
+\begin{lemma}[the principal density divergence and lower order form retain the original half density trivialization]\label{ma:smooth-dirichlet-the-principal-density-divergence-and-lower-order-form-retain-the-original-half-density-trivialization}
+Fix an auxiliary smooth Riemannian norm on covectors. Compactness and positivity of \(p\) give a uniform ellipticity constant \(\theta>0\). In the \(\rho\) trivialization there is a global expression
+\begin{equation*}
+P u=-\rho^{-1}\partial_i(\rho a^{ij}\partial_j u)
+                +b^i\partial_i u+c u,
+\tag{9}
+\end{equation*}
+in coordinates, with \(a^{ij}\) real symmetric positive, and smooth possibly complex lower-order coefficients. Intrinsically the first term is the density divergence of the principal tensor; subtracting it from \(P\) leaves an operator of order at most one. The expression (9) is coordinate notation for that global fact.
+
+Its form on \(H_0^1\) is
+\begin{equation*}
+q(u,v)=\int_X a^{ij}\partial_ju\,\overline{\partial_iv}\,\rho
+       +\int_X(b^i\partial_i u+c u)\overline v\,\rho.
+\tag{10}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}smooth-\allowbreak{}dirichlet-\allowbreak{}powers.\allowbreak{}md:\allowbreak{}103-\allowbreak{}116}
+\unituses{\ref{ma:smooth-dirichlet-finite-chart-Sobolev-norms-and-differential-actions-retain-the-original-density}, \ref{ma:nonlinear-change-of-variables-including-completed-lebesgue-measures-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}X is a compact smooth n-dimensional manifold, n>=1, with smooth boundary and no corners. The boundary may be empty and X need not be connected. The zero Hilbert space is handled separately. A fixed smooth positive density rho trivializes half densities as h=u rho\textasciicircum{}(1/2); all L2 norms and inner products use rho and are linear first. Local Fourier transforms are unitary. P is the original scalar smooth second-order operator, formally symmetric on half densities, with real strictly positive quadratic principal symbol; its homogeneous Dirichlet realization is assumed strictly positive. H\_0\textasciicircum{}1 is the H1 closure of smooth interior functions, and all Sobolev orders in the boundary induction are nonnegative integers. u belongs to H\_0\textasciicircum{}1 and Pu=f in L2. \end{standing}
+\begin{lemma}[a general weak Dirichlet solution has the H1 bound before second derivatives]\label{ma:smooth-dirichlet-a-general-weak-Dirichlet-solution-has-the-H1-bound-before-second-derivatives}
+
+\end{lemma}
+\begin{proof}
+The distribution identity first gives \(q(u,v)=(f,v)\) on smooth interior tests, and then on all \(H_0^1\) tests by continuity. Take \(v=u\) in (11) to obtain
+\begin{equation*}
+\|u\|_{H^1}\leq C(\|f\|_2+\|u\|_2).
+\tag{13}
+\end{equation*}
+For example (11) bounds \(a_0\|du\|_2^2\) by \(\|f\|_2\|u\|_2+C_0\|u\|_2^2\), which implies (13).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}smooth-\allowbreak{}dirichlet-\allowbreak{}powers.\allowbreak{}md:\allowbreak{}132-\allowbreak{}137}
+\unituses{\ref{ma:smooth-dirichlet-the-original-Dirichlet-form-is-bounded-Hermitian-and-coercive-after-a-scalar-shift}}\end{unitnotes}
+\begin{standing}X is a compact smooth n-dimensional manifold, n>=1, with smooth boundary and no corners. The boundary may be empty and X need not be connected. The zero Hilbert space is handled separately. A fixed smooth positive density rho trivializes half densities as h=u rho\textasciicircum{}(1/2); all L2 norms and inner products use rho and are linear first. Local Fourier transforms are unitary. P is the original scalar smooth second-order operator, formally symmetric on half densities, with real strictly positive quadratic principal symbol; its homogeneous Dirichlet realization is assumed strictly positive. H\_0\textasciicircum{}1 is the H1 closure of smooth interior functions, and all Sobolev orders in the boundary induction are nonnegative integers. \end{standing}
+\begin{lemma}[membership in every Dirichlet power domain gives smoothness up to the boundary]\label{ma:smooth-dirichlet-membership-in-every-Dirichlet-power-domain-gives-smoothness-up-to-the-boundary}
+For \(u\in\bigcap_mD(P^m)\), (22) gives every integer Sobolev order and the zero trace of every iterate. Smoothness up to the boundary follows directly from the Fourier argument in Section 6 applied to derivatives: for a chart extension in sufficiently large \(H^k\), \(\xi^\alpha\widehat v\in L^1\) when \(k>|\alpha|+n/2\), by weighted Cauchy--Schwarz. Fourier inversion and dominated convergence give continuous derivatives through any prescribed finite order. Every eigenfunction belongs to every power domain because \(P^m h_j=\lambda_j^m h_j\), and is therefore smooth up to the boundary, with homogeneous Dirichlet value.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}smooth-\allowbreak{}dirichlet-\allowbreak{}powers.\allowbreak{}md:\allowbreak{}275-\allowbreak{}275}
+\unituses{\ref{ma:smooth-dirichlet-every-Dirichlet-power-graph-norm-is-equivalent-to-the-indicated-even-Sobolev-norm}, \ref{ma:smooth-dirichlet-one-reflection-extension-is-simultaneously-bounded-on-Hk-and-L2}, \ref{ma:Schwartz-Plancherel-extends-to-both-inverse-L2-maps-and-identifies-B21-with-L2-in-its-original-norm}, \ref{ma:sobolev-order-exact-bracket-integrability}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}X is a compact smooth n-dimensional manifold, n>=1, with smooth boundary and no corners. The boundary may be empty and X need not be connected. The zero Hilbert space is handled separately. A fixed smooth positive density rho trivializes half densities as h=u rho\textasciicircum{}(1/2); all L2 norms and inner products use rho and are linear first. Local Fourier transforms are unitary. P is the original scalar smooth second-order operator, formally symmetric on half densities, with real strictly positive quadratic principal symbol; its homogeneous Dirichlet realization is assumed strictly positive. H\_0\textasciicircum{}1 is the H1 closure of smooth interior functions, and all Sobolev orders in the boundary induction are nonnegative integers. Work on a nested boundary chart and put w=u composed with psi. \end{standing}
+\begin{lemma}[the general operator flattens to the exact real positive divergence equation with L2 forcing]\label{ma:smooth-dirichlet-the-general-operator-flattens-to-the-exact-real-positive-divergence-equation-with-L2-forcing}
+Flatten a boundary patch. Change variables in the weak form, including the smooth positive density Jacobian \(J\). Its leading part becomes \(-\partial_i(A_{ij}\partial_jw)\) for a smooth real symmetric matrix \(A\) with \(A\geq\theta_1I\). The lower terms have smooth bounded coefficients \(B_i,C\), and the equation is
+\begin{equation*}
+-\partial_i(A_{ij}\partial_jw)
+       =J(f\circ\psi)-B_i\partial_iw-Cw=:F_0\in L^2.
+\tag{14}
+\end{equation*}
+The weak change of variables is justified first on the \(H_0^1\) approximants, then by their \(H^1\) limits. Equation (14) has exactly the coefficient and right-side hypotheses of equations (10)--(13) of the full second-order proof. On nested patches use its test \(-\delta_{-h}^k(\eta^2\delta_h^kw)\), \(k<n\). Lemma 1.2 or the transformed \(H_0^1\) approximants make this test admissible. Its discrete product rule, real ellipticity and absorption give
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}smooth-\allowbreak{}dirichlet-\allowbreak{}powers.\allowbreak{}md:\allowbreak{}139-\allowbreak{}145}
+\unituses{\ref{ma:smooth-dirichlet-the-principal-density-divergence-and-lower-order-form-retain-the-original-half-density-trivialization}, \ref{ma:nonlinear-change-of-variables-including-completed-lebesgue-measures-an01}, \ref{ma:dirichlet-domain-smooth-boundary-flattening-gives-the-exact-positive-divergence-matrix-and-weak-form}}\end{unitnotes}
+\begin{standing}X is a compact smooth n-dimensional manifold, n>=1, with smooth boundary and no corners. The boundary may be empty and X need not be connected. The zero Hilbert space is handled separately. A fixed smooth positive density rho trivializes half densities as h=u rho\textasciicircum{}(1/2); all L2 norms and inner products use rho and are linear first. Local Fourier transforms are unitary. P is the original scalar smooth second-order operator, formally symmetric on half densities, with real strictly positive quadratic principal symbol; its homogeneous Dirichlet realization is assumed strictly positive. H\_0\textasciicircum{}1 is the H1 closure of smooth interior functions, and all Sobolev orders in the boundary induction are nonnegative integers. \end{standing}
+\begin{lemma}[every original Dirichlet eigenfunction is smooth up to the boundary]\label{ma:smooth-dirichlet-every-original-Dirichlet-eigenfunction-is-smooth-up-to-the-boundary}
+For \(u\in\bigcap_mD(P^m)\), (22) gives every integer Sobolev order and the zero trace of every iterate. Smoothness up to the boundary follows directly from the Fourier argument in Section 6 applied to derivatives: for a chart extension in sufficiently large \(H^k\), \(\xi^\alpha\widehat v\in L^1\) when \(k>|\alpha|+n/2\), by weighted Cauchy--Schwarz. Fourier inversion and dominated convergence give continuous derivatives through any prescribed finite order. Every eigenfunction belongs to every power domain because \(P^m h_j=\lambda_j^m h_j\), and is therefore smooth up to the boundary, with homogeneous Dirichlet value.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}smooth-\allowbreak{}dirichlet-\allowbreak{}powers.\allowbreak{}md:\allowbreak{}275-\allowbreak{}275}
+\unituses{\ref{ma:smooth-dirichlet-diagonal-spectral-multipliers-and-ordered-products-retain-all-maximal-domain-restrictions}, \ref{ma:smooth-dirichlet-membership-in-every-Dirichlet-power-domain-gives-smoothness-up-to-the-boundary}}\end{unitnotes}
+\begin{standing}X is a compact smooth n-dimensional manifold, n>=1, with smooth boundary and no corners. The boundary may be empty and X need not be connected. The zero Hilbert space is handled separately. A fixed smooth positive density rho trivializes half densities as h=u rho\textasciicircum{}(1/2); all L2 norms and inner products use rho and are linear first. Local Fourier transforms are unitary. P is the original scalar smooth second-order operator, formally symmetric on half densities, with real strictly positive quadratic principal symbol; its homogeneous Dirichlet realization is assumed strictly positive. H\_0\textasciicircum{}1 is the H1 closure of smooth interior functions, and all Sobolev orders in the boundary induction are nonnegative integers. \end{standing}
+\begin{lemma}[the checked quotient and normal recovery steps give general second order boundary regularity]\label{ma:smooth-dirichlet-the-checked-quotient-and-normal-recovery-steps-give-general-second-order-boundary-regularity}
+The weak change of variables is justified first on the \(H_0^1\) approximants, then by their \(H^1\) limits. Equation (14) has exactly the coefficient and right-side hypotheses of equations (10)--(13) of the full second-order proof. On nested patches use its test \(-\delta_{-h}^k(\eta^2\delta_h^kw)\), \(k<n\). Lemma 1.2 or the transformed \(H_0^1\) approximants make this test admissible. Its discrete product rule, real ellipticity and absorption give
+\[
+ \|\eta\delta_h^k\nabla w\|_2
+       \leq C(\|F_0\|_2+\|w\|_{H^1}).
+\]
+The bounded derivative functional in that proof supplies all second derivatives with a tangential factor. Expanding (14) then supplies the last one:
+\begin{equation*}
+A_{nn}\partial_n^2w
+ =-F_0-\sum_{(i,j)\ne(n,n)}A_{ij}\partial_i\partial_jw
+                -\sum_{i,j}(\partial_iA_{ij})\partial_jw.
+\tag{15}
+\end{equation*}
+Since \(A_{nn}\geq\theta_1\), its smooth reciprocal identifies this distribution derivative with a bounded \(L^2\) function. In dimension one the omitted-index sum is empty, so this step supplies the entire second derivative. On interior patches the quotient argument uses every direction and gives all second derivatives directly. Smooth lower terms have been moved to \(F_0\), which is bounded by \(C(\|f\|_2+\|u\|_{H^1})\); no derivative of \(f\) is used here.
+
+The weak coordinate formula (14) in the second-order provider transforms these derivatives back. More generally Lemma 1.1 proves the same chain rule by \(H^2\) approximation in a chart. Its coefficients and Jacobians are bounded on the compact supports. A finite covering therefore gives \(\|u\|_{H^2}\leq C(\|f\|_2+\|u\|_{H^1})\). Finally (13) proves (12). \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}smooth-\allowbreak{}dirichlet-\allowbreak{}powers.\allowbreak{}md:\allowbreak{}145-\allowbreak{}159}
+\unituses{\ref{ma:smooth-dirichlet-the-general-operator-flattens-to-the-exact-real-positive-divergence-equation-with-L2-forcing}, \ref{ma:dirichlet-domain-translations-and-difference-quotients-have-the-exact-weak-derivative-product-and-adjoint-signs}, \ref{ma:dirichlet-domain-an-H1-derivative-bounds-local-difference-quotients-on-the-full-segment-enlargement}, \ref{ma:dirichlet-domain-uniform-local-L2-difference-quotient-bounds-produce-the-signed-weak-derivative}, \ref{ma:dirichlet-domain-tangential-difference-quotient-tests-are-admissible-without-a-prior-trace-theorem}, \ref{ma:dirichlet-domain-the-tangential-energy-test-gives-a-uniform-first-difference-bound-for-the-whole-gradient}, \ref{ma:dirichlet-domain-the-tangential-bound-recovers-every-second-derivative-with-at-least-one-tangential-index}, \ref{ma:dirichlet-domain-the-positive-normal-coefficient-recovers-the-last-second-weak-derivative}, \ref{ma:dirichlet-domain-weak-H2-coordinate-transformation-is-justified-by-interior-mollification-and-exhaustion}, \ref{ma:smooth-dirichlet-a-general-weak-Dirichlet-solution-has-the-H1-bound-before-second-derivatives}}\end{unitnotes}
+\begin{standing}The half-space is R\textasciicircum{}n\_+, n>=1, with its Euclidean coordinates and Lebesgue measure; local supports stay away from artificial chart edges. Sobolev norms use weak derivatives, and no boundary value condition is assumed unless stated. The local operator has real positive second-order principal coefficients and smooth bounded lower terms. The H1 solution has zero value trace on the flat face and L2 forcing; nested patches are fixed. \end{standing}
+\begin{lemma}[the local zero face H2 estimate does not require formal self adjointness]\label{ma:smooth-dirichlet-the-local-zero-face-H2-estimate-does-not-require-formal-self-adjointness}
+The local difference-quotient argument following (13) also proves the local second-order estimate needed for differentiated functions: an \(H^1\) solution on a half patch, with zero trace on its flat face and \(L^2\) right side, has \(H^2\) regularity on a smaller half patch, bounded by that right side and its \(H^1\) norm on a larger patch. Insert a cutoff supported away from artificial edges when forming the tests. A cutoff commutator is of order one and hence is controlled by that \(H^1\) norm. Symmetry is needed for (13); this local regularity estimate only needs real positive principal coefficients and bounded smooth lower terms.
+\end{lemma}
+\begin{proof}
+Flatten a boundary patch. Change variables in the weak form, including the smooth positive density Jacobian \(J\). Its leading part becomes \(-\partial_i(A_{ij}\partial_jw)\) for a smooth real symmetric matrix \(A\) with \(A\geq\theta_1I\). The lower terms have smooth bounded coefficients \(B_i,C\), and the equation is
+\begin{equation*}
+-\partial_i(A_{ij}\partial_jw)
+       =J(f\circ\psi)-B_i\partial_iw-Cw=:F_0\in L^2.
+\tag{14}
+\end{equation*}
+The weak change of variables is justified first on the \(H_0^1\) approximants, then by their \(H^1\) limits. Equation (14) has exactly the coefficient and right-side hypotheses of equations (10)--(13) of the full second-order proof. On nested patches use its test \(-\delta_{-h}^k(\eta^2\delta_h^kw)\), \(k<n\). Lemma 1.2 or the transformed \(H_0^1\) approximants make this test admissible. Its discrete product rule, real ellipticity and absorption give
+\[
+ \|\eta\delta_h^k\nabla w\|_2
+       \leq C(\|F_0\|_2+\|w\|_{H^1}).
+\]
+The bounded derivative functional in that proof supplies all second derivatives with a tangential factor. Expanding (14) then supplies the last one:
+\begin{equation*}
+A_{nn}\partial_n^2w
+ =-F_0-\sum_{(i,j)\ne(n,n)}A_{ij}\partial_i\partial_jw
+                -\sum_{i,j}(\partial_iA_{ij})\partial_jw.
+\tag{15}
+\end{equation*}
+Since \(A_{nn}\geq\theta_1\), its smooth reciprocal identifies this distribution derivative with a bounded \(L^2\) function. In dimension one the omitted-index sum is empty, so this step supplies the entire second derivative. On interior patches the quotient argument uses every direction and gives all second derivatives directly. Smooth lower terms have been moved to \(F_0\), which is bounded by \(C(\|f\|_2+\|u\|_{H^1})\); no derivative of \(f\) is used here.
+
+The weak coordinate formula (14) in the second-order provider transforms these derivatives back. More generally Lemma 1.1 proves the same chain rule by \(H^2\) approximation in a chart. Its coefficients and Jacobians are bounded on the compact supports. A finite covering therefore gives \(\|u\|_{H^2}\leq C(\|f\|_2+\|u\|_{H^1})\). Finally (13) proves (12).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}smooth-\allowbreak{}dirichlet-\allowbreak{}powers.\allowbreak{}md:\allowbreak{}161-\allowbreak{}161}
+\unituses{\ref{ma:smooth-dirichlet-the-complete-trace-commutation-and-zero-boundary-energy-characterization}, \ref{ma:smooth-dirichlet-the-general-operator-flattens-to-the-exact-real-positive-divergence-equation-with-L2-forcing}, \ref{ma:dirichlet-domain-translations-and-difference-quotients-have-the-exact-weak-derivative-product-and-adjoint-signs}, \ref{ma:dirichlet-domain-an-H1-derivative-bounds-local-difference-quotients-on-the-full-segment-enlargement}, \ref{ma:dirichlet-domain-uniform-local-L2-difference-quotient-bounds-produce-the-signed-weak-derivative}, \ref{ma:dirichlet-domain-the-tangential-energy-test-gives-a-uniform-first-difference-bound-for-the-whole-gradient}, \ref{ma:dirichlet-domain-the-positive-normal-coefficient-recovers-the-last-second-weak-derivative}, \ref{ma:dirichlet-domain-weak-H2-coordinate-transformation-is-justified-by-interior-mollification-and-exhaustion}}\end{unitnotes}
+\begin{standing}X is a compact smooth n-dimensional manifold, n>=1, with smooth boundary and no corners. The boundary may be empty and X need not be connected. The zero Hilbert space is handled separately. A fixed smooth positive density rho trivializes half densities as h=u rho\textasciicircum{}(1/2); all L2 norms and inner products use rho and are linear first. Local Fourier transforms are unitary. P is the original scalar smooth second-order operator, formally symmetric on half densities, with real strictly positive quadratic principal symbol; its homogeneous Dirichlet realization is assumed strictly positive. H\_0\textasciicircum{}1 is the H1 closure of smooth interior functions, and all Sobolev orders in the boundary induction are nonnegative integers. u is H\_0\textasciicircum{}1 and Pu=f in L2. \end{standing}
+\begin{theorem}[the general second order Dirichlet estimate holds on the original energy space]\label{ma:smooth-dirichlet-the-general-second-order-Dirichlet-estimate-holds-on-the-original-energy-space}
+If \(u\in H_0^1(X)\) and \(Pu=f\in L^2(X,\rho)\) in distributions, then
+\begin{equation*}
+u\in H^2(X),\qquad
+ \|u\|_{H^2}\leq C(\|f\|_2+\|u\|_2).
+\tag{12}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+The distribution identity first gives \(q(u,v)=(f,v)\) on smooth interior tests, and then on all \(H_0^1\) tests by continuity. Take \(v=u\) in (11) to obtain
+\begin{equation*}
+\|u\|_{H^1}\leq C(\|f\|_2+\|u\|_2).
+\tag{13}
+\end{equation*}
+For example (11) bounds \(a_0\|du\|_2^2\) by \(\|f\|_2\|u\|_2+C_0\|u\|_2^2\), which implies (13).
+
+Flatten a boundary patch. Change variables in the weak form, including the smooth positive density Jacobian \(J\). Its leading part becomes \(-\partial_i(A_{ij}\partial_jw)\) for a smooth real symmetric matrix \(A\) with \(A\geq\theta_1I\). The lower terms have smooth bounded coefficients \(B_i,C\), and the equation is
+\begin{equation*}
+-\partial_i(A_{ij}\partial_jw)
+       =J(f\circ\psi)-B_i\partial_iw-Cw=:F_0\in L^2.
+\tag{14}
+\end{equation*}
+The weak change of variables is justified first on the \(H_0^1\) approximants, then by their \(H^1\) limits. Equation (14) has exactly the coefficient and right-side hypotheses of equations (10)--(13) of the full second-order proof. On nested patches use its test \(-\delta_{-h}^k(\eta^2\delta_h^kw)\), \(k<n\). Lemma 1.2 or the transformed \(H_0^1\) approximants make this test admissible. Its discrete product rule, real ellipticity and absorption give
+\[
+ \|\eta\delta_h^k\nabla w\|_2
+       \leq C(\|F_0\|_2+\|w\|_{H^1}).
+\]
+The bounded derivative functional in that proof supplies all second derivatives with a tangential factor. Expanding (14) then supplies the last one:
+\begin{equation*}
+A_{nn}\partial_n^2w
+ =-F_0-\sum_{(i,j)\ne(n,n)}A_{ij}\partial_i\partial_jw
+                -\sum_{i,j}(\partial_iA_{ij})\partial_jw.
+\tag{15}
+\end{equation*}
+Since \(A_{nn}\geq\theta_1\), its smooth reciprocal identifies this distribution derivative with a bounded \(L^2\) function. In dimension one the omitted-index sum is empty, so this step supplies the entire second derivative. On interior patches the quotient argument uses every direction and gives all second derivatives directly. Smooth lower terms have been moved to \(F_0\), which is bounded by \(C(\|f\|_2+\|u\|_{H^1})\); no derivative of \(f\) is used here.
+
+The weak coordinate formula (14) in the second-order provider transforms these derivatives back. More generally Lemma 1.1 proves the same chain rule by \(H^2\) approximation in a chart. Its coefficients and Jacobians are bounded on the compact supports. A finite covering therefore gives \(\|u\|_{H^2}\leq C(\|f\|_2+\|u\|_{H^1})\). Finally (13) proves (12). \(\square\)
+
+The local difference-quotient argument following (13) also proves the local second-order estimate needed for differentiated functions: an \(H^1\) solution on a half patch, with zero trace on its flat face and \(L^2\) right side, has \(H^2\) regularity on a smaller half patch, bounded by that right side and its \(H^1\) norm on a larger patch. Insert a cutoff supported away from artificial edges when forming the tests. A cutoff commutator is of order one and hence is controlled by that \(H^1\) norm. Symmetry is needed for (13); this local regularity estimate only needs real positive principal coefficients and bounded smooth lower terms.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}smooth-\allowbreak{}dirichlet-\allowbreak{}powers.\allowbreak{}md:\allowbreak{}125-\allowbreak{}130}
+\unituses{\ref{ma:smooth-dirichlet-the-principal-density-divergence-and-lower-order-form-retain-the-original-half-density-trivialization}, \ref{ma:smooth-dirichlet-the-original-Dirichlet-form-is-bounded-Hermitian-and-coercive-after-a-scalar-shift}, \ref{ma:smooth-dirichlet-a-general-weak-Dirichlet-solution-has-the-H1-bound-before-second-derivatives}, \ref{ma:smooth-dirichlet-the-general-operator-flattens-to-the-exact-real-positive-divergence-equation-with-L2-forcing}, \ref{ma:smooth-dirichlet-the-checked-quotient-and-normal-recovery-steps-give-general-second-order-boundary-regularity}, \ref{ma:smooth-dirichlet-the-local-zero-face-H2-estimate-does-not-require-formal-self-adjointness}}\end{unitnotes}
+\begin{standing}X is a compact smooth n-dimensional manifold, n>=1, with smooth boundary and no corners. The boundary may be empty and X need not be connected. The zero Hilbert space is handled separately. A fixed smooth positive density rho trivializes half densities as h=u rho\textasciicircum{}(1/2); all L2 norms and inner products use rho and are linear first. Local Fourier transforms are unitary. P is the original scalar smooth second-order operator, formally symmetric on half densities, with real strictly positive quadratic principal symbol; its homogeneous Dirichlet realization is assumed strictly positive. H\_0\textasciicircum{}1 is the H1 closure of smooth interior functions, and all Sobolev orders in the boundary induction are nonnegative integers. r>=1 and the theorem is known through r-1; f belongs to H\textasciicircum{}r. \end{standing}
+\begin{lemma}[the higher boundary induction first establishes the lower Sobolev membership]\label{ma:smooth-dirichlet-the-higher-boundary-induction-first-establishes-the-lower-Sobolev-membership}
+
+\end{lemma}
+\begin{proof}
+The case \(r=0\) is Lemma 2.1. Suppose \(r\geq1\) and the result through \(r-1\) is established. Since \(f\in H^{r-1}\), the induction hypothesis already gives \(u\in H^{r+1}\). This prior membership justifies every commutator below.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}smooth-\allowbreak{}dirichlet-\allowbreak{}powers.\allowbreak{}md:\allowbreak{}173-\allowbreak{}173}
+\unituses{\ref{ma:smooth-dirichlet-the-general-second-order-Dirichlet-estimate-holds-on-the-original-energy-space}}\end{unitnotes}
+\begin{standing}X is a compact smooth n-dimensional manifold, n>=1, with smooth boundary and no corners. The boundary may be empty and X need not be connected. The zero Hilbert space is handled separately. A fixed smooth positive density rho trivializes half densities as h=u rho\textasciicircum{}(1/2); all L2 norms and inner products use rho and are linear first. Local Fourier transforms are unitary. P is the original scalar smooth second-order operator, formally symmetric on half densities, with real strictly positive quadratic principal symbol; its homogeneous Dirichlet realization is assumed strictly positive. H\_0\textasciicircum{}1 is the H1 closure of smooth interior functions, and all Sobolev orders in the boundary induction are nonnegative integers. In a flattened chart Lw=F, F is H\textasciicircum{}r, gamma is tangential with length r, and [L,D]=LD-DL. \end{standing}
+\begin{lemma}[the tangential differentiated equation has a commutator of order at most r plus one]\label{ma:smooth-dirichlet-the-tangential-differentiated-equation-has-a-commutator-of-order-at-most-r-plus-one}
+On a flattened boundary chart write the distribution equation as \(Lw=F\), where \(L\) has smooth positive second-order coefficients and \(F\) is the transformed \(f\) (including a smooth Jacobian if the equation was multiplied by it). Then \(F\in H^r\). For a tangential multi-index \(\gamma\) of length \(r\), \(v=\partial'^\gamma w\in H^1\). Lemma 1.2 gives \(Tv=\partial'^\gamma Tw=0\). In distributions,
+\begin{equation*}
+L\partial'^\gamma w
+   =\partial'^\gamma F+[L,\partial'^\gamma]w.
+\tag{17}
+\end{equation*}
+Use the convention \([L,D]=LD-DL\). Expanding the product rule, the top derivatives in \(L D w\) and \(D L w\) cancel. Every remaining term differentiates a coefficient at least once, so the commutator has order at most \(r+1\). Its \(L^2\) norm is at most \(C\|w\|_{H^{r+1}}\). The differentiated right side is thus in \(L^2\), with bound \(C(\|F\|_{H^r}+\|w\|_{H^{r+1}})\).
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}smooth-\allowbreak{}dirichlet-\allowbreak{}powers.\allowbreak{}md:\allowbreak{}175-\allowbreak{}181}
+\unituses{\ref{ma:smooth-dirichlet-localized-tangential-derivatives-of-zero-trace-data-are-admissible-energy-functions}, \ref{ma:smooth-dirichlet-the-higher-boundary-induction-first-establishes-the-lower-Sobolev-membership}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}X is a compact smooth n-dimensional manifold, n>=1, with smooth boundary and no corners. The boundary may be empty and X need not be connected. The zero Hilbert space is handled separately. A fixed smooth positive density rho trivializes half densities as h=u rho\textasciicircum{}(1/2); all L2 norms and inner products use rho and are linear first. Local Fourier transforms are unitary. P is the original scalar smooth second-order operator, formally symmetric on half densities, with real strictly positive quadratic principal symbol; its homogeneous Dirichlet realization is assumed strictly positive. H\_0\textasciicircum{}1 is the H1 closure of smooth interior functions, and all Sobolev orders in the boundary induction are nonnegative integers. r>=1 and the local induction hypotheses hold. \end{standing}
+\begin{lemma}[tangential differentiation recovers all highest derivatives with at most two normal factors]\label{ma:smooth-dirichlet-tangential-differentiation-recovers-all-highest-derivatives-with-at-most-two-normal-factors}
+Apply the local second-order estimate of Section 2 to \(v\) on nested half patches. An artificial-edge cutoff has commutator of order one on \(v\), bounded by \(\|v\|_{H^1}\leq C\|w\|_{H^{r+1}}\). It follows that every derivative of \(w\) of total order \(r+2\) containing at most two normal factors belongs to \(L^2\) on a smaller patch, with the same bound: such a derivative has at least \(r\) tangential factors, which can be assigned to \(\gamma\), and its two remaining differentiations are supplied by \(v\in H^2\).
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}smooth-\allowbreak{}dirichlet-\allowbreak{}powers.\allowbreak{}md:\allowbreak{}183-\allowbreak{}183}
+\unituses{\ref{ma:smooth-dirichlet-the-local-zero-face-H2-estimate-does-not-require-formal-self-adjointness}, \ref{ma:smooth-dirichlet-the-tangential-differentiated-equation-has-a-commutator-of-order-at-most-r-plus-one}}\end{unitnotes}
+\begin{standing}X is a compact smooth n-dimensional manifold, n>=1, with smooth boundary and no corners. The boundary may be empty and X need not be connected. The zero Hilbert space is handled separately. A fixed smooth positive density rho trivializes half densities as h=u rho\textasciicircum{}(1/2); all L2 norms and inner products use rho and are linear first. Local Fourier transforms are unitary. P is the original scalar smooth second-order operator, formally symmetric on half densities, with real strictly positive quadratic principal symbol; its homogeneous Dirichlet realization is assumed strictly positive. H\_0\textasciicircum{}1 is the H1 closure of smooth interior functions, and all Sobolev orders in the boundary induction are nonnegative integers. A target derivative is partial\_prime\textasciicircum{}beta partial\_n\textasciicircum{}j w, |beta|+j=r+2, j>=3. The isolated coefficient a\_nn has a common positive lower bound. \end{standing}
+\begin{lemma}[a second induction on normal count recovers all remaining highest weak derivatives]\label{ma:smooth-dirichlet-a-second-induction-on-normal-count-recovers-all-remaining-highest-weak-derivatives}
+It remains to recover derivatives with three or more normal factors. Expand the equation into nondivergence form and solve for the second normal derivative:
+\begin{equation*}
+a_{nn}\partial_n^2w
+   =-F-\sum_{(i,j)\ne(n,n)}a_{ij}\partial_i\partial_jw
+          +\sum_i d_i\partial_iw+d_0w,
+ \qquad a_{nn}\geq\theta_1>0.
+\tag{18}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The \(d_i,d_0\) are smooth and include derivatives of principal coefficients. Let a target derivative be \(\partial'^\beta\partial_n^jw\) with \(|\beta|+j=r+2\) and \(j\geq3\). Differentiate (18) by \(D=\partial'^\beta\partial_n^{j-2}\), of total order \(r\). On the left its leading term is \(a_{nn}\partial'^\beta\partial_n^jw\); every other product term differentiates \(a_{nn}\) and contains a derivative of \(w\) of total order at most \(r+1\). On the right, \(DF\in L^2\). The terms where a principal coefficient is not differentiated have derivatives of \(w\) of total order \(r+2\), with at most \(j-1\) normal factors, because \((i,j)\ne(n,n)\) in that sum. All terms where a coefficient is differentiated, and all lower-order terms, have total order at most \(r+1\).
+
+Induct on the number \(j\) of normal factors, starting with the already obtained cases \(0,1,2\). The preceding paragraph places the whole right side and every left-side error in \(L^2\) before the new derivative is asserted. Multiplication by the smooth bounded \(a_{nn}^{-1}\) then identifies that derivative as an \(L^2\) distribution, with bound \(C(\|F\|_{H^r}+\|w\|_{H^{r+1}})\). This proves all normal cases up to \(r+2\) in finitely many steps. When \(n=1\), the other principal sum in (18) is empty; direct \(r\)-fold normal differentiation gives the same conclusion from \(F\in H^r\) and \(w\in H^{r+1}\), without a tangential step.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}smooth-\allowbreak{}dirichlet-\allowbreak{}powers.\allowbreak{}md:\allowbreak{}185-\allowbreak{}195}
+\unituses{\ref{ma:smooth-dirichlet-the-higher-boundary-induction-first-establishes-the-lower-Sobolev-membership}, \ref{ma:smooth-dirichlet-tangential-differentiation-recovers-all-highest-derivatives-with-at-most-two-normal-factors}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}X is a compact smooth n-dimensional manifold, n>=1, with smooth boundary and no corners. The boundary may be empty and X need not be connected. The zero Hilbert space is handled separately. A fixed smooth positive density rho trivializes half densities as h=u rho\textasciicircum{}(1/2); all L2 norms and inner products use rho and are linear first. Local Fourier transforms are unitary. P is the original scalar smooth second-order operator, formally symmetric on half densities, with real strictly positive quadratic principal symbol; its homogeneous Dirichlet realization is assumed strictly positive. H\_0\textasciicircum{}1 is the H1 closure of smooth interior functions, and all Sobolev orders in the boundary induction are nonnegative integers. The fixed induction order is r>=1. \end{standing}
+\begin{lemma}[interior patches and finite weak coordinate transport establish global higher membership before absorption]\label{ma:smooth-dirichlet-interior-patches-and-finite-weak-coordinate-transport-establish-global-higher-membership-before-absorption}
+In an interior chart use (17) for every multi-index \(\gamma\) of length \(r\), and use the interior second-order estimate. This supplies every derivative of total order \(r+2\). Weak coordinate chain rules follow from Lemma 1.1; their finite sums have bounded smooth coefficients on the supports. Localizing \(u\) introduces \([P,\chi_a]u\), of order one, whose \(H^r\) norm is bounded by \(C\|u\|_{H^{r+1}}\). Finitely many nested patches give global membership and the estimate
+\begin{equation*}
+\|u\|_{H^{r+2}}
+    \leq C_r(\|f\|_{H^r}+\|u\|_{H^{r+1}}).
+\tag{19}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}smooth-\allowbreak{}dirichlet-\allowbreak{}powers.\allowbreak{}md:\allowbreak{}197-\allowbreak{}202}
+\unituses{\ref{ma:smooth-dirichlet-compact-half-space-Sobolev-functions-have-common-supported-smooth-up-to-boundary-approximants}, \ref{ma:smooth-dirichlet-finite-chart-Sobolev-norms-and-differential-actions-retain-the-original-density}, \ref{ma:smooth-dirichlet-the-local-zero-face-H2-estimate-does-not-require-formal-self-adjointness}, \ref{ma:smooth-dirichlet-the-tangential-differentiated-equation-has-a-commutator-of-order-at-most-r-plus-one}, \ref{ma:smooth-dirichlet-tangential-differentiation-recovers-all-highest-derivatives-with-at-most-two-normal-factors}, \ref{ma:smooth-dirichlet-a-second-induction-on-normal-count-recovers-all-remaining-highest-weak-derivatives}}\end{unitnotes}
+\begin{standing}X is a compact smooth n-dimensional manifold, n>=1, with smooth boundary and no corners. The boundary may be empty and X need not be connected. The zero Hilbert space is handled separately. A fixed smooth positive density rho trivializes half densities as h=u rho\textasciicircum{}(1/2); all L2 norms and inner products use rho and are linear first. Local Fourier transforms are unitary. P is the original scalar smooth second-order operator, formally symmetric on half densities, with real strictly positive quadratic principal symbol; its homogeneous Dirichlet realization is assumed strictly positive. H\_0\textasciicircum{}1 is the H1 closure of smooth interior functions, and all Sobolev orders in the boundary induction are nonnegative integers. Use the membership in H\textasciicircum{}(r+2) already established in 31. \end{standing}
+\begin{lemma}[the final small constant absorption closes the higher boundary estimate without circular regularity]\label{ma:smooth-dirichlet-the-final-small-constant-absorption-closes-the-higher-boundary-estimate-without-circular-regularity}
+Membership has now been established. Apply (8) with \(k=r+2\) and choose \(\varepsilon\) small enough that the resulting \(C_r\varepsilon\|u\|_{H^{r+2}}\) is absorbed on the left of (19). This proves (16) and completes the induction. \(\square\)
+
+All identities in this induction are distribution identities justified by weak product rules with smooth coefficients. In particular no unproved normal derivative is used as a test, and no derivative of order \(r+2\) is hidden in the commutator error.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}smooth-\allowbreak{}dirichlet-\allowbreak{}powers.\allowbreak{}md:\allowbreak{}203-\allowbreak{}205}
+\unituses{\ref{ma:smooth-dirichlet-the-fixed-chart-interpolation-estimate-is-available-only-after-Hk-membership}, \ref{ma:smooth-dirichlet-interior-patches-and-finite-weak-coordinate-transport-establish-global-higher-membership-before-absorption}}\end{unitnotes}
+\begin{standing}X is a compact smooth n-dimensional manifold, n>=1, with smooth boundary and no corners. The boundary may be empty and X need not be connected. The zero Hilbert space is handled separately. A fixed smooth positive density rho trivializes half densities as h=u rho\textasciicircum{}(1/2); all L2 norms and inner products use rho and are linear first. Local Fourier transforms are unitary. P is the original scalar smooth second-order operator, formally symmetric on half densities, with real strictly positive quadratic principal symbol; its homogeneous Dirichlet realization is assumed strictly positive. H\_0\textasciicircum{}1 is the H1 closure of smooth interior functions, and all Sobolev orders in the boundary induction are nonnegative integers. r is any nonnegative integer; u is H\_0\textasciicircum{}1 and Pu belongs to H\textasciicircum{}r. \end{standing}
+\begin{theorem}[the full smooth Dirichlet boundary induction retains every integer order and dimension one case]\label{ma:smooth-dirichlet-the-full-smooth-Dirichlet-boundary-induction-retains-every-integer-order-and-dimension-one-case}
+For every integer \(r\geq0\), an \(H_0^1\) solution of \(Pu=f\in H^r(X)\) belongs to \(H^{r+2}(X)\) and satisfies
+\begin{equation*}
+\|u\|_{H^{r+2}}\leq C_r(\|Pu\|_{H^r}+\|u\|_2).
+\tag{16}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+The case \(r=0\) is Lemma 2.1. Suppose \(r\geq1\) and the result through \(r-1\) is established. Since \(f\in H^{r-1}\), the induction hypothesis already gives \(u\in H^{r+1}\). This prior membership justifies every commutator below.
+
+On a flattened boundary chart write the distribution equation as \(Lw=F\), where \(L\) has smooth positive second-order coefficients and \(F\) is the transformed \(f\) (including a smooth Jacobian if the equation was multiplied by it). Then \(F\in H^r\). For a tangential multi-index \(\gamma\) of length \(r\), \(v=\partial'^\gamma w\in H^1\). Lemma 1.2 gives \(Tv=\partial'^\gamma Tw=0\). In distributions,
+\begin{equation*}
+L\partial'^\gamma w
+   =\partial'^\gamma F+[L,\partial'^\gamma]w.
+\tag{17}
+\end{equation*}
+Use the convention \([L,D]=LD-DL\). Expanding the product rule, the top derivatives in \(L D w\) and \(D L w\) cancel. Every remaining term differentiates a coefficient at least once, so the commutator has order at most \(r+1\). Its \(L^2\) norm is at most \(C\|w\|_{H^{r+1}}\). The differentiated right side is thus in \(L^2\), with bound \(C(\|F\|_{H^r}+\|w\|_{H^{r+1}})\).
+
+Apply the local second-order estimate of Section 2 to \(v\) on nested half patches. An artificial-edge cutoff has commutator of order one on \(v\), bounded by \(\|v\|_{H^1}\leq C\|w\|_{H^{r+1}}\). It follows that every derivative of \(w\) of total order \(r+2\) containing at most two normal factors belongs to \(L^2\) on a smaller patch, with the same bound: such a derivative has at least \(r\) tangential factors, which can be assigned to \(\gamma\), and its two remaining differentiations are supplied by \(v\in H^2\).
+
+It remains to recover derivatives with three or more normal factors. Expand the equation into nondivergence form and solve for the second normal derivative:
+\begin{equation*}
+a_{nn}\partial_n^2w
+   =-F-\sum_{(i,j)\ne(n,n)}a_{ij}\partial_i\partial_jw
+          +\sum_i d_i\partial_iw+d_0w,
+ \qquad a_{nn}\geq\theta_1>0.
+\tag{18}
+\end{equation*}
+The \(d_i,d_0\) are smooth and include derivatives of principal coefficients. Let a target derivative be \(\partial'^\beta\partial_n^jw\) with \(|\beta|+j=r+2\) and \(j\geq3\). Differentiate (18) by \(D=\partial'^\beta\partial_n^{j-2}\), of total order \(r\). On the left its leading term is \(a_{nn}\partial'^\beta\partial_n^jw\); every other product term differentiates \(a_{nn}\) and contains a derivative of \(w\) of total order at most \(r+1\). On the right, \(DF\in L^2\). The terms where a principal coefficient is not differentiated have derivatives of \(w\) of total order \(r+2\), with at most \(j-1\) normal factors, because \((i,j)\ne(n,n)\) in that sum. All terms where a coefficient is differentiated, and all lower-order terms, have total order at most \(r+1\).
+
+Induct on the number \(j\) of normal factors, starting with the already obtained cases \(0,1,2\). The preceding paragraph places the whole right side and every left-side error in \(L^2\) before the new derivative is asserted. Multiplication by the smooth bounded \(a_{nn}^{-1}\) then identifies that derivative as an \(L^2\) distribution, with bound \(C(\|F\|_{H^r}+\|w\|_{H^{r+1}})\). This proves all normal cases up to \(r+2\) in finitely many steps. When \(n=1\), the other principal sum in (18) is empty; direct \(r\)-fold normal differentiation gives the same conclusion from \(F\in H^r\) and \(w\in H^{r+1}\), without a tangential step.
+
+In an interior chart use (17) for every multi-index \(\gamma\) of length \(r\), and use the interior second-order estimate. This supplies every derivative of total order \(r+2\). Weak coordinate chain rules follow from Lemma 1.1; their finite sums have bounded smooth coefficients on the supports. Localizing \(u\) introduces \([P,\chi_a]u\), of order one, whose \(H^r\) norm is bounded by \(C\|u\|_{H^{r+1}}\). Finitely many nested patches give global membership and the estimate
+\begin{equation*}
+\|u\|_{H^{r+2}}
+    \leq C_r(\|f\|_{H^r}+\|u\|_{H^{r+1}}).
+\tag{19}
+\end{equation*}
+Membership has now been established. Apply (8) with \(k=r+2\) and choose \(\varepsilon\) small enough that the resulting \(C_r\varepsilon\|u\|_{H^{r+2}}\) is absorbed on the left of (19). This proves (16) and completes the induction. \(\square\)
+
+All identities in this induction are distribution identities justified by weak product rules with smooth coefficients. In particular no unproved normal derivative is used as a test, and no derivative of order \(r+2\) is hidden in the commutator error.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}smooth-\allowbreak{}dirichlet-\allowbreak{}powers.\allowbreak{}md:\allowbreak{}167-\allowbreak{}171}
+\unituses{\ref{ma:smooth-dirichlet-the-general-second-order-Dirichlet-estimate-holds-on-the-original-energy-space}, \ref{ma:smooth-dirichlet-the-higher-boundary-induction-first-establishes-the-lower-Sobolev-membership}, \ref{ma:smooth-dirichlet-the-tangential-differentiated-equation-has-a-commutator-of-order-at-most-r-plus-one}, \ref{ma:smooth-dirichlet-tangential-differentiation-recovers-all-highest-derivatives-with-at-most-two-normal-factors}, \ref{ma:smooth-dirichlet-a-second-induction-on-normal-count-recovers-all-remaining-highest-weak-derivatives}, \ref{ma:smooth-dirichlet-interior-patches-and-finite-weak-coordinate-transport-establish-global-higher-membership-before-absorption}, \ref{ma:smooth-dirichlet-the-final-small-constant-absorption-closes-the-higher-boundary-estimate-without-circular-regularity}}\end{unitnotes}
 
 \section{Supported powers and all jet transmission}
 \begin{standing}The normal dimension isone, the interior is t>0, Fourier phase is exp(-i*t*tau), inverse coefficient(2pi)\textasciicircum{}(-\allowbreak{}1), and D=-i*partial. Smooth up to the boundary means restriction of an ambient C-infinity function near the closed half-space. All conormal expansions in this boundary batch have stepone, with complex degrees and real-part symbol estimates. The normalized entire power is e\_\allowbreak{}lambda=t\_\allowbreak{}+\textasciicircum{}(lambda-\allowbreak{}1)/\allowbreak{}Gamma(lambda), with positive-halfline support. Local boundary charts and arbitrary finite-rank complex bundles use fixed compact working sets. The amplitude is step-one polyhomogeneous of complex degreev. Every coefficient must obey b\_\allowbreak{}j(z,-\allowbreak{}1)=exp(i*pi*(v-\allowbreak{}j))*b\_\allowbreak{}j(z,1).\allowbreak{}\end{standing}
