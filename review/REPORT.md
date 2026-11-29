@@ -1,6 +1,6 @@
 # MA reference — work in progress
 
-Generated 2026-11-29T04:29:49.028253+01:00. Run MA-20261129-03; continued from MA-20261127-01. Every reviewed item remains proposed.
+Generated 2026-11-29T05:17:13.220558+01:00. Run MA-20261129-03; continued from MA-20261127-01. Every reviewed item remains proposed.
 
 ## Scope and meaning of the counts
 
@@ -12,68 +12,68 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 |---|---:|
 | OA_provider_pointers | 37 |
 | chapters_gap_certified | 0 |
-| check_events | 7861 |
+| check_events | 8383 |
 | confirmed_gap_rows | 0 |
-| duplicate_pointers_internal | 802 |
+| duplicate_pointers_internal | 823 |
 | full_check_standard_satisfied | 0 |
-| input_edges_adjudicated | 5931 |
-| input_edges_pending | 19877 |
-| newly_identified_units | 4114 |
-| references_pending | 1797 |
-| references_resolved | 453 |
-| reviewed_edges | 28380 |
-| reviewed_original_records | 3528 |
-| reviewed_units | 7642 |
+| input_edges_adjudicated | 6097 |
+| input_edges_pending | 19711 |
+| newly_identified_units | 4464 |
+| references_pending | 1766 |
+| references_resolved | 484 |
+| reviewed_edges | 29864 |
+| reviewed_original_records | 3644 |
+| reviewed_units | 8108 |
 | structural_errors | 0 |
-| unreviewed_original_records | 8699 |
+| unreviewed_original_records | 8583 |
 | validation_warnings | 0 |
 
 ## Units by kind
 
 | Kind | Count |
 |---|---:|
-| construction | 84 |
-| corollary | 261 |
-| definition | 118 |
-| example | 329 |
-| exercise | 1422 |
-| lemma | 4067 |
-| other | 334 |
-| proposition | 192 |
-| remark | 42 |
-| theorem | 793 |
+| construction | 86 |
+| corollary | 263 |
+| definition | 123 |
+| example | 347 |
+| exercise | 1439 |
+| lemma | 4413 |
+| other | 355 |
+| proposition | 195 |
+| remark | 49 |
+| theorem | 838 |
 
 ## Units by chapter
 
 | Chapter | Reviewed units |
 |---|---:|
-| MA.1.01 | 170 |
+| MA.1.01 | 176 |
 | MA.1.02 | 187 |
 | MA.1.03 | 381 |
 | MA.1.04 | 396 |
-| MA.1.05 | 173 |
-| MA.1.06 | 83 |
+| MA.1.05 | 190 |
+| MA.1.06 | 86 |
 | MA.1.07 | 204 |
-| MA.1.08 | 312 |
+| MA.1.08 | 327 |
 | MA.1.09 | 202 |
-| MA.1.10 | 47 |
-| MA.10.01 | 142 |
-| MA.10.02 | 142 |
-| MA.10.03 | 263 |
-| MA.10.04 | 917 |
-| MA.10.05 | 323 |
+| MA.1.10 | 67 |
+| MA.10.01 | 183 |
+| MA.10.02 | 149 |
+| MA.10.03 | 280 |
+| MA.10.04 | 1057 |
+| MA.10.05 | 390 |
 | MA.2.01 | 139 |
-| MA.2.02 | 474 |
+| MA.2.02 | 481 |
 | MA.2.03 | 249 |
 | MA.2.04 | 185 |
-| MA.2.05 | 94 |
+| MA.2.05 | 120 |
 | MA.2.06 | 85 |
-| MA.2.07 | 208 |
+| MA.2.07 | 278 |
 | MA.2.08 | 16 |
 | MA.3.01 | 238 |
 | MA.3.02 | 376 |
 | MA.3.03 | 98 |
-| MA.3.04 | 195 |
+| MA.3.04 | 225 |
 | MA.3.05 | 205 |
 | MA.3.06 | 66 |
 | MA.4.01 | 56 |
@@ -120,11 +120,11 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 | actual-complete-proof-and-standing-assumptions | 288 |
 | display-tag | 104 |
 | explicit-id | 48 |
-| link-anchor | 5 |
-| link-label | 80 |
-| model | 26954 |
+| link-anchor | 6 |
+| link-label | 83 |
+| model | 28415 |
 | relative-label | 18 |
-| same-file-label | 882 |
+| same-file-label | 901 |
 | title-label | 1 |
 
 ## Original-credit fields by basis
@@ -133,7 +133,7 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 |---|---:|
 | lesson | 26 |
 | literature | 164 |
-| original credit unresolved | 7452 |
+| original credit unresolved | 7918 |
 
 A nonempty credit field may still have a restricted historical scope. Read its role and the unit’s credit_status or review flags. Exposition authors and comparison sources are separated under expository_credit or expository_source and do not count as original attribution. Exact original attribution remains an open gate wherever the supplied evidence does not settle it.
 
@@ -142,11 +142,11 @@ A nonempty credit field may still have a restricted historical scope. Read its r
 
 | State | Count |
 |---|---:|
-| complete | 7408 |
+| complete | 7855 |
 | conditional | 3 |
 | later-in-text | 18 |
 | not applicable | 2 |
-| not-applicable | 168 |
+| not-applicable | 187 |
 | provider-elsewhere | 38 |
 | statement-only | 5 |
 
@@ -157,10 +157,10 @@ Here complete describes the argument printed in the source relative to its named
 
 | Type | Events |
 |---|---:|
-| carried as background without fault found | 273 |
-| computation or formal certificate | 27 |
+| carried as background without fault found | 300 |
+| computation or formal certificate | 37 |
 | refuted, with the refined statement's id | 6 |
-| targeted proof check | 7401 |
+| targeted proof check | 7886 |
 | used and rechecked in this run | 154 |
 
 ## References still unresolved, by original resolver reason
@@ -168,11 +168,11 @@ Here complete describes the argument printed in the source relative to its named
 | Original reason | Pending records |
 |---|---:|
 | anchor-is-a-section-without-record | 38 |
-| anchor-not-found | 6 |
+| anchor-not-found | 5 |
 | label-not-found-in-target | 38 |
 | result-id-not-found | 88 |
-| same-file-label-not-found-in-target | 767 |
-| same-file-section-not-found | 493 |
+| same-file-label-not-found-in-target | 742 |
+| same-file-section-not-found | 488 |
 | section-not-found | 13 |
 | section-without-record | 19 |
 | tag-outside-records | 252 |
@@ -210,8 +210,8 @@ Use the source tree at the top level of the attached MA_REFERENCE_continuation_f
 
 Next: continue the Part 1 source queue; finish chapter coverage and original-credit decisions; reconcile cross-file duplicate candidates; then conduct the prescribed proof pass with the completed dependency graph. VALIDATION lists structural defects separately from open mathematical gates. No part is yet declared finished.
 
-## Checkpoint12 continuation context
+## Checkpoint13 continuation context
 
-7,642 proposed units: 3,528 original records and 4,114 recovered results. Original records pending: 8,699. Reviewed edges: 28,380; input bindings adjudicated: 5,931; pending: 19,877. References resolved: 453; pending: 1,797. Internal duplicate pointers: 802; OA pointers: 37. Check events: 7,861. Source states: {"not-reported-read": 538, "full-source-read": 227, "partial-or-comparison-read": 69}.
+8,108 proposed units, comprising3,644 original records and4,464 recovered units;8,583 original records remain pending. Reviewed edges29,864; adjudicated input bindings6,097, pending19,711. References resolved484, pending1,766. Internal duplicate pointers823; OA pointers37; check events8,383. Source-read states:{"not-reported-read": 535, "full-source-read": 234, "partial-or-comparison-read": 65}.
 
-All records remain proposed; no complete part, chapter gap audit or full recursive proof certificate is inferred. The exact current gates, owners and continuation steps are in RESUME.md, OPEN_ISSUES.jsonl and the frontier tables.
+Every row remains proposed. Graph acyclicity, symbolic component computations and source reading are reported separately from the required recursive proof standard. RESUME.md preserves exact ownership, scope corrections, source hashes, remaining gates and timing.

@@ -5294,6 +5294,136 @@ This is a locally finite tempered atom series, and includes no zero term. The tr
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}cosine-\allowbreak{}crossings-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}gap-\allowbreak{}bounds.\allowbreak{}md:\allowbreak{}205-\allowbreak{}205}
 \unituses{\ref{ma:every-nonnegative-amplitude-triangle-has-the-exact-series-transform-and-sharp-norms}}\end{unitnotes}
 
+\section{Periodic fourier reconstruction}
+\begin{standing}The original boxes I product(a\_i,b\_i),J product(c\_j,d\_j) have positive side lengths ell\_i,s\_j and closures in their coordinate domains. Phi is compact smooth in J times I. The modes use exp(2pi i sum k\_\allowbreak{}i(x\_\allowbreak{}i-\allowbreak{}a\_\allowbreak{}i)/\allowbreak{}ell\_\allowbreak{}i) and the corresponding y modes; coefficients include1/(|I||J|). Every cutoff,period,derivative order and zero-frequency convention remains the displayed original one. Empty coordinate lists have one lattice index,unit volume and unit products.\end{standing}
+\begin{lemma}[The normalized Fourier coefficients of the original compact product test have the exact complete differential-operator identity and rapid decay]\label{ma:original-product-fourier-coefficients-have-the-full-normalized-differential-bound}
+We need a density statement with its support and all derivative orders retained. Let
+\begin{equation*}
+I=\prod_{i=1}^p(a_i,b_i),\quad \ell_i=b_i-a_i>0,\qquad
+ J=\prod_{j=1}^q(c_j,d_j),\quad s_j=d_j-c_j>0,
+ \quad \overline I\subset U,\quad\overline J\subset V.
+\tag{GK5}
+\end{equation*}
+Write \(x\in I\), \(y\in J\), and
+\begin{equation*}
+e_k(x)=\exp\!\left(2\pi i\sum_i k_i(x_i-a_i)/\ell_i\right),\qquad
+ e_l(y)=\exp\!\left(2\pi i\sum_j l_j(y_j-c_j)/s_j\right).
+\tag{GK6}
+\end{equation*}
+For \(\Phi\in\mathcal D(J\times I)\), extend it periodically; it is smooth because it is zero near every face. Its coefficients, in output-then-input order, are
+\begin{equation*}
+c_{l,k}(\Phi)=\frac1{|J||I|}
+       \int_J\int_I\Phi(y,x)e_{-l}(y)e_{-k}(x)\,dx\,dy,
+ \qquad |I|=\prod_i\ell_i,\quad |J|=\prod_j s_j.
+\tag{GK7}
+\end{equation*}
+Let
+\begin{equation*}
+L=1-\sum_i\left(\frac{\ell_i}{2\pi}\right)^2\partial_{x_i}^2
+       -\sum_j\left(\frac{s_j}{2\pi}\right)^2\partial_{y_j}^2 .
+\tag{GK8}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Integration by parts has no face terms. For every integer \(r\geq0\),
+\[
+ c_{l,k}(\Phi)=
+  \frac{\int_J\int_I(L^r\Phi)(y,x)e_{-l}(y)e_{-k}(x)\,dx\,dy}
+       {|J||I|(1+|k|^2+|l|^2)^r},
+\]
+\begin{equation*}
+L^r=\sum_{h+|\alpha|+|\beta|=r}
+ \frac{r!(-1)^{|\alpha|+|\beta|}}{h!\alpha!\beta!}
+ \prod_i\left(\frac{\ell_i}{2\pi}\right)^{2\alpha_i}
+ \prod_j\left(\frac{s_j}{2\pi}\right)^{2\beta_j}
+ \partial_x^{2\alpha}\partial_y^{2\beta}.
+\tag{GK9}
+\end{equation*}
+Here the sum includes \(h=r,\alpha=\beta=0\); no constant term is suppressed. Taking the absolute value of the numerator yields the coefficient estimate with this entire finite differential operator. In particular the coefficients decay faster than every power of \((1+|k|^2+|l|^2)^{1/2}\).
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}706-\allowbreak{}746}
+\unituses{\ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:higher-products-higher-compositions-and-complete-taylor-remainders}, \ref{ma:uniform-differentiation-exponential-series}, \ref{ma:trigonometry-arctangent-circle-length}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}A single original circle has length ell>0 and normalized measure dt/ell. N is a nonnegative integer. The displayed exact kernel has N+1 modes; circular tail distance satisfies0<delta<ell/\allowbreak{}2.\allowbreak{} The phase is2pi i k t/ell with the original pi.\end{standing}
+\begin{lemma}[The Fejer kernel on its original circle has the exact triangular coefficients, nonnegative unit normalized mass and the stated circular tail bound]\label{ma:original-length-fejer-kernel-has-exact-coefficients-unit-mass-and-tail-bound}
+We justify the periodic inversion needed here. On a circle of its actual length \(\ell\), the Fejér kernel is
+\begin{equation*}
+F_N(t)=\frac1{N+1}\left|\sum_{\nu=0}^N e^{2\pi i\nu t/\ell}\right|^2
+ =\sum_{|k|\leq N}\left(1-\frac{|k|}{N+1}\right)e^{2\pi ikt/\ell}.
+\tag{GK10}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+It is nonnegative and \(\ell^{-1}\int_0^\ell F_N=1\), by integrating the finite sum. Away from \(t=0\) modulo \(\ell\), the finite geometric sum gives
+\(F_N(t)\leq[(N+1)\sin^2(\pi t/\ell)]^{-1}\). Thus the mass outside circular distance \(\delta\), \(0<\delta<\ell/2\), is at most \([(N+1)\sin^2(\pi\delta/\ell)]^{-1}\). The product kernels over all \(p+q\) circles, with their respective factors \(1/\ell_i\) and \(1/s_j\) in convolution, have total mass one. Their mass outside a product of small circular intervals is bounded by the sum of these one-coordinate tail bounds. Uniform continuity on the compact period box then proves uniform convergence of their convolutions to any continuous periodic function: inside the small intervals bound the difference by its modulus of continuity, and outside bound it by twice the supremum times that tail mass.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}748-\allowbreak{}755}
+\unituses{\ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:uniform-differentiation-exponential-series}, \ref{ma:trigonometry-arctangent-circle-length}}\end{unitnotes}
+\begin{standing}The lattice is Z\textasciicircum{}d in its original Euclidean norm, d>=0. The decay exponent is real and strictly greater than d. The central finite set is retained; at d0 there is one empty lattice vector.\end{standing}
+\begin{lemma}[The original product lattice has summable inverse power weights whenever their exponent strictly exceeds the total dimension]\label{ma:product-lattice-shell-count-proves-the-exact-rapid-decay-summability-threshold}
+On the other hand (GK9), with \(r\) as large as needed, makes the unweighted Fourier series and each of its differentiated series absolutely uniformly convergent. The convergence of the lattice sums follows directly by grouping vectors in shells \(2^h\leq|(k,l)|<2^{h+1}\): there are at most \((2^{h+2}+1)^{p+q}\) vectors, whereas a power of exponent exceeding \(p+q\) gives a summable geometric bound. Dominated convergence for these absolutely summable series makes the sums with (GK11) converge to the unweighted sum. The preceding convolution limit identifies that sum with \(\Phi\). Uniform convergence of all derivative series also verifies termwise differentiation, by the fundamental theorem of calculus on coordinate segments.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}763-\allowbreak{}763}
+\unituses{\ref{ma:ordered-integer-rational-construction}, \ref{ma:real-completeness-and-field-uniqueness}}\end{unitnotes}
+\begin{standing}The original boxes I product(a\_i,b\_i),J product(c\_j,d\_j) have positive side lengths ell\_i,s\_j and closures in their coordinate domains. Phi is compact smooth in J times I. The modes use exp(2pi i sum k\_\allowbreak{}i(x\_\allowbreak{}i-\allowbreak{}a\_\allowbreak{}i)/\allowbreak{}ell\_\allowbreak{}i) and the corresponding y modes; coefficients include1/(|I||J|). Every cutoff,period,derivative order and zero-frequency convention remains the displayed original one. Empty coordinate lists have one lattice index,unit volume and unit products.\end{standing}
+\begin{lemma}[The original cutoff Fourier modes have the full finite derivative bounds A\_N(k),B\_M(l), retaining every side length and zero-frequency convention]\label{ma:original-cutoff-fourier-modes-have-all-exact-derivative-and-side-length-factors}
+The series is absolutely convergent. To verify this with all its constants, apply (GK14) to \(\operatorname{supp}\sigma,\operatorname{supp}\tau\). The product rule gives the bounds
+\[
+ p_N(\sigma e_k)\leq A_N(k):=
+ \max_{|\gamma|\leq N}
+ \sum_{\alpha\leq\gamma}\binom{\gamma}{\alpha}
+ \|\partial^\alpha\sigma\|_\infty
+ \prod_i\left(\frac{2\pi|k_i|}{\ell_i}\right)^{\gamma_i-\alpha_i},
+\]
+\begin{equation*}
+q_M(\tau e_l)\leq B_M(l):=
+ \max_{|\delta|\leq M}
+ \sum_{\beta\leq\delta}\binom{\delta}{\beta}
+ \|\partial^\beta\tau\|_\infty
+ \prod_j\left(\frac{2\pi|l_j|}{s_j}\right)^{\delta_j-\beta_j}.
+\tag{GK17}
+\end{equation*}
+Zero powers are one, including a zero frequency. These are bounded by constants times \((1+|k|)^N,(1+|l|)^M\), respectively, as is seen by expanding the displayed finite sums. Combining (GK9), (GK14) and (GK17) yields
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}808-\allowbreak{}824}
+\unituses{\ref{ma:higher-products-higher-compositions-and-complete-taylor-remainders}, \ref{ma:uniform-differentiation-exponential-series}, \ref{ma:trigonometry-arctangent-circle-length}}\end{unitnotes}
+\begin{standing}The product torus has the stated finite list of positive original side lengths and normalized product measure. The original function is continuous and periodic. Derivative convergence is asserted for each derivative that exists continuously, in particular for every order of a smooth function. A zero-dimensional product has one point and mass one.\end{standing}
+\begin{lemma}[The product Fejer means with every original period normalization converge uniformly to a continuous periodic function and to each derivative of a smooth one]\label{ma:original-product-fejer-means-converge-uniformly-with-all-existing-derivatives}
+It is nonnegative and \(\ell^{-1}\int_0^\ell F_N=1\), by integrating the finite sum. Away from \(t=0\) modulo \(\ell\), the finite geometric sum gives
+\end{lemma}
+\begin{proof}
+\(F_N(t)\leq[(N+1)\sin^2(\pi t/\ell)]^{-1}\). Thus the mass outside circular distance \(\delta\), \(0<\delta<\ell/2\), is at most \([(N+1)\sin^2(\pi\delta/\ell)]^{-1}\). The product kernels over all \(p+q\) circles, with their respective factors \(1/\ell_i\) and \(1/s_j\) in convolution, have total mass one. Their mass outside a product of small circular intervals is bounded by the sum of these one-coordinate tail bounds. Uniform continuity on the compact period box then proves uniform convergence of their convolutions to any continuous periodic function: inside the small intervals bound the difference by its modulus of continuity, and outside bound it by twice the supremum times that tail mass.
+
+For a smooth function the same argument applies to each derivative, since differentiating the periodic convolution differentiates the smooth function under a finite integral. These convolutions are the finite Fourier sums with coefficient multiplier
+\begin{equation*}
+\prod_i\left(1-\frac{|k_i|}{N+1}\right)_+
+ \prod_j\left(1-\frac{|l_j|}{N+1}\right)_+ .
+\tag{GK11}
+\end{equation*}
+On the other hand (GK9), with \(r\) as large as needed, makes the unweighted Fourier series and each of its differentiated series absolutely uniformly convergent. The convergence of the lattice sums follows directly by grouping vectors in shells \(2^h\leq|(k,l)|<2^{h+1}\): there are at most \((2^{h+2}+1)^{p+q}\) vectors, whereas a power of exponent exceeding \(p+q\) gives a summable geometric bound. Dominated convergence for these absolutely summable series makes the sums with (GK11) converge to the unweighted sum. The preceding convolution limit identifies that sum with \(\Phi\). Uniform convergence of all derivative series also verifies termwise differentiation, by the fundamental theorem of calculus on coordinate segments.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}754-\allowbreak{}763}
+\unituses{\ref{ma:original-length-fejer-kernel-has-exact-coefficients-unit-mass-and-tail-bound}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:uniform-differentiation-exponential-series}}\end{unitnotes}
+\begin{standing}The original boxes I product(a\_i,b\_i),J product(c\_j,d\_j) have positive side lengths ell\_i,s\_j and closures in their coordinate domains. Phi is compact smooth in J times I. The modes use exp(2pi i sum k\_\allowbreak{}i(x\_\allowbreak{}i-\allowbreak{}a\_\allowbreak{}i)/\allowbreak{}ell\_\allowbreak{}i) and the corresponding y modes; coefficients include1/(|I||J|). Every cutoff,period,derivative order and zero-frequency convention remains the displayed original one. Empty coordinate lists have one lattice index,unit volume and unit products.\end{standing}
+\begin{lemma}[The entire Fourier series and every derivative series converge absolutely uniformly and have exactly the original periodic test as their sum]\label{ma:full-product-fourier-series-recovers-the-original-smooth-periodic-test}
+On the other hand (GK9), with \(r\) as large as needed, makes the unweighted Fourier series and each of its differentiated series absolutely uniformly convergent. The convergence of the lattice sums follows directly by grouping vectors in shells \(2^h\leq|(k,l)|<2^{h+1}\): there are at most \((2^{h+2}+1)^{p+q}\) vectors, whereas a power of exponent exceeding \(p+q\) gives a summable geometric bound. Dominated convergence for these absolutely summable series makes the sums with (GK11) converge to the unweighted sum. The preceding convolution limit identifies that sum with \(\Phi\). Uniform convergence of all derivative series also verifies termwise differentiation, by the fundamental theorem of calculus on coordinate segments.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}763-\allowbreak{}763}
+\unituses{\ref{ma:original-product-fourier-coefficients-have-the-full-normalized-differential-bound}, \ref{ma:original-product-fejer-means-converge-uniformly-with-all-existing-derivatives}, \ref{ma:product-lattice-shell-count-proves-the-exact-rapid-decay-summability-threshold}, \ref{ma:uniform-differentiation-exponential-series}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}The original boxes I product(a\_i,b\_i),J product(c\_j,d\_j) have positive side lengths ell\_i,s\_j and closures in their coordinate domains. Phi is compact smooth in J times I. The modes use exp(2pi i sum k\_\allowbreak{}i(x\_\allowbreak{}i-\allowbreak{}a\_\allowbreak{}i)/\allowbreak{}ell\_\allowbreak{}i) and the corresponding y modes; coefficients include1/(|I||J|). Every cutoff,period,derivative order and zero-frequency convention remains the displayed original one. Empty coordinate lists have one lattice index,unit volume and unit products.\end{standing}
+\begin{lemma}[The actual cutoff Fourier series of a compact product test converges with every derivative in one fixed compact product support]\label{ma:original-cutoff-fourier-expansion-converges-in-one-fixed-product-support}
+Choose \(\sigma\in\mathcal D(I)\), \(\tau\in\mathcal D(J)\), equal to one on neighborhoods of the respective projections of \(\operatorname{supp}\Phi\). Multiplication gives
+\begin{equation*}
+\Phi(y,x)=\sum_{l\in\mathbb Z^q,\ k\in\mathbb Z^p}
+       c_{l,k}(\Phi)\,\tau(y)e_l(y)\,\sigma(x)e_k(x).
+\tag{GK12}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Its finite partial sums converge in every smooth seminorm with support in the fixed compact \(\operatorname{supp}\tau\times\operatorname{supp}\sigma\). This follows from the derivative convergence just proved and the full finite product rule for the two cutoffs. Therefore this is convergence in a fixed-support test space.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}765-\allowbreak{}771}
+\unituses{\ref{ma:full-product-fourier-series-recovers-the-original-smooth-periodic-test}, \ref{ma:higher-products-higher-compositions-and-complete-taylor-remainders}, \ref{ma:flat-function-euclidean-cutoffs}}\end{unitnotes}
+
 \section{Periodic fourier series}
 \begin{standing}One-dimensional continuous or smooth periodic functions; coefficient convention exp(-2*pi*i*n*t), arbitrary positive period obtained by scaling.\end{standing}
 \begin{lemma}[Positive finite kernels prove periodic uniqueness and all smooth Fourier derivatives]\label{ma:periodic-continuous-uniqueness-and-smooth-expansion}

@@ -305,3 +305,17 @@ Positivity has sealed halfline_inverse_v3:13units(4original+9recovered),43edges,
 Homogeneous has sealed compact_integral_remainder03:24units(7original+17recovered),54uses,11bindings and11references. The full455-line source is read, preserving earlier2,8,10–13. Endpoint extension and signed substitution include endpoint contacts; the derivative domain is explicitly nondegenerate. elementary_extrema03 adds6units(2original+4recovered),8uses,2bindings and4references for the required complete-ordered-field extrema operations; only its selected exact passages are newly read. This supersedes those earlier in-progress descriptions.
 
 Resume substantive work immediately after creation/save. Root next serializes the already read geometric13.1–13.5 and compares actual kernel/test-space homes. Kernel completes the explicitly pending exact example computation then its owned L141 remainder; positivity continues historical scope comparisons and its assigned analytic providers; homogeneous continues the foundation frontier. No full recursive proof certificate or completed part is inferred from these targeted checks.
+
+### Checkpoint 12 persistence confirmed
+
+MA_REFERENCE_checkpoint_12.zip was created at 2026-11-29T03:30:01.466392+00:00 and persistently saved with identifier libfile_37106e18033881918ef0dd072ba96c1d. Its digest is 79aa7a5f4068c1d1a8b98dcf744c8be51f61efea7aede1e8c50b9ebf3431722a. Returned version attributes were applied to the local file in the same tool transaction. The archive is immutable. The aggregate was structurally validated before packaging. To avoid an early next checkpoint, checkpoint13 is not before 2026-11-29T04:15:01.466392+00:00 (2026-11-29T05:15:01.466392+01:00 locally),45minutes after this archive creation.
+
+### Dated source-identity erratum — 2026-11-29T03:33:23.472746+00:00
+
+The SHA256f18f210c68e21d1a8b71ec927418974865bef2446525c61bdd1590ea0a1e6a8d source is Lars Hormander, Supports and singular supports of convolutions, Acta Mathematica(1963), printed279–302,24article pages. It is an original journal paper, not a book PDF. The checkpoint12 boundary prose called it a book in error; the owning reviewer corrected that description after saving. The source-reading records identify the paper. This changes no theorem credit or mathematical scope. The1983 English book body remains a separate inaccessible source gate.
+
+### Checkpoint13 prepared state — 2026-11-29T04:17:29.415510+00:00
+
+8,108 proposed units, comprising3,644 original records and4,464 recovered units;8,583 original records remain pending. Reviewed edges29,864; adjudicated input bindings6,097, pending19,711. References resolved484, pending1,766. Internal duplicate pointers823; OA pointers37; check events8,383. Source-read states:{"not-reported-read": 535, "full-source-read": 234, "partial-or-comparison-read": 65}.
+
+The scalar kernel components, entire1160-line polynomial/contour provider, general-measure convergence and exact finite-operator exponential are now serialized. The previous high-use factorization gate has a complete reviewed provider route, while original-priority and whole recursive proof gates remain explicit. Parallel directional averages, dilation, weighted Fourier, scalar foundations and complex exponential sources advanced. The Schwartz1952 primary statement was compared with precise scope and a deferred-proof limitation. No part, chapter absence audit or whole recursive certificate is complete. Preparation alone creates no archive.

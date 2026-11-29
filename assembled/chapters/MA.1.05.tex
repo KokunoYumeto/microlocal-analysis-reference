@@ -2010,7 +2010,7 @@ In the line formulas below, \(w(x_1)\otimes\delta_0(x_2)\) means the explicitly 
 \unituses{\ref{ma:test-topology-and-local-finite-order-continuity}}\end{unitnotes}
 
 \section{Elementary distribution operations}
-\begin{standing}Scalar distributions are complex-linear on compact smooth scalar tests with bilinear pairings and the original Lebesgue coordinate density. Strong duals use uniform convergence on bounded test sets; bounded D sets have common compact support and all derivative bounds. D\_j=-i partial\_j. Fourier uses exp(-ix dot xi), inverse factor(2pi)\textasciicircum{}(-n). Schwartz topology retains all monomial derivative seminorms. Each compact-factor convolution has at least one compact distribution factor; the separate Schwartz-factor construction requires u tempered and r Schwartz. All conclusions retain their stated open domains, supports, and operator orders.\end{standing}
+\begin{standing}U,V and all named local domains are open subsets of their original finite-dimensional Euclidean coordinate spaces. Scalar distributions are continuous complex-linear functionals on compact smooth tests; the pairing is bilinear and includes the original Lebesgue coordinate density. The test topology is the locally convex inductive limit of fixed-support smooth spaces, and the strong dual topology is uniform convergence on bounded test sets.\end{standing}
 \begin{lemma}[The scalar kernel theorem gives the tensor product distribution with both original iterated pairings and parameter derivatives]\label{ma:distribution-tensor-products-have-both-exact-iterated-pairings}
 For \(u\in\mathcal D'(U)\), \(v\in\mathcal D'(V)\), the bilinear form \(B(f,g)=u(f)v(g)\) is separately continuous. Its kernel, just proved, is their product distribution, denoted \(v\otimes u\) in output-then-input order. There is also the exact iterated formula
 \begin{equation*}
@@ -2024,13 +2024,298 @@ For \(u\in\mathcal D'(U)\), \(v\in\mathcal D'(V)\), the bilinear form \(B(f,g)=u
 Indeed the first inner pairing is a smooth compactly supported function of \(x\): on a fixed product support the finite-order bound for \(v\), applied to the Taylor remainder in each \(x\)-direction with all \(y\)-derivatives through that order, proves differentiation under the pairing of every order. Its support is in the input projection. The finite-order bounds of \(u,v\) make the resulting functional continuous on each product support. It agrees with \(u(f)v(g)\) on product tests, so density proves the first equality; reversing the roles proves the second. No interchange of undefined integrals is used.
 \end{proof}
 \begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}896-\allowbreak{}903}
-\unituses{\texttt{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus\#\allowbreak{}19}, \texttt{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus\#\allowbreak{}16}, \texttt{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus\#\allowbreak{}15}, \ref{ma:higher-products-higher-compositions-and-complete-taylor-remainders}}\end{unitnotes}
-\begin{standing}Scalar distributions are complex-linear on compact smooth scalar tests with bilinear pairings and the original Lebesgue coordinate density. Strong duals use uniform convergence on bounded test sets; bounded D sets have common compact support and all derivative bounds. D\_j=-i partial\_j. Fourier uses exp(-ix dot xi), inverse factor(2pi)\textasciicircum{}(-n). Schwartz topology retains all monomial derivative seminorms. Each compact-factor convolution has at least one compact distribution factor; the separate Schwartz-factor construction requires u tempered and r Schwartz. All conclusions retain their stated open domains, supports, and operator orders.\end{standing}
+\unituses{\ref{ma:original-scalar-kernel-gluing-and-strong-dual-correspondence}, \ref{ma:full-periodic-fourier-product-expansion-proves-test-density-with-all-supports}, \ref{ma:geometric-test-topology-has-exact-bounded-support-and-distribution-criteria}, \ref{ma:higher-products-higher-compositions-and-complete-taylor-remainders}}\end{unitnotes}
+\begin{standing}U,V and all named local domains are open subsets of their original finite-dimensional Euclidean coordinate spaces. Scalar distributions are continuous complex-linear functionals on compact smooth tests; the pairing is bilinear and includes the original Lebesgue coordinate density. The test topology is the locally convex inductive limit of fixed-support smooth spaces, and the strong dual topology is uniform convergence on bounded test sets.\end{standing}
 \begin{lemma}[The tensor distribution has exactly the product of its two supports, including the zero cases]\label{ma:distribution-tensor-support-is-exactly-the-product-of-supports}
 Its support is exactly \(\operatorname{supp}v\times\operatorname{supp}u\). Outside this product, each point has a product neighborhood with one distribution zero, and (GK24), or product-test density, makes the product zero there. At a point in the product, every product neighborhood contains tests \(f,g\) with \(u(f)\ne0,v(g)\ne0\), by the definition of support. Their product test gives a nonzero value. Every neighborhood contains such a product neighborhood, proving the reverse inclusion, including zero distributions.
 \end{lemma}
 \begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}905-\allowbreak{}905}
-\unituses{\ref{ma:distribution-tensor-products-have-both-exact-iterated-pairings}, \ref{ma:compact-distributions-have-canonical-finite-order-extensions-and-are-tempered}, \texttt{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus\#\allowbreak{}16}}\end{unitnotes}
+\unituses{\ref{ma:distribution-tensor-products-have-both-exact-iterated-pairings}, \ref{ma:compact-distributions-have-canonical-finite-order-extensions-and-are-tempered}, \ref{ma:full-periodic-fourier-product-expansion-proves-test-density-with-all-supports}}\end{unitnotes}
+
+\section{Exact scalar kernel construction}
+\begin{standing}U subset Rp,V subset Rq are the original open Euclidean coordinate domains, p,q>=0. Scalar tests and distributions use complex-linear, bilinear pairings with the original dy dx coordinate density and output-then-input order. D\_K has all increasing derivative suprema p\_N. D has its finest locally convex fixed-support inclusion topology; the strong dual is uniform on every bounded test set. When used, B is the stated separately continuous scalar bilinear form; its orders and constants can depend on both compact supports.\end{standing}
+\begin{theorem}[The complete original periodic Fourier construction gives product-test density with one fixed compact support and every derivative convergence]\label{ma:full-periodic-fourier-product-expansion-proves-test-density-with-all-supports}
+We need a density statement with its support and all derivative orders retained. Let
+\begin{equation*}
+I=\prod_{i=1}^p(a_i,b_i),\quad \ell_i=b_i-a_i>0,\qquad
+ J=\prod_{j=1}^q(c_j,d_j),\quad s_j=d_j-c_j>0,
+ \quad \overline I\subset U,\quad\overline J\subset V.
+\tag{GK5}
+\end{equation*}
+Write \(x\in I\), \(y\in J\), and
+\begin{equation*}
+e_k(x)=\exp\!\left(2\pi i\sum_i k_i(x_i-a_i)/\ell_i\right),\qquad
+ e_l(y)=\exp\!\left(2\pi i\sum_j l_j(y_j-c_j)/s_j\right).
+\tag{GK6}
+\end{equation*}
+For \(\Phi\in\mathcal D(J\times I)\), extend it periodically; it is smooth because it is zero near every face. Its coefficients, in output-then-input order, are
+\begin{equation*}
+c_{l,k}(\Phi)=\frac1{|J||I|}
+       \int_J\int_I\Phi(y,x)e_{-l}(y)e_{-k}(x)\,dx\,dy,
+ \qquad |I|=\prod_i\ell_i,\quad |J|=\prod_j s_j.
+\tag{GK7}
+\end{equation*}
+Let
+\begin{equation*}
+L=1-\sum_i\left(\frac{\ell_i}{2\pi}\right)^2\partial_{x_i}^2
+       -\sum_j\left(\frac{s_j}{2\pi}\right)^2\partial_{y_j}^2 .
+\tag{GK8}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Integration by parts has no face terms. For every integer \(r\geq0\),
+\[
+ c_{l,k}(\Phi)=
+  \frac{\int_J\int_I(L^r\Phi)(y,x)e_{-l}(y)e_{-k}(x)\,dx\,dy}
+       {|J||I|(1+|k|^2+|l|^2)^r},
+\]
+\begin{equation*}
+L^r=\sum_{h+|\alpha|+|\beta|=r}
+ \frac{r!(-1)^{|\alpha|+|\beta|}}{h!\alpha!\beta!}
+ \prod_i\left(\frac{\ell_i}{2\pi}\right)^{2\alpha_i}
+ \prod_j\left(\frac{s_j}{2\pi}\right)^{2\beta_j}
+ \partial_x^{2\alpha}\partial_y^{2\beta}.
+\tag{GK9}
+\end{equation*}
+Here the sum includes \(h=r,\alpha=\beta=0\); no constant term is suppressed. Taking the absolute value of the numerator yields the coefficient estimate with this entire finite differential operator. In particular the coefficients decay faster than every power of \((1+|k|^2+|l|^2)^{1/2}\).
+
+We justify the periodic inversion needed here. On a circle of its actual length \(\ell\), the Fejér kernel is
+\begin{equation*}
+F_N(t)=\frac1{N+1}\left|\sum_{\nu=0}^N e^{2\pi i\nu t/\ell}\right|^2
+ =\sum_{|k|\leq N}\left(1-\frac{|k|}{N+1}\right)e^{2\pi ikt/\ell}.
+\tag{GK10}
+\end{equation*}
+It is nonnegative and \(\ell^{-1}\int_0^\ell F_N=1\), by integrating the finite sum. Away from \(t=0\) modulo \(\ell\), the finite geometric sum gives
+\(F_N(t)\leq[(N+1)\sin^2(\pi t/\ell)]^{-1}\). Thus the mass outside circular distance \(\delta\), \(0<\delta<\ell/2\), is at most \([(N+1)\sin^2(\pi\delta/\ell)]^{-1}\). The product kernels over all \(p+q\) circles, with their respective factors \(1/\ell_i\) and \(1/s_j\) in convolution, have total mass one. Their mass outside a product of small circular intervals is bounded by the sum of these one-coordinate tail bounds. Uniform continuity on the compact period box then proves uniform convergence of their convolutions to any continuous periodic function: inside the small intervals bound the difference by its modulus of continuity, and outside bound it by twice the supremum times that tail mass.
+
+For a smooth function the same argument applies to each derivative, since differentiating the periodic convolution differentiates the smooth function under a finite integral. These convolutions are the finite Fourier sums with coefficient multiplier
+\begin{equation*}
+\prod_i\left(1-\frac{|k_i|}{N+1}\right)_+
+ \prod_j\left(1-\frac{|l_j|}{N+1}\right)_+ .
+\tag{GK11}
+\end{equation*}
+On the other hand (GK9), with \(r\) as large as needed, makes the unweighted Fourier series and each of its differentiated series absolutely uniformly convergent. The convergence of the lattice sums follows directly by grouping vectors in shells \(2^h\leq|(k,l)|<2^{h+1}\): there are at most \((2^{h+2}+1)^{p+q}\) vectors, whereas a power of exponent exceeding \(p+q\) gives a summable geometric bound. Dominated convergence for these absolutely summable series makes the sums with (GK11) converge to the unweighted sum. The preceding convolution limit identifies that sum with \(\Phi\). Uniform convergence of all derivative series also verifies termwise differentiation, by the fundamental theorem of calculus on coordinate segments.
+
+Choose \(\sigma\in\mathcal D(I)\), \(\tau\in\mathcal D(J)\), equal to one on neighborhoods of the respective projections of \(\operatorname{supp}\Phi\). Multiplication gives
+\begin{equation*}
+\Phi(y,x)=\sum_{l\in\mathbb Z^q,\ k\in\mathbb Z^p}
+       c_{l,k}(\Phi)\,\tau(y)e_l(y)\,\sigma(x)e_k(x).
+\tag{GK12}
+\end{equation*}
+Its finite partial sums converge in every smooth seminorm with support in the fixed compact \(\operatorname{supp}\tau\times\operatorname{supp}\sigma\). This follows from the derivative convergence just proved and the full finite product rule for the two cutoffs. Therefore this is convergence in a fixed-support test space.
+
+For an arbitrary compactly supported test on \(V\times U\), finitely many boxes \(I_i,J_j\) of the form (GK5) cover its compact projections. Choose bumps \(0\leq\beta_i\leq1\) supported in \(I_i\), each equal to one on a smaller set, with those smaller sets covering the input projection. Define
+\begin{equation*}
+\chi_i=\beta_i\prod_{h<i}(1-\beta_h),\qquad
+ \sum_i\chi_i=1-\prod_i(1-\beta_i).
+\tag{GK13}
+\end{equation*}
+The last function is one near that projection; the identity follows by telescoping successive products. Construct \(\eta_j\) on the output projection in the same way. Then
+\(\Phi=\sum_{j,i}\eta_j(y)\chi_i(x)\Phi(y,x)\), with each piece compactly supported in \(J_j\times I_i\). Apply (GK12) to every piece. Finite sums of product tests are consequently dense in \(\mathcal D(V\times U)\), with convergence in one fixed compact-support space for each given test. This proof uses only elementary smooth bumps on boxes, finite products, scalar integration and the displayed Fourier series; it does not assume a kernel theorem.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}706-\allowbreak{}780}
+\unituses{\ref{ma:original-product-fourier-coefficients-have-the-full-normalized-differential-bound}, \ref{ma:original-length-fejer-kernel-has-exact-coefficients-unit-mass-and-tail-bound}, \ref{ma:original-product-fejer-means-converge-uniformly-with-all-existing-derivatives}, \ref{ma:product-lattice-shell-count-proves-the-exact-rapid-decay-summability-threshold}, \ref{ma:full-product-fourier-series-recovers-the-original-smooth-periodic-test}, \ref{ma:original-cutoff-fourier-expansion-converges-in-one-fixed-product-support}, \ref{ma:finite-bump-products-give-an-exact-partition-near-a-compact-projection}, \ref{ma:finite-product-tests-are-dense-with-one-fixed-compact-support}}\end{unitnotes}
+\begin{standing}U subset Rp,V subset Rq are the original open Euclidean coordinate domains, p,q>=0. Scalar tests and distributions use complex-linear, bilinear pairings with the original dy dx coordinate density and output-then-input order. D\_K has all increasing derivative suprema p\_N. D has its finest locally convex fixed-support inclusion topology; the strong dual is uniform on every bounded test set. When used, B is the stated separately continuous scalar bilinear form; its orders and constants can depend on both compact supports.\end{standing}
+\begin{lemma}[A separately continuous test pairing has an exact finite-order joint estimate on each fixed pair of supports]\label{ma:fixed-support-baire-estimate-retains-its-full-four-m-over-r-constant}
+Let \(B:\mathcal D(U)\times\mathcal D(V)\to\mathbb C\) be bilinear and separately continuous. Fix compacts \(K\subset U\), \(H\subset V\). Write \(p_N,q_M\) for their increasing derivative seminorms. There are finite orders \(N,M\) and a constant \(C\) such that
+\begin{equation*}
+|B(f,g)|\leq C p_N(f)q_M(g),
+ \qquad f\in\mathcal D_K(U),\quad g\in\mathcal D_H(V).
+\tag{GK14}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Here is the complete argument. For positive integers \(m\) and integers \(M\geq0\), put
+\begin{equation*}
+E_{m,M}=\{f\in\mathcal D_K:|B(f,g)|\leq m q_M(g)
+                                      \text{ for every }g\in\mathcal D_H\}.
+\tag{GK15}
+\end{equation*}
+Every set is closed, by continuity in \(f\) for each \(g\). They cover \(\mathcal D_K\), because each continuous functional \(B(f,\cdot)\) has a finite-order bound. Completeness and the complete-metric Baire theorem proved in Section 6 of the Banach foundation lesson show that one \(E_{m,M}\) has interior. Choose \(f_0\) in that interior and \(r>0,N\) such that \(f_0+h\in E_{m,M}\) when \(p_N(h)<r\). Subtract the two inequalities for \(f_0+h\) and \(f_0\): \(|B(h,g)|\leq2m q_M(g)\). Rescaling \(h\ne0\) to \(r h/(2p_N(h))\) gives (GK14) with \(C=4m/r\). If the seminorm is zero, use arbitrary positive rescaling to obtain zero; on these test spaces \(p_N\) already separates points. This proves joint continuity on each pair of fixed supports, without claiming a single order works for every support.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}784-\allowbreak{}796}
+\unituses{\ref{ma:smooth-test-space-completeness}, \texttt{OA:\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}hahn-\allowbreak{}banach-\allowbreak{}baire-\allowbreak{}and-\allowbreak{}the-\allowbreak{}basic-\allowbreak{}theorems-\allowbreak{}on-\allowbreak{}banach-\allowbreak{}spaces\#\allowbreak{}5}, \ref{ma:distributions-local-finite-order-characterization}}\end{unitnotes}
+\begin{standing}U subset Rp,V subset Rq are the original open Euclidean coordinate domains, p,q>=0. Scalar tests and distributions use complex-linear, bilinear pairings with the original dy dx coordinate density and output-then-input order. D\_K has all increasing derivative suprema p\_N. D has its finest locally convex fixed-support inclusion topology; the strong dual is uniform on every bounded test set. When used, B is the stated separately continuous scalar bilinear form; its orders and constants can depend on both compact supports.\end{standing}
+\begin{lemma}[Joint estimates on every fixed pair of test supports imply separate continuity for the actual global test topology]\label{ma:joint-continuity-on-each-support-pair-is-equivalent-to-global-separate-continuity}
+In fact continuity on every pair of fixed supports is sufficient here in place of global separate continuity. For fixed \(g\), its support is contained in one \(H\), and (GK14) on each \(K\) makes \(f\mapsto B(f,g)\) continuous on the inductive limit. The reverse variable follows in the same way.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}798-\allowbreak{}798}
+\unituses{\ref{ma:test-space-linear-mapping-property}}\end{unitnotes}
+\begin{standing}U subset Rp,V subset Rq are the original open Euclidean coordinate domains, p,q>=0. Scalar tests and distributions use complex-linear, bilinear pairings with the original dy dx coordinate density and output-then-input order. D\_K has all increasing derivative suprema p\_N. D has its finest locally convex fixed-support inclusion topology; the strong dual is uniform on every bounded test set. When used, B is the stated separately continuous scalar bilinear form; its orders and constants can depend on both compact supports.\end{standing}
+\begin{lemma}[The original scalar-kernel formulas include empty open domains and each zero-dimensional coordinate factor]\label{ma:scalar-kernel-correspondence-retains-empty-domains-and-zero-dimensions}
+If an open set is empty, its test and distribution spaces are zero and the assertion reduces to the unique zero map. If a coordinate dimension is zero, its nonempty Euclidean open set is the one-point space, its test space is \(\mathbb C\), and the sums, volume factors and products over its empty coordinate list are respectively one term, one and one. The same formulas give the asserted bijection.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}870-\allowbreak{}870}
+\unituses{\ref{ma:scalar-kernel-separate-pairing-strong-operator-bijection}}\end{unitnotes}
+\begin{standing}U subset Rp,V subset Rq are the original open Euclidean coordinate domains, p,q>=0. Scalar tests and distributions use complex-linear, bilinear pairings with the original dy dx coordinate density and output-then-input order. D\_K has all increasing derivative suprema p\_N. D has its finest locally convex fixed-support inclusion topology; the strong dual is uniform on every bounded test set. When used, B is the stated separately continuous scalar bilinear form; its orders and constants can depend on both compact supports.\end{standing}
+\begin{theorem}[Separate continuity of the original bilinear test pairing gives a finite joint estimate on each pair of supports, and these estimates conversely imply separate continuity]\label{ma:separate-test-pairing-continuity-is-equivalent-to-all-fixed-support-joint-estimates}
+Let \(B:\mathcal D(U)\times\mathcal D(V)\to\mathbb C\) be bilinear and separately continuous. Fix compacts \(K\subset U\), \(H\subset V\). Write \(p_N,q_M\) for their increasing derivative seminorms. There are finite orders \(N,M\) and a constant \(C\) such that
+\begin{equation*}
+|B(f,g)|\leq C p_N(f)q_M(g),
+ \qquad f\in\mathcal D_K(U),\quad g\in\mathcal D_H(V).
+\tag{GK14}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Here is the complete argument. For positive integers \(m\) and integers \(M\geq0\), put
+\begin{equation*}
+E_{m,M}=\{f\in\mathcal D_K:|B(f,g)|\leq m q_M(g)
+                                      \text{ for every }g\in\mathcal D_H\}.
+\tag{GK15}
+\end{equation*}
+Every set is closed, by continuity in \(f\) for each \(g\). They cover \(\mathcal D_K\), because each continuous functional \(B(f,\cdot)\) has a finite-order bound. Completeness and the complete-metric Baire theorem proved in Section 6 of the Banach foundation lesson show that one \(E_{m,M}\) has interior. Choose \(f_0\) in that interior and \(r>0,N\) such that \(f_0+h\in E_{m,M}\) when \(p_N(h)<r\). Subtract the two inequalities for \(f_0+h\) and \(f_0\): \(|B(h,g)|\leq2m q_M(g)\). Rescaling \(h\ne0\) to \(r h/(2p_N(h))\) gives (GK14) with \(C=4m/r\). If the seminorm is zero, use arbitrary positive rescaling to obtain zero; on these test spaces \(p_N\) already separates points. This proves joint continuity on each pair of fixed supports, without claiming a single order works for every support.
+
+In fact continuity on every pair of fixed supports is sufficient here in place of global separate continuity. For fixed \(g\), its support is contained in one \(H\), and (GK14) on each \(K\) makes \(f\mapsto B(f,g)\) continuous on the inductive limit. The reverse variable follows in the same way.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}784-\allowbreak{}798}
+\unituses{\ref{ma:fixed-support-baire-estimate-retains-its-full-four-m-over-r-constant}, \ref{ma:joint-continuity-on-each-support-pair-is-equivalent-to-global-separate-continuity}}\end{unitnotes}
+\begin{standing}U subset Rp,V subset Rq are the original open Euclidean coordinate domains, p,q>=0. Scalar tests and distributions use complex-linear, bilinear pairings with the original dy dx coordinate density and output-then-input order. D\_K has all increasing derivative suprema p\_N. D has its finest locally convex fixed-support inclusion topology; the strong dual is uniform on every bounded test set. When used, B is the stated separately continuous scalar bilinear form; its orders and constants can depend on both compact supports.\end{standing}
+\begin{lemma}[The original local kernel series is absolutely convergent and obeys its complete displayed finite-order bound for2r>N+M+p+q]\label{ma:local-kernel-series-has-the-complete-original-summability-and-order-bound}
+Retain \(I,J\) and choose smaller boxes \(I_0,J_0\) with \(\overline I_0\subset I\), \(\overline J_0\subset J\). Fix cutoffs \(\sigma,\tau\) equal to one near these smaller closures and supported in \(I,J\). For \(\Phi\in\mathcal D(J_0\times I_0)\), define
+\begin{equation*}
+T_{J_0,I_0}(\Phi)=\sum_{l,k}c_{l,k}(\Phi)
+                          B(\sigma e_k,\tau e_l).
+\tag{GK16}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The series is absolutely convergent. To verify this with all its constants, apply (GK14) to \(\operatorname{supp}\sigma,\operatorname{supp}\tau\). The product rule gives the bounds
+\[
+ p_N(\sigma e_k)\leq A_N(k):=
+ \max_{|\gamma|\leq N}
+ \sum_{\alpha\leq\gamma}\binom{\gamma}{\alpha}
+ \|\partial^\alpha\sigma\|_\infty
+ \prod_i\left(\frac{2\pi|k_i|}{\ell_i}\right)^{\gamma_i-\alpha_i},
+\]
+\begin{equation*}
+q_M(\tau e_l)\leq B_M(l):=
+ \max_{|\delta|\leq M}
+ \sum_{\beta\leq\delta}\binom{\delta}{\beta}
+ \|\partial^\beta\tau\|_\infty
+ \prod_j\left(\frac{2\pi|l_j|}{s_j}\right)^{\delta_j-\beta_j}.
+\tag{GK17}
+\end{equation*}
+Zero powers are one, including a zero frequency. These are bounded by constants times \((1+|k|)^N,(1+|l|)^M\), respectively, as is seen by expanding the displayed finite sums. Combining (GK9), (GK14) and (GK17) yields
+\begin{equation*}
+|T_{J_0,I_0}(\Phi)|
+ \leq \frac{C}{|J||I|}
+       \int_J\int_I|L^r\Phi(y,x)|\,dx\,dy
+       \sum_{l,k}\frac{A_N(k)B_M(l)}
+                         {(1+|k|^2+|l|^2)^r},
+ \qquad 2r>N+M+p+q.
+\tag{GK18}
+\end{equation*}
+The shell estimate in Section 13.2 proves the sum finite with precisely this strict inequality. The full expression for \(L^r\) in (GK9) bounds its integral by a finite sum of the original derivative supremums of order at most \(2r\), times \(|J||I|\). Thus (GK18) proves distributional continuity on every compact support in the smaller box.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}802-\allowbreak{}834}
+\unituses{\ref{ma:fixed-support-baire-estimate-retains-its-full-four-m-over-r-constant}, \ref{ma:original-product-fourier-coefficients-have-the-full-normalized-differential-bound}, \ref{ma:product-lattice-shell-count-proves-the-exact-rapid-decay-summability-threshold}, \ref{ma:original-cutoff-fourier-modes-have-all-exact-derivative-and-side-length-factors}}\end{unitnotes}
+\begin{standing}U subset Rp,V subset Rq are the original open Euclidean coordinate domains, p,q>=0. Scalar tests and distributions use complex-linear, bilinear pairings with the original dy dx coordinate density and output-then-input order. D\_K has all increasing derivative suprema p\_N. D has its finest locally convex fixed-support inclusion topology; the strong dual is uniform on every bounded test set. When used, B is the stated separately continuous scalar bilinear form; its orders and constants can depend on both compact supports.\end{standing}
+\begin{lemma}[The local Fourier kernel has exactly the original value B(f,g) on all product tests in its smaller boxes]\label{ma:local-fourier-kernel-gives-the-original-bilinear-value-on-every-product-test}
+For a product \(\Phi(y,x)=g(y)f(x)\), \(f\in\mathcal D(I_0)\), \(g\in\mathcal D(J_0)\), Fubini gives \(c_{l,k}(\Phi)=c_l(g)c_k(f)\), with their respective volume factors from (GK7). The cutoff Fourier sums for \(f,g\) converge in their fixed-support test spaces. Joint continuity (GK14) and the absolute convergence of (GK16) therefore give
+\begin{equation*}
+T_{J_0,I_0}(g\otimes f)=B(f,g).
+\tag{GK19}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}836-\allowbreak{}840}
+\unituses{\ref{ma:local-kernel-series-has-the-complete-original-summability-and-order-bound}, \ref{ma:original-cutoff-fourier-expansion-converges-in-one-fixed-product-support}, \ref{ma:fixed-support-baire-estimate-retains-its-full-four-m-over-r-constant}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}U subset Rp,V subset Rq are the original open Euclidean coordinate domains, p,q>=0. Scalar tests and distributions use complex-linear, bilinear pairings with the original dy dx coordinate density and output-then-input order. D\_K has all increasing derivative suprema p\_N. D has its finest locally convex fixed-support inclusion topology; the strong dual is uniform on every bounded test set. When used, B is the stated separately continuous scalar bilinear form; its orders and constants can depend on both compact supports.\end{standing}
+\begin{lemma}[Local kernels from different allowed boxes and cutoffs agree on every overlap]\label{ma:local-fourier-kernel-is-independent-of-its-boxes-and-cutoffs}
+If different boxes or cutoffs give two local kernels, both give this value on every product test in the intersection. Intersections of the smaller coordinate boxes are again products of boxes, possibly empty. The product-test density in Section 13.2 and distributional continuity prove equality on the entire intersection. This establishes independence of the construction.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}841-\allowbreak{}841}
+\unituses{\ref{ma:local-fourier-kernel-gives-the-original-bilinear-value-on-every-product-test}, \ref{ma:finite-product-tests-are-dense-with-one-fixed-compact-support}}\end{unitnotes}
+\begin{standing}U subset Rp,V subset Rq are the original open Euclidean coordinate domains, p,q>=0. Scalar tests and distributions use complex-linear, bilinear pairings with the original dy dx coordinate density and output-then-input order. D\_K has all increasing derivative suprema p\_N. D has its finest locally convex fixed-support inclusion topology; the strong dual is uniform on every bounded test set. When used, B is the stated separately continuous scalar bilinear form; its orders and constants can depend on both compact supports.\end{standing}
+\begin{theorem}[The original local kernel Fourier series converges absolutely, has the displayed full finite-order bound, gives the exact product pairing and is independent of boxes and cutoffs]\label{ma:local-scalar-kernel-fourier-series-retains-the-full-original-constant}
+Retain \(I,J\) and choose smaller boxes \(I_0,J_0\) with \(\overline I_0\subset I\), \(\overline J_0\subset J\). Fix cutoffs \(\sigma,\tau\) equal to one near these smaller closures and supported in \(I,J\). For \(\Phi\in\mathcal D(J_0\times I_0)\), define
+\begin{equation*}
+T_{J_0,I_0}(\Phi)=\sum_{l,k}c_{l,k}(\Phi)
+                          B(\sigma e_k,\tau e_l).
+\tag{GK16}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+The series is absolutely convergent. To verify this with all its constants, apply (GK14) to \(\operatorname{supp}\sigma,\operatorname{supp}\tau\). The product rule gives the bounds
+\[
+ p_N(\sigma e_k)\leq A_N(k):=
+ \max_{|\gamma|\leq N}
+ \sum_{\alpha\leq\gamma}\binom{\gamma}{\alpha}
+ \|\partial^\alpha\sigma\|_\infty
+ \prod_i\left(\frac{2\pi|k_i|}{\ell_i}\right)^{\gamma_i-\alpha_i},
+\]
+\begin{equation*}
+q_M(\tau e_l)\leq B_M(l):=
+ \max_{|\delta|\leq M}
+ \sum_{\beta\leq\delta}\binom{\delta}{\beta}
+ \|\partial^\beta\tau\|_\infty
+ \prod_j\left(\frac{2\pi|l_j|}{s_j}\right)^{\delta_j-\beta_j}.
+\tag{GK17}
+\end{equation*}
+Zero powers are one, including a zero frequency. These are bounded by constants times \((1+|k|)^N,(1+|l|)^M\), respectively, as is seen by expanding the displayed finite sums. Combining (GK9), (GK14) and (GK17) yields
+\begin{equation*}
+|T_{J_0,I_0}(\Phi)|
+ \leq \frac{C}{|J||I|}
+       \int_J\int_I|L^r\Phi(y,x)|\,dx\,dy
+       \sum_{l,k}\frac{A_N(k)B_M(l)}
+                         {(1+|k|^2+|l|^2)^r},
+ \qquad 2r>N+M+p+q.
+\tag{GK18}
+\end{equation*}
+The shell estimate in Section 13.2 proves the sum finite with precisely this strict inequality. The full expression for \(L^r\) in (GK9) bounds its integral by a finite sum of the original derivative supremums of order at most \(2r\), times \(|J||I|\). Thus (GK18) proves distributional continuity on every compact support in the smaller box.
+
+For a product \(\Phi(y,x)=g(y)f(x)\), \(f\in\mathcal D(I_0)\), \(g\in\mathcal D(J_0)\), Fubini gives \(c_{l,k}(\Phi)=c_l(g)c_k(f)\), with their respective volume factors from (GK7). The cutoff Fourier sums for \(f,g\) converge in their fixed-support test spaces. Joint continuity (GK14) and the absolute convergence of (GK16) therefore give
+\begin{equation*}
+T_{J_0,I_0}(g\otimes f)=B(f,g).
+\tag{GK19}
+\end{equation*}
+If different boxes or cutoffs give two local kernels, both give this value on every product test in the intersection. Intersections of the smaller coordinate boxes are again products of boxes, possibly empty. The product-test density in Section 13.2 and distributional continuity prove equality on the entire intersection. This establishes independence of the construction.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}802-\allowbreak{}841}
+\unituses{\ref{ma:original-cutoff-fourier-modes-have-all-exact-derivative-and-side-length-factors}, \ref{ma:local-kernel-series-has-the-complete-original-summability-and-order-bound}, \ref{ma:local-fourier-kernel-gives-the-original-bilinear-value-on-every-product-test}, \ref{ma:local-fourier-kernel-is-independent-of-its-boxes-and-cutoffs}}\end{unitnotes}
+\begin{standing}U subset Rp,V subset Rq are the original open Euclidean coordinate domains, p,q>=0. Scalar tests and distributions use complex-linear, bilinear pairings with the original dy dx coordinate density and output-then-input order. D\_K has all increasing derivative suprema p\_N. D has its finest locally convex fixed-support inclusion topology; the strong dual is uniform on every bounded test set. When used, B is the stated separately continuous scalar bilinear form; its orders and constants can depend on both compact supports.\end{standing}
+\begin{lemma}[The compatible local scalar kernels glue to one distribution with the original product pairing and unique global value]\label{ma:local-scalar-kernels-glue-through-the-exact-finite-product-refinement}
+The smaller boxes of Section 13.4 cover \(V\times U\). Their local kernels glue as follows. For a compactly supported \(\Phi\), choose finitely many input and output boxes and the functions \(\chi_i,\eta_j\) of (GK13), and put
+\begin{equation*}
+T(\Phi)=\sum_{j,i}T_{J_j,I_i}(\eta_j(y)\chi_i(x)\Phi(y,x)).
+\tag{GK20}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Here \(I_i,J_j\) denote smaller boxes, each equipped with its larger box and local kernel. For a second choice, insert both product partitions. Their sums are one near \(\operatorname{supp}\Phi\), so expanding gives the same finite double refinement. On each refined support the local distributions agree by Section 13.4. This proves independence, hence linearity by choosing one partition for the union of finitely many test supports. For any fixed compact support, choose one such finite partition once. The finitely many estimates (GK18), followed by the full product rule for \(\eta_j\chi_i\Phi\), give a finite-order bound there. Thus \(T\in\mathcal D'(V\times U)\). Partitioning \(f,g\) in (GK19) proves \(T(g\otimes f)=B(f,g)\) for arbitrary tests. Product-test density proves uniqueness.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}845-\allowbreak{}850}
+\unituses{\ref{ma:local-fourier-kernel-is-independent-of-its-boxes-and-cutoffs}, \ref{ma:local-kernel-series-has-the-complete-original-summability-and-order-bound}, \ref{ma:local-fourier-kernel-gives-the-original-bilinear-value-on-every-product-test}, \ref{ma:finite-bump-products-give-an-exact-partition-near-a-compact-projection}, \ref{ma:finite-product-tests-are-dense-with-one-fixed-compact-support}, \ref{ma:higher-products-higher-compositions-and-complete-taylor-remainders}}\end{unitnotes}
+\begin{standing}U subset Rp,V subset Rq are the original open Euclidean coordinate domains, p,q>=0. Scalar tests and distributions use complex-linear, bilinear pairings with the original dy dx coordinate density and output-then-input order. D\_K has all increasing derivative suprema p\_N. D has its finest locally convex fixed-support inclusion topology; the strong dual is uniform on every bounded test set. When used, B is the stated separately continuous scalar bilinear form; its orders and constants can depend on both compact supports.\end{standing}
+\begin{theorem}[The original local kernels glue uniquely and give the full scalar-kernel, separate-pairing and strong-operator correspondence, including empty and zero-dimensional domains]\label{ma:original-scalar-kernel-gluing-and-strong-dual-correspondence}
+The smaller boxes of Section 13.4 cover \(V\times U\). Their local kernels glue as follows. For a compactly supported \(\Phi\), choose finitely many input and output boxes and the functions \(\chi_i,\eta_j\) of (GK13), and put
+\begin{equation*}
+T(\Phi)=\sum_{j,i}T_{J_j,I_i}(\eta_j(y)\chi_i(x)\Phi(y,x)).
+\tag{GK20}
+\end{equation*}
+Here \(I_i,J_j\) denote smaller boxes, each equipped with its larger box and local kernel. For a second choice, insert both product partitions. Their sums are one near \(\operatorname{supp}\Phi\), so expanding gives the same finite double refinement. On each refined support the local distributions agree by Section 13.4. This proves independence, hence linearity by choosing one partition for the union of finitely many test supports. For any fixed compact support, choose one such finite partition once. The finitely many estimates (GK18), followed by the full product rule for \(\eta_j\chi_i\Phi\), give a finite-order bound there. Thus \(T\in\mathcal D'(V\times U)\). Partitioning \(f,g\) in (GK19) proves \(T(g\otimes f)=B(f,g)\) for arbitrary tests. Product-test density proves uniqueness.
+
+Conversely, if \(T\in\mathcal D'(V\times U)\), define \(B(f,g)=T(g\otimes f)\). On a fixed product of supports, the distribution estimate of order \(R\) gives
+\begin{equation*}
+|B(f,g)|\leq C
+ \max_{|\alpha|+|\beta|\leq R}
+       \|\partial_x^\alpha f\|_\infty
+       \|\partial_y^\beta g\|_\infty
+ \leq C p_R(f)q_R(g).
+\tag{GK21}
+\end{equation*}
+This proves separate continuity on the inductive limits and joint continuity at fixed supports. It also defines a distribution \(Af\) by \(\langle Af,g\rangle=B(f,g)\). For a bounded set \(H\subset\mathcal D(V)\), Section 13.1 supplies a common compact output support and bounds for every \(q_R\). For a fixed input compact \(K\), (GK21) consequently gives
+\begin{equation*}
+Q_H(Af)\leq C p_R(f)\sup_{g\in H}q_R(g),\qquad f\in\mathcal D_K(U).
+\tag{GK22}
+\end{equation*}
+Thus \(A:\mathcal D_K(U)\to\mathcal D'(V)\) is continuous for every strong-dual seminorm. The inductive-limit criterion proves continuity of \(A:\mathcal D(U)\to\mathcal D'(V)\) in the strong topology.
+
+If we start instead with such a continuous linear \(A\), then \(B(f,g)=\langle Af,g\rangle\) is separately continuous: for fixed \(g\), its evaluation is a continuous strong-dual seminorm; for fixed \(f\), \(Af\) is a distribution. Sections 13.3--13.5 give its unique kernel. These constructions are inverse by their values on every pair of tests. We have proved the exact bijection among scalar distributions on \(V\times U\), separately continuous bilinear test pairings, and continuous linear test-to-strong-distribution maps. We assert the displayed continuity statements, with their actual support-dependent orders; no extra topology on the space of all operators is being substituted.
+
+If an open set is empty, its test and distribution spaces are zero and the assertion reduces to the unique zero map. If a coordinate dimension is zero, its nonempty Euclidean open set is the one-point space, its test space is \(\mathbb C\), and the sums, volume factors and products over its empty coordinate list are respectively one term, one and one. The same formulas give the asserted bijection.
+\end{theorem}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}845-\allowbreak{}870}
+\unituses{\ref{ma:local-scalar-kernels-glue-through-the-exact-finite-product-refinement}, \ref{ma:scalar-kernel-gives-the-exact-strong-test-to-distribution-map}, \ref{ma:scalar-kernel-separate-pairing-strong-operator-bijection}, \ref{ma:scalar-kernel-correspondence-retains-empty-domains-and-zero-dimensions}}\end{unitnotes}
 
 \section{Explicit kernels}
 \begin{standing}Distributional pairings are complex-linear, without conjugation, and partial\textasciicircum{}alpha u(phi)=(-\allowbreak{}1)\textasciicircum{}|alpha|u(partial\textasciicircum{}alpha phi). Test functions are compact smooth on Euclidean open sets with the usual test-function topology. Global order at most r means the same nonnegative integer r controls every compact support, with the constant allowed to depend on that support. Exact order is the least such r, if one exists; the source assigns order zero to the zero distribution. Lp spaces and measurable kernels use completed Lebesgue measure and almost-everywhere equivalence classes. The kernel convention is K(psi(x)phi(y))=<T phi,psi>. f:R to R is continuous and H(t)=1 for t>0, zero otherwise; its single boundary value is irrelevant to the associated locally integrable distribution.\end{standing}
@@ -2226,6 +2511,109 @@ With \(q=e^{2\pi iz}\), \(|q|<1\), the bracket is \((1+q)/(1-q)\). Since \(\cot(
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}resolvent-\allowbreak{}sampling-\allowbreak{}and-\allowbreak{}positive-\allowbreak{}periodization.\allowbreak{}md:\allowbreak{}187-\allowbreak{}187}
 \unituses{\ref{ma:the-complex-upper-half-plane-resolvent-transform-is-complete-at-the-frequency-origin}, \ref{ma:upper-half-plane-resolvent-sampling-sums-exactly-to-the-cotangent}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:uniform-differentiation-exponential-series}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+
+\section{Kernel common components}
+\begin{standing}U and V are the original open Euclidean coordinate domains. Test functions have their locally convex inductive-limit topology from fixed compact-support smooth spaces. Distributions are complex-linear and pair bilinearly, with the original Lebesgue densities. The strong dual topology is uniform convergence on every bounded test set. No global order uniform over all compact supports and no topology on the entire operator space is assumed.\end{standing}
+\begin{lemma}[Finite sums of product tests approximate every test on an open product in one fixed compact-support space]\label{ma:finite-product-tests-are-dense-with-one-fixed-compact-support}
+Finite sums of tests \(\psi(x)\phi(y)\) are dense in \(\mathcal D(U\times V)\). A distribution on the product that vanishes on every such product is zero.
+\end{lemma}
+\begin{proof}
+On a relatively compact product rectangle, (3.1) is precisely an approximation by finite sums of products, converging in one support space. For a general compactly supported \(H\), choose smooth partitions of unity on \(U\) and \(V\) subordinate to relatively compact rectangles. Only finitely many products of partition functions meet \(\operatorname{supp}H\). Apply (3.1) to each resulting piece. The sum of these finite approximations converges in one compact support space. Continuity of a distribution proves the last assertion.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}distributions-\allowbreak{}as-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}158-\allowbreak{}158}
+\unituses{\ref{ma:localized-periodic-fourier-reconstruction}, \ref{ma:smooth-partition-on-euclidean-open-sets}}
+\unitalso{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}773-\allowbreak{}780}\end{unitnotes}
+\begin{standing}U and V are the original open Euclidean coordinate domains. Test functions have their locally convex inductive-limit topology from fixed compact-support smooth spaces. Distributions are complex-linear and pair bilinearly, with the original Lebesgue densities. The strong dual topology is uniform convergence on every bounded test set. No global order uniform over all compact supports and no topology on the entire operator space is assumed.\end{standing}
+\begin{lemma}[A scalar distribution kernel gives a separately continuous pairing and a strongly continuous test-to-distribution map through the exact support-dependent seminorm bound]\label{ma:scalar-kernel-gives-the-exact-strong-test-to-distribution-map}
+
+\end{lemma}
+\begin{proof}
+Start with \(K\). On fixed compact supports \(L,M\), its distribution estimate and the product rule give
+\begin{equation*}
+\begin{gathered}
+|\langle K,\psi\otimes\phi\rangle|\\
+\le C p_{L,a}(\psi)p_{M,a}(\phi).
+\end{gathered}
+\tag{4.2}
+\end{equation*}
+for some \(C,a\). For fixed \(\phi\), this defines a distribution \(T\phi\). For fixed \(\psi\), it defines a continuous functional of \(\phi\). Thus it supplies both weak continuity and separate continuity.
+
+To prove strong continuity, let \(B\subset\mathcal D(U)\) be bounded. Lemma 1.1 puts its elements in one \(\mathcal D_L(U)\), with \(\sup_{\psi\in B}p_{L,a}(\psi)<\infty\). Formula (4.2) implies
+\[
+q_B(T\phi)\le C\Big(\sup_{\psi\in B}p_{L,a}(\psi)\Big)p_{M,a}(\phi).
+\]
+The restriction of \(T\) to every support space is therefore continuous into the strong dual. The inductive-limit property proves global strong continuity. Strong continuity implies weak continuity because a singleton test family is bounded.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}distributions-\allowbreak{}as-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}181-\allowbreak{}195}
+\unituses{\ref{ma:distributions-local-finite-order-characterization}, \ref{ma:test-space-linear-mapping-property}, \ref{ma:bounded-test-families-share-compact-support-and-derivative-bounds}}
+\unitalso{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}852-\allowbreak{}866}\end{unitnotes}
+\begin{standing}U and V are the original open Euclidean coordinate domains. Test functions have their locally convex inductive-limit topology from fixed compact-support smooth spaces. Distributions are complex-linear and pair bilinearly, with the original Lebesgue densities. The strong dual topology is uniform convergence on every bounded test set. No global order uniform over all compact supports and no topology on the entire operator space is assumed.\end{standing}
+\begin{theorem}[Scalar distributions on an open product, separately continuous scalar test pairings and continuous maps into the strong distribution dual correspond bijectively by the exact product pairing]\label{ma:scalar-kernel-separate-pairing-strong-operator-bijection}
+For arbitrary open \(U\subset\mathbb R^m\), \(V\subset\mathbb R^n\), the following data are equivalent:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A distribution \(K\in\mathcal D'(U\times V)\).
+\item
+  A weakly continuous linear map \(T:\mathcal D(V)\to\mathcal D'(U)\).
+\item
+  A linear map \(T:\mathcal D(V)\to\mathcal D'(U)\) continuous into the strong dual topology.
+\item
+  A bilinear form on \(\mathcal D(U)\times\mathcal D(V)\) separately continuous in each test variable.
+\end{enumerate}
+
+The correspondence is
+\begin{equation*}
+\langle T\phi,\psi\rangle
+=\langle K,\psi(x)\phi(y)\rangle.
+\tag{4.1}
+\end{equation*}
+The kernel is unique. In particular, continuity of each scalar pairing is enough; no estimate uniform over all supports is required.
+\end{theorem}
+\begin{proof}
+Start with \(K\). On fixed compact supports \(L,M\), its distribution estimate and the product rule give
+\begin{equation*}
+\begin{gathered}
+|\langle K,\psi\otimes\phi\rangle|\\
+\le C p_{L,a}(\psi)p_{M,a}(\phi).
+\end{gathered}
+\tag{4.2}
+\end{equation*}
+for some \(C,a\). For fixed \(\phi\), this defines a distribution \(T\phi\). For fixed \(\psi\), it defines a continuous functional of \(\phi\). Thus it supplies both weak continuity and separate continuity.
+
+To prove strong continuity, let \(B\subset\mathcal D(U)\) be bounded. Lemma 1.1 puts its elements in one \(\mathcal D_L(U)\), with \(\sup_{\psi\in B}p_{L,a}(\psi)<\infty\). Formula (4.2) implies
+\[
+q_B(T\phi)\le C\Big(\sup_{\psi\in B}p_{L,a}(\psi)\Big)p_{M,a}(\phi).
+\]
+The restriction of \(T\) to every support space is therefore continuous into the strong dual. The inductive-limit property proves global strong continuity. Strong continuity implies weak continuity because a singleton test family is bounded.
+
+Conversely, start with a separately continuous bilinear form \(b\). It gives a weakly continuous map by \(\langle T\phi,\psi\rangle=b(\psi,\phi)\). Use the rectangles, cutoffs and modes of Section 3. Define, for \(H\in\mathcal D(A\times B)\),
+\begin{equation*}
+\begin{gathered}
+K_{A,B}(H)\\
+=\sum_{p,q}c_{pq}(H)b(\chi e_p,\eta f_q).
+\end{gathered}
+\tag{4.3}
+\end{equation*}
+Lemma 2.1 on the supports of \(\chi,\eta\) bounds the second factor by
+\[
+|b(\chi e_p,\eta f_q)|\le C(1+|p|)^r(1+|q|)^s.
+\]
+With \(2N>r+s+m+n\), (3.2) shows that (4.3) converges absolutely and is bounded by \(C'\|H\|_{C^{2N}}\). It is a distribution on \(A\times B\).
+
+If \(H=\psi\otimes\phi\), its Fourier coefficients factor into the coefficients of \(\psi\) and \(\phi\). Their cutoff expansions converge in the two fixed support spaces. The joint estimate (2.2) then gives
+\[
+K_{A,B}(\psi\otimes\phi)=b(\psi,\phi).
+\]
+Lemma 3.1 implies uniqueness on that rectangle. In particular the construction is independent of the larger cells and cutoffs.
+
+On overlaps of two product rectangles, cover the overlap by smaller product rectangles. The two distributions agree on product tests in each smaller rectangle and hence agree there by Lemma 3.1. They therefore glue. Explicitly, choose a locally finite partition subordinate to the product-rectangle cover and define the value on a global test by the finite sum of the corresponding localized values. For two such partitions, refine each term by the other partition. Only finitely many terms meet the test support, the two local distributions agree on every intersection, and both double sums therefore coincide. This proves independence of the partition. On each compact support only finitely many distribution estimates are needed, so the result is continuous. This gives \(K\in\mathcal D'(U\times V)\). To verify (4.1) on an arbitrary product test, choose product partitions on \(U\) and \(V\). The two test functions split into finite sums, each localized product has the already proved pairing, and bilinearity recombines them to \(b(\psi,\phi)\). Lemma 3.1 gives global uniqueness. All four correspondences are inverse.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}distributions-\allowbreak{}as-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}164-\allowbreak{}177}
+\unituses{\ref{ma:separate-continuity-frechet-bilinear-estimate}, \ref{ma:smooth-partition-on-euclidean-open-sets}, \ref{ma:finite-product-tests-are-dense-with-one-fixed-compact-support}, \ref{ma:test-space-linear-mapping-property}, \ref{ma:distributions-local-finite-order-characterization}, \ref{ma:distribution-localization-and-support}, \ref{ma:localized-periodic-fourier-reconstruction}, \ref{ma:scalar-kernel-gives-the-exact-strong-test-to-distribution-map}}
+\unitalso{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}868-\allowbreak{}868}\end{unitnotes}
 
 \section{Kernel uniqueness}
 \begin{standing}Distributional pairings are complex-linear, without conjugation, and partial\textasciicircum{}alpha u(phi)=(-\allowbreak{}1)\textasciicircum{}|alpha|u(partial\textasciicircum{}alpha phi). Test functions are compact smooth on Euclidean open sets with the usual test-function topology. Global order at most r means the same nonnegative integer r controls every compact support, with the constant allowed to depend on that support. Exact order is the least such r, if one exists; the source assigns order zero to the zero distribution. Lp spaces and measurable kernels use completed Lebesgue measure and almost-everywhere equivalence classes. The kernel convention is K(psi(x)phi(y))=<T phi,psi>. \end{standing}
@@ -2713,7 +3101,7 @@ The exponent \(N\) is independent of \(\alpha\). The preliminary weighted integr
 \unituses{\ref{ma:japanese-bracket-submultiplicative-bound}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
 
 \section{Smoothing and approximation}
-\begin{standing}Scalar distributions are complex-linear on compact smooth scalar tests with bilinear pairings and the original Lebesgue coordinate density. Strong duals use uniform convergence on bounded test sets; bounded D sets have common compact support and all derivative bounds. D\_j=-i partial\_j. Fourier uses exp(-ix dot xi), inverse factor(2pi)\textasciicircum{}(-n). Schwartz topology retains all monomial derivative seminorms. Each compact-factor convolution has at least one compact distribution factor; the separate Schwartz-factor construction requires u tempered and r Schwartz. All conclusions retain their stated open domains, supports, and operator orders.\end{standing}
+\begin{standing}U,V and all named local domains are open subsets of their original finite-dimensional Euclidean coordinate spaces. Scalar distributions are continuous complex-linear functionals on compact smooth tests; the pairing is bilinear and includes the original Lebesgue coordinate density. The test topology is the locally convex inductive limit of fixed-support smooth spaces, and the strong dual topology is uniform convergence on bounded test sets. Parameter neighborhoods and compact factor supports are exactly those in the statement. A compact smoothing kernel has integral one for approximation; nonnegativity is not required. The scales are r\_\allowbreak{}epsilon(x)=epsilon\textasciicircum{}-\allowbreak{}n r(x/\allowbreak{}epsilon),0<epsilon<=1.\allowbreak{}\end{standing}
 \begin{lemma}[Pairing a compact distribution with a smooth parameter kernel is smooth with the full local finite-order derivative estimate]\label{ma:compact-distribution-pairing-is-smooth-in-parameters-on-the-exact-product-neighborhood}
 Let \(k(x,y)\) be smooth on an open set containing \(Y\times K\), where \(Y\subset\mathbb R^a\) is open and \(s\) has compact support \(K\). Near any fixed compact parameter neighborhood \(Y_0\Subset Y\), compactness gives a \(y\)-neighborhood of \(K\) and a slightly larger parameter neighborhood on whose product \(k\) is smooth. Choose \(\zeta\) supported in that \(y\)-neighborhood and equal to one near \(K\). The function
 \begin{equation*}
