@@ -1,6 +1,6 @@
 # MA reference — work in progress
 
-Generated 2026-11-30T10:47:06.930722+01:00. Run MA-20261129-03; continued from MA-20261127-01. Every reviewed item remains proposed.
+Generated 2026-11-30T22:13:47.013110+01:00. Run MA-20261129-03; continued from MA-20261127-01. Every reviewed item remains proposed.
 
 ## Scope and meaning of the counts
 
@@ -10,22 +10,22 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 
 | Measure | Count |
 |---|---:|
-| OA_provider_pointers | 51 |
+| OA_provider_pointers | 52 |
 | chapters_gap_certified | 0 |
-| check_events | 23271 |
-| confirmed_gap_rows | 0 |
-| duplicate_pointers_internal | 1486 |
+| check_events | 23513 |
+| confirmed_gap_rows | 1 |
+| duplicate_pointers_internal | 1502 |
 | full_check_standard_satisfied | 0 |
-| input_edges_adjudicated | 9667 |
-| input_edges_pending | 16141 |
-| newly_identified_units | 13896 |
-| references_pending | 1535 |
-| references_resolved | 715 |
-| reviewed_edges | 70299 |
-| reviewed_original_records | 6522 |
-| reviewed_units | 20418 |
+| input_edges_adjudicated | 9710 |
+| input_edges_pending | 16098 |
+| newly_identified_units | 13926 |
+| references_pending | 1511 |
+| references_resolved | 739 |
+| reviewed_edges | 70560 |
+| reviewed_original_records | 6538 |
+| reviewed_units | 20464 |
 | structural_errors | 0 |
-| unreviewed_original_records | 5705 |
+| unreviewed_original_records | 5689 |
 | validation_warnings | 0 |
 
 ## Units by kind
@@ -35,7 +35,7 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 | calculation | 2 |
 | computation | 3 |
 | construction | 168 |
-| corollary | 367 |
+| corollary | 370 |
 | counterexample | 19 |
 | definition | 386 |
 | editorial | 1 |
@@ -43,39 +43,39 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 | exercise | 2052 |
 | figure | 6 |
 | illustration | 1 |
-| lemma | 12650 |
-| other | 885 |
+| lemma | 12674 |
+| other | 886 |
 | problem | 6 |
-| proposition | 364 |
-| remark | 183 |
+| proposition | 366 |
+| remark | 184 |
 | solution | 9 |
-| theorem | 2502 |
+| theorem | 2517 |
 
 ## Units by chapter
 
 | Chapter | Reviewed units |
 |---|---:|
-| MA.1.01 | 229 |
-| MA.1.02 | 231 |
-| MA.1.03 | 448 |
-| MA.1.04 | 674 |
-| MA.1.05 | 361 |
+| MA.1.01 | 205 |
+| MA.1.02 | 235 |
+| MA.1.03 | 455 |
+| MA.1.04 | 673 |
+| MA.1.05 | 307 |
 | MA.1.06 | 113 |
 | MA.1.07 | 236 |
 | MA.1.08 | 498 |
-| MA.1.09 | 300 |
-| MA.1.10 | 513 |
-| MA.10.01 | 473 |
-| MA.10.02 | 345 |
+| MA.1.09 | 301 |
+| MA.1.10 | 528 |
+| MA.10.01 | 474 |
+| MA.10.02 | 348 |
 | MA.10.03 | 536 |
-| MA.10.04 | 1908 |
+| MA.10.04 | 1911 |
 | MA.10.05 | 632 |
-| MA.2.01 | 199 |
-| MA.2.02 | 561 |
-| MA.2.03 | 410 |
-| MA.2.04 | 273 |
-| MA.2.05 | 618 |
-| MA.2.06 | 130 |
+| MA.2.01 | 201 |
+| MA.2.02 | 564 |
+| MA.2.03 | 426 |
+| MA.2.04 | 274 |
+| MA.2.05 | 656 |
+| MA.2.06 | 132 |
 | MA.2.07 | 406 |
 | MA.2.08 | 17 |
 | MA.3.01 | 376 |
@@ -83,17 +83,17 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 | MA.3.03 | 98 |
 | MA.3.04 | 259 |
 | MA.3.05 | 205 |
-| MA.3.06 | 74 |
-| MA.4.01 | 66 |
+| MA.3.06 | 76 |
+| MA.4.01 | 76 |
 | MA.4.02 | 233 |
 | MA.4.03 | 78 |
-| MA.4.04 | 155 |
+| MA.4.04 | 166 |
 | MA.4.05 | 0 |
 | MA.4.06 | 111 |
 | MA.4.07 | 219 |
 | MA.4.08 | 83 |
 | MA.5.01 | 896 |
-| MA.5.02 | 329 |
+| MA.5.02 | 333 |
 | MA.5.03 | 295 |
 | MA.5.04 | 1517 |
 | MA.5.05 | 348 |
@@ -111,7 +111,7 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 | MA.7.03 | 0 |
 | MA.7.04 | 266 |
 | MA.7.05 | 201 |
-| MA.8.01 | 215 |
+| MA.8.01 | 217 |
 | MA.8.02 | 9 |
 | MA.8.03 | 14 |
 | MA.8.04 | 0 |
@@ -125,14 +125,18 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 
 | Evidence | Count |
 |---|---:|
+| Actual LC035 selected proof and exact lower-provider comparison; agents/continuation_positivity/post56_lc035_selected_v2_proof_and_gate_witness.md | 24 |
+| Actual selected receiving proof and exact provider comparison; agents/continuation_positivity/post55_equatorial_logarithm_v1_proof_and_gate_witness.md | 10 |
+| Exact canonical equatorial period receiver; agents/continuation_positivity/post55_c7_receiver_v1_gate_witness.json | 2 |
+| The actually reread L184504-513 uses the fixed-polynomial compact permitted graph and exact smooth even equatorial extension. Committed LC17 and21 supply precisely those clauses, with open graph15 and local root bound14 below them. Retire only the formerly explicit LC contract edge. Preserve L18422 proof grade, standing, cuts, all other inputs and all separate projective/period/application obligations. agents/continuation_positivity/post56_lc035_receiver_v2_gate_witness.md | 2 |
 | actual-complete-proof-and-standing-assumptions | 288 |
 | display-tag | 164 |
-| explicit-id | 61 |
+| explicit-id | 60 |
 | link-anchor | 9 |
 | link-label | 121 |
-| model | 68188 |
+| model | 68413 |
 | relative-label | 18 |
-| same-file-label | 1449 |
+| same-file-label | 1448 |
 | title-label | 1 |
 
 ## Original-credit fields by basis
@@ -140,8 +144,8 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 | Basis | Count |
 |---|---:|
 | lesson | 55 |
-| literature | 185 |
-| original credit unresolved | 20178 |
+| literature | 194 |
+| original credit unresolved | 20215 |
 
 A nonempty credit field may still have a restricted historical scope. Read its role and the unit’s credit_status or review flags. Exposition authors and comparison sources are separated under expository_credit or expository_source and do not count as original attribution. Exact original attribution remains an open gate wherever the supplied evidence does not settle it.
 
@@ -150,13 +154,13 @@ A nonempty credit field may still have a restricted historical scope. Read its r
 
 | State | Count |
 |---|---:|
-| complete | 19388 |
-| conditional | 192 |
-| later-in-text | 18 |
-| not applicable | 2 |
-| not-applicable | 549 |
+| complete | 19459 |
+| conditional | 169 |
+| later-in-text | 13 |
+| not applicable | 1 |
+| not-applicable | 550 |
 | partial | 1 |
-| provider-elsewhere | 260 |
+| provider-elsewhere | 263 |
 | statement-only | 8 |
 
 Here complete describes the argument printed in the source relative to its named inputs. It is not a certificate that the requested full independent dependency audit has occurred. Refutations and refinements are retained in the unit correction fields and check events.
@@ -166,26 +170,26 @@ Here complete describes the argument printed in the source relative to its named
 
 | Type | Events |
 |---|---:|
-| carried as background without fault found | 660 |
+| carried as background without fault found | 667 |
 | computation or formal certificate | 676 |
-| independent re-proof | 144 |
+| independent re-proof | 147 |
 | refuted, with the refined statement's id | 13 |
-| targeted proof check | 20868 |
-| used and rechecked in this run | 910 |
+| targeted proof check | 21090 |
+| used and rechecked in this run | 920 |
 
 ## References still unresolved, by original resolver reason
 
 | Original reason | Pending records |
 |---|---:|
 | anchor-is-a-section-without-record | 38 |
-| anchor-not-found | 5 |
-| label-not-found-in-target | 20 |
+| anchor-not-found | 4 |
+| label-not-found-in-target | 19 |
 | result-id-not-found | 88 |
-| same-file-label-not-found-in-target | 603 |
-| same-file-section-not-found | 430 |
+| same-file-label-not-found-in-target | 589 |
+| same-file-section-not-found | 425 |
 | section-not-found | 13 |
 | section-without-record | 19 |
-| tag-outside-records | 236 |
+| tag-outside-records | 233 |
 | target-file-skipped: bundled copy of the HA-LCA course (ha_lca_provider); outside | 1 |
 | target-not-found | 29 |
 | target-outside-MA-scope | 44 |
