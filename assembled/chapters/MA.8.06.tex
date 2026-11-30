@@ -1,0 +1,459 @@
+% MA MA.8.06: Scattering matrices and distorted Fourier transforms. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Scattering matrices and distorted Fourier transforms}
+\chaptermark{Scattering matrices and distorted Fourier}
+\label{ma:MA.8.06}
+\begin{chapterintro}
+Scattering matrices and distorted Fourier transforms form the planned content. They express the scattering dynamics in spectral variables and connect stationary and time-dependent descriptions.
+\end{chapterintro}
+
+\section{Exact line scattering domains and coefficients}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. Write the exact tails u=C\_right\_plus exp(ikx)+C\_\allowbreak{}right\_\allowbreak{}minus exp(-ikx) on the right and u=C\_left\_plus exp(ikx)+C\_\allowbreak{}left\_\allowbreak{}minus exp(-ikx) on the left. Incoming coefficients are (C\_\allowbreak{}left\_\allowbreak{}plus,C\_\allowbreak{}right\_\allowbreak{}minus), outgoing coefficients are (C\_\allowbreak{}right\_\allowbreak{}plus,C\_\allowbreak{}left\_\allowbreak{}minus).\allowbreak{} \end{standing}
+\begin{definition}[The physical line channels retain the unitary Fourier normalization and positive energy]\label{ma:one-dimensional-scattering-11}
+Let \(V\in L^2(\mathbb R)\) be real and vanish outside a compact interval. Put \(p(\xi)=\xi^2\), and let \(H\) be the self-adjoint closure of \(-\partial_x^2+V\) on Schwartz functions. Section 1 verifies that this potential satisfies the full short-range hypotheses used in Scattering matrices at regular energies. Our plane waves and Fourier transform have the convention
+
+\begin{equation*}
+D=-i\partial_x,\qquad
+ \mathcal Ff(\xi)=(2\pi)^{-1/2}\int e^{-ix\xi}f(x)\,dx,
+ \qquad \lambda=k^2>0,
+\tag{1}
+\end{equation*}
+
+with \(k>0\). The short-range and closure interfaces are those of Short-range compactness and local tests and Self-adjoint short-range operators.
+\end{definition}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}9-\allowbreak{}18}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. Write the exact tails u=C\_right\_plus exp(ikx)+C\_\allowbreak{}right\_\allowbreak{}minus exp(-ikx) on the right and u=C\_left\_plus exp(ikx)+C\_\allowbreak{}left\_\allowbreak{}minus exp(-ikx) on the left. Incoming coefficients are (C\_\allowbreak{}left\_\allowbreak{}plus,C\_\allowbreak{}right\_\allowbreak{}minus), outgoing coefficients are (C\_\allowbreak{}right\_\allowbreak{}plus,C\_\allowbreak{}left\_\allowbreak{}minus).\allowbreak{} \end{standing}
+\begin{lemma}[The two homogeneous additions retain exactly the physical incoming and outgoing coefficients]\label{ma:one-dimensional-scattering-30}
+For a solution (5), the homogeneous additions of the stationary decomposition are exactly
+
+\begin{equation*}
+u_-=C_l^+e^{ikx}+C_r^-e^{-ikx},\qquad
+ u_+=C_r^+e^{ikx}+C_l^-e^{-ikx}.
+\tag{8}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Now \(u_-=u+R_{0,+}Vu\) is globally homogeneous. On the right tail, \(E_+*Vu\) is a multiple of \(e^{ikx}\); on the left tail it is a multiple of \(e^{-ikx}\). Therefore its addition leaves \(C_r^-\) and \(C_l^+\) unchanged. A globally homogeneous solution has the same two coefficients on both tails, so these two unchanged coefficients give the first formula in (8). The lower kernel has \(e^{-ikx}\) on the right and \(e^{ikx}\) on the left; this gives the second formula.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}120-\allowbreak{}126}
+\unituses{\ref{ma:one-dimensional-scattering-22}, \ref{ma:one-dimensional-scattering-26}, \ref{ma:one-dimensional-scattering-28}, \ref{ma:one-dimensional-scattering-29}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. \end{standing}
+\begin{lemma}[The rough-potential current is an actual constant primitive]\label{ma:one-dimensional-scattering-32}
+The current
+\(j(x)=\operatorname{Im}(\overline{u(x)}u'(x))\) is constant. Consequently
+
+\begin{equation*}
+|C_r^+|^2-|C_r^-|^2=|C_l^+|^2-|C_l^-|^2.
+\tag{10}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Proposition 1.2 gives \(u\in C^1\) and \(u'(x)=u'(a)+\int_a^x(V-k^2)u\) on each bounded interval. Apply the integration provider's product identity (17) to the continuously differentiable factor \(\overline u\) and this integrable primitive \(u'\). It proves that \(j\) is an integrable primitive, with almost-everywhere derivative
+\(j'=\operatorname{Im}(|u'|^2+\overline u(V-k^2)u)=0\), since \(V\) and \(k^2\) are real. The primitive identity then makes \(j\) constant. A plane-wave sum has current \(k(|C^+|^2-|C^-|^2)\); the cross terms in \(\overline u u'\) are real. This proves (10), which is also equality of the incoming and outgoing norm squares in (9).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}158-\allowbreak{}164}
+\unituses{\ref{ma:one-dimensional-scattering-21}, \ref{ma:one-dimensional-scattering-22}, \ref{ma:an06-norm-primitive-the-ordered-operator-product-rule-holds-for-norm-primitives}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. V=v0 times the indicator of[-a,a], with real v0, a>0, L=2a and q\textasciicircum{}2=k\textasciicircum{}2-v0. Use c=cos(Lq), d=sin(Lq)/q with d=L at q=0, alpha=(k\textasciicircum{}2+q\textasciicircum{}2)d/\allowbreak{}(2k) and beta=(k\textasciicircum{}2-\allowbreak{}q\textasciicircum{}2)d/\allowbreak{}(2k).\allowbreak{} For q\textasciicircum{}2<0 take q=i sqrt(v0-k\textasciicircum{}2); c,d,alpha,beta remain real. \end{standing}
+\begin{lemma}[The barrier parameters extend through zero interior momentum and remain real below the barrier]\label{ma:one-dimensional-scattering-37}
+Take \(V(x)=v_0\,1_{[-a,a]}(x)\), with \(a>0\) and real \(v_0\). Let \(L=2a\) and \(q^2=k^2-v_0\). Define the real quantities
+
+\begin{equation*}
+c=\cos(Lq),\qquad d=\frac{\sin(Lq)}q,
+ \qquad \alpha=\frac{k^2+q^2}{2k}d,
+ \qquad \beta=\frac{k^2-q^2}{2k}d,
+\tag{12}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+where \(d=L\) when \(q=0\). If \(q^2<0\), use \(q=i\sqrt{v_0-k^2}\); then \(c\) is a hyperbolic cosine and \(d\) a positive real hyperbolic sine quotient. These formulas therefore cover all real barrier heights and positive energies.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}187-\allowbreak{}196}\end{unitnotes}
+\begin{standing}k>0 and x is real. The ordered coefficient pair is(plus,minus). \end{standing}
+\begin{lemma}[The plane-wave basis converts coefficients to value and derivative with an invertible original matrix]\label{ma:one-dimensional-scattering-39}
+This follows by solving \(u''+q^2u=0\), and remains valid at \(q=0\) by its displayed limit. At an endpoint the plane-wave coefficient vector is converted into \((u,u')\) by
+\(B(x)=\left(\begin{smallmatrix}e^{ikx}&e^{-ikx}\\ik e^{ikx}&-ik e^{-ikx}\end{smallmatrix}\right)\).
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}215-\allowbreak{}216}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. Write the exact tails u=C\_right\_plus exp(ikx)+C\_\allowbreak{}right\_\allowbreak{}minus exp(-ikx) on the right and u=C\_left\_plus exp(ikx)+C\_\allowbreak{}left\_\allowbreak{}minus exp(-ikx) on the left. Incoming coefficients are (C\_\allowbreak{}left\_\allowbreak{}plus,C\_\allowbreak{}right\_\allowbreak{}minus), outgoing coefficients are (C\_\allowbreak{}right\_\allowbreak{}plus,C\_\allowbreak{}left\_\allowbreak{}minus).\allowbreak{} \end{standing}
+\begin{theorem}[The exact free Green resolvent determines both physical scattering coefficient orderings]\label{ma:one-dimensional-scattering-3}
+The free resolvent is convolution with (6). At \(z=k^2\pm i0\), its kernels are
+
+\begin{equation*}
+E_+(x)=\frac{i}{2k}e^{ik|x|},\qquad
+ E_-(x)=-\frac{i}{2k}e^{-ik|x|}.
+\tag{7}
+\end{equation*}
+
+For a solution (5), the homogeneous additions of the stationary decomposition are exactly
+
+\begin{equation*}
+u_-=C_l^+e^{ikx}+C_r^-e^{-ikx},\qquad
+ u_+=C_r^+e^{ikx}+C_l^-e^{-ikx}.
+\tag{8}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Off zero, \((-\partial_x^2-z)E_z=0\). The derivative has jump \(-1\) at zero: its right derivative is \(-1/2\) and its left derivative is \(1/2\). To verify the distributional identity, integrate twice by parts on the two sides of zero against a compactly supported smooth test function \(\varphi\). The outer boundary terms vanish, and the interior differential equation cancels the integral terms. The remaining expression is
+\[
+ \int_{\mathbb R}E_z(x)\bigl(-\varphi''(x)-z\varphi(x)\bigr)\,dx
+ =\bigl(E_z(0+)-E_z(0-)\bigr)\varphi'(0)
+  +\bigl(E_z'(0-)-E_z'(0+)\bigr)\varphi(0)
+ =\varphi(0).
+\]
+Thus \((-\partial_x^2-z)E_z=\delta_0\). The kernel decays exponentially, hence is integrable. For a Schwartz function \(f\), Young's inequality gives \(w=E_z*f\in L^2\), and the test-function identity gives \(w''=-zw-f\in L^2\). Fourier transformation then yields \(\xi^2\widehat w\in L^2\), so the proved Fourier characterization of \(H^2\) puts \(w\) in the exact domain of \(P_0\). It solves \((P_0-z)w=f\) and therefore equals the unique Hilbert resolvent solution. Young's bound and the Hilbert resolvent bound extend the identity from the dense Schwartz class to all of \(L^2\).
+
+For the upper boundary \(k_z\to k\), whereas for the lower boundary the upper-half-plane root tends to \(-k\), giving (7). For compactly supported \(f\in L^2\subset L^1\), dominated convergence in \(E_z*f\) on compact \(x\) sets identifies these kernels with the established distributional boundary values. In particular this applies to \(f=Vu\).
+
+Now \(u_-=u+R_{0,+}Vu\) is globally homogeneous. On the right tail, \(E_+*Vu\) is a multiple of \(e^{ikx}\); on the left tail it is a multiple of \(e^{-ikx}\). Therefore its addition leaves \(C_r^-\) and \(C_l^+\) unchanged. A globally homogeneous solution has the same two coefficients on both tails, so these two unchanged coefficients give the first formula in (8). The lower kernel has \(e^{-ikx}\) on the right and \(e^{ikx}\) on the left; this gives the second formula.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}112-\allowbreak{}126}
+\unituses{\ref{ma:one-dimensional-scattering-26}, \ref{ma:one-dimensional-scattering-27}, \ref{ma:one-dimensional-scattering-28}, \ref{ma:one-dimensional-scattering-29}, \ref{ma:one-dimensional-scattering-30}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. Write the exact tails u=C\_right\_plus exp(ikx)+C\_\allowbreak{}right\_\allowbreak{}minus exp(-ikx) on the right and u=C\_left\_plus exp(ikx)+C\_\allowbreak{}left\_\allowbreak{}minus exp(-ikx) on the left. Incoming coefficients are (C\_\allowbreak{}left\_\allowbreak{}plus,C\_\allowbreak{}right\_\allowbreak{}minus), outgoing coefficients are (C\_\allowbreak{}right\_\allowbreak{}plus,C\_\allowbreak{}left\_\allowbreak{}minus).\allowbreak{} \end{standing}
+\begin{lemma}[The energy amplitude and all physical coefficient norms retain their common exact scalar factor]\label{ma:one-dimensional-scattering-31}
+These are incoming coefficients from the left and right, followed by outgoing coefficients to the right and left. Energy amplitudes are each physical coefficient multiplied by \(2k\sqrt{2\pi}\), since the shell measure is counting measure and \(g=2k\). The common conversion cancels from (9). The physical weighted norm is another common scalar multiple of the Euclidean norm on \(\mathbb C^2\). Hence this coefficient matrix is unitary in the ordinary Euclidean norm. Its existence for every incoming vector can also be proved within this lesson: Proposition 1.2 makes the solution space two dimensional. The current calculation in Proposition 3.1 shows that zero incoming coefficients force zero outgoing coefficients. Both tails then vanish, and initial-value uniqueness forces the whole solution to vanish. The map from the solution space to its two incoming coefficients is therefore injective, hence bijective between two-dimensional spaces. Current conservation makes the resulting incoming-to-outgoing matrix an isometry, and finite-dimensional bijectivity makes it unitary. With \(V=0\) it is the identity.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}152-\allowbreak{}152}
+\unituses{\ref{ma:one-dimensional-scattering-30}, \ref{ma:euclidean-l2-fourier-extension-from-parseval}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. Write the exact tails u=C\_right\_plus exp(ikx)+C\_\allowbreak{}right\_\allowbreak{}minus exp(-ikx) on the right and u=C\_left\_plus exp(ikx)+C\_\allowbreak{}left\_\allowbreak{}minus exp(-ikx) on the left. Incoming coefficients are (C\_\allowbreak{}left\_\allowbreak{}plus,C\_\allowbreak{}right\_\allowbreak{}minus), outgoing coefficients are (C\_\allowbreak{}right\_\allowbreak{}plus,C\_\allowbreak{}left\_\allowbreak{}minus).\allowbreak{} \end{standing}
+\begin{lemma}[The exact free current is the signed difference of the two coefficient norms]\label{ma:one-dimensional-scattering-33}
+\(j'=\operatorname{Im}(|u'|^2+\overline u(V-k^2)u)=0\), since \(V\) and \(k^2\) are real. The primitive identity then makes \(j\) constant. A plane-wave sum has current \(k(|C^+|^2-|C^-|^2)\); the cross terms in \(\overline u u'\) are real. This proves (10), which is also equality of the incoming and outgoing norm squares in (9).
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}169-\allowbreak{}169}
+\unituses{\ref{ma:one-dimensional-scattering-22}, \ref{ma:one-dimensional-scattering-32}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. V=v0 times the indicator of[-a,a], with real v0, a>0, L=2a and q\textasciicircum{}2=k\textasciicircum{}2-v0. Use c=cos(Lq), d=sin(Lq)/q with d=L at q=0, alpha=(k\textasciicircum{}2+q\textasciicircum{}2)d/\allowbreak{}(2k) and beta=(k\textasciicircum{}2-\allowbreak{}q\textasciicircum{}2)d/\allowbreak{}(2k).\allowbreak{} For q\textasciicircum{}2<0 take q=i sqrt(v0-k\textasciicircum{}2); c,d,alpha,beta remain real. \end{standing}
+\begin{lemma}[The interior barrier propagation matrix has the exact zero-momentum limit]\label{ma:one-dimensional-scattering-38}
+
+\end{lemma}
+\begin{proof}
+On the interior, the vector \((u,u')\) propagates through length \(L\) by
+
+\begin{equation*}
+P=\begin{pmatrix}c&d\\-q^2d&c\end{pmatrix}.
+\tag{14}
+\end{equation*}
+
+This follows by solving \(u''+q^2u=0\), and remains valid at \(q=0\) by its displayed limit. At an endpoint the plane-wave coefficient vector is converted into \((u,u')\) by
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}208-\allowbreak{}215}
+\unituses{\ref{ma:one-dimensional-scattering-37}}\end{unitnotes}
+\begin{standing}k>0, a>0, L=2a, v0 is real, q\textasciicircum{}2=k\textasciicircum{}2-v0, c=cos(Lq), d=sin(Lq)/q with d=L at q=0, alpha=(k\textasciicircum{}2+q\textasciicircum{}2)d/\allowbreak{}(2k) and beta=(k\textasciicircum{}2-\allowbreak{}q\textasciicircum{}2)d/\allowbreak{}(2k).\allowbreak{} The negative q-squared branch uses the same real hyperbolic continuation. No scattering-matrix inverse is assumed.\end{standing}
+\begin{lemma}[The scalar barrier denominator is nonzero before the transfer relation is divided]\label{ma:one-dimensional-scattering-52}
+All four quantities in (12) are real, and
+\(\alpha^2-\beta^2=q^2d^2\). Therefore
+
+\begin{equation*}
+|c-i\alpha|^2=c^2+\alpha^2=1+\beta^2>0.
+\tag{16}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}232-\allowbreak{}238}
+\unituses{\ref{ma:one-dimensional-scattering-37}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. Write the exact tails u=C\_right\_plus exp(ikx)+C\_\allowbreak{}right\_\allowbreak{}minus exp(-ikx) on the right and u=C\_left\_plus exp(ikx)+C\_\allowbreak{}left\_\allowbreak{}minus exp(-ikx) on the left. Incoming coefficients are (C\_\allowbreak{}left\_\allowbreak{}plus,C\_\allowbreak{}right\_\allowbreak{}minus), outgoing coefficients are (C\_\allowbreak{}right\_\allowbreak{}plus,C\_\allowbreak{}left\_\allowbreak{}minus).\allowbreak{} \end{standing}
+\begin{lemma}[Every incoming coefficient vector determines one and only one global scattering solution]\label{ma:one-dimensional-scattering-34}
+Order the free momenta as \((+k,-k)\). Then the stationary matrix acts on physical coefficients by
+
+\begin{equation*}
+\begin{pmatrix}C_l^+\\C_r^-\end{pmatrix}
+     \longmapsto
+ \begin{pmatrix}C_r^+\\C_l^-\end{pmatrix}.
+\tag{9}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+These are incoming coefficients from the left and right, followed by outgoing coefficients to the right and left. Energy amplitudes are each physical coefficient multiplied by \(2k\sqrt{2\pi}\), since the shell measure is counting measure and \(g=2k\). The common conversion cancels from (9). The physical weighted norm is another common scalar multiple of the Euclidean norm on \(\mathbb C^2\). Hence this coefficient matrix is unitary in the ordinary Euclidean norm. Its existence for every incoming vector can also be proved within this lesson: Proposition 1.2 makes the solution space two dimensional. The current calculation in Proposition 3.1 shows that zero incoming coefficients force zero outgoing coefficients. Both tails then vanish, and initial-value uniqueness forces the whole solution to vanish. The map from the solution space to its two incoming coefficients is therefore injective, hence bijective between two-dimensional spaces. Current conservation makes the resulting incoming-to-outgoing matrix an isometry, and finite-dimensional bijectivity makes it unitary. With \(V=0\) it is the identity.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}143-\allowbreak{}152}
+\unituses{\ref{ma:one-dimensional-scattering-21}, \ref{ma:one-dimensional-scattering-22}, \ref{ma:one-dimensional-scattering-33}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. V=v0 times the indicator of[-a,a], with real v0, a>0, L=2a and q\textasciicircum{}2=k\textasciicircum{}2-v0. Use c=cos(Lq), d=sin(Lq)/q with d=L at q=0, alpha=(k\textasciicircum{}2+q\textasciicircum{}2)d/\allowbreak{}(2k) and beta=(k\textasciicircum{}2-\allowbreak{}q\textasciicircum{}2)d/\allowbreak{}(2k).\allowbreak{} For q\textasciicircum{}2<0 take q=i sqrt(v0-k\textasciicircum{}2); c,d,alpha,beta remain real. Write the exact tails u=C\_right\_plus exp(ikx)+C\_\allowbreak{}right\_\allowbreak{}minus exp(-ikx) on the right and u=C\_left\_plus exp(ikx)+C\_\allowbreak{}left\_\allowbreak{}minus exp(-ikx) on the left. Incoming coefficients are (C\_\allowbreak{}left\_\allowbreak{}plus,C\_\allowbreak{}right\_\allowbreak{}minus), outgoing coefficients are (C\_\allowbreak{}right\_\allowbreak{}plus,C\_\allowbreak{}left\_\allowbreak{}minus).\allowbreak{} \end{standing}
+\begin{lemma}[Matching the actual centered barrier gives its complete transfer matrix]\label{ma:one-dimensional-scattering-40}
+Continuity of \(u,u'\), supplied by local \(H^2\) regularity, gives
+
+\begin{equation*}
+\begin{pmatrix}C_r^+\\C_r^-\end{pmatrix}
+ =B(a)^{-1}PB(-a)\begin{pmatrix}C_l^+\\C_l^-\end{pmatrix}
+ =\begin{pmatrix}
+ e^{-ikL}(c+i\alpha)&-i\beta\\
+ i\beta&e^{ikL}(c-i\alpha)
+ \end{pmatrix}
+ \begin{pmatrix}C_l^+\\C_l^-\end{pmatrix}.
+\tag{15}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}217-\allowbreak{}228}
+\unituses{\ref{ma:one-dimensional-scattering-22}, \ref{ma:one-dimensional-scattering-38}, \ref{ma:one-dimensional-scattering-39}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. Write the exact tails u=C\_right\_plus exp(ikx)+C\_\allowbreak{}right\_\allowbreak{}minus exp(-ikx) on the right and u=C\_left\_plus exp(ikx)+C\_\allowbreak{}left\_\allowbreak{}minus exp(-ikx) on the left. Incoming coefficients are (C\_\allowbreak{}left\_\allowbreak{}plus,C\_\allowbreak{}right\_\allowbreak{}minus), outgoing coefficients are (C\_\allowbreak{}right\_\allowbreak{}plus,C\_\allowbreak{}left\_\allowbreak{}minus).\allowbreak{} \end{standing}
+\begin{theorem}[The two-channel coefficient scattering matrix is unitary and becomes the identity for zero potential]\label{ma:one-dimensional-scattering-35}
+Order the free momenta as \((+k,-k)\). Then the stationary matrix acts on physical coefficients by
+
+\begin{equation*}
+\begin{pmatrix}C_l^+\\C_r^-\end{pmatrix}
+     \longmapsto
+ \begin{pmatrix}C_r^+\\C_l^-\end{pmatrix}.
+\tag{9}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+These are incoming coefficients from the left and right, followed by outgoing coefficients to the right and left. Energy amplitudes are each physical coefficient multiplied by \(2k\sqrt{2\pi}\), since the shell measure is counting measure and \(g=2k\). The common conversion cancels from (9). The physical weighted norm is another common scalar multiple of the Euclidean norm on \(\mathbb C^2\). Hence this coefficient matrix is unitary in the ordinary Euclidean norm. Its existence for every incoming vector can also be proved within this lesson: Proposition 1.2 makes the solution space two dimensional. The current calculation in Proposition 3.1 shows that zero incoming coefficients force zero outgoing coefficients. Both tails then vanish, and initial-value uniqueness forces the whole solution to vanish. The map from the solution space to its two incoming coefficients is therefore injective, hence bijective between two-dimensional spaces. Current conservation makes the resulting incoming-to-outgoing matrix an isometry, and finite-dimensional bijectivity makes it unitary. With \(V=0\) it is the identity.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}143-\allowbreak{}152}
+\unituses{\ref{ma:one-dimensional-scattering-34}, \ref{ma:one-dimensional-scattering-33}, \ref{ma:one-dimensional-scattering-31}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. V=v0 times the indicator of[-a,a], with real v0, a>0, L=2a and q\textasciicircum{}2=k\textasciicircum{}2-v0. Use c=cos(Lq), d=sin(Lq)/q with d=L at q=0, alpha=(k\textasciicircum{}2+q\textasciicircum{}2)d/\allowbreak{}(2k) and beta=(k\textasciicircum{}2-\allowbreak{}q\textasciicircum{}2)d/\allowbreak{}(2k).\allowbreak{} For q\textasciicircum{}2<0 take q=i sqrt(v0-k\textasciicircum{}2); c,d,alpha,beta remain real. \end{standing}
+\begin{lemma}[The barrier transfer determinant is exactly one for every real interior squared momentum]\label{ma:one-dimensional-scattering-41}
+The determinant is one, because \(c^2+q^2d^2=1\). Solving the second row for \(C_l^-\), and then inserting it into the first, gives (13); the unit determinant gives the transmission coefficient in the first row. The same algebra gives transmission \(t\) for right incidence and reflection \(r\) for both directions.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}230-\allowbreak{}230}
+\unituses{\ref{ma:one-dimensional-scattering-37}, \ref{ma:one-dimensional-scattering-38}, \ref{ma:one-dimensional-scattering-40}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. Write the exact tails u=C\_right\_plus exp(ikx)+C\_\allowbreak{}right\_\allowbreak{}minus exp(-ikx) on the right and u=C\_left\_plus exp(ikx)+C\_\allowbreak{}left\_\allowbreak{}minus exp(-ikx) on the left. Incoming coefficients are (C\_\allowbreak{}left\_\allowbreak{}plus,C\_\allowbreak{}right\_\allowbreak{}minus), outgoing coefficients are (C\_\allowbreak{}right\_\allowbreak{}plus,C\_\allowbreak{}left\_\allowbreak{}minus).\allowbreak{} The incoming vector is nonzero and is an eigenvector with eigenvalue exp(i theta). \end{standing}
+\begin{lemma}[A coefficient eigenphase is exactly the translation of the right free profile]\label{ma:one-dimensional-scattering-36}
+If the incoming coefficient vector is a nonzero matrix eigenvector with eigenvalue \(e^{i\theta}\), the right free profile equals the left free profile evaluated at \(x+\theta/k\).
+\end{lemma}
+\begin{proof}
+The eigenvector condition says
+\(C_r^+=e^{i\theta}C_l^+\) and \(C_l^-=e^{i\theta}C_r^-\). Rearranging the second equality and using (5),
+
+\begin{equation*}
+C_r^+e^{ikx}+C_r^-e^{-ikx}
+     =C_l^+e^{ik(x+\theta/k)}
+             +C_l^-e^{-ik(x+\theta/k)}.
+\tag{11}
+\end{equation*}
+
+This is the asserted equality of free profiles. The choice of \(\theta\) modulo \(2\pi\) changes the translation by a whole free period \(2\pi/k\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}166-\allowbreak{}166}
+\unituses{\ref{ma:one-dimensional-scattering-22}, \ref{ma:one-dimensional-scattering-35}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. V=v0 times the indicator of[-a,a], with real v0, a>0, L=2a and q\textasciicircum{}2=k\textasciicircum{}2-v0. Use c=cos(Lq), d=sin(Lq)/q with d=L at q=0, alpha=(k\textasciicircum{}2+q\textasciicircum{}2)d/\allowbreak{}(2k) and beta=(k\textasciicircum{}2-\allowbreak{}q\textasciicircum{}2)d/\allowbreak{}(2k).\allowbreak{} For q\textasciicircum{}2<0 take q=i sqrt(v0-k\textasciicircum{}2); c,d,alpha,beta remain real. Write the exact tails u=C\_right\_plus exp(ikx)+C\_\allowbreak{}right\_\allowbreak{}minus exp(-ikx) on the right and u=C\_left\_plus exp(ikx)+C\_\allowbreak{}left\_\allowbreak{}minus exp(-ikx) on the left. Incoming coefficients are (C\_\allowbreak{}left\_\allowbreak{}plus,C\_\allowbreak{}right\_\allowbreak{}minus), outgoing coefficients are (C\_\allowbreak{}right\_\allowbreak{}plus,C\_\allowbreak{}left\_\allowbreak{}minus).\allowbreak{} \end{standing}
+\begin{lemma}[Solving the ordered transfer relation gives equal barrier transmissions and reflections]\label{ma:one-dimensional-scattering-42}
+In the ordering (9),
+
+\begin{equation*}
+S_{k^2}=\begin{pmatrix}t&r\\r&t\end{pmatrix},\qquad
+ t=\frac{e^{-ikL}}{c-i\alpha},\qquad r=-i\beta t.
+\tag{13}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The determinant is one, because \(c^2+q^2d^2=1\). Solving the second row for \(C_l^-\), and then inserting it into the first, gives (13); the unit determinant gives the transmission coefficient in the first row. The same algebra gives transmission \(t\) for right incidence and reflection \(r\) for both directions.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}198-\allowbreak{}204}
+\unituses{\ref{ma:one-dimensional-scattering-40}, \ref{ma:one-dimensional-scattering-41}, \ref{ma:one-dimensional-scattering-52}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. Write the exact tails u=C\_right\_plus exp(ikx)+C\_\allowbreak{}right\_\allowbreak{}minus exp(-ikx) on the right and u=C\_left\_plus exp(ikx)+C\_\allowbreak{}left\_\allowbreak{}minus exp(-ikx) on the left. Incoming coefficients are (C\_\allowbreak{}left\_\allowbreak{}plus,C\_\allowbreak{}right\_\allowbreak{}minus), outgoing coefficients are (C\_\allowbreak{}right\_\allowbreak{}plus,C\_\allowbreak{}left\_\allowbreak{}minus).\allowbreak{} Replace V(x) by V(x-b), for a fixed real b; use the same original plane-wave bases. \end{standing}
+\begin{lemma}[Translation leaves the two transmissions unchanged and multiplies the reflections by opposite phases]\label{ma:one-dimensional-scattering-48}
+For left incidence, transform the normalized solution to \(e^{ikb}u(x-b)\). Its incoming left coefficient remains one, its transmitted coefficient is \(t_L\), and its left reflected coefficient becomes \(e^{2ikb}r_L\). For right incidence use \(e^{-ikb}u(x-b)\): transmission remains \(t_R\) and right reflection becomes \(e^{-2ikb}r_R\). Thus
+
+\[
+ S_b=\begin{pmatrix}
+ t_L&e^{-2ikb}r_R\\e^{2ikb}r_L&t_R
+ \end{pmatrix}
+ =D_bSD_b^{-1},\qquad
+ D_b=\operatorname{diag}(e^{-ikb},e^{ikb}).
+\]
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}298-\allowbreak{}306}
+\unituses{\ref{ma:one-dimensional-scattering-34}, \ref{ma:one-dimensional-scattering-35}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. Write the exact tails u=C\_right\_plus exp(ikx)+C\_\allowbreak{}right\_\allowbreak{}minus exp(-ikx) on the right and u=C\_left\_plus exp(ikx)+C\_\allowbreak{}left\_\allowbreak{}minus exp(-ikx) on the left. Incoming coefficients are (C\_\allowbreak{}left\_\allowbreak{}plus,C\_\allowbreak{}right\_\allowbreak{}minus), outgoing coefficients are (C\_\allowbreak{}right\_\allowbreak{}plus,C\_\allowbreak{}left\_\allowbreak{}minus).\allowbreak{} \end{standing}
+\begin{theorem}[Constant rough current gives the exact incoming norm identity and eigenphase profile shift]\label{ma:one-dimensional-scattering-4}
+The current
+\(j(x)=\operatorname{Im}(\overline{u(x)}u'(x))\) is constant. Consequently
+
+\begin{equation*}
+|C_r^+|^2-|C_r^-|^2=|C_l^+|^2-|C_l^-|^2.
+\tag{10}
+\end{equation*}
+
+If the incoming coefficient vector is a nonzero matrix eigenvector with eigenvalue \(e^{i\theta}\), the right free profile equals the left free profile evaluated at \(x+\theta/k\).
+\end{theorem}
+\begin{proof}
+Proposition 1.2 gives \(u\in C^1\) and \(u'(x)=u'(a)+\int_a^x(V-k^2)u\) on each bounded interval. Apply the integration provider's product identity (17) to the continuously differentiable factor \(\overline u\) and this integrable primitive \(u'\). It proves that \(j\) is an integrable primitive, with almost-everywhere derivative
+\(j'=\operatorname{Im}(|u'|^2+\overline u(V-k^2)u)=0\), since \(V\) and \(k^2\) are real. The primitive identity then makes \(j\) constant. A plane-wave sum has current \(k(|C^+|^2-|C^-|^2)\); the cross terms in \(\overline u u'\) are real. This proves (10), which is also equality of the incoming and outgoing norm squares in (9).
+
+The eigenvector condition says
+\(C_r^+=e^{i\theta}C_l^+\) and \(C_l^-=e^{i\theta}C_r^-\). Rearranging the second equality and using (5),
+
+\begin{equation*}
+C_r^+e^{ikx}+C_r^-e^{-ikx}
+     =C_l^+e^{ik(x+\theta/k)}
+             +C_l^-e^{-ik(x+\theta/k)}.
+\tag{11}
+\end{equation*}
+
+This is the asserted equality of free profiles. The choice of \(\theta\) modulo \(2\pi\) changes the translation by a whole free period \(2\pi/k\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}158-\allowbreak{}166}
+\unituses{\ref{ma:one-dimensional-scattering-32}, \ref{ma:one-dimensional-scattering-33}, \ref{ma:one-dimensional-scattering-36}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. V=v0 times the indicator of[-a,a], with real v0, a>0, L=2a and q\textasciicircum{}2=k\textasciicircum{}2-v0. Use c=cos(Lq), d=sin(Lq)/q with d=L at q=0, alpha=(k\textasciicircum{}2+q\textasciicircum{}2)d/\allowbreak{}(2k) and beta=(k\textasciicircum{}2-\allowbreak{}q\textasciicircum{}2)d/\allowbreak{}(2k).\allowbreak{} For q\textasciicircum{}2<0 take q=i sqrt(v0-k\textasciicircum{}2); c,d,alpha,beta remain real. \end{standing}
+\begin{lemma}[The barrier denominator and probability identities hold at every positive energy]\label{ma:one-dimensional-scattering-43}
+All four quantities in (12) are real, and
+\(\alpha^2-\beta^2=q^2d^2\). Therefore
+
+\begin{equation*}
+|c-i\alpha|^2=c^2+\alpha^2=1+\beta^2>0.
+\tag{16}
+\end{equation*}
+
+It follows that \(|t|^2=1/(1+\beta^2)\), \(|r|^2=\beta^2/(1+\beta^2)\), and \(r\overline t=-i\beta|t|^2\) is purely imaginary. These are exactly the column norm and orthogonality conditions for unitarity of (13). The vectors \((1,1)\) and \((1,-1)\) have eigenvalues \(t+r,t-r\); their moduli are one by unitarity. \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}232-\allowbreak{}240}
+\unituses{\ref{ma:one-dimensional-scattering-37}, \ref{ma:one-dimensional-scattering-41}, \ref{ma:one-dimensional-scattering-52}, \ref{ma:one-dimensional-scattering-42}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. Write the exact tails u=C\_right\_plus exp(ikx)+C\_\allowbreak{}right\_\allowbreak{}minus exp(-ikx) on the right and u=C\_left\_plus exp(ikx)+C\_\allowbreak{}left\_\allowbreak{}minus exp(-ikx) on the left. Incoming coefficients are (C\_\allowbreak{}left\_\allowbreak{}plus,C\_\allowbreak{}right\_\allowbreak{}minus), outgoing coefficients are (C\_\allowbreak{}right\_\allowbreak{}plus,C\_\allowbreak{}left\_\allowbreak{}minus).\allowbreak{} b is any real translation and D\_\allowbreak{}b=diag(exp(-\allowbreak{}ikb),exp(ikb)).\allowbreak{} \end{standing}
+\begin{lemma}[The translated potential has a unitarily conjugate coefficient scattering matrix]\label{ma:one-dimensional-scattering-49}
+\[
+ S_b=\begin{pmatrix}
+ t_L&e^{-2ikb}r_R\\e^{2ikb}r_L&t_R
+ \end{pmatrix}
+ =D_bSD_b^{-1},\qquad
+ D_b=\operatorname{diag}(e^{-ikb},e^{ikb}).
+\]
+\end{lemma}
+\begin{proof}
+This is a unitary conjugation, so the characteristic polynomial and eigenvalues agree. The result uses exactly the momentum ordering in (9).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}300-\allowbreak{}308}
+\unituses{\ref{ma:one-dimensional-scattering-48}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. Write the exact tails u=C\_right\_plus exp(ikx)+C\_\allowbreak{}right\_\allowbreak{}minus exp(-ikx) on the right and u=C\_left\_plus exp(ikx)+C\_\allowbreak{}left\_\allowbreak{}minus exp(-ikx) on the left. Incoming coefficients are (C\_\allowbreak{}left\_\allowbreak{}plus,C\_\allowbreak{}right\_\allowbreak{}minus), outgoing coefficients are (C\_\allowbreak{}right\_\allowbreak{}plus,C\_\allowbreak{}left\_\allowbreak{}minus).\allowbreak{} \end{standing}
+\begin{exercise}[Translation of an arbitrary real compact potential has the exact phase-conjugated scattering matrix]\label{ma:one-dimensional-scattering-9}
+Translate an arbitrary real compact potential by \(b\), replacing \(V(x)\) by \(V(x-b)\). If its coefficient matrix is
+\(\left(\begin{smallmatrix}t_L&r_R\\r_L&t_R\end{smallmatrix}\right)\), determine the new matrix. Prove that translation preserves its eigenvalues.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 5.4.} For left incidence, transform the normalized solution to \(e^{ikb}u(x-b)\). Its incoming left coefficient remains one, its transmitted coefficient is \(t_L\), and its left reflected coefficient becomes \(e^{2ikb}r_L\). For right incidence use \(e^{-ikb}u(x-b)\): transmission remains \(t_R\) and right reflection becomes \(e^{-2ikb}r_R\). Thus
+
+\[
+ S_b=\begin{pmatrix}
+ t_L&e^{-2ikb}r_R\\e^{2ikb}r_L&t_R
+ \end{pmatrix}
+ =D_bSD_b^{-1},\qquad
+ D_b=\operatorname{diag}(e^{-ikb},e^{ikb}).
+\]
+
+This is a unitary conjugation, so the characteristic polynomial and eigenvalues agree. The result uses exactly the momentum ordering in (9).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}269-\allowbreak{}270}
+\unituses{\ref{ma:one-dimensional-scattering-48}, \ref{ma:one-dimensional-scattering-49}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. V=v0 times the indicator of[-a,a], with real v0, a>0, L=2a and q\textasciicircum{}2=k\textasciicircum{}2-v0. Use c=cos(Lq), d=sin(Lq)/q with d=L at q=0, alpha=(k\textasciicircum{}2+q\textasciicircum{}2)d/\allowbreak{}(2k) and beta=(k\textasciicircum{}2-\allowbreak{}q\textasciicircum{}2)d/\allowbreak{}(2k).\allowbreak{} For q\textasciicircum{}2<0 take q=i sqrt(v0-k\textasciicircum{}2); c,d,alpha,beta remain real. \end{standing}
+\begin{lemma}[The two parity vectors give the exact unimodular barrier eigenvalues]\label{ma:one-dimensional-scattering-44}
+The denominator is nonzero, \(|t|^2+|r|^2=1\), and the eigenvalues are \(t+r\) and \(t-r\), each of modulus one.
+\end{lemma}
+\begin{proof}
+It follows that \(|t|^2=1/(1+\beta^2)\), \(|r|^2=\beta^2/(1+\beta^2)\), and \(r\overline t=-i\beta|t|^2\) is purely imaginary. These are exactly the column norm and orthogonality conditions for unitarity of (13). The vectors \((1,1)\) and \((1,-1)\) have eigenvalues \(t+r,t-r\); their moduli are one by unitarity.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}206-\allowbreak{}206}
+\unituses{\ref{ma:one-dimensional-scattering-42}, \ref{ma:one-dimensional-scattering-43}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. V=v0 times the indicator of[-a,a], with real v0, a>0, L=2a and q\textasciicircum{}2=k\textasciicircum{}2-v0. Use c=cos(Lq), d=sin(Lq)/q with d=L at q=0, alpha=(k\textasciicircum{}2+q\textasciicircum{}2)d/\allowbreak{}(2k) and beta=(k\textasciicircum{}2-\allowbreak{}q\textasciicircum{}2)d/\allowbreak{}(2k).\allowbreak{} For q\textasciicircum{}2<0 take q=i sqrt(v0-k\textasciicircum{}2); c,d,alpha,beta remain real. Write the exact tails u=C\_right\_plus exp(ikx)+C\_\allowbreak{}right\_\allowbreak{}minus exp(-ikx) on the right and u=C\_left\_plus exp(ikx)+C\_\allowbreak{}left\_\allowbreak{}minus exp(-ikx) on the left. Incoming coefficients are (C\_\allowbreak{}left\_\allowbreak{}plus,C\_\allowbreak{}right\_\allowbreak{}minus), outgoing coefficients are (C\_\allowbreak{}right\_\allowbreak{}plus,C\_\allowbreak{}left\_\allowbreak{}minus).\allowbreak{} \end{standing}
+\begin{theorem}[The centered real barrier has its exact regular scattering matrix at every positive energy]\label{ma:one-dimensional-scattering-5}
+In the ordering (9),
+
+\begin{equation*}
+S_{k^2}=\begin{pmatrix}t&r\\r&t\end{pmatrix},\qquad
+ t=\frac{e^{-ikL}}{c-i\alpha},\qquad r=-i\beta t.
+\tag{13}
+\end{equation*}
+
+The denominator is nonzero, \(|t|^2+|r|^2=1\), and the eigenvalues are \(t+r\) and \(t-r\), each of modulus one.
+\end{theorem}
+\begin{proof}
+On the interior, the vector \((u,u')\) propagates through length \(L\) by
+
+\begin{equation*}
+P=\begin{pmatrix}c&d\\-q^2d&c\end{pmatrix}.
+\tag{14}
+\end{equation*}
+
+This follows by solving \(u''+q^2u=0\), and remains valid at \(q=0\) by its displayed limit. At an endpoint the plane-wave coefficient vector is converted into \((u,u')\) by
+\(B(x)=\left(\begin{smallmatrix}e^{ikx}&e^{-ikx}\\ik e^{ikx}&-ik e^{-ikx}\end{smallmatrix}\right)\).
+Continuity of \(u,u'\), supplied by local \(H^2\) regularity, gives
+
+\begin{equation*}
+\begin{pmatrix}C_r^+\\C_r^-\end{pmatrix}
+ =B(a)^{-1}PB(-a)\begin{pmatrix}C_l^+\\C_l^-\end{pmatrix}
+ =\begin{pmatrix}
+ e^{-ikL}(c+i\alpha)&-i\beta\\
+ i\beta&e^{ikL}(c-i\alpha)
+ \end{pmatrix}
+ \begin{pmatrix}C_l^+\\C_l^-\end{pmatrix}.
+\tag{15}
+\end{equation*}
+
+The determinant is one, because \(c^2+q^2d^2=1\). Solving the second row for \(C_l^-\), and then inserting it into the first, gives (13); the unit determinant gives the transmission coefficient in the first row. The same algebra gives transmission \(t\) for right incidence and reflection \(r\) for both directions.
+
+All four quantities in (12) are real, and
+\(\alpha^2-\beta^2=q^2d^2\). Therefore
+
+\begin{equation*}
+|c-i\alpha|^2=c^2+\alpha^2=1+\beta^2>0.
+\tag{16}
+\end{equation*}
+
+It follows that \(|t|^2=1/(1+\beta^2)\), \(|r|^2=\beta^2/(1+\beta^2)\), and \(r\overline t=-i\beta|t|^2\) is purely imaginary. These are exactly the column norm and orthogonality conditions for unitarity of (13). The vectors \((1,1)\) and \((1,-1)\) have eigenvalues \(t+r,t-r\); their moduli are one by unitarity.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}198-\allowbreak{}206}
+\unituses{\ref{ma:one-dimensional-scattering-37}, \ref{ma:one-dimensional-scattering-38}, \ref{ma:one-dimensional-scattering-39}, \ref{ma:one-dimensional-scattering-40}, \ref{ma:one-dimensional-scattering-41}, \ref{ma:one-dimensional-scattering-42}, \ref{ma:one-dimensional-scattering-43}, \ref{ma:one-dimensional-scattering-44}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. V=v0 times the indicator of[-a,a], with real v0, a>0, L=2a and q\textasciicircum{}2=k\textasciicircum{}2-v0. Use c=cos(Lq), d=sin(Lq)/q with d=L at q=0, alpha=(k\textasciicircum{}2+q\textasciicircum{}2)d/\allowbreak{}(2k) and beta=(k\textasciicircum{}2-\allowbreak{}q\textasciicircum{}2)d/\allowbreak{}(2k).\allowbreak{} For q\textasciicircum{}2<0 take q=i sqrt(v0-k\textasciicircum{}2); c,d,alpha,beta remain real. Assume v0=0. \end{standing}
+\begin{example}[The zero barrier gives the identity in the original physical coefficient convention]\label{ma:one-dimensional-scattering-45}
+For \(v_0=0\), \(q=k\), \(\beta=0\), and \(c-i\alpha=e^{-ikL}\), so \(t=1,r=0\). At the interior zero \(v_0=k^2\), the formula is regular:
+\end{example}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}242-\allowbreak{}242}
+\unituses{\ref{ma:one-dimensional-scattering-5}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. V=v0 times the indicator of[-a,a], with real v0, a>0, L=2a and q\textasciicircum{}2=k\textasciicircum{}2-v0. Use c=cos(Lq), d=sin(Lq)/q with d=L at q=0, alpha=(k\textasciicircum{}2+q\textasciicircum{}2)d/\allowbreak{}(2k) and beta=(k\textasciicircum{}2-\allowbreak{}q\textasciicircum{}2)d/\allowbreak{}(2k).\allowbreak{} For q\textasciicircum{}2<0 take q=i sqrt(v0-k\textasciicircum{}2); c,d,alpha,beta remain real. Assume v0=k squared, while k remains strictly positive. \end{standing}
+\begin{lemma}[At the interior zero the complete barrier formula has a regular nontrivial limit]\label{ma:one-dimensional-scattering-46}
+The interior zero is different from the free threshold \(k=0\), which is excluded from this positive-energy construction.
+\end{lemma}
+\begin{proof}
+For \(v_0=0\), \(q=k\), \(\beta=0\), and \(c-i\alpha=e^{-ikL}\), so \(t=1,r=0\). At the interior zero \(v_0=k^2\), the formula is regular:
+
+\begin{equation*}
+t=\frac{e^{-2ika}}{1-ika},\qquad r=-ika\,t.
+\tag{17}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}242-\allowbreak{}249}
+\unituses{\ref{ma:one-dimensional-scattering-37}, \ref{ma:one-dimensional-scattering-5}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. V=v0 times the indicator of[-a,a], with real v0, a>0, L=2a and q\textasciicircum{}2=k\textasciicircum{}2-v0. Use c=cos(Lq), d=sin(Lq)/q with d=L at q=0, alpha=(k\textasciicircum{}2+q\textasciicircum{}2)d/\allowbreak{}(2k) and beta=(k\textasciicircum{}2-\allowbreak{}q\textasciicircum{}2)d/\allowbreak{}(2k).\allowbreak{} For q\textasciicircum{}2<0 take q=i sqrt(v0-k\textasciicircum{}2); c,d,alpha,beta remain real. Assume q>0 and Lq=m pi for an integer m>=1. \end{standing}
+\begin{lemma}[A positive interior resonance is perfectly transmitting with an explicit scalar phase]\label{ma:one-dimensional-scattering-50}
+Here \(d=0\), \(c=(-1)^m\), and \(\alpha=\beta=0\). Formula (13) gives \(r=0\), \(t=(-1)^m e^{-ikL}\), and \(S=tI\). Its eigenphase may be chosen as \(\theta=m\pi-kL\) modulo \(2\pi\). Every incoming vector is an eigenvector, and (11) translates the free profile by \(\theta/k=m\pi/k-L\) modulo the free period. Reflection probability is zero and transmission probability one, while the transmitted complex coefficient still records this phase.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}310-\allowbreak{}310}
+\unituses{\ref{ma:one-dimensional-scattering-5}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. V=v0 times the indicator of[-a,a], with real v0, a>0, L=2a and q\textasciicircum{}2=k\textasciicircum{}2-v0. Use c=cos(Lq), d=sin(Lq)/q with d=L at q=0, alpha=(k\textasciicircum{}2+q\textasciicircum{}2)d/\allowbreak{}(2k) and beta=(k\textasciicircum{}2-\allowbreak{}q\textasciicircum{}2)d/\allowbreak{}(2k).\allowbreak{} For q\textasciicircum{}2<0 take q=i sqrt(v0-k\textasciicircum{}2); c,d,alpha,beta remain real. Set v0=k squared and gamma=ka>0. \end{standing}
+\begin{exercise}[The interior-zero barrier has explicit probabilities and both eigenphases without an abstract unitarity appeal]\label{ma:one-dimensional-scattering-8}
+At \(v_0=k^2\), compute the reflection and transmission probabilities and the two eigenvalues from (17). Verify their moduli without an appeal to the general scattering theorem.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 5.3.} Put \(\gamma=ka\). Then
+\(|t|^2=1/(1+\gamma^2)\) and \(|r|^2=\gamma^2/(1+\gamma^2)\). The eigenvalues are
+
+\[
+ t+r=e^{-2i\gamma},\qquad
+ t-r=e^{-2i\gamma}\frac{1+i\gamma}{1-i\gamma}.
+\]
+
+Both have modulus one, since numerator and denominator in the quotient are conjugate and nonzero. The reflection and transmission probabilities sum to one.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}267-\allowbreak{}267}
+\unituses{\ref{ma:one-dimensional-scattering-46}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. V=v0 times the indicator of[-a,a], with real v0, a>0, L=2a and q\textasciicircum{}2=k\textasciicircum{}2-v0. Use c=cos(Lq), d=sin(Lq)/q with d=L at q=0, alpha=(k\textasciicircum{}2+q\textasciicircum{}2)d/\allowbreak{}(2k) and beta=(k\textasciicircum{}2-\allowbreak{}q\textasciicircum{}2)d/\allowbreak{}(2k).\allowbreak{} For q\textasciicircum{}2<0 take q=i sqrt(v0-k\textasciicircum{}2); c,d,alpha,beta remain real. Assume q>0 and Lq=m pi with integer m>=1. \end{standing}
+\begin{lemma}[At a barrier resonance every incoming vector has the same exact free-profile translation]\label{ma:one-dimensional-scattering-51}
+Here \(d=0\), \(c=(-1)^m\), and \(\alpha=\beta=0\). Formula (13) gives \(r=0\), \(t=(-1)^m e^{-ikL}\), and \(S=tI\). Its eigenphase may be chosen as \(\theta=m\pi-kL\) modulo \(2\pi\). Every incoming vector is an eigenvector, and (11) translates the free profile by \(\theta/k=m\pi/k-L\) modulo the free period. Reflection probability is zero and transmission probability one, while the transmitted complex coefficient still records this phase.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}310-\allowbreak{}310}
+\unituses{\ref{ma:one-dimensional-scattering-50}, \ref{ma:one-dimensional-scattering-36}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. V=v0 times the indicator of[-a,a], with real v0, a>0, L=2a and q\textasciicircum{}2=k\textasciicircum{}2-v0. Use c=cos(Lq), d=sin(Lq)/q with d=L at q=0, alpha=(k\textasciicircum{}2+q\textasciicircum{}2)d/\allowbreak{}(2k) and beta=(k\textasciicircum{}2-\allowbreak{}q\textasciicircum{}2)d/\allowbreak{}(2k).\allowbreak{} For q\textasciicircum{}2<0 take q=i sqrt(v0-k\textasciicircum{}2); c,d,alpha,beta remain real. Assume the positive interior resonance q>0,Lq=m pi,m>=1. \end{standing}
+\begin{exercise}[The resonance exercise separates complete transmission from a vanishing phase shift]\label{ma:one-dimensional-scattering-10}
+For the barrier, suppose \(q>0\) and \(Lq=m\pi\), \(m\) a positive integer. Determine the matrix, its eigenphase, and the profile translation in (11). Explain how complete transmission can coexist with a nontrivial phase.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 5.5.} Here \(d=0\), \(c=(-1)^m\), and \(\alpha=\beta=0\). Formula (13) gives \(r=0\), \(t=(-1)^m e^{-ikL}\), and \(S=tI\). Its eigenphase may be chosen as \(\theta=m\pi-kL\) modulo \(2\pi\). Every incoming vector is an eigenvector, and (11) translates the free profile by \(\theta/k=m\pi/k-L\) modulo the free period. Reflection probability is zero and transmission probability one, while the transmitted complex coefficient still records this phase.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}272-\allowbreak{}272}
+\unituses{\ref{ma:one-dimensional-scattering-50}, \ref{ma:one-dimensional-scattering-51}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. V=v0 times the indicator of[-a,a], with real v0, a>0, L=2a and q\textasciicircum{}2=k\textasciicircum{}2-v0. Use c=cos(Lq), d=sin(Lq)/q with d=L at q=0, alpha=(k\textasciicircum{}2+q\textasciicircum{}2)d/\allowbreak{}(2k) and beta=(k\textasciicircum{}2-\allowbreak{}q\textasciicircum{}2)d/\allowbreak{}(2k).\allowbreak{} For q\textasciicircum{}2<0 take q=i sqrt(v0-k\textasciicircum{}2); c,d,alpha,beta remain real. The plotted model is a=v0=1. \end{standing}
+\begin{remark}[The original channel and barrier figure uses the exact centered positive-energy convention]\label{ma:one-dimensional-scattering-47}
+\begin{figure}
+\centering
+\pandocbounded{\emph{(a figure of the lesson: scattering-channels-and-barrier.png)}}
+\caption{Incoming and outgoing plane-wave channels and exact barrier probabilities}
+\end{figure}
+
+The left diagram shows the coefficient ordering in (9), with arrows pointing in the propagation direction. The right panel samples the exact formulas in Theorem 4.1 for \(a=v_0=1\). At the interior zero \(\lambda=1\), transmission and reflection each have probability \(1/2\); at \(2q=\pi\), transmission has probability one. Total probability is one at every positive energy. The threshold \(\lambda=0\) is excluded. Vector figure.
+\end{remark}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}251-\allowbreak{}253}
+\unituses{\ref{ma:one-dimensional-scattering-35}, \ref{ma:one-dimensional-scattering-46}, \ref{ma:one-dimensional-scattering-8}, \ref{ma:one-dimensional-scattering-10}}\end{unitnotes}

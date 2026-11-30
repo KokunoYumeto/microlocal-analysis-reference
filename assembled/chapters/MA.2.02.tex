@@ -238,6 +238,24 @@ Evaluate (T3) at \(k=-1,-2,-3\), and compare the results with (3.2) at \(a=0,1,2
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}complex-\allowbreak{}powers-\allowbreak{}at-\allowbreak{}a-\allowbreak{}boundary.\allowbreak{}md:\allowbreak{}364-\allowbreak{}364}
 \unituses{\ref{ma:fourier-table-for-powers-and-finite-parts}, \ref{ma:boundary-power-one-sided-fourier-support}, \ref{ma:normalized-one-sided-power-entire-family}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
 
+\section{Fourier construction of distribution kernels}
+\begin{standing}k>=1 is an integer, delta=1/(k+1), V(r)=r\textasciicircum{}(k+1)/\allowbreak{}(k+1), D=-i partial. Fibers act in complex L2(R,dr), linear-first. Fourier transformation in t has kernel exp(-it tau). Positive lambda is kept distinct from negative tau; parity and compact supports are stated in each component. This batch constructs actual fibers and two-dimensional distribution kernels; it does not yet prove their full wavefront or all-real ordinary Sobolev mapping. The kernels here are two-dimensional; later tensoring is a different component.\end{standing}
+\begin{lemma}[Actual Fourier distribution kernels and the low-frequency definition]\label{ma:smp-fiber-kernels-38-run3}
+Let \(E_2\) be the inverse Fourier transform of \(E_\tau(r,a)\) in \(t-b\). For odd \(k\), define
+
+\begin{equation*}
+Q_{\pm,2}(r,t;a,b)=\frac1{2\pi I_1}
+   \int_0^\infty \lambda^\delta
+     e^{-\lambda(V(r)+V(a))}e^{\pm i\lambda(t-b)}\,d\lambda.
+\tag{SP12}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The bounds in K1, and the polynomial bound \(\lambda^\delta\) in (SP12), define these as distributions: Fourier transforming a compact smooth test in \(t-b\) gives arbitrary inverse powers of \(\lambda\), uniformly on the remaining compact variables. The integrals against that transformed test converge absolutely. The same observation justifies distributional differentiation and all the identities obtained on compact smooth inputs. Low frequencies are integrable, and (SP6) handles high frequencies on \(L^2\). Thus the definition agrees with the direct integral of the one-dimensional operators.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261011-\allowbreak{}symplectic-\allowbreak{}model-\allowbreak{}parametrices/\allowbreak{}symplectic-\allowbreak{}model-\allowbreak{}projectors-\allowbreak{}and-\allowbreak{}solvability.\allowbreak{}md:\allowbreak{}128-\allowbreak{}136}
+\unituses{\ref{ma:smp-fiber-kernels-29-run3}, \ref{ma:smp-fiber-kernels-31-run3}, \ref{ma:smp-fiber-kernels-35-run3}, \ref{ma:smp-fiber-kernels-37-run3}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:countable-measure-fatou-gives-complex-dominated-convergence}}\end{unitnotes}
+
 \section{Analytic support normal components}
 \begin{standing}All distributions act complex-linearly. The Fourier convention is exp(-ix dot xi), with inverse factor(2pi)\textasciicircum{}(-n). Analytic wavefront uses one common compact support and finite distribution order for its analytic witness sequence. Covectors and closures exclude the zero section, and conicity is positive. Support and supporting functions are local. v on Y times I has proper projection support; pi\_*(exp(-i eta dot y)v)=0 on I for every real eta.\end{standing}
 \begin{lemma}[Every real exponential fiber marginal determines a distribution with proper projection support]\label{ma:support-normal-cc-35-every-real-exponential-fiber-marginal-determines-a-distribution-with-proper-projection-support}
@@ -1772,6 +1790,60 @@ This follows by summing the absolute differentiated series over \(j>N\); the pre
 \end{lemma}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}classical-\allowbreak{}finite-\allowbreak{}order-\allowbreak{}preparation-\allowbreak{}and-\allowbreak{}division.\allowbreak{}md:\allowbreak{}984-\allowbreak{}1004}
 \unituses{\ref{ma:one-fixed-real-even-dyadic-frequency-partition-has-annular-supports-and-telescoping-partial-sums-an01}, \ref{ma:compact-smooth-parameter-families-have-uniform-fourier-decay-controlled-by-two-explicit-l1-derivative-terms-an01}, \ref{ma:dyadic-fourier-pieces-are-entire-with-quantitative-bounds-on-their-own-shrinking-strips-an01}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+
+\section{Ecr profile geometry03}
+\begin{standing}Scalar constant-\allowbreak{}coefficient inverse symbol (lambda\textasciicircum{}2+rho\textasciicircum{}2)\textasciicircum{}(-\allowbreak{}1), lambda>0, with normal Fourier factor 1/(2pi), D=-i partial and ordinary Lebesgue profile measure. The continuous profile has no delta term in its first weak derivative. No source or boundary-PDE hypotheses are imposed.\end{standing}
+\begin{unit}[The inverse quadratic symbol has the exact two-sided exponential profile and weak first normal derivative]\label{ma:an-04-elliptic-corrections-in-the-original-energy-norm-23-the-inverse-quadratic-symbol-has-the-exact-two-sided-exponential-profile-and-weak-first-normal-derivative}
+For \(a(\eta,\rho)=(\lambda^2+\rho^2)^{-1}\), \(\lambda=\langle\eta\rangle\), compute the normal profile and the L2 norms for this order-minus-two operator and its first normal derivative.
+\end{unit}
+\begin{proof}
+\textbf{Solution.} Fourier transformation of \(e^{-\lambda|s|}\), integrating the two elementary half-line exponentials, gives \(2\lambda/(\lambda^2+\rho^2)\). Fourier inversion therefore gives
+\begin{equation*}
+k(s)=\frac{e^{-\lambda|s|}}{2\lambda},\qquad
+ D_xk(u-x)=i\partial_sk(s)
+          =-\frac i2\operatorname{sgn}(s)e^{-\lambda|s|}.
+\tag{EC25}
+\end{equation*}
+The derivative identity is a weak identity; the continuous original profile has no jump delta in its first derivative. Integrating the squared absolute values on both half-lines yields
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261009-\allowbreak{}elliptic-\allowbreak{}correction-\allowbreak{}regularity/\allowbreak{}elliptic-\allowbreak{}corrections-\allowbreak{}in-\allowbreak{}the-\allowbreak{}original-\allowbreak{}energy-\allowbreak{}norm.\allowbreak{}md:\allowbreak{}231-\allowbreak{}239}
+\unituses{\ref{ma:an-04-hilbert-coefficient-calculus-and-positivity-16-the-finite-coordinate-plancherel-identity-extends-both-fourier-maps-to-mutually-inverse-complete-hilbert-valued-l2-maps}}\end{unitnotes}
+\begin{standing}Scalar exponential profile k(s)=exp(-\allowbreak{}lambda|s|)/\allowbreak{}(2lambda), lambda>0, its first weak derivative with D=-i partial, and ordinary Lebesgue ds. Both whole-line L2 norms and their moving-\allowbreak{}center/\allowbreak{}positive-\allowbreak{}ratio consequences are considered. No source or glancing hypotheses are needed.\end{standing}
+\begin{unit}[The resolvent profile and its first normal derivative have exactly the strict-threshold L2 powers]\label{ma:an-04-elliptic-corrections-in-the-original-energy-norm-24-the-resolvent-profile-and-its-first-normal-derivative-have-exactly-the-strict-threshold-l2-powers}
+The derivative identity is a weak identity; the continuous original profile has no jump delta in its first derivative. Integrating the squared absolute values on both half-lines yields
+\begin{equation*}
+\|k\|_2=\frac1{2\lambda^{3/2}},\qquad
+ \|D_xk\|_2=\frac1{2\lambda^{1/2}}.
+\tag{EC26}
+\end{equation*}
+These are exactly the powers \(m+1/2\) for \(m=-2\) and \(m=-1\). Translation of the center to \(xt\) leaves these whole-line norms unchanged; restriction after \(s=yr-xt\) contributes at most \(r^{-1/2}\).
+\end{unit}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261009-\allowbreak{}elliptic-\allowbreak{}correction-\allowbreak{}regularity/\allowbreak{}elliptic-\allowbreak{}corrections-\allowbreak{}in-\allowbreak{}the-\allowbreak{}original-\allowbreak{}energy-\allowbreak{}norm.\allowbreak{}md:\allowbreak{}240-\allowbreak{}246}
+\unituses{\ref{ma:an-04-elliptic-corrections-in-the-original-energy-norm-23-the-inverse-quadratic-symbol-has-the-exact-two-sided-exponential-profile-and-weak-first-normal-derivative}, \ref{ma:an-04-elliptic-corrections-in-the-original-energy-norm-14-translation-to-the-moving-center-and-positive-ratio-scaling-preserve-the-uniform-input-normal-l2-estimate}}\end{unitnotes}
+\begin{standing}Scalar symbol (lambda\textasciicircum{}2+rho\textasciicircum{}2)\textasciicircum{}(-\allowbreak{}1), with lambda=<eta>>0 as in the exercise. Normal Fourier factor 1/(2pi), D=-i partial and ordinary Lebesgue ds. The first derivative is weak. Moving-center translation and positive ratio scaling are included; no source, glancing hypothesis or boundary condition is needed.\end{standing}
+\begin{exercise}[Exercise: the exact resolvent profile verifies both ordinary order thresholds]\label{ma:an-04-elliptic-corrections-in-the-original-energy-norm-9-exercise-the-exact-resolvent-profile-verifies-both-ordinary-order-thresholds}
+\par\noindent\textbf{Exercise 1. Exact profile orders for a simple inverse}\par 
+
+For \(a(\eta,\rho)=(\lambda^2+\rho^2)^{-1}\), \(\lambda=\langle\eta\rangle\), compute the normal profile and the L2 norms for this order-minus-two operator and its first normal derivative.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Fourier transformation of \(e^{-\lambda|s|}\), integrating the two elementary half-line exponentials, gives \(2\lambda/(\lambda^2+\rho^2)\). Fourier inversion therefore gives
+\begin{equation*}
+k(s)=\frac{e^{-\lambda|s|}}{2\lambda},\qquad
+ D_xk(u-x)=i\partial_sk(s)
+          =-\frac i2\operatorname{sgn}(s)e^{-\lambda|s|}.
+\tag{EC25}
+\end{equation*}
+The derivative identity is a weak identity; the continuous original profile has no jump delta in its first derivative. Integrating the squared absolute values on both half-lines yields
+\begin{equation*}
+\|k\|_2=\frac1{2\lambda^{3/2}},\qquad
+ \|D_xk\|_2=\frac1{2\lambda^{1/2}}.
+\tag{EC26}
+\end{equation*}
+These are exactly the powers \(m+1/2\) for \(m=-2\) and \(m=-1\). Translation of the center to \(xt\) leaves these whole-line norms unchanged; restriction after \(s=yr-xt\) contributes at most \(r^{-1/2}\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261009-\allowbreak{}elliptic-\allowbreak{}correction-\allowbreak{}regularity/\allowbreak{}elliptic-\allowbreak{}corrections-\allowbreak{}in-\allowbreak{}the-\allowbreak{}original-\allowbreak{}energy-\allowbreak{}norm.\allowbreak{}md:\allowbreak{}229-\allowbreak{}231}
+\unituses{\ref{ma:an-04-elliptic-corrections-in-the-original-energy-norm-23-the-inverse-quadratic-symbol-has-the-exact-two-sided-exponential-profile-and-weak-first-normal-derivative}, \ref{ma:an-04-elliptic-corrections-in-the-original-energy-norm-24-the-resolvent-profile-and-its-first-normal-derivative-have-exactly-the-strict-threshold-l2-powers}}\end{unitnotes}
 
 \section{Euler chains and gaussian coordinate operators}
 \begin{standing}Complex bilinear distribution pairings. F phi(xi)=integral exp(-i x dot xi)phi(x)dx and (Fu)(psi)=u(Fpsi). Thus F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection, and T\_n=(2pi)\textasciicircum{}(-n/2)F has T\_n\textasciicircum{}2=reflection. Schwartz seminorms are P\_\allowbreak{}N(f)=max\_\allowbreak{}|alpha|<=N sup\_x <x>\textasciicircum{}N |partial\textasciicircum{}alpha f(x)|. Indices k of Fourier eigenspaces E\_k(n)=ker(T\_n-i\textasciicircum{}k I) are modulo 4. Spatial n>=1 unless the explicit zero-dimensional convention S(R\textasciicircum{}0)=C,T\_0=I is used.\end{standing}
@@ -9331,6 +9403,19 @@ For \(h(u)=(1+u)^{-4}\), \(h(0)=1,h'(0)=-4\) and \(h''(u)=20(1+u)^{-6}\) is boun
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}radial-\allowbreak{}decay-\allowbreak{}and-\allowbreak{}spherical-\allowbreak{}fourier-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}149-\allowbreak{}149}
 \unituses{\ref{ma:radial-decay-component-5}, \ref{ma:radial-decay-component-27}, \ref{ma:radial-decay-component-28}, \ref{ma:radial-decay-component-29}, \ref{ma:radial-decay-component-30}}\end{unitnotes}
+
+\section{Rational top forms analytic core}
+\begin{standing}R\textasciicircum{}n, n>=1, finite complex coefficient vectors, Fourier phase exp(-ix dot xi), inverse factor(2pi)\textasciicircum{}(-n), and actual tempered-\allowbreak{}distribution Fourier representatives. H\textasciicircum{}s norm squared is(2pi)\textasciicircum{}(-n) times the weighted Fourier square integral. Integer orders and strict embedding inequalities are retained as stated.\end{standing}
+\begin{lemma}[The normalized Schwartz Fourier maps extend to the actual inverse L2 transforms used in the regularity proof]\label{ma:rational-top-analytic-38-run3}
+
+\end{lemma}
+\begin{proof}
+Use the Fourier convention \(\widehat v(\xi)=\int e^{-ix\cdot\xi}v(x)\,dx\). The written Schwartz inversion and Plancherel formulas give
+\(\|\widehat v\|_2=(2\pi)^{n/2}\|v\|_2\).
+They extend to all \(L^2\): compact cutoffs followed by convolution approximate an \(L^2\) function by compact smooth functions, which belong to the Schwartz space. For the convolution step, translation continuity holds first for finite linear combinations of bounded-box indicators, by the measure of their translated symmetric differences, and then for all \(L^2\) by approximation and the translation isometry. The ordinary Lebesgue approximation of measurable finite-measure sets by finite unions of boxes gives that first dense class. The integral triangle inequality now proves convolution convergence. The Plancherel isometry extends by completion, and its range is all \(L^2\), since its range already contains every Schwartz function by inversion. This also retains the distributional differentiation identity.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}rational-\allowbreak{}top-\allowbreak{}forms-\allowbreak{}detect-\allowbreak{}cycles-\allowbreak{}in-\allowbreak{}a-\allowbreak{}hypersurface-\allowbreak{}complement.\allowbreak{}md:\allowbreak{}521-\allowbreak{}523}
+\unituses{\ref{ma:Schwartz-Plancherel-extends-to-both-inverse-L2-maps-and-identifies-B21-with-L2-in-its-original-norm}, \ref{ma:lp-completeness-density-translations}}\end{unitnotes}
 
 \section{Real principal wavefront primitive03}
 \begin{standing}One real variable v, complex h in C\_c\textasciicircum{}infinity(R) with h(0) nonzero, forward Fourier exponential exp(-i v tau). Integrate H(v)h(v) over v>=0; tau is real and nonzero. No transverse dimension or propagation assumption is needed.\end{standing}

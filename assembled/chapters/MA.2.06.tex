@@ -266,6 +266,155 @@ The real symmetric matrix \(\operatorname{Re}Z\) has a positive lower eigenvalue
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}quadratic-\allowbreak{}transforms-\allowbreak{}and-\allowbreak{}tempered-\allowbreak{}images.\allowbreak{}md:\allowbreak{}15-\allowbreak{}23}
 \unituses{\ref{ma:accretive-matrix-determinant-branch}, \ref{ma:strictly-accretive-gaussian-transform}, \texttt{OA:\allowbreak{}NCG-\allowbreak{}FOLIATIONS/\allowbreak{}characteristic-\allowbreak{}classes-\allowbreak{}and-\allowbreak{}the-\allowbreak{}weil-\allowbreak{}homomorphism\#\allowbreak{}7}, \ref{ma:polydisk-cauchy-power-series}, \ref{ma:several-variable-holomorphic-identity}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:general-measure-completion-convergence}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
 
+\section{Complex packets and necessity}
+\begin{standing}Use D=-i partial and the ordinary Fourier transform on R\textasciicircum{}n. The frequency lambda>=1tends to positive infinity. The smooth complex phase is fixed and has nonnegative imaginary part; the finitely many smooth amplitudes have one fixed compact support. All constants may depend on these data and a specified derivative order,but not on lambda. The real phase differential is nonzero on the retained support. No nondegenerate time Hessian is assumed.\end{standing}
+\begin{lemma}[A compact positive complex oscillation is rapidly localized at its real positive critical covectors]\label{ma:complex-packets-and-necessity-complex-packet-localization}
+Let
+
+\begin{equation*}
+v_\lambda(z)=e^{i\lambda w(z)}
+       \sum_{j=0}^J\lambda^{-j}\phi_j(z),
+ \qquad \operatorname{Im}w\ge0,\quad d\operatorname{Re}w\ne0,
+\tag{PN5}
+\end{equation*}
+
+where the smooth amplitudes have a common compact support in \(\mathbb R^n\). Set
+\(K_0=\{z\in\bigcup\operatorname{supp}\phi_j:\operatorname{Im}w(z)=0\}\), and let \(\Lambda_0\) be the positive cone over \(\{(z,dw(z)):z\in K_0\}\). At a zero of the nonnegative imaginary part its differential is zero, so these covectors are real and nonzero.
+
+For any open neighborhood \(U\) of \(\{dw(z):z\in K_0\}\), with compact closure avoiding zero, and any \(L\),
+
+\begin{equation*}
+|\widehat v_\lambda(\zeta)|
+ \le C_L(1+\lambda+|\zeta|)^{-L}
+ \quad\text{when }\zeta\notin\lambda U.
+\tag{PN6}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Enlarge \(U\) slightly if necessary before fixing its closure. Here is the uniform argument. Normalize the Fourier phase by \(s=\lambda+|\zeta|\):
+\(\Phi=(\lambda w-z\cdot\zeta)/s\). Its parameters \((\lambda/s,\zeta/s)\) range in a compact set. Wherever \(\operatorname{Im}\Phi=0\), its differential can vanish only when \(\zeta/\lambda=dw(z)\). When \(\lambda/s=0\), its differential is a nonzero unit covector. Compactness therefore gives \(|d\Phi|^2+\operatorname{Im}\Phi\ge c>0\) on the excluded frequency parameters. The full nonstationary estimate PI:CS0 applies uniformly and proves (PN6). The amplitude powers are bounded with every derivative. The same proof after any compact spatial localization proves rapid Fourier decay on every closed cone disjoint from \(\Lambda_0\).
+
+In particular \(v_\lambda\) tends to zero faster than every power as a distribution: pair its Fourier transform with a Schwartz test function, use (PN6) below a fixed multiple of \(\lambda\), and use the test function's arbitrarily rapid tail at larger frequencies, together with the uniform compact-amplitude \(L^2\) bound. The proper-kernel Fourier estimates in SMP:A0 now show
+
+\begin{equation*}
+\operatorname{WF}(A)\cap\Lambda_0=\varnothing
+ \quad\Longrightarrow\quad Av_\lambda=O(\lambda^{-L})
+ \text{ in every }C^k\text{ seminorm, for every }L,k.
+\tag{PN7}
+\end{equation*}
+
+This uses both the rapid distribution pairing and the rapid localized Fourier bounds; a wavefront inclusion for a single function would not suffice. Smoothing remainders in the graph and ordinary calculus have the same rapid action.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261011-\allowbreak{}condition-\allowbreak{}psi-\allowbreak{}necessity/\allowbreak{}condition-\allowbreak{}psi-\allowbreak{}necessity-\allowbreak{}and-\allowbreak{}approximate-\allowbreak{}adjoint-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}60-\allowbreak{}77}
+\unituses{\ref{ma:complex-packets-and-necessity-uniform-normalized-fourier-nonstationarity}, \ref{ma:complex-packets-and-necessity-rapid-distribution-pairings}, \ref{ma:complex-packets-and-necessity-rapid-quantitative-kernel-receiver}}\end{unitnotes}
+\begin{standing}Use6and its fixed cutoff. Schwartz convergence is in all base variables t,y,safter their common square-root frequency scaling.\end{standing}
+\begin{lemma}[The rescaled simple-model profiles converge to a nonzero Gaussian in every Schwartz seminorm]\label{ma:complex-packets-and-necessity-gaussian-profile-schwartz-limit}
+To check both sides, write \(u_\lambda(z)=e^{i\lambda s}V_\lambda(\sqrt\lambda z)\). Formula (PN10) gives
+\(V_\lambda(Z)=\chi(Z/\sqrt\lambda)e^{-|Z|^2/2+Z_t^4/(8\lambda)-i Z_s Z_t^2/(2\sqrt\lambda)}\).
+\end{lemma}
+\begin{proof}
+On its support the modulus is bounded by \(e^{-|Z|^2/4}\). Every derivative has a uniform polynomial times this bound, and on bounded sets the derivatives converge to those of \(e^{-|Z|^2/2}\). Splitting into a bounded set and its Gaussian tail proves convergence in every Schwartz seminorm. Fourier scaling centers the transform at \(\lambda e_s\), with width \(\sqrt\lambda\) and squared volume factor \(\lambda^{-n/2}\). On \(|\zeta|\le\sqrt\lambda/2\), the rescaled Sobolev weight divided by \(\lambda^{2s_0}\) tends to one and has a polynomial majorant. On the complement, uniform Schwartz decay absorbs every polynomial loss, also for negative \(s_0\). Dominated convergence proves (PN12), including a strictly positive limiting constant.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261011-\allowbreak{}condition-\allowbreak{}psi-\allowbreak{}necessity/\allowbreak{}condition-\allowbreak{}psi-\allowbreak{}necessity-\allowbreak{}and-\allowbreak{}approximate-\allowbreak{}adjoint-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}138-\allowbreak{}139}
+\unituses{\ref{ma:complex-packets-and-necessity-simple-model-exact-positive-phase}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}Use d real transverse variables, a fixed smooth complex phase w, a real center y and real nonzero eta=w\_x(y). On a compact amplitude support assume Imw(x)-\allowbreak{}Imw(y)>=c|x-\allowbreak{}y|squared with c>0 and Imw(y)>=0. All needed derivatives and supports have uniform bounds on fixed compact parameter patches, and |eta| has a positive lower bound. Let lambda>=1 and let a(x,xi) be an ordinary S\textasciicircum{}mu\_(1,0) symbol of any real order mu. D=-i partial; left quantization and the fixed Fourier normalization are used.\end{standing}
+\begin{lemma}[Removing the central linear oscillation leaves uniformly bounded transverse Schwartz profiles]\label{ma:complex-packets-and-necessity-uniform-transverse-gaussian-profile}
+Here is a proof with the dimensional factors retained. Put \(x=y+Z/\sqrt\lambda\), remove the factors \(e^{i\lambda w(y)}\) and \(e^{i\sqrt\lambda Z\cdot\eta}\), and call the remaining function \(b_\lambda(Z)\). Its modulus has a Gaussian bound. The first derivative of its residual phase is
+\(\sqrt\lambda(w_x(y+Z/\sqrt\lambda)-\eta)=O(|Z|)\); each higher derivative is uniformly bounded by a polynomial in \(Z\). Repeated differentiation and (PN19) therefore bound every Schwartz seminorm of \(b_\lambda\) uniformly. Away from a small neighborhood of \(y\), strict positivity of the imaginary part gives the same conclusion after a partition; on a compact support its positive minimum absorbs all derivatives. Fourier scaling and the earlier Fourier inversion proof give
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261011-\allowbreak{}condition-\allowbreak{}psi-\allowbreak{}necessity/\allowbreak{}condition-\allowbreak{}psi-\allowbreak{}necessity-\allowbreak{}and-\allowbreak{}approximate-\allowbreak{}adjoint-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}226-\allowbreak{}227}
+\unituses{\ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:real-exponential-logarithm-powers}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}}\end{unitnotes}
+\begin{standing}Use the positive phase PSN10, the finite real-Taylor eikonal system PSN8 of degree M>=2, and the actual reduced adjoint Q=D\_t+B(t,x,D\_x) from 3. Its scalar classical tangential principal symbol is b1=-if. Every symbol derivative is evaluated at a real covector eta; only finitely many homogeneous and Taylor terms are retained. The compact time interval, positive transverse confinement and all supports are fixed for the chosen estimate. D=-i partial. The construction may depend on the proposed estimate but never on the oscillation frequency lambda>=1. Here k is a nonnegative integer and the factor has all transverse jets below order k equal to zero along X=0.\end{standing}
+\begin{lemma}[A transverse factor vanishing to order k gains lambda to minus half k with a controlled derivative loss]\label{ma:complex-packets-and-necessity-gaussian-vanishing-factor-cost}
+A smooth factor vanishing to order \(k\) in \(X\), multiplied by the exponential, has supremum at most \(C\lambda^{-k/2}\), because \(|X|^k e^{-c\lambda|X|^2}\) has that bound. Each derivative in all variables costs at most a further \(\lambda\): differentiating the vanishing factor costs only \(\lambda^{1/2}\), and differentiating the exponential costs \(\lambda\). The eikonal error, including its leading factor \(\lambda\), is therefore bounded in derivatives through order \(\nu\) by \(C\lambda^{1-(M+1)/2+\nu}\). The amplitude-jet errors are no larger than \(C\lambda^{-(M+1)/2+\nu}\). The symbol Taylor error is bounded by \(C\lambda^{1-K/2+\nu}\) using A0. The omitted symbol and the remaining finite product powers are bounded by \(C\lambda^{-J-1+\nu}\); the order-\(-J-1\) packet bound follows from A0 with that symbol order. Every one of these exponents is strictly less than \(-R\) for (PN24).
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261011-\allowbreak{}condition-\allowbreak{}psi-\allowbreak{}necessity/\allowbreak{}condition-\allowbreak{}psi-\allowbreak{}necessity-\allowbreak{}and-\allowbreak{}approximate-\allowbreak{}adjoint-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}272-\allowbreak{}272}
+\unituses{\ref{ma:complex-packets-and-necessity-uniform-positive-transverse-confinement}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
+\begin{standing}Use any fixed real s0,the ordinary inhomogeneous Sobolev norm,and the exact profile27. Constants may depend on s0and the fixed cutoff,not lambda.\end{standing}
+\begin{lemma}[Gaussian profile convergence gives the exact Sobolev power lambda to the order minus one quarter dimension]\label{ma:complex-packets-and-necessity-gaussian-packet-all-real-sobolev-scale}
+For every real \(s_0\), there are positive constants with
+
+\begin{equation*}
+\|u_\lambda\|_{H^{s_0}}\asymp
+                  \lambda^{s_0-n/4}.
+\tag{PN12}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+To check both sides, write \(u_\lambda(z)=e^{i\lambda s}V_\lambda(\sqrt\lambda z)\). Formula (PN10) gives
+\(V_\lambda(Z)=\chi(Z/\sqrt\lambda)e^{-|Z|^2/2+Z_t^4/(8\lambda)-i Z_s Z_t^2/(2\sqrt\lambda)}\).
+On its support the modulus is bounded by \(e^{-|Z|^2/4}\). Every derivative has a uniform polynomial times this bound, and on bounded sets the derivatives converge to those of \(e^{-|Z|^2/2}\). Splitting into a bounded set and its Gaussian tail proves convergence in every Schwartz seminorm. Fourier scaling centers the transform at \(\lambda e_s\), with width \(\sqrt\lambda\) and squared volume factor \(\lambda^{-n/2}\). On \(|\zeta|\le\sqrt\lambda/2\), the rescaled Sobolev weight divided by \(\lambda^{2s_0}\) tends to one and has a polynomial majorant. On the complement, uniform Schwartz decay absorbs every polynomial loss, also for negative \(s_0\). Dominated convergence proves (PN12), including a strictly positive limiting constant.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261011-\allowbreak{}condition-\allowbreak{}psi-\allowbreak{}necessity/\allowbreak{}condition-\allowbreak{}psi-\allowbreak{}necessity-\allowbreak{}and-\allowbreak{}approximate-\allowbreak{}adjoint-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}131-\allowbreak{}136}
+\unituses{\ref{ma:complex-packets-and-necessity-gaussian-profile-schwartz-limit}, \ref{ma:Schwartz-Plancherel-extends-to-both-inverse-L2-maps-and-identifies-B21-with-L2-in-its-original-norm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:signed-substitution-and-integration-by-parts}}\end{unitnotes}
+\begin{standing}Use d real transverse variables, a fixed smooth complex phase w, a real center y and real nonzero eta=w\_x(y). On a compact amplitude support assume Imw(x)-\allowbreak{}Imw(y)>=c|x-\allowbreak{}y|squared with c>0 and Imw(y)>=0. All needed derivatives and supports have uniform bounds on fixed compact parameter patches, and |eta| has a positive lower bound. Let lambda>=1 and let a(x,xi) be an ordinary S\textasciicircum{}mu\_(1,0) symbol of any real order mu. D=-i partial; left quantization and the fixed Fourier normalization are used.\end{standing}
+\begin{lemma}[The Fourier prefactor cancels the transverse integration volume and gives the exact centered moment power]\label{ma:complex-packets-and-necessity-exact-centered-frequency-moments}
+\begin{equation*}
+|\widehat{\phi e^{i\lambda w}}(\zeta)|
+ \le C_L\lambda^{-d/2}
+       (1+|\zeta-\lambda\eta|/\sqrt\lambda)^{-L},\qquad
+ \int |\zeta-\lambda\eta|^K|\widehat{\phi e^{i\lambda w}}(\zeta)|\,d\zeta
+ \le C_K\lambda^{K/2}.
+\tag{PN21}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+\(\sqrt\lambda(w_x(y+Z/\sqrt\lambda)-\eta)=O(|Z|)\); each higher derivative is uniformly bounded by a polynomial in \(Z\). Repeated differentiation and (PN19) therefore bound every Schwartz seminorm of \(b_\lambda\) uniformly. Away from a small neighborhood of \(y\), strict positivity of the imaginary part gives the same conclusion after a partition; on a compact support its positive minimum absorbs all derivatives. Fourier scaling and the earlier Fourier inversion proof give
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261011-\allowbreak{}condition-\allowbreak{}psi-\allowbreak{}necessity/\allowbreak{}condition-\allowbreak{}psi-\allowbreak{}necessity-\allowbreak{}and-\allowbreak{}approximate-\allowbreak{}adjoint-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}229-\allowbreak{}235}
+\unituses{\ref{ma:complex-packets-and-necessity-uniform-transverse-gaussian-profile}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:signed-substitution-and-integration-by-parts}}\end{unitnotes}
+\begin{standing}Use d real transverse variables, a fixed smooth complex phase w, a real center y and real nonzero eta=w\_x(y). On a compact amplitude support assume Imw(x)-\allowbreak{}Imw(y)>=c|x-\allowbreak{}y|squared with c>0 and Imw(y)>=0. All needed derivatives and supports have uniform bounds on fixed compact parameter patches, and |eta| has a positive lower bound. Let lambda>=1 and let a(x,xi) be an ordinary S\textasciicircum{}mu\_(1,0) symbol of any real order mu. D=-i partial; left quantization and the fixed Fourier normalization are used.\end{standing}
+\begin{lemma}[The near Taylor integral and far Fourier tail prove the arbitrary-order packet remainder without a volume loss]\label{ma:complex-packets-and-necessity-near-symbol-taylor-and-far-tail}
+The factor \(e^{-\lambda\operatorname{Im}w(y)}\le1\) has been discarded. In the Fourier integral for \(a(x,D)\), restrict first to \(|\zeta-\lambda\eta|<c_0\lambda\), with \(c_0\) less than half the lower bound for \(|\eta|\). Taylor's remainder for the symbol there is at most
+\(C\lambda^{\mu-K}|\zeta-\lambda\eta|^K\). Its integral is \(O(\lambda^{\mu-K/2})\) by (PN21). In the complementary region arbitrary Schwartz exponents in (PN21) absorb the symbol's polynomial growth and give every requested negative power, including the polynomial Taylor terms extended to that region. Fourier inversion of each retained monomial gives precisely (PN20). This proves the estimate without an unaccounted volume factor.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261011-\allowbreak{}condition-\allowbreak{}psi-\allowbreak{}necessity/\allowbreak{}condition-\allowbreak{}psi-\allowbreak{}necessity-\allowbreak{}and-\allowbreak{}approximate-\allowbreak{}adjoint-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}237-\allowbreak{}238}
+\unituses{\ref{ma:complex-packets-and-necessity-exact-centered-frequency-moments}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}Use d real transverse variables, a fixed smooth complex phase w, a real center y and real nonzero eta=w\_x(y). On a compact amplitude support assume Imw(x)-\allowbreak{}Imw(y)>=c|x-\allowbreak{}y|squared with c>0 and Imw(y)>=0. All needed derivatives and supports have uniform bounds on fixed compact parameter patches, and |eta| has a positive lower bound. Let lambda>=1 and let a(x,xi) be an ordinary S\textasciicircum{}mu\_(1,0) symbol of any real order mu. D=-i partial; left quantization and the fixed Fourier normalization are used.\end{standing}
+\begin{lemma}[Every fixed output or parameter derivative costs at most one additional frequency power in the packet formula]\label{ma:complex-packets-and-necessity-fixed-derivative-packet-cost}
+The error is uniform on compact output sets. A fixed number \(\ell\) of output or smooth parameter derivatives costs at most \(\lambda^\ell\); uniform versions require the corresponding finite phase, symbol, support and positive-Hessian bounds. These hold on the compact time interval in P2.
+\end{lemma}
+\begin{proof}
+For derivatives in \(x\) or a parameter, differentiate this finite Taylor identity and its integral remainder. An output derivative of the oscillatory Fourier factor costs at most one power of \(\lambda\) in the concentrated region; in the complement increase the Schwartz exponent. A parameter derivative of the phase costs one power, and differentiating the moving center or the symbol Taylor factors obeys the same bound by the chain rule and the symbol estimates. Induction proves the stated \(\lambda^\ell\) loss. This is the quantitative form of the symbol-action lemma needed here.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261011-\allowbreak{}condition-\allowbreak{}psi-\allowbreak{}necessity/\allowbreak{}condition-\allowbreak{}psi-\allowbreak{}necessity-\allowbreak{}and-\allowbreak{}approximate-\allowbreak{}adjoint-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}224-\allowbreak{}224}
+\unituses{\ref{ma:complex-packets-and-necessity-uniform-transverse-gaussian-profile}, \ref{ma:complex-packets-and-necessity-exact-centered-frequency-moments}, \ref{ma:complex-packets-and-necessity-near-symbol-taylor-and-far-tail}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}Use d real transverse variables, a fixed smooth complex phase w, a real center y and real nonzero eta=w\_x(y). On a compact amplitude support assume Imw(x)-\allowbreak{}Imw(y)>=c|x-\allowbreak{}y|squared with c>0 and Imw(y)>=0. All needed derivatives and supports have uniform bounds on fixed compact parameter patches, and |eta| has a positive lower bound. Let lambda>=1 and let a(x,xi) be an ordinary S\textasciicircum{}mu\_(1,0) symbol of any real order mu. D=-i partial; left quantization and the fixed Fourier normalization are used.\end{standing}
+\begin{lemma}[Every real symbol order admits the finite centered packet formula with remainder lambda to mu minus half the Taylor depth]\label{ma:complex-packets-and-necessity-arbitrary-order-symbol-packet-action}
+In \(d\) transverse variables suppose \(w_x(y)=\eta\ne0\) is real and
+\(\operatorname{Im}w(x)-\operatorname{Im}w(y)\ge c|x-y|^2\) on a compact amplitude support, with \(\operatorname{Im}w(y)\ge0\). Let \(a(x,\xi)\in S^\mu\). For every positive integer \(K\),
+
+\begin{equation*}
+a(x,D)(\phi e^{i\lambda w})=
+ \sum_{|\beta|<K}\frac{\partial_\xi^\beta a(x,\lambda\eta)}{\beta!}
+          (D-\lambda\eta)^\beta(\phi e^{i\lambda w})
+       +O(\lambda^{\mu-K/2}).
+\tag{PN20}
+\end{equation*}
+
+The error is uniform on compact output sets. A fixed number \(\ell\) of output or smooth parameter derivatives costs at most \(\lambda^\ell\); uniform versions require the corresponding finite phase, symbol, support and positive-Hessian bounds. These hold on the compact time interval in P2.
+\end{lemma}
+\begin{proof}
+Here is a proof with the dimensional factors retained. Put \(x=y+Z/\sqrt\lambda\), remove the factors \(e^{i\lambda w(y)}\) and \(e^{i\sqrt\lambda Z\cdot\eta}\), and call the remaining function \(b_\lambda(Z)\). Its modulus has a Gaussian bound. The first derivative of its residual phase is
+\(\sqrt\lambda(w_x(y+Z/\sqrt\lambda)-\eta)=O(|Z|)\); each higher derivative is uniformly bounded by a polynomial in \(Z\). Repeated differentiation and (PN19) therefore bound every Schwartz seminorm of \(b_\lambda\) uniformly. Away from a small neighborhood of \(y\), strict positivity of the imaginary part gives the same conclusion after a partition; on a compact support its positive minimum absorbs all derivatives. Fourier scaling and the earlier Fourier inversion proof give
+
+\begin{equation*}
+|\widehat{\phi e^{i\lambda w}}(\zeta)|
+ \le C_L\lambda^{-d/2}
+       (1+|\zeta-\lambda\eta|/\sqrt\lambda)^{-L},\qquad
+ \int |\zeta-\lambda\eta|^K|\widehat{\phi e^{i\lambda w}}(\zeta)|\,d\zeta
+ \le C_K\lambda^{K/2}.
+\tag{PN21}
+\end{equation*}
+
+The factor \(e^{-\lambda\operatorname{Im}w(y)}\le1\) has been discarded. In the Fourier integral for \(a(x,D)\), restrict first to \(|\zeta-\lambda\eta|<c_0\lambda\), with \(c_0\) less than half the lower bound for \(|\eta|\). Taylor's remainder for the symbol there is at most
+\(C\lambda^{\mu-K}|\zeta-\lambda\eta|^K\). Its integral is \(O(\lambda^{\mu-K/2})\) by (PN21). In the complementary region arbitrary Schwartz exponents in (PN21) absorb the symbol's polynomial growth and give every requested negative power, including the polynomial Taylor terms extended to that region. Fourier inversion of each retained monomial gives precisely (PN20). This proves the estimate without an unaccounted volume factor.
+
+For derivatives in \(x\) or a parameter, differentiate this finite Taylor identity and its integral remainder. An output derivative of the oscillatory Fourier factor costs at most one power of \(\lambda\) in the concentrated region; in the complement increase the Schwartz exponent. A parameter derivative of the phase costs one power, and differentiating the moving center or the symbol Taylor factors obeys the same bound by the chain rule and the symbol estimates. Induction proves the stated \(\lambda^\ell\) loss. This is the quantitative form of the symbol-action lemma needed here.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261011-\allowbreak{}condition-\allowbreak{}psi-\allowbreak{}necessity/\allowbreak{}condition-\allowbreak{}psi-\allowbreak{}necessity-\allowbreak{}and-\allowbreak{}approximate-\allowbreak{}adjoint-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}214-\allowbreak{}224}
+\unituses{\ref{ma:complex-packets-and-necessity-positive-phase-from-persistent-transition}, \ref{ma:complex-packets-and-necessity-uniform-transverse-gaussian-profile}, \ref{ma:complex-packets-and-necessity-exact-centered-frequency-moments}, \ref{ma:complex-packets-and-necessity-near-symbol-taylor-and-far-tail}, \ref{ma:complex-packets-and-necessity-fixed-derivative-packet-cost}}\end{unitnotes}
+
 \section{Euler chains and gaussian coordinate operators}
 \begin{standing}Complex bilinear distribution pairings. F phi(xi)=integral exp(-i x dot xi)phi(x)dx and (Fu)(psi)=u(Fpsi). Thus F\textasciicircum{}2=(2pi)\textasciicircum{}n reflection, and T\_n=(2pi)\textasciicircum{}(-n/2)F has T\_n\textasciicircum{}2=reflection. Schwartz seminorms are P\_\allowbreak{}N(f)=max\_\allowbreak{}|alpha|<=N sup\_x <x>\textasciicircum{}N |partial\textasciicircum{}alpha f(x)|. Indices k of Fourier eigenspaces E\_k(n)=ker(T\_n-i\textasciicircum{}k I) are modulo 4. Spatial n>=1 unless the explicit zero-dimensional convention S(R\textasciicircum{}0)=C,T\_0=I is used. This assertion is on the line, m>=0.\end{standing}
 \begin{lemma}[Every raised Gaussian is a nonzero Hermite-type Fourier eigenfunction]\label{ma:euler-fourier-component-30}

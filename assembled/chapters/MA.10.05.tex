@@ -1758,6 +1758,30 @@ For \(n=1\), the empty product is 1 and the same conclusions hold.
 \begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261004-\allowbreak{}free-\allowbreak{}stationary-\allowbreak{}phase/\allowbreak{}elementary-\allowbreak{}proof-\allowbreak{}completions.\allowbreak{}md:\allowbreak{}238-\allowbreak{}241}
 \unituses{\ref{ma:an-04-elementary-proof-completions-45-interchanging-adjacent-variables-negates-the-vandermonde-product}, \ref{ma:an-04-elementary-proof-completions-46-an-arbitrary-transposition-is-an-odd-number-of-adjacent-swaps-and-negates-the-vandermonde-product}, \ref{ma:an-04-elementary-proof-completions-47-every-finite-permutation-is-a-product-of-adjacent-transpositions}, \ref{ma:an-04-elementary-proof-completions-48-the-sign-produced-by-a-permutation-is-independent-of-its-swap-decomposition}, \ref{ma:an-04-elementary-proof-completions-49-permutation-sign-is-multiplicative-and-equals-minus-one-to-the-length-of-every-transposition-decomposition}}\end{unitnotes}
 
+\section{Equal dimensional critical values}
+\begin{standing}N>=1, O open in R\textasciicircum{}N and F:O to R\textasciicircum{}N of class C1. Lebesgue measure is the original completed Euclidean measure. No polynomial, complex hypersurface, semialgebraic, proper-map, higher differentiability or unequal-\allowbreak{}dimensional hypothesis is imported from the later application.\end{standing}
+\begin{lemma}[Equal-dimensional C1 maps have a null set of critical values]\label{ma:equal-dimensional-c1-critical-values-existing-cc-home-run3}
+For a \(C^1\) map \(F:O\to\mathbb R^N\), where \(O\subset\mathbb R^N\) is open and \(N\geq1\), the images of points with singular derivative have Lebesgue measure zero.
+\end{lemma}
+\begin{proof}
+Fix a compact set \(Q\subset O\), and a larger compact neighborhood still in \(O\). There the derivative has bound \(B\) and is uniformly continuous. Given \(\varepsilon>0\), choose a grid size \(\delta>0\) so small that derivatives at distance at most \(\sqrt N\,\delta\) differ by at most \(\varepsilon\), and every grid cube meeting \(Q\) stays in that neighborhood. There are at most \(C_Q\delta^{-N}\) such cubes.
+
+For a cube meeting the critical set in \(Q\), choose a critical point \(c\) in that intersection. The integral first-order remainder along segments gives, for \(x\) in the cube,
+\begin{equation*}
+F(x)=F(c)+DF(c)(x-c)+R(x),\qquad
+                     |R(x)|\leq\varepsilon\sqrt N\,\delta .
+\tag{30}
+\end{equation*}
+The linear image lies in a subspace of dimension at most \(N-1\) and has radius at most \(B\sqrt N\,\delta\). Enlarge that subspace to an \((N-1)\)-plane if necessary. After an orthogonal change of target coordinates, (30) places the image inside a rectangular box whose first \(N-1\) side lengths are at most \(C_N(B+\varepsilon)\delta\), and last side length at most \(C_N\varepsilon\delta\). Its volume is at most
+\begin{equation*}
+C_N(B+\varepsilon)^{N-1}\varepsilon\,\delta^N .
+\tag{31}
+\end{equation*}
+This argument also covers \(N=1\), when the first product is empty. Summing over the cubes bounds the outer measure of the critical image from \(Q\) by \(C_QC_N(B+\varepsilon)^{N-1}\varepsilon\). Let \(\varepsilon\downarrow0\). A countable compact exhaustion of \(O\) proves the assertion. In particular regular values exist; their complement cannot contain an open ball of positive measure. This is the equal-dimensional case of Sard's theorem, with its proof given here.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}rational-\allowbreak{}top-\allowbreak{}forms-\allowbreak{}detect-\allowbreak{}cycles-\allowbreak{}in-\allowbreak{}a-\allowbreak{}hypersurface-\allowbreak{}complement.\allowbreak{}md:\allowbreak{}662-\allowbreak{}662}
+\unituses{\ref{ma:ccmetric-completed-affine-lebesgue-volume}, \ref{ma:ccmetric-integrable-derivative-ftc}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:finite-rank-nullity-and-quotients}, \ref{ma:finite-gram-residuals-and-projection}}\end{unitnotes}
+
 \section{Euler chains and gaussian coordinate operators}
 \begin{standing}r is any integer and i is the fixed imaginary unit.\end{standing}
 \begin{lemma}[The fourth roots of unity satisfy the exact finite orthogonality sum]\label{ma:euler-fourier-component-21}
@@ -4336,6 +4360,17 @@ and every derivative converge uniformly on bounded intervals by the correspondin
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}forcing-\allowbreak{}moments-\allowbreak{}and-\allowbreak{}positive-\allowbreak{}error-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}93-\allowbreak{}97}
 \unituses{\ref{ma:uniform-differentiation-exponential-series}, \ref{ma:real-exponential-logarithm-powers}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
 
+\section{Metric operator examples and solutions}
+\begin{standing}Use the original D=-i partial, Euclidean measures and Weyl inverse Fourier factor(2pi)\textasciicircum{}(-n); n>=1 for the spatial operator examples. Hilbert pairings are linear first. In one degree of freedom let Q(x,xi)=a x squared+2b x xi+c xi squared, with a>0 and ac-b squared>0.\end{standing}
+\begin{exercise}[The one-degree-of-freedom form has symplectic eigenvalue sqrt determinant and the exact uncertainty test]\label{ma:metric-example-exercise-one-symplectic-eigenvalue}
+Let \(Q(x,\xi)=ax^2+2bx\xi+c\xi^2\), with \(a>0\), \(ac-b^2>0\). Find its symplectic eigenvalue and uncertainty condition.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The positive matrix has determinant \(ac-b^2\). A two-dimensional symplectic map has determinant one, so (B27) gives \(\lambda=\sqrt{ac-b^2}\). Direct inversion gives \(Q^\sigma=Q/(ac-b^2)\). Thus uncertainty is exactly \(ac-b^2\le1\), with no separate upper bound on \(a\) or \(c\).
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}metric-\allowbreak{}operator-\allowbreak{}bounds.\allowbreak{}md:\allowbreak{}466-\allowbreak{}466}
+\unituses{\ref{ma:scalar-gluing-symplectic-positive-form-construction}, \ref{ma:scalar-gluing-symplectic-axis-list-uniqueness}}\end{unitnotes}
+
 \section{Metric topology and receiving maps}
 \begin{standing}Matrices act on the original finite real or complex normed spaces. Induced operator norms are used; coefficient bounds with factor n specifically use orthonormal coordinates for the given inner product. Completeness for any other specified finite norm follows through the explicit norm-comparison maps. In dimension zero the endomorphism space has its single zero map, which is also its identity. The parameter domain is real and open, entries are Ck and determinant is nonzero at every parameter; k>=0 or infinity.\end{standing}
 \begin{lemma}[A Ck finite matrix family with nonzero determinant has its actual Ck two-sided inverse]\label{ma:ccmetric-matrix-inverse-regularity}
@@ -4833,6 +4868,68 @@ This is a closed convex pointed cone, with \(C_j\setminus0\) in its interior. Th
 \end{lemma}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}substitution-\allowbreak{}for-\allowbreak{}hyperfunctions.\allowbreak{}md:\allowbreak{}110-\allowbreak{}116}
 \unituses{\ref{ma:a-noncharacteristic-transpose-maps-a-pointed-closed-convex-cone-to-a-pointed-closed-cone-with-exact-dual-approach-directions-an01}, \ref{ma:positive-dual-interiors-of-pointed-closed-cones-are-nonempty-and-their-sums-exactly-dualize-intersections-an01}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+
+\section{Nto full03}
+\begin{standing}B=diag(-1,1), A=[[1,r],[r,1]],0≤r≤1 on C².\end{standing}
+\begin{example}[The two-by-two family has exact ordinary and root commutator norms]\label{ma:an-04-nirenberg-treves-estimates-and-square-root-commutators-47-the-two-by-two-family-has-exact-ordinary-and-root-commutator-norms}
+Take \(B=\operatorname{diag}(-1,1)\) and \(A=\begin{pmatrix}1&r\\r&1\end{pmatrix}\), \(0\le r\le1\). Compute the double commutators and the bound in (NT1).
+\end{example}
+\begin{proof}
+\textbf{Solution.} The eigenvectors \((1,1)\), \((1,-1)\) give eigenvalues \(1+r,1-r\), so \(A\ge0\) and \(\|A\|=1+r\). Direct multiplication gives
+
+\begin{equation*}
+[B,A]=\begin{pmatrix}0&-2r\\2r&0\end{pmatrix},\qquad
+ [B,[B,A]]=\begin{pmatrix}0&4r\\4r&0\end{pmatrix}.
+\tag{NT29}
+\end{equation*}
+
+Their norms are \(2r,4r\). Since \(S_+=\operatorname{diag}(0,1)\), \(S_-=\operatorname{diag}(1,0)\), each \([[A,S_\pm],S_\pm]\) has off-diagonal entries \(r\) and norm \(r\). The right-hand product in (NT1), including its factor ten, is
+
+\begin{equation*}
+M(r)=20(1+r)^{1/4}r^{3/4}.
+\tag{NT30}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261012-\allowbreak{}nirenberg-\allowbreak{}treves-\allowbreak{}operator/\allowbreak{}nirenberg-\allowbreak{}treves-\allowbreak{}estimates-\allowbreak{}and-\allowbreak{}square-\allowbreak{}root-\allowbreak{}commutators.\allowbreak{}md:\allowbreak{}296-\allowbreak{}296}
+\unituses{\ref{ma:an-04-nirenberg-treves-estimates-and-square-root-commutators-28-continuous-calculus-supplies-the-positive-and-negative-parts-and-their-sign-roots}}\end{unitnotes}
+\begin{standing}B=diag(-1,1), A=[[1,r],[r,1]],0≤r≤1.\allowbreak{}\end{standing}
+\begin{exercise}[The two-by-two noncommuting positive family displays the exact commutator scale and time threshold]\label{ma:an-04-nirenberg-treves-estimates-and-square-root-commutators-13-the-two-by-two-noncommuting-positive-family-displays-the-exact-commutator-scale-and-time-threshold}
+Take \(B=\operatorname{diag}(-1,1)\) and \(A=\begin{pmatrix}1&r\\r&1\end{pmatrix}\), \(0\le r\le1\). Compute the double commutators and the bound in (NT1).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The eigenvectors \((1,1)\), \((1,-1)\) give eigenvalues \(1+r,1-r\), so \(A\ge0\) and \(\|A\|=1+r\). Direct multiplication gives
+
+\begin{equation*}
+[B,A]=\begin{pmatrix}0&-2r\\2r&0\end{pmatrix},\qquad
+ [B,[B,A]]=\begin{pmatrix}0&4r\\4r&0\end{pmatrix}.
+\tag{NT29}
+\end{equation*}
+
+Their norms are \(2r,4r\). Since \(S_+=\operatorname{diag}(0,1)\), \(S_-=\operatorname{diag}(1,0)\), each \([[A,S_\pm],S_\pm]\) has off-diagonal entries \(r\) and norm \(r\). The right-hand product in (NT1), including its factor ten, is
+
+\begin{equation*}
+M(r)=20(1+r)^{1/4}r^{3/4}.
+\tag{NT30}
+\end{equation*}
+
+At \(r=0\) all these commutators vanish. For \(r>0\), (NT3) applies whenever \(T<1/(2M(r))\); (NT4) holds for every \(T\). The example shows why positivity of \(A\) alone does not make the product \(AB\) self-adjoint.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261012-\allowbreak{}nirenberg-\allowbreak{}treves-\allowbreak{}operator/\allowbreak{}nirenberg-\allowbreak{}treves-\allowbreak{}estimates-\allowbreak{}and-\allowbreak{}square-\allowbreak{}root-\allowbreak{}commutators.\allowbreak{}md:\allowbreak{}296-\allowbreak{}296}
+\unituses{\ref{ma:an-04-nirenberg-treves-estimates-and-square-root-commutators-47-the-two-by-two-family-has-exact-ordinary-and-root-commutator-norms}, \ref{ma:an-04-nirenberg-treves-estimates-and-square-root-commutators-10-the-solution-norm-is-bounded-by4t-over1-2tm-times-the-forcing-norm}, \ref{ma:an-04-nirenberg-treves-estimates-and-square-root-commutators-12-the-positive-energy-is-bounded-byt-b-times18-forcing-squared-plus2m-solution-squared}}\end{unitnotes}
+\begin{standing}Illustrative scalar formulas derived from the two-by-two family; r=0 has infinite threshold and is excluded only from the log axis.\end{standing}
+\begin{unit}[The commutator figure compares exact matrix norms, the strict time threshold and the norm constant]\label{ma:an-04-nirenberg-treves-estimates-and-square-root-commutators-16-the-commutator-figure-compares-exact-matrix-norms-the-strict-time-threshold-and-the-norm-constant}
+The left panel plots the actual norm \(r\) and the proved bound \(M(r)/3\) from X1. The middle panel plots the allowed threshold \(1/(2M(r))\), with \(r=0\) excluded from the numerical axis because its threshold is infinite. The right panel plots the dimensionless factor \(4/(1-2\theta)\) for \(\theta=TM<1/2\); multiplying by \(T\) gives the norm constant in (NT3). The plots illustrate explicit formulas; the infinite-dimensional proof and exact constants are established above.
+
+\begin{figure}
+\centering
+\pandocbounded{\emph{(a figure of the lesson: operator-commutators-and-time-window.svg)}}
+\caption{The actual and bounded double commutator norms, the allowed time threshold, and the growth of the solution-estimate constant.}
+\end{figure}
+
+Computational material accompanies the text. Frequency-localized estimates and adaptive principal estimates apply the operator inequalities. The small-time norm bound and the unrestricted positive energy estimate retain their distinct hypotheses.
+\end{unit}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261012-\allowbreak{}nirenberg-\allowbreak{}treves-\allowbreak{}operator/\allowbreak{}nirenberg-\allowbreak{}treves-\allowbreak{}estimates-\allowbreak{}and-\allowbreak{}square-\allowbreak{}root-\allowbreak{}commutators.\allowbreak{}md:\allowbreak{}323-\allowbreak{}327}
+\unituses{\ref{ma:an-04-nirenberg-treves-estimates-and-square-root-commutators-13-the-two-by-two-noncommuting-positive-family-displays-the-exact-commutator-scale-and-time-threshold}, \ref{ma:an-04-nirenberg-treves-estimates-and-square-root-commutators-10-the-solution-norm-is-bounded-by4t-over1-2tm-times-the-forcing-norm}, \ref{ma:an-04-nirenberg-treves-estimates-and-square-root-commutators-12-the-positive-energy-is-bounded-byt-b-times18-forcing-squared-plus2m-solution-squared}}\end{unitnotes}
 
 \section{Oscillatory examples03}
 \begin{standing}Finite complex2-by-2 matrices C1=E12,C2=E21, with the two intervals in their stated order. Products use the linear-first convention only for any subsequent Hilbert pairing; no adjoints enter these matrix identities.\end{standing}
@@ -7403,6 +7500,145 @@ To verify this, factor \(c\) as in(18). For the integer power, expand \((1+ihu^{
 \end{proof}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}rational-\allowbreak{}complex-\allowbreak{}frequency-\allowbreak{}paths-\allowbreak{}without-\allowbreak{}real-\allowbreak{}poles.\allowbreak{}md:\allowbreak{}263-\allowbreak{}267}
 \unituses{\ref{ma:rational-complex-frequency-paths-polynomial-truncation-loss}, \ref{ma:rational-complex-frequency-paths-denominator-leading-term}, \ref{ma:rational-complex-frequency-paths-rational-truncation-loss}, \ref{ma:rational-complex-frequency-paths-ratio-valuation-gap}}\end{unitnotes}
+
+\section{Rational top forms analytic core}
+\begin{standing}A finite complex exterior coefficient algebra in dimension D>=1; all degrees0 through D, increasing-index wedges orthonormal.\end{standing}
+\begin{lemma}[Increasing-index exterior creation and contraction satisfy the three exact anticommutation identities]\label{ma:rational-top-analytic-28-run3}
+On \(\mathbb C^D\), let \(E_q\) be the coefficient space of \((0,q)\)-forms. The wedges \(d\bar Z_{i_1}\wedge\cdots\wedge d\bar Z_{i_q}\), with increasing indices, are orthonormal by convention. Let \(c_j\) denote exterior multiplication by \(d\bar Z_j\), and let \(c_j^*\) be its coefficient adjoint. Direct insertion and deletion of an index give
+\begin{equation*}
+c_jc_k+c_kc_j=0,\qquad
+ c_j^*c_k^*+c_k^*c_j^*=0,\qquad
+ c_jc_k^*+c_k^*c_j=\delta_{jk}I.
+\tag{2}
+\end{equation*}
+Indeed, two different insertions or deletions change sign when their order is swapped. For equal indices, a wedge either contains that index or does not; exactly one of deletion followed by insertion and insertion followed by deletion restores it.
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}rational-\allowbreak{}top-\allowbreak{}forms-\allowbreak{}detect-\allowbreak{}cycles-\allowbreak{}in-\allowbreak{}a-\allowbreak{}hypersurface-\allowbreak{}complement.\allowbreak{}md:\allowbreak{}394-\allowbreak{}401}\end{unitnotes}
+
+\section{Rational top forms examples and solutions}
+\begin{standing}The explicit C1 polynomial map F:R² to R²; Lebesgue measure is two-dimensional.\end{standing}
+\begin{lemma}[A critical image may be an infinite null line even in the equal-dimensional case]\label{ma:rational-top-example-88-run3}
+For \(F(x,y)=(x^2,y)\), the derivative is \(\operatorname{diag}(2x,1)\). Its critical set is \(\{x=0\}\), and its critical image is \(\{(0,y):y\in\mathbb R\}\). That image has two-dimensional measure zero but infinitely many points. \textbf{3 points.} The critical-value statement gives a measure conclusion about images. It does not make the domain critical set discrete or finite. In Proposition 6.3, choosing a regular center separately makes the relevant preimages discrete, and their polynomial equations then give finiteness. \textbf{2 points.}
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}rational-\allowbreak{}top-\allowbreak{}forms-\allowbreak{}detect-\allowbreak{}cycles-\allowbreak{}in-\allowbreak{}a-\allowbreak{}hypersurface-\allowbreak{}complement.\allowbreak{}md:\allowbreak{}312-\allowbreak{}312}
+\unituses{\ref{ma:equal-dimensional-c1-critical-values-existing-cc-home-run3}}\end{unitnotes}
+\begin{standing}The subset\{1/n:n a positive integer\} of R with its ordinary subspace topology.\end{standing}
+\begin{lemma}[The discrete infinite reciprocal-integer set demonstrates the necessity of the semialgebraic hypothesis]\label{ma:rational-top-example-89-run3}
+For (37), polynomial equations give semialgebraicity. A regular value of the normal-parameter map makes each solution isolated by the inverse function theorem; the graph chart has the actual ambient subspace topology, so this is discreteness of the polynomial solution set itself. \textbf{3 points.} The set \(\{1/n:n\geq1\}\subset\mathbb R\) is discrete and infinite; its accumulation point zero is outside it. Thus discreteness alone is insufficient. It is not semialgebraic, by the preceding one-dimensional conclusion. \textbf{1 point.}
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}rational-\allowbreak{}top-\allowbreak{}forms-\allowbreak{}detect-\allowbreak{}cycles-\allowbreak{}in-\allowbreak{}a-\allowbreak{}hypersurface-\allowbreak{}complement.\allowbreak{}md:\allowbreak{}318-\allowbreak{}318}
+\unituses{\ref{ma:rational-top-period-23-run3}}\end{unitnotes}
+\begin{standing}A C1 map between equal finite real dimensions on an open domain, then the stated polynomial example; compact-domain constants are fixed before epsilon tends to zero.\end{standing}
+\begin{exercise}[The critical-value exercise verifies the cancelling grid scales and distinguishes measure zero from finiteness]\label{ma:rational-top-example-11-run3}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  \textbf{Why critical images are small, 12 points.} In the equal-dimensional critical-value proof, derive the total covering-volume bound from the number of grid cubes and the thin-box estimate. Apply the statement to \(F(x,y)=(x^2,y)\); distinguish the critical set from its image, and explain why the result does not claim that either set is finite.
+\end{enumerate}
+\end{exercise}
+\begin{proof}
+On a fixed compact domain set, there are at most \(C_Q\delta^{-N}\) cubes of side \(\delta\). At a singular derivative the linear image has rank at most \(N-1\). Uniform continuity of the derivative makes the nonlinear remainder at most \(C_N\varepsilon\delta\), so each image fits in a box of volume at most
+\(C_N(B+\varepsilon)^{N-1}\varepsilon\delta^N\).
+The sum is therefore at most
+\begin{equation*}
+C_QC_N(B+\varepsilon)^{N-1}\varepsilon .
+\tag{33}
+\end{equation*}
+The grid scale cancels. Letting \(\varepsilon\) decrease to zero gives outer measure zero; compact exhaustion covers the entire open domain. \textbf{7 points.}
+
+For \(F(x,y)=(x^2,y)\), the derivative is \(\operatorname{diag}(2x,1)\). Its critical set is \(\{x=0\}\), and its critical image is \(\{(0,y):y\in\mathbb R\}\). That image has two-dimensional measure zero but infinitely many points. \textbf{3 points.} The critical-value statement gives a measure conclusion about images. It does not make the domain critical set discrete or finite. In Proposition 6.3, choosing a regular center separately makes the relevant preimages discrete, and their polynomial equations then give finiteness. \textbf{2 points.}
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}rational-\allowbreak{}top-\allowbreak{}forms-\allowbreak{}detect-\allowbreak{}cycles-\allowbreak{}in-\allowbreak{}a-\allowbreak{}hypersurface-\allowbreak{}complement.\allowbreak{}md:\allowbreak{}216-\allowbreak{}216}
+\unituses{\ref{ma:equal-dimensional-c1-critical-values-existing-cc-home-run3}, \ref{ma:rational-top-example-88-run3}, \ref{ma:rational-top-period-24-run3}}\end{unitnotes}
+\begin{standing}A discrete semialgebraic subset of finite-dimensional real space, and the actual critical-pair system of 24 where invoked.\end{standing}
+\begin{exercise}[The algebraic-finiteness exercise uses countable coordinate projections and the actual normal-map regularity]\label{ma:rational-top-example-12-run3}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{5}
+\tightlist
+\item
+  \textbf{Why the algebraic critical points are finite, 10 points.} Prove that a discrete semialgebraic subset of \(\mathbb R^s\) is finite using coordinate projections. Explain which two facts establish those hypotheses for the set (37), and why discreteness alone would be insufficient.
+\end{enumerate}
+\end{exercise}
+\begin{proof}
+Every point of a discrete subset has a ball from the countable rational basis meeting the subset in that point alone. Assigning the first such ball injects the subset into a countable set. Its coordinate projections are thus countable. Semialgebraic projection makes each projection semialgebraic. A one-dimensional semialgebraic set is constant on the intervals between the finitely many real roots of its defining nonzero polynomials; hence it is a finite union of intervals and points. Countability excludes every nonempty interval. Each coordinate projection is finite, so the original subset lies in their finite Cartesian product and is finite. \textbf{6 points.}
+
+For (37), polynomial equations give semialgebraicity. A regular value of the normal-parameter map makes each solution isolated by the inverse function theorem; the graph chart has the actual ambient subspace topology, so this is discreteness of the polynomial solution set itself. \textbf{3 points.} The set \(\{1/n:n\geq1\}\subset\mathbb R\) is discrete and infinite; its accumulation point zero is outside it. Thus discreteness alone is insufficient. It is not semialgebraic, by the preceding one-dimensional conclusion. \textbf{1 point.}
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}rational-\allowbreak{}top-\allowbreak{}forms-\allowbreak{}detect-\allowbreak{}cycles-\allowbreak{}in-\allowbreak{}a-\allowbreak{}hypersurface-\allowbreak{}complement.\allowbreak{}md:\allowbreak{}217-\allowbreak{}217}
+\unituses{\ref{ma:rational-top-period-23-run3}, \ref{ma:rational-top-period-57-run3}, \ref{ma:rational-top-example-89-run3}}\end{unitnotes}
+
+\section{Rational top forms period core}
+\begin{standing}A discrete semialgebraic subset of R\textasciicircum{}s, finite s>=0; semialgebraic means a finite Boolean formula in real polynomial signs.\end{standing}
+\begin{lemma}[Every discrete semialgebraic subset of a finite-dimensional real space is finite]\label{ma:rational-top-period-23-run3}
+A discrete semialgebraic subset of a Euclidean space is finite.
+\end{lemma}
+\begin{proof}
+A discrete subset is countable: for each point choose a ball from the countable rational-center rational-radius basis that meets the subset in that point alone, and choose the first such ball in a fixed enumeration. This is an injection into that basis.
+
+By the exact semialgebraic projection theorem cited above, each coordinate projection of the subset is semialgebraic. It is also countable. A semialgebraic subset of the real line is a finite union of points and intervals. Indeed, use the finite polynomials in its Boolean description, omit identically zero polynomials after recording their signs, and divide the line at their finitely many real roots. Every polynomial has constant nonzero sign on each intervening interval, so membership is constant there; the endpoints are finitely many single points. A countable such set contains no nonempty interval and is therefore finite.
+
+Each coordinate projection is thus finite, and the original subset lies in the finite Cartesian product of those projections. It is finite.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}rational-\allowbreak{}top-\allowbreak{}forms-\allowbreak{}detect-\allowbreak{}cycles-\allowbreak{}in-\allowbreak{}a-\allowbreak{}hypersurface-\allowbreak{}complement.\allowbreak{}md:\allowbreak{}679-\allowbreak{}679}
+\unituses{\ref{ma:real-semialgebraic-sets-remain-semialgebraic-under-coordinate-projection-and-finite-quantification-an01}, \ref{ma:rolle-and-mean-value}, \ref{ma:full-complex-factorization-leading-coefficient}}\end{unitnotes}
+
+\section{Real analytic sign factorization}
+\begin{standing}R is a commutative factorial domain,K its fraction field,and all polynomials have finitely many coefficients. Fraction-field operations are explicitly constructed by common denominators.\end{standing}
+\begin{lemma}[Primitive polynomials over a factorial domain have primitive product and unique scalar normalization up to coefficient-ring units]\label{ma:real-analytic-sign-factorization-primitive-product-and-content}
+Let \(R\) be factorial and let \(K\) be its fraction field. Fractions are pairs \(a/b\) with \(b\ne0\), identified by cross multiplication; addition by a common denominator and multiplication of numerators and denominators give the field laws, and \(a/b\ne0\) has inverse \(b/a\). A polynomial over \(R\) is primitive if its coefficients have no common nonunit factor. The product of two primitive polynomials is primitive. For any irreducible \(\pi\in R\), reduce modulo \(\pi\). Since \(\pi\) is prime, the quotient is a domain; the two reduced polynomials are nonzero, and the product of their leading nonzero coefficients is nonzero. Thus \(\pi\) cannot divide every coefficient of the product. This holds for every irreducible and proves the assertion.
+
+Every nonzero polynomial over \(K\) is a scalar in \(K\) times a primitive polynomial over \(R\): clear finitely many denominators and remove the greatest common divisor of the coefficients. If two primitive \(R\)-polynomials differ by the scalar \(a/b\), with \(a,b\in R\) having no common irreducible, then every irreducible dividing \(b\) would divide every coefficient of the second polynomial. Hence \(b\) is a unit; primitivity of the first polynomial then makes \(a\) a unit too. The scalar is therefore a unit of \(R\).
+\end{lemma}
+\begin{proof}
+\textbf{A4. Polynomial factorization over a factorial coefficient ring.} A domain is factorial if each nonzero nonunit has a finite factorization into irreducibles, unique up to order and multiplication of the factors by units. In such a domain every irreducible is prime: comparing the two finite factorizations of a product shows that an irreducible dividing that product divides one of its factors. Greatest common divisors of a finite nonzero list are obtained by taking the minimum of each irreducible exponent. These statements follow directly from the stipulated uniqueness.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261011-\allowbreak{}condition-\allowbreak{}p-\allowbreak{}geometry/\allowbreak{}condition-\allowbreak{}p-\allowbreak{}and-\allowbreak{}characteristic-\allowbreak{}saturation.\allowbreak{}md:\allowbreak{}329-\allowbreak{}331}\end{unitnotes}
+\begin{standing}Work over an arbitrary field K with ordinary finite one-variable polynomials. Nonzero constants are units;zero is excluded from irreducible factorization.\end{standing}
+\begin{lemma}[Polynomials in one variable over a field have Bezout gcds and unique irreducible factorization]\label{ma:real-analytic-sign-factorization-field-polynomial-Euclidean-factorization}
+Polynomial division over the field \(K\) is obtained by subtracting the leading multiple of the divisor repeatedly, reducing the degree at each subtraction. The Euclidean algorithm consequently produces a greatest common divisor and expresses it as a polynomial combination of the two inputs. An irreducible polynomial is prime by this identity: if it does not divide one factor, its greatest common divisor with that factor is one, and the polynomial combination proves divisibility of the other factor. Induction on degree supplies factorizations; primality supplies uniqueness. Thus \(K[w]\) is factorial.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261011-\allowbreak{}condition-\allowbreak{}p-\allowbreak{}geometry/\allowbreak{}condition-\allowbreak{}p-\allowbreak{}and-\allowbreak{}characteristic-\allowbreak{}saturation.\allowbreak{}md:\allowbreak{}333-\allowbreak{}333}\end{unitnotes}
+\begin{standing}R is factorial,K is its fraction field,and the divisor is a nonconstant primitive polynomial irreducible over K.\end{standing}
+\begin{lemma}[Divisibility by a primitive coefficient-ring polynomial descends from the fraction field]\label{ma:real-analytic-sign-factorization-primitive-divisibility-descent}
+Factor a primitive polynomial in \(K[w]\), and replace each factor by a scalar times a primitive \(R\)-polynomial. The product of the latter polynomials is primitive. The preceding scalar argument shows that their total scalar differs from the original primitive polynomial by a unit of \(R\). A primitive nonconstant factor irreducible over \(K\) is irreducible over \(R\): a positive-degree factorization would persist over \(K\), and a constant nonunit factor would divide every coefficient. It is also prime over \(R\). Indeed if such a primitive polynomial divides an \(R\)-polynomial over \(K\), write the quotient as a scalar times a primitive polynomial. Comparing contents as above shows that this scalar belongs to \(R\); thus the quotient already has coefficients in \(R\). Apply its primality over \(K\) to any product. Constant irreducibles of \(R\) are prime in \(R[w]\) by reduction modulo that irreducible. Factoring the content and primitive part now proves that \(R[w]\) is factorial.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261011-\allowbreak{}condition-\allowbreak{}p-\allowbreak{}geometry/\allowbreak{}condition-\allowbreak{}p-\allowbreak{}and-\allowbreak{}characteristic-\allowbreak{}saturation.\allowbreak{}md:\allowbreak{}335-\allowbreak{}335}
+\unituses{\ref{ma:real-analytic-sign-factorization-primitive-product-and-content}, \ref{ma:real-analytic-sign-factorization-field-polynomial-Euclidean-factorization}}\end{unitnotes}
+\begin{standing}Let P,S be nonzero one-variable polynomials over a field,with deg P=e>=1and deg S=k>=0. The determinant is the resultant in the fixed monomial bases,up to the irrelevant ordering sign.\end{standing}
+\begin{lemma}[The determinant of the finite polynomial combination map is nonzero exactly for coprime inputs]\label{ma:real-analytic-sign-factorization-resultant-coprimality-test}
+For completeness, the resultant test used here is finite linear algebra. For polynomials \(P,S\) of degrees \(e,k\) over a field, form the square linear map
+
+\begin{equation*}
+(C,D)\longmapsto CP+DS,
+ \qquad \deg C<k,\quad\deg D<e,
+ \quad \deg(CP+DS)<e+k.
+\tag{AF11}
+\end{equation*}
+
+Its determinant is the resultant. If the polynomials are relatively prime, a kernel vector gives \(P\mid DS\), hence \(P\mid D\), so \(D=C=0\); the determinant is nonzero. If they have a nonconstant common divisor \(L\), the pair \((S/L,-P/L)\) is a nonzero kernel vector with the required degree bounds. The equivalence between injectivity and nonzero determinant follows by elimination over the field: a nonzero pivot clears its column by invertible row operations; either all pivots occur, giving a triangular invertible matrix, or a free variable gives a nonzero kernel vector. The constant nonzero \(S\) case has resultant \(S^e\).
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261011-\allowbreak{}condition-\allowbreak{}p-\allowbreak{}geometry/\allowbreak{}condition-\allowbreak{}p-\allowbreak{}and-\allowbreak{}characteristic-\allowbreak{}saturation.\allowbreak{}md:\allowbreak{}353-\allowbreak{}361}
+\unituses{\ref{ma:real-analytic-sign-factorization-field-polynomial-Euclidean-factorization}}\end{unitnotes}
+\begin{standing}Let R be a commutative integral domain in which every nonzero nonunit has a finite irreducible factorization unique up to units and order. K is its fraction field. No analytic assumption is imposed in this algebraic theorem.\end{standing}
+\begin{theorem}[The polynomial ring over a factorial domain is factorial]\label{ma:real-analytic-sign-factorization-gauss-factorial-coefficient-ring}
+A domain is factorial if each nonzero nonunit has a finite factorization into irreducibles, unique up to order and multiplication of the factors by units. In such a domain every irreducible is prime: comparing the two finite factorizations of a product shows that an irreducible dividing that product divides one of its factors. Greatest common divisors of a finite nonzero list are obtained by taking the minimum of each irreducible exponent. These statements follow directly from the stipulated uniqueness.
+\end{theorem}
+\begin{proof}
+Let \(R\) be factorial and let \(K\) be its fraction field. Fractions are pairs \(a/b\) with \(b\ne0\), identified by cross multiplication; addition by a common denominator and multiplication of numerators and denominators give the field laws, and \(a/b\ne0\) has inverse \(b/a\). A polynomial over \(R\) is primitive if its coefficients have no common nonunit factor. The product of two primitive polynomials is primitive. For any irreducible \(\pi\in R\), reduce modulo \(\pi\). Since \(\pi\) is prime, the quotient is a domain; the two reduced polynomials are nonzero, and the product of their leading nonzero coefficients is nonzero. Thus \(\pi\) cannot divide every coefficient of the product. This holds for every irreducible and proves the assertion.
+
+Every nonzero polynomial over \(K\) is a scalar in \(K\) times a primitive polynomial over \(R\): clear finitely many denominators and remove the greatest common divisor of the coefficients. If two primitive \(R\)-polynomials differ by the scalar \(a/b\), with \(a,b\in R\) having no common irreducible, then every irreducible dividing \(b\) would divide every coefficient of the second polynomial. Hence \(b\) is a unit; primitivity of the first polynomial then makes \(a\) a unit too. The scalar is therefore a unit of \(R\).
+
+Polynomial division over the field \(K\) is obtained by subtracting the leading multiple of the divisor repeatedly, reducing the degree at each subtraction. The Euclidean algorithm consequently produces a greatest common divisor and expresses it as a polynomial combination of the two inputs. An irreducible polynomial is prime by this identity: if it does not divide one factor, its greatest common divisor with that factor is one, and the polynomial combination proves divisibility of the other factor. Induction on degree supplies factorizations; primality supplies uniqueness. Thus \(K[w]\) is factorial.
+
+Factor a primitive polynomial in \(K[w]\), and replace each factor by a scalar times a primitive \(R\)-polynomial. The product of the latter polynomials is primitive. The preceding scalar argument shows that their total scalar differs from the original primitive polynomial by a unit of \(R\). A primitive nonconstant factor irreducible over \(K\) is irreducible over \(R\): a positive-degree factorization would persist over \(K\), and a constant nonunit factor would divide every coefficient. It is also prime over \(R\). Indeed if such a primitive polynomial divides an \(R\)-polynomial over \(K\), write the quotient as a scalar times a primitive polynomial. Comparing contents as above shows that this scalar belongs to \(R\); thus the quotient already has coefficients in \(R\). Apply its primality over \(K\) to any product. Constant irreducibles of \(R\) are prime in \(R[w]\) by reduction modulo that irreducible. Factoring the content and primitive part now proves that \(R[w]\) is factorial.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261011-\allowbreak{}condition-\allowbreak{}p-\allowbreak{}geometry/\allowbreak{}condition-\allowbreak{}p-\allowbreak{}and-\allowbreak{}characteristic-\allowbreak{}saturation.\allowbreak{}md:\allowbreak{}327-\allowbreak{}335}
+\unituses{\ref{ma:real-analytic-sign-factorization-primitive-product-and-content}, \ref{ma:real-analytic-sign-factorization-field-polynomial-Euclidean-factorization}, \ref{ma:real-analytic-sign-factorization-primitive-divisibility-descent}}\end{unitnotes}
 
 \section{Real normal window growth}
 \begin{standing}A nonempty finite set of affine functions mu\_j+j h, with integer intercepts mu\_j and distinct integer slopes j in 0 through m; absent indices are omitted, and h>=0.\end{standing}

@@ -1,0 +1,97 @@
+% MA MA.8.05: Limiting absorption, radiation conditions, point spectrum. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Limiting absorption, radiation conditions, point spectrum}
+\chaptermark{Limiting absorption}
+\label{ma:MA.8.05}
+\begin{chapterintro}
+The planned chapter establishes limiting absorption and radiation conditions and studies point spectrum. These statements identify the resolvent boundary values relevant to scattering.
+\end{chapterintro}
+
+\section{Exact line scattering domains and coefficients}
+\begin{standing}k>0, A,B are arbitrary complex constants, R is real and L>0. All integrals use Lebesgue measure on[R,R+L]. \end{standing}
+\begin{exercise}[The exact tail mass excludes every nonzero free positive-energy combination from half-line L2]\label{ma:one-dimensional-scattering-6}
+Prove the tail mass estimate used in Proposition 1.2 by integrating \(|Ae^{ikx}+Be^{-ikx}|^2\) over \([R,R+L]\). Deduce that no nonzero combination is in \(L^2\) on a half-line.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 5.1.} Expanding and integrating gives
+
+\[
+ L(|A|^2+|B|^2)+
+ 2\operatorname{Re}\left(A\overline B\,
+       \frac{e^{2ik(R+L)}-e^{2ikR}}{2ik}\right).
+\]
+
+The cross term has absolute value at most \(2|AB|/k\), uniformly in \(R,L\). If \(|A|^2+|B|^2>0\), the integral diverges as \(L\to\infty\). A half-line \(L^2\) function of this form must therefore have \(A=B=0\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}263-\allowbreak{}263}\end{unitnotes}
+\begin{standing}k>0 is fixed; approach the spectral value k\textasciicircum{}2 from the upper or lower nonreal half-plane while always keeping Im k\_z>0. \end{standing}
+\begin{lemma}[The upper and lower positive-energy kernels use opposite real roots with their exact prefactors]\label{ma:one-dimensional-scattering-28}
+\begin{equation*}
+E_+(x)=\frac{i}{2k}e^{ik|x|},\qquad
+ E_-(x)=-\frac{i}{2k}e^{-ik|x|}.
+\tag{7}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+\textbf{Solution 5.2.} On \(x>0\), \(E_z'= -\tfrac12 e^{ik_zx}\); on \(x<0\), \(E_z'=\tfrac12 e^{-ik_zx}\). Their jump is \(-1\). The distributional second derivative includes that jump times \(\delta_0\), so \(-E_z''-zE_z=\delta_0\). Write \(k_z=s+it\), \(t>0\). Then \(\operatorname{Im}z=2st\). Approaching \(k^2\) from below forces \(s<0\) and hence the limit \(-k\); from above the limit is \(k\). Substitution gives both signs in (7).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}114-\allowbreak{}118}
+\unituses{\ref{ma:one-dimensional-scattering-25}}\end{unitnotes}
+\begin{standing}Use nonreal z, the root Im k\_z>0 and the positive boundary energy k squared with k>0. \end{standing}
+\begin{exercise}[The Green jump exercise retains the negative root on the lower spectral boundary]\label{ma:one-dimensional-scattering-7}
+Verify the derivative jump in (6), and explain why the lower boundary has the root \(-k\) rather than \(k\) in this upper-half-plane root convention.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 5.2.} On \(x>0\), \(E_z'= -\tfrac12 e^{ik_zx}\); on \(x<0\), \(E_z'=\tfrac12 e^{-ik_zx}\). Their jump is \(-1\). The distributional second derivative includes that jump times \(\delta_0\), so \(-E_z''-zE_z=\delta_0\). Write \(k_z=s+it\), \(t>0\). Then \(\operatorname{Im}z=2st\). Approaching \(k^2\) from below forces \(s<0\) and hence the limit \(-k\); from above the limit is \(k\). Substitution gives both signs in (7).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}265-\allowbreak{}265}
+\unituses{\ref{ma:one-dimensional-scattering-26}, \ref{ma:one-dimensional-scattering-28}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. \end{standing}
+\begin{lemma}[Every positive L2 eigenfunction of the rough compact-potential operator vanishes]\label{ma:one-dimensional-scattering-24}
+There is no positive \(L^2\) eigenfunction of \(H\).
+\end{lemma}
+\begin{proof}
+An \(L^2\) eigenfunction belongs to \(D(H)=H^2(\mathbb R)\) by the preceding domain argument. It satisfies (4), so the just-proved initial-value uniqueness and tail expansions apply. On a tail of length \(L\), the squared mass of a combination of the two plane waves is
+\(L(|C^+|^2+|C^-|^2)+O(1)\): its cross-term integral is bounded by \(2|C^+C^-|/k\). Thus \(L^2\) membership forces both tail coefficients to vanish. The solution and derivative vanish at a point outside the support, and the just-proved uniqueness forces the solution to be zero everywhere.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}85-\allowbreak{}85}
+\unituses{\ref{ma:one-dimensional-scattering-20}, \ref{ma:one-dimensional-scattering-21}, \ref{ma:one-dimensional-scattering-22}, \ref{ma:one-dimensional-scattering-6}}\end{unitnotes}
+\begin{standing}k>0 and f is L2 with fixed compact support, hence L1. Limits are taken from either nonreal half-plane at k\textasciicircum{}2. \end{standing}
+\begin{lemma}[Compact L2 forcing has the stated distributional free boundary kernels]\label{ma:one-dimensional-scattering-29}
+For the upper boundary \(k_z\to k\), whereas for the lower boundary the upper-half-plane root tends to \(-k\), giving (7). For compactly supported \(f\in L^2\subset L^1\), dominated convergence in \(E_z*f\) on compact \(x\) sets identifies these kernels with the established distributional boundary values. In particular this applies to \(f=Vu\).
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}137-\allowbreak{}137}
+\unituses{\ref{ma:one-dimensional-scattering-27}, \ref{ma:one-dimensional-scattering-28}, \ref{ma:an06-norm-integration-vector-dominated-convergence-uses-one-integrable-norm-majorant}}\end{unitnotes}
+\begin{standing}The line has Lebesgue measure, D=-i partial\_x and the unitary Fourier transform (2pi)\textasciicircum{}(-1/2) integral exp(-ix xi). V is real, belongs to L2(R) and vanishes outside a fixed compact interval. The energy is lambda=k\textasciicircum{}2 with k>0. Solutions are complex scalar distributions; the proved representatives and domains are retained. \end{standing}
+\begin{theorem}[The compact rough potential has all initial-value scattering solutions and no positive eigenfunctions]\label{ma:one-dimensional-scattering-2}
+Every choice of \((u(x_0),u'(x_0))\in\mathbb C^2\) gives exactly one global solution of
+
+\begin{equation*}
+-u''+Vu=k^2u.
+\tag{4}
+\end{equation*}
+
+It is \(H^2\) locally, has a \(C^1\) representative, and belongs to \(X_p\). It has exact tail expansions
+
+\begin{equation*}
+\begin{aligned}
+ u(x)&=C_r^+e^{ikx}+C_r^-e^{-ikx} &&\text{for sufficiently large }x,\\
+ u(x)&=C_l^+e^{ikx}+C_l^-e^{-ikx} &&\text{for sufficiently negative }x.
+ \end{aligned}
+\tag{5}
+\end{equation*}
+
+There is no positive \(L^2\) eigenfunction of \(H\).
+\end{theorem}
+\begin{proof}
+Write \(Y=(u,u')\) and
+\(Y'=A(x)Y\), where \(A=\left(\begin{smallmatrix}0&1\\V-k^2&0\end{smallmatrix}\right)\). On a bounded interval \(A\) is integrable. Successive substitution in
+\(Y(x)=Y(x_0)+\int_{x_0}^xA(t)Y(t)dt\) converges uniformly: the term with \(m\) factors is bounded by
+\(\|Y(x_0)\|(\int\|A\|)^m/m!\). This estimate follows by integrating over the ordered simplex and comparing it with the full product interval. The resulting continuous \(Y\) is locally absolutely continuous and satisfies the integral equation. For uniqueness, iterate the same bound on the difference of two solutions with zero initial value; its supremum is bounded by itself times \((\int\|A\|)^m/m!\), which tends to zero. Intervals on either side of \(x_0\) use the same argument with reversed integration. Agreement on overlaps extends the solution to the whole line.
+
+Since \(u\) is continuous and locally bounded, \((V-k^2)u\in L^2\) on bounded intervals, giving \(u''\in L^2\) there. The integral equation gives (4) distributionally. Outside the compact support, it is the constant-coefficient equation and has (5). All three graph components are bounded on the tails and square integrable on compact intervals. Their mass on any shell of radius \(R\) is at most \(CR\), so they lie in \(B^*\), proving membership in \(X_p\).
+
+An \(L^2\) eigenfunction belongs to \(D(H)=H^2(\mathbb R)\) by the preceding domain argument. It satisfies (4), so the just-proved initial-value uniqueness and tail expansions apply. On a tail of length \(L\), the squared mass of a combination of the two plane waves is
+\(L(|C^+|^2+|C^-|^2)+O(1)\): its cross-term integral is bounded by \(2|C^+C^-|/k\). Thus \(L^2\) membership forces both tail coefficients to vanish. The solution and derivative vanish at a point outside the support, and the just-proved uniqueness forces the solution to be zero everywhere.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}one-\allowbreak{}dimensional-\allowbreak{}scattering-\allowbreak{}and-\allowbreak{}phase-\allowbreak{}shifts.\allowbreak{}md:\allowbreak{}68-\allowbreak{}85}
+\unituses{\ref{ma:one-dimensional-scattering-21}, \ref{ma:one-dimensional-scattering-22}, \ref{ma:one-dimensional-scattering-23}, \ref{ma:one-dimensional-scattering-24}}\end{unitnotes}
