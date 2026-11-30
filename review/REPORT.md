@@ -1,6 +1,6 @@
 # MA reference — work in progress
 
-Generated 2026-11-30T00:42:01.860084+01:00. Run MA-20261129-03; continued from MA-20261127-01. Every reviewed item remains proposed.
+Generated 2026-11-30T01:39:32.775770+01:00. Run MA-20261129-03; continued from MA-20261127-01. Every reviewed item remains proposed.
 
 ## Scope and meaning of the counts
 
@@ -12,39 +12,40 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 |---|---:|
 | OA_provider_pointers | 50 |
 | chapters_gap_certified | 0 |
-| check_events | 20038 |
+| check_events | 20286 |
 | confirmed_gap_rows | 0 |
-| duplicate_pointers_internal | 1448 |
+| duplicate_pointers_internal | 1462 |
 | full_check_standard_satisfied | 0 |
-| input_edges_adjudicated | 8703 |
-| input_edges_pending | 17105 |
-| newly_identified_units | 11952 |
+| input_edges_adjudicated | 8767 |
+| input_edges_pending | 17041 |
+| newly_identified_units | 12111 |
 | references_pending | 1551 |
 | references_resolved | 699 |
-| reviewed_edges | 61193 |
-| reviewed_original_records | 5746 |
-| reviewed_units | 17698 |
+| reviewed_edges | 61932 |
+| reviewed_original_records | 5807 |
+| reviewed_units | 17918 |
 | structural_errors | 0 |
-| unreviewed_original_records | 6481 |
+| unreviewed_original_records | 6420 |
 | validation_warnings | 0 |
 
 ## Units by kind
 
 | Kind | Count |
 |---|---:|
+| calculation | 2 |
 | construction | 166 |
 | corollary | 360 |
 | counterexample | 17 |
-| definition | 366 |
-| example | 719 |
-| exercise | 1913 |
-| lemma | 10641 |
-| other | 694 |
+| definition | 367 |
+| example | 733 |
+| exercise | 1936 |
+| lemma | 10790 |
+| other | 702 |
 | problem | 6 |
 | proposition | 321 |
 | remark | 165 |
 | solution | 9 |
-| theorem | 2321 |
+| theorem | 2344 |
 
 ## Units by chapter
 
@@ -52,29 +53,29 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 |---|---:|
 | MA.1.01 | 227 |
 | MA.1.02 | 223 |
-| MA.1.03 | 445 |
+| MA.1.03 | 446 |
 | MA.1.04 | 673 |
 | MA.1.05 | 354 |
-| MA.1.06 | 111 |
+| MA.1.06 | 114 |
 | MA.1.07 | 236 |
 | MA.1.08 | 492 |
 | MA.1.09 | 295 |
-| MA.1.10 | 417 |
-| MA.10.01 | 461 |
-| MA.10.02 | 268 |
-| MA.10.03 | 520 |
-| MA.10.04 | 1692 |
-| MA.10.05 | 606 |
-| MA.2.01 | 197 |
+| MA.1.10 | 443 |
+| MA.10.01 | 462 |
+| MA.10.02 | 284 |
+| MA.10.03 | 528 |
+| MA.10.04 | 1701 |
+| MA.10.05 | 616 |
+| MA.2.01 | 199 |
 | MA.2.02 | 556 |
-| MA.2.03 | 391 |
+| MA.2.03 | 409 |
 | MA.2.04 | 247 |
-| MA.2.05 | 575 |
+| MA.2.05 | 576 |
 | MA.2.06 | 121 |
-| MA.2.07 | 366 |
+| MA.2.07 | 367 |
 | MA.2.08 | 17 |
-| MA.3.01 | 323 |
-| MA.3.02 | 376 |
+| MA.3.01 | 326 |
+| MA.3.02 | 377 |
 | MA.3.03 | 98 |
 | MA.3.04 | 259 |
 | MA.3.05 | 205 |
@@ -85,22 +86,22 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 | MA.4.04 | 152 |
 | MA.4.05 | 0 |
 | MA.4.06 | 111 |
-| MA.4.07 | 202 |
+| MA.4.07 | 219 |
 | MA.4.08 | 83 |
-| MA.5.01 | 782 |
-| MA.5.02 | 190 |
+| MA.5.01 | 796 |
+| MA.5.02 | 219 |
 | MA.5.03 | 163 |
-| MA.5.04 | 1260 |
+| MA.5.04 | 1263 |
 | MA.5.05 | 311 |
 | MA.5.06 | 0 |
 | MA.5.07 | 0 |
-| MA.5.08 | 51 |
+| MA.5.08 | 65 |
 | MA.6.01 | 607 |
 | MA.6.02 | 410 |
 | MA.6.03 | 61 |
 | MA.6.04 | 170 |
-| MA.6.05 | 20 |
-| MA.6.06 | 1507 |
+| MA.6.05 | 21 |
+| MA.6.06 | 1549 |
 | MA.7.01 | 0 |
 | MA.7.02 | 11 |
 | MA.7.03 | 0 |
@@ -125,9 +126,9 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 | explicit-id | 61 |
 | link-anchor | 9 |
 | link-label | 119 |
-| model | 59281 |
+| model | 60009 |
 | relative-label | 18 |
-| same-file-label | 1253 |
+| same-file-label | 1264 |
 | title-label | 1 |
 
 ## Original-credit fields by basis
@@ -136,7 +137,7 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 |---|---:|
 | lesson | 55 |
 | literature | 185 |
-| original credit unresolved | 17458 |
+| original credit unresolved | 17678 |
 
 A nonempty credit field may still have a restricted historical scope. Read its role and the unit’s credit_status or review flags. Exposition authors and comparison sources are separated under expository_credit or expository_source and do not count as original attribution. Exact original attribution remains an open gate wherever the supplied evidence does not settle it.
 
@@ -145,13 +146,13 @@ A nonempty credit field may still have a restricted historical scope. Read its r
 
 | State | Count |
 |---|---:|
-| complete | 16658 |
-| conditional | 259 |
+| complete | 16875 |
+| conditional | 258 |
 | later-in-text | 18 |
 | not applicable | 2 |
-| not-applicable | 504 |
+| not-applicable | 505 |
 | partial | 1 |
-| provider-elsewhere | 247 |
+| provider-elsewhere | 250 |
 | statement-only | 9 |
 
 Here complete describes the argument printed in the source relative to its named inputs. It is not a certificate that the requested full independent dependency audit has occurred. Refutations and refinements are retained in the unit correction fields and check events.
@@ -161,12 +162,12 @@ Here complete describes the argument printed in the source relative to its named
 
 | Type | Events |
 |---|---:|
-| carried as background without fault found | 625 |
-| computation or formal certificate | 549 |
-| independent re-proof | 127 |
+| carried as background without fault found | 626 |
+| computation or formal certificate | 566 |
+| independent re-proof | 128 |
 | refuted, with the refined statement's id | 12 |
-| targeted proof check | 17844 |
-| used and rechecked in this run | 881 |
+| targeted proof check | 18065 |
+| used and rechecked in this run | 889 |
 
 ## References still unresolved, by original resolver reason
 

@@ -37,11 +37,13 @@ results it rests on, and the original authors credited. Free to use, under CC0 1
 
 
 
+
+
 ## The assembled chapters (working state)
 
-[`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) (8751 pages) is the reference as far as the review
-has reached: 54 chapters with 16200 units, 9018 of them with their proofs, and 1445
-restatements listed under the unit that is their home. It is the review's checkpoint 38 (28 November 2026), and it
+[`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) (8852 pages) is the reference as far as the review
+has reached: 54 chapters with 16406 units, 9125 of them with their proofs, and 1459
+restatements listed under the unit that is their home. It is the review's checkpoint 39 (28 November 2026), and it
 grows as the review goes on.
 
 **The same units as web pages:** [kokunoyumeto.github.io/microlocal-analysis-reference](https://kokunoyumeto.github.io/microlocal-analysis-reference/), a page

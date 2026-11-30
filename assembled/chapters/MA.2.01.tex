@@ -614,6 +614,26 @@ U021, B1, permits every \(x\)-derivative to pass through the compact pairing in 
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}factors-\allowbreak{}and-\allowbreak{}homogeneous-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}37-\allowbreak{}53}
 \unituses{\ref{ma:localization-gluing-and-support-relative-pairings}, \ref{ma:compact-fourier-entire-and-derivative-formula}, \ref{ma:compact-fourier-all-derivatives-one-growth-order}, \ref{ma:compact-translated-pairing-schwartz-estimate}, \ref{ma:compact-entire-fourier-schwartz-multiplier}}\end{unitnotes}
 
+\section{Ddb same region03}
+\begin{standing}One real variable, an explicitly chosen nonnegative compact smooth cutoff equal to one near 0, the displayed disjoint intervals and positive scalar coefficients. Ordinary L2-based integer Sobolev spaces are used. No PDE hypotheses enter.\end{standing}
+\begin{exercise}[Finite Sobolev regularity on order-dependent neighborhoods does not imply smoothness on any common neighborhood]\label{ma:an-04-dirichlet-diffraction-on-one-open-region-11-finite-sobolev-regularity-on-order-dependent-neighborhoods-does-not-imply-smoothness-on-any-common-neighborhood}
+Construct an L2 function which belongs to H\(^{m}\) on some neighborhood of zero for every fixed integer \(m\), but is not smooth on any neighborhood of zero.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Let \(x_n=2^{-n}\), \(r_n=2^{-n-3}\), \(n\ge1\), and choose a nonnegative smooth cutoff \(\psi\), supported in \((-1,1)\) and equal to one near zero. The intervals \((x_n-r_n,x_n+r_n)\) are pairwise disjoint. Put
+\begin{equation*}
+f_n(x)=\psi((x-x_n)/r_n)|x-x_n|^{n+1/2},\qquad
+ a_n=\frac{2^{-n}}{1+\max_{0\le j\le n}\|D^jf_n\|_2},
+ \qquad v=\sum_{n\ge1}a_nf_n .
+\tag{DB33}
+\end{equation*}
+For \(j\le n\), the local power after differentiation is at least \(1/2\), so the indicated derivatives are L2. The cutoff derivatives are supported away from the center and are smooth. Hence \(a_n>0\), and the series converges in L2 with summable norms. For fixed \(m\), its tail \(n\ge m\) converges in H\(^{m}\), since every derivative norm through \(m\) is bounded by \(2^{-n}\). Choose a neighborhood of zero excluding the finitely many earlier supports; on it \(v\) equals that tail. This proves the finite-order claim, including distributional differentiation by convergence.
+
+Near \(x_n\), all other summands vanish and \(v=a_n|x-x_n|^{n+1/2}\). Its derivative of order \(n+1\) is a nonzero multiple of a one-sided power \(|x-x_n|^{-1/2}\), so it is neither bounded nor locally L2. Thus \(v\) is not smooth in any neighborhood of zero, and it is not H\(^{n+1}\) at \(x_n\). These points accumulate at zero. This is why the closure of the union of finite-order fronts cannot be replaced by their union, and why B5 proves the same-region assertion before using B6.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261009-\allowbreak{}dirichlet-\allowbreak{}diffraction-\allowbreak{}bootstrap/\allowbreak{}dirichlet-\allowbreak{}diffraction-\allowbreak{}on-\allowbreak{}one-\allowbreak{}open-\allowbreak{}region.\allowbreak{}md:\allowbreak{}314-\allowbreak{}314}
+\unituses{\ref{ma:elliptic-operators-and-boundary-problems-totally-characteristic-operators-55-l2-is-complete-for-every-original-measure-without-completeness-or-sigma-finiteness-assumptions}, \ref{ma:an-04-hilbert-coefficient-calculus-and-positivity-17-every-real-weighted-hilbert-sobolev-space-is-complete-and-its-original-weight-multiplier-is-an-onto-isometry}}\end{unitnotes}
+
 \section{Distribution valued angular integration}
 \begin{standing}The dimension n is at least one. Distributions and Fourier transforms are complex-linear, with forward phase exp(-i x dot xi) and inverse factor (2pi)\textasciicircum{}(-n). The tube T is \{|Im z|<1\}; sigma is ordinary Euclidean area on S\textasciicircum{}(n-1), with mass one at each point of S\textasciicircum{}0. I(xi)=integral\_S exp(-omega dot xi) d sigma, and m\_y(xi)=exp(-y dot xi)/I(xi). A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. All limits on the closed imaginary ball are tested in the Schwartz-\allowbreak{}distribution topology specified in the source, with common finite seminorm bounds. \end{standing}
 \begin{construction}[A finite complex angular measure integrates the spherical boundary family into a tempered distribution]\label{ma:a-finite-complex-angular-measure-integrates-the-spherical-boundary-family-into-a-tempered-distribution-an01}
@@ -1124,6 +1144,15 @@ Their imaginary parts have a fixed sign on each ball and size at least a polynom
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261008-\allowbreak{}airy-\allowbreak{}energy-\allowbreak{}spaces/\allowbreak{}airy-\allowbreak{}energy-\allowbreak{}spaces-\allowbreak{}and-\allowbreak{}weak-\allowbreak{}boundary-\allowbreak{}data.\allowbreak{}md:\allowbreak{}314-\allowbreak{}320}
 \unituses{\ref{ma:airy-energy-the-positive-real-airy-basis-has-full-decaying-and-growing-normalizations}, \ref{ma:airy-energy-the-normalized-pair-conversion-retains-the-stable-real-coefficients-and-negative-region-norm-equivalence}, \ref{ma:airy-energy-fixed-disjoint-positive-ray-packets-have-finite-raw-airy-energy}}\end{unitnotes}
+
+\section{Exact affine symplectic covariance}
+\begin{standing}Real phase space R\_x\textasciicircum{}n times R\_xi\textasciicircum{}n, n>=1, sigma((x,xi),(y,eta))=xi dot y-x dot eta, D=-i partial and normalized Fourier transform. Schwartz distributions use complex-linear bilinear pairing; Hilbert inner products are linear first. u is any tempered distribution, rho is a compact smooth mollifier of integral one and chi is a compact smooth cutoff equal to one near zero.\end{standing}
+\begin{lemma}[Compact cutoff and mollification give actual weak Schwartz density in tempered distributions]\label{ma:weyl-covariance-schwartz-weak-density-in-tempered-distributions}
+For completeness, Schwartz functions are weakly dense in \(\mathcal S'\). If \(\rho\) is a compact smooth mollifier of integral one and \(\chi\) a compact cutoff equal to one near zero, then
+\(\chi(X/R)(u*\rho_{1/R})(X)\) is Schwartz and converges to \(u\) distributionally. On tests this is the convergence
+\(\check\rho_{1/R}*(\chi(\cdot/R)\phi)\to\phi\) in \(\mathcal S\), proved by Taylor's formula and the rapid decay seminorms. All fixed operators in (A25) are transposes of continuous Schwartz maps and are therefore weakly continuous on \(\mathcal S'\). The identity extends from the dense subspace to every distribution.
+\end{lemma}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}weyl-\allowbreak{}covariance-\allowbreak{}action.\allowbreak{}md:\allowbreak{}297-\allowbreak{}299}\end{unitnotes}
 
 \section{Exact two weight foundations}
 \begin{standing}n>=1, xi=(xi prime,xi\_n), R=1+|xi|, T=1+|xi prime|, R0=sqrt(1+|xi|\textasciicircum{}2), T0=sqrt(1+|xi prime|\textasciicircum{}2). For n1 the tangential variable is absent and T=T0=1. Coefficients are in a fixed finite-dimensional complex Hermitian space, including dimension 0, with linear-first inner product. All orders are arbitrary real numbers, and Fourier phase is exp(-ix.xi), inverse factor(2pi)\textasciicircum{}-n. p,q real and w=w\_(p,q).\end{standing}

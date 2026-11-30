@@ -693,3 +693,23 @@ Compared with Previous immutable formal review snapshot. There are 55 status cha
 17,698 reviewed = 5,746 original + 11,952 recovered; 6,481 original pending. 61,193 edges; 8,703 inherited bindings adjudicated / 17,105 pending; 699 references resolved / 1,551 pending; 1,448 internal duplicates / 50 OA pointers; 20,038 events.
 
 Complete older conormal comparisons,full real-support and analytic nonsurjectivity constructions,selected algebraic branch closure and full-support propagation inputs are consolidated. First integration memory kill retained; owned-source reclamation plus byte-equivalent streaming I/O yields a clean aggregate with0errors/0warnings. Full chapter/priority/recursive gates stay open. Continue after archive persistence.
+
+### Checkpoint 38 persistence confirmed
+
+MA_REFERENCE_checkpoint_38.zip was created at 2026-11-29T23:44:44.844537+00:00 and persistently saved with identifier libfile_8da61de244188191bcc5f42cd994dc24. Its digest is 767388cb6fb125e6d0e749ba53f990ad118bc6b70ba8138e4b1d490a96e09464. Returned version attributes were applied to the local file in the same tool transaction. The archive is immutable. The aggregate was structurally validated before packaging. To avoid an early next checkpoint, checkpoint39 is not before 2026-11-30T00:29:44.844537+00:00 (2026-11-30T01:29:44.844537+01:00 locally),45minutes after this archive creation.
+
+### Condition (P) local candidate comparison — 2026-11-30T00:13:06.117042+00:00
+
+The saved pre-reading candidate omitted normal-covariable dependence. Actual lines47–103 retain f_tau d tau and the corresponding multiplier Hamilton coefficient; the complete correction and additional saturation-entry/gluing step are recorded in agents/continuation_root/condition_p_local_geometry_comparison_run3.md. The original candidate is unchanged, and no whole independent proof claim or source refutation is made. Review22 fresh writer holds are recorded in audit/REVIEW22_WRITER_HOLDS.json.
+
+### Formal progress review 22 — 2026-11-30T01:15:01.021209+01:00
+
+Every open part, chapter and known unit is listed in `progress/review_022/OPEN_ROWS.tsv`, with its actual state and remaining gate. There are 10 part rows, 65 chapter rows and 24271 unit rows. The dated main questions and strongest recorded reductions are in `progress/review_022/MAIN_GATES.jsonl`.
+
+Compared with Previous immutable formal review snapshot. There are 75 status changes of already-known rows, recorded individually in `progress/review_022/STATUS_TRANSITIONS.tsv`. Newly discovered rows (229), packaging and bibliography additions are not counted as movement. Movement=True; consecutive no-movement reviews=0; decision=continue-substantive-work. All changes are editorial/proposed; no part or chapter is complete and zero recursive whole-proof certificates are claimed.
+
+## 2026-11-30T00:41:20.715857+00:00 — checkpoint39 boundary
+
+17,918 reviewed = 5,807 original + 12,111 recovered; 6,420 original pending. 61,932 edges; 8,767 inherited bindings adjudicated / 17,041 pending; 699 references resolved / 1,551 pending; 1,462 internal duplicates / 50 OA pointers; 20,286 events.
+
+Changing-center completion,exact compact-flow and ordinary canonical prerequisites,proper Morse geometry,finite-Hq propagation and scalar metric localization are consolidated. Condition(P) candidate correction and unassembled fronts remain explicit. Review22 records75 existing-row transitions; all whole-chapter,priority and recursive gates remain open. Continue after immutable archive persistence.

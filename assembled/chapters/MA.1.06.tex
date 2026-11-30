@@ -118,6 +118,48 @@ For the derivative identity, expand each derivative of \(\phi\circ A^{-1}\) and 
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}causal-\allowbreak{}point-\allowbreak{}sources-\allowbreak{}and-\allowbreak{}characteristic-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}332-\allowbreak{}343}
 \unituses{\ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:finite-determinant-and-elimination}, \ref{ma:test-topology-and-local-finite-order-continuity}}\end{unitnotes}
 
+\section{Changing centers models and quantifiers}
+\begin{standing}Let n>=1 and identify C\textasciicircum{}n with R\textasciicircum{}(2n),with Lebesgue measure. Let f\_j,v be complex locally integrable functions,f\_j→v locally inL1,real a\_j→a in R\textasciicircum{}n,and positive kappa\_j→1. Test against smooth compactly supported phi. This component proves distributional convergence of the normalized affine pullbacks and the exact Jacobian factor; proper PSH hypotheses and strong localL1 convergence of the pullbacks are not imported from the containing theorem.\end{standing}
+\begin{lemma}[Affine moving tests preserve the distributional limit of local L1 convergent functions]\label{ma:changing-centers-models-and-quantifiers-moving-tests}
+For a smooth compactly supported test function \(\phi\) on \(\mathbb C^n\), use real volume in dimension \(2n\). The exact change of variables \(w=a_j+\kappa_j z\) gives
+
+\begin{equation*}
+\begin{split}
+ &\int_{\mathbb C^n}\kappa_j^{-1}f_j(a_j+\kappa_j z)\phi(z)\,dV(z)\\
+ &\quad=\kappa_j^{-1-2n}
+       \int_{\mathbb C^n}f_j(w)\phi((w-a_j)/\kappa_j)\,dV(w)
+ \longrightarrow
+       \int_{\mathbb C^n}v(w)\phi(w-a)\,dV(w).
+ \end{split}
+\tag{2.2}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Here is the full justification with moving tests. The transformed tests have a common compact support and converge uniformly there to \(\phi(w-a)\); the same holds for every derivative. The local \(L^1\) norms of \(f_j\) on that support are bounded because \(f_j\to v\) in \(L^1\). The integral against the difference of the tests is therefore bounded by that \(L^1\) bound times a supremum tending to zero. The remaining difference against the fixed limiting test tends to zero by \(L^1\) convergence. The scalar factor tends to one. This proves (2.2) without assuming strong continuity of affine pullbacks on arbitrary locally integrable functions.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}changing-\allowbreak{}centers-\allowbreak{}in-\allowbreak{}fourier-\allowbreak{}windows.\allowbreak{}md:\allowbreak{}413-\allowbreak{}423}
+\unituses{\ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}Work on C² with its real four-dimensional Lebesgue measure. Use any locally integrable complex f,positive kappa,real a=(1,−1),and smooth compactly supported test phi. For the limit assume f\_j→v locally inL1,a\_j→a,and positive kappa\_j→1. No PSH assumption is needed for the displayed distributional moving-test calculation.\end{standing}
+\begin{exercise}[A complex two-dimensional affine test pairing retains the fifth inverse dilation power]\label{ma:changing-centers-models-and-quantifiers-real-volume}
+In complex dimension two, compute the change of variables in the test pairing for a positive dilation \(\kappa\) and real shift \(a=(1,-1)\). Explain why the moving-test error tends to zero when \(a_j\to a\), \(\kappa_j\to1\) and \(f_j\to v\) locally in \(L^1\).
+\end{exercise}
+\begin{proof}
+\emph{Solution.} Complex dimension two has real dimension four. The map \(z\mapsto a+\kappa z\) has real determinant \(\kappa^4\). Therefore
+
+\begin{equation*}
+\int \kappa^{-1}f(a+\kappa z)\phi(z)\,dV(z)
+ =\kappa^{-5}\int f(w)\phi((w-a)/\kappa)\,dV(w).
+\tag{W16}
+\end{equation*}
+
+For example \(\kappa=2\) gives factor \(1/32\). For the converging maps, the supports of the transformed tests lie in one compact set \(K\), and their differences from \(\phi(w-a)\) tend uniformly to zero there. The corresponding integral error is at most
+\(\|f_j\|_{L^1(K)}\|\phi((\,\cdot-a_j)/\kappa_j)-\phi(\,\cdot-a)\|_\infty\).
+The first factor is bounded by local \(L^1\) convergence; the second tends to zero. The fixed-test difference is at most
+\(\|f_j-v\|_{L^1(K)}\|\phi(\,\cdot-a)\|_\infty\), also tending to zero. Finally \(\kappa_j^{-5}\to1\). These three estimates justify the distributional limit in full.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}changing-\allowbreak{}centers-\allowbreak{}in-\allowbreak{}fourier-\allowbreak{}windows.\allowbreak{}md:\allowbreak{}244-\allowbreak{}244}
+\unituses{\ref{ma:changing-centers-models-and-quantifiers-moving-tests}}\end{unitnotes}
+
 \section{Coefficient uniform wave smoothing}
 \begin{standing}For each requested parameter multiindex, the input family has its own local finite distribution-order bound. Spatial maps, inverse maps and all needed derivatives are uniformly smooth on the compact sets; time is unchanged. Multipliers are smooth with uniform derivatives.\end{standing}
 \begin{lemma}[A time-preserving smooth spatial pullback preserves the assumed finite weak distribution bounds]\label{ma:a-time-preserving-smooth-spatial-pullback-preserves-the-assumed-finite-weak-distribution-bounds-wave-parameter-28-run3}
@@ -125,6 +167,14 @@ For completeness, each \(w_{\alpha,a}\) has a uniform local negative restricted 
 \end{lemma}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261010-\allowbreak{}wave-\allowbreak{}parameter-\allowbreak{}smoothing/\allowbreak{}wave-\allowbreak{}smoothing-\allowbreak{}uniform-\allowbreak{}in-\allowbreak{}the-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}261-\allowbreak{}261}
 \unituses{\texttt{ext:\allowbreak{}finite-\allowbreak{}smooth-\allowbreak{}chain-\allowbreak{}rule-\allowbreak{}and-\allowbreak{}distributional-\allowbreak{}change-\allowbreak{}of-\allowbreak{}variables}}\end{unitnotes}
+
+\section{Compact trajectory common domains}
+\begin{standing}Let a smooth finite-dimensional manifold vector field have a fixed trajectory on a compact time interval, extended slightly at both endpoints inside the open domain. Smooth local solution maps and uniqueness are available in finite-coordinate charts. The result concerns one sufficiently small open neighborhood of initial data, a fixed finite interval and all smooth parameter derivatives. No global-in-time existence, injectivity of the trajectory, homogeneity, nonzero covector or canonical chart is needed for this isolated finite-composition component. The containing source applies it to normalized transverse data near a nonzero Hamilton trajectory.\end{standing}
+\begin{lemma}[Finite composition of local smooth flows gives one common initial-data neighborhood along a compact trajectory]\label{ma:compact-trajectory-common-domains-one-common-initial-domain}
+Here is why one transverse ball works for all \(t\in I\). The central solution \(\gamma(I)\) is compact and avoids the zero section. Extend it to a slightly larger closed interval \(I_1\). Cover its image there by finitely many relatively compact coordinate neighborhoods in the punctured cotangent bundle. Local smooth ODE existence and dependence give, in each of these neighborhoods, a common short time interval and an open neighborhood of the marked initial data. Divide \(I_1\) into finitely many steps subordinate to those intervals. Compose the finitely many solution maps and successively restrict the initial neighborhood so that each intermediate image remains in the next available neighborhood. Each restriction is open and contains the central initial point. Their finite intersection still contains a ball of normalized initial data. Make this construction in the positive and negative directions from \(t_0\). The result is one ball of \(w\)'s on which (CT7) is smooth for every time in a neighborhood of \(I\). It supplies all parameter derivatives on that fixed domain; no decreasing sequence of neighborhoods is used.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}compact-\allowbreak{}tube/\allowbreak{}compact-\allowbreak{}homogeneous-\allowbreak{}characteristic-\allowbreak{}tubes.\allowbreak{}md:\allowbreak{}75-\allowbreak{}75}
+\unituses{\ref{ma:local-nonlinear-flow-and-parameter-lipschitz-estimate}, \ref{ma:nonlinear-flow-all-mixed-parameter-and-time-derivatives}, \ref{ma:euclidean-compactness-equivalences}}\end{unitnotes}
 
 \section{Constant potentials solutions and original source adapters}
 \begin{standing}Spatial dimension n>=1; spacetime dimension n+1. L=partial\_\allowbreak{}t\textasciicircum{}2-\allowbreak{}Delta\_\allowbreak{}x, q=t\textasciicircum{}2-|x|\textasciicircum{}2, and Cplus=\{t>=|x|\}. Fourier phase is exp(-i x dot xi), with inverse factor(2pi)\textasciicircum{}(-\allowbreak{}dimension), including time. Distribution pairings are complex-linear, without conjugation. Reflection sends(t,x) to(-t,-x); radiality permits time reflection alone. R\_lambda is the entire normalized causal family and E\_nu=nu! R\_(nu+1) for integers nu>=0. All distribution formulas include the vertex only by the defined entire family, never by an unqualified singular pullback at a critical point. X is open in R\textasciicircum{}n, n>=1. The fixed finite rank r may be zero. P=-partial\_j(g\textasciicircum{}jk partial\_k)I\_r+b\textasciicircum{}j partial\_j+c acts on complex column vectors. G is real symmetric smooth and pointwise positive definite; b\textasciicircum{}j,c are arbitrary smooth complex matrices in their original multiplication order. H=G\textasciicircum{}(-1). Bounds are on specified compact sets; no global uniform ellipticity, self-adjointness, positivity of c, commutation, completeness of X or boundary condition is assumed. The unnormalized normal chart gamma(v,y) has derivative I atzero and J=|det d\_v gamma|; distance means the actual ambient H distance on the proved smaller normal neighborhood. \end{standing}
