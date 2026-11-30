@@ -647,3 +647,49 @@ Compared with Previous immutable formal review snapshot. There are 48 status cha
 17,096 reviewed units = 5,627 original + 11,469 recovered; 6,600 original pending. 59,352 reviewed edges; 8,628 inherited bindings adjudicated / 17,180 pending; 680 references resolved / 1,570 pending; 1,312 internal duplicate pointers / 50 OA pointers; 19,157 check events.
 
 The entire physical transport,joining and periodic seed sources now have exact scoped units,including compact-parameter corrections,nodal division and both global tails. The actual base phase,weighted normal extension,and narrow boundary receivers are supplied with their proper scope. Review19 records48 existing-row transitions and excludes216 new rows. All priority,coverage and recursive proof gates remain explicit. Continue after scheduled persistence.
+
+### Checkpoint 35 persistence confirmed
+
+MA_REFERENCE_checkpoint_35.zip was created at 2026-11-29T21:24:14.025070+00:00 and persistently saved with identifier libfile_84bae04be8988191bb33009abad4076d. Its digest is ac027419ccd1e4485911baf00b701bb2c43266301449b2f25b87cc12ceacf4cd. Returned version attributes were applied to the local file in the same tool transaction. The archive is immutable. The aggregate was structurally validated before packaging. To avoid an early next checkpoint, checkpoint36 is not before 2026-11-29T22:09:14.025070+00:00 (2026-11-29T23:09:14.025070+01:00 locally),45minutes after this archive creation.
+
+### Storage exhaustion and verified path-preserving recovery — 2026-11-29T21:38:23.812539+00:00
+
+Relocate this task authored work to available runtime filesystem,preserve its old public path as a symlink,and verify every file before removing only the redundant old work copy. The full filesystem prevented run_logged.py from recording. Two read-only diagnostic batches and the recovery script were run directly; their exact commands/results are adopted in STORAGE_RECOVERY_UNLOGGED_COMMANDS.json. Recovery script source and exact action report are saved under programs/ and audit/. Ordinary logged shell calls resumed after path and capacity verification. All33664 entries and621551314 regular-file bytes matched their source inventory and SHA digests before the switch. No immutable source,attachment,earlier checkpoint or unrelated workspace was changed. The selected /var/tmp path resolves canonically under /tmp; exact canonical work is`/tmp/ma_reference_run3_storage/work`. Existing public work paths remain valid. Existing checkpoint12–35 archives stay at their original workspace paths. Programs deriving W.parent now create subsequent archives under /tmp/ma_reference_run3_storage; their actual upload requests and receipts must use that returned path. No earlier archive is moved or reuploaded. This is a storage-only exception; no proof,credit or dependency judgment changed.
+
+## 2026-11-29T22:10:06.471776+00:00 — checkpoint36 boundary
+
+17,208 reviewed = 5,665 original + 11,543 recovered; 6,562 original pending. 59,736 edges; 8,644 inherited bindings adjudicated / 17,164 pending; 680 references resolved / 1,570 pending; 1,313 internal duplicates / 50 OA pointers; 19,320 check events.
+
+The general moving-window proof and compact elliptic main constructions have exact scoped units. The local transverse equivalence and higher Cauchy boundary equality have narrowed their actual gates. The storage failure was recovered without changing sources or old archives; all exceptions and logger repairs are recorded. Original priority,chapter completeness and recursive proof certification remain open. Continue after scheduled persistence.
+
+### Checkpoint 36 persistence confirmed
+
+MA_REFERENCE_checkpoint_36.zip was created at 2026-11-29T22:10:08.397431+00:00 and persistently saved with identifier libfile_3929880cf0908191860286945919ec88. Its digest is e7d5879acfe32788746b42f4ee3605adabfdc3fc86131947dde451af17fa5704. Returned version attributes were applied to the local file in the same tool transaction. The archive is immutable. The aggregate was structurally validated before packaging. To avoid an early next checkpoint, checkpoint37 is not before 2026-11-29T22:55:08.397431+00:00 (2026-11-29T23:55:08.397431+01:00 locally),45minutes after this archive creation.
+
+### Formal progress review 20 — 2026-11-29T23:14:45.949783+01:00
+
+Every open part, chapter and known unit is listed in `progress/review_020/OPEN_ROWS.tsv`, with its actual state and remaining gate. There are 10 part rows, 65 chapter rows and 23770 unit rows. The dated main questions and strongest recorded reductions are in `progress/review_020/MAIN_GATES.jsonl`.
+
+Compared with Previous immutable formal review snapshot. There are 45 status changes of already-known rows, recorded individually in `progress/review_020/STATUS_TRANSITIONS.tsv`. Newly discovered rows (113), packaging and bibliography additions are not counted as movement. Movement=True; consecutive no-movement reviews=0; decision=continue-substantive-work. All changes are editorial/proposed; no part or chapter is complete and zero recursive whole-proof certificates are claimed.
+
+## 2026-11-29T22:56:30.165823+00:00 — checkpoint37 boundary
+
+17,435 reviewed = 5,712 original + 11,723 recovered; 6,515 original pending. 60,383 edges; 8,668 inherited bindings adjudicated / 17,140 pending; 699 references resolved / 1,551 pending; 1,329 internal duplicates / 50 OA pointers; 19,691 check events.
+
+Exact elliptic algebra/PDE receivers,compact examples,older conormal exercise homes,Laurent and real-principal propagation inputs are consolidated with their actual gates. Storage relocation was verified under fresh holds; a killed integration attempt and failed preparation creator remain recorded. Historical priority,chapter completeness and recursive proof certification remain open. Continue after persistence.
+
+### Checkpoint 37 persistence confirmed
+
+MA_REFERENCE_checkpoint_37.zip was created at 2026-11-29T22:56:39.099477+00:00 and persistently saved with identifier libfile_5e34175cbbac8191b68f0e561ed8b12f. Its digest is f38b5e9dc898c9cb756b5c8dac3a871c22592506c616986c8c7d38a444f730ac. Returned version attributes were applied to the local file in the same tool transaction. The archive is immutable. The aggregate was structurally validated before packaging. To avoid an early next checkpoint, checkpoint38 is not before 2026-11-29T23:41:39.099477+00:00 (2026-11-30T00:41:39.099477+01:00 locally),45minutes after this archive creation.
+
+### Formal progress review 21 — 2026-11-30T00:14:57.879574+01:00
+
+Every open part, chapter and known unit is listed in `progress/review_021/OPEN_ROWS.tsv`, with its actual state and remaining gate. There are 10 part rows, 65 chapter rows and 24042 unit rows. The dated main questions and strongest recorded reductions are in `progress/review_021/MAIN_GATES.jsonl`.
+
+Compared with Previous immutable formal review snapshot. There are 55 status changes of already-known rows, recorded individually in `progress/review_021/STATUS_TRANSITIONS.tsv`. Newly discovered rows (272), packaging and bibliography additions are not counted as movement. Movement=True; consecutive no-movement reviews=0; decision=continue-substantive-work. All changes are editorial/proposed; no part or chapter is complete and zero recursive whole-proof certificates are claimed.
+
+## 2026-11-29T23:44:38.556399+00:00 — checkpoint38 boundary
+
+17,698 reviewed = 5,746 original + 11,952 recovered; 6,481 original pending. 61,193 edges; 8,703 inherited bindings adjudicated / 17,105 pending; 699 references resolved / 1,551 pending; 1,448 internal duplicates / 50 OA pointers; 20,038 events.
+
+Complete older conormal comparisons,full real-support and analytic nonsurjectivity constructions,selected algebraic branch closure and full-support propagation inputs are consolidated. First integration memory kill retained; owned-source reclamation plus byte-equivalent streaming I/O yields a clean aggregate with0errors/0warnings. Full chapter/priority/recursive gates stay open. Continue after archive persistence.
