@@ -1,6 +1,6 @@
 # MA reference — work in progress
 
-Generated 2026-11-30T22:13:47.013110+01:00. Run MA-20261129-03; continued from MA-20261127-01. Every reviewed item remains proposed.
+Generated 2026-12-01T04:54:22.692894+01:00. Run MA-20261129-03; continued from MA-20261127-01. Every reviewed item remains proposed.
 
 ## Scope and meaning of the counts
 
@@ -12,20 +12,20 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 |---|---:|
 | OA_provider_pointers | 52 |
 | chapters_gap_certified | 0 |
-| check_events | 23513 |
+| check_events | 23672 |
 | confirmed_gap_rows | 1 |
-| duplicate_pointers_internal | 1502 |
+| duplicate_pointers_internal | 1519 |
 | full_check_standard_satisfied | 0 |
-| input_edges_adjudicated | 9710 |
-| input_edges_pending | 16098 |
-| newly_identified_units | 13926 |
-| references_pending | 1511 |
-| references_resolved | 739 |
-| reviewed_edges | 70560 |
-| reviewed_original_records | 6538 |
-| reviewed_units | 20464 |
+| input_edges_adjudicated | 9806 |
+| input_edges_pending | 16002 |
+| newly_identified_units | 13931 |
+| references_pending | 1493 |
+| references_resolved | 757 |
+| reviewed_edges | 70898 |
+| reviewed_original_records | 6614 |
+| reviewed_units | 20545 |
 | structural_errors | 0 |
-| unreviewed_original_records | 5689 |
+| unreviewed_original_records | 5613 |
 | validation_warnings | 0 |
 
 ## Units by kind
@@ -35,50 +35,50 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 | calculation | 2 |
 | computation | 3 |
 | construction | 168 |
-| corollary | 370 |
+| corollary | 371 |
 | counterexample | 19 |
 | definition | 386 |
 | editorial | 1 |
 | example | 814 |
-| exercise | 2052 |
+| exercise | 2082 |
 | figure | 6 |
 | illustration | 1 |
-| lemma | 12674 |
-| other | 886 |
+| lemma | 12690 |
+| other | 900 |
 | problem | 6 |
-| proposition | 366 |
+| proposition | 370 |
 | remark | 184 |
 | solution | 9 |
-| theorem | 2517 |
+| theorem | 2533 |
 
 ## Units by chapter
 
 | Chapter | Reviewed units |
 |---|---:|
-| MA.1.01 | 205 |
-| MA.1.02 | 235 |
-| MA.1.03 | 455 |
-| MA.1.04 | 673 |
+| MA.1.01 | 215 |
+| MA.1.02 | 234 |
+| MA.1.03 | 467 |
+| MA.1.04 | 677 |
 | MA.1.05 | 307 |
 | MA.1.06 | 113 |
-| MA.1.07 | 236 |
-| MA.1.08 | 498 |
-| MA.1.09 | 301 |
-| MA.1.10 | 528 |
-| MA.10.01 | 474 |
-| MA.10.02 | 348 |
+| MA.1.07 | 241 |
+| MA.1.08 | 512 |
+| MA.1.09 | 279 |
+| MA.1.10 | 538 |
+| MA.10.01 | 479 |
+| MA.10.02 | 350 |
 | MA.10.03 | 536 |
-| MA.10.04 | 1911 |
+| MA.10.04 | 1913 |
 | MA.10.05 | 632 |
-| MA.2.01 | 201 |
-| MA.2.02 | 564 |
+| MA.2.01 | 202 |
+| MA.2.02 | 573 |
 | MA.2.03 | 426 |
 | MA.2.04 | 274 |
-| MA.2.05 | 656 |
+| MA.2.05 | 657 |
 | MA.2.06 | 132 |
 | MA.2.07 | 406 |
 | MA.2.08 | 17 |
-| MA.3.01 | 376 |
+| MA.3.01 | 377 |
 | MA.3.02 | 376 |
 | MA.3.03 | 98 |
 | MA.3.04 | 259 |
@@ -87,12 +87,12 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 | MA.4.01 | 76 |
 | MA.4.02 | 233 |
 | MA.4.03 | 78 |
-| MA.4.04 | 166 |
+| MA.4.04 | 167 |
 | MA.4.05 | 0 |
 | MA.4.06 | 111 |
 | MA.4.07 | 219 |
 | MA.4.08 | 83 |
-| MA.5.01 | 896 |
+| MA.5.01 | 897 |
 | MA.5.02 | 333 |
 | MA.5.03 | 295 |
 | MA.5.04 | 1517 |
@@ -105,7 +105,7 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 | MA.6.03 | 65 |
 | MA.6.04 | 225 |
 | MA.6.05 | 57 |
-| MA.6.06 | 1897 |
+| MA.6.06 | 1923 |
 | MA.7.01 | 293 |
 | MA.7.02 | 106 |
 | MA.7.03 | 0 |
@@ -134,7 +134,7 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 | explicit-id | 60 |
 | link-anchor | 9 |
 | link-label | 121 |
-| model | 68413 |
+| model | 68751 |
 | relative-label | 18 |
 | same-file-label | 1448 |
 | title-label | 1 |
@@ -144,8 +144,8 @@ UNITS contains only reviewed decisions. RECORD_STATUS accounts for every one of 
 | Basis | Count |
 |---|---:|
 | lesson | 55 |
-| literature | 194 |
-| original credit unresolved | 20215 |
+| literature | 207 |
+| original credit unresolved | 20283 |
 
 A nonempty credit field may still have a restricted historical scope. Read its role and the unit’s credit_status or review flags. Exposition authors and comparison sources are separated under expository_credit or expository_source and do not count as original attribution. Exact original attribution remains an open gate wherever the supplied evidence does not settle it.
 
@@ -154,14 +154,14 @@ A nonempty credit field may still have a restricted historical scope. Read its r
 
 | State | Count |
 |---|---:|
-| complete | 19459 |
-| conditional | 169 |
+| complete | 19528 |
+| conditional | 167 |
 | later-in-text | 13 |
 | not applicable | 1 |
-| not-applicable | 550 |
+| not-applicable | 551 |
 | partial | 1 |
-| provider-elsewhere | 263 |
-| statement-only | 8 |
+| provider-elsewhere | 278 |
+| statement-only | 6 |
 
 Here complete describes the argument printed in the source relative to its named inputs. It is not a certificate that the requested full independent dependency audit has occurred. Refutations and refinements are retained in the unit correction fields and check events.
 
@@ -170,11 +170,11 @@ Here complete describes the argument printed in the source relative to its named
 
 | Type | Events |
 |---|---:|
-| carried as background without fault found | 667 |
+| carried as background without fault found | 668 |
 | computation or formal certificate | 676 |
 | independent re-proof | 147 |
 | refuted, with the refined statement's id | 13 |
-| targeted proof check | 21090 |
+| targeted proof check | 21248 |
 | used and rechecked in this run | 920 |
 
 ## References still unresolved, by original resolver reason
@@ -182,17 +182,17 @@ Here complete describes the argument printed in the source relative to its named
 | Original reason | Pending records |
 |---|---:|
 | anchor-is-a-section-without-record | 38 |
-| anchor-not-found | 4 |
+| anchor-not-found | 2 |
 | label-not-found-in-target | 19 |
 | result-id-not-found | 88 |
-| same-file-label-not-found-in-target | 589 |
-| same-file-section-not-found | 425 |
+| same-file-label-not-found-in-target | 588 |
+| same-file-section-not-found | 420 |
 | section-not-found | 13 |
 | section-without-record | 19 |
-| tag-outside-records | 233 |
+| tag-outside-records | 224 |
 | target-file-skipped: bundled copy of the HA-LCA course (ha_lca_provider); outside | 1 |
 | target-not-found | 29 |
-| target-outside-MA-scope | 44 |
+| target-outside-MA-scope | 43 |
 | unit-id-not-found | 9 |
 
 REFERENCE_STATUS gives the current state, source line, reason and reviewed replacement for each of the 2,250 original unresolved references. A pending row means manual adjudication is still required, not that every resolution approach has already failed. EDGE_ACCOUNTING records a disposition for every sweep/resolver edge; unreviewed edges have not been silently accepted.

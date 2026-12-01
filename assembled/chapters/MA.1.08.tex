@@ -1252,6 +1252,27 @@ The higher pole produces a derivative of the point mass. Its rotation law is nee
 \end{example}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}curved-\allowbreak{}cauchy-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}pole-\allowbreak{}cutoffs.\allowbreak{}md:\allowbreak{}230-\allowbreak{}236}
 \unituses{\ref{ma:circularly-cut-complex-poles-have-exact-order-n-minus-one-and-their-full-cauchy-source-jets-an01}}\end{unitnotes}
+\begin{standing}The ambient space is R², z=x+iy, partial\_\allowbreak{}z=(partial\_\allowbreak{}x-\allowbreak{}i partial\_y)/2 and barpartial=(partial\_\allowbreak{}x+i partial\_y)/2. u3 is the unique circularly cut complex pole supplied by the exact normalization, with radius-squared excision equivalent to ordinary radius excision. It is not an arbitrary extension of z\textasciicircum{}(-3). Pairings are complex linear with no conjugation, and the Fourier phase is negative. All displayed transform identities hold on every Schwartz test, including the origin; any value assigned to the regular spectral density at the single origin is immaterial.\end{standing}
+\begin{exercise}[The third circular pole has its whole regular Fourier spectrum and exact second Cauchy contact jet\unittag{0EMB}]\label{ma:third-circular-pole-whole-fourier-transform-and-full-second-contact-jet}
+For the circularly cut \(u_3\), compute \(Fu_3\) and \(\bar\partial u_3\), where \(\bar\partial=(\partial_x+i\partial_y)/2\). Verify the contact source in frequency variables.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 5.} At \(N=3\), (2.2) gives
+\[
+Fu_3=\frac{\pi i}{4}\frac{(\xi-i\eta)^2}{\xi+i\eta}.
+\]
+The circular normalization says \(u_3=\tfrac12\partial_z^2k\). The full Cauchy source is \(\bar\partial k=\pi\delta_0\), as proved in U029; it is also verified by multiplying the full \(Fk\) by \(i(\xi+i\eta)/2\), obtaining the constant \(\pi=F(\pi\delta_0)\). Fourier injectivity follows from F4--F5. Thus
+\[
+\bar\partial u_3
+=\frac{\pi}{2}\partial_z^2\delta_0
+=\frac{\pi}{8}
+(\partial_x^2-2i\partial_x\partial_y-\partial_y^2)\delta_0.
+\]
+Multiplying \(Fu_3\) by the \(\bar\partial\) multiplier gives
+\(-\pi(\xi-i\eta)^2/8\), exactly the transform of this full second-order jet.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}boundary-\allowbreak{}powers-\allowbreak{}and-\allowbreak{}angular-\allowbreak{}fourier-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}309-\allowbreak{}309}
+\unituses{\ref{ma:circularly-cut-complex-poles-have-exact-order-n-minus-one-and-their-full-cauchy-source-jets-an01}, \ref{ma:whole-planar-cauchy-kernel-fourier-transform}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:polar-integration-from-graph-surface-measure-and-flux}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
 
 \section{Cone boundaries}
 \begin{standing}n>=1; X is an arbitrary open subset of R\textasciicircum{}n and need not be connected. Gamma is a nonempty open convex cone invariant under positive dilations. Proper here means 0 is not in Gamma; its closure MAY contain lines. The tube consists of x+i y with x in X, y in Gamma, |y|<gamma, gamma>0. Holomorphic means jointly continuous and complex differentiable on each coordinate slice; the independent polydisk proof supplies all higher smoothness. The growth bound is radial |f(x+i y)|<=C|y|\textasciicircum{}-N, N a nonnegative integer, uniformly over all small imaginary directions. This is stronger than a bound in only one normal component. p\_m is the maximum derivative supremum through m. Finite-regularity tests have compact support inside X and are extended by zero. Pairings and distributions are complex linear, with no conjugation. All limits through Gamma are full neighborhood limits, not just fixed-ray limits.\end{standing}
@@ -5756,6 +5777,139 @@ Indeed \(\int q\Delta\phi=\int_{\partial}(q\partial_{\nu_{\rm out}}\phi-\phi\par
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}compactness-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}line-\allowbreak{}positivity.\allowbreak{}md:\allowbreak{}323-\allowbreak{}328}
 \unituses{\ref{ma:surface-measure-compatibility-and-indicator-gradient}, \ref{ma:green-formulas-with-finitely-many-planar-corners}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:finite-smooth-partition-on-a-compact-set}}\end{unitnotes}
 
+\section{Intrinsic boundary traces}
+\begin{standing}X is a Hausdorff second-countable smooth n-manifold with smooth boundary, n>=1; X and its boundary may be empty. Work on fixed compact supports with the actual supported conormal topology A\textasciicircum{}m defined by every finite tangent differential word in B\textasciicircum{}(-\allowbreak{}m-\allowbreak{}n/\allowbreak{}4)\_\allowbreak{}(2,infinity).\allowbreak{} Complex-linear pairings use the dual bundle and full densities, with D=-i partial and transpose -D. Finite-rank complex bundles use their actual smooth frame changes. No PDE, compressed calculus, N-extension, global collar, orientability or global trivialization is assumed. The actual supported dual A-prime satisfies GD3 for every m>=m0=-(n+2)/4 and has the weak topology generated by all compact conormal tests. \end{standing}
+\begin{theorem}[The invariant boundary delta defines the unique weakly continuous trace on the supported conormal dual\unittag{0EMC}]\label{ma:whole-invariant-delta-density-and-supported-dual-trace}
+Let \(\varphi\) be a compactly supported smooth test density on
+\(\partial X\), with the dual bundle coefficient when appropriate.
+In a boundary chart define the supported distribution density
+\begin{equation*}
+T\varphi=\varphi(x')\otimes\delta(t),\qquad
+ \delta(t)=(2\pi)^{-1}\int_{\mathbb R}e^{it\tau}\,d\tau.
+\tag{GD6}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+For a new defining function \(\bar t=\alpha(x',t)t\),
+\(\alpha(x',0)>0\), the exact distribution density law is
+\(\delta(\bar t)|d\bar t|=\delta(t)|dt|\): the delta coefficient
+contributes \(\alpha(x',0)^{-1}\) and the normal density contributes
+\(\alpha(x',0)\). The tangential density and bundle transitions are
+the usual ones. Hence \(T\) is intrinsic, not a choice of boundary
+coordinate or a half-density shortcut.
+
+The original Fourier amplitude in (GD6) is constant in \(\tau\), with
+the exact coefficient \((2\pi)^{-1}\varphi(x')\). Formula (C16) for
+codimension one therefore gives
+\(m+(n-2)/4=0\), that is,
+\begin{equation*}
+T:C_c^\infty(\partial X;E^*\otimes\Omega_{\partial X})
+       \longrightarrow
+       \mathcal A^{(2-n)/4}_c(X;E^*\otimes\Omega_X)
+ \quad\text{continuously}.
+\tag{GD7}
+\end{equation*}
+The direct Besov estimate uses the same dyadic amplitude bound, so the
+target topology is included. Define the boundary restriction by
+\begin{equation*}
+\langle u|_{\partial X},\varphi\rangle=u(T\varphi),
+ \qquad u\in\mathcal A'(X).
+\tag{GD8}
+\end{equation*}
+The exact conormal order in (GD7) lies above \(m_0\), so the extended
+pairing is available. Its continuity in \(\varphi\) follows from
+(GD3) and (GD7), and its weak continuity in \(u\) is one of the
+defining seminorms of \(\mathcal A'\). Thus (GD8) is a distribution on
+the boundary.
+
+For a smooth function \(u\) up to the boundary, use the positive normal
+convolution on \(T\varphi\). It is a unit-mass smooth approximate delta
+supported at positive normal distance \(O(\varepsilon)\). Consequently
+\(u(\mathcal Q_\varepsilon T\varphi)\) tends to
+\(\int_{\partial X}u(x',0)\varphi(x')\), with the full chart density
+factor. The extension of the pairing in Section 3.1 gives the same limit
+for \(u(T\varphi)\). Hence (GD8) agrees with ordinary smooth
+restriction. Its uniqueness among weakly continuous trace maps follows
+from (GD5).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}conormal-\allowbreak{}test-\allowbreak{}foundations/\allowbreak{}dual-\allowbreak{}conormal-\allowbreak{}distributions-\allowbreak{}and-\allowbreak{}jets.\allowbreak{}md:\allowbreak{}294-\allowbreak{}332}
+\unituses{\ref{ma:whole-lowest-boundary-test-order-and-extended-dual-pairing}, \ref{ma:whole-interior-injectivity-boundary-exclusion-and-smooth-weak-density}, \ref{ma:an-04-dual-conormal-distributions-and-jets-21-the-boundary-delta-density-is-invariant-and-has-its-exact-conormal-order-with-the-fourier-constant}, \ref{ma:an-04-dual-conormal-distributions-and-jets-22-pairing-with-the-boundary-delta-defines-the-original-weakly-continuous-trace-and-recovers-smooth-restriction}, \ref{ma:conormal-intrinsic-conormality-is-exactly-the-normal-symbol-form-with-its-full-topology}, \ref{ma:an-04-change-of-variables-prerequisite-completions-59-compact-chart-substitution-uses-the-compact-inverse-support-and-extends-only-the-chart-integrand-by-zero}}\end{unitnotes}
+\begin{standing}X is a Hausdorff second-countable smooth n-manifold with smooth boundary, n>=1; X and its boundary may be empty. Work on fixed compact supports with the actual supported conormal topology A\textasciicircum{}m defined by every finite tangent differential word in B\textasciicircum{}(-\allowbreak{}m-\allowbreak{}n/\allowbreak{}4)\_\allowbreak{}(2,infinity).\allowbreak{} Complex-linear pairings use the dual bundle and full densities, with D=-i partial and transpose -D. Finite-rank complex bundles use their actual smooth frame changes. No PDE, compressed calculus, N-extension, global collar, orientability or global trivialization is assumed. The actual supported dual A-prime satisfies GD3 for every m>=m0=-(n+2)/4 and has the weak topology generated by all compact conormal tests.  The displayed derivative formula is in a fixed Euclidean half-space chart; it is not an arbitrary global coordinate derivative.\end{standing}
+\begin{proposition}[Corrected intrinsic differentiation preserves the dual and the raw normal derivative can fail\unittag{0EMD}]\label{ma:whole-corrected-normal-derivative-sign-and-raw-derivative-obstruction}
+Let \(u\in\mathcal A'(\overline{\mathbb R}{}^n_+)\), represented as an
+ambient distribution supported in the closed half-space. Write
+\(u_\partial=u|_{x_n=0}\) from (GD8). Define
+\begin{equation*}
+\nabla_j^\mathrm{int}u
+   :=D_j u+i\delta_{jn}\,u_\partial\otimes\delta(x_n).
+\tag{GD9}
+\end{equation*}
+This is the original ambient derivative plus its full boundary delta
+correction, with no suppression of either term. The sign follows first
+for a smooth \(u\) from
+\begin{equation*}
+D_n(Hu) = H(D_nu)-i\,u(x',0)\otimes\delta(x_n),
+ \qquad
+ D_j(Hu)=H(D_ju)\quad(j<n).
+\tag{GD10}
+\end{equation*}
+Both identities are direct distributional product rules, since
+\(D_nH=-i\delta\). Adding the term in (GD9) makes
+\(\nabla_j^\mathrm{int}u\) the supported representative of the
+ordinary interior derivative for smooth \(u\).
+\end{proposition}
+\begin{proof}
+We prove membership in \(\mathcal A'\) for general \(u\). Let \(\phi\)
+be a compact smooth boundary test, and distinguish its ambient smooth
+extension from its supported zero extension \(H\phi\). In the
+\(\mathcal A'\) pairing, \(u(-D_j\phi)\) is the pairing with the zero
+extension of \(-D_j\phi\). The full distribution identity is
+\begin{equation*}
+-D_j(H\phi)
+     =H(-D_j\phi)+i\delta_{jn}\,
+                         \phi(x',0)\otimes\delta(x_n).
+\tag{GD11}
+\end{equation*}
+Therefore the two terms in (GD9) combine exactly to
+\begin{equation*}
+(\nabla_j^\mathrm{int}u)(\phi)
+   =u\bigl(-D_j(H\phi)\bigr).
+\tag{GD12}
+\end{equation*}
+The ordinary differential map
+\(D_j:\mathcal A^m_K\to\mathcal A^{m+1}_{K}\) is continuous: the
+normal derivative multiplies the full conormal amplitude by \(\tau\)
+and differentiates its smooth base coefficient, while tangential
+derivatives differentiate that coefficient; (C4)--(C5) control all
+remainders. Equivalently it is the exact order-one conormal map (C17)
+with compact support. If \(m\ge m_0\), then \(m+1\ge m_0\), so
+(GD12) and the defining estimate at order \(m+1\) show that
+\(\nabla_j^\mathrm{int}u\in\mathcal A'\). The map is weakly continuous:
+for each compact conormal test \(v\), its defining functional is
+\(u\mapsto u(-D_jv)\), another test in \(\mathcal A\).
+In the interior the delta term vanishes, so
+\((\nabla_j^\mathrm{int}u)|_{X^\circ}=D_j(u|_{X^\circ})\).
+
+The uncorrected derivative can fail to lie in \(\mathcal A'\). For
+example choose a smooth \(u\) with nonzero boundary value. By (GD10)
+the ambient derivative contains the nonzero boundary-supported term
+\(-i u_\partial\delta\), while \(H(D_nu)\) is in \(\mathcal A'\).
+If \(D_n(Hu)\) were in \(\mathcal A'\), subtracting
+\(H(D_nu)\) would put a nonzero boundary-supported distribution in
+\(\mathcal A'\), contradicting (GD4). This proves the distinction,
+rather than treating the two derivatives as identical presentations.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}conormal-\allowbreak{}test-\allowbreak{}foundations/\allowbreak{}dual-\allowbreak{}conormal-\allowbreak{}distributions-\allowbreak{}and-\allowbreak{}jets.\allowbreak{}md:\allowbreak{}346-\allowbreak{}366}
+\unituses{\ref{ma:whole-interior-injectivity-boundary-exclusion-and-smooth-weak-density}, \ref{ma:whole-invariant-delta-density-and-supported-dual-trace}, \ref{ma:an-04-dual-conormal-distributions-and-jets-23-intrinsic-differentiation-retains-the-full-boundary-delta-correction-and-preserves-the-actual-dual-class}, \ref{ma:conormal-proper-ordinary-bundle-operators-shift-conormal-order-by-their-full-order}}\end{unitnotes}
+\begin{standing}X is a Hausdorff second-countable smooth n-manifold with smooth boundary, n>=1; X and its boundary may be empty. Work on fixed compact supports with the actual supported conormal topology A\textasciicircum{}m defined by every finite tangent differential word in B\textasciicircum{}(-\allowbreak{}m-\allowbreak{}n/\allowbreak{}4)\_\allowbreak{}(2,infinity).\allowbreak{} Complex-linear pairings use the dual bundle and full densities, with D=-i partial and transpose -D. Finite-rank complex bundles use their actual smooth frame changes. No PDE, compressed calculus, N-extension, global collar, orientability or global trivialization is assumed. The actual supported dual A-prime satisfies GD3 for every m>=m0=-(n+2)/4 and has the weak topology generated by all compact conormal tests.  Scalar vector-field canonicity and fixed-\allowbreak{}trivialization coordinate commutation are distinguished from specified bundle operators with their actual frame terms; arbitrary connection curvature is not set to zero.\end{standing}
+\begin{proposition}[Smooth products, corrected coordinate jets and their traces retain the exact scalar and bundle frame laws\unittag{0EME}]\label{ma:whole-smooth-products-corrected-jets-and-precise-frame-laws}
+Multiplication by a smooth coefficient preserves every local supported conormal order: commute the coefficient through each tangent word and use the Besov multiplier bound. It consequently preserves the dual class, since the dual pairing with a conormal test \(v\) becomes the original pairing with the same coefficient times \(v\). This action is weakly continuous and agrees with ordinary interior multiplication. The boundary trace satisfies \((au)|_{\partial X}=a|_{\partial X}\,u|_{\partial X}\), since multiplication of \(a\) with \(T\varphi\) in (GD6) evaluates its boundary value.
+
+The intrinsic derivatives commute, and obey the ordinary product rule with these coefficients. Both assertions hold after interior restriction by distributional differentiation; each side belongs to the dual class by (GD12) and the multiplier statement, so injectivity (GD4) proves the equalities of their actual supported representatives. The same argument proves that a smooth vector field acts intrinsically in any chart and transforms by the ordinary chain rule. Its iterates have the weakly continuous traces just constructed. None of these assertions identifies a raw ambient derivative with the corrected derivative (GD9).
+\end{proposition}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}conormal-\allowbreak{}test-\allowbreak{}foundations/\allowbreak{}dual-\allowbreak{}conormal-\allowbreak{}distributions-\allowbreak{}and-\allowbreak{}jets.\allowbreak{}md:\allowbreak{}410-\allowbreak{}412}
+\unituses{\ref{ma:whole-interior-injectivity-boundary-exclusion-and-smooth-weak-density}, \ref{ma:whole-invariant-delta-density-and-supported-dual-trace}, \ref{ma:whole-corrected-normal-derivative-sign-and-raw-derivative-obstruction}, \ref{ma:an-04-dual-conormal-distributions-and-jets-24-smooth-multiplication-and-intrinsic-derivative-products-preserve-their-actual-traces-and-representatives}, \ref{ma:conormal-localized-coordinate-and-multiplier-maps-preserve-all-dyadic-sequence-endpoints}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+
 \section{Intrinsic trace bridge03}
 \begin{standing}A fixed Euclidean closed half-space of dimension n>=1, compact test supports in one boundary chart, finite complex fibers and complex-linear distribution pairing against dual densities. D=-i partial. The supported conormal test order m has Besov index -m-n/4, and the dual acts continuously at every m>=m0=-(n+2)/4. Only local compact half-space assertions are selected; no whole global front covariance or noncharacteristic N theorem is included. \end{standing}
 \begin{lemma}[A supported distribution annihilates smooth functions vanishing on the closed half-space\unittag{01QB}]\label{ma:an-04-dual-conormal-distributions-and-jets-9-a-supported-distribution-annihilates-smooth-functions-vanishing-on-the-closed-half-space}
@@ -6969,6 +7123,42 @@ Away from \(0\) and \(a\), ordinary smooth convergence gives the same branch jum
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}boundary-\allowbreak{}derivatives-\allowbreak{}division-\allowbreak{}and-\allowbreak{}moving-\allowbreak{}jumps.\allowbreak{}md:\allowbreak{}329-\allowbreak{}335}
 \unituses{\ref{ma:a-principal-logarithm-divided-by-a-positive-pole-power-has-both-boundary-values-and-an-explicit-full-branch-plus-point-jump-an01}, \ref{ma:the-logarithm-at-a-positive-real-pole-has-explicit-laurent-coefficients-and-a-holomorphic-remainder-an01}, \ref{ma:boundary-powers-and-meromorphic-pole-cancellation}}\end{unitnotes}
+
+\section{Manifold green identities}
+\begin{standing}M is a compact smooth Riemannian manifold without boundary, finite dimensional, Hausdorff and second countable; it may be empty, zero dimensional or nonorientable. u,w are smooth complex scalar functions or finitely many scalar components. Use the positive volume density, the nonnegative convention Delta=-\allowbreak{}v\textasciicircum{}(-\allowbreak{}1)partial\_\allowbreak{}i(v g\textasciicircum{}\{ij\}partial\_j), and the Hermitian pairing linear in its first slot. No arbitrary bundle Laplacian or boundary condition is asserted.\end{standing}
+\begin{theorem}[Compact boundaryless Riemannian Green identity and the exact Bott energy specialization\unittag{0EMF}]\label{ma:bott-riemannian-green-energy-density-and-formal-symmetry}
+In a coordinate chart \(z=(z^1,\ldots,z^d)\), keep the Riemannian matrix \(g_{ij}(z)\), its inverse \(g^{ij}(z)\), and \(v(z)=\sqrt{\det(g_{ij}(z))}\). The nonnegative scalar Laplace--Beltrami operator and volume are
+\begin{equation*}
+\Delta u=-v^{-1}\sum_{i,j=1}^d
+ \partial_i(vg^{ij}\partial_ju),\qquad dV=v\,dz.
+\tag{P261.14}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Take the finite compactly supported chart partition \((\phi_a)\) just proved on the compact boundaryless \(M\). Componentwise compact integration by parts, with every cutoff term retained, gives
+\begin{equation*}
+\begin{aligned}
+ \int_M(\Delta u)\overline u\,dV
+ &=\sum_a\sum_{i,j}\int
+ vg^{ij}(\partial_j u)\partial_i(\phi_a\overline u)\,dz\\
+ &=\sum_a\sum_{i,j}\int
+ \phi_a vg^{ij}(\partial_j u)\overline{\partial_i u}\,dz
+ +\sum_a\int_M\overline u\,\langle du,d\phi_a\rangle_g\,dV\\
+ &=\int_M |du|_g^2\,dV.
+ \end{aligned}
+\tag{P261.15}
+\end{equation*}
+The last sum vanishes because its exact covector sum is \(d(\sum_a\phi_a)=d1=0\). Each chart boundary term is zero by compact support, and \(M\) has no boundary. This is valid without orientability: \(dV\) is a density and the contraction is intrinsic. Summing the same equation over every original vector component gives the stated vector-valued formula. On the Bott sphere the original metric is \(\bar g=|dx|^2/(1+|x|^2)^2\); hence \(((\Delta_S+1)u,u)=\|du\|_{\bar g}^2+\|u\|^2\), with the coefficient \(+1\) retained.
+
+Keeping a second original smooth function \(w\) in place of the conjugated \(u\) in this same calculation gives
+\[
+ (\Delta u,w)=\int_M\sum_{i,j}g^{ij}
+ (\partial_j u)\overline{\partial_i w}\,dV=(u,\Delta w).
+\]
+The identical cutoff cancellation proves both equalities. Thus the formal self-adjointness used for \(\Delta_S+1\) follows with the stated linear-first pairing, rather than from an implicit choice of another adjoint.
+\end{proof}
+\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}bott-\allowbreak{}suspension.\allowbreak{}md:\allowbreak{}1568-\allowbreak{}1594}
+\unituses{\ref{ma:finite-cover-bundle-complements-partition-for-the-original-cover}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:nonlinear-change-of-variables-including-completed-lebesgue-measures-an01}}\end{unitnotes}
 
 \section{Matrix cauchy airy comparison and examples}
 \begin{standing}L=partial\_\allowbreak{}t\textasciicircum{}2-\allowbreak{}partial\_\allowbreak{}q\textasciicircum{}2, a nonzero smooth alpha compactly supported away from q=0, and local time slabs crossing0. H is the usual Heaviside distribution and t\_plus=max(t,0).\end{standing}
@@ -9536,6 +9726,394 @@ For \(N\ge2\), could one subtract a finite sum of point derivatives from \(U_{q,
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}jets-\allowbreak{}and-\allowbreak{}parabolic-\allowbreak{}poles.\allowbreak{}md:\allowbreak{}338-\allowbreak{}338}
 \unituses{\ref{ma:parabolic-boundary-poles-have-exact-order-one-less-than-the-pole-degree}, \ref{ma:point-supported-distributions-are-finite-jets}, \ref{ma:distributional-support-is-the-minimal-closed-carrier-of-all-test-pairings-an01}}\end{unitnotes}
 
+\section{Parabolic boundary values}
+\begin{standing}N is a fixed positive integer and epsilon decreases through positive real values. The ambient space is R², with complex-linear distribution pairings and Fourier phase exp(-i(x xi+y eta)). U\_\allowbreak{}(N,epsilon)=(x²+epsilon+iy)\textasciicircum{}(-\allowbreak{}N).\allowbreak{} Strong S-prime convergence means uniform convergence on every family bounded in all original Schwartz seminorms p\_m. Ordinary distribution order is measured by a single nonnegative derivative degree on every compact test support, with constants depending on the compact; it is not a weighted or anisotropic order. The first limit is the whole locally integrable function 1/(x²+iy), with its value at zero irrelevant. For N>=2 the limit is the stated derivative extension and is asserted to equal the rational function only off zero. The spectral density is locally integrable through eta=0; assigning any value on that measure-zero line does not alter the regular distribution. No uniform-in-N estimate, all-\allowbreak{}complex-\allowbreak{}exponent theorem, or unproved line/\allowbreak{}origin-\allowbreak{}supported correction is assumed.\end{standing}
+\begin{theorem}[Integer parabolic boundary values converge strongly, have exact ordinary order, and possess a whole Gaussian half-plane Fourier spectrum\unittag{0EMG}]\label{ma:parabolic-integer-boundary-powers-strong-limit-exact-order-whole-spectrum}
+These functions converge strongly in \(\mathcal S'(\mathbb R^2)\) to \(U_N\). Their compact-test limits agree with this distribution. Its exact order is \(N-1\), its singular support is \(\{0\}\), and
+\begin{equation*}
+(\partial_x+2ix\partial_y)U_N=0.
+\tag{1.1}
+\end{equation*}
+Its entire transform is the regular tempered distribution
+\begin{equation*}
+FU_N(\xi,\eta)=\frac{2\pi^{3/2}}{(N-1)!}
+\begin{cases}
+(-\eta)^{N-3/2}e^{\xi^2/(4\eta)},&\eta<0,\\
+0,&\eta\ge0.
+\end{cases}
+\tag{1.2}
+\end{equation*}
+Here the displayed choice on the line \(\eta=0\) does not change the regular distribution.
+\end{theorem}
+\begin{proof}
+Set \(p=x^2+iy\) and \(\rho=|p|=(x^4+y^2)^{1/2}\). The set \(\rho\le r\) lies in the box \(|x|\le\sqrt r,\ |y|\le r\), of area \(4r^{3/2}\). On \(2^{-j-1}<\rho\le2^{-j}\), the integral of \(\rho^{-b}\) is bounded by \(C_b2^{-j(3/2-b)}\). Thus it is integrable at zero for \(b<3/2\), also after multiplication by any fixed power of \(|\log\rho|\). Outside a radius-two disk, either \(|y|\ge |(x,y)|/\sqrt2\) or \(|x|\ge |(x,y)|/\sqrt2\), so \(\rho\ge c|(x,y)|\). Consequently \(1/p\), with any value at zero, is locally integrable and has an integrable weighted absolute value at infinity.
+
+The inequality \(|p+\epsilon|\ge|p|\) gives \(|U_{1,\epsilon}|\le1/\rho\). Weighted dominated convergence proves
+\(\int (1+|(x,y)|)^{-m}|U_{1,\epsilon}-p^{-1}|\,dx\,dy\to0\)
+for a sufficiently large fixed \(m\). Multiplying this integral by the common \(p_m\) bound proves strong convergence. Ordinary differentiation gives
+\begin{equation*}
+U_{N,\epsilon}
+=\frac{i^{N-1}}{(N-1)!}\partial_y^{N-1}U_{1,\epsilon}.
+\tag{1.3}
+\end{equation*}
+The corresponding strong limit has order at most \(N-1\) on every compact set and equals \(p^{-N}\) off zero.
+
+For the lower bound, let \(D_s(x,y)=(sx,s^2y)\), \(s>0\). Its determinant is \(s^3\). Changing variables in the regulated functions, then passing to the limit, gives \(U_N(D_s\cdot)=s^{-2N}U_N\). Take a nonzero nonnegative smooth bump \(\chi\) supported away from zero and set \(\psi=p^N\chi\). Then \(U_N(\psi)=\int\chi>0\). For \(\psi_s=\psi\circ D_s^{-1}\),
+\[
+U_N(\psi_s)=s^{3-2N}U_N(\psi),\qquad
+\|\psi_s\|_{C^k}\le C_{\psi,k}s^{-2k}\quad(0<s\le1).
+\]
+The supports shrink into any fixed neighborhood of zero. Order \(k\) there would force \(3-2N+2k\ge0\); its integer consequence is \(k\ge N-1\). A smooth representative near zero is also impossible: equality of smooth functions as distributions on the punctured neighborhood gives equality pointwise, whereas \(p^{-N}(x,0)=x^{-2N}\) is unbounded. Pointwise uniqueness follows by testing a continuous nonzero difference against a sufficiently small bump. Thus the singular support is exactly \(\{0\}\). Direct differentiation proves (1.1) on each regulator and the continuous operations pass it to the limit.
+
+\textbf{Proof: the whole transform.} The complete Laplace identity in U053 gives
+\begin{equation*}
+U_{N,\epsilon}(x,y)=\frac1{(N-1)!}
+\int_0^\infty t^{N-1}e^{-tx^2-\epsilon t-ity}\,dt.
+\tag{1.4}
+\end{equation*}
+Its insertion into \(U_{N,\epsilon}(F\phi)\) is absolutely valid. For \(0<t<1\), use \(t^{N-1}\|F\phi\|_1\). For \(t\ge1\), a Schwartz bound of the form \(C_\phi(1+|y|)^{-2}\), followed by Gaussian integration in \(x\), gives \(C_\phi t^{N-3/2}e^{-\epsilon t}\). Both bounds are integrable.
+
+Fourier foundation F3 and the full tensor theorem give
+\begin{equation*}
+F(e^{-tx^2}\otimes e^{-ity})
+=\sqrt{\pi/t}\,e^{-\xi^2/(4t)}\otimes2\pi\delta_{-t}(\eta).
+\tag{1.5}
+\end{equation*}
+The second factor follows from inversion:
+\(\int e^{-ity}F\theta(y)\,dy=2\pi\theta(-t)\).
+Thus, with the joint Schwartz test,
+\begin{equation*}
+\begin{aligned}
+J_t(\phi)&=\int_{\mathbb R}e^{-\xi^2/(4t)}\phi(\xi,-t)\,d\xi,\\
+FU_{N,\epsilon}(\phi)
+&=\frac{2\pi^{3/2}}{(N-1)!}
+\int_0^\infty t^{N-3/2}e^{-\epsilon t}J_t(\phi)\,dt.
+\end{aligned}
+\tag{1.6}
+\end{equation*}
+For an integer \(m>N\),
+\begin{equation*}
+\int e^{-\xi^2/(4t)}|\phi(\xi,-t)|\,d\xi
+\le2\sqrt{\pi t}\,p_m(\phi)(1+t)^{-m}.
+\tag{1.7}
+\end{equation*}
+Hence the absolute pairing has a finite bound by a constant times
+\(p_m(\phi)\int_0^\infty t^{N-1}(1+t)^{-m}\,dt\).
+The same Gaussian estimate restricted to a bounded \(t\)-interval proves local integrability at the frequency boundary. It also proves temperedness globally. Removing the regulator changes the bound by the factor \(1-e^{-\epsilon t}\); dominated convergence makes its integral tend to zero uniformly on bounded Schwartz sets. Since Fourier transformation is continuous on those sets, this limit equals \(FU_N\) and is precisely (1.2) on every Schwartz test.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}boundary-\allowbreak{}powers-\allowbreak{}and-\allowbreak{}angular-\allowbreak{}fourier-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}18-\allowbreak{}32}
+\unituses{\ref{ma:parabolic-boundary-poles-have-exact-order-one-less-than-the-pole-degree}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:joint-complex-laplace-integral-on-the-right-half-planes}, \ref{ma:complex-power-logarithmic-envelopes-and-parameter-holomorphy}, \ref{ma:tempered-tensor-component-1}}\end{unitnotes}
+\begin{standing}The ambient space is R². The exponent alpha is arbitrary complex, epsilon decreases through positive real values, p=x²+iy, and U\_\allowbreak{}(alpha,epsilon)=exp(-\allowbreak{}alpha Log(p+epsilon)). Log is the right-half-plane branch with limiting argument in[-pi/2,pi/2] off zero. Pairings are complex linear without conjugation, and the Fourier phase is exp(-i(x xi+y eta)). Strong S-prime convergence is uniform on every set bounded in all original Schwartz seminorms p\_m. Parameter uniformity is on compact subsets of C and for each fixed parameter derivative. G is the entire reciprocal Gamma function, normalized by the Euler integral. In the heat formula t>=0, H\_phi(0)=phi(0,0), L=partial\_\allowbreak{}xi²-\allowbreak{}partial\_\allowbreak{}eta, and M is any positive integer with Re(alpha)>-M. Values at apparent poles mean the specified holomorphic removals after multiplication by G. No arbitrary distributional pullback by p, uniform bound over all parameter derivative orders, or merely punctured Fourier equality is assumed.\end{standing}
+\begin{theorem}[All complex parabolic powers form a strong entire boundary family with a complete heat-average Fourier continuation\unittag{0EMH}]\label{ma:all-complex-parabolic-powers-strong-entire-boundary-family-whole-heat-spectrum}
+The strong limit \(U_\alpha=\lim_{\epsilon\downarrow0}U_{\alpha,\epsilon}\) exists for every \(\alpha\). It is entire, with locally uniform convergence and convergence of all fixed parameter derivatives, uniformly on bounded Schwartz sets. Its punctured density \(p^{-\alpha}\) is locally integrable through zero exactly for \(\operatorname{Re}\alpha<3/2\); there it represents the entire distribution. The complete identities are
+\begin{equation*}
+\begin{gathered}
+\partial_yU_\alpha=-i\alpha U_{\alpha+1},\qquad
+\partial_xU_\alpha=-2\alpha xU_{\alpha+1},\\
+(\partial_x+2ix\partial_y)U_\alpha=0,\\
+U_\alpha(sx,s^2y)=s^{-2\alpha}U_\alpha(x,y)\quad(s>0).
+\end{gathered}
+\tag{P2}
+\end{equation*}
+For \(\operatorname{Re}\alpha>0\), its entire Fourier transform is the regular distribution
+\begin{equation*}
+FU_\alpha(\xi,-t)
+=2\pi^{3/2}G(\alpha)t^{\alpha-3/2}e^{-\xi^2/(4t)}
+\quad(t>0),\qquad
+FU_\alpha(\xi,\eta)=0\quad(\eta>0).
+\tag{P3}
+\end{equation*}
+
+For a general parameter the formula uses a heat average:
+\begin{equation*}
+\begin{aligned}
+\mathcal H_\phi(t)
+&=\int_{\mathbb R}\frac{e^{-\xi^2/(4t)}}{\sqrt{4\pi t}}
+              \phi(\xi,-t)\,d\xi\quad(t>0),\\
+\mathcal H_\phi(0)&=\phi(0,0),\qquad
+L=\partial_\xi^2-\partial_\eta .
+\end{aligned}
+\tag{P4}
+\end{equation*}
+This function is smooth on \([0,\infty)\), rapidly decreasing with every derivative, and satisfies
+\begin{equation*}
+\mathcal H_\phi^{(j)}(0)=L^j\phi(0,0).
+\tag{P5}
+\end{equation*}
+For any integer \(M\ge1\) with \(\operatorname{Re}\alpha>-M\),
+\begin{equation*}
+\begin{aligned}
+FU_\alpha(\phi)=4\pi^2G(\alpha)\bigg[
+&\int_0^1t^{\alpha-1}
+\left(\mathcal H_\phi(t)-\sum_{j=0}^{M-1}
+       \frac{t^j}{j!}L^j\phi(0,0)\right)dt\\
+&+\int_1^\infty t^{\alpha-1}\mathcal H_\phi(t)\,dt
++\sum_{j=0}^{M-1}\frac{L^j\phi(0,0)}{j!(\alpha+j)}
+\bigg].
+\end{aligned}
+\tag{P6}
+\end{equation*}
+The apparent poles are removed after multiplication by \(G\). The result is independent of \(M\). At every integer \(k\ge0\),
+\begin{equation*}
+U_{-k}=p^k,\qquad
+FU_{-k}=(2\pi)^2(-\partial_\xi^2-\partial_\eta)^k\delta_{(0,0)}.
+\tag{P7}
+\end{equation*}
+This uses the same normalization as U022, (1.3)--(1.5); the argument below proves its action on this noncompact heat average, including all endpoints.
+\end{theorem}
+\begin{proof}
+The shell estimate in Theorem 1.1 proves sufficiency of \(\operatorname{Re}\alpha<3/2\). For necessity use disjoint boxes
+\[
+2^{-(j+1)/2}<x<2^{-j/2},\qquad |y|<2^{-j}.
+\]
+Their areas are \(c\,2^{-3j/2}\), and on them \(2^{-j-1}<\rho<\sqrt2\,2^{-j}\). Thus \(\int\rho^{-b}\) diverges for \(b\ge3/2\). The modulus of the argument factor in \(p^{-\alpha}\) is between \(e^{-|\operatorname{Im}\alpha|\pi/2}\) and \(e^{|\operatorname{Im}\alpha|\pi/2}\), so the same threshold is exact for complex powers.
+
+Fix a compact parameter set in \(\operatorname{Re}\alpha<3/2\), and choose \(0<b<3/2\) strictly larger than its real parts. On \(\rho<1\) and \(0<\epsilon\le1\), \(\rho\le|p+\epsilon|\le2\). The functions and their \(j\)-th parameter derivatives are therefore bounded by
+\[
+C_j(1+\rho^{-b})(1+|\log\rho|^j).
+\]
+On the complement, the parameter set's lower real-part bound and \(|p+\epsilon|\le C(1+|(x,y)|)^2\) give a fixed polynomial times a logarithmic power. A sufficiently large Schwartz weight makes it integrable. At each nonzero point the functions and derivatives converge uniformly on that parameter set. Taking the supremum in the parameter first and applying dominated convergence proves locally uniform strong convergence for every fixed derivative.
+
+Here the claim of entire dependence includes actual strong power series. Around a parameter in this region choose \(\delta>0\) so that increasing the real-part bound by \(2\delta\) still leaves it below \(3/2\). Expand
+\(e^{-h\operatorname{Log}(p+\epsilon)}\).
+The sum of absolute values at \(|h|\le\delta\) is at most \(e^{\delta|\operatorname{Log}(p+\epsilon)|}\), covered by the preceding slightly enlarged integrable bound. On \(|h|\le\delta/2\), the tail after degree \(m\) is bounded by \(2^{-m}\) times that same envelope. Integration proves convergence of the series in every bounded-test seminorm, both before and after the limit. This also justifies all parameter derivatives without a weak-to-strong inference.
+
+For a parameter \(\alpha_0\) with real part at least \(3/2\), choose an integer \(n\ge1\) such that \(1/2\le\operatorname{Re}(\alpha_0-n)<3/2\). On a sufficiently small disk the shifted parameters lie in the regular region and \(Q_n(\alpha)=\prod_{j=1}^n(\alpha-j)\) never vanishes, because \(\operatorname{Re}\alpha_0\ge n+1/2\). Differentiating ordinary functions gives
+\begin{equation*}
+U_{\alpha,\epsilon}
+=\frac{i^n}{Q_n(\alpha)}\partial_y^nU_{\alpha-n,\epsilon}.
+\tag{P8}
+\end{equation*}
+The proved strong limit and its power series pass through this continuous derivative and the holomorphic reciprocal polynomial. These disks cover the remaining plane. Their limits agree on overlaps because they come from the same regulated family. A compact parameter set has a finite disk cover, proving the stated uniformity. The punctured limit is \(p^{-\alpha}\); the divergence just proved excludes any locally integrable representative outside the regular region. Finally (P2) follows by differentiating or scaling each regulated function, with \(\epsilon\) replaced by \(\epsilon/s^2\) in the dilation, and then taking the strong limits.
+
+\textbf{Proof: the spectrum in the positive half-plane.} For \(\operatorname{Re}\alpha>0\), U053's complete scalar proof gives
+\begin{equation*}
+U_{\alpha,\epsilon}(x,y)
+=G(\alpha)\int_0^\infty
+t^{\alpha-1}e^{-tx^2-\epsilon t-ity}\,dt.
+\tag{P9}
+\end{equation*}
+For fixed \(\epsilon\), the physical absolute interchange uses
+\(t^{\operatorname{Re}\alpha-1}\|F\phi\|_1\) at zero and
+\(C_\phi t^{\operatorname{Re}\alpha-3/2}e^{-\epsilon t}\) at infinity. Formula (1.5) consequently applies inside the pairing. The frequency Gaussian has mass \(2\sqrt{\pi t}\); the absolute remaining integral is bounded by \(C p_m(\phi)\int t^{\operatorname{Re}\alpha-1}(1+t)^{-m}\,dt\), with \(m>\operatorname{Re}\alpha\). On a compact positive-half-plane parameter set, choose a common positive lower real part and a common such \(m\). Powers of \(|\log t|\) retain integrability. These bounds prove local integrability, temperedness, regulator removal and every parameter derivative uniformly as asserted, and identify (P3) on all tests.
+
+\textbf{Proof: the heat average and continuation.} Put \(g_t(\xi)=e^{-\xi^2/(4t)}/\sqrt{4\pi t}\). Direct differentiation gives \(\partial_tg_t=\partial_\xi^2g_t\). On a compact positive \(t\)-interval every derivative has a polynomial Gaussian majorant. Twice integrating by parts in \(\xi\) has vanishing Gaussian endpoints. Iteration therefore gives
+\begin{equation*}
+\mathcal H_\phi^{(j)}(t)
+=\int_{\mathbb R}g_t(\xi)(L^j\phi)(\xi,-t)\,d\xi
+\quad(t>0).
+\tag{P10}
+\end{equation*}
+The Gaussian has mass one. After \(\xi=\sqrt t\,z\), its weight is fixed. The segment fundamental theorem bounds
+\[
+|L^j\phi(\sqrt t\,z,-t)-L^j\phi(0,0)|
+\le C_jp_{2j+1}(\phi)(\sqrt t\,|z|+t)
+\quad(0<t\le1).
+\]
+Both Gaussian moments on the right are finite. Thus the endpoint limits in (P5) are uniform on bounded test sets. Integrate the \((j+1)\)-st identity from a positive lower endpoint, then let that endpoint tend to zero; this proves that the extensions are successive derivatives on the closed half-line. For every \(K,j\) the same mass-one integral gives
+\[
+(1+t)^K|\mathcal H_\phi^{(j)}(t)|
+\le C_{K,j}p_{K+2j}(\phi).
+\]
+This proves all the smoothness, decay and seminorm assertions.
+
+Rewriting the positive-half-plane formula now gives
+\begin{equation*}
+FU_\alpha(\phi)
+=4\pi^2G(\alpha)\int_0^\infty
+t^{\alpha-1}\mathcal H_\phi(t)\,dt
+\quad(\operatorname{Re}\alpha>0).
+\tag{P11}
+\end{equation*}
+Repeated fundamental theorem on \([0,t]\) gives the exact remainder
+\[
+\mathcal H_\phi(t)-\sum_{j=0}^{M-1}\frac{t^j}{j!}\mathcal H_\phi^{(j)}(0)
+=\frac{t^M}{(M-1)!}\int_0^1(1-s)^{M-1}\mathcal H_\phi^{(M)}(st)\,ds .
+\]
+It is bounded by \(C_Mp_{2M}(\phi)t^M\). Subtracting these monomials in (P11) and integrating them explicitly yields (P6). For \(\operatorname{Re}\alpha>-M\), the remainder and its parameter derivatives have integrable bounds \(Ct^{\operatorname{Re}\alpha+M-1}|\log t|^l\) near zero. The tail has arbitrarily rapid decay. The same parameter-segment difference quotient as G2, or its exponential power-series estimate, proves holomorphy and all strong bounds for these integrals.
+
+The only displayed poles are simple poles at \(-j\). W4e proves \(G'(-j)=(-1)^j j!\), so their products with \(G\) are holomorphic, with the removable values fixed exactly. Increasing \(M\) by one changes the bracket by the negative of the added monomial integral plus its elementary integral \(1/(\alpha+M)\); these cancel wherever both integrals converge. Thus the formulas agree directly on overlaps. They form an entire family and coincide with the already proved physical Fourier family in \(\operatorname{Re}\alpha>0\). The one-variable identity theorem supplied through U017 H1, applied to each test on each connected half-plane, proves equality everywhere. At \(-k\) only the removed \(j=k\) pole survives, giving \(4\pi^2(-1)^kL^k\phi(0,0)\), precisely the pairing in (P7). Independently, the regulated polynomial \((p+\epsilon)^k\) tends strongly to \(p^k\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}boundary-\allowbreak{}powers-\allowbreak{}and-\allowbreak{}angular-\allowbreak{}fourier-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}99-\allowbreak{}153}
+\unituses{\ref{ma:parabolic-integer-boundary-powers-strong-limit-exact-order-whole-spectrum}, \ref{ma:right-half-plane-logarithm}, \ref{ma:complex-power-logarithmic-envelopes-and-parameter-holomorphy}, \ref{ma:gamma-reciprocal-product-poles-and-residues}, \ref{ma:joint-complex-laplace-integral-on-the-right-half-planes}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:uniform-differentiation-exponential-series}, \ref{ma:holomorphic-identity-principle-on-connected-open-sets}}\end{unitnotes}
+\begin{standing}The scale a (called alpha in the source exercise) is a fixed positive real number, beta is a fixed nonnegative real number, and N is a positive integer; the scale is not the complex exponent of Theorem 1.2. Epsilon decreases through positive real values. No uniformity as a tends to 0 or N tends to infinity is assumed. The ambient space is R², pairings are complex linear, Fourier phase is exp(-i(x xi+y eta)), and strong S-prime convergence means uniform on every bounded Schwartz family. Every displayed spectral formula is a whole regular tempered distribution with the value on eta=0 irrelevant.\end{standing}
+\begin{exercise}[Positive scaling and nonnegative damping preserve the whole strong parabolic boundary limit and exact Gaussian spectrum\unittag{0EMI}]\label{ma:parabolic-positive-scale-nonnegative-shift-strong-limit-whole-gaussian-spectrum}
+For \(\alpha>0\), \(\beta\ge0\) and positive integral \(N\), find the whole transform of
+\[
+V_{N,\alpha,\beta}
+=\lim_{\epsilon\downarrow0}
+(\alpha x^2+\beta+\epsilon+iy)^{-N}.
+\]
+Prove existence of the indicated tempered limit, including \(\beta=0\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution 1.} Keep the exercise's real parameter \(\alpha>0\) distinct from the complex exponent in Theorem 1.2. When \(\beta=0\), the change \((x,y)\mapsto(\sqrt\alpha x,y)\) transfers the established strong limit. When \(\beta>0\), the first power has a locally bounded limit and
+\[
+|(\alpha x^2+\beta+\epsilon+iy)^{-1}|
+\le |(\alpha x^2+\beta+iy)^{-1}|.
+\]
+The right side has an integrable Schwartz-weighted absolute value. Weighted dominated convergence gives the strong first-power limit, and \(i^{N-1}\partial_y^{N-1}/(N-1)!\) gives all \(N\).
+
+In the Laplace computation retain \(e^{-\beta t}\) and replace the Gaussian coefficient \(t\) by \(\alpha t\). On \(\eta=-t<0\) this gives
+\[
+FV_{N,\alpha,\beta}(\xi,-t)
+=\frac{2\pi^{3/2}}{(N-1)!\sqrt\alpha}
+t^{N-3/2}e^{-\beta t-\xi^2/(4\alpha t)},
+\]
+and zero on \(\eta>0\). The full Gaussian \(\xi\)-integral is \(2\sqrt{\pi\alpha t}\). Hence the absolute pairing after regulator removal is bounded by
+\(C p_m(\phi)t^{N-1}(1+t)^{-m}\), \(m>N\), integrated in \(t\). This proves the entire regular transform, including the boundary, for every allowed \(\beta\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}boundary-\allowbreak{}powers-\allowbreak{}and-\allowbreak{}angular-\allowbreak{}fourier-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}288-\allowbreak{}294}
+\unituses{\ref{ma:parabolic-integer-boundary-powers-strong-limit-exact-order-whole-spectrum}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:joint-complex-laplace-integral-on-the-right-half-planes}, \ref{ma:complex-power-logarithmic-envelopes-and-parameter-holomorphy}, \ref{ma:tempered-tensor-component-1}}\end{unitnotes}
+\begin{standing}N is a positive integer and c is a fixed arbitrary real number. B(x,y)=(x,y+cx) is an everywhere invertible linear map with determinant 1. W\_N=B*U\_N uses the ordinary distributional pullback |det B|\textasciicircum{}(-1)T[phi composed with B\textasciicircum{}(-1)]. The ambient space is R², pairings are complex linear, Fourier phase is exp(-i(x xi+y eta)), and strong S-prime convergence means uniform on every bounded Schwartz family. Every displayed spectral formula is a whole regular tempered distribution with the value on eta=0 irrelevant.\end{standing}
+\begin{exercise}[An invertible shear gives the full parabolic spectrum and the exact transformed first-order equation\unittag{0EMJ}]\label{ma:parabolic-linear-shear-whole-spectrum-and-homogeneous-first-order-equation}
+For real \(c\), put \(W_N(x,y)=U_N(x,y+cx)\). Find its entire transform and its first-order homogeneous equation.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 2.} For an invertible real \(B\), define \(B^*T(\psi)=|\det B|^{-1}T(\psi\circ B^{-1})\). The complete linear substitution formula and the Schwartz chain rule give
+\[
+F(B^*T)=|\det B|^{-1}(FT)\circ B^{-T}.
+\]
+To verify it on arbitrary tempered distributions, set \(\xi=B^T\zeta\) in the defining Fourier integral. The resulting test identity is
+\(F\phi(B^{-1}u)=|\det B|F[\phi(B^T\cdot)](u)\).
+Pairing this identity with \(T\) proves the formula with the distributional pullback definition. This also proves its continuity.
+
+Here \(B=\begin{pmatrix}1&0\\c&1\end{pmatrix}\), so \(\det B=1\) and \(B^{-T}(\xi,\eta)=(\xi-c\eta,\eta)\). Therefore
+\[
+FW_N(\xi,\eta)=\frac{2\pi^{3/2}}{(N-1)!}
+(-\eta)^{N-3/2}e^{(\xi-c\eta)^2/(4\eta)}
+\quad(\eta<0),
+\]
+with zero density on the other half-plane. The chain rule on each regulator yields
+\[
+(\partial_x+(2ix-c)\partial_y)W_N=0:
+\]
+the \(\partial_x\) derivative contributes \(c\,\partial_yU_N\), which cancels the displayed \(-c\) term. Continuous pullback and differentiation pass this exact equation to the strong limit.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}boundary-\allowbreak{}powers-\allowbreak{}and-\allowbreak{}angular-\allowbreak{}fourier-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}296-\allowbreak{}296}
+\unituses{\ref{ma:parabolic-integer-boundary-powers-strong-limit-exact-order-whole-spectrum}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}N is a fixed positive integer on R². U\_N is the previously normalized strong S-prime limit of (x²+epsilon+iy)\textasciicircum{}(-\allowbreak{}N) as epsilon decreases through positive values. Pairings are complex linear and the Fourier phase is exp(-i(x xi+y eta)). Strong convergence is uniform on bounded sets for all original Schwartz seminorms. The spectrum is the whole regular eta-negative Gaussian density, not merely its punctured restriction. No derivative in eta or arbitrary contact extension is assumed.\end{standing}
+\begin{exercise}[Whole integer parabolic boundary recurrences and their complete spectral differential equation\unittag{0EMK}]\label{ma:integer-parabolic-boundary-recurrences-and-whole-spectral-differential-identity}
+Prove both whole identities
+\[
+\begin{gathered}
+\partial_yU_N=-iN U_{N+1},\\
+\partial_xU_N=-2N xU_{N+1}.
+\end{gathered}
+\]
+Check their implications and the parabolic equation directly in frequency variables.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 4.} The physical recurrences are (P2) at positive integers. To check the entire spectra directly, write \(q_N=FU_N\) and \(K_N=2\pi^{3/2}/(N-1)!\). On \(\eta=-t<0\),
+\[
+q_{N+1}=\frac tNq_N,\qquad
+\partial_\xi q_N=\frac{\xi}{2\eta}q_N.
+\]
+There is no derivative across the \(\eta\) boundary here. For a direct justification that the ordinary \(\xi\)-derivative gives the whole distributional one, its absolute \(\xi\)-integral is \(2K_Nt^{N-3/2}\). This is integrable at zero for every \(N\ge1\), and a large Schwartz weight handles infinity. Integration by parts in \(\xi\), followed by absolute Fubini in \(t\), therefore proves the derivative identity globally. Multiplication by \(t\) or \(\eta\) also preserves these bounds.
+
+It follows that \(i\eta q_N=-iNq_{N+1}\) and
+\(-2Ni\partial_\xi q_{N+1}=i\xi q_N\).
+These are precisely the transforms of the two requested recurrences. Finally,
+\[
+F[(\partial_x+2ix\partial_y)U_N]
+=i(\xi q_N-2\eta\partial_\xi q_N)=0
+\]
+on every Schwartz test, including tests meeting the frequency boundary.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}boundary-\allowbreak{}powers-\allowbreak{}and-\allowbreak{}angular-\allowbreak{}fourier-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}300-\allowbreak{}307}
+\unituses{\ref{ma:parabolic-integer-boundary-powers-strong-limit-exact-order-whole-spectrum}, \ref{ma:all-complex-parabolic-powers-strong-entire-boundary-family-whole-heat-spectrum}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}Distributions on R² act complex linearly, with Fourier phase exp(-i(x xi+y eta)). The right-half-plane boundary family U\_alpha is the complete strong entire family of Theorem 1.2, with p=x²+iy. All Fourier identities are whole tempered distributions, and derivative signs are fixed by partial\textasciicircum{}beta delta(phi)=(-\allowbreak{}1)\textasciicircum{}|beta| partial\textasciicircum{}beta phi(0). No punctured formula is used to determine a contact term. The parameters a,b in the Gaussian test are strictly positive real numbers. The endpoint is alpha=-2; both polynomial and P6 calculations, all mixed terms, and the first-order equation are required.\end{standing}
+\begin{exercise}[The negative-two parabolic endpoint has its full mixed origin jet, Gaussian pairing, and first-order equation\unittag{0EML}]\label{ma:parabolic-negative-two-endpoint-whole-mixed-origin-jet-and-gaussian-check}
+Determine \(U_{-2}\) and its full transform from both the physical polynomial and the continued frequency formula (P6). Retain every mixed derivative and its sign. Evaluate this transform on \(\phi(\xi,\eta)=e^{-a\xi^2-b\eta^2}\), \(a,b>0\), and check the parabolic first-order equation. Explain why inserting \(1/\Gamma(-2)=0\) into the positive-half-plane density alone loses the answer.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 9.} At the negative integer, the physical expression is the polynomial
+\begin{equation*}
+U_{-2}=(x^2+iy)^2=x^4+2ix^2y-y^2.
+\tag{P12}
+\end{equation*}
+The regulated polynomials have a fixed degree and coefficients converging to these coefficients. An integrable fixed Schwartz weight proves their strong convergence. Applying \(F1=(2\pi)^2\delta_0\), \(F(xT)=i\partial_\xi FT\) and \(F(yT)=i\partial_\eta FT\) gives
+\begin{equation*}
+FU_{-2}=(2\pi)^2
+(\partial_\xi^4+2\partial_\xi^2\partial_\eta+\partial_\eta^2)\delta_0.
+\tag{P13}
+\end{equation*}
+For the independent continuation check, choose \(M>2\) in (P6). Since \(G'(-2)=2\), the \(j=2\) term has removable value \(L^2\phi(0,0)\); every other term vanishes. Thus
+\begin{equation*}
+FU_{-2}(\phi)=(2\pi)^2
+[\partial_\xi^4\phi-2\partial_\xi^2\partial_\eta\phi
++\partial_\eta^2\phi](0,0).
+\tag{P14}
+\end{equation*}
+The minus sign on the mixed test derivative agrees with its total order three in (P13). On \(e^{-a\xi^2-b\eta^2}\) this equals
+\((2\pi)^2(12a^2-2b)\), because the odd \(\eta\) derivative vanishes.
+
+One can check this on the physical side as well:
+\[
+F\phi(x,y)=\frac{\pi}{\sqrt{ab}}\,
+e^{-x^2/(4a)-y^2/(4b)}.
+\]
+Its total mass is \(4\pi^2\), its normalized fourth \(x\)-moment is \(12a^2\), and its normalized second \(y\)-moment is \(2b\). These follow from the first two derivatives of the scalar Gaussian mass, with the same majorants as in Solutions 3 and 7. Oddness kills \(2ix^2y\), reproducing the pairing.
+
+Since \((\partial_x+2ix\partial_y)p=2x+2ix\,i=0\), its square satisfies the full parabolic equation. The coordinate Fourier identities give
+\(i(\xi FU_{-2}-2\eta\partial_\xi FU_{-2})=0\).
+The zero \(G(-2)\) cancels a pole before the parameter is evaluated; retaining only the positive-half-plane density would discard the entire nonzero point jet.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}boundary-\allowbreak{}powers-\allowbreak{}and-\allowbreak{}angular-\allowbreak{}fourier-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}325-\allowbreak{}325}
+\unituses{\ref{ma:all-complex-parabolic-powers-strong-entire-boundary-family-whole-heat-spectrum}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:gamma-reciprocal-product-poles-and-residues}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:uniform-differentiation-exponential-series}, \ref{ma:coordinate-monomials-lower-delta-derivatives-with-the-exact-multiindex-factor}}\end{unitnotes}
+\begin{standing}Distributions on R² act complex linearly, with Fourier phase exp(-i(x xi+y eta)). The right-half-plane boundary family U\_alpha is the complete strong entire family of Theorem 1.2, with p=x²+iy. All Fourier identities are whole tempered distributions, and derivative signs are fixed by partial\textasciicircum{}beta delta(phi)=(-\allowbreak{}1)\textasciicircum{}|beta| partial\textasciicircum{}beta phi(0). No punctured formula is used to determine a contact term. W is the strong parameter derivative at alpha=0. H\_phi is the actual heat average, L=partial\_\allowbreak{}xi²-\allowbreak{}partial\_\allowbreak{}eta, and gamma is the fixed Euler constant from the reciprocal-Gamma product. The displayed subtraction is at t=1; the separate contact coefficient is relative to that endpoint. Dilation has positive s and determinant s³.\end{standing}
+\begin{exercise}[The logarithmic parabolic parameter derivative has a fixed Gamma contact and an Euler equation that leaves contact freedom\unittag{0EMM}]\label{ma:parabolic-logarithmic-parameter-derivative-fixed-gamma-contact-and-euler-defect}
+Let \(W=\left.\partial_\alpha U_\alpha\right|_{\alpha=0}\). Find its full regular physical distribution and its whole Fourier pairing in terms of \(\mathcal H_\phi\). Use the exact reciprocal-Gamma product to retain the origin contact coefficient. Prove its anisotropic scaling and Euler equation, and explain why that equation alone cannot determine the contact coefficient in the Fourier transform.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 10.} Strong parameter differentiation in the regular physical region gives
+\begin{equation*}
+W=-\operatorname{Log}(x^2+iy).
+\tag{P15}
+\end{equation*}
+The shell estimate makes its absolute value integrable near zero. At infinity \(\rho\) lies between \(c|(x,y)|\) and \(C(1+|(x,y)|)^2\), so the logarithm has at most logarithmic growth. Thus this is a whole regular tempered distribution.
+
+The exact reciprocal product W4d, with \(\gamma=\lim_n(\sum_{j=1}^n1/j-\log n)\), gives
+\begin{equation*}
+G(\alpha)=\alpha+\gamma\alpha^2+O(\alpha^3).
+\tag{P16}
+\end{equation*}
+Indeed \(\log(1+\alpha/j)-\alpha/j=O(|\alpha|^2/j^2)\) uniformly on a small disk. The summable remainder makes the infinite product \(1+O(\alpha^2)\); multiplying by \(\alpha e^{\gamma\alpha}\) proves the coefficient.
+
+Use \(M=1\) in (P6). The two convergent integrals are holomorphic near zero because \(\mathcal H_\phi(t)-\phi(0,0)=O(t)\) with a finite seminorm bound, and the tail decays rapidly. Differentiating their product with \(G\) and differentiating the removed pole \(G(\alpha)\phi(0,0)/\alpha\) gives
+\begin{equation*}
+\begin{aligned}
+FW(\phi)=4\pi^2\bigg[
+&\int_0^1\frac{\mathcal H_\phi(t)-\phi(0,0)}t\,dt\\
+&+\int_1^\infty\frac{\mathcal H_\phi(t)}t\,dt
++\gamma\phi(0,0)\bigg].
+\end{aligned}
+\tag{P17}
+\end{equation*}
+The contact coefficient relative to this subtraction at \(t=1\) is exactly \(4\pi^2\gamma\). Moving the subtraction endpoint moves a compensating constant between the integral and this term, leaving the whole pairing fixed.
+
+Differentiate (P2) in \(\alpha\) at zero, using \(U_0=1\):
+\begin{equation*}
+W(sx,s^2y)=W(x,y)-2\log s.
+\tag{P18}
+\end{equation*}
+To differentiate this in \(s\), pair with \(\phi\) using
+\(T(D_s\cdot)(\phi)=s^{-3}T(\phi\circ D_s^{-1})\).
+At \(s=1\) the test derivative is \(-3\phi-x\partial_x\phi-2y\partial_y\phi\), exactly the transpose defining \((x\partial_x+2y\partial_y)T\). The test differentiation converges in every Schwartz seminorm by the chain rule and Taylor remainder on a compact interval of positive \(s\). Consequently
+\begin{equation*}
+(x\partial_x+2y\partial_y)W=-2.
+\tag{P19}
+\end{equation*}
+The coordinate rules \(F(x\partial_xT)=-(\xi\partial_\xi+1)FT\) and its \(y\) analogue give
+\begin{equation*}
+(\xi\partial_\xi+2\eta\partial_\eta+3)FW=8\pi^2\delta_0.
+\tag{P20}
+\end{equation*}
+On a test, \(\xi\partial_\xi\delta_0=-\delta_0\) and \(\eta\partial_\eta\delta_0=-\delta_0\), by the product rule at zero. Thus the operator on the left annihilates \(\delta_0\). This Euler equation leaves its coefficient undetermined; the complete Gamma-normalized family fixes it through (P17).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}boundary-\allowbreak{}powers-\allowbreak{}and-\allowbreak{}angular-\allowbreak{}fourier-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}327-\allowbreak{}327}
+\unituses{\ref{ma:all-complex-parabolic-powers-strong-entire-boundary-family-whole-heat-spectrum}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:gamma-reciprocal-product-poles-and-residues}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:coordinate-monomials-lower-delta-derivatives-with-the-exact-multiindex-factor}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+
 \section{Pointwise and weak}
 \begin{standing}X is an arbitrary open subset of R\textasciicircum{}n, n>=1. Distributions are complex-linear on complex-valued C\_c\textasciicircum{}infinity(X) tests, without conjugation, and partial\_j T(phi)=-\allowbreak{}T(partial\_\allowbreak{}j phi). Lebesgue integrals use Euclidean volume. Supports, boundaries and closures are relative to X unless otherwise stated. Q is a nondegenerate closed coordinate cube compactly contained in X. Its face flux Phi\_Q(A) is the sum of integrals of A\_j on the upper x\_j faces minus those on the lower faces, with (n-1)-dimensional coordinate measure; when n=1 these are endpoint values. Dyadic children are obtained by halving every side. A takes values in C\textasciicircum{}n and is real Frechet differentiable at every point of a neighborhood of Q. Its pointwise divergence q=sum\_j partial\_j A\_j is continuous there; individual partial derivatives need not be continuous or locally integrable.\end{standing}
 \begin{lemma}[Cube flux for an everywhere differentiable field with continuous divergence\unittag{01TI}]\label{ma:continuous-divergence-flux-with-rough-derivative}
@@ -11134,6 +11712,139 @@ The finite-norm test approximation following (D5), with support in a common slig
 \end{corollary}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}cauchy-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}limits.\allowbreak{}md:\allowbreak{}416-\allowbreak{}416}
 \unituses{\ref{ma:finite-test-mollifier-approximation-cauchy}, \ref{ma:polynomial-growth-holomorphic-strip-boundary}, \ref{ma:moving-tests-and-two-sided-strip-boundaries}}\end{unitnotes}
+
+\section{Supported conormal duality}
+\begin{standing}X is a Hausdorff second-countable smooth n-manifold with smooth boundary, n>=1; X and its boundary may be empty. Work on fixed compact supports with the actual supported conormal topology A\textasciicircum{}m defined by every finite tangent differential word in B\textasciicircum{}(-\allowbreak{}m-\allowbreak{}n/\allowbreak{}4)\_\allowbreak{}(2,infinity).\allowbreak{} Complex-linear pairings use the dual bundle and full densities, with D=-i partial and transpose -D. Finite-rank complex bundles use their actual smooth frame changes. No PDE, compressed calculus, N-extension, global collar, orientability or global trivialization is assumed. The actual supported dual A-prime satisfies GD3 for every m>=m0=-(n+2)/4 and has the weak topology generated by all compact conormal tests. \end{standing}
+\begin{theorem}[The sharp lowest smooth boundary-test order defines the full supported conormal dual pairing\unittag{0EMN}]\label{ma:whole-lowest-boundary-test-order-and-extended-dual-pairing}
+Put \(m_0=-(n+2)/4\). In a boundary chart, let \(\phi(x',t)\) be smooth
+up to \(t=0\), compactly supported for \(t\ge0\), and let \(H\phi\)
+be its zero extension. Integrating its normal Fourier transform by parts
+\end{theorem}
+\begin{proof}
+\(N\) times gives, for \(|\tau|\ge1\),
+\begin{equation*}
+\widehat{H\phi}(x',\tau)
+ =\sum_{j=0}^{N-1}\frac{\partial_t^j\phi(x',0)}{(i\tau)^{j+1}}
+  +\frac{1}{(i\tau)^N}
+       \int_0^\infty e^{-it\tau}\partial_t^N\phi(x',t)\,dt .
+\tag{GD1}
+\end{equation*}
+Each displayed boundary jet, including its sign, follows from the lower
+endpoint in integration by parts. The remainder and all its tangential
+derivatives are bounded by the corresponding compact smooth seminorms.
+For any requested number of frequency derivatives, first multiply by
+powers of \(t\) under the integral and repeat the same integration by
+parts with enough extra terms; this gives the full order-\(-1\)
+symbol estimates. Multiplying by a cutoff equal to one for
+\(|\tau|\ge2\) and absorbing the compact-frequency part into a smooth
+amplitude yields the exact reduced conormal form (C16).
+For codimension one its amplitude order is
+\(m+(n-2)/4\); order \(-1\) means exactly
+\(m=m_0\). If \(\phi(x',0)\ne0\), the first term in (GD1) is nonzero,
+so a uniform claim of a lower conormal order is false. Hence
+\begin{equation*}
+C_c^\infty(X)\hookrightarrow\mathcal A^m_c(X)
+ \quad\text{continuously for every }m\ge m_0,
+\tag{GD2}
+\end{equation*}
+where a smooth boundary function is represented by its zero extension.
+The continuous inclusion for \(m>m_0\) is immediate from the symbol
+orders or the dyadic Besov weights. Interior-supported smooth functions
+belong to every order.
+
+Define \(\mathcal A'(X)\) as the ambient supported distributions \(u\)
+whose action on every compactly supported smooth boundary function is
+continuous with respect to the \(\mathcal A^m\) topology, for every
+\(m\ge m_0\). Precisely, for each compact \(K\subset X\) and each such
+\(m\), finitely many defining seminorms \(p_{m,K,l}\) and a constant
+give
+\begin{equation*}
+|u(\phi)|\le C_{m,K}\sum_{l=1}^{L}p_{m,K,l}(H\phi)
+ \quad(\operatorname{supp}\phi\subset K).
+\tag{GD3}
+\end{equation*}
+The action is independent of an ambient smooth extension of \(\phi\):
+two extensions agreeing on the closed half-space differ by a smooth
+function vanishing on its interior and to every order at its boundary;
+the supported distribution annihilates that difference. This is checked
+in each chart and patched by a partition. The topology on
+\(\mathcal A'\) used here is the weak topology generated by all
+\(u\mapsto|u(v)|\) for compactly supported \(v\in\mathcal A\), where
+\(\mathcal A=\bigcup_m\mathcal A^m\).
+
+We prove that the pairing in (GD3) extends uniquely to every compactly
+supported \(v\in\mathcal A^m\), \(m\ge m_0\). Choose \(m_1>m\).
+The support-preserving \(\mathcal Q_\varepsilon v\) is smooth with support
+in a fixed compact \(K'\), and (GS7) gives convergence in
+\(\mathcal A^{m_1}\). The bound (GD3) at order \(m_1\) makes
+\(u(\mathcal Q_\varepsilon v)\) converge. If another smooth sequence
+converges to \(v\) in the same order, its difference has pairing tending
+to zero by that bound, so the extension is unique. To show continuity
+on \(\mathcal A^m_K\), use (GD3) at \(m_1\) on the approximants and
+take the limit. The inclusion
+\(\mathcal A^m_K\hookrightarrow\mathcal A^{m_1}_{K'}\) is continuous,
+which supplies the finite \(\mathcal A^m\) bound. No convergence in the
+same endpoint order \(m\) has been assumed. This constructs the full
+pairing and the stated weak topology.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}conormal-\allowbreak{}test-\allowbreak{}foundations/\allowbreak{}dual-\allowbreak{}conormal-\allowbreak{}distributions-\allowbreak{}and-\allowbreak{}jets.\allowbreak{}md:\allowbreak{}169-\allowbreak{}221}
+\unituses{\ref{ma:whole-positive-conormal-smoothing-with-global-support-and-order-gap}, \ref{ma:an-04-dual-conormal-distributions-and-jets-9-a-supported-distribution-annihilates-smooth-functions-vanishing-on-the-closed-half-space}, \ref{ma:an-04-dual-conormal-distributions-and-jets-17-zero-extension-of-a-smooth-boundary-test-has-the-exact-lowest-conormal-order}, \ref{ma:an-04-dual-conormal-distributions-and-jets-18-the-actual-dual-action-extends-uniquely-and-continuously-to-every-compact-conormal-test}, \ref{ma:conormal-localized-coordinate-and-multiplier-maps-preserve-all-dyadic-sequence-endpoints}, \ref{ma:conormal-intrinsic-conormality-is-exactly-the-normal-symbol-form-with-its-full-topology}}\end{unitnotes}
+\begin{standing}X is a Hausdorff second-countable smooth n-manifold with smooth boundary, n>=1; X and its boundary may be empty. Work on fixed compact supports with the actual supported conormal topology A\textasciicircum{}m defined by every finite tangent differential word in B\textasciicircum{}(-\allowbreak{}m-\allowbreak{}n/\allowbreak{}4)\_\allowbreak{}(2,infinity).\allowbreak{} Complex-linear pairings use the dual bundle and full densities, with D=-i partial and transpose -D. Finite-rank complex bundles use their actual smooth frame changes. No PDE, compressed calculus, N-extension, global collar, orientability or global trivialization is assumed. The actual supported dual A-prime satisfies GD3 for every m>=m0=-(n+2)/4 and has the weak topology generated by all compact conormal tests. \end{standing}
+\begin{theorem}[Interior restriction injects the supported conormal dual and smooth boundary functions are weakly dense\unittag{0EMO}]\label{ma:whole-interior-injectivity-boundary-exclusion-and-smooth-weak-density}
+If \(u\in\mathcal A'\) vanishes on all tests in the interior, then for
+each compactly supported \(v\in\mathcal A^m\) choose
+\(m_1>\max(m,m_0)\). Each \(\mathcal Q_\varepsilon v\) is smooth and
+supported in the interior, so
+\(u(\mathcal Q_\varepsilon v)=0\). The convergence in
+\(\mathcal A^{m_1}\) and the extended continuity prove \(u(v)=0\).
+Smooth boundary tests are among these \(v\), hence \(u=0\) as an
+ambient distribution. Therefore
+\begin{equation*}
+\mathcal A'(X)\longrightarrow\mathcal D'(X^\circ),
+ \qquad u\longmapsto u|_{X^\circ}
+ \quad\text{is injective}.
+\tag{GD4}
+\end{equation*}
+In particular no nonzero distribution supported only on
+\(\partial X\) belongs to \(\mathcal A'\). This follows from the exact
+density argument, not from a mistaken identification of the two
+distribution spaces.
+
+Smooth boundary functions are weakly dense in \(\mathcal A'\).
+First every smooth boundary function defines an element of
+\(\mathcal A'\): on a compact test support, multiply that function by
+a smooth compact cutoff and pair it with the supported conormal
+distribution. In the normal form (C16), the compact smooth factor has
+rapidly decreasing normal Fourier transform. Integrating the full
+symbol amplitude against that transform bounds the pairing by finitely
+many \(S^{m+(n-2)/4}\) seminorms for every real \(m\); the normal-form
+topology comparison in (C16) gives the corresponding
+\(\mathcal A^m\) bound. Interior terms use the ordinary distribution
+pairing. Thus the smooth approximants below really belong to
+\(\mathcal A'\).
+For a compactly supported \(v\in\mathcal A\), define
+\(u_\varepsilon(v)=u(\mathcal Q_\varepsilon v)\). The adjoint of each
+local term in (GS6) is convolution with a compact smooth reflected
+kernel, followed by smooth cutoffs and coordinate/half-density maps.
+For a distribution \(u\), this adjoint is a smooth function of the
+remaining variable, including at its boundary; on every compact set
+only finitely many chart terms occur. Thus \(u_\varepsilon\) is
+represented by a smooth function on \(X\). For each fixed \(v\) of
+order \(m\), choose \(m_1>\max(m,m_0)\). By (GS7),
+\(\mathcal Q_\varepsilon v\to v\) in \(\mathcal A^{m_1}\), and the
+extended continuity gives
+\begin{equation*}
+u_\varepsilon(v)=u(\mathcal Q_\varepsilon v)
+       \longrightarrow u(v).
+\tag{GD5}
+\end{equation*}
+This is weak density with the actual test topology, for every compact
+conormal test. Together with (GD4), it identifies \(\mathcal A'\) with
+its image of interior distributions; it does not make all interior
+distributions members of \(\mathcal A'\).
+\end{theorem}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}conormal-\allowbreak{}test-\allowbreak{}foundations/\allowbreak{}dual-\allowbreak{}conormal-\allowbreak{}distributions-\allowbreak{}and-\allowbreak{}jets.\allowbreak{}md:\allowbreak{}240-\allowbreak{}290}
+\unituses{\ref{ma:whole-positive-conormal-smoothing-with-global-support-and-order-gap}, \ref{ma:whole-lowest-boundary-test-order-and-extended-dual-pairing}, \ref{ma:an-04-dual-conormal-distributions-and-jets-19-interior-restriction-is-injective-on-the-actual-conormal-dual-and-excludes-boundary-only-elements}, \ref{ma:an-04-dual-conormal-distributions-and-jets-20-smooth-boundary-functions-belong-to-the-dual-and-are-weakly-dense-with-the-original-test-topology}, \ref{ma:conormal-intrinsic-conormality-is-exactly-the-normal-symbol-form-with-its-full-topology}, \ref{ma:compact-distribution-pairing-is-smooth-in-parameters-on-the-exact-product-neighborhood}}\end{unitnotes}
 
 \section{Tangential action selected03}
 \begin{standing}A fixed product boundary collar in dimension n>=1, with smooth finite-rank complex bundles, D=-i partial, forward Fourier phase negative, inverse factor(2pi)\textasciicircum{}(-\allowbreak{}dimension), and actual supported representatives. Tangential symbols have arbitrary fixed real order d, all original compact-base and normal-parameter derivative seminorms, and actual proper tangential kernel cutoffs. The full conormal topology retains every weighted normal and tangential derivative. Pairings with dual densities are complex-linear and use the bilinear transpose. Boundary wave-front conclusions assume u in N, meaning u in the actual conormal dual and its compressed boundary wave front confined to the tangential equator. This standing does not assert normal-extension existence for arbitrary extendible solutions. \end{standing}

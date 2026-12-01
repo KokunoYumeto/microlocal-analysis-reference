@@ -3051,6 +3051,113 @@ For the stated two-dimensional direction, the sum of absolute coordinates is exa
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}singularities-\allowbreak{}and-\allowbreak{}nonconvex-\allowbreak{}logarithmic-\allowbreak{}carriers.\allowbreak{}md:\allowbreak{}291-\allowbreak{}291}
 \unituses{\ref{ma:finite-product-and-multinomial-formulas-convert-coordinate-cutoff-bounds-into-uniform-directional-bounds-nonconvex-core-run3}}\end{unitnotes}
 
+\section{Finite dimensional moving norm geometry}
+\begin{standing}V is real of finite dimension n>=1, with its actual norm and ordinary multilinear derivatives retained. For the normalization implication p\_x(y-x)<1 gives domain inclusion and p\_y<=C p\_x. The original rescaling is tilde p\_x=C p\_x. Separately d:V->[0,infinity) is globally1-\allowbreak{}Lipschitz for one fixed norm p, Omega=\{d>0\}, and p\_x=2p/d(x).\end{standing}
+\begin{lemma}[One-sided moving-norm comparison normalizes two-sidedly; Lipschitz scales give C=2\unittag{0EN8}]\label{ma:moving-norm-1}
+Suppose that for some \(C\ge1\),
+
+\begin{equation*}
+p_x(y-x)<1
+ \quad\Longrightarrow\quad
+ y\in\Omega,\qquad p_y(v)\le C p_x(v)\quad(v\in V).
+\tag{M2}
+\end{equation*}
+
+After replacing \(p_x\) by \(\widetilde p_x=Cp_x\), the same constant \(C\) gives
+
+\begin{equation*}
+\widetilde p_x(y-x)<1
+ \quad\Longrightarrow\quad
+ y\in\Omega,\qquad
+ C^{-1}\widetilde p_x(v)\le\widetilde p_y(v)
+       \le C\widetilde p_x(v).
+\tag{M3}
+\end{equation*}
+
+In particular, if \(p\) is a fixed norm and \(d:V\to[0,\infty)\) is globally \(1\)-Lipschitz for \(p\), then on \(\Omega=\{d>0\}\) the norms
+
+\begin{equation*}
+p_x(v)=\frac{2p(v)}{d(x)}
+\tag{M4}
+\end{equation*}
+
+already obey the two-sided condition (M3), with tildes omitted and \(C=2\).
+\end{lemma}
+\begin{proof}
+If \(Cp_x(y-x)<1\), apply (M2) at \(x\). Then \(p_y(x-y)\le C p_x(y-x)<1\), so applying (M2) at \(y\) gives \(p_x(v)\le C p_y(v)\). Multiplication by \(C\) proves both inequalities for the rescaled norms.
+
+For (M4), the hypothesis is \(p(y-x)<d(x)/2\). Lipschitz continuity yields \(d(x)/2<d(y)<3d(x)/2\). In particular \(y\in\Omega\), and
+\begin{equation*}
+\frac23p_x(v)<p_y(v)<2p_x(v)\quad(v\ne0).
+\tag{M5}
+\end{equation*}
+At \(v=0\) all values are zero. These bounds imply (M3) with \(C=2\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}partitions-\allowbreak{}for-\allowbreak{}moving-\allowbreak{}norms-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}separation.\allowbreak{}md:\allowbreak{}20-\allowbreak{}47}\end{unitnotes}
+\begin{standing}V is real of finite dimension n>=1, with its actual norm and ordinary multilinear derivatives retained. Omega is open, and each p\_x is a norm. C>=1 and p\_x(y-x)<1 imply y in Omega and C\textasciicircum{}-1 p\_x<=p\_y<=C p\_x. No continuity, measurability or differentiability of x->p\_x is assumed. Fix 0<epsilon<1/C. The selected family is finite or countable, possibly empty when Omega is empty, and separated in every ordered pair. Covering is for C epsilon<=R<=1; smaller positive radii retain multiplicity and local finiteness. Zorn maximality is an explicitly supplied axiom.\end{standing}
+\begin{lemma}[One maximal separated family has bounded multiplicity and genuine neighborhood local finiteness\unittag{0EN9}]\label{ma:moving-norm-2}
+Assume (M6) and fix \(0<\varepsilon<1/C\). There is an at most countable set of centers \(\{x_\nu\}\subset\Omega\), maximal for the condition
+
+\begin{equation*}
+p_{x_\nu}(x_\mu-x_\nu)\ge\varepsilon
+ \quad\text{for every ordered pair }\mu\ne\nu.
+\tag{M7}
+\end{equation*}
+
+For every \(R\) with \(C\varepsilon\le R\le1\), the balls \(B_{x_\nu}(R)\) cover \(\Omega\). The family of unit balls \(B_{x_\nu}(1)\) is locally finite in \(\Omega\), and its pointwise multiplicity is at most
+
+\begin{equation*}
+N_\varepsilon=\left(1+\frac{2C^2}{\varepsilon}\right)^n .
+\tag{M8}
+\end{equation*}
+
+The same local finiteness and multiplicity bound hold for all \(0<R\le1\), whether or not those smaller balls cover.
+\end{lemma}
+\begin{proof}
+Order all subsets of \(\Omega\) satisfying (M7) by inclusion. The empty set belongs. The union of a chain satisfies (M7), since any two of its points occur together in one member of the chain. The maximality axiom gives a maximal set. For each selected point \(x_\nu\), its ball \(B_{x_\nu}(\varepsilon)\) contains no other selected point. Choose the first member of a fixed countable rational-coordinate basis which contains \(x_\nu\) and is contained in this ball. Different selected points receive different basis members: a common member would contain both of them and violate (M7). This injects the set of centers into a countable set, giving the asserted enumeration. A finite family is allowed.
+
+\textbf{Proof of covering.} A point \(x\in\Omega\) not already selected cannot be adjoined. Hence for some \(\nu\), either \(p_{x_\nu}(x-x_\nu)<\varepsilon\), or \(p_x(x_\nu-x)<\varepsilon\). In the second case (M6), applied at \(x\), gives \(p_{x_\nu}(x-x_\nu)<C\varepsilon\); the first case also has that strict bound. Selected points belong to their own balls. Thus even the balls with \(R=C\varepsilon\) cover.
+
+\textbf{Proof of multiplicity.} Fix \(x\in\Omega\), and consider centers whose unit balls contain \(x\). For each such center, (M6) gives \(C^{-1}p_x\le p_{x_\nu}\le Cp_x\), and \(p_x(x_\nu-x)<C\). For two distinct centers in this collection, (M7) therefore gives
+\begin{equation*}
+p_x(x_\mu-x_\nu)\ge\varepsilon/C.
+\tag{M9}
+\end{equation*}
+The balls of radius \(a=\varepsilon/(2C)\), centered at these points and all measured in the single fixed norm \(p_x\), are pairwise disjoint. They lie in the \(p_x\)-ball of radius \(C+a\) centered at \(x\). A fixed norm's unit ball has finite positive Lebesgue volume, by comparison with two coordinate cubes. Translation and scalar dilation show that the smaller balls have volume \(a^n v_x\) and the containing ball has volume \((C+a)^n v_x\). Every finite subcollection has at most \(((C+a)/a)^n=N_\varepsilon\) members. If the entire collection had more, a finite subcollection with more would contradict this bound. This proves (M8).
+
+\textbf{Proof of local finiteness.} Pointwise multiplicity alone is insufficient. Fix \(x\in\Omega\), choose \(0<\delta<1\), and consider all unit balls meeting \(B_x(\delta)\). At a point \(y\) of such an intersection, (M6) applied at \(x\) and at the relevant center gives
+\begin{equation*}
+C^{-2}p_x\le p_{x_\nu}\le C^2p_x,\qquad
+ p_x(x_\nu-x)<\delta+C^2.
+\tag{M10}
+\end{equation*}
+Now (M7) separates these centers in \(p_x\) by at least \(\varepsilon/C^2\). The fixed-norm balls of radius \(b=\varepsilon/(2C^2)\) about them are disjoint and lie in the fixed ball of radius \(\delta+C^2+b\) about \(x\). Volume comparison bounds their number by
+\begin{equation*}
+\left(\frac{\delta+C^2+b}{b}\right)^n<\infty.
+\tag{M11}
+\end{equation*}
+Thus only finitely many unit balls meet this neighborhood of \(x\). It lies in \(\Omega\) by (M6). This is local finiteness; inclusion gives it for all smaller radii.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}partitions-\allowbreak{}for-\allowbreak{}moving-\allowbreak{}norms-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}separation.\allowbreak{}md:\allowbreak{}73-\allowbreak{}89}
+\unituses{\ref{ma:zorn-choice-and-baire-recursion}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:finite-dimensional-norm-comparison}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}V is real of finite dimension n>=1, with its actual norm and ordinary multilinear derivatives retained. The norm p is fixed, F is a nonempty closed subset of V, and d\_F(x)=inf\_(z in F)p(x-z). F need not be compact or bounded.\end{standing}
+\begin{lemma}[Distance to any nonempty closed set in a finite-dimensional fixed norm is Lipschitz and attained\unittag{0ENA}]\label{ma:moving-norm-15}
+Distances to a nonempty closed set provide examples. If \(F\subset V\) is nonempty and closed, define \(d_F(x)=\inf_{z\in F}p(x-z)\). The triangle inequality gives \(d_F(x)\le p(x-y)+d_F(y)\); interchanging \(x,y\) proves the Lipschitz bound. The distance is finite, and it is zero exactly on \(F\): if the infimum is zero, choose points of \(F\) converging to \(x\), and use closedness. Thus \(d_F>0\) on \(V\setminus F\), and Lemma 1 applies there.
+
+The infimum is attained. A minimizing sequence may be chosen with \(p(x-z_j)\le d_F(x)+1\); the triangle inequality bounds the sequence \(z_j\). Finite-dimensional compactness gives a convergent subsequence, closedness keeps its limit in \(F\), and continuity of the norm makes that limit a minimizer.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}partitions-\allowbreak{}for-\allowbreak{}moving-\allowbreak{}norms-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}separation.\allowbreak{}md:\allowbreak{}67-\allowbreak{}69}
+\unituses{\ref{ma:euclidean-compactness-equivalences}, \ref{ma:finite-dimensional-norm-comparison}}\end{unitnotes}
+\begin{standing}V is real of finite dimension n>=1, with its actual norm and ordinary multilinear derivatives retained. Here V=R², y>0, p(v)=|v1|+2|v2| and the closed boundary set is the horizontal axis. The actual figure is an illustration, not a selected infinite cover.\end{standing}
+\begin{exercise}[The displayed non-Euclidean moving balls have exact radii and stay above the boundary\unittag{0ENB}]\label{ma:moving-norm-6}
+Verify every radius in the left panel, and prove that the whole unit ball remains in the upper half-plane.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The distance in \(p(v)=|v_1|+2|v_2|\) from \((x,y)\), \(y>0\), to the horizontal axis is \(2y\): every displacement to that axis has vertical cost \(2y\), and keeping the first coordinate fixed attains it. Formula (M4) becomes \(p_{(x,y)}(v)=(|v_1|+2|v_2|)/y\). Its unit ball has vertices \((x\pm y,y)\) and \((x,y\pm y/2)\). All its points have vertical coordinate greater than \(y/2>0\), and its closure has vertical coordinate at least \(y/2\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}partitions-\allowbreak{}for-\allowbreak{}moving-\allowbreak{}norms-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}separation.\allowbreak{}md:\allowbreak{}248-\allowbreak{}248}
+\unituses{\ref{ma:moving-norm-1}}\end{unitnotes}
+
 \section{Finite metric extrema}
 \begin{standing}The variable is real and distribution pairings are complex linear. In the first-order equations lambda is any complex number; on an interval, every null solution is c exp(lambda x). Open subsets may have arbitrarily many components. Derivatives act with their transpose signs. Compact smooth cutoffs are constant near the isolated points used by test rescaling. The scalar two-point minimax assertion allows arbitrary complex values. No temperedness or bound at infinity is assumed.\end{standing}
 \begin{lemma}[The least maximum error for approximating two complex constants by one constant is half their distance\unittag{0C1J}]\label{ma:two-complex-values-best-common-center}
@@ -3615,7 +3722,8 @@ The intersection is nonempty by density. Ordinary natural-number recursion now g
 
 All later centers lie in \(\overline B(z_j,r_j)\), so their mutual distances are at most \(2r_j\leq2^{1-j}\). Completeness supplies a limit \(z\). Each closed ball contains the tail and is closed, hence contains \(z\); its original inclusion puts \(z\) in \(V\cap\bigcap_jU_j\). This proves density of that intersection with the original metric unchanged. If \(Z=\bigcup_jF_j\) is a countable closed cover and no \(F_j\) has interior, every \(Z\setminus F_j\) is dense open. For nonempty \(Z\), the result gives a point outside their union, a contradiction. The source Baire and closed-cover conclusions therefore have the complete stated proof at their selected logical base.
 \end{unit}
-\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}functional-\allowbreak{}foundations-\allowbreak{}U008.\allowbreak{}md:\allowbreak{}114-\allowbreak{}132}\end{unitnotes}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}U011-\allowbreak{}free-\allowbreak{}foundations/\allowbreak{}functional-\allowbreak{}foundations-\allowbreak{}U008.\allowbreak{}md:\allowbreak{}114-\allowbreak{}132}
+\unitalso{AN-\allowbreak{}01/\allowbreak{}prerequisites/\allowbreak{}AN03-\allowbreak{}P004.\allowbreak{}md:\allowbreak{}190-\allowbreak{}210}\end{unitnotes}
 
 \section{Matrix damping and actual boundary terms}
 \begin{standing}Real -1<=t<=1, k=[[t,i],[-i,-t]], M=8,lambda=1.\end{standing}

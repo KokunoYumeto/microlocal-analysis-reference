@@ -13450,7 +13450,7 @@ This proves annihilation of each generator of \(E_\mu\), and hence of its span. 
 \unituses{\ref{ma:compact-convolution-on-a-polynomial-exponential-is-the-exact-finite-operator-b-zeta-i-partial-l167-run3}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
 
 \section{Finite jet approximation}
-\begin{standing}Distributions and tests are complex, with complex-linear pairing and no conjugation. Ordinary coordinate derivatives act by transposition with a minus sign. A compact distribution acts on smooth functions through a cutoff equal to one near its support and has finite order on that fixed cutoff support. Laplacian means the sum of ordinary second derivatives, with Phi\_2=log|z|/(2pi) and Phi\_3=-1/(4pi|x|). All principal values here use the explicitly stated spherical excision. t>0 and y are fixed, Q(x)=-|y-x|²/(4t), K is compact, and N is a fixed nonnegative integer. Bounds may depend on all these fixed data.\end{standing}
+\begin{standing}d>=1, t>0 and y in R\textasciicircum{}d are fixed. Q(x)=-\allowbreak{}|y-\allowbreak{}x|\textasciicircum{}2/\allowbreak{}(4t), K is compact, and N is a fixed nonnegative integer. Polynomial exponential partial sums are compared in derivatives through order N on K; constants may depend on d,N,t,y,K but not the series index.\end{standing}
 \begin{lemma}[the gaussian exponential series is polynomial approximation in every fixed finite jet norm\unittag{0DDT}]\label{ma:the-gaussian-exponential-series-is-polynomial-approximation-in-every-fixed-finite-jet-norm}
 
 \end{lemma}
@@ -22821,6 +22821,40 @@ If \(H_a=0\), every \(q_j\) is zero, every positive-order partition term vanishe
 \end{proof}
 \begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}metric-\allowbreak{}localization.\allowbreak{}md:\allowbreak{}277-\allowbreak{}308}
 \unituses{\ref{ma:metric-local-every-scalar-reciprocal-derivative-has-the-exact-labeled-set-partition-formula}, \ref{ma:ccmetric-complex-reciprocal-regularity}}\end{unitnotes}
+
+\section{Multilinear derivative budgets}
+\begin{standing}V is real of finite dimension n>=1, with its actual norm and ordinary multilinear derivatives retained. At one point x, finitely many smooth scalar functions have absolute values<=1 and |D\textasciicircum{}k f\_\allowbreak{}i(x)[v\_\allowbreak{}1,.\allowbreak{}.\allowbreak{}.\allowbreak{},v\_\allowbreak{}k]|<=A\_\allowbreak{}i\textasciicircum{}k product\_j p(v\_j)/D\_k for k>=1, A\_i>=0, D\_k=d\_1...d\_k and positive nonincreasing d\_j. No summability or neighborhood bound on function values is assumed. Zero differentiated orders are interpreted as the original value.\end{standing}
+\begin{lemma}[A nonincreasing denominator budget gives the exact pointwise multilinear product constant\unittag{0END}]\label{ma:moving-norm-3}
+At a fixed point \(x\), suppose smooth scalar functions \(f_1,\ldots,f_s\) obey \(|f_i(x)|\le1\) and
+\begin{equation*}
+|D^k f_i(x)[v_1,\ldots,v_k]|
+ \le \frac{A_i^k}{D_k}\prod_{j=1}^k p(v_j)
+ \quad(k\ge1)
+\tag{M13}
+\end{equation*}
+for a fixed norm \(p\) and constants \(A_i\ge0\). Their product obeys the same estimate with \(A_1+\cdots+A_s\).
+\end{lemma}
+\begin{proof}
+Repeated directional differentiation assigns each of the \(k\) labeled directions to one factor. If factor \(i\) receives \(k_i\) directions, its denominator is \(D_{k_i}\). Concatenate the lists \(1,\ldots,k_i\) for the separate factors. The index in each list is no larger than its position in the concatenation, so monotonicity gives
+\begin{equation*}
+\prod_i D_{k_i}\ge D_k,\qquad \sum_i k_i=k.
+\tag{M14}
+\end{equation*}
+The absolute value of that product-rule term is therefore at most
+\(D_k^{-1}\prod_i A_i^{k_i}\prod_j p(v_j)\).
+Summing over all assignments gives \((A_1+\cdots+A_s)^k\), by the finite distributive law. Factors receiving no derivative contribute at most one. The zeroth-order product is also at most one. This proves the statement, including zero constants.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}partitions-\allowbreak{}for-\allowbreak{}moving-\allowbreak{}norms-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}separation.\allowbreak{}md:\allowbreak{}123-\allowbreak{}131}
+\unituses{\ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}}\end{unitnotes}
+\begin{standing}One real variable, fixed point0, p(v)=|v|, widths d\_j=1 and finitely many A\_i>0. These widths are valid because the product lemma has no summability condition; value bounds are only at the selected point.\end{standing}
+\begin{exercise}[The sum of numerator constants in the pointwise product bound is sharp\unittag{0ENE}]\label{ma:moving-norm-13}
+Show that the sum \(A_1+\cdots+A_s\) in Lemma 3 cannot be decreased in general, even for scalar functions of one real variable at one point.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Use the fixed point \(0\), norm \(|\cdot|\), and widths \(d_j=1\), which are allowed because Lemma 3 requires no summability. For \(A_i>0\), take \(f_i(t)=e^{A_it}\). At zero their values are one and their \(k\)-th derivatives are \(A_i^k\); the derivative identities follow from the exponential proof in the scalar foundation. The product is \(e^{(A_1+\cdots+A_s)t}\), whose \(k\)-th derivative at zero is exactly \((A_1+\cdots+A_s)^k\). Already \(k=1\) excludes every smaller constant. These are pointwise hypotheses; no bound on the functions over a whole neighborhood is required.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}partitions-\allowbreak{}for-\allowbreak{}moving-\allowbreak{}norms-\allowbreak{}and-\allowbreak{}smooth-\allowbreak{}separation.\allowbreak{}md:\allowbreak{}286-\allowbreak{}286}
+\unituses{\ref{ma:moving-norm-3}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
 
 \section{Multivariable differentiation}
 \begin{standing}Distributions are complex-linear on D(R\textasciicircum{}n)=C\_\allowbreak{}c\textasciicircum{}infinity(R\textasciicircum{}n), with no conjugation, and partial\_j T(phi)=-\allowbreak{}T(partial\_\allowbreak{}j phi). Delta0(phi)=phi(0), Delta=sum\_j partial\_j\textasciicircum{}2, r=|x|, and sigma\_(n-1) is Euclidean surface area of the unit sphere. Integration and every pullback use ordinary Lebesgue density, hence absolute Jacobians. All local integrability and distribution equalities include the origin unless expressly punctured. Weak entire dependence means entire dependence of every compact-test pairing; no growth condition at infinity is imposed. n>=1, f is complex-valued C2 on(0,infinity), and alpha may be complex.\end{standing}

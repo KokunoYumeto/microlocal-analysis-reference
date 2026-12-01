@@ -1063,3 +1063,214 @@ Compared with Previous immutable formal review snapshot. There are 1 status chan
 ### Checkpoint63 prepared — 2026-11-30T21:19:54.186155+00:00
 
 Successful fresh v2 generation2026-11-30T21:14:02.017781+00:00 after preserved label-collision failure;6127frozen inputs unchanged and zero errors/warnings. Post62 exact inputs {"amendments": 8, "edges": 19, "retirements": 0, "events": 6, "references": 0, "input_binding_reviews": 4, "units": 5, "confirmed_gaps": 0, "distinct_amendment_targets": 8}. Five original rows, exact source/home/provider scopes and four original binding dispositions are now integrated; only U1/two of those bindings were already counted in formal40. The planar whole-proof receiving audit preserves its remaining exact-provider gate. Coverage after success {"recorded_at": "2026-11-30T21:15:08.110845+00:00", "source_states": {"not-reported-read": 317, "partial-or-comparison-read": 92, "full-source-read": 425}, "source_files": 834, "reading_reports": 3080, "open_issue_reports": 11752, "current_editorial_part": 1, "completed_parts": 0, "global_coverage_certified": false}. Formal41 not before2026-11-30T21:57:44.270308+00:00. Package63not before2026-11-30T21:14:39.981022+00:00, saveonce, create raw63helpers, releaseandcontinue. No label/credit/notes/packaging movement is inferred.
+
+### Checkpoint63 saved and continued — 2026-11-30T21:22:51.542328+00:00
+
+Closed archive 2026-11-30T21:21:25.587182+00:00, SHAcfd0c38bc544ca00a94937a025fa8b89b61fe608bcbe9f9ca1cba7e3e5dd69f4, saved once as libfile_da916ebff7d881919246aab4f54317ba. Ten selected63raw origins/guards validated, including new U1/P004 origins, exact credits, unique label and Baire input. All three writers released; continue ordered Part1. Formal41 not before2026-11-30T21:57:44.270308+00:00; next checkpoint not before2026-11-30T22:06:25.587182+00:00. No checkpoint stop.
+
+### Formal progress review 41 — 2026-11-30T22:57:52.654087+01:00
+
+Every open part, chapter and known unit is listed in `progress/review_041/OPEN_ROWS.tsv`, with its actual state and remaining gate. There are 10 part rows, 65 chapter rows and 26153 unit rows. The dated main questions and strongest recorded reductions are in `progress/review_041/MAIN_GATES.jsonl`.
+
+Compared with Previous immutable formal review snapshot. There are 10 status changes of already-known rows, recorded individually in `progress/review_041/STATUS_TRANSITIONS.tsv`. Newly discovered rows (0), packaging and bibliography additions are not counted as movement. Verified strict main-gate reductions=1, with exact source-backed witness `audit/REVIEW41_STRICT_GATE_ADJUDICATION.json`. Movement=True; consecutive no-movement reviews=0; decision=continue-substantive-work. All changes are editorial/proposed; no part or chapter is complete and zero recursive whole-proof certificates are claimed.
+
+### Checkpoint64 prepared — 2026-11-30T22:04:47.158761+00:00
+
+Fresh separate generation2026-11-30T22:04:18.173811+00:00;6159frozen inputs unchanged and zero validation errors/warnings. Post63 exact inputs{"amendments": 1, "edges": 52, "retirements": 0, "events": 9, "references": 0, "input_binding_reviews": 5, "units": 9, "confirmed_gaps": 0, "distinct_amendment_targets": 1}. Coverage computed only after success. The actual formal41 decision and preserved exact accounting remain authoritative; no metadata or packaging movement is inferred.64may publish only after2026-11-30T22:06:25.587182+00:00, save once and continue.
+
+### Checkpoint64 saved and continued — 2026-11-30T22:08:40.975362+00:00
+
+Closed archive 2026-11-30T22:07:01.373760+00:00, SHA0b03e128c3cb319cf8f284cedf6b396b6af58d984edf2fbc0e56331e1dec7488, saved once as libfile_3ef653169b6c819194b886050dadb179. Selected64raw origins/guards validated, including all six P004 originals, planar2/3/12/13, exact earlier credits, unique label and Baire input. All three writers released; continue ordered Part1. Formal42 not before2026-11-30T22:57:52.654087+00:00; next checkpoint not before2026-11-30T22:52:01.373760+00:00. No checkpoint stop.
+
+### Checkpoint65 prepared — 2026-11-30T22:56:41.914557+00:00
+
+Fresh validated generation2026-11-30T22:45:23.754296+00:00;6195frozen inputs unchanged, zero structural errors/warnings. Post64delta{"amendments": 2, "edges": 72, "retirements": 1, "events": 26, "references": 0, "input_binding_reviews": 22, "units": 24, "confirmed_gaps": 0, "distinct_amendment_targets": 2}. Coverage followed successful promotion. Exact formal41baseline retained; no metadata/packaging movement inferred.65maypublish only after2026-11-30T22:52:01.373760+00:00, save once and continue.
+
+### Checkpoint65 package recovery — 2026-11-30T23:01:12.114414+00:00
+
+Initial package wrapper failed with no space before archive publication; exact child stderr unavailable. Seven completed integration stages removed only after hash verification; all earlier archives, authored work and failed attempt evidence retained. Fresh package v2 prepared; mathematical aggregate unchanged. No formal movement assigned.
+
+### Checkpoint65 saved; explicit continuation release authorized — 2026-11-30T23:03:11.099143+00:00
+
+Closedarchive2026-11-30T23:01:49.333708+00:00, SHAcbf5cb8144e82ffa48ec765e515bad08f9d8443d81dfa1278c6ab2719793b4f3, savedonceaslibfile_120aa510e54881919187494513bf7936. Fresh65RAW origins and selected old guards validated, with all global completion flags false. Direct writer followup messages must now be sent and their actual communication recorded; this audit alone is not a delivered message. Formal42notbefore2026-11-30T22:57:52.654087+00:00; nextcheckpointnotbefore2026-11-30T23:46:49.333708+00:00. Continue orderedPart1.
+
+### Formal progress review 42 — 2026-12-01T00:03:47.131369+01:00
+
+Every open part, chapter and known unit is listed in `progress/review_042/OPEN_ROWS.tsv`, with its actual state and remaining gate. There are 10 part rows, 65 chapter rows and 26155 unit rows. The dated main questions and strongest recorded reductions are in `progress/review_042/MAIN_GATES.jsonl`.
+
+Compared with Previous immutable formal review snapshot. There are 25 status changes of already-known rows, recorded individually in `progress/review_042/STATUS_TRANSITIONS.tsv`. Newly discovered rows (2), packaging and bibliography additions are not counted as movement. Verified strict main-gate reductions=1, with exact source-backed witness `audit/REVIEW42_STRICT_GATE_ADJUDICATION.json`. Movement=True; consecutive no-movement reviews=0; decision=continue-substantive-work. All changes are editorial/proposed; no part or chapter is complete and zero recursive whole-proof certificates are claimed.
+
+### Actual owner release after formal42 — 2026-11-30T23:06:04.756150+00:00
+
+Three explicit followup tasks delivered after the23:04:50.791055 boundary commit. Checkpoint65 logical authorization did not end the holds; all three fresh holds continued through formal42. Owners now resume exact primary comparisons and Part1 proof work. Next formal43notbefore2026-12-01T00:03:47.131369+00:00; checkpoint66notbefore23:46:49.333708UTC.
+
+### Checkpoint66 prepared — 2026-11-30T23:44:09.366822+00:00
+
+Fresh validated generation2026-11-30T23:43:42.608315+00:00;6228frozen inputs unchanged, zero structural errors/warnings. Post65delta{"amendments": 3, "edges": 74, "retirements": 0, "events": 18, "references": 0, "input_binding_reviews": 17, "units": 16, "confirmed_gaps": 0, "distinct_amendment_targets": 3}. Coverage followed successful promotion. Exact formal42baseline retained; no metadata/packaging movement inferred.66maypublish only after2026-11-30T23:46:49.333708+00:00, save once and continue.
+
+### Checkpoint66 saved; explicit continuation release authorized — 2026-11-30T23:47:58.868820+00:00
+
+Closedarchive2026-11-30T23:47:24.707986+00:00, SHA224b6ca2df0fbee6e52ac49bcf795f70330d03c2726bd5abbe64bf28faaf8213, savedonceaslibfile_04c8668940208191804b2017c4a37d8f. Fresh66RAW origins and selected old guards validated, with all global completion flags false. Direct writer followup messages must now be sent and their actual communication recorded; this audit alone is not a delivered message. Formal43notbefore2026-12-01T00:03:47.131369+00:00; nextcheckpointnotbefore2026-12-01T00:32:24.707986+00:00. Continue orderedPart1.
+
+### Actual checkpoint66 continuation messages — 2026-11-30T23:49:06.973458+00:00
+
+All three followup release messages succeeded after the committed save/helper boundary. Owner tasks are wholePart1 weak-product/commutator occurrences, circular-pole family, and mainHadamard point-mass/inverse-transform occurrences. A future fresh43hold will be taken near the due hourly gate; no later formal movement is inferred here.
+
+### Formal progress review 43 — 2026-12-01T01:03:47.254959+01:00
+
+Every open part, chapter and known unit is listed in `progress/review_043/OPEN_ROWS.tsv`, with its actual state and remaining gate. There are 10 part rows, 65 chapter rows and 26156 unit rows. The dated main questions and strongest recorded reductions are in `progress/review_043/MAIN_GATES.jsonl`.
+
+Compared with Previous immutable formal review snapshot. There are 20 status changes of already-known rows, recorded individually in `progress/review_043/STATUS_TRANSITIONS.tsv`. Newly discovered rows (1), packaging and bibliography additions are not counted as movement. Verified strict main-gate reductions=1, with exact source-backed witness `audit/REVIEW43_STRICT_GATE_ADJUDICATION.json`. Movement=True; consecutive no-movement reviews=0; decision=continue-substantive-work. All changes are editorial/proposed; no part or chapter is complete and zero recursive whole-proof certificates are claimed.
+
+### Formal43 receiving boundary committed — 2026-12-01T00:05:26.537217+00:00
+
+Validated6241-input generation, post-success coverage, authenticated strict20-binding witness and20existingoriginal transitions retained. Only the specified mathematical work supplies the formal movement. Scoped attribution, laterPart2deferrals and storage cleanup do not. Fresh holds remain until explicit followups; next442026-12-01T01:03:47.254959+00:00, next67after00:32:24.707986UTC.
+
+### Actual formal43 continuation messages — 2026-12-01T00:06:49.630697+00:00
+
+All three followup releases succeeded after formal43commit. Continue actualPart1 scope with exact whole occurrences, boundary contact sources and the local distribution structure theorem coverage obligation. No early new checkpoint or review is authorized; next44notbefore01:03:47.254959UTC, next67notbefore00:32:24.707986UTC.
+
+### Checkpoint67 prepared — 2026-12-01T00:30:59.802716+00:00
+
+Fresh validated generation2026-12-01T00:30:50.121967+00:00;6257 frozen inputs unchanged, zero structural errors/warnings. Post66 input counts {"amendments": 10, "edges": 34, "retirements": 0, "events": 8, "references": 18, "input_binding_reviews": 10, "units": 9, "confirmed_gaps": 0, "distinct_amendment_targets": 10}. Exact reference transitions=18, binding transitions=10. Coverage followed successful promotion. Exact formal43 baselines retained; no checkpoint or metadata movement inferred.67maypublish only after2026-12-01T00:32:24.707986+00:00, save once and continue.
+
+### Checkpoint67 saved; explicit continuation release authorized — 2026-12-01T00:34:38.729353+00:00
+
+Closedarchive2026-12-01T00:33:08.587199+00:00, SHAa13537c454d713d1adae859a34725e52a1224641b4e0052290357f43bc5f009d, savedonceaslibfile_672a162d5cbc8191a49932d8caf9f7b6. Fresh67RAW origins and selected old guards validated, with all global completion flags false. Direct writer followup messages must now be sent and their actual communication recorded; this audit alone is not a delivered message. Formal44notbefore2026-12-01T01:03:47.254959+00:00; nextcheckpointnotbefore2026-12-01T01:18:08.587199+00:00. Continue orderedPart1.
+
+### Actual checkpoint67 writer releases — 2026-12-01T00:36:11.486827+00:00
+
+All three explicit followup calls returned. The owners continue the bounded23-original overlap frontier with whole-scope comparison, not automatic Part1 placement. Root retains three originals. Exact assignments are in audit/CHECKPOINT67_ACTUAL_RELEASE.json. The18-reference direct-cut frontier now has zero pending overlaps in query492ce6; that bounded result is not a global proof-use or gap-absence certificate. Continue to the separate formal44hourly gate.
+
+### Formal progress review 44 — 2026-12-01T02:03:47.325821+01:00
+
+Every open part, chapter and known unit is listed in `progress/review_044/OPEN_ROWS.tsv`, with its actual state and remaining gate. There are 10 part rows, 65 chapter rows and 26157 unit rows. The dated main questions and strongest recorded reductions are in `progress/review_044/MAIN_GATES.jsonl`.
+
+Compared with Previous immutable formal review snapshot. There are 25 status changes of already-known rows, recorded individually in `progress/review_044/STATUS_TRANSITIONS.tsv`. Newly discovered rows (1), packaging and bibliography additions are not counted as movement. Verified strict main-gate reductions=1, with exact source-backed witness `audit/REVIEW44_STRICT_GATE_ADJUDICATION.json`. Movement=True; consecutive no-movement reviews=0; decision=continue-substantive-work. All changes are editorial/proposed; no part or chapter is complete and zero recursive whole-proof certificates are claimed.
+
+## Review44 sealed continuation boundary — 2026-12-01T01:05:22.055423+00:00
+
+Whole topology, conormal, Morse and equatorial receiving scopes are recorded in REVIEW44_HANDOFF_NOTES.md. Exact43→44 binding/reference identity reductions and all25 existing original transitions passed. Failures in preparersv3/v4 were preserved and repaired only by freshv4/v5, with full immutable record and selected-field hash authentication; mathematical decisions were unchanged. Checkpoint67 remains saved once;68 floor01:18:08.587199UTC. All owners remain held pending actual explicit release.
+
+Actual review44 releases delivered to all3owners and recorded at 2026-12-01T01:06:17.275044+00:00; fresh68holds will be required. Owners resume exact binding/attribution work and68program preparation. Root continues Part1 scope/coverage.
+
+### Checkpoint68 prepared — 2026-12-01T01:17:06.355470+00:00
+
+Fresh validated generation2026-12-01T01:16:17.156800+00:00;6280 frozen inputs unchanged, zero structural errors/warnings. Post67 input counts {"amendments": 7, "edges": 88, "retirements": 0, "events": 24, "references": 0, "input_binding_reviews": 42, "units": 23, "confirmed_gaps": 0, "distinct_amendment_targets": 7}. Exact reference transitions=0, binding transitions=42. Coverage followed successful promotion. Exact formal44 baselines retained; no checkpoint or metadata movement inferred.68maypublish only after2026-12-01T01:18:08.587199+00:00, save once and continue.
+
+### Checkpoint68 saved; explicit continuation release authorized — 2026-12-01T01:20:53.270863+00:00
+
+Closedarchive2026-12-01T01:18:56.586416+00:00, SHA7581632934e46c1314306148daceb8cc61dfcece2346b5b61133b504235d031e, savedonceaslibfile_9984a8964b908191a182daa04710dd37. Fresh68RAW origins and selected old guards validated, with all global completion flags false. Direct writer followup messages must now be sent and their actual communication recorded; this audit alone is not a delivered message. Formal45notbefore2026-12-01T02:03:47.325821+00:00; nextcheckpointnotbefore2026-12-01T02:03:56.586416+00:00. Continue orderedPart1.
+
+Actual post68 release delivered to all3owners and recorded at 2026-12-01T01:23:45.845662+00:00; RAW68 is current. Bounded exact Ck/kernel/homogeneity home-credit work resumes; root examines the existing external Ascoli receiver. All previous formal and attribution limits remain.
+
+### Formal progress review 45 — 2026-12-01T03:03:47.514973+01:00
+
+Every open part, chapter and known unit is listed in `progress/review_045/OPEN_ROWS.tsv`, with its actual state and remaining gate. There are 10 part rows, 65 chapter rows and 26158 unit rows. The dated main questions and strongest recorded reductions are in `progress/review_045/MAIN_GATES.jsonl`.
+
+Compared with Previous immutable formal review snapshot. There are 0 status changes of already-known rows, recorded individually in `progress/review_045/STATUS_TRANSITIONS.tsv`. Newly discovered rows (1), packaging and bibliography additions are not counted as movement. Verified strict main-gate reductions=1, with exact source-backed witness `audit/REVIEW45_STRICT_GATE_ADJUDICATION.json`. Movement=True; consecutive no-movement reviews=0; decision=continue-substantive-work. All changes are editorial/proposed; no part or chapter is complete and zero recursive whole-proof certificates are claimed.
+
+Actual45 is preserved with both exact identity baselines and its generation start/completion. Original45 writer holds remain continuously active for69; fresh69 acknowledgments are still required after this actual review. No REVIEW45_RELEASE exists. The latest Gel'fand-Shapiro indexed comparison is received as qualified evidence only, without a new original-credit or facsimile claim.
+
+### Checkpoint69 prepared — 2026-12-01T02:05:03.244545+00:00
+
+Fresh validated generation2026-12-01T02:04:51.641030+00:00;6295 frozen inputs unchanged, zero structural errors/warnings. Post68 input counts {"amendments": 38, "edges": 0, "retirements": 1, "events": 41, "references": 0, "input_binding_reviews": 0, "units": 0, "confirmed_gaps": 0, "distinct_amendment_targets": 38}. Exact reference transitions=0, binding transitions=0. Coverage followed successful promotion. Exact formal45 baselines retained; no checkpoint or metadata movement inferred.69 may publish only after2026-12-01T02:03:56.586416+00:00, save once and follow the actual45 continue/stop decision.
+
+### Checkpoint69 saved; actual45 decision retained — 2026-12-01T02:06:57.261883+00:00
+
+Closed archive 2026-12-01T02:06:13.064180+00:00, SHA 6a6c3acd72af9cc8edd2d0faf9f58ef626a14b8c3315854db4c21377a8a0d0b5, saved once as libfile_edb97a5722448191824ca16a455c4d8f. Fresh69RAW origins and final guarded fields validated. Writer release authorized=True. Actual followup messages remain separate; no45release occurred. Next formal floor 2026-12-01T03:03:47.514973+00:00; next checkpoint floor 2026-12-01T02:51:13.064180+00:00.
+
+## Actual69 save and raw-helper completion — 2026-12-01T02:08:12.328301+00:00
+
+Checkpoint69 closed 2026-12-01T02:06:13.064180+00:00, bytes 150198180, members 64282, SHA 6a6c3acd72af9cc8edd2d0faf9f58ef626a14b8c3315854db4c21377a8a0d0b5. Saved once as libfile_edb97a5722448191824ca16a455c4d8f and already linked once. Do not resave or relink. Both69 raw helpers validate every post68 guarded field; all3 owners remain physically HELD until actual followup release messages. Actual45 at2026-12-01T02:03:47.514973UTC permits continuation, streak0. Next70 not before 2026-12-01T02:51:13.064180+00:00; formal46 not before2026-12-01T03:03:47.514973UTC. Original45 holds continued through69 without any45 release.
+
+Actual post69 release messages delivered by 2026-12-01T02:10:07.251779+00:00 to all3 owners; they are now active, superseding the HELD wording at the saved boundary. See audit/CHECKPOINT69_ACTUAL_RELEASE.json for precise mathematical allocations. The original45 holds remained continuous until this actual69 release; no45 release was created.
+
+### Checkpoint70 prepared — 2026-12-01T02:46:08.712622+00:00
+
+Fresh validated generation2026-12-01T02:45:55.055219+00:00;6310 frozen inputs unchanged, zero structural errors/warnings. Post69 input counts {"amendments": 14, "edges": 4, "retirements": 1, "events": 14, "event_type_amendments": 2, "references": 0, "input_binding_reviews": 0, "units": 0, "confirmed_gaps": 0, "distinct_amendment_targets": 12}. Exact reference transitions=0, binding transitions=0. Coverage followed successful promotion. Exact formal45 baselines retained; no checkpoint or metadata movement inferred.70 may publish only after2026-12-01T02:51:13.064180+00:00, save once and continue.
+
+### Checkpoint70 saved; explicit continuation release authorized — 2026-12-01T02:53:22.391139+00:00
+
+Closedarchive2026-12-01T02:52:28.429543+00:00, SHA57975afb119fe0452401b0da9049398a976a873922ce81ff645a3916d75fb13a, savedonceaslibfile_35c34e142dac8191801f6b22d99a5ea6. Fresh70RAW origins and selected old guards validated, with all global completion flags false. Direct writer followup messages must now be sent and their actual communication recorded; this audit alone is not a delivered message. Formal46notbefore2026-12-01T03:03:47.514973+00:00; nextcheckpointnotbefore2026-12-01T03:37:28.429543+00:00. Continue orderedPart1.
+
+### Actual checkpoint70 writer releases delivered — 2026-12-01T02:54:51.528938+00:00
+
+All three continuation owners received explicit release messages after the committed single save and raw70 validation. Their bounded next Part1 assignments are recorded in audit/CHECKPOINT70_ACTUAL_RELEASE.json. A separate fresh46 hold follows after resumed work; target02:59:30UTC, actual formal floor03:03:47.514973UTC. The logical release retains its historical false delivered-message flag.
+
+### Formal progress review 46 — 2026-12-01T04:04:08.756552+01:00
+
+Every open part, chapter and known unit is listed in `progress/review_046/OPEN_ROWS.tsv`, with its actual state and remaining gate. There are 10 part rows, 65 chapter rows and 26158 unit rows. The dated main questions and strongest recorded reductions are in `progress/review_046/MAIN_GATES.jsonl`.
+
+Compared with Previous immutable formal review snapshot. There are 0 status changes of already-known rows, recorded individually in `progress/review_046/STATUS_TRANSITIONS.tsv`. Newly discovered rows (0), packaging and bibliography additions are not counted as movement. Verified strict main-gate reductions=0, with exact source-backed witness `none`. Movement=False; consecutive no-movement reviews=1; decision=continue-substantive-work. All changes are editorial/proposed; no part or chapter is complete and zero recursive whole-proof certificates are claimed.
+
+Actual46 frozen aggregate and both exact46 frontiers are now sealed. Decision=continue-substantive-work; movement=False; consecutive no-movement reviews=1. Source-specific notes, standing/placement corrections and scoped credits are preserved as context, without being counted automatically as movement. All owners remain held until explicit next messages. Next hourly floor=2026-12-01T04:04:08.756552+00:00.
+
+### Actual46 releases delivered — 2026-12-01T03:10:08.584496+00:00
+
+The three owners received their explicit continuation messages after the actual46 committed review. Their next scopes are recorded in audit/REVIEW46_ACTUAL_RELEASE.json. The logical release record remains historical. Fresh71 holds target03:30UTC;71 cannot publish before03:37:28.429543UTC. Review47 cannot run before04:04:08.756552UTC and will use the exact46 baselines, including the fact that46 itself had no movement.
+
+### Checkpoint71 prepared — 2026-12-01T03:29:20.047239+00:00
+
+Fresh validated generation2026-12-01T03:28:55.785184+00:00;6327 frozen inputs unchanged, zero structural errors/warnings. Post70 input counts {"amendments": 16, "edges": 1, "retirements": 0, "events": 15, "event_type_amendments": 0, "references": 0, "input_binding_reviews": 0, "units": 0, "confirmed_gaps": 0, "distinct_amendment_targets": 16}. Exact reference transitions=0, binding transitions=0. Coverage followed successful promotion. Exact formal46 baselines retained; no checkpoint or metadata movement inferred.71 may publish only after2026-12-01T03:37:28.429543+00:00, save once and continue.
+
+### Checkpoint71 saved; explicit continuation release authorized — 2026-12-01T03:39:56.521443+00:00
+
+Closedarchive2026-12-01T03:38:27.244905+00:00, SHA422e3cea512ed8b88b595aae51afbf3d899a1d5cd32941739fe06e31de7aec4e, savedonceaslibfile_41a0452a9f308191b7d9c8d144d8cae9. Fresh71RAW origins and selected old guards validated, with all global completion flags false. Direct writer followup messages must now be sent and their actual communication recorded; this audit alone is not a delivered message. Formal47notbefore2026-12-01T04:04:08.756552+00:00; nextcheckpointnotbefore2026-12-01T04:23:27.244905+00:00. Continue orderedPart1.
+
+### Actual checkpoint71 continuation release — 2026-12-01T03:41:16.043321+00:00
+
+All three followup releases were delivered after saved/helper commit aec47fd9f611fd12d313cbd317e335ce7786db85a59f7e9a85acd053dac131e0. The complete checkpoint was linked exactly once. Current71 helper SHA 9dfa0fd10cf853921a0f92e022916401772484ce3e04cf59e3e4c885f9e9c715. Kernel resumes exact compact-moment whole comparisons, positivity the submersion scope, homogeneous Euler/positive-dilation equivalence, root the interval constant/affine component. Fresh47 holds target03:57UTC, separate from the ended71 holds. Actual46 remains no-movement streak1; formal47notbefore04:04:08.756552UTC. Next scheduled checkpoint cannot precede2026-12-01T04:23:27.244905+00:00. Continue now; stop only on the task rules.
+
+### Formal progress review 47 — 2026-12-01T05:04:18.720049+01:00
+
+Every open part, chapter and known unit is listed in `progress/review_047/OPEN_ROWS.tsv`, with its actual state and remaining gate. There are 10 part rows, 65 chapter rows and 26158 unit rows. The dated main questions and strongest recorded reductions are in `progress/review_047/MAIN_GATES.jsonl`.
+
+Compared with Previous immutable formal review snapshot. There are 0 status changes of already-known rows, recorded individually in `progress/review_047/STATUS_TRANSITIONS.tsv`. Newly discovered rows (0), packaging and bibliography additions are not counted as movement. Verified strict main-gate reductions=0, with exact source-backed witness `none`. Movement=False; consecutive no-movement reviews=2; decision=stop-and-finish-state-tables. All changes are editorial/proposed; no part or chapter is complete and zero recursive whole-proof certificates are claimed.
+
+### Terminal state after the actual stopping decision — 2026-12-01T04:06:10.557939+00:00
+
+# Terminal state after the actual stop review
+
+The work stopped under the user's two-consecutive-no-movement rule. Actual review46 at 2026-12-01T03:04:08.756552+00:00 and review47 at 2026-12-01T04:04:18.720049+00:00 both recorded zero existing-row status transitions and zero verified strict main-gate reductions. The actual decision is `stop-and-finish-state-tables`. This is a terminal delivery of the state reached, not a claim that the reference's acceptance conditions have been met.
+
+## State inventory
+
+All 20545 reviewed units remain proposed: 6614 original sweep records and 13931 recovered units. 5613 original records remain unreviewed. The graph has 70898 reviewed edges; 16002 original bindings and 1493 original references remain pending. There are 23672 check events, whose recorded types do not imply recursive certification.
+
+No part or chapter is accepted complete. The ordered editorial pass remains in Part1. There are zero full recursive proof certificates, one individual confirmed gap and zero chapter-wide gap certificates. Coverage records 429 source files read in full, 96 partially or comparatively read, and 309 not reported read. These are reading records, not accepted chapter coverage.
+
+Every one of the 26158 known unit rows, 65 chapter rows and 10 part rows has its dated state and remaining gate in `progress/review_047/OPEN_ROWS.tsv`. `progress/review_047/MAIN_GATES.jsonl` records all six main questions and retained proved reductions. `RECORD_STATUS.tsv`, `EDGE_ACCOUNTING.tsv` and `REFERENCE_STATUS.jsonl` retain every original record or obligation with its current disposition and reason. `REPORT.md` is the unchanged validated aggregate report; this terminal note and `PROGRESS_DECISION.json` give the later stopping decision.
+
+## Remaining main questions
+
+### Units, exact cuts and placement
+
+Read and decide 5613 known original rows, recover every additional proved result in the remaining source material, and finish all acceptance fields.
+
+### Single homes and OA zone policy
+
+Complete cross-course and cross-reference comparisons for every remaining result; settle exact OA homes rather than substitute related headings.
+
+### Dependencies and unresolved references
+
+Adjudicate 16002 original bindings and 1493 original unresolved references, read all implicit uses, and close the prerequisite frontier.
+
+### Original attribution
+
+For every mathematical result verify original authors, work, year and exact scope, including the explicitly recorded earlier sources and stronger lesson components. Modern exposition, a download or a new bibliography record alone does not close this gate or count as progress movement.
+
+### Chapters and standard-material gaps
+
+Finish the source coverage and compare the standard material chapter by chapter before certifying missing results with exact sources and prerequisite units.
+
+### Recursive independent proof checking
+
+After the ordered editorial pass, derive every proof step before reading it, recursively verify dependencies, compare, settle disagreements and record the strongest true corrections.
+
+## Evidence and continuation boundary
+
+All attempts, failed builds, scoped comparisons, source locators, exact commands and source-excluded outputs remain in the archive. `audit/REVIEW47_POST71_DELTA_VALIDATION.json` identifies the last four scope amendments, one component edge and four targeted events exactly. The submersion and compact-moment home comparisons remain supporting evidence without an asserted whole merge or formal reduction. Scoped historical cores remain distinct from unresolved priority for stronger compound statements. No untried approach is represented as exhausted.
+
+All writers remain held. No automatic next review, checkpoint or substantive work is authorized by this terminal state. A later expressly authorized continuation should begin with these open rows and gates, the current ledger/report, and the preserved actual source evidence, without treating the proposed registry as complete.
+

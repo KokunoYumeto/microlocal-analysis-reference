@@ -5079,6 +5079,75 @@ Indeed, apply graph continuity Theorem 5.1 of Graph operators, continuity and Eg
 \begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}sobolev-\allowbreak{}propagation/\allowbreak{}sobolev-\allowbreak{}regularity-\allowbreak{}along-\allowbreak{}real-\allowbreak{}characteristics.\allowbreak{}md:\allowbreak{}13-\allowbreak{}34}
 \unituses{\ref{ma:microlocal-sobolev-tests-elliptic-order-zero-membership}, \ref{ma:microlocal-sobolev-tests-elliptic-order-shift}, \ref{ma:microlocal-sobolev-tests-weighted-fourier-cone-membership}, \ref{ma:canonical-graph-sobolev-equivalence-elliptic-graph-order-equivalence}}\end{unitnotes}
 
+\section{Noncharacteristic operation calculus}
+\begin{standing}Domains are open Euclidean sets, pairings complex linear, Fourier transform exp(-i x dot xi) and inverse factor(2pi)\textasciicircum{}(-\allowbreak{}dimension).\allowbreak{} A closed cone is closed relative to the nonzero cotangent space. L0=1, L is positive nondecreasing, k<=Lk and L(k+1)<=Q Lk. W\_L denotes the derivative-growth wavefront; W\_infinity denotes ordinary smooth wavefront and is not an extra growth sequence. The extended W\_L set adjoins only support-times-zero for a single distribution. Convergence cones instead adjoin full base zero sections, because smooth approximations need not share the exact support of their limit. Properness is always a condition on the specified closed support set, relative to the open domains. All smooth convergence assertions are sequential for the explicitly defined conic convergence; no stronger arbitrary-net topology is asserted. \end{standing}
+\begin{proposition}[Noncharacteristic pullbacks and proper integration obey their precisely admissible calculus identities\unittag{01CD}]\label{ma:noncharacteristic-pullbacks-and-proper-integration-obey-their-precisely-admissible-calculus-identities-an01}
+Let \(F:X\to Y\) and \(G:Y\to Z\) be smooth maps.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  If \(u\in\mathcal D'_\Gamma(Z)\), \(\Gamma\cap N_G=\varnothing\), and \(G^\sharp\Gamma\cap N_F=\varnothing\), then \((G\circ F)^*u\) is defined and
+  \begin{equation*}
+F^*(G^*u)=(G\circ F)^*u.
+\tag{C1}
+\end{equation*}
+  The identity map has identity pullback.
+\item
+  If \(u\in\mathcal D'_\Gamma(Y)\) and \(\Gamma\cap N_F=\varnothing\), then in Euclidean coordinates
+  \begin{equation*}
+\partial_{x_j}(F^*u)
+      =\sum_{k=1}^{\dim Y}(\partial_{x_j}F_k)\,
+                                     F^*(\partial_{y_k}u).
+\tag{C2}
+\end{equation*}
+  Pullback is linear and \(F^*(a u)=(a\circ F)F^*u\) for every smooth \(a\) on \(Y\).
+\item
+  Let \(u_i\in\mathcal D'_{\Gamma_i}(Y)\), \(i=1,2\), with no opposite nonzero covectors between \(\Gamma_1,\Gamma_2\). Suppose, at every \(x\in X\),
+  \begin{equation*}
+\begin{gathered}
+   (F(x),\xi_i)\in\Gamma_i\cup(Y\times\{0\}),\\
+   DF(x)^T(\xi_1+\xi_2)=0
+         \quad\Longrightarrow\quad \xi_1=\xi_2=0 .
+   \end{gathered}
+\tag{C3}
+\end{equation*}
+  Then all the operations in
+  \begin{equation*}
+F^*(u_1u_2)=(F^*u_1)(F^*u_2)
+\tag{C4}
+\end{equation*}
+  are defined.
+\item
+  For the projection \(p:X\times Y\to X\), with support proper over \(X\), integration commutes with output derivatives and smooth output multipliers:
+  \begin{equation*}
+\partial_{x_j}p_*w=p_*(\partial_{x_j}w),\qquad
+   a\,p_*w=p_*((a\circ p)w).
+\tag{C5}
+\end{equation*}
+  For \(w\) on \(X\times Y\times Z\) supported in a closed set proper over \(X\), integration over \(Y,Z\) agrees with either iterated order.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The conic image \(G^\sharp\Gamma\) is closed off zero by Lemma 3. At a covector \(\zeta\in\Gamma\) over \(G(F(x))\), normal exclusion for \(G\) makes \(\eta=DG(F(x))^T\zeta\) nonzero. Normal exclusion for \(F\) then makes \(DF(x)^T\eta\) nonzero. This is exactly the normal exclusion for \(G\circ F\). Approximate \(u\) by the smooth sequence of Lemma 3 in its fixed cone \(\Gamma\). Successive conically continuous pullbacks converge to the left side of (C1), and the pullback by \(G\circ F\) converges to its right side. The smooth identities and uniqueness of distributional limits prove (C1). The same argument applied to the identity map gives its assertion.
+
+Differentiation is conically continuous in the same cone, as proved in Theorem 4. Multiplication by a fixed smooth function is also conically continuous, by that theorem with the other cone empty. Apply these two facts and pullback continuity to the smooth chain rule for an approximating sequence; this gives (C2), with every component and coefficient displayed. The smooth linearity and multiplier identities pass to the limit in the same way.
+
+For part 3 put
+\[
+ \Sigma=\{(y,\xi_1+\xi_2):
+        (y,\xi_i)\in\Gamma_i\cup(Y\times\{0\}),
+                              \ \xi_1+\xi_2\ne0\}.
+\]
+The no-opposition condition makes \(\Sigma\) closed off zero, by the compact normalization argument in Theorem 4. Condition (C3), first with one \(\xi_i=0\), excludes \(N_F\) from each input cone. For a nonzero sum, it excludes \(N_F\) from \(\Sigma\) as well. It also excludes opposite nonzero covectors between \(F^\sharp\Gamma_1\) and \(F^\sharp\Gamma_2\): such a pair would arise from \(\xi_1,\xi_2\) with \(DF^T(\xi_1+\xi_2)=0\), contrary to (C3).
+
+Choose smooth conic approximations to the two inputs. Their products converge conically in \(\Sigma\) by Theorem 4, so their pullbacks converge to the left side of (C4). The individual pullbacks converge in \(F^\sharp\Gamma_i\), where product continuity gives the right side. Equality holds before the limit and therefore after it. These pullback arguments are local on compact neighborhoods; the maps need not be proper or invertible.
+
+For (C5), choose one compact cutoff \(\psi(y)\) equal to one near the support over a compact neighborhood of the output test \(\phi\). Then the derivative pairings on both sides are \(-\langle w,(\partial_{x_j}\phi)\psi\rangle\). The multiplier pairings on both sides are \(\langle w,a\phi\psi\rangle\). For three factors the proper-support hypothesis permits two such cutoffs \(\psi(y),\theta(z)\), with their product equal to one near every contributing support point over that neighborhood. Each order, and direct integration, pairs with \(\phi\) as \(\langle w,\phi\psi\theta\rangle\). Intermediate integration is allowed: a support proper over \(X\) is proper over either \(X\times Y\) or \(X\times Z\); after projecting, its remaining support is proper over \(X\), by the compact-image property. Locality makes the cutoff choices immaterial, as in Theorem 2. A zero-dimensional factor reduces to the scalar cases described below, with empty derivative sums.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}keeping-\allowbreak{}zero-\allowbreak{}covectors-\allowbreak{}in-\allowbreak{}kernel-\allowbreak{}operations.\allowbreak{}md:\allowbreak{}177-\allowbreak{}217}
+\unituses{\ref{ma:conic-smooth-approximation-makes-tensor-pullback-and-proper-integration-sequentially-continuous-an01}, \ref{ma:the-no-opposition-condition-defines-a-product-with-calculus-and-jointly-admissible-associativity-an01}, \ref{ma:a-distribution-with-proper-projection-support-has-a-cutoff-independent-pushforward-an01}, \ref{ma:the-normal-set-and-nonzero-cotangent-transport-of-a-differentiable-map-an01}, \ref{ma:noncharacteristic-smooth-pullback-and-its-exact-submersion-case-an01}, \ref{ma:support-relative-pairings-extend-uniquely-to-smooth-and-finite-regularity-tests-an01}, \ref{ma:local-differentiation-and-multiplication-preserve-support-and-obey-the-full-product-rule-an01}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:proper-projection-integration-commutes-with-output-calculus-and-both-fubini-orders}}\end{unitnotes}
+
 \section{Nto full03}
 \begin{standing}Continuous complex functions on an open real interval and ordinary linear distribution pairing.\end{standing}
 \begin{lemma}[A continuous function equal to a smooth function as a distribution equals it pointwise\unittag{04HZ}]\label{ma:an-04-nirenberg-treves-estimates-and-square-root-commutators-52-a-continuous-function-equal-to-a-smooth-function-as-a-distribution-equals-it-pointwise}

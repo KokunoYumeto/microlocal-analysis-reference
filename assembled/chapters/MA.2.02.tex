@@ -4638,6 +4638,27 @@ For a difference quotient in any parameter coordinate, integrate that pointwise 
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}complex-\allowbreak{}quadratic-\allowbreak{}powers-\allowbreak{}and-\allowbreak{}the-\allowbreak{}cauchy-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}35-\allowbreak{}45}
 \unituses{\ref{ma:joint-complex-laplace-integral-on-the-right-half-planes}, \ref{ma:real-accretivity-of-a-symmetric-matrix-controls-complex-vectors}, \ref{ma:accretive-matrix-determinant-branch}, \ref{ma:strictly-accretive-gaussian-transform}, \ref{ma:inverse-accretivity-and-uniform-quadratic-bounds}, \ref{ma:complex-quadratic-powers-define-regular-tempered-distributions}, \ref{ma:inverse-entry-derivatives-have-uniform-quadratic-ratio-bounds}, \ref{ma:quadratic-power-pairings-are-jointly-holomorphic-with-uniform-test-bounds}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:gamma-reciprocal-product-poles-and-residues}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:polar-integration-from-graph-surface-measure-and-flux}, \ref{ma:polydisk-cauchy-power-series}}\end{unitnotes}
+\begin{standing}Continuous complex angular profiles on S1; u(r,theta)=r\textasciicircum{}-1 a(theta) on R\textasciicircum{}2 minus 0, with the usual locally integrable homogeneous extension at 0. Evenness is antipodal, equivalently a(theta+pi)=a(theta).\allowbreak{} Continuity at 0 is not assumed for a nonzero degree -1 function. Pairings are complex linear and F uses exp(-ix.xi), so F=2pi R with Ra(theta)=a(theta-\allowbreak{}pi/\allowbreak{}2).\allowbreak{} The whole exercise classifies every nonzero Fourier eigenfunction, both pointwise angular eigenspaces and the projections of every continuous even profile. The eigenspaces include 0 as linear spaces but eigenfunctions in the classification are nonzero. No angular Fourier-series convergence, smoothness of the continuous profile, or abstract spectral theorem is assumed.\end{standing}
+\begin{exercise}[Every continuous even degree -1 planar Fourier eigenfunction and both angular projections\unittag{0EMZ}]\label{ma:all-continuous-even-planar-fourier-eigenprofiles}
+Describe every nonzero continuous even degree-\(-1\) Fourier eigenfunction in the plane, including both angular eigenspaces and their projections.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 5.} Set \(Ru=u\circ J\). On even functions \(R^2=I\), and \(F=2\pi R\). Thus
+\[
+ u_+=\tfrac12(u+Ru),\qquad u_-=\tfrac12(u-Ru)
+\]
+have eigenvalues \(2\pi\) and \(-2\pi\). The converse follows from the eigenprojection result after Theorem 2.2. For continuous profiles the angular equalities hold pointwise: a continuous nonzero difference has, after multiplication by a constant phase, strictly positive real part on a small arc, and a nonnegative smooth bump in that arc contradicts a zero distribution. Hence the two spaces are exactly
+\[
+ a(\theta+\pi/2)=a(\theta)
+ \quad\hbox{and}\quad
+ a(\theta+\pi/2)=-a(\theta),
+\]
+respectively. Both imply antipodal evenness after two shifts. For
+\(a=c_0+c_2\cos2\theta+s_2\sin2\theta+c_4\cos4\theta\),
+the positive projection keeps \(c_0,c_4\), and the negative one keeps \(c_2,s_2\). A profile with both nonzero projections is not an eigenprofile.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}planar-\allowbreak{}rotations-\allowbreak{}and-\allowbreak{}angular-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}245-\allowbreak{}245}
+\unituses{\ref{ma:every-even-homogeneous-planar-distribution}, \ref{ma:smooth-exhaustion-of-open-euclidean-sets}}\end{unitnotes}
 \begin{standing}The dimension n is a positive integer. Schwartz tests have every weighted derivative bounded; tempered distributions act complex-linearly without conjugation. Fphi(xi)=integral exp(-i x dot xi)phi(x)dx and Fu(phi)=u(Fphi), so F(partial\_j u)=i xi\_j Fu, F(x\_j u)=i partial\_(xi\_j)Fu, Fdelta0=1, and F inverse=(2pi)\textasciicircum{}(-\allowbreak{}n)F followed by reflection. Ordinary density substitutions use absolute Jacobians. Powers of positive real r use exp(z log r). Every regular distribution is the full locally integrable extension through zero, and no equality is asserted only off zero. h,c are fixed vectors in R\textasciicircum{}n and u belongs to Sprime.\end{standing}
 \begin{lemma}[Fourier translation and modulation hold for every tempered distribution\unittag{02Q7}]\label{ma:fourier-translation-and-modulation-for-every-tempered-distribution}
 For the shifted examples we will use
@@ -4653,6 +4674,60 @@ These follow on tests from
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}complex-\allowbreak{}quadratic-\allowbreak{}powers-\allowbreak{}and-\allowbreak{}the-\allowbreak{}cauchy-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}181-\allowbreak{}185}
 \unituses{\ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:finite-coordinate-product-and-chain-rules}}\end{unitnotes}
+\begin{standing}The ambient space is R\textasciicircum{}2. The complex-valued function u is continuous on R\textasciicircum{}2 minus\{0\}, even under x maps to -x, and u(tx)=t\textasciicircum{}(-1)u(x) for every t>0. Circle measure is unnormalized arclength dtheta. J(x1,x2)=(x2,-x1) is the clockwise quarter-turn, J\textasciicircum{}-1=-J, and absolute Jacobians are used in Lebesgue substitutions. Fphi(xi)=integral exp(-i x dot xi)phi(x)dx; the tempered transpose is complex-linear, Fu(phi)=u(Fphi), with no conjugation. The extension is the regular distribution defined by the resulting locally integrable function through zero; no uniqueness among arbitrary distributions differing by point-supported terms is claimed.\end{standing}
+\begin{theorem}[Continuous even planar profiles have the quarter-turn Fourier transform\unittag{0EN0}]\label{ma:continuous-even-degree-minus-one-planar-fourier-quarter-turn}
+Suppose \(u\) is continuous off zero, \(u(-x)=u(x)\), and \(u(tx)=t^{-1}u(x)\) for \(t>0\). Then \(u\) has a regular tempered extension through zero and
+\begin{equation*}
+Fu(\xi)=2\pi u(J\xi).
+\tag{2.1}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+The profile \(a(\omega)=u(\omega)\) is bounded and even. Polar integration gives
+\begin{equation*}
+u(\psi)=\int_{S^1}a(\omega)
+                 \int_0^\infty\psi(r\omega)\,dr\,d\omega.
+\tag{2.2}
+\end{equation*}
+For \(p_2(\psi)=\sup_x(1+|x|^2)|\psi(x)|\), the absolute integral is at most
+\((\pi/2)\|a\|_1p_2(\psi)\), using the arctangent integral
+\(\int_0^\infty(1+r^2)^{-1}dr=\pi/2\).
+The integral of \(|u|\) on a radius-\(R\) ball is \(R\|a\|_1\). These statements prove local integrability and temperedness.
+
+For \(\phi\in\mathcal S(\mathbb R^2)\), define
+\(g_\omega(s)=\int_{\mathbb R}\phi(s\omega+tJ\omega)\,dt\).
+This is a one-dimensional Schwartz function, with seminorms bounded uniformly in \(\omega\). In detail, its \(m\)-th \(s\)-derivative is the integral of \((\omega\cdot\nabla)^m\phi\); expand the finite binomial sum. With \(\langle t\rangle=(1+t^2)^{1/2}\),
+\[
+ \langle s\rangle^M\langle t\rangle^2
+       \le\langle(s,t)\rangle^{M+2}
+\]
+bounds each term by an integrable multiple of \(\langle t\rangle^{-2}\), uniformly in \(s,\omega\). Dominated difference quotients prove all derivatives and their continuity. Fubini and the orthogonal coordinates \(\eta=s\omega+tJ\omega\) now give
+\(F\phi(r\omega)=F_{\mathbb R}g_\omega(r)\).
+One-dimensional Schwartz inversion at zero therefore proves
+\begin{equation*}
+\int_{\mathbb R}F\phi(r\omega)\,dr
+       =2\pi\int_{\mathbb R}\phi(tJ\omega)\,dt.
+\tag{2.3}
+\end{equation*}
+Both line integrals are absolute and uniformly bounded in direction by fixed seminorms of \(F\phi\) and \(\phi\), respectively.
+
+\textbf{Proof: fold the two half-lines.} Apply (2.2) to \(F\phi\). Evenness of \(a\), antipodal substitution, (2.3), and the same substitution once more give
+\begin{equation*}
+\begin{aligned}
+ Fu(\phi)
+ &=\tfrac12\int_{S^1}a(\omega)
+                  \int_{\mathbb R}F\phi(r\omega)\,dr\,d\omega\\
+ &=\pi\int_{S^1}a(\omega)
+                  \int_{\mathbb R}\phi(tJ\omega)\,dt\,d\omega\\
+ &=2\pi\int_{S^1}a(\omega)
+                  \int_0^\infty\phi(rJ\omega)\,dr\,d\omega.
+ \end{aligned}
+\tag{2.4}
+\end{equation*}
+Every interchange is justified by the preceding uniform absolute bounds. Set \(\nu=J\omega\). Because \(a\) is even, \(a(J^{-1}\nu)=a(J\nu)\). Polar integration identifies the last line with the whole regular distribution \(2\pi u(J\cdot)\), proving (2.1).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}planar-\allowbreak{}rotations-\allowbreak{}and-\allowbreak{}angular-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}65-\allowbreak{}69}
+\unituses{\ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:polar-integration-from-graph-surface-measure-and-flux}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:trigonometry-arctangent-circle-length}}\end{unitnotes}
 \begin{standing}The dimension n is a positive integer. Schwartz tests have every weighted derivative bounded; tempered distributions act complex-linearly without conjugation. Fphi(xi)=integral exp(-i x dot xi)phi(x)dx and Fu(phi)=u(Fphi), so F(partial\_j u)=i xi\_j Fu, F(x\_j u)=i partial\_(xi\_j)Fu, Fdelta0=1, and F inverse=(2pi)\textasciicircum{}(-\allowbreak{}n)F followed by reflection. Ordinary density substitutions use absolute Jacobians. Powers of positive real r use exp(z log r). Every regular distribution is the full locally integrable extension through zero, and no equality is asserted only off zero. sigma\_\allowbreak{}(n-\allowbreak{}1)=2pi\textasciicircum{}(n/\allowbreak{}2)/\allowbreak{}Gamma(n/\allowbreak{}2), r=|x|, and p\_\allowbreak{}(N,k)(phi)=max\_\allowbreak{}(|beta|<=k)sup\_\allowbreak{}x(1+|x|)\textasciicircum{}N|partial\textasciicircum{}beta phi(x)|. Strong convergence of tempered distributions means uniform convergence of pairings on every bounded family of Schwartz tests. Here 0<Re a<n and C\_(n,a) has the displayed Gamma normalization.\end{standing}
 \begin{theorem}[The radial power has its whole Gamma-normalized Fourier transform\unittag{02Q8}]\label{ma:whole-radial-power-fourier-transform-adjunct}
 For \(n\ge1\) and \(0<\operatorname{Re}a<n\), both sides of
@@ -4819,6 +4894,22 @@ At \(3\pi/8\), the determinant is \(-i\). Its principal scalar root is \(e^{-i\p
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}complex-\allowbreak{}quadratic-\allowbreak{}powers-\allowbreak{}and-\allowbreak{}the-\allowbreak{}cauchy-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}196-\allowbreak{}196}
 \unituses{\ref{ma:whole-fourier-transform-of-complex-quadratic-powers}, \ref{ma:accretive-matrix-determinant-branch}, \ref{ma:gamma-reciprocal-product-poles-and-residues}, \ref{ma:whole-radial-power-fourier-transform-adjunct}}\end{unitnotes}
+\begin{standing}On R\textasciicircum{}2 minus 0, u(r,theta)=r\textasciicircum{}-\allowbreak{}1[cos(2theta)+i sin(4theta)] with the usual polar angle and its regular locally integrable extension at 0. Both angular modes are continuous and antipodally even. F uses exp(-ix.xi), complex-linear test transposes and the clockwise quarter turn J(x1,x2)=(x2,-x1), so theta maps to theta-pi/2 and the full transform has factor 2pi. The equality is on all Schwartz tests, including the origin, not merely a pointwise punctured identity. The i coefficient is not conjugated. The two separate components have Fourier eigenvalues-2pi and+2pi; the mixed sum is not itself an eigenfunction.\end{standing}
+\begin{exercise}[The Fourier signs of r\textasciicircum{}-1 times cos2theta plus i sin4theta\unittag{0EN1}]\label{ma:mixed-planar-angular-modes-and-fourier-signs}
+Transform \(r^{-1}[\cos(2\theta)+i\sin(4\theta)]\) and explain the signs of the two components.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 3.} The scalar trigonometric addition formulas give
+\(\cos(2(\theta-\pi/2))=-\cos2\theta\) and
+\(\sin(4(\theta-\pi/2))=\sin4\theta\). Both profiles are antipodally even. Therefore
+\[
+ Fu(r,\theta)=\frac{2\pi}{r}
+               [-\cos2\theta+i\sin4\theta].
+\]
+The positive and negative signs are the two quarter-turn eigenvalues, and the theorem includes the whole locally integrable extension at zero.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}planar-\allowbreak{}rotations-\allowbreak{}and-\allowbreak{}angular-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}241-\allowbreak{}241}
+\unituses{\ref{ma:continuous-even-degree-minus-one-planar-fourier-quarter-turn}, \ref{ma:trigonometry-arctangent-circle-length}}\end{unitnotes}
 \begin{standing}The dimension n is a positive integer. Schwartz tests have every weighted derivative bounded; tempered distributions act complex-linearly without conjugation. Fphi(xi)=integral exp(-i x dot xi)phi(x)dx and Fu(phi)=u(Fphi), so F(partial\_j u)=i xi\_j Fu, F(x\_j u)=i partial\_(xi\_j)Fu, Fdelta0=1, and F inverse=(2pi)\textasciicircum{}(-\allowbreak{}n)F followed by reflection. Ordinary density substitutions use absolute Jacobians. Powers of positive real r use exp(z log r). Every regular distribution is the full locally integrable extension through zero, and no equality is asserted only off zero. B is complex symmetric with Re B positive definite. Independent parameters are a and the symmetric matrix entries, with 0<Re a<n. Q\_B(x)=x\textasciicircum{}T B x, K\_B(xi)=xi\textasciicircum{}T B\textasciicircum{}-1 xi. On the right half-plane ell(z)=log|z|+i Arg z with Arg in(-pi/2,pi/2). All scalar quadratic powers use this ell. The canonical holomorphic matrix root g(B)\textasciicircum{}2=det B is positive on real positive matrices, satisfies g(tB)=t\textasciicircum{}(n/2)g(B) for t>0 and g(B\textasciicircum{}-1)=1/g(B). C\_\allowbreak{}(n,a)=2\textasciicircum{}(n-\allowbreak{}a)pi\textasciicircum{}(n/\allowbreak{}2)Gamma((n-\allowbreak{}a)/\allowbreak{}2)/\allowbreak{}Gamma(a/\allowbreak{}2), with Gamma normalized by its proved Euler integral and nonvanishing reciprocal product. n=3, a=2; for real s, Q\_s=|x|\textasciicircum{}2+2isx1x2 and P\_\allowbreak{}s=xi1\textasciicircum{}2+xi2\textasciicircum{}2-\allowbreak{}2isxi1xi2+(1+s\textasciicircum{}2)xi3\textasciicircum{}2.\allowbreak{}\end{standing}
 \begin{exercise}[Exercise: differentiate a quadratic parameter through the physical origin\unittag{02QE}]\label{ma:differentiate-a-coupled-quadratic-through-its-singularity-exercise}
 On \(\mathbb R^3\), put \(Q_s(x)=|x|^2+2isx_1x_2\), \(s\in\mathbb R\). Transform \(Q_s^{-1}\) for all \(s\), differentiate at zero and deduce the transform of \(x_1x_2/|x|^4\). Justify differentiation at the physical origin.
@@ -4896,6 +4987,27 @@ The exponential multiplier preserves Schwartz seminorms by its bounded derivativ
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}radial-\allowbreak{}powers-\allowbreak{}and-\allowbreak{}the-\allowbreak{}logarithmic-\allowbreak{}endpoint.\allowbreak{}md:\allowbreak{}99-\allowbreak{}104}
 \unituses{\ref{ma:whole-radial-power-fourier-transform-adjunct}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}Ambient R². u(x)=|x1|/|x|² off 0 is interpreted as its regular locally integrable tempered extension. For epsilon>0, a\_\allowbreak{}epsilon(theta)=sqrt(cos²(theta)+epsilon²), and u\_epsilon(r omega)=a\_\allowbreak{}epsilon(omega)/\allowbreak{}r.\allowbreak{} Circle measure is unnormalized arclength; p2(phi)=sup\_\allowbreak{}x(1+|x|²)|phi(x)|.\allowbreak{} All estimates hold for every Schwartz test. F has negative exponential phase and the complex-linear distribution transpose; J(x1,x2)=(x2,-x1). The nonsmooth limiting profile is continuous and even, so no differentiability of that profile is assumed.\end{standing}
+\begin{exercise}[Whole transform of |x1|/|x|² and explicit smooth-profile approximation errors\unittag{0EN2}]\label{ma:absolute-coordinate-planar-fourier-transform-and-explicit-profile-errors}
+For \(u(x)=|x_1|/|x|^2\), find the whole transform. For \(\varepsilon>0\), approximate its profile by \(\sqrt{\cos^2\theta+\varepsilon^2}\). Give explicit errors, measured by \(p_2(\phi)\), for both the distributions and their transforms.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 4.} The continuous even profile \(|\cos\theta|\) gives
+\[
+ Fu(\xi)=2\pi|\xi_2|/|\xi|^2.
+\]
+For real \(t\), squaring nonnegative quantities proves
+\(|t|\le\sqrt{t^2+\varepsilon^2}\le |t|+\varepsilon\).
+The profile error has \(L^1\) norm at most \(2\pi\varepsilon\). Apply (2.9) to obtain
+\[
+ |(u_\varepsilon-u)(\phi)|\le\pi^2\varepsilon p_2(\phi),
+ \qquad
+ |(Fu_\varepsilon-Fu)(\phi)|\le2\pi^3\varepsilon p_2(\phi).
+\]
+These bounds are uniform on every bounded Schwartz family. The transformed density retains a corner along the nonzero \(\xi_1\)-axis: with \(\xi_1\ne0\) fixed, the two one-sided \(\xi_2\)-derivatives at zero are \(2\pi/\xi_1^2\) and \(-2\pi/\xi_1^2\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}planar-\allowbreak{}rotations-\allowbreak{}and-\allowbreak{}angular-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}243-\allowbreak{}243}
+\unituses{\ref{ma:continuous-even-degree-minus-one-planar-fourier-quarter-turn}, \ref{ma:every-even-homogeneous-planar-distribution}}\end{unitnotes}
 \begin{standing}The dimension n is a positive integer. Schwartz tests have every weighted derivative bounded; tempered distributions act complex-linearly without conjugation. Fphi(xi)=integral exp(-i x dot xi)phi(x)dx and Fu(phi)=u(Fphi), so F(partial\_j u)=i xi\_j Fu, F(x\_j u)=i partial\_(xi\_j)Fu, Fdelta0=1, and F inverse=(2pi)\textasciicircum{}(-\allowbreak{}n)F followed by reflection. Ordinary density substitutions use absolute Jacobians. Powers of positive real r use exp(z log r). Every regular distribution is the full locally integrable extension through zero, and no equality is asserted only off zero. sigma\_\allowbreak{}(n-\allowbreak{}1)=2pi\textasciicircum{}(n/\allowbreak{}2)/\allowbreak{}Gamma(n/\allowbreak{}2), r=|x|, and p\_\allowbreak{}(N,k)(phi)=max\_\allowbreak{}(|beta|<=k)sup\_\allowbreak{}x(1+|x|)\textasciicircum{}N|partial\textasciicircum{}beta phi(x)|. Strong convergence of tempered distributions means uniform convergence of pairings on every bounded family of Schwartz tests. Here n=3.\end{standing}
 \begin{lemma}[The two basic three-dimensional radial Fourier constants\unittag{02QH}]\label{ma:three-dimensional-radial-fourier-constants-adjunct}
 The Gamma integral gives \(\Gamma(1)=1\); the substitution \(s=r^2\) and Gaussian mass give \(\Gamma(1/2)=\sqrt\pi\). Thus in dimension three,
@@ -4972,6 +5084,40 @@ Then \(B^TB=Q\), \(B^{-1}B^{-T}=Q^{-1}\), and \(\det B=\sqrt{\det Q}>0\), by det
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}planar-\allowbreak{}rotations-\allowbreak{}and-\allowbreak{}angular-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}13-\allowbreak{}21}
 \unituses{\texttt{OA:\allowbreak{}NCG-\allowbreak{}FOLIATIONS/\allowbreak{}characteristic-\allowbreak{}classes-\allowbreak{}and-\allowbreak{}the-\allowbreak{}weil-\allowbreak{}homomorphism\#\allowbreak{}7}, \ref{ma:linear-fourier-substitution-for-arbitrary-tempered-distributions}, \ref{ma:whole-radial-power-fourier-transform-adjunct}, \ref{ma:finite-determinant-and-elimination}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{standing}Complex-linear tempered pairings on R2, negative Fourier phase, inverse normalization(2pi)\textasciicircum{}(-\allowbreak{}2), J(x1,x2)=(x2,-x1). The regular locally integrable tempered function is u(x)=(x1²-\allowbreak{}x2²)/\allowbreak{}|x|³ off 0, B has rows(1,2),(3,1), detB=-5, and w=u composed with B. Values at 0 are immaterial for the regular distributions. The exact expression is 2pi(3xi1²+2xi1xi2-\allowbreak{}8xi2²)/\allowbreak{}(5xi1²-\allowbreak{}10xi1xi2+10xi2²)\textasciicircum{}(3/\allowbreak{}2).\allowbreak{} Both full all-test Fourier routes and the role of absolute determinant are required; negative scalar homogeneity is derived from positive homogeneity and evenness. No orientation sign or unspecified point-supported correction is added.\end{standing}
+\begin{exercise}[A negative-determinant linear substitution gives the same full planar Fourier transform by both exact rules\unittag{0EN3}]\label{ma:negative-determinant-planar-quadrupole-has-matching-fourier-routes}
+Let \(u(x)=(x_1^2-x_2^2)/|x|^3\), \(B=\begin{pmatrix}1&2\\3&1\end{pmatrix}\), and \(w(x)=u(Bx)\). Calculate \(Fw\) both by the linear transformation rule and by the quarter-turn theorem. Resolve the negative determinant explicitly.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 2.} The profile of \(u\) is \(\cos2\theta\), so it is even and continuous. Since \(\det B=-5\), the linear rule gives
+\[
+ Fw(\xi)=\frac{2\pi}{5}u(JB^{-T}\xi).
+\]
+For \(B=\begin{pmatrix}b&c\\d&e\end{pmatrix}\), direct multiplication of
+\(B^{-T}=(\det B)^{-1}\begin{pmatrix}e&-d\\-c&b\end{pmatrix}\)
+gives \(JB^{-T}=(\det B)^{-1}BJ\). Evenness and positive homogeneity imply \(u(ty)=|t|^{-1}u(y)\) for every real \(t\ne0\). Thus \(u(-BJ\xi/5)=5u(BJ\xi)\), cancelling the factor \(1/5\). Writing out \(BJ\xi\) gives
+\[
+ Fw(\xi)=2\pi
+ \frac{(\xi_2-2\xi_1)^2-(3\xi_2-\xi_1)^2}
+      {[(\xi_2-2\xi_1)^2+(3\xi_2-\xi_1)^2]^{3/2}}.
+\]
+Alternatively \(w\) itself has all the hypotheses of Theorem 2.1, which gives \(Fw=2\pi w(J\cdot)\) immediately. Both calculations use \(|\det B|\); orientation reversal changes no integration sign.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}planar-\allowbreak{}rotations-\allowbreak{}and-\allowbreak{}angular-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}239-\allowbreak{}239}
+\unituses{\ref{ma:linear-fourier-substitution-for-arbitrary-tempered-distributions}, \ref{ma:continuous-even-degree-minus-one-planar-fourier-quarter-turn}}\end{unitnotes}
+\begin{standing}Complex-linear tempered distributions on R2, F with negative phase, G=(2pi)\textasciicircum{}(-2)F reflection, and J(x1,x2)=(x2,-x1). The input v=(xi1²+3xi2²)/\allowbreak{}|xi|³ and output u=(3x1²+x2²)/\allowbreak{}(2pi|x|³) are their regular locally integrable tempered extensions through0. Both are continuous off 0, even and positively homogeneous of degree-1. The required inverse equality and forward verification hold on all Schwartz tests.\end{standing}
+\begin{exercise}[An explicit even planar inverse transform and its full forward verification\unittag{0EN4}]\label{ma:planar-degree-minus-one-inverse-transform-normalization-example}
+Invert \(v(\xi)=(\xi_1^2+3\xi_2^2)/|\xi|^3\), and verify the answer with \(F\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution 7.} Formula (2.8) gives
+\[
+ Gv(x)=\frac{x_2^2+3x_1^2}{2\pi|x|^3}.
+\]
+Applying \(F\) again gives \(v(J^2\xi)=v(-\xi)=v(\xi)\). This verifies the normalization and the entire distribution.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}planar-\allowbreak{}rotations-\allowbreak{}and-\allowbreak{}angular-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}249-\allowbreak{}249}
+\unituses{\ref{ma:every-even-homogeneous-planar-distribution}, \ref{ma:continuous-even-degree-minus-one-planar-fourier-quarter-turn}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
 \begin{standing}The dimension n is a positive integer. Schwartz tests have every weighted derivative bounded; tempered distributions act complex-linearly without conjugation. Fphi(xi)=integral exp(-i x dot xi)phi(x)dx and Fu(phi)=u(Fphi), so F(partial\_j u)=i xi\_j Fu, F(x\_j u)=i partial\_(xi\_j)Fu, Fdelta0=1, and F inverse=(2pi)\textasciicircum{}(-\allowbreak{}n)F followed by reflection. Ordinary density substitutions use absolute Jacobians. Powers of positive real r use exp(z log r). Every regular distribution is the full locally integrable extension through zero, and no equality is asserted only off zero. B is complex symmetric with Re B positive definite. Independent parameters are a and the symmetric matrix entries, with 0<Re a<n. Q\_B(x)=x\textasciicircum{}T B x, K\_B(xi)=xi\textasciicircum{}T B\textasciicircum{}-1 xi. On the right half-plane ell(z)=log|z|+i Arg z with Arg in(-pi/2,pi/2). All scalar quadratic powers use this ell. The canonical holomorphic matrix root g(B)\textasciicircum{}2=det B is positive on real positive matrices, satisfies g(tB)=t\textasciicircum{}(n/2)g(B) for t>0 and g(B\textasciicircum{}-1)=1/g(B). C\_\allowbreak{}(n,a)=2\textasciicircum{}(n-\allowbreak{}a)pi\textasciicircum{}(n/\allowbreak{}2)Gamma((n-\allowbreak{}a)/\allowbreak{}2)/\allowbreak{}Gamma(a/\allowbreak{}2), with Gamma normalized by its proved Euler integral and nonvanishing reciprocal product. n=3, Q(x)=|x|\textasciicircum{}2+2ix1x2, h=(1,-2,0), b=(2,0,-1), and v=exp(-ib dot x)/Q(3(x-h)).\end{standing}
 \begin{exercise}[Exercise: keep phase, scale and shifted root together\unittag{02QK}]\label{ma:quadratic-transform-translation-modulation-and-scale-exercise}
 Let \(Q(x)=|x|^2+2ix_1x_2\), \(h=(1,-2,0)\), \(b=(2,0,-1)\). Find the whole transform of
@@ -5076,6 +5222,41 @@ Its absolute radial bound at zero is \(r^{|\alpha|-1}\) times a test supremum; i
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}radial-\allowbreak{}powers-\allowbreak{}and-\allowbreak{}the-\allowbreak{}logarithmic-\allowbreak{}endpoint.\allowbreak{}md:\allowbreak{}123-\allowbreak{}129}
 \unituses{\ref{ma:whole-radial-power-fourier-transform-adjunct}, \ref{ma:strong-holomorphic-radial-subtraction-near-the-critical-pole}, \ref{ma:fourier-constant-term-of-the-critical-radial-finite-part}, \ref{ma:nonzero-monomials-remove-the-critical-subtraction}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
+\begin{standing}Ambient R². u(x)=|x1|/|x|² is its whole regular tempered extension. The fixed Schwartz test is phi(xi)=exp(-\allowbreak{}xi1²-\allowbreak{}4xi2²).\allowbreak{} F has phase exp(-i x dot xi), and Fu(phi)=u(Fphi) is the complex-linear transpose without conjugation or an extra inverse-Fourier factor. Circle measure is unnormalized arclength. All displayed spatial and frequency integrals are whole absolutely convergent Lebesgue pairings, and radial variables range over[0,infinity). Gaussian square roots are positive.\end{standing}
+\begin{exercise}[Anisotropic Gaussian pairing of the planar |x1|/|x|² transform in both variables\unittag{0EN5}]\label{ma:anisotropic-gaussian-pairing-of-absolute-coordinate-kernel}
+Evaluate the pairing of \(F(|x_1|/|x|^2)\) with \(\phi(\xi)=e^{-\xi_1^2-4\xi_2^2}\), once in each variable. Reduce both absolute integrals to the same elementary one-dimensional integral.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 8.} The frequency calculation from Solution 4 is
+\[
+ \begin{aligned}
+ Fu(\phi)
+ &=2\pi\int_0^{2\pi}|\sin\theta|
+       \int_0^\infty e^{-r^2(1+3\sin^2\theta)}\,dr\,d\theta\\
+ &=\pi\sqrt\pi\int_0^{2\pi}
+       \frac{|\sin\theta|}{\sqrt{1+3\sin^2\theta}}\,d\theta
+ =4\pi\sqrt\pi I,
+ \end{aligned}
+\]
+where \(I=\int_0^1(4-3t^2)^{-1/2}\,dt\), using \(t=\cos\theta\) on the first quadrant and symmetry. To evaluate \(I\), put \(t=(2/\sqrt3)\sin s\), \(0\le s\le\pi/3\). This is a strictly increasing smooth substitution with positive cosine; its differential cancels the square root, giving \(I=\pi/(3\sqrt3)\). The endpoint identity \(\sin(\pi/3)=\sqrt3/2\) follows from the scalar trigonometric formulas.
+
+Independently, product Gaussian integration gives
+\(F\phi(x)=(\pi/2)e^{-x_1^2/4-x_2^2/16}\).
+With \(p(\theta)=(1+3\cos^2\theta)/16\), polar integration yields
+\[
+ \begin{aligned}
+ u(F\phi)
+ &=\frac{\pi\sqrt\pi}{4}
+        \int_0^{2\pi}\frac{|\cos\theta|}{\sqrt{p(\theta)}}\,d\theta\\
+ &=\pi\sqrt\pi\int_0^{2\pi}
+        \frac{|\cos\theta|}{\sqrt{1+3\cos^2\theta}}\,d\theta
+ =4\pi\sqrt\pi I.
+ \end{aligned}
+\]
+Here \(t=\sin\theta\) on the first quadrant gives the same integral. Tonelli applies to all these nonnegative integrands, and the radial Gaussian integrals are finite. Both pairings equal \(4\pi^2\sqrt\pi/(3\sqrt3)\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}planar-\allowbreak{}rotations-\allowbreak{}and-\allowbreak{}angular-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}251-\allowbreak{}251}
+\unituses{\ref{ma:absolute-coordinate-planar-fourier-transform-and-explicit-profile-errors}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:polar-integration-from-graph-surface-measure-and-flux}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:trigonometry-arctangent-circle-length}}\end{unitnotes}
 \begin{standing}The dimension n is a positive integer. Schwartz tests have every weighted derivative bounded; tempered distributions act complex-linearly without conjugation. Fphi(xi)=integral exp(-i x dot xi)phi(x)dx and Fu(phi)=u(Fphi), so F(partial\_j u)=i xi\_j Fu, F(x\_j u)=i partial\_(xi\_j)Fu, Fdelta0=1, and F inverse=(2pi)\textasciicircum{}(-\allowbreak{}n)F followed by reflection. Ordinary density substitutions use absolute Jacobians. Powers of positive real r use exp(z log r). Every regular distribution is the full locally integrable extension through zero, and no equality is asserted only off zero. Here n=2, Q is real positive definite and J(xi1,xi2)=(xi2,-\allowbreak{}xi1).\allowbreak{}\end{standing}
 \begin{lemma}[A planar positive quadratic gives the quarter-turn formula\unittag{02QM}]\label{ma:planar-positive-quadratic-quarter-turn-identity}
 This is an equality of whole regular tempered distributions. For \(n=2,a=1\), put \(J(\xi_1,\xi_2)=(\xi_2,-\xi_1)\). Then
@@ -5119,6 +5300,23 @@ The displayed frequency density has modulus \(2\pi/\rho\), so is also locally in
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}complex-\allowbreak{}quadratic-\allowbreak{}powers-\allowbreak{}and-\allowbreak{}the-\allowbreak{}cauchy-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}161-\allowbreak{}166}
 \unituses{\ref{ma:whole-fourier-transform-of-every-nonzero-critical-monomial}, \ref{ma:whole-planar-logarithmic-gradient-as-a-tempered-identity}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}, \ref{ma:polar-integration-from-graph-surface-measure-and-flux}, \ref{ma:euclidean-lebesgue-measure-construction}}\end{unitnotes}
+\begin{standing}Ambient dimension is exactly two. Pairings are complex-linear, F uses exp(-i x dot xi), and J(x1,x2)=(x2,-x1). The input x1/|x|² and output xi1/|xi|² are their whole locally integrable regular tempered extensions, with their values at zero irrelevant. Every identity is on all Schwartz tests. The original even planar quarter-turn theorem is being compared only to diagnose the missing evenness hypothesis; it is not applied to the odd input. No principal value, unspecified point-supported correction, or merely punctured equality is assumed.\end{standing}
+\begin{exercise}[The whole Fourier transform of x1/|x|² and the essential evenness of the planar quarter-turn rule\unittag{0EN6}]\label{ma:an01-planar-exercise6-odd-log-gradient-whole-fourier-transform}
+Compute \(F(x_1/|x|^2)\) on all Schwartz tests and compare it with its proposed quarter-turn expression. Specify the failed hypothesis.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 6.} U051, Theorem 3.1, at \(n=2,\alpha=(1,0)\), gives
+\[
+ F(x_1/|x|^2)=-2\pi i\,\partial_{\xi_1}\log|\xi|.
+\]
+Its whole weak gradient is the regular function \(\xi_1/|\xi|^2\), as fully proved in U051, Lemma 3.3. Explicitly, punctured integration by parts has inner boundary error bounded by \(C\varepsilon|\log\varepsilon|\|\phi\|_\infty\); the gradient is locally integrable, so this error tends to zero. Schwartz decay controls the outer boundary. Consequently
+\[
+ F(x_1/|x|^2)=-2\pi i\,\xi_1/|\xi|^2.
+\]
+The quarter-turn expression would be \(2\pi\xi_2/|\xi|^2\), different already at \((1,0)\). The input is odd, so the antipodal folding in (2.4) is unavailable.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}planar-\allowbreak{}rotations-\allowbreak{}and-\allowbreak{}angular-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}247-\allowbreak{}247}
+\unituses{\ref{ma:whole-fourier-transform-of-every-nonzero-critical-monomial}, \ref{ma:whole-planar-logarithmic-gradient-as-a-tempered-identity}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:sphere-area-and-circle-second-moment-from-independent-gaussian}}\end{unitnotes}
 \begin{standing}The dimension n is a positive integer. Schwartz tests have every weighted derivative bounded; tempered distributions act complex-linearly without conjugation. Fphi(xi)=integral exp(-i x dot xi)phi(x)dx and Fu(phi)=u(Fphi), so F(partial\_j u)=i xi\_j Fu, F(x\_j u)=i partial\_(xi\_j)Fu, Fdelta0=1, and F inverse=(2pi)\textasciicircum{}(-\allowbreak{}n)F followed by reflection. Ordinary density substitutions use absolute Jacobians. Powers of positive real r use exp(z log r). Every regular distribution is the full locally integrable extension through zero, and no equality is asserted only off zero. sigma\_\allowbreak{}(n-\allowbreak{}1)=2pi\textasciicircum{}(n/\allowbreak{}2)/\allowbreak{}Gamma(n/\allowbreak{}2), r=|x|, and p\_\allowbreak{}(N,k)(phi)=max\_\allowbreak{}(|beta|<=k)sup\_\allowbreak{}x(1+|x|)\textasciicircum{}N|partial\textasciicircum{}beta phi(x)|. Strong convergence of tempered distributions means uniform convergence of pairings on every bounded family of Schwartz tests. Here n=1; P(phi)=integral\_\allowbreak{}0\textasciicircum{}infinity(phi(t)-\allowbreak{}phi(-\allowbreak{}t))/\allowbreak{}t dt.\end{standing}
 \begin{lemma}[The tempered logarithmic derivative gives the sign transform\unittag{02QO}]\label{ma:tempered-logarithmic-derivative-and-sign-transform-adjunct}
 On the line,
@@ -5221,6 +5419,26 @@ Reflect by \(R=\operatorname{diag}(1,-1)\). U052's full linear substitution rule
 \end{lemma}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}complex-\allowbreak{}quadratic-\allowbreak{}powers-\allowbreak{}and-\allowbreak{}the-\allowbreak{}cauchy-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}298-\allowbreak{}301}
 \unituses{\ref{ma:whole-planar-cauchy-kernel-fourier-transform}, \ref{ma:linear-fourier-substitution-for-arbitrary-tempered-distributions}}\end{unitnotes}
+\begin{standing}Complex-linear distributions on R2, negative Fourier phase and inverse factor(2pi)\textasciicircum{}(-2). Q has rows(4,1),(1,2), determinant 7 and quadratic form4(x1+x2/\allowbreak{}4)\textasciicircum{}2+(7/\allowbreak{}4)x2².\allowbreak{} The source and transformed functions use their whole regular locally integrable tempered extensions; values at 0 are immaterial. The exact transform is 2pi(2xi1²-\allowbreak{}2xi1xi2+4xi2²)\textasciicircum{}(-\allowbreak{}1/\allowbreak{}2).\allowbreak{} Positivity and the determinant are checked before simplification.\end{standing}
+\begin{exercise}[The whole Fourier transform of a specified positive planar quadratic form\unittag{0EN7}]\label{ma:explicit-positive-planar-quadratic-fourier-transform}
+Transform \((4x_1^2+2x_1x_2+2x_2^2)^{-1/2}\). Verify positivity and display the determinant before simplifying.
+\end{exercise}
+\begin{proof}
+\textbf{Solution 1.} Here \(Q=\begin{pmatrix}4&1\\1&2\end{pmatrix}\), \(\det Q=7\), and
+\[
+ x^TQx=4(x_1+x_2/4)^2+\tfrac74x_2^2>0\quad(x\ne0).
+\]
+Theorem 1.1 gives
+\[
+ \frac{2\pi}{\sqrt7}(\xi^TQ^{-1}\xi)^{-1/2}
+ =2\pi(2\xi_1^2-2\xi_1\xi_2+4\xi_2^2)^{-1/2},
+ \quad
+ Q^{-1}=\tfrac17\begin{pmatrix}2&-1\\-1&4\end{pmatrix}.
+\]
+The inverse quadratic factor contributes \(\sqrt7\), cancelling the absolute Jacobian. These are whole regular tempered distributions by the theorem.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}planar-\allowbreak{}rotations-\allowbreak{}and-\allowbreak{}angular-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}237-\allowbreak{}237}
+\unituses{\ref{ma:real-positive-quadratic-transform-and-planar-quarter-turn-adjunct}}\end{unitnotes}
 \begin{standing}The dimension n is a positive integer. Schwartz tests have every weighted derivative bounded; tempered distributions act complex-linearly without conjugation. Fphi(xi)=integral exp(-i x dot xi)phi(x)dx and Fu(phi)=u(Fphi), so F(partial\_j u)=i xi\_j Fu, F(x\_j u)=i partial\_(xi\_j)Fu, Fdelta0=1, and F inverse=(2pi)\textasciicircum{}(-\allowbreak{}n)F followed by reflection. Ordinary density substitutions use absolute Jacobians. Powers of positive real r use exp(z log r). Every regular distribution is the full locally integrable extension through zero, and no equality is asserted only off zero. n=2; w(x,y)=exp(i(3x-\allowbreak{}2y))/\allowbreak{}((x-\allowbreak{}1)-\allowbreak{}i(y+2)).\allowbreak{}\end{standing}
 \begin{exercise}[Exercise: reflect, translate and modulate the Cauchy kernel\unittag{02QS}]\label{ma:reflected-cauchy-transform-with-shift-and-modulation-exercise}
 Derive the conjugate Cauchy transform by real reflection, then transform

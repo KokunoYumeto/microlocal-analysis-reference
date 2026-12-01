@@ -45,11 +45,13 @@ results it rests on, and the original authors credited. Free to use, under CC0 1
 
 
 
+
+
 ## The assembled chapters (working state)
 
-[`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) (10225 pages) is the reference as far as the review
-has reached: 58 chapters with 18910 units, 10253 of them with their proofs, and 1499
-restatements listed under the unit that is their home. It is the review's checkpoint 63 (30 November 2026), and it
+[`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) (10276 pages) is the reference as far as the review
+has reached: 58 chapters with 18974 units, 10306 of them with their proofs, and 1516
+restatements listed under the unit that is their home. It is the review's final return (1 December 2026), and it
 grows as the review goes on.
 
 **The same units as web pages:** [kokunoyumeto.github.io/microlocal-analysis-reference](https://kokunoyumeto.github.io/microlocal-analysis-reference/), a page
@@ -57,7 +59,7 @@ per section, each result with its proof, the results it uses and those that use 
 check events, and search (built by `build_site.py` from the same cut; numbers as in the PDF). The same content for machines:
 [data](https://kokunoyumeto.github.io/microlocal-analysis-reference/data/) (every unit, use, restatement, credit and check by tag, as CSV and JSON). Every unit has a permanent tag of four
 characters, as in the Stacks project (`Tag MA 00K1`, cited as [MA, Tag 00K1]), with its own address, such as
-[t/00K1/](https://kokunoyumeto.github.io/microlocal-analysis-reference/t/00K1/). All 18,922 tags with their labels are in
+[t/00K1/](https://kokunoyumeto.github.io/microlocal-analysis-reference/t/00K1/). All 18,986 tags with their labels are in
 [`tags/tags`](tags/tags). A tag is never changed or reused; a unit that leaves the reference keeps its tag, listed in
 [`tags/obsolete`](tags/obsolete). In the PDF the head of each unit ends with its tag, which links to the unit's web page.
 
