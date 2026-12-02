@@ -1,7 +1,7 @@
 # Checks of the web pages
 
 The web pages at https://kokunoyumeto.github.io/microlocal-analysis-reference/ are built by script (`build_site.py`) from the same cut of the
-lessons as the PDF, from the review's MA_REFERENCE_reading_20261202T0737Z. Before each deploy these checks run over every page:
+lessons as the PDF, from the review's final return with the reading pass taken in (READING_REFERENCES, checkpoint 08). Before each deploy these checks run over every page:
 
 | Check | What it checks | Result |
 |---|---|---|
