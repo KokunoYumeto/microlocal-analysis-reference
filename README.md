@@ -49,12 +49,14 @@ results it rests on, and the original authors credited. Free to use, under CC0 1
 
 
 
+
+
 ## The assembled chapters (working state)
 
-[`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) (15063 pages) is the reference as far as the review
-has reached: 64 chapters with 25864 units, 15393 of them with their proofs, and 2652
+[`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) (15064 pages) is the reference as far as the review
+has reached: 64 chapters with 25865 units, 15394 of them with their proofs, and 2653
 restatements listed under the unit that is their home. It is the review's final return of 1 December 2026 with the reading pass over every lesson of the reference (364 lesson files) taken in
-(READING_REFERENCES, from its checkpoint 08, 2 December 2026): the pass decided every record the review had left, as 2,607 new units and 899
+(READING_REFERENCES, from its checkpoint ?, 2 December 2026): the pass decided every record the review had left, as 2,607 new units and 898
 restatements under their homes; the lessons' 1,762 exercises were placed by script after the units before them.
 
 **The same units as web pages:** [kokunoyumeto.github.io/microlocal-analysis-reference](https://kokunoyumeto.github.io/microlocal-analysis-reference/), a page
@@ -62,7 +64,7 @@ per section, each result with its proof, the results it uses and those that use 
 check events, and search (built by `build_site.py` from the same cut; numbers as in the PDF). The same content for machines:
 [data](https://kokunoyumeto.github.io/microlocal-analysis-reference/data/) (every unit, use, restatement, credit and check by tag, as CSV and JSON). Every unit has a permanent tag of four
 characters, as in the Stacks project (`Tag MA 00K1`, cited as [MA, Tag 00K1]), with its own address, such as
-[t/00K1/](https://kokunoyumeto.github.io/microlocal-analysis-reference/t/00K1/). All 25,876 tags with their labels are in
+[t/00K1/](https://kokunoyumeto.github.io/microlocal-analysis-reference/t/00K1/). All 25,877 tags with their labels are in
 [`tags/tags`](tags/tags). A tag is never changed or reused; a unit that leaves the reference keeps its tag, listed in
 [`tags/obsolete`](tags/obsolete). In the PDF the head of each unit ends with its tag, which links to the unit's web page.
 

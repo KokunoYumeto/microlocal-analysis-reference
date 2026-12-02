@@ -1,36 +1,50 @@
-INCOMPLETE
+COMPLETE
 
 # Reading the two references
 
-Status at 2026-12-02 04:34 CET. Counts below cover the reviewed material only.
+Status at 2026-12-02 16:39 CET. Checkpoint 08 supplied all of MA and OA 0001–0493. This continuation began with OA 0494. The tables count each reviewed occurrence, including occurrences assigned to an existing home. The check-event totals distinguish stepwise checks, computations, independent proofs and statements carried as background. Final editorial checks resolved five pairs of reciprocal home links and retained 102 undated or version-ambiguous attributions as external citations. OPEN_DECISIONS.md records the affected cases. The current rows and summary tables incorporate these changes.
 
 ## MA
 
-364 of 364 lessons complete, covering 3420 of 3,420 queued records. 2607 new occurrences. 899 homes elsewhere. 72 recorded faults.
+364 of 364 lessons complete, with 3,420 of 3,420 queued records decided, 2,607 additional occurrences, 898 homes elsewhere and 72 recorded faults. Checkpoint 08 reported 2.89 working hours for this reference, or 125.8 completed lessons per hour.
 
-Observed pace over 2.89 hours spent on this reference: 125.8 completed lessons per hour.
+Chapter counts follow references to their homes, including homes in OA. A provisional chapter code is counted with its corresponding chapter.
 
 ### Queued records by kind
 
 | Category | Count |
-| --- | ---: |
+| --- | --- |
 | construction | 34 |
 | corollary | 132 |
 | counterexample | 1 |
-| definition | 38 |
+| definition | 39 |
 | example | 376 |
 | exercise | 29 |
 | lemma | 643 |
-| other | 999 |
+| other | 998 |
 | proposition | 386 |
 | remark | 60 |
 | theorem | 722 |
 
+
+### Additional occurrences by kind
+
+| Category | Count |
+| --- | --- |
+| construction | 53 |
+| corollary | 203 |
+| definition | 29 |
+| example | 210 |
+| lemma | 1946 |
+| proposition | 75 |
+| remark | 7 |
+| theorem | 84 |
+
+
 ### Queued records by chapter
 
 | Category | Count |
-| --- | ---: |
-| External home | 11 |
+| --- | --- |
 | MA.1.01 | 12 |
 | MA.1.02 | 1 |
 | MA.1.03 | 6 |
@@ -41,18 +55,16 @@ Observed pace over 2.89 hours spent on this reference: 125.8 completed lessons p
 | MA.1.09 | 21 |
 | MA.1.10 | 52 |
 | MA.10.01 | 54 |
-| MA.10.02 | 43 |
-| MA.10.03 | 19 |
+| MA.10.02 | 45 |
+| MA.10.03 | 20 |
 | MA.10.04 | 73 |
-| MA.10.05 | 43 |
+| MA.10.05 | 44 |
 | MA.2.01 | 5 |
 | MA.2.02 | 31 |
 | MA.2.03 | 91 |
-| MA.2.04 | 41 |
-| MA.2.04? | 2 |
+| MA.2.04 | 43 |
 | MA.2.05 | 63 |
-| MA.2.06 | 37 |
-| MA.2.06? | 4 |
+| MA.2.06 | 41 |
 | MA.2.07 | 42 |
 | MA.2.08 | 4 |
 | MA.3.01 | 76 |
@@ -67,13 +79,11 @@ Observed pace over 2.89 hours spent on this reference: 125.8 completed lessons p
 | MA.4.04 | 58 |
 | MA.4.05 | 9 |
 | MA.4.06 | 4 |
-| MA.4.07 | 79 |
-| MA.4.07? | 1 |
+| MA.4.07 | 80 |
 | MA.4.08 | 74 |
 | MA.5.01 | 70 |
 | MA.5.02 | 28 |
-| MA.5.03 | 87 |
-| MA.5.03? | 3 |
+| MA.5.03 | 90 |
 | MA.5.04 | 176 |
 | MA.5.05 | 145 |
 | MA.5.06 | 80 |
@@ -87,34 +97,121 @@ Observed pace over 2.89 hours spent on this reference: 125.8 completed lessons p
 | MA.6.06 | 355 |
 | MA.7.01 | 153 |
 | MA.7.02 | 9 |
-| MA.7.03 | 1 |
-| MA.7.03? | 3 |
+| MA.7.03 | 4 |
 | MA.7.04 | 59 |
 | MA.7.05 | 26 |
-| MA.8.01 | 60 |
+| MA.8.01 | 62 |
 | MA.8.02 | 88 |
 | MA.8.03 | 35 |
 | MA.8.04 | 67 |
 | MA.8.05 | 120 |
 | MA.8.06 | 35 |
 | MA.9.01 | 4 |
+| OA.1.01 | 3 |
+| OA.1.02 | 2 |
 
-### Additional units
 
-Kinds: construction (53), corollary (203), definition (29), example (210), lemma (1946), proposition (75), remark (7), theorem (84).
-Chapters: External home (20), MA.1.01 (16), MA.1.02 (8), MA.1.03 (18), MA.1.04 (9), MA.1.05 (6), MA.1.07 (12), MA.1.08 (6), MA.1.09 (11), MA.1.10 (19), MA.10.01 (52), MA.10.02 (71), MA.10.03 (59), MA.10.04 (97), MA.10.05 (67), MA.2.01 (20), MA.2.02 (34), MA.2.03 (38), MA.2.04 (33), MA.2.05 (90), MA.2.06 (30), MA.2.06? (9), MA.2.07 (17), MA.2.08 (7), MA.3.01 (44), MA.3.02 (11), MA.3.03 (1), MA.3.04 (14), MA.3.05 (18), MA.3.06 (3), MA.4.01 (43), MA.4.01? (1), MA.4.02 (89), MA.4.03 (50), MA.4.04 (48), MA.4.04? (5), MA.4.05 (13), MA.4.06 (36), MA.4.07 (51), MA.4.08 (24), MA.5.01 (69), MA.5.02 (50), MA.5.03 (96), MA.5.03? (1), MA.5.04 (40), MA.5.05 (99), MA.5.06 (33), MA.5.07 (47), MA.5.08 (32), MA.6.01 (72), MA.6.02 (67), MA.6.03 (37), MA.6.03? (5), MA.6.04 (99), MA.6.05 (6), MA.6.06 (242), MA.7.01 (54), MA.7.02 (6), MA.7.03 (4), MA.7.04 (25), MA.7.05 (26), MA.8.01 (48), MA.8.02 (79), MA.8.03 (16), MA.8.04 (48), MA.8.05 (86), MA.8.06 (18), MA.9.01 (2).
-
-### Proof states and credits
+### Additional occurrences by chapter
 
 | Category | Count |
-| --- | ---: |
+| --- | --- |
+| MA.1.01 | 16 |
+| MA.1.02 | 8 |
+| MA.1.03 | 18 |
+| MA.1.04 | 10 |
+| MA.1.05 | 6 |
+| MA.1.07 | 12 |
+| MA.1.08 | 6 |
+| MA.1.09 | 11 |
+| MA.1.10 | 19 |
+| MA.10.01 | 52 |
+| MA.10.02 | 80 |
+| MA.10.03 | 60 |
+| MA.10.04 | 97 |
+| MA.10.05 | 70 |
+| MA.2.01 | 20 |
+| MA.2.02 | 34 |
+| MA.2.03 | 38 |
+| MA.2.04 | 32 |
+| MA.2.05 | 90 |
+| MA.2.06 | 39 |
+| MA.2.07 | 17 |
+| MA.2.08 | 7 |
+| MA.3.01 | 44 |
+| MA.3.02 | 11 |
+| MA.3.03 | 1 |
+| MA.3.04 | 14 |
+| MA.3.05 | 18 |
+| MA.3.06 | 3 |
+| MA.4.01 | 45 |
+| MA.4.02 | 89 |
+| MA.4.03 | 50 |
+| MA.4.04 | 53 |
+| MA.4.05 | 13 |
+| MA.4.06 | 36 |
+| MA.4.07 | 50 |
+| MA.4.08 | 24 |
+| MA.5.01 | 69 |
+| MA.5.02 | 50 |
+| MA.5.03 | 97 |
+| MA.5.04 | 40 |
+| MA.5.05 | 99 |
+| MA.5.06 | 33 |
+| MA.5.07 | 47 |
+| MA.5.08 | 32 |
+| MA.6.01 | 72 |
+| MA.6.02 | 67 |
+| MA.6.03 | 42 |
+| MA.6.04 | 99 |
+| MA.6.05 | 6 |
+| MA.6.06 | 242 |
+| MA.7.01 | 54 |
+| MA.7.02 | 6 |
+| MA.7.03 | 4 |
+| MA.7.04 | 25 |
+| MA.7.05 | 26 |
+| MA.8.01 | 48 |
+| MA.8.02 | 79 |
+| MA.8.03 | 16 |
+| MA.8.04 | 48 |
+| MA.8.05 | 86 |
+| MA.8.06 | 18 |
+| MA.9.01 | 2 |
+| OA.1.01 | 1 |
+| OA.1.02 | 5 |
+| OA.1.03 | 1 |
+
+
+### Proof states for all occurrences
+
+| Category | Count |
+| --- | --- |
 | complete | 5733 |
 | conditional | 22 |
 | later-in-text | 36 |
 | not-applicable | 133 |
 | provider-elsewhere | 103 |
 
-Credit entries by basis: lesson (1039), literature (23).
+
+### Credit entries by basis
+
+| Category | Count |
+| --- | --- |
+| lesson | 1034 |
+| literature | 23 |
+
+
+### Check events by type
+
+| Category | Count |
+| --- | --- |
+| carried as background without fault found | 185 |
+| computation or formal certificate | 180 |
+| independent re-proof | 2 |
+| refuted | 2 |
+| targeted proof check | 5652 |
+| used and rechecked in this run | 6 |
+
 
 ### Faults affecting the stated scope or estimate
 
@@ -1837,128 +1934,1542 @@ Credit entries by basis: lesson (1039), literature (23).
 
 ## OA
 
-493 of 1,074 lessons complete, covering 4438 of 11,672 queued records. 3585 new occurrences. 1447 homes elsewhere. 44 recorded faults.
+1074 of 1,074 lessons complete. 11,672 of 11,672 queued records decided. The rows include 10,328 additional occurrences, 3,277 homes elsewhere, and 179 recorded faults.
 
-Observed pace over 3.11 hours spent on this reference: 158.7 completed lessons per hour.
+This continuation completed 581 lessons in 4.47 elapsed working hours (130.0 completed lessons per wall-clock hour across the parallel readers). The earlier run reported 493 lessons in 3.11 hours. Across both reading windows the rate is 141.7 OA lessons/hour. The intervening break is excluded.
+
+### Selected findings from OA 0494 onward
+
+- OA 0516, #2, lines 198–278 and 283–335. The tensor product subtype depends on the surviving period subgroup. The worked input with λ = 1/4 produces type III₁/₂, refuting unconditional preservation of the input parameter.
+- OA 0568, #1, lines 15–44 and 318–320. A two-dimensional algebra of unitary swaps defeats nontracial index selection even for the trivial group. The repaired theorem requires a common two-sided small-input estimate. A trace supplies that estimate.
+- OA 1008, #55, lines 2610–2652. Positive plaque masses may approach zero on a compact transversal. The example explains how a full-support family can produce a finite Radon unit measure while its transverse measure fails to be locally finite.
+- OA 1012, #191, lines 8554–8585, and #217, lines 10440–10477. The comparison of assembly maps needs a sign in dimensions 2 and 3 modulo 4. A separate compact suspension example gives a reduced holonomy K-class outside geometric assembly and limits the generality of a cited surjectivity claim.
+- OA 1073, #N6, lines 1520–1553. The two endpoint states for the A₄ graph agree on the Jones subalgebra and differ on the full graph algebra. This identifies where the cited uniqueness conclusion fails for the algebra used in the lesson.
+- OA 1074, #5, lines 137–167. The orbit indicator has squared norm equal to the orbit size. Dividing by its square root gives the claimed orthonormal basis and preserves the closed-span formula.
 
 ### Queued records by kind
 
 | Category | Count |
-| --- | ---: |
-| construction | 47 |
-| corollary | 244 |
-| definition | 157 |
-| example | 468 |
+| --- | --- |
+| construction | 88 |
+| corollary | 776 |
+| definition | 245 |
+| example | 930 |
 | exercise | 6 |
-| lemma | 901 |
-| other | 81 |
-| proposition | 775 |
-| remark | 128 |
-| theorem | 1631 |
+| lemma | 3045 |
+| other | 383 |
+| proposition | 1923 |
+| remark | 172 |
+| theorem | 4104 |
+
+
+### Additional occurrences by kind
+
+| Category | Count |
+| --- | --- |
+| construction | 415 |
+| corollary | 1000 |
+| definition | 419 |
+| example | 1259 |
+| lemma | 5282 |
+| other | 18 |
+| proposition | 939 |
+| remark | 59 |
+| theorem | 937 |
+
 
 ### Queued records by chapter
 
 | Category | Count |
-| --- | ---: |
-| OA.1.01 | 69 |
-| OA.1.02 | 35 |
-| OA.1.03 | 81 |
-| OA.1.04 | 38 |
-| OA.1.05 | 111 |
-| OA.1.06 | 60 |
-| OA.1.07 | 58 |
-| OA.1.08 | 1 |
-| OA.1.09 | 22 |
-| OA.10.04 | 8 |
-| OA.2.01 | 34 |
-| OA.2.02 | 75 |
-| OA.2.03 | 99 |
-| OA.2.04 | 37 |
-| OA.2.04? | 1 |
-| OA.2.05 | 42 |
-| OA.2.06 | 92 |
-| OA.2.07 | 48 |
-| OA.2.08 | 3 |
-| OA.3.01 | 75 |
-| OA.3.01? | 1 |
-| OA.3.02 | 123 |
-| OA.3.02? | 2 |
-| OA.3.03 | 162 |
-| OA.3.03? | 12 |
-| OA.3.04 | 163 |
-| OA.3.04? | 13 |
-| OA.3.05 | 225 |
-| OA.3.06 | 79 |
-| OA.3.07 | 110 |
-| OA.3.08 | 66 |
-| OA.3.08? | 3 |
-| OA.4.01 | 193 |
-| OA.4.02 | 119 |
-| OA.4.03 | 50 |
-| OA.4.04 | 86 |
-| OA.4.05 | 157 |
-| OA.4.06 | 108 |
-| OA.4.07 | 118 |
-| OA.4.08 | 116 |
-| OA.4.09 | 188 |
-| OA.4.10 | 30 |
-| OA.4.11 | 12 |
-| OA.5.01 | 62 |
-| OA.5.02 | 108 |
-| OA.5.03 | 94 |
-| OA.5.04 | 102 |
-| OA.5.05 | 23 |
-| OA.5.06 | 14 |
-| OA.5.07 | 51 |
-| OA.5.08 | 18 |
-| OA.5.09 | 35 |
-| OA.6.01 | 29 |
-| OA.6.01? | 16 |
-| OA.6.02 | 8 |
-| OA.6.03 | 1 |
-| OA.6.04 | 197 |
-| OA.6.05 | 51 |
-| OA.6.06 | 77 |
+| --- | --- |
+| OA.1.01 | 122 |
+| OA.1.02 | 101 |
+| OA.1.03 | 317 |
+| OA.1.04 | 67 |
+| OA.1.05 | 258 |
+| OA.1.06 | 253 |
+| OA.1.07 | 113 |
+| OA.1.08 | 30 |
+| OA.1.09 | 29 |
+| OA.10.01 | 155 |
+| OA.10.02 | 49 |
+| OA.10.03 | 29 |
+| OA.10.04 | 1508 |
+| OA.10.05 | 43 |
+| OA.10.06 | 153 |
+| OA.2.01 | 58 |
+| OA.2.02 | 142 |
+| OA.2.03 | 150 |
+| OA.2.04 | 90 |
+| OA.2.05 | 94 |
+| OA.2.06 | 96 |
+| OA.2.07 | 83 |
+| OA.2.08 | 5 |
+| OA.3.01 | 112 |
+| OA.3.02 | 171 |
+| OA.3.03 | 276 |
+| OA.3.04 | 273 |
+| OA.3.05 | 274 |
+| OA.3.06 | 128 |
+| OA.3.07 | 227 |
+| OA.3.08 | 177 |
+| OA.4.01 | 214 |
+| OA.4.02 | 131 |
+| OA.4.03 | 72 |
+| OA.4.04 | 109 |
+| OA.4.05 | 178 |
+| OA.4.06 | 115 |
+| OA.4.07 | 121 |
+| OA.4.08 | 161 |
+| OA.4.09 | 224 |
+| OA.4.10 | 34 |
+| OA.4.11 | 38 |
+| OA.5.01 | 125 |
+| OA.5.02 | 270 |
+| OA.5.03 | 109 |
+| OA.5.04 | 136 |
+| OA.5.05 | 37 |
+| OA.5.06 | 30 |
+| OA.5.07 | 67 |
+| OA.5.08 | 31 |
+| OA.5.09 | 48 |
+| OA.6.01 | 182 |
+| OA.6.02 | 38 |
+| OA.6.03 | 53 |
+| OA.6.04 | 354 |
+| OA.6.05 | 76 |
+| OA.6.06 | 81 |
 | OA.6.07 | 43 |
-| OA.6.08 | 20 |
-| OA.6.08? | 7 |
-| OA.7.01 | 24 |
-| OA.7.01? | 26 |
-| OA.7.02 | 40 |
-| OA.7.03 | 41 |
-| OA.7.03? | 6 |
-| OA.7.04 | 27 |
-| OA.7.05 | 126 |
-| OA.7.05? | 2 |
-| OA.8.01 | 4 |
-| OA.8.01? | 9 |
-| OA.8.02 | 13 |
-| OA.8.03 | 6 |
-| OA.8.04 | 4 |
-| OA.8.07 | 5 |
-| OA.9.01 | 15 |
-| OA.9.02 | 3 |
-| OA.9.03 | 6 |
+| OA.6.08 | 38 |
+| OA.7.01 | 201 |
+| OA.7.02 | 114 |
+| OA.7.03 | 85 |
+| OA.7.04 | 95 |
+| OA.7.05 | 248 |
+| OA.8.01 | 74 |
+| OA.8.02 | 45 |
+| OA.8.03 | 40 |
+| OA.8.04 | 99 |
+| OA.8.05 | 58 |
+| OA.8.06 | 466 |
+| OA.8.07 | 22 |
+| OA.9.01 | 309 |
+| OA.9.02 | 54 |
+| OA.9.03 | 100 |
+| OA.9.04 | 203 |
+| OA.9.05 | 81 |
+| OA.9.06 | 38 |
+| OA.9.07 | 36 |
+| OA.9.08 | 130 |
+| OA.9.09 | 35 |
+| OA.9.10 | 147 |
+| OA.9.11 | 122 |
+| OA.9.12 | 118 |
+| OA.9.13 | 54 |
 
-### Additional units
 
-Kinds: construction (142), corollary (415), definition (130), example (518), lemma (1616), other (1), proposition (330), remark (31), theorem (402).
-Chapters: OA.1.01 (79), OA.1.02 (48), OA.1.03 (103), OA.1.04 (66), OA.1.05 (106), OA.1.06 (71), OA.1.07 (80), OA.1.07? (2), OA.1.09 (20), OA.10.04 (2), OA.2.01 (8), OA.2.02 (38), OA.2.02? (2), OA.2.03 (38), OA.2.03? (1), OA.2.04 (25), OA.2.05 (22), OA.2.06 (45), OA.2.06? (1), OA.2.07 (10), OA.2.08 (1), OA.2.08? (1), OA.3.01 (91), OA.3.01? (2), OA.3.02 (103), OA.3.03 (114), OA.3.03? (5), OA.3.04 (108), OA.3.04? (6), OA.3.05 (127), OA.3.05? (8), OA.3.06 (44), OA.3.06? (2), OA.3.07 (47), OA.3.07? (1), OA.3.08 (50), OA.3.08? (1), OA.4.01 (224), OA.4.02 (148), OA.4.03 (53), OA.4.04 (59), OA.4.05 (129), OA.4.06 (107), OA.4.07 (66), OA.4.08 (92), OA.4.09 (105), OA.4.10 (66), OA.4.11 (10), OA.5.01 (92), OA.5.02 (85), OA.5.03 (111), OA.5.04 (112), OA.5.05 (44), OA.5.06 (38), OA.5.07 (23), OA.5.08 (87), OA.5.09 (28), OA.6.01 (37), OA.6.01? (5), OA.6.02 (9), OA.6.03 (9), OA.6.04 (92), OA.6.04? (3), OA.6.05 (32), OA.6.06 (15), OA.6.07 (16), OA.6.08 (12), OA.6.08? (2), OA.7.01 (18), OA.7.01? (35), OA.7.02 (26), OA.7.03 (20), OA.7.03? (1), OA.7.04 (13), OA.7.05 (39), OA.7.05? (6), OA.8.01 (5), OA.8.01? (3), OA.8.02 (7), OA.8.02? (1), OA.8.03 (8), OA.8.04 (5), OA.8.07 (1), OA.9.01 (6), OA.9.02 (2).
-
-### Proof states and credits
+### Additional occurrences by chapter
 
 | Category | Count |
-| --- | ---: |
-| complete | 7341 |
-| conditional | 25 |
-| later-in-text | 5 |
-| not-applicable | 239 |
-| provider-elsewhere | 386 |
-| statement-only | 27 |
+| --- | --- |
+| OA.1.01 | 212 |
+| OA.1.02 | 195 |
+| OA.1.03 | 449 |
+| OA.1.04 | 121 |
+| OA.1.05 | 322 |
+| OA.1.06 | 356 |
+| OA.1.07 | 291 |
+| OA.1.08 | 17 |
+| OA.1.09 | 30 |
+| OA.10.01 | 104 |
+| OA.10.02 | 22 |
+| OA.10.03 | 9 |
+| OA.10.04 | 358 |
+| OA.10.05 | 25 |
+| OA.10.06 | 59 |
+| OA.2.01 | 35 |
+| OA.2.02 | 123 |
+| OA.2.03 | 109 |
+| OA.2.04 | 82 |
+| OA.2.05 | 65 |
+| OA.2.06 | 53 |
+| OA.2.07 | 52 |
+| OA.2.08 | 11 |
+| OA.3.01 | 149 |
+| OA.3.02 | 181 |
+| OA.3.03 | 241 |
+| OA.3.04 | 235 |
+| OA.3.05 | 200 |
+| OA.3.06 | 94 |
+| OA.3.07 | 161 |
+| OA.3.08 | 207 |
+| OA.4.01 | 250 |
+| OA.4.02 | 164 |
+| OA.4.03 | 77 |
+| OA.4.04 | 88 |
+| OA.4.05 | 150 |
+| OA.4.06 | 134 |
+| OA.4.07 | 77 |
+| OA.4.08 | 148 |
+| OA.4.09 | 169 |
+| OA.4.10 | 71 |
+| OA.4.11 | 15 |
+| OA.5.01 | 156 |
+| OA.5.02 | 267 |
+| OA.5.03 | 136 |
+| OA.5.04 | 184 |
+| OA.5.05 | 79 |
+| OA.5.06 | 92 |
+| OA.5.07 | 83 |
+| OA.5.08 | 173 |
+| OA.5.09 | 88 |
+| OA.6.01 | 125 |
+| OA.6.02 | 29 |
+| OA.6.03 | 31 |
+| OA.6.04 | 254 |
+| OA.6.05 | 51 |
+| OA.6.06 | 23 |
+| OA.6.07 | 16 |
+| OA.6.08 | 55 |
+| OA.7.01 | 167 |
+| OA.7.02 | 84 |
+| OA.7.03 | 91 |
+| OA.7.04 | 61 |
+| OA.7.05 | 143 |
+| OA.8.01 | 60 |
+| OA.8.02 | 41 |
+| OA.8.03 | 30 |
+| OA.8.04 | 90 |
+| OA.8.05 | 53 |
+| OA.8.06 | 365 |
+| OA.8.07 | 15 |
+| OA.9.01 | 369 |
+| OA.9.02 | 26 |
+| OA.9.03 | 135 |
+| OA.9.04 | 204 |
+| OA.9.05 | 98 |
+| OA.9.06 | 76 |
+| OA.9.07 | 28 |
+| OA.9.08 | 97 |
+| OA.9.09 | 32 |
+| OA.9.10 | 79 |
+| OA.9.11 | 65 |
+| OA.9.12 | 102 |
+| OA.9.13 | 64 |
 
-Credit entries by basis: lesson (2479), literature (87).
+
+### Proof states for all occurrences
+
+| Category | Count |
+| --- | --- |
+| complete | 20577 |
+| conditional | 70 |
+| later-in-text | 19 |
+| not-applicable | 593 |
+| provider-elsewhere | 702 |
+| statement-only | 39 |
+
+
+### Credit entries by basis
+
+| Category | Count |
+| --- | --- |
+| lesson | 7039 |
+| literature | 151 |
+
+
+### Check events by type
+
+| Category | Count |
+| --- | --- |
+| carried as background without fault found | 1302 |
+| computation or formal certificate | 121 |
+| independent re-proof | 1 |
+| refuted | 12 |
+| targeted proof check | 20055 |
+| used and rechecked in this run | 509 |
+
+
+### Draft discrepancies in the continuation
+
+| Category | Count |
+| --- | --- |
+| chapter reassigned, including homes | 3973 |
+| proof cut changed | 4364 |
+| proof recovered from null draft | 1537 |
+| statement cut changed | 3122 |
+
+
+Chapter totals follow the home of a cross-reference. A question mark on an inherited provisional chapter code is consolidated under the corresponding chapter. Queued kinds use the recorded editorial correction where available.
+
+### Continuation faults with locations
+
+- OA 0496, OA-FLOW/OA-FLOW-L120#4, lines 203, 205, 207-215, 221-225, 255-259, 264-274. At line 240 the warning about the reversed products needs n>1. For n=1 both expressions equal a=1. Use sᵢsⱼ* throughout, as in (FD3); the proof already covers n=1.
+- OA 0500, OA-FLOW/OA-FLOW-DS#N6, lines 210-214, 302-309. The local link at lines 258–272 to OA-FLOW-DWC §§1–2 has no file in the supplied tree. The step uses exactly (DSEL29–30). The surrounding argument proves cancellation once this cited comparison is supplied.
+- OA 0503, OA-FLOW/OA-FLOW-SR#N16, lines 746. Line 746 calls h⟨h₀⟩ right cosets. They are left cosets, or equivalently orbits of right multiplication by the subgroup. The displayed quotient H/⟨h₀⟩ and its left action already have the correct orientation.
+- OA 0516, OA-FLOW/OA-FLOW-TP#2, lines 198-205. The cited exercise (lines 11, 860) asserts preservation for all λ. Lines 198–278 repair the source assertion by using H={n:np∈T(P)}. Lines 283–335 exhibit an output of type III₁/₂ for input λ=1/4. The theorem as stated here incorporates the repair.
+- OA 0522, OA-FLOW/OA-FLOW-L134#N16, lines 795-815, 819-821. Historical source claim, lines 804–821: Takesaki, Exercise XI.2.5(e), equates the norm-continuous part with K(H). The fixed identity is noncompact; all Weyl unitaries also give counterexamples. Replace the equality by Y34 and Y37 (OA-FLOW/OA-FLOW-L134#N17).
+- OA 0528, OA-FLOW/OA-FLOW-WCH#N20, lines 413. Takesaki II, XII, Exercise 6.10 step (l), as identified at line 413, passes from convergence for each scalar spectral test to convergence of an arbitrary central cocycle section. Its joint spectral field need not be uniformly approximable for the varying joint maps. Lines 290–404 refute the implication even for dominant weights and norm resolvent convergence. Require (WCH20), as proved at lines 262–283.
+- OA 0535, OA-FLOW/OA-FLOW-TG#N1, lines 27-36. Line 34 says to partition any Borel S into intervals. A general Borel set need not be a union of intervals. Intersect S with a countable half-open partition of R of mesh <r and restrict the same injective Borel map to each piece.
+- OA 0548, OA-APPROX/infinite-tensor-products#N10, lines 2388. The equivalence attributed at line 2388 to Araki–Woods (2.6), p. 55, fails for angles 1/n. Use the squared norm differences for real nonnegative overlaps, or the ordered phase and modulus criterion of Theorem 3.1.
+- OA 0552, OA-APPROX/bogoliubov-automorphisms-and-innerness#N14, lines 705, 711. The lesson identifies a misprint in the cited Theorem 7 converse at line 711. The off-diagonal condition remains Hilbert–Schmidt in both directions.
+- OA 0555, OA-APPROX/central-sequences-and-free-group-factors#N4, lines 215-220. Line 220 says any bounded sequence. The conclusion needs a bounded centralizing sequence, as in line 215 and the application at line 403; a constant noncentral matrix sequence disproves the unrestricted reading.
+- OA 0556, OA-APPROX/free-group-norm-averaging#N5, lines 152-157. The weaker proposed choice d≠e,b, discussed at lines 152–157 and 258–260, admits d=bc and fails. Use the actual d=b² from the proved conjugator.
+- OA 0563, OA-APPROX/multiplier-ultraproducts-and-normal-embeddings#N6, lines 243-248. At line 248 approximate innerness should retain the sequential u-limit hypothesis of line 243. With only a faithful state the passage from general u-closure to a sequence is not proved. Under separable predual the u-topology is metrizable.
+- OA 0564, OA-APPROX/ultraproduct-expectations-and-semilift-ambiguity#5, lines 219-222. The unrestricted semi-lift version of the proposed reindexation fails in lines 219–228. Equivariance in the corrected theorem at lines 239–245 is for constant lifts.
+- OA 0564, OA-APPROX/ultraproduct-expectations-and-semilift-ambiguity#N5, lines 230-237. Lines 230–245 refute full scalar factorization when a common trace-zero unitary is fixed. Use Eω(aΦ(x))=Eω(a)Eω(x) with x in the domain P, a in Q.
+- OA 0568, OA-APPROX/index-selection-and-uniform-multiplier-control#1, lines 15-18. Ocneanu §5.5 as stated for rows in the full multiplier quotient fails even with trivial group and A=ℂ² (lines 15–44, 318–320). Theorem 2.1 adds a common two-sided small-input modulus; in the tracial case it is automatic.
+- OA 0574, OA-APPROX/finite-field-towers-and-masa-multiplicities#N13, lines 162-164. The nesting inference discussed at 162–164 omits successive divisibility; (4) repairs it in #N14 with kⱼ=r^{j−1}.
+- OA 0574, OA-APPROX/finite-field-towers-and-masa-multiplicities#N15, lines 166-173. The direct-summand inference in the historical finite-field route at 162–166 fails for composite n. Use all prime-primary parts of p−1 at primes dividing n (#N16), and their cyclic quotient of order n (#N17).
+- OA 0575, OA-APPROX/symmetric-tensor-norms-and-rademacher-truncation#N1, lines 28-35. Line 31 asks for bases containing all the selfadjoint parts, which can be dependent. Choose bases of their real spans and express each part in these bases; the coefficient proof then applies unchanged.
+- OA 0583, OA-APPROX/repairing-small-matrix-corners#2, lines 46-70. Line 46 says only f≠0. The conclusion and proof use f as a nonzero projection, in particular the functional calculus in the unital corner fMf at lines 81–97. Add this qualification to the theorem statement.
+- OA 0588, OA-APPROX/projection-comparison-and-finite-traces#11, lines 309-311. Line 313 suggests a separate equivalence with existence of a faithful normal semifinite weight. A faithful normal state is already such a weight, even on a sigma-finite type III factor. The corresponding characterization uses a faithful normal semifinite trace; the projection proof at 309–311 is independent of this remark.
+- OA 0590, OA-APPROX/bogoliubov-full-generator-and-scalar-inputs#N13, lines 265-267. BG4 records that the converse line of Araki, Theorem 7, p. 432, prints trace class; the stated hypothesis and criterion there require Hilbert–Schmidt. This concerns the source wording, not the tracial-factor criterion.
+- OA 0593, OA-APPROX/central-afd-uniqueness-inputs#N5, lines 151-155. At 151–155 the coefficient supremum in (153) is infinite for a dependent spanning list, since adding a multiple of a dependence leaves the represented element fixed. Choose x₁,…,x_m to be a basis first, as in the finite-sphere argument at line 20. This supplies exactly the stated uniform conclusion.
+- OA 0598, OA-APPROX/continuous-outer-action-regular-and-car-inputs#N16, lines 66-71, 84. The lesson notes inconsistent product orders in Fremlin §441E for the left-translate test. Formula (CO1.1) uses U⁻¹U∩K⁻¹L=∅ and proves disjoint additivity with the correct relative product.
+- OA 0606, OA-APPROX/hyperfinite-finite-algebra-and-vacuum-inputs#N7, lines 129. Line 129 attributes finite type-II halving to PC5, whose halving premise is proper infiniteness. The needed equal halvings in nonabelian finite corners are proved in FCT3, lines 404–414 of the linked central finite trace component (OA-FLOW/OA-FLOW-FCT#4).
+- OA 0610, OA-APPROX/natural-cone-construction#3, lines 117-121,137-155,167-181. Line 124 calls both entries of (7b) entire strong-operator functions. The second is a vector and Sξₙ(z) is antiholomorphic. The entire version is z↦Sξₙ(conj z), as the conjugated kernel in (7b) and lines 165,173 already require.
+- OA 0623, injective-factors/trace-inequalities-for-finite-von-neumann-algebras#14, lines 462-480. Line 478 says C≥1 in every case. In the zero algebra h=k=0 for all tests and C=0 works. For nonzero N take any nonzero finite-trace projection h and k=0, which gives C≥1 from the lower bound. The equivalence and displayed admissible bounds also hold for N=0.
+- OA 0625, injective-factors/approximately-inner-and-centrally-trivial-automorphisms#32, lines 1011-1012. At lines 1014 and 1021 the text allows every real t below the norm, although a negative t/(1+η) is outside S(θ) by definition. If the norm vanishes the inequality is immediate. Otherwise choose 0≤t below the norm and take the indicated limits.
+- OA 0626, injective-factors/injective-von-neumann-algebras#6, lines 257-259. For H=0, M=0 has the extension property, but its only projection has norm zero. The norm-one equivalence and the equality ‖E(1)‖=1 require M≠0, or a contractive retraction formulation for the zero case.
+- OA 0626, injective-factors/injective-von-neumann-algebras#10, lines 342-350. Line 350 describes b as outside M, whereas Definition 3.1 and Theorem 3.4 include every b∈B(H)sa; if b belongs to M, b itself solves all constraints.
+- OA 0627, injective-factors/uniqueness-of-the-injective-ii1-factor#7, lines 365-387, 391. Lines 397–398, 972 and 1423 claim (c) is equivalent to (b) from the first chain alone. That chain only gives (c)⇒(b) and the equivalence of (b),(d),(e),(f),(g). The last two chains give (b)⇒(a), then (a)⇒(c). The full theorem follows.
+- OA 0627, injective-factors/uniqueness-of-the-injective-ii1-factor#22, lines 633-636. At line 639 the tolerance divides by p. If the requested unitary family is empty, add the identity to make p≥1 or take any nonzero rank-one projection for the empty commutator tests.
+- OA 0627, injective-factors/uniqueness-of-the-injective-ii1-factor#40, lines 986-992. Lines 1012–1016 use (L−1)δ and (2L−1)δ when the identity word has length L=0. Its compressed and model values are both the unit of the corner and both normalized traces are exactly one. Run the estimate only for L≥1.
+- OA 0634, outer-conjugacy-and-afd-classification/relative-character-eigenunitaries#N9, lines 248-262,269-282. The lesson identifies the final resampling inference in Takesaki III, Proposition XVII.3.22, as invalid for relative commutation: a test at coordinate 2n imposes no commutation condition at n. The original-coordinate construction at 176–201 repairs the inference.
+- OA 0639, outer-conjugacy-and-afd-classification/from-approximate-cocycles-to-exact-coboundaries#N4, lines 248-267. In (5.5) the strict middle inequality fails if every projection has trace zero: then both sides are zero. Use B_g≤bΣtᵢ|Sᵢ|≤b without a nonzero-coverage assumption, or use strictness when some tᵢ>0. For b>0 the final B_g<b also holds in the zero case.
+- OA 0643, outer-conjugacy-and-afd-classification/amenable-actions-and-tensor-absorption#4, lines 202-215. Line 238 bounds φ(hdd*) by ‖d‖²φ(h) for h=r*r. The product hdd* need not be positive or even have real φ-value. For the needed null limit use state Schwarz: |φ(hdd*)|≤φ(h²)¹ᐟ²φ((dd*)²)¹ᐟ²≤‖d‖²‖r‖φ(h)¹ᐟ². With the preceding vanishing predual-commutator error this still proves bounded moving multiplication preserves the null ideal. Apply the same estimate to adjoints.
+- OA 0664, outer-conjugacy-and-afd-classification/unitary-two-cocycles-and-approximate-action-comparison#5, lines 371-381. Line 381 calls implementation on the constant algebra equivalent to both representative convergences. The proof at 394–405 obtains the stronger predual-norm convergence from strongly central correction representatives. Implementation on constants alone tests pointwise strong-star convergence and does not justify that reverse inference for a prescribed lift. Retain the explicitly constructed W_gV_g and its predual estimate, or state implementation in the ultrapower as a consequence.
+- OA 0676, outer-conjugacy-and-afd-classification/reconstructing-continuous-comparisons-from-return-arrows#2, lines 96-106. Line 76 calls the fixed model a hyperfinite semifinite factor. The change b_(−log c_z) at line 110 and the gluing theorem used at 124 require the hyperfinite II∞ model. For a normalized II₁ trace every automorphism has multiplier one, yet the ratio condition allows c_z identically two. Restrict this trace-gauge assertion to II∞ as in Section 4 and its cited gluing provider. A finite-factor version must at least require c_z=1 and a corresponding finite gluing result.
+- OA 0677, outer-conjugacy-and-afd-classification/from-global-characteristic-invariants-to-return-data#4, lines 108-108. Line 10 attributes the Borel inner-unitary section to Ancillary actions and unitary corrections, Lemma 2.1. The section is Lemma 1.1 there (and identified explicitly at its line 113); Lemma 2.1 is the constant-field assertion. The cited Borel section therefore exists and the proof works.
+- OA 0687, outer-conjugacy-and-afd-classification/weighted-finite-models-and-biased-tail-classification#2, lines 118-144. Line 144 omits τ among the quantities needed for every displayed comparison to be between rationals. In (1.16) Eₘ is rational for the given rational parameters, but τ can be any positive real. Require rational τ as well, or certify Eₘ<τ through a rational τ′ with Eₘ<τ′<τ. The capacity and strict loss conclusions themselves are unaffected.
+- OA 0688, outer-conjugacy-and-afd-classification/bounded-topology-foundations#N6, lines 285, 299. Line 294 contains the literal editorial insertion “(outside these selected proof passages)” inside an unfinished norm. The preceding multiplicativity and interval norm estimate require ‖[(t−λ_j)^n h_j(t)](T)‖, bounded by δ_j^n‖h_j‖∞. This restores the displayed bound and conclusion at 299.
+- OA 0695, OA-SUBFACTORS/finite-traces-and-jones-projections#6, lines 164-181. The last sentence of line 181 concludes e_A=λ1 merely because an expectation onto the whole basic construction is the identity. One must also assume that this expectation sends e_A to λ1. With that scalar-value hypothesis its last implication is valid; without it any proper unital inclusion gives a nonscalar e_A, even though the identity of B₁ is an expectation onto B₁.
+- OA 0698, OA-SUBFACTORS/module-dimension-and-local-index#N14, lines 344-351. At lines 344–351 the equality condition needs finiteness of the displayed quantities. With infinite index and an infinite local index, both sides can be infinite independently of trace proportions. Restrict the equality characterization to finite values; the extended inequality still holds.
+- OA 0701, OA-SUBFACTORS/towers-and-tunnels#N2, lines 183-193. Line 193 identifies the incorrect norm convention in Takesaki, Theory of Operator Algebras III, XIX.4.14 (14′). At d>1 the nonsquared bound is d⁻¹ᐟ²; square both norms for d⁻¹.
+- OA 0702, OA-SUBFACTORS/commuting-projection-laboratory#N5, lines 7,137-139. Takesaki III, Remark XIX.3.17, as cited at line 137, asserts maximal abelianness for every permissible parameter. At λ=1/4 the canonical Markov representation contains this explicit noncommuting pair in the even commutant; retain factoriality only via its separate proof.
+- OA 0706, OA-SUBFACTORS/path-models#N8, lines 202-204. Takesaki XIX.3.1 at its endpoint n=2, cited at line 204, assigns II₁ type to this generated model. Its closure is ℂ. Use the identity inclusion R⊂R when an index-one II₁ example is required.
+- OA 0706, OA-SUBFACTORS/path-models#N10, lines 263-286. In Takesaki XIX.3.8, as identified at line 286, the rectangular one-direction formulas do not imply that only the first frequency is positive. Require a full square-matrix eigenvector obeying the endpoint equation.
+- OA 0706, OA-SUBFACTORS/path-models#N11, lines 290-296,322-324. Takesaki XIX.3.9 (25), cited at line 324, omits reachable vertices; use the inclusive ranges in (9.16)–(9.17). For its (30) replace the later even-parity entries by sin((2i−1)ℓπ/(N+1)).
+- OA 0706, OA-SUBFACTORS/path-models#N13, lines 400-412. Takesaki XIX.3.18, cited at line 412, compares generator count with coordinates indexed by path length. The shift is q=m+1 with two initial scalar path levels.
+- OA 0708, OA-SUBFACTORS/tail-inclusions#4, lines 101-106. At 119 the algebraic domain 𝒩 is called K-bimodular, but arbitrary K-products need not stay in 𝒩. Use bimodularity on the algebraic tail 𝒦 for the pairing at 126, then pass to the normal E_K on N as the proof does.
+- OA 0710, OA-SUBFACTORS/discrete-projection-algebras#N4, lines 67-73. The 'far right vertex' description in Takesaki XIX.3.13 as cited at line 73 needs the new-frontier proviso: after cutoff the rightmost remaining block survives but the joint kernel is zero.
+- OA 0710, OA-SUBFACTORS/discrete-projection-algebras#N9, lines 149-151. Takesaki XIX.3.16 and XIX.3.18 as cited at line 151 require the canonical path algebra or a representation retaining it and its Markov trace. The same nondegenerate relations permit this compact quotient.
+- OA 0711, OA-SUBFACTORS/reflected-traces-and-uniform-bounds#7, lines 184-191. The lesson corrects the printed source constant at line 305: Takesaki III, p. 483, gives C/h, whereas the displayed block estimate gives 1/(hC). The present theorem uses the corrected value.
+- OA 0714, OA-SUBFACTORS/generating-tunnels-and-classification#7, lines 233-247. Takesaki III XIX.4.19(iii), proof on printed p. 482 as discussed at line 277, calls d⁻¹ the Perron eigenvalue. The two-step Perron eigenvalue and the canonical pair index are d; d⁻¹ is the sharp expectation constant.
+- OA 0738, OA-SUBFACTORS/group-inclusions-and-the-dual-pair#5, lines 178. Takesaki III XIX.4.10 and 4.16(i), pp. 470 and 478, identify the original with the reflected dual pair. For the original use M₁′∩M∞ ⊂ M′∩M∞. The printed M′∩M∞ ⊂ N′∩M∞ reflects the dual.
+- OA 0740, OA-SUBFACTORS/recognizing-the-standard-basic-construction#N1, lines 22-39. The contraction assertion at 32 applies to h_{F,ε}. The sum T_F may exceed one: F={1,−1} gives 2e. Only positivity of T_F and the contraction bound on h are used in 33–51.
+- OA 0742, OA-SUBFACTORS/braids-and-the-jones-polynomial#8, lines 382-392. Line 396 pairs the last two lower endpoints of the three. The bottom factor Uᵢ pairs the first two lower endpoints, and the third lower endpoint joins the third upper one. The displayed relation is correct.
+- OA 0744, OA-SUBFACTORS/weighted-spin-tunnel#5, lines 195-205. Line 219 identifies an overextension in the cited Remark XIX.4.18: the uniqueness of normalized traces on two different factors does not identify their restrictions to a common finite algebra. At p=1/4 the indicated projection has masses 1/4 and 3/4. Require finite-level trace agreement as in the cited extension criterion.
+- OA 0748, OA-SUBFACTORS/transporting-a-core-through-a-tensor-factor#3, lines 94-110. Line 104 allows arbitrary g∈R, for which A∩{g}′ need not be selfadjoint (take g a single upper triangular matrix unit in A=M₂). Interpret (51.7) as the weakly closed linear tensor product of the commutant spaces, or assume g selfadjoint for a von Neumann algebra identity. The application at 160 uses Jones projections and satisfies this repair.
+- OA 0748, OA-SUBFACTORS/transporting-a-core-through-a-tensor-factor#6, lines 319-329. Line 381 identifies a false unrestricted infinite-dimensional conclusion in Popa §1.4.4. For the specified D=N the two displayed tensor factorizations hold but the complement pair is finite dimensional. Theorem 51.4 supplies the additional pair isomorphism identifying that prescribed leg.
+- OA 0748, OA-SUBFACTORS/transporting-a-core-through-a-tensor-factor#7, lines 394-418. Line 502 locates the missing hypothesis in the corollary following Popa §1.4.4, p.190. A nondegenerate trace-preserving commuting square carrying an abstract model can miss part of the fixed first relative commutant. The family realizes exactly v scalar. Smoothness as a sufficient hypothesis in general is not proved here.
+- OA 0750, OA-SUBFACTORS/bounded-frames-with-central-support#N2, lines 91. In the notation E_F(ξ* uη), line 91 does not restrict u. For ξ=η=1 and u a unitary in Aₘ outside Bₘ the coefficient is u outside Bₘ. Add u∈N, or specialize to the Gram coefficient u=1 used later.
+- OA 0752, OA-SUBFACTORS/finite-phase-local-quantization#6, lines 210-217. Exercise line 369 refers to Lemma 51.2 for a tensor commutant. Lemma 51.2 concerns center-valued traces; 51.3 proves the commutation formula for its specified tensor legs. In the tensor-product exercise normal slices on W take values in the center of B, which directly gives 1⊗W.
+- OA 0762, OA-SUBFACTORS/finite-shifted-comparisons-without-coherence#2, lines 248. The unconditional inherited-trace comparison proposed in the nonextremal argument of Popa §4.5.1 does not follow from amenability and a generating ordinary tunnel. PG19–PG22 disprove even pair existence. Retain the comparison as an additional sufficient hypothesis or prove a different route.
+- OA 0770, OA-SUBFACTORS/variable-integer-dimensions-and-central-flags#1, lines 25-56. Line 39 allows any finite family, whereas the strict inequality (73.4) reads 0<0 for the empty family m=0. Require m≥1, or state the empty case with ≤; the mass conclusion is unaffected.
+- OA 0788, OA-SUBFACTORS/finite-budgets-and-whole-tunnel-transfer#N3, lines 7-26. Line 30 reports that the reference “2.1.7” on Popa p.222 is beyond §2.1. For corner heredity use Proposition 3.2.3(iii), or 3.2.4(ii) for cores; the full finite realization is a separate step.
+- OA 0800, OA-ERGODIC/diagonal-expectations-and-invariant-measures#12, lines 242. The printed group-size condition quoted at line 256 fails when the presenting action need not be free. Replace it by absence of a conull orbit, as in line 242 and the five-cycle in lines 252–256.
+- OA 0808, OA-ERGODIC/countable-generation-and-isotropy-topologies#9, lines 169-171. Lines 9 and 217–221 locate the failed isotropy inference in Connes’s Proposition 15(a) at mere countable-generation scope. The example has a faithful proper transverse function and a square-integrable representation. The positive topology theorem requires analytic Borel structure, with additional disintegration hypotheses in the general fibre result.
+- OA 0820, OA-ERGODIC/principal-groupoids-with-extra-fibre-information#6, lines 201-209. Lines 216–218 refute equality of all central random operators with scalar invariant fields and the unrestricted factor implication in Corollaries 7–8. The standard Borel arrow hypotheses in the positive replacement at line 420 exclude this counterexample.
+- OA 0820, OA-ERGODIC/principal-groupoids-with-extra-fibre-information#7, lines 226-246. Line 258 identifies the failed fibre-measurability step in Proposition 15(b) at the countably generated scope. The injective source map misses an event at distance 1/2 from every ordinary Borel event, including modulo completion. The standard Borel injective-image theorem supplies the stronger positive hypothesis.
+- OA 0821, OA-ERGODIC/principal-groupoids-with-hidden-group-factors#47, lines 1802-1802. {'where': 'Line 9; compare lines 1788, 1802–1804 and 2615.', 'what': 'The introduction says no tensor primeness theorem is imported. Section 5J explicitly imports Ozawa’s analytic solidity and primeness results.', 'repair': 'Restrict the introductory independence claim to the initial hidden-factor and tensor-copy constructions. Keep Ozawa’s results as inputs to Lemma 5J.1 and its stable tensor-square applications.'}
+- OA 0822, OA-ERGODIC/almost-connected-groups-and-the-solvable-radical#N31, lines 1940-1961. Line 1940 refers to an absent Lemma 2.4. The stated compactness input is the negative-Killing Theorem F.2 explicitly linked at line 1867.
+- OA 0824, OA-ERGODIC/towers-and-odometer-orbits#5, lines 124-128. Line 141 identifies the missing eventually-zero class in the exceptional-set deletion in the proof of Takesaki XIII.3.17(iii)⇒(iv). Without deleting that class the displayed finite-borrow inverse is undefined at the all-zero sequence.
+- OA 0832, OA-ERGODIC/return-arrows-and-factor-field-flows#3, lines 94-112. Line 318 identifies the inverse missing from the source’s vertical gauge. Equation (2.3) uses a(T_tx)⁻¹ on the left and a(x) on the right; the opposite choice doubles an additive vertical coboundary.
+- OA 0836, OA-ERGODIC/dense-roof-groups-periods-and-eigenfunctions#3, lines 91-96. The unrestricted source clauses exclude no periodic or fixed orbit. For a=1,b=√2, P=√2−1 belongs to the group and is below either tile. Line 106 supplies a period outside the group as well.
+- OA 0836, OA-ERGODIC/dense-roof-groups-periods-and-eigenfunctions#4, lines 110-117. If zero frequency is allowed, the constant unitary qualifies even on the fixed point, which cannot have a positive roof. Lines 151–153 give the missing restriction.
+- OA 0836, OA-ERGODIC/dense-roof-groups-periods-and-eigenfunctions#11, lines 350. In the unqualified labelled-groupoid interpretation of source Exercise 1(a), a coboundary vanishes on all isotropy. Pass to endpoint cocycles or require aperiodicity, as the one-point counterexample shows.
+- OA 0838, OA-ERGODIC/type-i-stages-in-irrational-rotation-factors#N5, lines 169-174. Takesaki III XIII.3 Exercise 2 prints a single commutant; the stated equality is impossible, and #6 proves the double-commutant correction.
+- OA 0838, OA-ERGODIC/type-i-stages-in-irrational-rotation-factors#N6, lines 237. The printed quotient a/(2πb) can be irrational while ab/(2π) is integral; the corrected factor criterion is the product test of Weyl lattices, Theorem 3.2.
+- OA 0839, OA-ERGODIC/amenable-actions-free-centres-and-isotropy-obstructions#N4, lines 519. At lines 519–521 freeness, ergodicity and an atomic base give a conull orbit but do not supply unitary implementers of b(x,o). Add the stated all-inner assumption of Theorem 3.1, or require those root maps inner. For a counterexample use the outer shift of Lemma 2B.1 on each step of the free transitive integer base.
+- OA 0840, OA-ERGODIC/orbit-representatives-and-null-fibre-exceptions#1, lines 39-49, 59-64. The printed half-powers are reversed for the stated Haar convention: v needs Δ(t)¹ᐟ² and J needs Δ(s)⁻¹ᐟ². Their failures on the affine group are quantified in #2.
+- OA 0840, OA-ERGODIC/orbit-representatives-and-null-fibre-exceptions#6, lines 211-220. Exercise 7(f) asserts irreducibility on every original orbit. A conull strict free character model gives the correct quantifier (#8). The null integral summand never affects the measured diagonal.
+- OA 0840, OA-ERGODIC/orbit-representatives-and-null-fibre-exceptions#7, lines 267-275. For Exercise 7(d), norm continuity of the action on classes needs coherent character representatives for the asserted pointwise conclusion; arbitrary versions can jump.
+- OA 0842, OA-ERGODIC/weyl-lattices-and-coupling-dimension#7, lines 256-262. Takesaki III XIII.1 Exercise 1(a) does not follow from quotient irrationality. Replace that premise by irrationality of ab/(2π); the reciprocal-lattice commutant remains valid for all nonzero parameters.
+- OA 0842, OA-ERGODIC/weyl-lattices-and-coupling-dimension#8, lines 282-288. The printed recovery of a/(2πb) from the representation in XIII.1 Exercise 1(b) fails even for two genuine II₁ factors satisfying both irrationality conditions.
+- OA 0844, OA-ERGODIC/separable-compact-actions-with-nonregular-measures#4, lines 112-132. At the topological-separability reading of Takesaki III, XIII.1.5(a), compact extraction fails even with full support and ergodicity. Impose inner regularity. The construction does not meet the stronger standard point-space hypothesis; #6 verifies that limitation.
+- OA 0847, entropy-of-automorphisms/entropy-of-finite-dimensional-subalgebras#34, lines 738-750. The final specialization at 748–750 needs the listed minimal projections to sum to one, as in part (ii); merely listing all minimal projections allows a diffuse complement in an infinite-dimensional abelian algebra. Assume the abelian algebra finite dimensional or state Σeᵢ=1. For m=1 the conclusion then follows with q₁=1.
+- OA 0850, entropy-of-automorphisms/dynamical-entropy-of-c-star-algebras-and-von-neumann-algebras#N20, lines 631-635. Line 635 asserts that P itself is automatically normal. At any μ-null atom it may be an arbitrary singular state. Replacing its component there as in line 698 proves the normal-representative conclusion.
+- OA 0851, entropy-of-automorphisms/entropy-of-lattice-translations-in-quantum-spin-chains#29, lines 1015-1018. Lines 1016–1018 say any gap growing with the block length would preclude the full bound. Equation (5.3) only requires its ratio to the block length to vanish; sublinear growth also suffices.
+- OA 0888, KT-OPK/KT-OPK-22#9, lines 615-620, 638-640. The sentence at line 638 ends after “explicitly,” with no displayed formula. Use (6.5) at lines 615–620, as line 640 and the proof specify.
+- OA 0891, KT-KK/KT-KK-02#31, lines 1421-1427. The local proof at 1429–1447 leaves the extension comparison, its product compatibility and the bootstrap UCT as premises. Later KT-KK lessons 07, 10 and 14 contain the indicated provider statements.
+- OA 0896, KT-KK/KT-KK-07#N27, lines 1788. At line 1788 the lesson identifies the cited unrestricted compact-equivalence assertion as false. Restrict the source as in KT-KK/KT-KK-07#24 or use the operator-homotopy relation in KT-KK/KT-KK-07#55; the witness is KT-KK/KT-KK-07#54.
+- OA 0904, KT-KK/KT-KK-15#10, lines 546-552,620. Line 635 applies CI.9, a theorem for bounded order-zero quantizations, directly to the bounded transform of an order-one matrix operator. CI.10 gives its inverse resolvents but does not establish the principal symbol of that bounded transform. A repair using CI.45 is to quantize a smooth bounded radial extension of the normalized unitary off-diagonal symbol directly. Its square and commutator defects have negative order, lie in the deformation compact ideal by frequency truncation, and its endpoints are the two cycles of CI.9.
+- OA 0905, KT-KK/KT-KK-16#8, lines 415-415. {'where': 'Line 428, just after (5.23).', 'what': 'The position terms of both endpoints do not vanish on a neighborhood of (u,ν)=(0,0). The normal term of p₁ is Γ C_N(ν)/√(1+‖ν‖²), which is nonzero for small nonzero ν.', 'repair': 'Use the full smooth vector coefficient for p₁ there. With m=m₀=1 and n=n₀=0, the normalization denominator squared is (1−t)²+t²+2t(1−t)/√(1+‖ν‖²), smooth and bounded below. This proves the intended smoothness without the vanishing assertion.'}
+- OA 0906, KT-KK/KT-KK-17#20, lines 686-691. The last sentence uses a B-approximate identity as a right coefficient; an arbitrary constant B-element need not be an induced section. Use the approximate identity of Ind_H^G B after proving separability.
+- OA 0908, KT-KK/KT-KK-19#47, lines 2059. Line 2061 infers density in the whole generic group from a polydisc at the identity. This covers its identity component; GB.8 also allows disconnected generic groups. Restrict this proof to the connected reductive and torus models used below, or establish density separately on every generic component.
+- OA 0908, KT-KK/KT-KK-19#N43, lines 2249,2288,2294. GB.17 line 2249 states its Galois-invariance condition for a geometric class without requiring a separable-closure representative or rational adjoint-quotient point. Lines 2288 and 2294 then identify invariance with rational coefficients, false over an imperfect K. Restrict to separable-closure classes or explicitly require rational invariant parameters, as in KT-KK/KT-KK-19#N50. Line 2322 satisfies the restriction for the application.
+- OA 0908, KT-KK/KT-KK-19#N49, lines 2259,2267-2270,2274,2284. GB17.2 lines 2274–2288 writes +cᵢ. With the pinned SL₂ matrices given at BF.3 and N(c) at GB17.1, the rank-one trace is −cᵢ. Keep the unit sign or reverse the parameter; triangular invertibility and descent survive.
+- OA 0912, KT-KK/KT-KK-23#8, lines 182-188. The final appeal at 237 to CI.11 inherits its bounded-transform principal-symbol proof gap (KT-KK/KT-KK-15#10); the two full-source class identities precede that appeal. Insert the order-one bounded-symbol comparison there.
+- OA 0947, KT-CP/dirichlet-spectral-projectors#N19, lines 1296-1302. Line 1302 invokes ψ′>0 at ψ=c² from strict increase. Choose ψ′(s)=L exp(−1/(s−d²)) for s>d² and zero below d², integrate, and choose L large enough to reach the level inside the chart.
+- OA 0948, KT-CP/divergence-solvability#N40, lines 1327-1332. The cited Part II author-source line 156 omits frequency reflection in the bilinear pairing. DA19 at lesson lines 1316–1325 corrects the formula. The error belongs to the quoted source convention.
+- OA 0948, KT-CP/divergence-solvability#N42, lines 1348. Part II RegTh, cited proof lines 591–619, does not establish finiteness before absorbing the desired highest norm. Lesson DA6–DA9 repairs the two scalar endpoints; it does not claim all source exponents are repaired.
+- OA 0949, KT-CP/euclidean-symbol-calculus#N16, lines 1540-1543. Line 1540 assumes that disjointness from the open W allows a smooth cutoff equal to one near supp g and disjoint from its closure. A boundary point can belong to supp g. Work on W′ with compact closure in W and patch. The application makes exactly this further restriction in line 1557.
+- OA 0960, KT-CP/totally-characteristic-operators#10, lines 561. The cited Hörmander III (18.3.6) factor 1+xₙ gives an extra −iθ in this test. The course formula (5.1), lines 521 and 549, uses xₙ.
+- OA 0960, KT-CP/totally-characteristic-operators#22, lines 728-733. Lines 740–746 first identify the inverse off the origin and infer local integrability therefrom. To exclude a distribution supported at zero use the distributional Euler equation (6.13): the locally integrable ray expression has no boundary delta since j−1>−2, and every point-supported Euler eigenvalue is ≤−2.
+- OA 0960, KT-CP/totally-characteristic-operators#N1, lines 66-68,90,103-108,127-136. The unrestricted raw-integral claim at line 66 is explicitly retained as false. On arbitrary measures use the supported pairing #N2; for semifinite output use #N5. All later Lebesgue applications satisfy this correction.
+- OA 0960, KT-CP/totally-characteristic-operators#N9, lines 969-986. The earlier real-cutoff display does not extend verbatim to complex θ. CC1 restores both conjugations. Lines 914 and 920–966 expressly distinguish the corrected hypotheses.
+- OA 0972, KT-CP/connections-and-curvature-for-c-star-dynamical-systems#N10, lines 409-419,433-440. In the convention UV=e^(2πiθ)VU and the ordered derivations (δ₁,δ₂), the cited translation’s −6 prefactor has the opposite sign; lines 419–438 compute the corrected +6.
+- OA 0972, KT-CP/connections-and-curvature-for-c-star-dynamical-systems#N11, lines 444-459. The −ε shift attributed at line 461 to the 2001 translation fails for this right-action convention. Formula (7.1) with +ε and Exercise 9.4 give the repair.
+- OA 0996, KT-CP/covering-dimension-and-finite-trivializing-covers#1, lines 19-23. Line 27 treats the maximum distance as finite when a complement is empty. If a cover member is X any finite positive number works directly. Empty closed sets in (1) and (3) can be treated separately.
+- OA 0998, KT-CP/the-bott-operator-suspension-and-reduction-of-the-index-to-euclidean-space#37, lines 384-393. At line 384 convergence to a positive real limit proves nonvanishing, but by itself does not prove positivity for complex overlaps. The real even-in-frequency symbol of the order-lowering map commutes with complex conjugation, as does its inverse, and the Gaussian is real.
+- OA 0998, KT-CP/the-bott-operator-suspension-and-reduction-of-the-index-to-euclidean-space#50, lines 642-653, 663-668, 674-679. For zero-dimensional components the referenced line 794 silently takes the extension constant. Use line 684 before computing the rank difference.
+- OA 0998, KT-CP/the-bott-operator-suspension-and-reduction-of-the-index-to-euclidean-space#53, lines 788-790. Line 794 identifies every allowed extension over a point with a constant. Equation (9.1) prescribes it only on zero covectors. Use the straight-line homotopy of line 684 to the constant extension first.
+- OA 0998, KT-CP/the-bott-operator-suspension-and-reduction-of-the-index-to-euclidean-space#65, lines 927. A bijection on sections supported inside the open tube alone does not establish equality of the full Euclidean cokernels. Line 923 supplies the missing exterior splitting, using invertibility of the exterior multiplier.
+- OA 0999, NCG-CYCLIC/connections-and-curvature-for-c-star-dynamical-systems#N10, lines 519-529, 543-550. In the convention UV=e^(2πiθ)VU and the ordered derivations (δ₁,δ₂), the cited translation’s −6 prefactor has the opposite sign; lines 419–438 compute the corrected +6.
+- OA 0999, NCG-CYCLIC/connections-and-curvature-for-c-star-dynamical-systems#N11, lines 554-569. The −ε shift attributed at line 461 to the 2001 translation fails for this right-action convention. Formula (7.1) with +ε and Exercise 9.4 give the repair.
+- OA 1004, NCG-CYCLIC/gelfand-fuks-cohomology-and-the-godbillon-vey-invariant#2, lines 65-84. The unqualified untwisted Haar extension in Connes (1986), Lemma 7.1, fails for the positive affine group; use the modularly weighted coefficient action in #3.
+- OA 1004, NCG-CYCLIC/gelfand-fuks-cohomology-and-the-godbillon-vey-invariant#7, lines 291-298. Line 304 identifies a factor-of-two error in the author-hosted Connes transcription. The contraction gives w. The factor two is in w+δρ=2c.
+- OA 1004, NCG-CYCLIC/gelfand-fuks-cohomology-and-the-godbillon-vey-invariant#9, lines 345-371. Line 389 flags the author-hosted transcription of Lemma 7.7. The printed coordinate form omits p⁻³ and is not invariant. The displayed β gives −2ν. No comparison to the Pitman printing is claimed.
+- OA 1004, NCG-CYCLIC/gelfand-fuks-cohomology-and-the-godbillon-vey-invariant#10, lines 451-466. The cited display of Lemma 7.10 gives K₁(A₁⋊H) as domain of m₁. The constructed map is on K₁(A₂⋊H); compare (7.4) and (7.9).
+- OA 1004, NCG-CYCLIC/gelfand-fuks-cohomology-and-the-godbillon-vey-invariant#11, lines 538-566. Line 547 reports the extra 1/2 in a later author-hosted display. The original corner and the compression identity use the full cochain dℓ∧dr.
+- OA 1004, NCG-CYCLIC/gelfand-fuks-cohomology-and-the-godbillon-vey-invariant#15, lines 794-804. The unqualified domain of the author-hosted Lemma 7.11 permits this fixed rank-one coefficient. Require action regularity as well as kernel regularity, as in #14 and #16.
+- OA 1008, NCG-FOLIATIONS/transverse-measures-of-foliations#28, lines 859-863,962. A weak incidence graph cannot fill the unspecified inter-leaf map criterion of the cited survey. Lines 989–995 distinguish this disproved proposed extension from the undefined historical criterion; #19 gives a specified positive domain.
+- OA 1008, NCG-FOLIATIONS/transverse-measures-of-foliations#55, lines 2610-2622. Line 2652 identifies the overbroad full-support Radon correspondence in Connes 1979. A measurable positive plaque mass can tend to zero along a compact transversal. Use #53, or impose the lower bound in #54.
+- OA 1012, NCG-FOLIATIONS/k-theory-of-the-leaf-space#149, lines 6738-6744. The historical unrestricted parenthesis cited at 6375 and 6686 fails on the noncompact affine group, lines 6738–6750. Proposition 8.12 gives the compact formulation.
+- OA 1012, NCG-FOLIATIONS/k-theory-of-the-leaf-space#191, lines 8554-8565,8573-8579. The uncalibrated equality of the three maps stated in the overview at 6362 omits the sign s_d. Lines 8581–8585 show that in dimensions 2 or 3 modulo 4 the literal chronological map differs by a minus; use the physical framed normalization in (D.n).
+- OA 1012, NCG-FOLIATIONS/k-theory-of-the-leaf-space#207, lines 9779-9788. The literal same-spin positive radial inverse assertion identified in lines 9784–9799 fails already on point rank. The corrected first product is minus the determinant line, while the calibrated class of Theorem 11.1 gives the identity.
+- OA 1012, NCG-FOLIATIONS/k-theory-of-the-leaf-space#217, lines 10440-10440. The general reduced-surjectivity assertion from the cited survey fails on this non-Hausdorff holonomy example (10440–10477). Restrict it to separately proved hypotheses or retain the maximal geometric lifting statement.
+- OA 1012, NCG-FOLIATIONS/k-theory-of-the-leaf-space#417, lines 31378-31391, 31411-31425. PC.12 at lines 31380-31383 multiplies Zreg by the signed fast oscillator. Its reciprocal is the inverse modulus on positive occupation, so the product has an extra sign. Use the positive modulus in both weighted factors; the same finite-mode and tail estimates of lines 31347-31354 apply.
+- OA 1012, NCG-FOLIATIONS/k-theory-of-the-leaf-space#681, lines 44735-44741. Line 44737 asserts extension to SU(2) with the same coefficient. An arbitrary central character allowed at 44217 need not extend to SU(2). Use the compact product SU(2)×U(1) and the actual homomorphism g↦(ρ(g),χ(g)); CTNR.1–9 apply unchanged.
+- OA 1024, NCG-FOLIATIONS/invariant-connections-on-homogeneous-bundles#14, lines 697-713. Line 738 identifies a reversed kernel inclusion in the cited Hanusch Lemma 4.7(3). Factorization needs ker D⊆ker λ, as follows from compatibility at the identity in lines 723–729. The local theorem uses the corrected direction.
+- OA 1024, NCG-FOLIATIONS/invariant-connections-on-homogeneous-bundles#16, lines 822-834. Line 845 identifies the wrong adjoint in the cited gauge-consistency formula under its stated section convention. For sβ=ksαδ the calculation in 836–845 gives Ad(δ⁻¹), as displayed in this lesson.
+- OA 1064, NCG-FOLIATIONS/the-spatial-derivative#N1, lines 22-26. Lines 22–26 omit faithfulness of φ. For a nonfaithful numerator the identity on M only holds in eMe, e=s(φ); on N the global formula is T^(it)y=σψ_(−t)(y)T^(it), equivalently conjugation equals σψ_(−t)(y)e. See Corollary 5.2.
+- OA 1073, NCG-ARITHMETIC-QSM/u1-current-algebras-in-classical-statistical-mechanics#16, lines 739-761. For the faithful index-two Jones algebra, a blanket uniqueness or factoriality assertion fails at positive temperature. Lines 739–825 distinguish the two type I∞ parity Gibbs states and identify the canonical state as their equal mixture.
+- OA 1073, NCG-ARITHMETIC-QSM/u1-current-algebras-in-classical-statistical-mechanics#N6, lines 1520-1530, 1547-1547. Lines 1520–1553 supply a counterexample to the uniqueness and canonical factoriality assertions in Connes–Evans (1989), Theorem 5.1(5.1)–(5.2), for the full graph algebra as defined on pp. 513–514. The distinct A₄ endpoint states have the same Jones restriction; use Theorems 16.1 and 17.2 for the graph classification.
+- OA 1074, NCG-ARITHMETIC-QSM/the-bost-connes-hecke-algebra#5, lines 137-161. Line 167 calls the orbit indicators normalized and then identifies them with r(1_X)δ_H. This vector is the unnormalized indicator. Divide by the square root of the orbit size for the stated orthonormal basis; the closed-span identity is unchanged.
+
+### Whole lessons placed outside the first draft chapter in the continuation
+
+| File | Lesson | Draft chapters, in order | Reviewed chapter |
+| --- | --- | --- | --- |
+| 0494 | Lifted orbit relations and the normalized core | OA.7.01, OA.3.04, OA.5.08 | OA.7.03 |
+| 0495 | Cancel an inner subgroup, then detect the exact spectrum | OA.3.08 | OA.5.04 |
+| 0496 | Transport a fixed corner, then assemble its local cardinal | OA.5.02, OA.3.04 | OA.5.04 |
+| 0497 | Modular spectra, periods and almost-periodic states | OA.3.08, OA.4.01, OA.3.04, OA.4.04 | OA.5.04 |
+| 0499 | Relative commutants and central cocycles | OA.5.02 | OA.5.08 |
+| 0500 | Pointwise absorption and dominant weights | OA.4.01, OA.5.08 | OA.5.08 |
+| 0502 | Translation cocycles and the semifinite core | OA.5.08, OA.4.01 | OA.7.03 |
+| 0503 | From a central cocycle to a full return algebra | OA.5.02 | OA.5.05 |
+| 0504 | Entropy at return times | OA.5.02 | OA.10.06 |
+| 0505 | The same hyperfinite factor from different return systems | OA.6.01 | OA.6.03 |
+| 0506 | Norm smoothing of measurable scalar cocycles | OA.5.02 | OA.7.03 |
+| 0507 | Krieger's tower and its stopping invariant | OA.7.03 | OA.5.09 |
+| 0508 | Mutual corner approximation through a family of spectral bridges | OA.5.02 | OA.5.04 |
+| 0509 | Read an inner implementer from a circle eigenunitary | OA.3.08, OA.4.04 | OA.5.04 |
+| 0510 | A central order correction fixes the implementer and retains its bound | OA.5.02 | OA.3.08 |
+| 0511 | Compact spectral images and central fixed implementers | OA.5.02 | OA.5.04 |
+| 0512 | Read the scalar phase, normalize, and obtain the exact kernel | OA.5.02, OA.2.05 | OA.5.04 |
+| 0513 | Discrete Fourier columns, finite corners and orbit MASAs | OA.1.07, OA.3.04, OA.7.01, OA.3.05 | OA.5.02 |
+| 0515 | Recovering a discrete system from a modular spectral gap | OA.7.02, OA.3.03, OA.3.04, OA.4.01 | OA.5.07 |
+| 0516 | Tensor periods, modular subtypes and absorption | OA.3.03, OA.3.08 | OA.5.04 |
+| 0517 | Normalized weights in a discrete coefficient algebra | OA.4.01, OA.3.05, OA.4.04 | OA.5.07 |
+| 0519 | Internal Hilbert spaces in a von Neumann algebra | OA.1.02, OA.2.06 | OA.3.03 |
+| 0520 | Internal representations and irreducible multipliers | OA.5.02, OA.7.01 | OA.5.06 |
+| 0521 | Compact Tannaka reconstruction and centralizer rigidity | OA.4.04, OA.5.06 | OA.5.06 |
+| 0522 | The Weyl-plane action and its continuous part | OA.5.02 | OA.5.04 |
+| 0525 | The central functional classifies closed unitary orbits | OA.7.01 | OA.5.09 |
+| 0526 | Trace cutoffs, transport and homogeneous domains | OA.3.04 | OA.4.09 |
+| 0527 | Spectral coordinates, localizers and finite mass | OA.5.02 | OA.5.08 |
+| 0528 | Exact changes of weight and the limit of spectral continuity | OA.4.01, OA.2.05 | OA.4.06 |
+| 0529 | Normalizer defects and the characteristic square | OA.7.02, OA.5.08 | OA.5.09 |
+| 0530 | Periodic cores and the lifting obstruction | OA.1.05 | OA.5.09 |
+| 0531 | Coordinates for equivariant central extensions | OA.5.02 | OA.1.06 |
+| 0532 | When measurable coordinates recover a topology | OA.5.02, OA.1.05 | OA.1.06 |
+| 0534 | Twisted regular products and prescribed inner kernels | OA.3.08 | OA.5.02 |
+| 0537 | An irrational characteristic class with no AFD realization | OA.5.02 | OA.6.01 |
+| 0538 | Completely positive finite models | OA.2.04 | OA.6.02 |
+| 0539 | Tracial adjoints and rational matrix models | OA.3.04 | OA.6.02 |
+| 0540 | Trace-preserving finite models | OA.3.04 | OA.6.01 |
+| 0541 | Completely bounded extension and factorization | OA.6.01, OA.2.06 | OA.2.04 |
+| 0542 | From matrix norms to operators | OA.6.01 | OA.2.04 |
+| 0547 | Nuclear biduals and extensions | OA.2.06 | OA.2.05 |
+| 0548 | Infinite tensor products and their reference states | OA.6.08, OA.2.02, OA.3.02, OA.3.04 | OA.3.06 |
+| 0549 | Fermions, Fock space and quasi-free factors | OA.3.04, OA.2.03, OA.2.05, OA.3.08 | OA.2.03 |
+| 0550 | Local approximation and the hyperfinite finite factor | OA.6.01, OA.3.08 | OA.6.03 |
+| 0551 | Constant CAR states and the periodic core | OA.5.08, OA.4.04, OA.3.02, OA.3.03 | OA.6.08 |
+| 0553 | Finite outer actions and Bernoulli shifts | OA.3.08, OA.6.04 | OA.6.04 |
+| 0554 | Continuous outer actions of locally compact groups | OA.3.08, OA.5.01, OA.6.04 | OA.6.04 |
+| 0555 | Central sequences, fullness and free group factors | OA.3.07, OA.3.08 | OA.6.06 |
+| 0556 | Norm averaging in a free group algebra | OA.6.01 | OA.5.02 |
+| 0557 | Projections in the reduced free group algebra | OA.3.04 | OA.9.03 |
+| 0558 | Finite measured groupoids and AFD algebras | OA.6.01 | OA.7.02 |
+| 0560 | Fullness, hypercentrality and ultrafilter corners | OA.6.01 | OA.3.07 |
+| 0565 | Fast reindexing with liftable actions | OA.6.01 | OA.3.07 |
+| 0566 | Slow reindexing and semi-lift compatibility | OA.6.01 | OA.3.07 |
+| 0567 | Ordinary multipliers and predual compactness | OA.3.02 | OA.3.07 |
+| 0568 | Index selection and uniform multiplier control | OA.6.01 | OA.3.07 |
+| 0569 | Abelian pinching and relative commutants | OA.6.01 | OA.3.05 |
+| 0572 | Group MASAs and singular affine examples | OA.3.05 | OA.7.02 |
+| 0575 | Symmetric tensor norms and Rademacher truncation | OA.6.01 | OA.2.05 |
+| 0576 | Tensor completion, injectivity and state domination | OA.6.01 | OA.2.05 |
+| 0577 | The sharp noncommutative bilinear inequality | OA.6.01, OA.2.06 | OA.2.05 |
+| 0578 | Properly infinite injective algebras and dyadic approximation | OA.3.03, OA.6.01 | OA.6.01 |
+| 0579 | Central traces and AFD finite algebras | OA.3.04 | OA.6.03 |
+| 0580 | Balancing Kraus families and unitary couplings | OA.6.01 | OA.6.02 |
+| 0581 | Unitary couplings and finite injective factors | OA.6.01 | OA.6.03 |
+| 0583 | Repairing small matrix corners | OA.6.01 | OA.6.02 |
+| 0585 | Central disintegration and measurable matrix assembly | OA.3.05 | OA.6.01 |
+| 0586 | Injective algebras and separable tracial envelopes | OA.3.04, OA.6.01 | OA.6.01 |
+| 0587 | Elementary calculus for infinite products | OA.6.01, OA.2.01 | OA.1.04 |
+| 0589 | Regular group operator foundations | OA.3.04, OA.3.02, OA.2.01, OA.3.05 | OA.5.02 |
+| 0590 | Complete generator and scalar inputs for Bogoliubov innerness | OA.3.08 | OA.1.03 |
+| 0591 | Modular normalization and fullification from bounded graph projections | OA.6.01 | OA.4.03 |
+| 0592 | Whole bounded-vector spaces between the graph theorem and weights | OA.4.01 | OA.4.02 |
+| 0593 | From finite approximation to the dyadic factor | OA.6.01, OA.3.04 | OA.6.03 |
+| 0595 | Metric and predual foundations for the central-sequence criterion | OA.3.02 | OA.3.07 |
+| 0596 | Quotient norms, trace completions and exact coordinate relations | OA.3.04, OA.2.05 | OA.3.07 |
+| 0597 | Normal automorphism transport and Bernoulli fixed algebras | OA.3.08 | OA.6.04 |
+| 0598 | Complete regular-representation and tracial CAR inputs | OA.3.04 | OA.3.08 |
+| 0600 | Normal positive functionals in a cyclic natural cone | OA.2.03, OA.4.05 | OA.4.05 |
+| 0603 | Fixed modular corners from the whole finite-star graph | OA.6.01 | OA.4.04 |
+| 0604 | Analytic inputs for the free-group projection argument | OA.6.01, OA.3.04 | OA.1.02 |
+| 0605 | Finite corners, unitary displacement and the tensor tail | OA.6.01 | OA.3.07 |
+| 0607 | Central and normality inputs for hypertraces | OA.6.01 | OA.3.04 |
+| 0608 | Trace Hilbert spaces and finite trace expectations | OA.3.04 | OA.4.09 |
+| 0609 | Matrix-stage expectations and scalar center | OA.6.01 | OA.3.04 |
+| 0611 | Normal Jordan decomposition from scalar norm attainment | OA.2.06, OA.3.02 | OA.3.02 |
+| 0612 | Normal representations and finite corners of tracial factors | OA.3.04, OA.2.03 | OA.3.06 |
+| 0613 | Balanced weights: complete graph and cocycle identities | OA.4.01 | OA.4.06 |
+| 0614 | Retained core arguments for nuclear biduals | OA.5.08, OA.2.06 | OA.4.04 |
+| 0615 | Operator density from finite vector tests | OA.6.01 | OA.3.01 |
+| 0616 | Periodic corner spectra from factor contact | OA.6.01 | OA.5.04 |
+| 0620 | Cone geometry, support corners, and positive functionals | OA.2.03 | OA.4.05 |
+| 0621 | Faithful-state expectations from full bounded-graph modular data | OA.6.01 | OA.4.08 |
+| 0623 | Trace inequalities for finite von Neumann algebras | OA.3.04 | OA.4.09 |
+| 0624 | Property Γ and the algebra generated by a factor and its commutant | OA.6.01 | OA.3.07 |
+| 0627 | Uniqueness of the injective II₁ factor | OA.6.01, OA.3.07, OA.6.03, OA.3.08 | OA.6.03 |
+| 0629 | Orthogonalizing nearly disjoint projections | OA.6.04 | OA.3.03 |
+| 0630 | Moving hyperfinite tensor factors | OA.6.01 | OA.6.04 |
+| 0631 | Finite outer period and obstruction | OA.3.08 | OA.6.04 |
+| 0632 | Independent copies of orbit algebras | OA.7.01 | OA.3.07 |
+| 0633 | Gaussian models and amenable towers | OA.6.01 | OA.6.04 |
+| 0635 | Bounded topology and tracial representations | OA.3.04 | OA.3.01 |
+| 0636 | Finite free actions and exact coboundaries | OA.3.04, OA.3.03 | OA.5.01 |
+| 0637 | Dividing type-II projections and constructing matrix units | OA.6.04 | OA.3.03 |
+| 0638 | The simple outer group of the hyperfinite factor | OA.3.08, OA.6.01 | OA.6.04 |
+| 0642 | Cyclic finite models for outer conjugacy | OA.3.08, OA.6.04 | OA.6.04 |
+| 0643 | Amenable actions and tensor absorption | OA.6.01 | OA.6.04 |
+| 0644 | Almost invariant inner implementers | OA.3.08 | OA.6.04 |
+| 0645 | Central towers and unitary cocycles | OA.6.04 | OA.3.07 |
+| 0647 | Comparing asymptotically aperiodic automorphisms | OA.3.08 | OA.6.04 |
+| 0648 | Classifying finite cyclic automorphisms | OA.3.08 | OA.6.04 |
+| 0651 | Central sequences and the module circle | OA.3.07 | OA.6.05 |
+| 0652 | Central triviality and modular powers | OA.6.04 | OA.6.05 |
+| 0653 | Trace scaling on the hyperfinite semifinite factor | OA.3.04, OA.3.08, OA.4.01, OA.6.01 | OA.3.08 |
+| 0656 | Powers subfactors from periodic states | OA.6.04 | OA.6.05 |
+| 0657 | Making towers commute with a fixed cocycle | OA.6.04 | OA.3.07 |
+| 0659 | Inner approximations compatible with characteristic data | OA.3.08 | OA.6.04 |
+| 0660 | Gluing comparisons of isotropy actions | OA.7.05 | OA.6.04 |
+| 0661 | Models with prescribed characteristic data | OA.3.08 | OA.6.04 |
+| 0662 | Aligning traces and inner phases | OA.3.04, OA.3.08 | OA.6.04 |
+| 0663 | Scalar defects and hyperfinite gluing | OA.6.01, OA.7.05 | OA.7.04 |
+| 0665 | Controlled amenable cohomology and finite inner comparisons | OA.3.08, OA.6.01 | OA.6.04 |
+| 0667 | Two-sided convergence and transported cocycle limits | OA.6.04, OA.3.08 | OA.3.08 |
+| 0671 | Quotient comparison with matched inner phases | OA.3.08 | OA.6.04 |
+| 0675 | Characteristic classification of semifinite actions | OA.4.01 | OA.7.05 |
+| 0676 | Reconstructing continuous comparisons from return arrows | OA.6.04 | OA.7.01 |
+| 0678 | Comparing trace-scaling flows over their centres | OA.3.04 | OA.5.09 |
+| 0679 | Realizing flows with skew odometers | OA.6.04 | OA.7.03 |
+| 0680 | Inner approximations compatible with a crossed product | OA.3.08, OA.5.02 | OA.6.08 |
+| 0681 | Lifting flow symmetries to factor automorphisms | OA.3.08 | OA.5.09 |
+| 0682 | Common gauge invariants and outer conjugacy | OA.3.08, OA.6.04 | OA.6.04 |
+| 0684 | Periodic cocycles and the characteristic square | OA.6.04 | OA.6.05 |
+| 0685 | Crossed-product types from cyclic return data | OA.6.04 | OA.6.05 |
+| 0687 | Weighted finite models and biased tail classification | OA.6.04 | OA.7.04 |
+| 0689 | Proof companion: normal functionals and tracial representations | OA.3.02, OA.3.04, OA.4.01 | OA.4.01 |
+| 0690 | Proof companion: normal tensor tests and tracial products | OA.3.04, OA.3.02 | OA.3.06 |
+| 0691 | Proof companion: removing a discrete trace-scaling cocycle | OA.3.04 | OA.3.08 |
+| 0699 | Hyperfinite corners and diagonal indices | OA.3.04, OA.8.01 | OA.6.03 |
+| 0704 | Positivity restricts the index | OA.8.01 | OA.8.03 |
+| 0705 | Matrix inclusions and the Markov trace | OA.3.04 | OA.8.01 |
+| 0706 | Paths, local projections and a faithful trace | OA.3.04, OA.8.05, OA.4.01 | OA.8.05 |
+| 0707 | The trace and the tail of a path | OA.8.05, OA.3.04 | OA.8.04 |
+| 0708 | Removing a projection produces a subfactor | OA.8.01 | OA.8.03 |
+| 0709 | Reflection, commuting squares and finite depth | OA.8.06, OA.8.05, OA.8.01 | OA.8.04 |
+| 0710 | Why the discrete projection algebra is unique | OA.8.01, OA.3.04 | OA.8.05 |
+| 0711 | Reflected traces and a uniform bound along a tunnel | OA.3.04, OA.8.01 | OA.8.04 |
+| 0712 | Detecting a generating tunnel | OA.8.01 | OA.8.06 |
+| 0713 | Matrix corners approximate a tunnel | OA.8.01 | OA.8.06 |
+| 0714 | A generating tunnel and the classification theorem | OA.3.04, OA.8.01 | OA.8.06 |
+| 0717 | Graphs below norm two and a corner obstruction | OA.8.01 | OA.8.03 |
+| 0718 | The dual weight and the Jones projection | OA.8.01, OA.4.01, OA.3.04 | OA.8.07 |
+| 0719 | One expectation, one index in every representation | OA.8.01 | OA.8.07 |
+| 0720 | A path graph determines the whole invariant | OA.8.05 | OA.8.04 |
+| 0721 | Index, composition and localized observables | OA.8.01 | OA.8.07 |
+| 0723 | A cyclic symmetry realizes the three-armed graph | OA.8.01 | OA.8.06 |
+| 0724 | Charges modulo three determine the whole invariant | OA.8.01 | OA.8.04 |
+| 0726 | A finite-index tunnel is enough | OA.8.01, OA.3.04 | OA.8.06 |
+| 0727 | A finite square produces an inclusion | OA.8.01 | OA.8.05 |
+| 0728 | A finite angle determines the relative commutant | OA.8.01 | OA.8.05 |
+| 0736 | An ordered trace distinguishes the opposite exceptional inclusions | OA.3.04 | OA.8.06 |
+| 0737 | When finite reflection extends to a tracial limit | OA.3.04 | OA.8.04 |
+| 0738 | A group inclusion distinguishes the original pair from its dual | OA.8.01 | OA.8.04 |
+| 0739 | Polynomials locate the finite projection gaps | OA.8.01 | OA.8.03 |
+| 0741 | Extending a finite projection algebra through the cutoff | OA.8.01 | OA.8.03 |
+| 0742 | A Markov trace becomes a knot polynomial | OA.3.04 | OA.8.04 |
+| 0743 | A finite index can leave a boundary in the tunnel | OA.8.01 | OA.8.06 |
+| 0744 | A generating tunnel with incompatible reflected traces | OA.3.04 | OA.8.04 |
+| 0745 | One stabilized square determines the inclusion | OA.8.01 | OA.8.06 |
+| 0746 | Relative hypertraces and finite Følner projections | OA.8.01 | OA.8.06 |
+| 0747 | A common tensor factor in a core inclusion | OA.8.01 | OA.8.06 |
+| 0748 | Transported cups realize a smaller core | OA.8.01 | OA.8.06 |
+| 0749 | Changing a core changes its canonical trace by n² | OA.3.04 | OA.8.06 |
+| 0750 | Bounded frames can keep their central support | OA.8.01 | OA.8.06 |
+| 0751 | Pinching errors and completing supported frames | OA.8.01 | OA.8.06 |
+| 0752 | Finite Fourier bases produce one small quantized corner | OA.8.01 | OA.8.06 |
+| 0753 | Central dimensions and a common quantized corner | OA.8.01 | OA.8.06 |
+| 0754 | Supported frames give local approximation corners | OA.8.01 | OA.8.06 |
+| 0755 | Full support from a factorial larger core | OA.8.01 | OA.8.06 |
+| 0756 | Local corners can approximate the whole inclusion | OA.8.01 | OA.8.06 |
+| 0757 | Approximation can preserve every chosen tunnel prefix | OA.8.01 | OA.8.06 |
+| 0758 | Smooth representations and compression onto the tracial tower | OA.3.04, OA.3.02 | OA.8.06 |
+| 0759 | Scalar commutants and corrected tracial reflection | OA.3.04 | OA.8.06 |
+| 0761 | Two-step cups and composed densities | OA.8.01 | OA.8.02 |
+| 0762 | Finite comparisons without a limit map | OA.8.01, OA.3.04 | OA.8.06 |
+| 0763 | Canonical density transitivity | OA.8.01 | OA.8.04 |
+| 0764 | Finite trace correction and the orbit of a cup | OA.3.04 | OA.2.07 |
+| 0765 | A common basis bounds both central transitions | OA.8.01 | OA.8.06 |
+| 0766 | Stationarity alone does not control joint localization | OA.8.01 | OA.8.06 |
+| 0767 | Joint projection transfer and central partition flow | OA.8.01 | OA.8.06 |
+| 0768 | Entropy bounds the central partition boundary | OA.8.01 | OA.8.06 |
+| 0769 | Finite branches reduce the joint central test | OA.8.01 | OA.8.06 |
+| 0770 | Variable integer dimensions and central flags | OA.8.01 | OA.8.06 |
+| 0771 | Unequal supports give finite local approximation | OA.8.01 | OA.8.06 |
+| 0772 | General corners and piecewise commuting squares | OA.8.05 | OA.8.06 |
+| 0773 | Whole blocks retaining a prescribed prefix | OA.8.01 | OA.8.06 |
+| 0774 | Relative entropy detects the extremal graph norm | OA.8.01 | OA.8.06 |
+| 0775 | Exact trace certificates close the finite-depth residual | OA.3.04, OA.8.06 | OA.8.06 |
+| 0776 | Finite trace order and the remaining support | OA.3.04 | OA.2.07 |
+| 0777 | Central capacity and small support cuts | OA.8.01 | OA.8.06 |
+| 0778 | Relative norm averaging and central density | OA.8.01 | OA.8.06 |
+| 0779 | Finite cup densities and a positive-cost Følner criterion | OA.8.01 | OA.8.06 |
+| 0780 | Normal central hypertraces and joint localization | OA.8.01 | OA.8.06 |
+| 0781 | Finite centers and one common multiplicity | OA.3.05 | OA.8.06 |
+| 0782 | Canonical capacity and optimal dimension repair | OA.8.01, OA.3.04 | OA.8.06 |
+| 0783 | Common finite capacity and uniform rounding | OA.8.01 | OA.8.06 |
+| 0784 | Hypertraces and their normal central part | OA.8.01 | OA.8.06 |
+| 0785 | Finite completion with separate tunnel cells | OA.8.01 | OA.8.06 |
+| 0786 | Singular hypertraces, the Jones ideal and bounded entropy | OA.8.01 | OA.8.06 |
+| 0787 | Selecting a compatible hypertrace | OA.8.01 | OA.8.06 |
+| 0788 | Finite budgets and whole-tunnel operator transfer | OA.8.01 | OA.8.06 |
+| 0789 | Tail supports, fixed operators and compressed tunnel depth | OA.8.01 | OA.8.06 |
+| 0790 | Averaging compatible states and the remaining cost | OA.8.01 | OA.8.06 |
+| 0791 | The invariant cost and common-center variance | OA.8.01 | OA.8.06 |
+| 0792 | General tail supports and controlled tunnels | OA.3.04, OA.8.01, OA.4.01, OA.8.06 | OA.8.06 |
+| 0793 | Orbits, stabilizers, and relation algebras | OA.7.01 | OA.7.02 |
+| 0795 | Free actions and the crossed-product diagonal | OA.7.01 | OA.5.02 |
+| 0796 | Type criteria for locally compact free actions | OA.7.01 | OA.5.02 |
+| 0797 | Relation kernels and modular coordinates | OA.7.01 | OA.7.02 |
+| 0799 | Normalizers, phases, and orbit cocycles | OA.7.01, OA.7.02 | OA.7.02 |
+| 0800 | Diagonal expectations and invariant measures | OA.7.01, OA.3.04 | OA.7.02 |
+| 0805 | Finite orbit classes and matrix blocks | OA.7.01 | OA.7.04 |
+| 0807 | Semifinite transverse measures and operator completions | OA.10.04, OA.7.05 | OA.7.05 |
+| 0811 | Modular orbit integrals and spectral coordinates | OA.7.01 | OA.5.08 |
+| 0812 | Orbit averaging and the modular weight bridge | OA.7.01 | OA.4.08 |
+| 0814 | Almost homomorphisms on measured groupoids | OA.7.01 | OA.7.03 |
+| 0815 | Strict spectral representations on the stable kernel | OA.7.01 | OA.7.05 |
+| 0816 | Integrable centralizers and spectral intertwiners | OA.7.01 | OA.4.04 |
+| 0818 | Commuting copies in principal groupoid factors | OA.7.01 | OA.7.05 |
+| 0819 | Ergodic transverse measures and extremal rays | OA.10.04, OA.7.05 | OA.7.05 |
+| 0820 | Principal groupoids with extra fibre information | OA.7.01 | OA.7.02 |
+| 0822 | Almost-connected groups and the solvable radical | OA.7.01 | OA.1.06 |
+| 0823 | Invariant means on measured relations | OA.7.01 | OA.7.04 |
+| 0824 | Towers and odometer orbits | OA.7.01 | OA.7.04 |
+| 0827 | Asymptotic ranges and groupoid cohomology | OA.7.01 | OA.7.03 |
+| 0828 | Balanced arrays and the hyperfinite finite factor | OA.7.01 | OA.7.04 |
+| 0830 | Ancillary actions and unitary corrections | OA.7.01, OA.3.08 | OA.3.08 |
+| 0831 | Localizing factor actions and uniform cocycles | OA.7.01 | OA.5.01 |
+| 0832 | Return arrows and factor-field flows | OA.7.01 | OA.5.01 |
+| 0834 | Variable factor fields and measurable conjugacy | OA.7.01 | OA.3.05 |
+| 0835 | Strict variable fields and ancillary conjugacy | OA.7.01 | OA.5.01 |
+| 0836 | Dense roof groups, two ceilings and eigenfunctions | OA.7.01 | OA.7.04 |
+| 0838 | Type I stages in irrational rotation factors | OA.3.03 | OA.7.02 |
+| 0839 | Amenable actions, free centres, and isotropy obstructions | OA.7.05, OA.3.08 | OA.5.01 |
+| 0840 | Orbit representatives and null fibre exceptions | OA.7.01, OA.1.06 | OA.5.02 |
+| 0841 | Fourier cutoffs and the free diagonal | OA.1.07, OA.5.03 | OA.5.03 |
+| 0842 | Weyl lattices and coupling dimension | OA.7.01 | OA.3.04 |
+| 0844 | Separable compact actions with nonregular measures | OA.5.06 | OA.1.05 |
+| 0845 | From actions to orbit algebras | OA.7.01 | OA.7.02 |
+| 0855 | Finite projective modules, frames and \(K_0\) | OA.9.01 | OA.9.04 |
+| 0865 | Morita invariance of K-theory and maps induced by correspondences | OA.9.04, OA.9.01 | OA.9.01 |
+| 0870 | Nonunital algebras: unitization, relative classes and half-exactness | OA.2.05, OA.2.02 | OA.9.01 |
+| 0882 | Inductive limits and the K-theory of AF and AT algebras | OA.2.07, OA.9.01, OA.9.03 | OA.9.03 |
+| 0885 | Traces on integer crossed products and their K-theory ranges | OA.9.01, OA.9.02 | OA.9.02 |
+| 0898 | Connections and the existence of the Kasparov product | OA.9.10, OA.9.04 | OA.9.13 |
+| 0905 | Wrong-way maps for K-oriented maps | OA.9.12 | OA.9.11 |
+| 0906 | Equivariant KK-theory and the Green-Julg theorem | OA.9.08 | OA.9.13 |
+| 0913 | Complete positivity: finite matrix tests and compression | OA.9.10 | OA.2.04 |
+| 0915 | Banach estimates, quotient spaces and compact parameter arguments | OA.9.10 | OA.1.01 |
+| 0916 | Spectral measures with the original operator domain retained | OA.9.10, OA.9.02 | OA.1.03 |
+| 0917 | The bounded trace ideal and cyclic transport | OA.9.10 | OA.1.02 |
+| 0919 | Compact spectral decompositions and Schatten estimates | OA.9.10 | OA.1.02 |
+| 0920 | The Killing form and Cartan's criteria | OA.9.10 | OA.1.06 |
+| 0921 | The root space decomposition of a semisimple Lie algebra | OA.9.10 | OA.1.06 |
+| 0922 | The isomorphism theorem and Serre's theorem | OA.9.10 | OA.1.08 |
+| 0923 | Finite Lie-algebra tools for the receiving editions | OA.9.10 | OA.1.06 |
+| 0924 | Compact placement and support homotopy | OA.9.10 | OA.9.04 |
+| 0925 | Relative difference bundles, radial pairs and the planar normalization | OA.9.10, OA.9.07 | OA.9.01 |
+| 0926 | Foundations for compact-group averaging and coefficient approximation | OA.9.10 | OA.1.08 |
+| 0927 | Exponential coordinates and closed subgroups | OA.9.10 | OA.1.06 |
+| 0928 | C*-dynamical systems and full crossed products | OA.5.01, OA.5.02 | OA.5.02 |
+| 0933 | Pontryagin duality and the dual action | OA.5.03 | OA.5.02 |
+| 0936 | Proper actions, free actions and the orbit space | OA.9.08 | OA.5.05 |
+| 0937 | The Connes–Thom isomorphism I: the Wiener–Hopf extension | OA.9.07, OA.9.05, OA.9.11 | OA.9.05 |
+| 0940 | Locally compact groupoids and Haar systems | OA.9.05 | OA.9.06 |
+| 0942 | Equivalence of groupoids and Morita equivalence of their C*-algebras | OA.9.04 | OA.9.06 |
+| 0943 | C*-algebras of foliations and their Morita equivalences | OA.9.04 | OA.10.04 |
+| 0944 | The tangent groupoid and deformation to the normal cone | OA.9.05 | OA.9.12 |
+| 0945 | Banach estimates, quotient spaces and compact parameter arguments | OA.9.05 | OA.1.01 |
+| 0946 | Singularities along a submanifold and smooth boundary passage | OA.9.05 | OA.1.03 |
+| 0947 | Dirichlet realizations, spectral projectors, and local extensions | OA.9.07 | OA.1.03 |
+| 0948 | From local energy to global divergence equations | OA.9.05 | OA.1.03 |
+| 0949 | Symbols, operators and Sobolev scales | OA.9.05 | OA.1.07 |
+| 0950 | Finite defects under perturbation | OA.9.05 | OA.1.01 |
+| 0951 | Quadratic Fourier multipliers at a moving scale | OA.9.05 | OA.1.07 |
+| 0952 | Symbols, finite defects, and the index on a closed manifold | OA.9.05 | OA.9.12 |
+| 0953 | Local inverses and distance-weighted elliptic estimates | OA.9.05 | OA.1.07 |
+| 0954 | Localizing symbols with moving metrics | OA.9.05 | OA.1.03 |
+| 0955 | Positivity through a moving family of scalar probes | OA.9.05 | OA.1.03 |
+| 0956 | Fourier transforms, finite spectra and convex separation | OA.9.05 | OA.1.07 |
+| 0957 | Boundary energy, local inverses, and harmonic data | OA.9.05 | OA.1.03 |
+| 0958 | Stable modes and the algebra of boundary data | OA.9.05 | OA.1.03 |
+| 0959 | Curved weights and the directions in which support can end | OA.9.05 | OA.1.03 |
+| 0960 | Totally characteristic operators on the half space | OA.5.07 | OA.1.03 |
+| 0961 | Traces that survive passage to cohomology | OA.9.05 | OA.1.02 |
+| 0962 | From Weyl symbols to operators and changes of coordinates | OA.9.05 | OA.1.03 |
+| 0963 | Two measuring scales, one Weyl product | OA.9.05 | OA.1.07 |
+| 0964 | Idempotents, projections and their equivalences | OA.9.05 | OA.9.01 |
+| 0965 | Vector bundles and finitely generated projective modules | OA.9.05 | OA.9.01 |
+| 0967 | Nonunital algebras: unitization, relative classes and half-exactness | OA.9.05 | OA.9.01 |
+| 0972 | Connections and curvature from symmetries of an algebra | OA.9.05 | OA.10.01 |
+| 0973 | Frequency calculus for an action of Euclidean space | OA.9.05 | OA.9.09 |
+| 0974 | Cyclic cohomology: traces, differentials and symmetry | OA.9.05 | OA.10.01 |
+| 0975 | The C*-algebra of a foliation | OA.9.05 | OA.10.04 |
+| 0976 | Compact topology and the Hilbert tensor construction | OA.9.05 | OA.1.05 |
+| 0977 | Continuous calculus, positivity and Hilbert spaces | OA.9.05 | OA.2.01 |
+| 0979 | Unitary representations and the two group C\* completions | OA.9.05, OA.5.02 | OA.5.02 |
+| 0980 | Radon representation, qualified products and Haar measure | OA.9.05 | OA.1.06 |
+| 0981 | Bounded forms and finite-dimensional separation | OA.9.05 | OA.1.02 |
+| 0982 | Positive functionals and nonunital representations | OA.9.05 | OA.2.03 |
+| 0983 | Scalar measure, convergence and calculus | OA.9.05 | OA.1.05 |
+| 0984 | Analytic kernels for unbounded modular operators | OA.9.05 | OA.1.04 |
+| 0985 | Order, local units and quotients of C*-algebras | OA.9.05 | OA.2.02 |
+| 0986 | Building representations from positive functionals | OA.9.05 | OA.2.03 |
+| 0987 | Measure and Hilbert space tools for Haar integration | OA.9.05 | OA.1.05 |
+| 0988 | The Rieffel correspondence and induced representations | OA.5.05 | OA.9.04 |
+| 0990 | Compact operators, multipliers and the strict topology | OA.9.05 | OA.9.04 |
+| 0991 | Imprimitivity bimodules and Morita equivalence | OA.5.05, OA.9.04 | OA.9.04 |
+| 0993 | Morita invariance of K-theory and maps induced by correspondences | OA.9.04, OA.9.01 | OA.9.01 |
+| 0994 | Tensor products and C*-correspondences | OA.9.05 | OA.9.04 |
+| 0995 | The Rieffel correspondence and induced representations | OA.5.05 | OA.9.04 |
+| 0996 | Covering dimension and finite trivializing covers | OA.9.05 | OA.1.05 |
+| 0997 | Hermite functions, tempered distributions and the Schwartz kernel theorem | OA.9.05 | OA.1.07 |
+| 0998 | The Bott operator, suspension, and reduction of the index to Euclidean space | OA.9.05 | OA.9.01 |
+| 1000 | Frequency calculus for an action of Euclidean space | OA.10.01 | OA.9.05 |
+| 1002 | A fundamental class for an action on a manifold | OA.9.02 | OA.10.01 |
+| 1004 | A logarithmic Jacobian becomes a cyclic cocycle | OA.10.01 | OA.10.04 |
+| 1008 | Transverse measures of foliations | OA.10.04, OA.7.05, OA.7.01 | OA.7.05 |
+| 1028 | Local tools for bundles and transport | OA.10.04 | OA.1.04 |
+| 1034 | Symmetric Lie algebras and Hermitian symmetric spaces | OA.7.02 | OA.10.04 |
+| 1036 | Vector bundles and their constructions | OA.10.04 | OA.9.01 |
+| 1038 | Grassmannians and classifying maps | OA.10.04 | OA.9.01 |
+| 1040 | Integral Thom classes and Euler indices | OA.10.04 | OA.9.12 |
+| 1041 | Manifold duality and the Euler characteristic | OA.5.03 | OA.10.04 |
+| 1042 | Projective bundles, Gysin sequences and line classes | OA.10.04 | OA.9.12 |
+| 1044 | Pontryagin classes and the Euler square | OA.10.04 | OA.9.12 |
+| 1046 | Vector bundles and finitely generated projective modules | OA.10.04 | OA.9.01 |
+| 1048 | Nonunital algebras: unitization, relative classes and half-exactness | OA.10.04 | OA.9.01 |
+| 1054 | AF-algebras | OA.10.04 | OA.2.07 |
+| 1055 | Order, local units and quotients of C*-algebras | OA.10.04 | OA.2.02 |
+| 1056 | Haar measure on locally compact groups | OA.10.04 | OA.1.06 |
+| 1057 | Imprimitivity bimodules and Morita equivalence | OA.5.05, OA.9.04 | OA.9.04 |
+| 1058 | Joint spectral cutoffs and graded tensor sums | OA.10.04 | OA.1.03 |
+| 1059 | Spectral measures with the original operator domain retained | OA.10.04, OA.3.08, OA.9.02 | OA.1.03 |
+| 1060 | Manifold duality, the diagonal and Wu classes | OA.5.03 | OA.9.12 |
+| 1061 | Measured groupoids and transverse measures | OA.10.04, OA.7.05, OA.7.01 | OA.7.05 |
+| 1062 | Spectral products, transport and inverse domains | OA.10.04 | OA.1.03 |
+| 1063 | The Rieffel correspondence and induced representations | OA.5.05 | OA.9.04 |
+| 1064 | The spatial derivative | OA.10.04 | OA.4.07 |
+| 1067 | Finite conditional expectations, measurable densities, and positive kernel integrals | OA.10.04 | OA.1.05 |
+| 1071 | Symbol calculus, transverse geometry and geometric index formulas | OA.10.04 | OA.10.03 |
+
+
+### Changes to queued kinds in the continuation
+
+| Lesson | Record | Draft kind | Reviewed kind |
+| --- | --- | --- | --- |
+| 0496 | 1 | other | proposition |
+| 0496 | 2 | other | proposition |
+| 0496 | 3 | other | lemma |
+| 0496 | 4 | other | proposition |
+| 0496 | 5 | other | theorem |
+| 0496 | 6 | other | lemma |
+| 0496 | 7 | other | lemma |
+| 0496 | 8 | other | theorem |
+| 0496 | 9 | other | proposition |
+| 0496 | 10 | other | proposition |
+| 0496 | 11 | other | proposition |
+| 0496 | 12 | other | proposition |
+| 0496 | 13 | other | proposition |
+| 0508 | 1 | other | lemma |
+| 0508 | 2 | other | lemma |
+| 0508 | 3 | other | theorem |
+| 0510 | 1 | other | proposition |
+| 0510 | 2 | other | proposition |
+| 0510 | 3 | other | theorem |
+| 0510 | 4 | other | lemma |
+| 0510 | 5 | other | theorem |
+| 0510 | 6 | other | theorem |
+| 0510 | 7 | other | example |
+| 0511 | 1 | other | lemma |
+| 0511 | 2 | other | proposition |
+| 0511 | 3 | other | lemma |
+| 0511 | 4 | other | theorem |
+| 0511 | 5 | other | example |
+| 0512 | 1 | other | lemma |
+| 0512 | 2 | other | proposition |
+| 0512 | 3 | other | lemma |
+| 0512 | 4 | other | construction |
+| 0512 | 5 | other | theorem |
+| 0512 | 6 | other | lemma |
+| 0512 | 7 | other | example |
+| 0515 | 2 | construction | theorem |
+| 0518 | 1 | other | proposition |
+| 0518 | 2 | other | theorem |
+| 0518 | 3 | other | lemma |
+| 0518 | 4 | other | theorem |
+| 0518 | 5 | other | lemma |
+| 0519 | 2 | other | lemma |
+| 0530 | 1 | other | theorem |
+| 0531 | 2 | other | lemma |
+| 0531 | 4 | other | theorem |
+| 0531 | 5 | other | proposition |
+| 0534 | 8 | other | theorem |
+| 0539 | 1 | other | lemma |
+| 0539 | 2 | other | lemma |
+| 0539 | 3 | other | lemma |
+| 0539 | 4 | other | proposition |
+| 0539 | 5 | other | lemma |
+| 0539 | 6 | other | construction |
+| 0543 | 14 | theorem | remark |
+| 0544 | 1 | other | proposition |
+| 0544 | 2 | other | proposition |
+| 0544 | 3 | other | proposition |
+| 0544 | 4 | other | proposition |
+| 0544 | 5 | other | proposition |
+| 0544 | 6 | other | proposition |
+| 0544 | 7 | other | proposition |
+| 0546 | 3 | other | proposition |
+| 0546 | 4 | other | proposition |
+| 0546 | 17 | other | proposition |
+| 0547 | 9 | example | construction |
+| 0548 | 26 | other | lemma |
+| 0548 | 27 | other | lemma |
+| 0548 | 28 | other | lemma |
+| 0548 | 29 | other | example |
+| 0548 | 30 | other | proposition |
+| 0548 | 31 | other | theorem |
+| 0548 | 32 | other | theorem |
+| 0548 | 33 | other | theorem |
+| 0548 | 34 | other | theorem |
+| 0548 | 35 | other | theorem |
+| 0548 | 36 | other | theorem |
+| 0548 | 37 | other | theorem |
+| 0548 | 38 | other | theorem |
+| 0548 | 39 | other | theorem |
+| 0548 | 40 | other | theorem |
+| 0548 | 41 | other | theorem |
+| 0548 | 42 | other | theorem |
+| 0548 | 43 | other | theorem |
+| 0548 | 44 | other | corollary |
+| 0587 | 9 | other | definition |
+| 0587 | 10 | other | lemma |
+| 0587 | 11 | other | lemma |
+| 0587 | 12 | other | construction |
+| 0587 | 13 | other | theorem |
+| 0587 | 14 | other | theorem |
+| 0587 | 15 | other | theorem |
+| 0587 | 16 | other | lemma |
+| 0587 | 17 | other | theorem |
+| 0587 | 18 | other | theorem |
+| 0587 | 19 | other | theorem |
+| 0587 | 20 | other | construction |
+| 0587 | 21 | other | theorem |
+| 0588 | 1 | other | lemma |
+| 0588 | 2 | other | lemma |
+| 0588 | 3 | other | lemma |
+| 0588 | 4 | other | lemma |
+| 0588 | 5 | other | lemma |
+| 0588 | 6 | other | lemma |
+| 0588 | 7 | other | lemma |
+| 0588 | 8 | other | lemma |
+| 0588 | 9 | other | lemma |
+| 0588 | 10 | other | lemma |
+| 0588 | 11 | other | lemma |
+| 0588 | 12 | other | lemma |
+| 0588 | 13 | other | lemma |
+| 0588 | 14 | other | lemma |
+| 0588 | 15 | other | lemma |
+| 0588 | 16 | other | lemma |
+| 0588 | 17 | other | lemma |
+| 0588 | 18 | other | lemma |
+| 0588 | 19 | other | lemma |
+| 0588 | 20 | other | lemma |
+| 0588 | 21 | other | lemma |
+| 0588 | 22 | other | lemma |
+| 0588 | 23 | other | lemma |
+| 0588 | 24 | other | lemma |
+| 0588 | 25 | other | lemma |
+| 0588 | 26 | other | lemma |
+| 0588 | 27 | other | lemma |
+| 0588 | 28 | other | lemma |
+| 0588 | 29 | other | lemma |
+| 0588 | 30 | other | lemma |
+| 0588 | 31 | other | lemma |
+| 0588 | 32 | other | lemma |
+| 0588 | 33 | other | theorem |
+| 0588 | 34 | other | lemma |
+| 0590 | 1 | other | theorem |
+| 0590 | 2 | other | lemma |
+| 0590 | 3 | other | proposition |
+| 0591 | 1 | other | construction |
+| 0591 | 2 | other | theorem |
+| 0591 | 3 | other | theorem |
+| 0591 | 4 | other | theorem |
+| 0591 | 5 | other | theorem |
+| 0591 | 6 | other | theorem |
+| 0592 | 1 | other | lemma |
+| 0592 | 2 | other | lemma |
+| 0592 | 3 | other | lemma |
+| 0592 | 4 | other | lemma |
+| 0592 | 5 | other | lemma |
+| 0594 | 1 | other | lemma |
+| 0594 | 2 | other | lemma |
+| 0595 | 1 | other | construction |
+| 0595 | 2 | other | theorem |
+| 0595 | 3 | other | theorem |
+| 0595 | 4 | other | theorem |
+| 0595 | 5 | other | theorem |
+| 0595 | 6 | other | theorem |
+| 0595 | 7 | other | proposition |
+| 0595 | 8 | other | theorem |
+| 0595 | 9 | other | proposition |
+| 0595 | 10 | other | theorem |
+| 0595 | 11 | other | example |
+| 0595 | 12 | other | proposition |
+| 0596 | 1 | other | proposition |
+| 0596 | 2 | other | proposition |
+| 0596 | 3 | other | proposition |
+| 0596 | 4 | other | proposition |
+| 0596 | 5 | other | proposition |
+| 0596 | 6 | other | proposition |
+| 0596 | 7 | other | proposition |
+| 0598 | 1 | other | lemma |
+| 0598 | 2 | other | theorem |
+| 0598 | 3 | other | construction |
+| 0598 | 4 | other | theorem |
+| 0598 | 5 | other | theorem |
+| 0599 | 1 | other | construction |
+| 0599 | 2 | other | theorem |
+| 0599 | 3 | other | theorem |
+| 0599 | 4 | other | theorem |
+| 0599 | 5 | other | theorem |
+| 0599 | 6 | other | construction |
+| 0599 | 7 | other | theorem |
+| 0599 | 8 | other | theorem |
+| 0599 | 9 | other | theorem |
+| 0600 | 1 | other | lemma |
+| 0600 | 2 | other | lemma |
+| 0600 | 3 | other | lemma |
+| 0600 | 4 | other | lemma |
+| 0600 | 5 | other | lemma |
+| 0600 | 6 | other | lemma |
+| 0600 | 7 | other | lemma |
+| 0600 | 8 | other | theorem |
+| 0602 | 1 | other | theorem |
+| 0602 | 2 | other | theorem |
+| 0602 | 3 | other | theorem |
+| 0602 | 4 | other | construction |
+| 0602 | 5 | other | proposition |
+| 0603 | 1 | other | lemma |
+| 0603 | 2 | other | proposition |
+| 0603 | 3 | other | construction |
+| 0603 | 4 | other | theorem |
+| 0603 | 5 | other | theorem |
+| 0604 | 1 | other | theorem |
+| 0604 | 2 | other | lemma |
+| 0604 | 3 | other | lemma |
+| 0604 | 4 | other | theorem |
+| 0604 | 5 | other | lemma |
+| 0606 | 1 | other | theorem |
+| 0606 | 2 | other | lemma |
+| 0606 | 3 | other | lemma |
+| 0606 | 4 | other | corollary |
+| 0607 | 1 | other | proposition |
+| 0607 | 2 | other | theorem |
+| 0607 | 3 | other | proposition |
+| 0607 | 4 | other | proposition |
+| 0607 | 5 | other | lemma |
+| 0608 | 1 | other | proposition |
+| 0608 | 2 | other | proposition |
+| 0608 | 3 | other | proposition |
+| 0608 | 4 | other | proposition |
+| 0608 | 5 | other | lemma |
+| 0608 | 6 | other | lemma |
+| 0610 | 1 | other | proposition |
+| 0610 | 2 | other | lemma |
+| 0610 | 3 | other | theorem |
+| 0610 | 4 | other | theorem |
+| 0610 | 5 | other | lemma |
+| 0610 | 6 | other | theorem |
+| 0610 | 7 | other | lemma |
+| 0610 | 8 | other | theorem |
+| 0610 | 9 | other | theorem |
+| 0610 | 10 | other | theorem |
+| 0610 | 11 | other | proposition |
+| 0610 | 12 | other | proposition |
+| 0610 | 13 | other | theorem |
+| 0611 | 1 | other | proposition |
+| 0611 | 2 | other | lemma |
+| 0611 | 3 | other | lemma |
+| 0611 | 4 | other | construction |
+| 0611 | 5 | other | theorem |
+| 0611 | 6 | other | theorem |
+| 0612 | 1 | other | proposition |
+| 0612 | 2 | other | proposition |
+| 0612 | 3 | other | proposition |
+| 0612 | 4 | other | proposition |
+| 0612 | 5 | other | theorem |
+| 0612 | 6 | other | theorem |
+| 0612 | 7 | other | theorem |
+| 0614 | 1 | other | theorem |
+| 0614 | 2 | other | lemma |
+| 0614 | 3 | other | theorem |
+| 0614 | 4 | other | proposition |
+| 0614 | 5 | other | proposition |
+| 0614 | 6 | other | theorem |
+| 0614 | 7 | other | corollary |
+| 0615 | 3 | other | construction |
+| 0615 | 9 | other | theorem |
+| 0616 | 1 | other | theorem |
+| 0616 | 2 | other | lemma |
+| 0616 | 3 | other | lemma |
+| 0616 | 4 | other | lemma |
+| 0616 | 5 | other | lemma |
+| 0616 | 6 | other | lemma |
+| 0618 | 1 | other | theorem |
+| 0618 | 2 | other | lemma |
+| 0618 | 3 | other | proposition |
+| 0618 | 4 | other | proposition |
+| 0618 | 5 | other | lemma |
+| 0618 | 6 | other | proposition |
+| 0618 | 7 | other | lemma |
+| 0618 | 8 | other | proposition |
+| 0618 | 9 | other | corollary |
+| 0618 | 10 | other | construction |
+| 0619 | 1 | other | theorem |
+| 0619 | 2 | other | construction |
+| 0619 | 3 | other | theorem |
+| 0619 | 4 | other | construction |
+| 0619 | 5 | other | theorem |
+| 0619 | 6 | other | theorem |
+| 0620 | 1 | other | lemma |
+| 0620 | 2 | other | lemma |
+| 0620 | 3 | other | lemma |
+| 0620 | 4 | other | lemma |
+| 0620 | 5 | other | lemma |
+| 0620 | 6 | other | lemma |
+| 0620 | 7 | other | theorem |
+| 0620 | 8 | other | lemma |
+| 0620 | 9 | other | lemma |
+| 0620 | 10 | other | lemma |
+| 0620 | 11 | other | theorem |
+| 0622 | 1 | other | theorem |
+| 0622 | 2 | other | proposition |
+| 0622 | 3 | other | theorem |
+| 0622 | 4 | other | theorem |
+| 0622 | 5 | other | example |
+| 0623 | 27 | remark | example |
+| 0626 | 31 | other | theorem |
+| 0631 | 7 | other | lemma |
+| 0678 | 1 | other | proposition |
+| 0688 | 5 | other | proposition |
+| 0690 | 1 | other | proposition |
+| 0690 | 3 | other | proposition |
+| 0690 | 5 | other | proposition |
+| 0694 | 2 | other | proposition |
+| 0695 | 1 | other | lemma |
+| 0695 | 2 | other | lemma |
+| 0695 | 3 | other | theorem |
+| 0695 | 4 | other | proposition |
+| 0695 | 5 | other | proposition |
+| 0695 | 6 | other | proposition |
+| 0695 | 7 | other | proposition |
+| 0695 | 8 | other | proposition |
+| 0695 | 9 | other | proposition |
+| 0697 | 1 | other | theorem |
+| 0697 | 2 | other | theorem |
+| 0697 | 3 | other | theorem |
+| 0699 | 1 | other | proposition |
+| 0699 | 2 | other | lemma |
+| 0699 | 3 | other | lemma |
+| 0699 | 4 | other | theorem |
+| 0699 | 5 | other | lemma |
+| 0699 | 6 | other | theorem |
+| 0699 | 7 | other | theorem |
+| 0699 | 8 | other | corollary |
+| 0699 | 9 | other | theorem |
+| 0762 | 3 | other | construction |
+| 0762 | 4 | other | proposition |
+| 0762 | 5 | other | theorem |
+| 0762 | 6 | other | proposition |
+| 0762 | 7 | other | theorem |
+| 0762 | 8 | other | proposition |
+| 0762 | 9 | other | corollary |
+| 0763 | 8 | example | corollary |
+| 0782 | 7 | other | lemma |
+| 0784 | 3 | construction | lemma |
+| 0792 | 11 | other | lemma |
+| 0792 | 12 | other | lemma |
+| 0792 | 13 | other | proposition |
+| 0792 | 14 | other | proposition |
+| 0792 | 15 | other | proposition |
+| 0792 | 18 | other | theorem |
+| 0792 | 22 | other | example |
+| 0792 | 25 | other | example |
+| 0792 | 26 | other | example |
+| 0792 | 27 | other | theorem |
+| 0792 | 41 | other | example |
+| 0792 | 45 | other | proposition |
+| 0792 | 60 | other | lemma |
+| 0792 | 61 | other | theorem |
+| 0792 | 62 | other | theorem |
+| 0792 | 63 | other | proposition |
+| 0792 | 64 | other | proposition |
+| 0792 | 65 | other | corollary |
+| 0792 | 66 | other | lemma |
+| 0792 | 67 | other | theorem |
+| 0792 | 68 | other | theorem |
+| 0792 | 69 | other | proposition |
+| 0792 | 70 | other | remark |
+| 0792 | 77 | other | proposition |
+| 0792 | 78 | other | proposition |
+| 0792 | 79 | other | proposition |
+| 0792 | 80 | other | theorem |
+| 0792 | 101 | other | proposition |
+| 0792 | 113 | other | proposition |
+| 0792 | 115 | other | proposition |
+| 0792 | 116 | other | proposition |
+| 0792 | 154 | other | lemma |
+| 0792 | 155 | other | theorem |
+| 0792 | 156 | other | proposition |
+| 0792 | 157 | other | lemma |
+| 0792 | 158 | other | proposition |
+| 0792 | 159 | other | theorem |
+| 0792 | 160 | other | proposition |
+| 0792 | 161 | other | theorem |
+| 0792 | 162 | other | lemma |
+| 0792 | 163 | other | theorem |
+| 0792 | 164 | other | proposition |
+| 0792 | 167 | other | proposition |
+| 0792 | 168 | other | theorem |
+| 0792 | 169 | other | theorem |
+| 0792 | 170 | other | theorem |
+| 0792 | 174 | other | theorem |
+| 0792 | 175 | other | theorem |
+| 0792 | 176 | other | theorem |
+| 0792 | 180 | other | theorem |
+| 0792 | 181 | other | corollary |
+| 0792 | 185 | other | theorem |
+| 0792 | 186 | other | theorem |
+| 0792 | 190 | other | theorem |
+| 0792 | 191 | other | theorem |
+| 0792 | 192 | other | theorem |
+| 0792 | 193 | other | corollary |
+| 0792 | 197 | other | theorem |
+| 0792 | 198 | other | theorem |
+| 0792 | 199 | other | theorem |
+| 0792 | 230 | proposition | example |
+| 0792 | 235 | other | proposition |
+| 0792 | 236 | other | proposition |
+| 0792 | 237 | other | theorem |
+| 0792 | 238 | other | proposition |
+| 0803 | 5 | lemma | theorem |
+| 0839 | 3 | proposition | example |
+| 0847 | 10 | remark | proposition |
+| 0847 | 41 | remark | example |
+| 0850 | 25 | remark | proposition |
+| 0851 | 21 | remark | proposition |
+| 0851 | 23 | definition | construction |
+| 0855 | 9 | example | theorem |
+| 0855 | 12 | example | construction |
+| 0859 | 13 | proposition | example |
+| 0891 | 14 | lemma | theorem |
+| 0903 | 29 | lemma | theorem |
+| 0908 | 54 | lemma | theorem |
+| 0914 | 1 | other | lemma |
+| 0914 | 2 | other | lemma |
+| 0914 | 3 | other | lemma |
+| 0914 | 4 | other | lemma |
+| 0914 | 6 | other | lemma |
+| 0914 | 7 | other | lemma |
+| 0914 | 8 | other | lemma |
+| 0914 | 9 | other | lemma |
+| 0914 | 11 | other | lemma |
+| 0916 | 1 | other | lemma |
+| 0916 | 2 | other | lemma |
+| 0916 | 3 | other | lemma |
+| 0916 | 4 | other | lemma |
+| 0916 | 5 | other | lemma |
+| 0916 | 6 | other | lemma |
+| 0916 | 7 | other | theorem |
+| 0916 | 8 | other | lemma |
+| 0916 | 9 | other | lemma |
+| 0916 | 10 | other | lemma |
+| 0916 | 11 | other | lemma |
+| 0916 | 12 | other | lemma |
+| 0916 | 13 | other | lemma |
+| 0916 | 14 | other | lemma |
+| 0916 | 15 | other | theorem |
+| 0916 | 16 | other | lemma |
+| 0926 | 1 | other | theorem |
+| 0926 | 2 | other | lemma |
+| 0926 | 3 | other | theorem |
+| 0926 | 4 | other | theorem |
+| 0926 | 5 | other | theorem |
+| 0926 | 6 | other | theorem |
+| 0926 | 7 | other | theorem |
+| 0926 | 8 | other | proposition |
+| 0926 | 9 | other | theorem |
+| 0926 | 10 | other | proposition |
+| 0927 | 1 | other | theorem |
+| 0927 | 2 | other | theorem |
+| 0927 | 3 | other | theorem |
+| 0927 | 5 | other | proposition |
+| 0930 | 2 | theorem | example |
+| 0946 | 1 | other | theorem |
+| 0947 | 1 | other | theorem |
+| 0950 | 11 | other | theorem |
+| 1006 | 4 | other | proposition |
+| 1006 | 8 | other | theorem |
+| 1006 | 9 | other | theorem |
+| 1006 | 10 | other | theorem |
+| 1006 | 11 | other | theorem |
+| 1007 | 2 | other | theorem |
+| 1007 | 3 | other | theorem |
+| 1007 | 4 | other | lemma |
+| 1007 | 5 | other | proposition |
+| 1007 | 6 | other | theorem |
+| 1007 | 7 | other | proposition |
+| 1010 | 2 | other | proposition |
+| 1011 | 12 | other | proposition |
+| 1012 | 165 | example | remark |
+| 1012 | 304 | other | theorem |
+| 1012 | 305 | other | proposition |
+| 1012 | 306 | other | example |
+| 1012 | 307 | other | example |
+| 1012 | 308 | other | theorem |
+| 1012 | 309 | other | theorem |
+| 1012 | 310 | other | theorem |
+| 1012 | 311 | other | proposition |
+| 1012 | 312 | other | theorem |
+| 1012 | 313 | other | theorem |
+| 1012 | 314 | other | theorem |
+| 1012 | 315 | other | theorem |
+| 1012 | 316 | other | theorem |
+| 1012 | 318 | other | theorem |
+| 1012 | 319 | other | proposition |
+| 1012 | 320 | other | theorem |
+| 1012 | 321 | other | example |
+| 1012 | 322 | other | theorem |
+| 1012 | 323 | other | theorem |
+| 1012 | 325 | other | theorem |
+| 1012 | 326 | other | theorem |
+| 1012 | 327 | other | theorem |
+| 1012 | 328 | other | theorem |
+| 1012 | 329 | other | theorem |
+| 1012 | 330 | other | theorem |
+| 1012 | 331 | other | theorem |
+| 1012 | 332 | other | theorem |
+| 1012 | 333 | other | theorem |
+| 1012 | 334 | other | lemma |
+| 1012 | 335 | other | lemma |
+| 1012 | 336 | other | proposition |
+| 1012 | 337 | other | proposition |
+| 1012 | 338 | other | proposition |
+| 1012 | 339 | other | proposition |
+| 1012 | 340 | other | proposition |
+| 1012 | 341 | other | theorem |
+| 1012 | 342 | other | lemma |
+| 1012 | 343 | other | proposition |
+| 1012 | 344 | other | lemma |
+| 1012 | 345 | other | proposition |
+| 1012 | 346 | other | proposition |
+| 1012 | 347 | other | example |
+| 1012 | 348 | other | corollary |
+| 1012 | 349 | other | theorem |
+| 1012 | 350 | other | lemma |
+| 1012 | 351 | other | lemma |
+| 1012 | 352 | other | proposition |
+| 1012 | 353 | other | theorem |
+| 1012 | 354 | other | lemma |
+| 1012 | 355 | other | theorem |
+| 1012 | 356 | other | example |
+| 1012 | 357 | other | corollary |
+| 1012 | 358 | other | proposition |
+| 1012 | 359 | other | lemma |
+| 1012 | 360 | other | theorem |
+| 1012 | 362 | other | lemma |
+| 1012 | 363 | other | corollary |
+| 1012 | 365 | other | lemma |
+| 1012 | 366 | other | proposition |
+| 1012 | 367 | other | lemma |
+| 1012 | 368 | other | theorem |
+| 1012 | 369 | other | corollary |
+| 1012 | 370 | other | corollary |
+| 1012 | 373 | other | example |
+| 1012 | 374 | other | corollary |
+| 1012 | 375 | other | theorem |
+| 1012 | 376 | other | proposition |
+| 1012 | 377 | other | lemma |
+| 1012 | 378 | other | proposition |
+| 1012 | 379 | other | proposition |
+| 1012 | 380 | other | proposition |
+| 1012 | 381 | other | theorem |
+| 1012 | 382 | other | corollary |
+| 1012 | 383 | other | theorem |
+| 1012 | 384 | other | lemma |
+| 1012 | 385 | other | lemma |
+| 1012 | 386 | other | theorem |
+| 1012 | 387 | other | proposition |
+| 1012 | 388 | other | example |
+| 1012 | 389 | other | theorem |
+| 1012 | 390 | other | lemma |
+| 1012 | 391 | other | lemma |
+| 1012 | 392 | other | lemma |
+| 1012 | 393 | other | proposition |
+| 1012 | 394 | other | proposition |
+| 1012 | 395 | other | theorem |
+| 1012 | 396 | other | example |
+| 1012 | 397 | other | theorem |
+| 1012 | 398 | other | lemma |
+| 1012 | 399 | other | lemma |
+| 1012 | 400 | other | proposition |
+| 1012 | 401 | other | proposition |
+| 1012 | 402 | other | corollary |
+| 1012 | 403 | other | example |
+| 1012 | 404 | other | theorem |
+| 1012 | 405 | other | lemma |
+| 1012 | 406 | other | lemma |
+| 1012 | 407 | other | lemma |
+| 1012 | 408 | other | lemma |
+| 1012 | 409 | other | theorem |
+| 1012 | 410 | other | corollary |
+| 1012 | 411 | other | example |
+| 1012 | 412 | other | theorem |
+| 1012 | 413 | other | proposition |
+| 1012 | 414 | other | lemma |
+| 1012 | 415 | other | lemma |
+| 1012 | 416 | other | lemma |
+| 1012 | 417 | other | proposition |
+| 1012 | 418 | other | proposition |
+| 1012 | 419 | other | example |
+| 1012 | 420 | other | theorem |
+| 1012 | 421 | other | lemma |
+| 1012 | 422 | other | lemma |
+| 1012 | 423 | other | lemma |
+| 1012 | 424 | other | proposition |
+| 1012 | 425 | other | theorem |
+| 1012 | 426 | other | corollary |
+| 1012 | 427 | other | example |
+| 1012 | 428 | other | lemma |
+| 1012 | 429 | other | lemma |
+| 1012 | 430 | other | proposition |
+| 1012 | 431 | other | proposition |
+| 1012 | 432 | other | theorem |
+| 1012 | 433 | other | example |
+| 1012 | 434 | other | theorem |
+| 1012 | 435 | other | lemma |
+| 1012 | 436 | other | proposition |
+| 1012 | 437 | other | lemma |
+| 1012 | 438 | other | proposition |
+| 1012 | 439 | other | example |
+| 1012 | 440 | other | definition |
+| 1012 | 441 | other | proposition |
+| 1012 | 442 | other | lemma |
+| 1012 | 443 | other | proposition |
+| 1012 | 444 | other | lemma |
+| 1012 | 445 | other | example |
+| 1012 | 446 | other | example |
+| 1012 | 447 | other | proposition |
+| 1012 | 448 | other | theorem |
+| 1012 | 449 | other | theorem |
+| 1012 | 450 | other | proposition |
+| 1012 | 451 | other | example |
+| 1012 | 452 | other | theorem |
+| 1012 | 453 | other | proposition |
+| 1012 | 454 | other | lemma |
+| 1012 | 455 | other | proposition |
+| 1012 | 456 | other | theorem |
+| 1012 | 457 | other | theorem |
+| 1012 | 458 | other | example |
+| 1012 | 459 | other | theorem |
+| 1012 | 460 | other | lemma |
+| 1012 | 461 | other | lemma |
+| 1012 | 462 | other | proposition |
+| 1012 | 463 | other | lemma |
+| 1012 | 464 | other | theorem |
+| 1012 | 465 | other | theorem |
+| 1012 | 466 | other | proposition |
+| 1012 | 467 | other | corollary |
+| 1012 | 468 | other | proposition |
+| 1012 | 469 | other | lemma |
+| 1012 | 470 | other | theorem |
+| 1012 | 471 | other | proposition |
+| 1012 | 472 | other | corollary |
+| 1012 | 473 | other | example |
+| 1012 | 474 | other | lemma |
+| 1012 | 475 | other | proposition |
+| 1012 | 476 | other | lemma |
+| 1012 | 477 | other | theorem |
+| 1012 | 478 | other | remark |
+| 1012 | 479 | other | example |
+| 1012 | 480 | other | definition |
+| 1012 | 481 | other | theorem |
+| 1012 | 482 | other | lemma |
+| 1012 | 483 | other | example |
+| 1012 | 484 | other | proposition |
+| 1012 | 485 | other | proposition |
+| 1012 | 486 | other | theorem |
+| 1012 | 487 | other | proposition |
+| 1012 | 488 | other | remark |
+| 1012 | 489 | other | example |
+| 1012 | 490 | other | theorem |
+| 1012 | 491 | other | proposition |
+| 1012 | 492 | other | theorem |
+| 1012 | 493 | other | proposition |
+| 1012 | 494 | other | example |
+| 1012 | 495 | other | theorem |
+| 1012 | 496 | other | theorem |
+| 1012 | 497 | other | proposition |
+| 1012 | 498 | other | theorem |
+| 1012 | 499 | other | proposition |
+| 1012 | 500 | other | example |
+| 1012 | 501 | other | theorem |
+| 1012 | 502 | other | proposition |
+| 1012 | 503 | other | lemma |
+| 1012 | 504 | other | lemma |
+| 1012 | 505 | other | proposition |
+| 1012 | 506 | other | theorem |
+| 1012 | 507 | other | example |
+| 1012 | 508 | other | theorem |
+| 1012 | 509 | other | theorem |
+| 1012 | 510 | other | example |
+| 1012 | 596 | other | construction |
+| 1012 | 597 | other | construction |
+| 1012 | 598 | other | proposition |
+| 1012 | 599 | other | theorem |
+| 1012 | 600 | other | proposition |
+| 1012 | 601 | other | theorem |
+| 1012 | 602 | other | example |
+| 1012 | 609 | other | proposition |
+| 1012 | 604 | other | lemma |
+| 1012 | 605 | other | lemma |
+| 1012 | 606 | other | lemma |
+| 1012 | 607 | other | proposition |
+| 1012 | 608 | other | theorem |
+| 1012 | 610 | other | corollary |
+| 1012 | 611 | other | example |
+| 1012 | 317 | other | proposition |
+| 1012 | 613 | other | example |
+| 1012 | 615 | other | construction |
+| 1012 | 616 | other | example |
+| 1012 | 617 | other | corollary |
+| 1012 | 619 | other | example |
+| 1012 | 620 | other | proposition |
+| 1012 | 621 | other | lemma |
+| 1012 | 622 | other | example |
+| 1012 | 624 | other | example |
+| 1012 | 625 | other | lemma |
+| 1012 | 626 | other | proposition |
+| 1012 | 627 | other | lemma |
+| 1012 | 628 | other | corollary |
+| 1012 | 630 | other | construction |
+| 1012 | 631 | other | lemma |
+| 1012 | 632 | other | theorem |
+| 1012 | 633 | other | proposition |
+| 1012 | 634 | other | theorem |
+| 1012 | 635 | other | example |
+| 1012 | 636 | other | corollary |
+| 1012 | 637 | other | construction |
+| 1012 | 638 | other | construction |
+| 1012 | 639 | other | lemma |
+| 1012 | 640 | other | proposition |
+| 1012 | 643 | other | proposition |
+| 1012 | 644 | other | lemma |
+| 1012 | 649 | other | proposition |
+| 1012 | 650 | other | theorem |
+| 1012 | 651 | other | example |
+| 1012 | 652 | other | example |
+| 1012 | 653 | other | theorem |
+| 1012 | 654 | other | lemma |
+| 1012 | 655 | other | construction |
+| 1012 | 656 | other | theorem |
+| 1012 | 657 | other | theorem |
+| 1012 | 658 | other | theorem |
+| 1012 | 659 | other | theorem |
+| 1012 | 660 | other | definition |
+| 1012 | 663 | other | corollary |
+| 1012 | 665 | other | example |
+| 1012 | 668 | other | lemma |
+| 1012 | 669 | other | lemma |
+| 1012 | 670 | other | lemma |
+| 1012 | 671 | other | construction |
+| 1012 | 673 | other | lemma |
+| 1012 | 674 | other | corollary |
+| 1012 | 675 | other | theorem |
+| 1012 | 676 | other | proposition |
+| 1012 | 678 | other | lemma |
+| 1012 | 680 | other | example |
+| 1012 | 681 | other | example |
+| 1012 | 682 | other | corollary |
+| 1012 | 683 | other | theorem |
+| 1012 | 684 | other | lemma |
+| 1012 | 685 | other | theorem |
+| 1012 | 686 | other | proposition |
+| 1012 | 687 | other | construction |
+| 1012 | 688 | other | lemma |
+| 1012 | 689 | other | example |
+| 1012 | 690 | other | construction |
+| 1012 | 691 | other | lemma |
+| 1012 | 692 | other | construction |
+| 1012 | 693 | other | proposition |
+| 1012 | 694 | other | proposition |
+| 1012 | 695 | other | example |
+| 1012 | 698 | other | corollary |
+| 1012 | 699 | other | example |
+| 1012 | 700 | other | construction |
+| 1012 | 701 | other | lemma |
+| 1012 | 702 | other | construction |
+| 1012 | 703 | other | example |
+| 1012 | 704 | other | corollary |
+| 1012 | 705 | other | construction |
+| 1012 | 706 | other | proposition |
+| 1012 | 711 | other | proposition |
+| 1019 | 20 | construction | remark |
+| 1067 | 5 | corollary | theorem |
+
+
+The draft repeatedly gives a worked theorem a null proof or treats a whole section as one statement. OA 0494 separates the change-of-measure theorem from its proof in the later counting-measure, height-substitution and trace calculations. OA 0497 queues a ternary example yet omits the exact lattice-state construction used by the example and the tensor-absorption theorem that uses that construction. Section boundaries and figure captions also enter several draft cuts. The rows identify the actual statements and arguments by source line.
+
+### Detailed editorial observations inherited through OA 0493
+
+The following fault selections, source locations, chapter changes and extraction details belong to checkpoint 08. The summary tables above include the continuation and final bibliographic and home-link corrections. The current rows govern where an earlier note describes a superseded credit or placement.
 
 ### Faults affecting the stated scope or estimate
+
 
 - The printed witness separates weak topologies. The amplified vector and finite-test projections in the repair also separate the strong and strong-star topologies. `foundations-of-von-neumann-algebras/the-universal-enveloping-von-neumann-algebra-of-a-c-star-algebra-and-w-star-algebras#55`, docs/courses/foundations-of-von-neumann-algebras/src/the-universal-enveloping-von-neumann-algebra-of-a-c-star-algebra-and-w-star-algebras.md:832-832.
 - A sigma-finite centre gives a faithful normal state only for a nonzero algebra. The zero summand has to be handled independently. `measurable-fields-and-direct-integrals/the-central-decomposition-and-the-types-of-the-fibres#7`, docs/courses/measurable-fields-and-direct-integrals/src/the-central-decomposition-and-the-types-of-the-fibres.md:70-75.

@@ -1,11 +1,11 @@
 # Intake of the reading pass into MA
 
-Base: `../returns/MA_REFERENCE_final_20261201T0648Z_unzipped` (20545 units). Return: `../returns/READING_REFERENCES_checkpoint_08_20261202T0737Z_unzipped` (364 lesson files).
+Base: `../returns/MA_REFERENCE_final_20261201T0648Z_unzipped` (20545 units). Return: `../returns/READING_REFERENCES_final_20261202T1601Z_unzipped` (364 lesson files).
 Made by intake_reading.py (main 84594201, Claude Opus 5.5 at effort max).
 
 | what | count |
 |---|---|
-| copies_with_home | 899 |
+| copies_with_home | 898 |
 | exercise_without_section | 32 |
 | exercises_placed | 1762 |
 | home_unknown | 17 |
@@ -14,9 +14,9 @@ Made by intake_reading.py (main 84594201, Claude Opus 5.5 at effort max).
 | label_shortened | 118 |
 | label_suffixed | 87 |
 | new_units | 2607 |
-| placed_in_section | 5128 |
+| placed_in_section | 5129 |
 | question_marks_dropped | 114 |
-| rows_taken | 5128 |
+| rows_taken | 5129 |
 | section_by_title | 109 |
 | sections_new | 522 |
 | uses_unresolved | 0 |
