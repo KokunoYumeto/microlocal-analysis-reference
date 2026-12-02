@@ -2091,6 +2091,80 @@ This argument also applies when a compact smooth factor in \(x\) makes the integ
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}cauchy-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}limits.\allowbreak{}md:\allowbreak{}43-\allowbreak{}49}
 \unituses{\ref{ma:cauchy-lesson-finite-order-distribution-definition}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:oriented-riemann-integral}, \ref{ma:euclidean-lebesgue-measure-construction}}\end{unitnotes}
+\begin{theorem}[Strong normal regularity for distributional evolution equations up to an extendible endpoint\unittag{0EP9}]\label{ma:strong-normal-regularity-of-distributions-with-extendible-endpoint}
+Let \(I\subset\mathbb R\) be an interval and
+\begin{equation*}
+\partial_t^m u+\sum_{j<m}A_j(t,x',\partial')\partial_t^j u=f
+\tag{S24}
+\end{equation*}
+on \(Y\times I\), with smooth coefficients. If \(u\) is a distribution and \(f\) is continuous in \(t\) with values in \(\mathcal D'(Y)\), then \(u\) is \(C^m\) in \(t\) with values in \(\mathcal D'(Y)\). Continuity and differentiability hold in the strong distribution topology.
+
+At an endpoint, the same conclusion holds up to that endpoint provided the coefficients are smooth there, \(f\) is continuous up to it, and \(u\) extends as a distribution to a larger open product containing it. In particular an extendible distributional solution of \(Pu=0\) under (S2) has all the required one-sided normal traces.
+\end{theorem}
+\begin{proof}
+Theorem 6.1 of Fundamental solutions, continuation and approximation writes every distribution locally as a finite sum of derivatives of continuous functions. Its proof also gives a parameter version using only tangential derivatives. Here are the needed uniform details.
+
+Localize a continuous family \(f_t\) by one compact tangential cutoff. For \(t\) in a compact interval, the resulting compact distributions have one common finite order and constant. Indeed their pairings with each smooth test are bounded by continuity in \(t\); the Baire argument of Derivative growth and finite-order localization, Lemma 5, gives a uniform finite-seminorm bound. That argument uses the closed sets defined by the supremum of these pairings and applies unchanged to this compact, possibly uncountable index set.
+
+Let the bound have order \(q\), and choose \(N>q\). In the tangential dimension \(d=n-1>0\), set
+\begin{equation*}
+A_N(x')=\prod_{\nu=1}^d\frac{(x'_\nu)_+^N}{N!},
+ \qquad
+ Q_N=(\partial_{x'_1}\cdots\partial_{x'_d})^{N+1}.
+\tag{S25}
+\end{equation*}
+The cited continuous-primitives proof gives \(Q_NA_N=\delta_0\) and \(A_N\in C^q\). Pairing the localized \(f_t\) with \(A_N(x'-\,\cdot)\), using a fixed cutoff near its compact support, defines a jointly continuous function of \((x',t)\). To check joint continuity, approximate these kernel tests on a compact \(x'\)-set in the \(C^q\) norm by smooth kernels. The uniform order bound makes the approximation error uniform in \(t,x'\). Each smoothed pairing is continuous by continuity of \(f_t\) and its uniform bound; the uniform limit is continuous. The proper-convolution identity in that proof gives \(f_t=Q_Nv_t\) where the cutoff is one. This is the desired representation with tangential derivatives only. For \(d=0\), it is simply the given scalar continuous function.
+
+\textbf{Proof: remove one normal derivative at a time.} Reduce (S24) to a first-order system by taking the vector \((u,\partial_tu,\ldots,\partial_t^{m-1}u)\). Its equation has the form
+\begin{equation*}
+\partial_tU+A(t,x',\partial')U=F,
+\tag{S26}
+\end{equation*}
+where \(A\) is a matrix of tangential differential operators and \(F\) is continuous as a distributional family. Initially the local continuous-primitives theorem writes
+\begin{equation*}
+U=\sum_{\alpha,k\leq\nu}\partial'^\alpha\partial_t^k c_{\alpha k},
+\tag{S27}
+\end{equation*}
+with finitely many continuous vector coefficients. At an endpoint, apply that theorem to the given distributional extension on a larger product, so the \(c_{\alpha k}\) are continuous up to and across the endpoint.
+
+Commuting each smooth coefficient of \(A\) through the derivatives in (S27) gives a finite sum of derivatives of continuous coefficients, with normal exponents still at most \(\nu\). This follows inductively from \(b\partial_\ell c=\partial_\ell(bc)-(\partial_\ell b)c\); it does not increase a normal exponent. The parameter representation of \(F\) uses exponent zero. Consequently
+\begin{equation*}
+\partial_tU=\sum_{\alpha,k\leq\nu}
+                    \partial'^\alpha\partial_t^k b_{\alpha k},
+\tag{S28}
+\end{equation*}
+with continuous coefficients. For \(k\geq1\), remove one \(\partial_t\) from the corresponding term; for \(k=0\), replace \(b_{\alpha0}\) by \(\int_{t_*}^t b_{\alpha0}(x',s)\,ds\). The resulting distribution \(V\) has \(\partial_tV=\partial_tU\), and a representation with maximum normal exponent at most \(\max(\nu-1,0)\).
+
+The difference \(W=U-V\) is independent of \(t\). To prove this without a regularity assumption, choose \(\rho\in C_c^\infty(I)\) with \(\int\rho=1\). For any test \(\phi(x',t)\), subtract \(\rho(t)\int_I\phi(x',s)\,ds\). The difference has a compactly supported \(t\)-primitive within \(I\). Its pairing with \(W\) is zero because \(\partial_tW=0\). Hence \(W=w(x')\otimes1\), where \(w\) is the distribution obtained by pairing \(W\) with \(\rho(t)\psi(x')\). Represent \(w\) by tangential derivatives of continuous functions using the same continuous-primitives theorem in \(d\) dimensions.
+
+If \(\nu\geq1\), this reduces its maximum normal exponent by one. Iterate finitely many times. We obtain \(U\) as tangential derivatives of continuous functions; thus \(U\) is a continuous \(\mathcal D'(Y)\)-valued family. Equation (S26) makes \(\partial_tU\) continuous as well. The strong assertion follows directly on every bounded set of tests: all supports lie in one compact set and their finitely many derivatives in the representation are uniformly bounded. Uniform continuity of the continuous coefficients on compact products controls the corresponding pairings. Smooth multiplication and tangential differentiation preserve this continuity.
+
+Finally the scalar fundamental theorem applied to each pairing gives
+\(U(t)-U(s)=\int_s^t(F-AU)(r)\,dr\).
+The preceding uniform bounds make the difference quotients converge uniformly on each bounded test set, proving strong \(C^1\). The components of \(U\) then give strong \(C^m\) for \(u\).
+
+At an endpoint all integrations and coefficient operations above remain continuous on the closed half-interval. The same finite reduction therefore reaches that endpoint; the last fundamental-theorem argument supplies the one-sided derivatives. Local constructions agree on overlaps because their distributional representatives agree, so they give the assertions on \(Y\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}supported-\allowbreak{}division-\allowbreak{}and-\allowbreak{}one-\allowbreak{}sided-\allowbreak{}cauchy-\allowbreak{}data.\allowbreak{}md:\allowbreak{}236-\allowbreak{}243}
+\unitcredit{Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators I, second edition, 2003 reprint, Theorems 4.4.8–4.4.8′, DOI 10.1007/978-3-642-61497-2} (1990 (2nd ed.; 2003 reprint))}
+\unituses{\ref{ma:jointly-continuous-tangential-primitives-for-continuous-distribution-families}, \ref{ma:every-distribution-is-a-locally-finite-sum-of-derivatives-of-continuous-coefficients-an01}, \ref{ma:bounded-compact-distribution-sequences}}\end{unitnotes}
+\begin{lemma}[Continuous distribution-valued families have local continuous tangential primitives\unittag{0EPA}]\label{ma:jointly-continuous-tangential-primitives-for-continuous-distribution-families}
+Theorem 6.1 of Fundamental solutions, continuation and approximation writes every distribution locally as a finite sum of derivatives of continuous functions. Its proof also gives a parameter version using only tangential derivatives. Here are the needed uniform details.
+\end{lemma}
+\begin{proof}
+Localize a continuous family \(f_t\) by one compact tangential cutoff. For \(t\) in a compact interval, the resulting compact distributions have one common finite order and constant. Indeed their pairings with each smooth test are bounded by continuity in \(t\); the Baire argument of Derivative growth and finite-order localization, Lemma 5, gives a uniform finite-seminorm bound. That argument uses the closed sets defined by the supremum of these pairings and applies unchanged to this compact, possibly uncountable index set.
+
+Let the bound have order \(q\), and choose \(N>q\). In the tangential dimension \(d=n-1>0\), set
+\begin{equation*}
+A_N(x')=\prod_{\nu=1}^d\frac{(x'_\nu)_+^N}{N!},
+ \qquad
+ Q_N=(\partial_{x'_1}\cdots\partial_{x'_d})^{N+1}.
+\tag{S25}
+\end{equation*}
+The cited continuous-primitives proof gives \(Q_NA_N=\delta_0\) and \(A_N\in C^q\). Pairing the localized \(f_t\) with \(A_N(x'-\,\cdot)\), using a fixed cutoff near its compact support, defines a jointly continuous function of \((x',t)\). To check joint continuity, approximate these kernel tests on a compact \(x'\)-set in the \(C^q\) norm by smooth kernels. The uniform order bound makes the approximation error uniform in \(t,x'\). Each smoothed pairing is continuous by continuity of \(f_t\) and its uniform bound; the uniform limit is continuous. The proper-convolution identity in that proof gives \(f_t=Q_Nv_t\) where the cutoff is one. This is the desired representation with tangential derivatives only. For \(d=0\), it is simply the given scalar continuous function.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}supported-\allowbreak{}division-\allowbreak{}and-\allowbreak{}one-\allowbreak{}sided-\allowbreak{}cauchy-\allowbreak{}data.\allowbreak{}md:\allowbreak{}245-\allowbreak{}246; AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}supported-\allowbreak{}division-\allowbreak{}and-\allowbreak{}one-\allowbreak{}sided-\allowbreak{}cauchy-\allowbreak{}data.\allowbreak{}md:\allowbreak{}249-\allowbreak{}256}
+\unituses{\ref{ma:tensor-positive-part-continuous-primitive}, \ref{ma:bounded-compact-distribution-sequences}}\end{unitnotes}
 
 \section{Distributions on a line}
 \begin{standing}w is a complex-linear distribution on R, phi is a compact smooth test on R\textasciicircum{}2, and delta is the one-dimensional delta distribution at transverse coordinate 0. No general tensor product theorem is assumed.\end{standing}
@@ -2683,7 +2757,8 @@ Zero terms are interpreted as the zero vector even if their tags lie outside \(K
 The same argument applies after each output derivative. Since the mixed derivatives of \((A\delta_y)(x)\) were proved above, this is the smooth kernel on the selected input interior and output neighborhood. Arbitrary compact input tests can be covered by finitely many such interiors and localized by the stated smooth-cutoff input. This proves the integral interchange needed in that application without assuming a general vector-valued integration theorem.
 \end{proof}
 \begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}503-\allowbreak{}550}
-\unituses{\ref{ma:bounded-operator-norms-closed-subspaces-finite-products-and-summable-series-have-their-exact-completeness-assumptions}, \ref{ma:countable-seminorm-metric}, \ref{ma:smooth-test-space-completeness}, \ref{ma:an-everywhere-defined-closed-fr-chet-graph-is-continuous-with-the-sharp-original-radius-bound-for-each-banach-domain-output-seminorm-an01}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:continuous-partials-and-higher-derivatives}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:distribution-restriction-is-continuous-for-the-original-strong-duals}, \ref{ma:test-space-linear-mapping-property}, \ref{ma:finite-product-tests-are-dense-with-one-fixed-compact-support}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\unituses{\ref{ma:bounded-operator-norms-closed-subspaces-finite-products-and-summable-series-have-their-exact-completeness-assumptions}, \ref{ma:countable-seminorm-metric}, \ref{ma:smooth-test-space-completeness}, \ref{ma:an-everywhere-defined-closed-fr-chet-graph-is-continuous-with-the-sharp-original-radius-bound-for-each-banach-domain-output-seminorm-an01}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:continuous-partials-and-higher-derivatives}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:distribution-restriction-is-continuous-for-the-original-strong-duals}, \ref{ma:test-space-linear-mapping-property}, \ref{ma:finite-product-tests-are-dense-with-one-fixed-compact-support}, \ref{ma:euclidean-convergence-fubini-affine-change}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}foundation-\allowbreak{}bridges.\allowbreak{}md:\allowbreak{}449-\allowbreak{}498}\end{unitnotes}
 
 \section{Geometric sobolev besov and kernel receivers}
 \begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and 2\textasciicircum{}(j-1)<=|xi|<2\textasciicircum{}j. B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. Source and target manifolds may differ; all ranks are finite. Input tests carry their compact-support inductive-limit topology and output distributions their stated strong dual topology.\end{standing}
@@ -2704,7 +2779,8 @@ correspond bijectively to distributions on \(Y\times X\) with coefficients in
 To prove the adapter, trivialize both bundles and density lines on relatively compact charts. Each component of (G42) is a continuous scalar test-to-distribution map and has a unique scalar kernel by the scalar kernel theorem proved in Sections 13.1--13.5. Under new frames that kernel is multiplied by \(G_F(y)\) on the left and \(G_E(x)^{-1}\) on the right. Under new coordinates the scalar kernel density factor in the input variable combines with the two half-density component laws to give one half-density in each variable. These are exactly the transition functions of (G43), since \(\Omega_{Y\times X}^{1/2}\simeq\Omega_Y^{1/2}\boxtimes\Omega_X^{1/2}\). Uniqueness of the scalar kernel makes the local distributions agree, so they glue to one global kernel.
 \end{proof}
 \begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}659-\allowbreak{}669}
-\unituses{\ref{ma:original-scalar-kernel-gluing-and-strong-dual-correspondence}, \ref{ma:scalar-kernel-separate-pairing-strong-operator-bijection}, \ref{ma:a-smooth-finite-rank-complex-transition-cocycle-glues-the-full-Hausdorff-second-countable-bundle-and-its-sections-and-maps}, \ref{ma:tangent-cotangent-density-and-half-density-transitions-retain-the-full-inverse-and-absolute-Jacobian-factors}, \ref{ma:distribution-restriction-is-continuous-for-the-original-strong-duals}, \ref{ma:distribution-derivatives-and-smooth-products-have-the-full-leibniz-rule}, \ref{ma:diffeomorphic-distribution-pullback-retains-the-full-absolute-jacobian}}\end{unitnotes}
+\unituses{\ref{ma:original-scalar-kernel-gluing-and-strong-dual-correspondence}, \ref{ma:scalar-kernel-separate-pairing-strong-operator-bijection}, \ref{ma:a-smooth-finite-rank-complex-transition-cocycle-glues-the-full-Hausdorff-second-countable-bundle-and-its-sections-and-maps}, \ref{ma:tangent-cotangent-density-and-half-density-transitions-retain-the-full-inverse-and-absolute-Jacobian-factors}, \ref{ma:distribution-restriction-is-continuous-for-the-original-strong-duals}, \ref{ma:distribution-derivatives-and-smooth-products-have-the-full-leibniz-rule}, \ref{ma:diffeomorphic-distribution-pullback-retains-the-full-absolute-jacobian}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}clean-\allowbreak{}composition-\allowbreak{}of-\allowbreak{}fourier-\allowbreak{}integral-\allowbreak{}operators.\allowbreak{}md:\allowbreak{}13-\allowbreak{}30}\end{unitnotes}
 \begin{standing}The original manifold is smooth, Hausdorff, second countable and without boundary. All bundles are smooth complex bundles of finite local rank; no infinite-rank extension is asserted. The original Fourier phase is exp(-i x dot xi), inverse factor(2 pi)\textasciicircum{}(-n), and D=-i partial. Sharp Fourier annuli are |xi|<1 and 2\textasciicircum{}(j-1)<=|xi|<2\textasciicircum{}j. B(s,2,p) uses the dyadic sequence exponent p and Hilbert L2 in space. All local bounds retain compact cutoffs, original Jacobians and matrix factor order. Proper operators have both kernel projections proper; no compact input is inferred from a compact output. \end{standing}
 \begin{theorem}[the geometric half density kernel pairs back to the original continuous operator and scalar bilinear topology\unittag{015G}]\label{ma:the-geometric-half-density-kernel-pairs-back-to-the-original-continuous-operator-and-scalar-bilinear-topology}
 Conversely take a kernel as in (G43). Pair its input half-density factor with the input half-density and its \(\operatorname{Hom}\) factor with the input section; this leaves a distributional target half-density. More concretely, to pair the result with a compact target dual test section, localize the product of the two compact supports into finitely many chart products and use the scalar kernel pairing there. The transformation rules prove independence of the localization. The scalar kernel theorem supplies continuity on each test-function support space, and the inductive-limit definition of \(C_c^\infty\) supplies global continuity. The two constructions are inverse because they agree on all pairs of scalar test functions in every chart. For topology, this is the same kernel identification with continuous bilinear test pairings as the declared scalar theorem, transported by finite local matrices and locally finite gluing; we do not replace it by an unspecified operator-norm topology. This proves the geometric and bundle content of (G42)--(G43); Sections 13.1--13.6 supply its scalar foundation with the actual support and strong-dual estimates.
@@ -3619,7 +3695,7 @@ On a relatively compact product rectangle, (3.1) is precisely an approximation b
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}distributions-\allowbreak{}as-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}158-\allowbreak{}158}
 \unituses{\ref{ma:localized-periodic-fourier-reconstruction}, \ref{ma:smooth-partition-on-euclidean-open-sets}}
-\unitalso{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}773-\allowbreak{}780}\end{unitnotes}
+\unitalso{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}773-\allowbreak{}780; AN-\allowbreak{}06/\allowbreak{}providers/\allowbreak{}analysis/\allowbreak{}transverse-\allowbreak{}composition-\allowbreak{}and-\allowbreak{}graph-\allowbreak{}operators.\allowbreak{}md:\allowbreak{}109-\allowbreak{}109}\end{unitnotes}
 \begin{standing}U and V are the original open Euclidean coordinate domains. Test functions have their locally convex inductive-limit topology from fixed compact-support smooth spaces. Distributions are complex-linear and pair bilinearly, with the original Lebesgue densities. The strong dual topology is uniform convergence on every bounded test set. No global order uniform over all compact supports and no topology on the entire operator space is assumed.\end{standing}
 \begin{lemma}[A scalar distribution kernel gives a separately continuous pairing and a strongly continuous test-to-distribution map through the exact support-dependent seminorm bound\unittag{016Z}]\label{ma:scalar-kernel-gives-the-exact-strong-test-to-distribution-map}
 
@@ -6273,3 +6349,60 @@ In particular the amplitude exponent is \(k+1\), not merely the exponent of the 
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}regularity-\allowbreak{}across-\allowbreak{}a-\allowbreak{}distinguished-\allowbreak{}variable.\allowbreak{}md:\allowbreak{}297-\allowbreak{}298}
 \unituses{\ref{ma:smooth-moving-point-jets-have-strong-derivatives-given-by-the-scalar-chain-rule-an01}, \ref{ma:every-normal-derivative-of-the-zero-extension-has-explicit-endpoint-jets-an01}, \ref{ma:local-differentiation-and-multiplication-preserve-support-and-obey-the-full-product-rule-an01}, \ref{ma:existence-iterated-evaluation-and-support-of-tensor-distributions}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:every-compact-set-admits-a-finite-smooth-partition-subordinate-to-an-arbitrary-open-cover-an01}}\end{unitnotes}
+
+\section{Schwartz kernels of local inverses}
+\begin{standing}In fixed affine coordinates on open U⊂ℝⁿ use D=−i∂, A(x,D)=Σaα(x)Dᵅ, P=A(x₀,·)≠0, and S\_\allowbreak{}Q=(Σα|∂ᵅQ|²)\textasciicircum{}\{1/\allowbreak{}2\}.\allowbreak{} Q≺P means S\_Q≤C S\_P everywhere; equal strength is mutual comparison. Constant strength means all frozen polynomials are nonzero and mutually equivalent. Q₁,…,Q\_N is a basis of the finite-dimensional space W\_P of polynomials weaker than P. B\_\{p,k\} is the tempered Fourier space with norm (2π)\textasciicircum{}\{−n/p\}‖kû‖ₚ, negative Fourier phase, and inverse factor (2π)⁻ⁿ. The exponent ranges over [1,∞]. Moderate k is positive and k(ξ+h)≤(1+C|h|)ᴺk(ξ); M\_k(h)=supξ k(ξ+h)/k(ξ). Write ‖h‖\_\allowbreak{}\{1,1\}=(2π)⁻ⁿ∫|ĥ|.\allowbreak{} For smooth coefficients Aᵗ is the formal transpose under bilinear testing, with no coefficient conjugation. WF means ordinary smooth wavefront. The kernel e(x,y) is the Schwartz kernel of the common inverse E\_A constructed in Theorem 4.1.\end{standing}
+\begin{lemma}[Both kernel equations of the constant-strength local inverse have the diagonal delta source\unittag{0EPB}]\label{ma:constant-strength-inverse-kernel-two-diagonal-delta-equations}
+\begin{equation*}
+A(x,D_x)e(x,y)=A^t(y,D_y)e(x,y)=\delta(x-y).
+\tag{19}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Let \(e(x,y)\) be the Schwartz kernel of \(E_A\). It exists because (11) with \(p=2,k=1\), and the lower bound for \(S_P\), give an \(L^2\) bound. In particular the restriction of \(E_A\) to test functions is continuous into distributions. Equations (9)--(10) imply, on \(X\times X\),
+
+These identities follow by testing against products of test functions and then using the kernel theorem.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}freezing-\allowbreak{}coefficients-\allowbreak{}and-\allowbreak{}constant-\allowbreak{}strength.\allowbreak{}md:\allowbreak{}262-\allowbreak{}265}
+\unituses{\ref{ma:single-local-inverse-all-moderate-fourier-spaces-frozen-strength-gain}, \ref{ma:product-tests-dense}, \ref{ma:schwartz-kernel-theorem-open-sets}}\end{unitnotes}
+
+\section{Fixed-order microlocal Sobolev tests}
+\begin{standing}Transport uses an open time interval, a transverse base Z, nonzero transverse frequency η₀ and Dₜ=−i∂ₜ. All L² pairings, averages and derivatives can be interpreted distributionally.\end{standing}
+\begin{lemma}[Time averaging with a smooth weight has only spatial matched covectors and a bounded local L² action\unittag{0EPC}]\label{ma:smooth-weight-time-averaging-kernel-relation-and-l2-bound}
+For the forward implication, write \(w=h+k\) with \(h\) locally L2 and \(k\) regular at the displayed covector. Choose a sufficiently small time interval about \(t_0\), a base neighborhood about \(z_0\), and an angular neighborhood of \(\eta_0\), so that \(k\) is regular at every covector with temporal component zero in these neighborhoods. Take \(\theta\in C_c^\infty(I)\) supported in that small time interval with integral one. Insert compact tangential cutoffs equal to one near \(z_0\). Time averaging has kernel
+\begin{equation*}
+K_\theta(z;s,y)=\theta(s)\delta(z-y).
+\tag{SP4}
+\end{equation*}
+Its twisted wavefront relation permits only output \((z,\eta)\) and input \((s,z;0,\eta)\), \(\eta\ne0\): the smooth temporal factor gives zero temporal covector, the delta has every nonzero conormal covector, and the input reflection changes its tangential minus sign. This follows from the same tensor upper estimate and exact constant-factor converse used for RP6; there are no covectors on either forbidden axis. After the stated cutoffs the kernel is proper.
+
+The proper wavefront mapping theorem therefore makes the average of \(k\) regular at \((z_0,\eta_0)\). The average of \(h\) is locally L2 by Fubini and Cauchy--Schwarz:
+\begin{equation*}
+\left\|\int\theta(s)h(s,\cdot)ds\right\|_{L^2(Z_0)}
+ \le\|\theta\|_{L^2(I)}\|h\|_{L^2(\operatorname{supp}\theta\times Z_0)}.
+\tag{SP5}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The average of \(w\) equals \(c\) because the integral of \(\theta\) is one. This supplies the defining L2 decomposition of \(c\) and proves SP3. It uses a smooth integral of distributions, never a restriction to one time slice.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}sobolev-\allowbreak{}propagation/\allowbreak{}sobolev-\allowbreak{}regularity-\allowbreak{}along-\allowbreak{}real-\allowbreak{}characteristics.\allowbreak{}md:\allowbreak{}48-\allowbreak{}59}
+\unituses{\ref{ma:an-04-real-principal-type-kernels-and-propagation-13-the-transverse-point-mass-has-every-nonzero-conormal-covector-and-no-wavefront-away-from-its-support}, \ref{ma:an-04-real-principal-type-kernels-and-propagation-16-the-difference-coordinate-covector-map-gives-the-exact-primed-sign-and-excludes-input-only-or-output-only-directions}}\end{unitnotes}
+
+\section{Interior energy and natural source tests}
+\begin{standing}On X=[0,∞)ₓ×ℝʸᵈ×ℝₜ use Lebesgue measure, D=−i∂, first-slot-linear inner products, finite complex fiber ℂᴺ, V=H¹₀ or H¹ and V* its continuous antidual. Localization is compactly inside x>0.\end{standing}
+\begin{lemma}[A compact interior kernel acts on the natural antidual by its ordinary distributional transpose\unittag{0EPD}]\label{ma:compact-interior-kernel-natural-antidual-action-through-the-interior-coefficient}
+Compact interior operators also retain the actual source action. If \(A\) has kernel supported in \(U\times U\), with \(U\Subset X^\circ\), then on smooth tests
+\begin{equation*}
+(Ah)(w)=h(A^*w),\qquad
+ (Ah)_{\mathrm{int}}=A h_{\mathrm{int}} .
+\tag{IP9}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+\textbf{Cutoff independence on the actual H1 domain.} If \(\chi_1,\chi_2\) equal one near \(K\), put \(g=\operatorname{ext}_0((\chi_1-\chi_2)w)\). The product and zero-extension bounds in (IP6) give \(g\in H^1\) with compact support a positive distance from \(K\). Convolution with a smooth unit-integral mollifier of sufficiently small radius gives compact smooth \(g_\epsilon\) whose supports still miss \(K\), and \(g_\epsilon\to g\) in \(H^1\), by the earlier Sobolev density proof. Distributional support gives \(v(g_\epsilon)=0\), while the \(H^{-1}\)-\(H^1\) bound gives \(v(g)=0\) in the limit. Thus (IP8) is independent of the cutoff on every actual domain element, not only on smooth tests. The same approximation identifies its interior coefficient with \(v\). In (IP9), the compact interior kernel makes \(A^*w\) an interior test for smooth \(w\); it therefore pairs with \(h\) using only \(h_{\mathrm{int}}\). Density gives equality of the corresponding bounded functionals whenever the resulting order permits that assertion. The positive-order distributional action is still defined first on smooth tests as stated below.
+
+The same integral kernel and adjoint define both sides. There is no extension across the boundary in this identity. Membership in \(V^*\), when asserted for a positive-order \(A\), is part of the conclusion, not an assumed bounded map on all of \(V^*\). For outputs of finite negative Sobolev order the distributional action is defined first on smooth tests.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261007-\allowbreak{}restored-\allowbreak{}interior-\allowbreak{}front/\allowbreak{}interior-\allowbreak{}energy-\allowbreak{}fronts-\allowbreak{}and-\allowbreak{}matrix-\allowbreak{}propagation.\allowbreak{}md:\allowbreak{}86-\allowbreak{}91}
+\unituses{\ref{ma:uniform-microsupport-higher-order-source-actions-use-the-actual-transpose-and-restriction-quotient}}\end{unitnotes}

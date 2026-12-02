@@ -338,13 +338,545 @@ Integrate (28) from zero to \(\tau\), using (29) and the integrable majorant in 
 Every covector outside \(Y^*\) has such a separating direction. This proves (25). If \(0\in Y\), openness and scaling imply \(Y=\mathbb R^n\). The tube then already contains real points, and its trace is analytic, so Corollary 2.3 gives the same conclusion, with no nonzero polar covectors.
 \end{proof}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}572-\allowbreak{}585}
-\unituses{\ref{ma:holomorphic-full-cone-boundary}, \ref{ma:local-radial-cone-growth-boundaries}, \ref{ma:finite-convolution-cutoffs-have-uniform-low-and-controlled-high-derivatives}, \ref{ma:analytic-multiplier-cc-19-analytic-differential-operators-decrease-analytic-wavefront-and-analytic-functions-have-none}, \ref{ma:analytic-boundary-localizations-form-one-bounded-compact-sequence}, \ref{ma:finite-taylor-cutoff-extension-has-one-exact-boundary-remainder}, \ref{ma:uniform-finite-test-bound-identifies-the-taylor-boundary}, \ref{ma:tube-boundary-remainder-retains-the-endpoint-growth-exponent}, \ref{ma:positive-height-taylor-face-obeys-the-same-analytic-bound}, \ref{ma:full-space-tube-boundaries-have-no-analytic-wavefront}}\end{unitnotes}
+\unituses{\ref{ma:holomorphic-full-cone-boundary}, \ref{ma:local-radial-cone-growth-boundaries}, \ref{ma:finite-convolution-cutoffs-have-uniform-low-and-controlled-high-derivatives}, \ref{ma:analytic-multiplier-cc-19-analytic-differential-operators-decrease-analytic-wavefront-and-analytic-functions-have-none}, \ref{ma:analytic-boundary-localizations-form-one-bounded-compact-sequence}, \ref{ma:finite-taylor-cutoff-extension-has-one-exact-boundary-remainder}, \ref{ma:uniform-finite-test-bound-identifies-the-taylor-boundary}, \ref{ma:tube-boundary-remainder-retains-the-endpoint-growth-exponent}, \ref{ma:positive-height-taylor-face-obeys-the-same-analytic-bound}, \ref{ma:full-space-tube-boundaries-have-no-analytic-wavefront}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}36-\allowbreak{}52}\end{unitnotes}
 \begin{standing}X is open in R\textasciicircum{}n, n>=1. Y is a nonempty open convex cone invariant under positive scaling, h>0, and f is holomorphic on \{x+i*y:x in X,y in Y,|y|<h\}. On every slightly larger compact real neighborhood, one bound |f(x+i*y)|<=C*|y|\textasciicircum{}(-\allowbreak{}M), M an integer>=0, holds uniformly over all sufficiently small nonzero y in Y. Its full distributional boundary u is the common limit through every direction and path in Y. Test pairings are complex linear, Fourier phase is exp(-i*x dot xi), and Ystar=\{xi:y dot xi>=0 for all y in Y\}. Analytic wavefront excludes zero covectors and uses compactly supported sequences with one common finite distribution order and bound, agreeing with u on a fixed neighborhood, and Fourier estimate A\textasciicircum{}(N+1)*N\textasciicircum{}N*(1+|xi|)\textasciicircum{}(-\allowbreak{}N) on one open cone for every integer N>=1. This is the exact bounded-sequence convention, not an unbounded family of individually compact distributions.\end{standing}
 \begin{corollary}[Growth uniform only on smaller interior cones still gives the polar wavefront bound when a common boundary is already known\unittag{04VN}]\label{ma:subcone-growth-and-one-common-boundary-give-the-full-polar-bound}
 The proof also gives this useful extension: if a common distributional boundary \(u\) is already known and every chosen interior direction belongs to some smaller open cone on which (24) holds uniformly, apply Theorem 4.1 on each smaller cone. Their directions cover \(Y\), so the intersection of their positive polars is \(Y^*\). The same bound (25) follows. This permits growth constants that vary as the direction approaches the edge, provided the common boundary has been established separately.
 \end{corollary}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}646-\allowbreak{}646}
 \unituses{\ref{ma:polynomial-tube-boundaries-have-positive-polar-analytic-wavefront}}\end{unitnotes}
+\begin{standing}F is complex-valued real analytic on open X⊂ℝⁿ, with locally holomorphic extension. A fixed real direction e is microhyperbolic if F(x+ite)≠0 for 0<t<a(x) with a positive continuous local height a. At zeros use e≠0; e=0 forces F nowhere zero.\end{standing}
+\begin{definition}[Microhyperbolicity in one imaginary direction and the cone of the initial form\unittag{0FJ5}]\label{ma:microhyperbolicity-by-one-sided-imaginary-displacement}
+Let \(F\) be a possibly complex-valued real-analytic function on an open set \(X\subset\mathbb R^n\). We use its local holomorphic extension, denoted by the same letter. Fix a real vector \(e\). The function is \textbf{microhyperbolic in direction \(e\)} when there is a positive continuous function \(a(x)\) such that
+
+\begin{equation*}
+F(x+ite)\ne0\qquad(x\in X,\ 0<t<a(x)).
+\tag{1}
+\end{equation*}
+
+All complex points in (1) belong to the chosen local extensions. Over a sufficiently small real ball, compactness permits one common upper bound on \(t\). All arguments below are local in that ball. If \(e=0\), (1) says that \(F\) has no real zero and its reciprocal is analytic; this case is immediate. We keep \(e\ne0\) in the nontrivial arguments.
+
+At a point \(x\), write \(m(x)\) for the order of the first nonzero Taylor term and
+
+\begin{equation*}
+F(x+z)=P_x(z)+O(|z|^{m(x)+1}),\qquad
+ P_x(z)=\sum_{|\alpha|=m(x)}
+                   \frac{\partial^\alpha F(x)}{\alpha!}z^\alpha.
+\tag{2}
+\end{equation*}
+
+Such a term exists: if the analytic germ vanished identically, (1) would fail. We include \(m(x)=0\), in which case \(P_x=F(x)\ne0\). We shall prove that \(P_x(e)\ne0\), and that the component
+
+\begin{equation*}
+\Gamma_x=\text{the connected component containing }e
+                \text{ in }\{v\in\mathbb R^n:P_x(v)\ne0\}
+\tag{3}
+\end{equation*}
+
+is an open convex cone. For a nonzero constant polynomial it is the whole space. Its positive dual is
+
+\begin{equation*}
+\Gamma_x^*=\{\xi:v\cdot\xi\ge0\text{ for all }v\in\Gamma_x\}.
+\tag{4}
+\end{equation*}
+
+The zero covector is included in (4) and removed when stating a wavefront inclusion.
+\end{definition}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}imaginary-\allowbreak{}displacements-\allowbreak{}and-\allowbreak{}microhyperbolic-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}13-\allowbreak{}46}
+\unitcredit{Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators I: Distribution Theory and Fourier Analysis, second edition (Springer 2003 reprint), §8.7, Definition 8.7.1} (1990)}\end{unitnotes}
+\begin{standing}F is complex-valued real analytic on open X⊂ℝⁿ, with locally holomorphic extension. A fixed real direction e is microhyperbolic if F(x+ite)≠0 for 0<t<a(x) with a positive continuous local height a. At zeros use e≠0; e=0 forces F nowhere zero. At x, m(x) and P\_x are the degree and polynomial of the first nonzero Taylor term. Γ\_x is the connected component containing e in \{v∈ℝⁿ:P\_x(v)≠0\}; for a nonzero constant it is ℝⁿ. A positive dual C* consists of all ξ with ξ·v≥0 for every v∈C, including zero.\end{standing}
+\begin{lemma}[Uniform lower bounds of order m in compact subcones of microhyperbolicity\unittag{0FJ6}]\label{ma:microhyperbolic-reciprocal-uniform-subcone-order-bound}
+Fix \(x_0\in X\), put \(m=m(x_0)\), and let \(C\) be a closed cone with
+
+\begin{equation*}
+C\setminus\{0\}\subset\Gamma_{x_0}.
+\tag{18}
+\end{equation*}
+
+There are \(b,c>0\) such that
+
+\begin{equation*}
+|F(x+iy)|\ge c|y|^m
+   \quad\bigl(|x-x_0|<b,\ y\in C,\ 0<|y|<b\bigr).
+\tag{19}
+\end{equation*}
+
+The same estimate holds on any prescribed compact set of unit directions inside \(\Gamma_{x_0}\).
+\end{lemma}
+\begin{proof}
+Translate \(x_0\) to zero. For \(m=0\), continuity bounds \(F\) away from zero on a complex neighborhood, which is (19). Suppose \(m\ge1\). The unit directions of \(C\) form a compact subset of \(\Gamma=\Gamma_0\). Join each of them to \(e\) by its segment. The union \(K\) of those segments is compact, connected, contained in \(\Gamma\), and has positive distance from zero. We can use \(K=\{e\}\) when there are no unit directions to cover; the assertion for \(C=\{0\}\) is vacuous.
+
+Since \(P(v)\ne0\) on \(K\), Taylor's estimate gives one \(r>0\) such that \(F(tv)\ne0\) for \(v\in K\) and \(0<|t|\le2r\), with a zero of order exactly \(m\) at \(t=0\). Shrink \(r\) so all the complex points below stay in the analytic domain and their real parts stay in the ball where (1) has a uniform height.
+
+For small real \(x\), small \(\epsilon\ge0\), and \(v\in K\), the function
+
+\begin{equation*}
+f_{x,\epsilon,v}(s)=F(x+i\epsilon e+isv)
+\tag{20}
+\end{equation*}
+
+is nonzero on \(|s|=r\), uniformly in these parameters. This follows from the positive minimum at \(x=0,\epsilon=0,v\in K\) and compactness. The fixed-circle count is \(m\) throughout a small connected parameter set. At \(x=0,v=e,\epsilon>0\), all these zeros are \(s=-\epsilon\), with multiplicity \(m\): the only small zero of \(F(te)\) is \(t=0\).
+
+For \(\epsilon>0\), a zero on \(\operatorname{Re}s=0\) would have \(s=i\tau\) and give \(F(x-\tau v+i\epsilon e)=0\), contrary to (1). As \((x,\epsilon,v)\) varies in the connected parameter set with \(\epsilon>0\), its \(m\) disk zeros therefore remain in the left half-plane. A rigorous crossing test uses small circles and the preceding zero stability; the fixed outer circle prevents roots from escaping. Letting \(\epsilon\downarrow0\) shows that every disk zero of \(f_{x,0,v}\) has nonpositive real part.
+
+Call those zeros \(s_1,\ldots,s_m\), with multiplicities, and set \(f=f_{x,0,v}\). The quotient
+
+\begin{equation*}
+H(s)=\frac{\prod_{j=1}^m(s-s_j)}{f(s)}
+\tag{21}
+\end{equation*}
+
+extends holomorphically and has no pole on the closed disk. Its boundary modulus is at most \((2r)^m/\min_{|w|=r}|f(w)|\). The latter minimum has a common positive lower bound for all the parameters. By the maximum principle, for real \(0<s<r\),
+
+\begin{equation*}
+\frac1{|F(x+isv)|}
+ \le \frac{(2r)^m}{s^m}
+                   \sup_{|w|=r}\frac1{|F(x+iwv)|}.
+\tag{22}
+\end{equation*}
+
+Here \(|s-s_j|\ge s\), because \(\operatorname{Re}s_j\le0\). Apply (22) with \(v=y/|y|\in K\) and \(s=|y|\). A final common shrinking gives (19). The proof used only a compact set of directions and its segments to \(e\), so it proves the final assertion too.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}imaginary-\allowbreak{}displacements-\allowbreak{}and-\allowbreak{}microhyperbolic-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}194-\allowbreak{}209}
+\unitcredit{Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators I: Distribution Theory and Fourier Analysis, second edition (Springer 2003 reprint), §8.7, Lemmas 8.7.2–8.7.4, pp. 317–322} (1990)}
+\unituses{\ref{ma:microhyperbolic-germ-order-and-hyperbolicity-of-initial-form}, \texttt{AN-\allowbreak{}01/\allowbreak{}imaginary-\allowbreak{}displacements-\allowbreak{}and-\allowbreak{}microhyperbolic-\allowbreak{}cones\#\allowbreak{}4}, \texttt{AN-\allowbreak{}01/\allowbreak{}weierstrass-\allowbreak{}preparation-\allowbreak{}U070\#\allowbreak{}15}, \ref{ma:persistence-of-an-isolated-zero-under-uniform-holomorphic-convergence}, \ref{ma:interior-and-bounded-domain-maximum-principles}}\end{unitnotes}
+\begin{standing}F is complex-valued real analytic on open X⊂ℝⁿ, with locally holomorphic extension. A fixed real direction e is microhyperbolic if F(x+ite)≠0 for 0<t<a(x) with a positive continuous local height a. At zeros use e≠0; e=0 forces F nowhere zero. At x, m(x) and P\_x are the degree and polynomial of the first nonzero Taylor term. Γ\_x is the connected component containing e in \{v∈ℝⁿ:P\_x(v)≠0\}; for a nonzero constant it is ℝⁿ. A positive dual C* consists of all ξ with ξ·v≥0 for every v∈C, including zero.\end{standing}
+\begin{theorem}[The boundary reciprocal has singular support equal to the zero set and analytic wavefront in the dual cone\unittag{0FJ7}]\label{ma:microhyperbolic-boundary-reciprocal-singular-support-and-closed-wavefront-bound}
+The limit
+
+\begin{equation*}
+u=F_e^{-1}:=\lim_{t\downarrow0}\frac1{F(\,\cdot+ite)}
+                            \quad\text{exists in }\mathcal D'(X).
+\tag{23}
+\end{equation*}
+
+It satisfies \(Fu=1\). Its smooth and analytic singular supports both equal the real zero set of \(F\). The set
+
+\begin{equation*}
+\mathcal C=\{(x,\xi):x\in X,\ \xi\in\Gamma_x^*\}
+\tag{24}
+\end{equation*}
+
+is closed in \(T^*X\), and
+
+\begin{equation*}
+\operatorname{WF}_A(u)\subset\mathcal C\setminus0.
+\tag{25}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Near each \(x_0\), choose a small open convex cone containing \(e\) whose nonzero closed directions lie in \(\Gamma_{x_0}\). Lemma 4 bounds \(1/F(x+iy)\) by \(C|y|^{-m(x_0)}\) on the whole cone at small heights. U015's full-cone theorem gives its boundary distribution. It agrees with the limit along \(te\), so the local boundaries agree on overlaps and define (23).
+
+The moving-test corollary applies to \(F(x+ite)\phi(x)\), which tends to \(F(x)\phi(x)\) in every fixed compact \(C^N\) norm. Since the former pairing with the reciprocal is exactly \(\int\phi\), it gives \(Fu=1\). Where \(F(x)\ne0\), the reciprocal extends holomorphically across the real space and the boundary is its ordinary analytic restriction. At a real zero, \(u\) cannot be smooth on any neighborhood: otherwise \(Fu=1\) would be an equality of smooth functions and evaluating at that zero would give \(0=1\). Both singular supports are consequently exactly the zero set.
+
+Fix \(x_0\). If a covector \(\xi\) is outside \(\Gamma_{x_0}^*\), choose \(v\in\Gamma_{x_0}\) with \(v\cdot\xi<0\). A sufficiently small open convex cone can contain both \(e\) and \(v\) while its closed unit directions remain in \(\Gamma_{x_0}\). For clarity, the segment joining these two vectors is a compact subset of the open convex cone and avoids zero; its small convex neighborhood still lies there, and positive scaling generates the required cone. Lemma 4 and U075 give a wavefront bound by its dual, which excludes \(\xi\). Their boundary is still \(u\), since the cone contains \(e\). This proves (25).
+
+To prove closedness of \(\mathcal C\), use the same compact set of directions containing the segment from \(e\) to \(v\). Lemma 4 makes \(F\) microhyperbolic in every one of those directions on one real neighborhood \(O\) of \(x_0\). Proposition 2, now at each \(x\in O\), shows that \(P_x\) is nonzero on the entire segment. Thus \(v\) lies in the component \(\Gamma_x\), not merely in the nonzero set of \(P_x\). For \(\eta\) close to \(\xi\), \(v\cdot\eta<0\), so \((x,\eta)\notin\mathcal C\) on a product neighborhood. If \(F(x_0)\ne0\), shrink \(O\) so every \(P_x\) is constant and every dual is \(\{0\}\), which gives the same conclusion directly. The complement of \(\mathcal C\) is open.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}imaginary-\allowbreak{}displacements-\allowbreak{}and-\allowbreak{}microhyperbolic-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}246-\allowbreak{}266}
+\unitcredit{Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators I: Distribution Theory and Fourier Analysis, second edition (Springer 2003 reprint), §8.7, Theorem 8.7.5 and following discussion, pp. 317–322} (1990)}
+\unituses{\ref{ma:microhyperbolic-germ-order-and-hyperbolicity-of-initial-form}, \texttt{AN-\allowbreak{}01/\allowbreak{}imaginary-\allowbreak{}displacements-\allowbreak{}and-\allowbreak{}microhyperbolic-\allowbreak{}cones\#\allowbreak{}4}, \ref{ma:microhyperbolic-reciprocal-uniform-subcone-order-bound}, \ref{ma:holomorphic-full-cone-boundary}, \ref{ma:moving-tests-full-cone-boundary}, \ref{ma:holomorphic-boundaries-have-analytic-wavefront-in-the-positive-dual-cone}}\end{unitnotes}
+\begin{standing}F is complex-valued real analytic on open X⊂ℝⁿ, with locally holomorphic extension. A fixed real direction e is microhyperbolic if F(x+ite)≠0 for 0<t<a(x) with a positive continuous local height a. At zeros use e≠0; e=0 forces F nowhere zero. At x, m(x) and P\_x are the degree and polynomial of the first nonzero Taylor term. Γ\_x is the connected component containing e in \{v∈ℝⁿ:P\_x(v)≠0\}; for a nonzero constant it is ℝⁿ. A positive dual C* consists of all ξ with ξ·v≥0 for every v∈C, including zero. Use u=F\_e⁻¹, the distributional boundary of 1/F along positive imaginary multiples of e. 𝒞=\{(x,ξ):ξ∈Γ\_x*\}; W\_x is the punctured analytic wavefront fiber at x. The closed convex cone generated by an empty fiber is \{0\}.\end{standing}
+\begin{proposition}[The canonical one-form annihilates each smooth curve in the microhyperbolic dual cone bundle\unittag{0FJ8}]\label{ma:canonical-one-form-vanishes-on-microhyperbolic-dual-cone-curves}
+For every smooth curve \(t\mapsto(x(t),\xi(t))\in\mathcal C\),
+
+\begin{equation*}
+\xi(t)\cdot x'(t)=0.
+\tag{26}
+\end{equation*}
+
+This includes curves through points where the Taylor order changes.
+\end{proposition}
+\begin{proof}
+The integer \(m(x)\) is upper semicontinuous: a nonzero derivative at \(x_0\) remains nonzero nearby, so \(m(x)\le m(x_0)\) there. Along every nonempty open parameter interval, take the smallest attained value of \(m(x(t))\). Near a point attaining it, upper semicontinuity and minimality make that value constant. Hence the union of intervals on which the order is constant is open and dense.
+
+On such an interval \(J\), let the order be \(m\ge1\). Taylor's integral formula, smoothly in \(t\), writes
+
+\begin{equation*}
+F(x(t)+y)=\sum_{|\alpha|=m}R_\alpha(t,y)y^\alpha.
+\tag{27}
+\end{equation*}
+
+Differentiate in \(t\). The right side still vanishes to order \(m\) in \(y\). The degree-\((m-1)\) term on the left is \(\nabla P_{x(t)}(y)\cdot x'(t)\), so it is identically zero. Fix \(t\) and put \(a=x'(t)\). The polynomial \(s\mapsto P_{x(t)}(y+sa)\) has derivative zero for all real \(s,y\). Thus
+
+\begin{equation*}
+P_{x(t)}(y+sa)=P_{x(t)}(y),\qquad s\in\mathbb R.
+\tag{28}
+\end{equation*}
+
+If \(y\in\Gamma_{x(t)}\), its entire line \(y+\mathbb R a\) stays in that component: the polynomial is nonzero along the line and each segment connects to \(y\). Positivity of the pairing with \(\xi(t)\) on every such point forces \(\xi(t)\cdot a=0\), by allowing both signs of arbitrarily large \(s\). When \(m=0\), the dual is \(\{0\}\) and the conclusion is immediate. Equation (26) holds on the dense union of constant-order intervals. Its left side is continuous, so it holds everywhere.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}imaginary-\allowbreak{}displacements-\allowbreak{}and-\allowbreak{}microhyperbolic-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}276-\allowbreak{}283}
+\unitcredit{Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators I: Distribution Theory and Fourier Analysis, second edition (Springer 2003 reprint), §8.7, Theorem 8.7.5 and following discussion, pp. 317–322} (1990)}
+\unituses{\ref{ma:microhyperbolic-germ-order-and-hyperbolicity-of-initial-form}, \texttt{AN-\allowbreak{}01/\allowbreak{}imaginary-\allowbreak{}displacements-\allowbreak{}and-\allowbreak{}microhyperbolic-\allowbreak{}cones\#\allowbreak{}4}, \ref{ma:integral-taylor-formulas-on-compact-neighborhoods}}\end{unitnotes}
+\begin{standing}F is complex-valued real analytic on open X⊂ℝⁿ, with locally holomorphic extension. A fixed real direction e is microhyperbolic if F(x+ite)≠0 for 0<t<a(x) with a positive continuous local height a. At zeros use e≠0; e=0 forces F nowhere zero. At x, m(x) and P\_x are the degree and polynomial of the first nonzero Taylor term. Γ\_x is the connected component containing e in \{v∈ℝⁿ:P\_x(v)≠0\}; for a nonzero constant it is ℝⁿ. A positive dual C* consists of all ξ with ξ·v≥0 for every v∈C, including zero. Use u=F\_e⁻¹, the distributional boundary of 1/F along positive imaginary multiples of e. 𝒞=\{(x,ξ):ξ∈Γ\_x*\}; W\_x is the punctured analytic wavefront fiber at x. The closed convex cone generated by an empty fiber is \{0\}.\end{standing}
+\begin{theorem}[The closed convex cone generated by each analytic wavefront fiber equals the microhyperbolicity dual\unittag{0FJ9}]\label{ma:optimal-convex-analytic-wavefront-fiber-of-a-boundary-reciprocal}
+At every point,
+
+\begin{equation*}
+\overline{\operatorname{cone}_{\mathrm{conv}}W_{x_0}}
+                                  =\Gamma_{x_0}^*.
+\tag{29}
+\end{equation*}
+
+This asserts equality after closed convex generation, not convexity of \(W_{x_0}\).
+\end{theorem}
+\begin{proof}
+If \(F(x_0)\ne0\), both sides are \(\{0\}\). Suppose \(F(x_0)=0\), and denote the left side by \(C\). Theorem 5 and the singular-support projection make \(W_{x_0}\) nonempty, and (25) gives \(C\subset\Gamma_{x_0}^*\).
+
+Every interior point of an open cone pairs strictly positively with every nonzero element of its dual. Indeed a zero pairing would become negative after a sufficiently small displacement in the opposite covector direction while staying inside the cone. Compactness on the dual unit section gives a positive uniform margin. In particular \(e\cdot\xi\ge c|\xi|\) for \(\xi\in C\), with some \(c>0\). The cone \(C\) is pointed, and its dual \(C^*\) has interior containing \(e\).
+
+Take \(y\in\operatorname{int}C^*\). Both \(y\) and \(e\) pair positively with the compact unit directions of \(W_{x_0}\). Choose open convex cones \(V_1,V\) such that \(e,y\in V_1\), the closed nonzero directions of \(V_1\) lie in \(V\), and the closed unit directions of \(V\) lie in \(\operatorname{int}C^*\). They can be obtained from successively small convex neighborhoods of the segment \([e,y]\) and positive scaling. That segment avoids zero because \(C\ne\{0\}\). The resulting pairings with \(W_{x_0}\cap S^{n-1}\) have a common positive lower bound.
+
+Closedness of the wavefront set and compactness of both direction sets imply, on a real neighborhood \(O\) of \(x_0\),
+
+\begin{equation*}
+\operatorname{WF}_A(u|_O)\subset O\times V^*.
+\tag{30}
+\end{equation*}
+
+For otherwise a sequence of base points tending to \(x_0\), with forbidden unit covectors and directions in the compact closure of \(V\), would have a limit contradicting that positive margin. U081's exact analytic wedge theorem, on a smaller ball, supplies a polynomially bounded holomorphic \(G\) with boundary \(u\) for imaginary directions in \(V_1\).
+
+The holomorphic function \(FG-1\) has zero distributional boundary. This uses \(Fu=1\) and U015's moving-test corollary, with the compact test multiplied by \(F(x+iy)\). Its growth is still polynomial on the smaller wedge. The zero-boundary uniqueness theorem gives
+
+\begin{equation*}
+F(z)G(z)=1
+\tag{31}
+\end{equation*}
+
+throughout that wedge. Thus \(F\) is zero-free there.
+
+Let \(P=P_{x_0}\) and \(m=m(x_0)\). On every bounded complex set with imaginary part in \(V_1\), the functions
+
+\begin{equation*}
+\varepsilon^{-m}F(x_0+\varepsilon z)
+                                      \longrightarrow P(z)
+\tag{32}
+\end{equation*}
+
+are zero-free for all sufficiently small positive \(\varepsilon\). The limit has no zero in that tube. To justify this in several variables using only the proved one-variable count, if \(P(z_0)=0\), choose a complex line through \(z_0\) on which its Taylor polynomial is not identically zero. Such a line exists because some nonzero homogeneous Taylor term has a nonzero value in a direction. A small disk on that line stays in the tube. Zero stability on a still smaller circle then forces a zero of the left side of (32), a contradiction.
+
+Consequently \(P(iv)\ne0\) for all \(v\in V_1\). Homogeneity gives \(P(v)\ne0\). Since \(V_1\) is connected and contains \(e,y\), this places \(y\in\Gamma_{x_0}\). We have proved \(\operatorname{int}C^*\subset\Gamma_{x_0}\); the reverse inclusion follows from \(C\subset\Gamma_{x_0}^*\) and the strict pairing observation. Therefore
+
+\begin{equation*}
+\Gamma_{x_0}=\operatorname{int}C^*.
+\tag{33}
+\end{equation*}
+
+Here are the finite-dimensional duality details needed to finish. For a closed convex cone \(C\), a point \(z\notin C\) has a nearest point \(p\in C\): minimize on a sufficiently large closed ball, using compactness. Differentiating squared distance along the segment from \(p\) to any \(q\in C\) gives \((z-p)\cdot(q-p)\le0\). Taking \(q=0,2p\) gives \((z-p)\cdot p=0\). Thus \(v=p-z\) belongs to \(C^*\) and \(v\cdot z=-|z-p|^2<0\). This proves \(C^{**}=C\). Also every \(v\in C^*\) is a limit of \(v+\epsilon e\in\operatorname{int}C^*\), because of the uniform positive margin of \(e\) on \(C\cap S^{n-1}\). Hence \(\overline{\operatorname{int}C^*}=C^*\). Taking duals in (33) now yields \(\Gamma_{x_0}^*=C^{**}=C\), which is (29).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}imaginary-\allowbreak{}displacements-\allowbreak{}and-\allowbreak{}microhyperbolic-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}307-\allowbreak{}315}
+\unitcredit{Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators I: Distribution Theory and Fourier Analysis, second edition (Springer 2003 reprint), §8.7, discussion following Theorem 8.7.5, pp. 317–322} (1990)}
+\unituses{\ref{ma:microhyperbolic-boundary-reciprocal-singular-support-and-closed-wavefront-bound}, \ref{ma:growth-wavefront-singular-support-projection}, \ref{ma:a-strict-inner-cone-has-a-uniform-positive-pairing-margin-with-a-neighborhood-of-the-dual-sphere-an01}, \ref{ma:a-dual-cone-wavefront-bound-gives-a-polynomial-growth-holomorphic-wedge-modulo-a-regular-function-an01}, \ref{ma:an-analytic-remainder-can-be-absorbed-to-give-an-exact-holomorphic-wedge-boundary-an01}, \ref{ma:moving-tests-full-cone-boundary}, \ref{ma:zero-cone-boundary-uniqueness}, \ref{ma:persistence-of-an-isolated-zero-under-uniform-holomorphic-convergence}, \texttt{AN-\allowbreak{}01/\allowbreak{}imaginary-\allowbreak{}displacements-\allowbreak{}and-\allowbreak{}microhyperbolic-\allowbreak{}cones\#\allowbreak{}N2}}\end{unitnotes}
+\begin{lemma}[The complexified Lorentz quadratic form is bounded below by its timelike imaginary value\unittag{0FJA}]\label{ma:lorentz-quadratic-complex-shift-global-timelike-lower-bound}
+There is also a global bound, valid for \(Q(t,x')=t^2-|x'|^2\) in any positive spatial dimension:
+\[
+              |Q(x+iy)|\ge Q(y)\qquad\text{when }Q(y)>0.
+\]
+\end{lemma}
+\begin{proof}
+Here is its full algebra. Write \(B(x,y)=x_0y_0-x'\cdot y'\), \(A=Q(x)\), and \(b=Q(y)>0\). Then
+\[
+ |Q(x+iy)|^2=(A-b)^2+4B(x,y)^2.
+\]
+If \(A\le0\), the first square is already at least \(b^2\). If \(A>0\), use \(B(x,y)^2\ge Ab\). To prove this last inequality for arbitrary real \(x\), rotate the spatial coordinates so \(y'=(r,0,\ldots,0)\), and write \(x'=(v,w)\). Direct expansion gives
+\[
+ B(x,y)^2-Q(x)Q(y)
+       =(rx_0-y_0v)^2+(y_0^2-r^2)|w|^2\ge0.
+\]
+When \(y'=0\), the same difference is \(y_0^2|x'|^2\). Thus for \(A>0\) the squared modulus is at least \((A+b)^2\ge b^2\), proving the bound. On compact unit directions in the future cone this gives the uniform quadratic estimate \(Q(y)\ge c|y|^2\), globally in real \(x\). The same component and dual-cone calculation below works in every such dimension; the exact vertex Fourier calculation in Proposition 8 is in four total dimensions.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}imaginary-\allowbreak{}displacements-\allowbreak{}and-\allowbreak{}microhyperbolic-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}409-\allowbreak{}412; AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}imaginary-\allowbreak{}displacements-\allowbreak{}and-\allowbreak{}microhyperbolic-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}422-\allowbreak{}422}\end{unitnotes}
+\begin{standing}Use u=F\_e⁻¹, the distributional boundary of 1/F along positive imaginary multiples of e. 𝒞=\{(x,ξ):ξ∈Γ\_x*\}; W\_x is the punctured analytic wavefront fiber at x. The closed convex cone generated by an empty fiber is \{0\}. In the light-cone example x=(t,x′)∈ℝ×ℝ³, Q(z)=z₀²−∑\_\{j=1\}³ z\_j², e=(1,0,0,0). The Fourier kernel is exp(−ix·ξ), with inverse factor (2π)⁻⁴.\end{standing}
+\begin{proposition}[The boundary inverse of the four-dimensional light quadratic has a nonconvex null wavefront fiber at its vertex\unittag{0FJB}]\label{ma:four-dimensional-lorentz-boundary-inverse-exact-analytic-wavefront}
+For \(u=Q_e^{-1}\),
+
+\begin{equation*}
+\begin{split}
+ \operatorname{WF}_A(u)
+ ={}&\{(x,\lambda\,dQ(x)):x\ne0,\ Q(x)=0,\ \lambda x_0>0\}\\
+ &{}\cup\{(0,\xi):\xi_0>0,\ \xi_0^2=|\xi'|^2\}.
+ \end{split}
+\tag{36}
+\end{equation*}
+
+In particular the vertex fiber is the future null cone, whose closed convex hull is the full future causal cone in (35).
+\end{proposition}
+\begin{proof}
+We compute the Fourier support, with \(\widehat f(\xi)=\int e^{-ix\cdot\xi}f(x)\,dx\). Define the positive tempered measure
+
+\begin{equation*}
+M(\phi)=\int_{\mathbb R^3}
+                     \frac{\phi(|\eta|,\eta)}{2|\eta|}\,d\eta.
+\tag{37}
+\end{equation*}
+
+The apparent singularity at \(\eta=0\) is integrable: polar integration has radial factor \(r^2dr\), leaving \(r\,dr\). A Schwartz weight of degree greater than two controls the tail, so (37) is tempered. Its support is exactly the closed future null cone. Every nonvertex cone point has positive mass in every neighborhood, and closure adds the vertex.
+
+For \(\epsilon>0\), insert \(e^{-\epsilon\xi_0}\) in (37). Its inverse Fourier integral is absolutely convergent. Write \(\rho=|x'|\) and \(a=t+i\epsilon\). The three-dimensional sphere integral is \(4\pi\sin(r\rho)/(r\rho)\), with its limiting value \(4\pi\) at \(\rho=0\). This follows by a rotation and the polar formula \(2\pi\int_{-1}^1e^{ir\rho s}ds\). Thus, for \(\rho>0\),
+
+\begin{equation*}
+\begin{aligned}
+ \mathcal F^{-1}(e^{-\epsilon\xi_0}M)(t,x')
+  &=(2\pi)^{-4}\frac{2\pi}{\rho}
+                      \int_0^\infty e^{iar}\sin(\rho r)\,dr\\
+  &=-\frac1{8\pi^3}\frac1{(t+i\epsilon)^2-\rho^2}.
+ \end{aligned}
+\tag{38}
+\end{equation*}
+
+Indeed \(\int_0^\infty e^{ibr}dr=i/b\) for \(\operatorname{Im}b>0\); taking the difference for \(b=a+\rho,a-\rho\) gives the integral \(-\rho/(a^2-\rho^2)\). At \(\rho=0\), dominated convergence in the absolutely convergent integral proves the same formula. Dominated convergence on each Schwartz test gives \(e^{-\epsilon\xi_0}M\to M\) in \(\mathcal S'\). The Fourier foundation makes inverse transformation continuous there. Comparing with the local boundary limit of Theorem 5 yields
+
+\begin{equation*}
+\widehat u=-8\pi^3 M.
+\tag{39}
+\end{equation*}
+
+This also proves that \(u\) is tempered. U082's spectral limit-cone theorem now bounds every wavefront covector by the future null cone.
+
+At a nonzero real zero of \(Q\), its gradient is nonzero and its first Taylor polynomial is \(dQ(x)\cdot y\). Because \(dQ(x)\cdot e=2x_0\ne0\), its component containing \(e\) has dual exactly \(\{\lambda\,dQ(x):\lambda x_0\ge0\}\). Theorem 5 gives this one-ray upper bound. That point is in the analytic singular support, so the projection theorem gives at least one covector there; positive conicity fills the whole nonzero ray. Away from the real cone the reciprocal is analytic.
+
+Finally take any \(\xi=(\tau,\eta)\) with \(\tau=|\eta|>0\). The points \(x_s=s(\tau,-\eta)\), \(s>0\), lie on the nonzero real cone. They have \(dQ(x_s)=2s\xi\). Choosing \(\lambda_s=1/(2s)>0\) proves \((x_s,\xi)\in\operatorname{WF}_A(u)\), and closedness gives \((0,\xi)\) as \(s\downarrow0\). The spectral upper bound excludes every other vertex covector. This proves (36). Every point of the unit ball is a convex combination of points of its unit sphere (use the two radial endpoints, or any opposite pair at zero), so closed convex generation of the null cone gives exactly (35).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}imaginary-\allowbreak{}displacements-\allowbreak{}and-\allowbreak{}microhyperbolic-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}434-\allowbreak{}445}
+\unitcredit{Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators I: Distribution Theory and Fourier Analysis, second edition (Springer 2003 reprint), §8.7, discussion following Theorem 8.7.5, pp. 317–322} (1990)}
+\unituses{\ref{ma:microhyperbolic-boundary-reciprocal-singular-support-and-closed-wavefront-bound}, \ref{ma:growth-wavefront-singular-support-projection}, \ref{ma:lorentz-quadratic-complex-shift-global-timelike-lower-bound}, \ref{ma:future-lorentz-cone-component-and-euclidean-positive-dual}, \ref{ma:fourier-transform-lorentz-reciprocal-future-null-measure-normalization}, \ref{ma:fourier-rotation-component-1}}\end{unitnotes}
+\begin{exercise}[Exercise 1 (foundation: the orientation at a simple zero)\unittag{0FJC}]\label{ma:imaginary-displacements-and-microhyperbolic-cones-exercise-1}
+Suppose \(F\) is real-valued on the real domain, and \(dF(x)\cdot e>0\) at every real zero near \(x_0\), with \(F(x_0)=0\). Prove microhyperbolicity after shrinking, and determine the exact analytic wavefront fiber at each such zero.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Near \(x_0\), continuity keeps \(dF(x)\cdot e\ge c>0\), including real points not on the zero set. Taylor expansion gives \(\operatorname{Im}F(x+ite)=t\,dF(x)\cdot e+O(t^2)\), uniformly on a smaller ball. It is positive for small \(t>0\), proving (1). The first Taylor polynomial at each zero is \(dF(x)\cdot y\), and its component is \(dF(x)\cdot y>0\). Its dual is the nonnegative ray of \(dF(x)\): decompose a covector into its component along the gradient and its orthogonal part, and test arbitrarily large positive and negative tangential vectors to eliminate the latter. Theorem 5 gives the upper bound. The zero lies in the singular support, so its fiber is nonempty; conicity makes it exactly \(\{\lambda\,dF(x):\lambda>0\}\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}imaginary-\allowbreak{}displacements-\allowbreak{}and-\allowbreak{}microhyperbolic-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}488-\allowbreak{}488}\end{unitnotes}
+\begin{exercise}[Exercise 2 (intermediate: complex coefficients are allowed)\unittag{0FJD}]\label{ma:imaginary-displacements-and-microhyperbolic-cones-exercise-2}
+On \(\mathbb R^2\), take \(F(z_1,z_2)=z_1+iz_2^2\) and \(e=(1,0)\). Determine the real singular set and every analytic wavefront fiber of \(F_e^{-1}\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} For real \(x\) and \(t>0\), \(F(x+ite)=x_1+i(x_2^2+t)\), so \(|F(x+ite)|\ge t\). Its real zero set is the single point zero. At that point \(P_0(y)=y_1\), so \(\Gamma_0=\{y_1>0\}\) and its dual is \(\{(s,0):s\ge0\}\). Away from zero the reciprocal is analytic. At zero Theorem 5 and the projection theorem force a nonempty fiber on that one ray, and conicity gives the whole positive ray. This example shows why the general argument cannot simply assume all nearby complex roots are real: in the first coordinate its root is \(-ix_2^2\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}imaginary-\allowbreak{}displacements-\allowbreak{}and-\allowbreak{}microhyperbolic-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}492-\allowbreak{}492}\end{unitnotes}
+\begin{exercise}[Exercise 3 (intermediate: why both parameter signs matter)\unittag{0FJE}]\label{ma:imaginary-displacements-and-microhyperbolic-cones-exercise-3}
+Explain the failure of Lemma 1 on a one-sided parameter domain using \(g(s,w)=w^2-s\), \(s\ge0\). Compare its two root moments with (9).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The roots are real, hence satisfy (5) with \(A=0\), but their modulus is \(\sqrt{s}\), which is not \(O(s)\). Their moments are \(S_1=0\) and \(S_2=2s\). The inequality \(T\ge0\) on the half-line does not force \(T'(0)=0\); the argument using both signs is unavailable. The total Taylor order of \(w^2-s\) is one, while its order on the distinguished \(w\)-axis is two. Thus both failed conclusions of the lemma are visible in the same example.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}imaginary-\allowbreak{}displacements-\allowbreak{}and-\allowbreak{}microhyperbolic-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}496-\allowbreak{}496}\end{unitnotes}
+\begin{exercise}[Exercise 4 (intermediate: the multiplicity changes)\unittag{0FJF}]\label{ma:imaginary-displacements-and-microhyperbolic-cones-exercise-4}
+Let \(F(z)=z_1(z_1-z_2)\) and \(e=(1,0)\). Compute \(\Gamma_x^*\) at zero, at the other real zeros, and off the zero set. Verify directly that the resulting bundle is closed and that its covectors annihilate tangents to each nonzero zero line.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Both factors are nonzero at \(x+ite\) for real \(x,t>0\), so (1) holds. At zero,
+
+\begin{equation*}
+\Gamma_0=\{y_1>0,\ y_1-y_2>0\},\qquad
+ \Gamma_0^*=\{a(1,0)+b(1,-1):a,b\ge0\}.
+\tag{40}
+\end{equation*}
+
+The component follows because neither factor can change sign on a connected nonzero region containing \(e\), and the stated intersection is convex. To check its dual, use coordinates \(r=y_1>0,\ s=y_1-y_2>0\). Then \(y\cdot\xi=r(\xi_1+\xi_2)-s\xi_2\), nonnegative for all \(r,s>0\) exactly when \(\xi_1+\xi_2\ge0,\ \xi_2\le0\), which is (40).
+
+At \(x_1=0,x_2\ne0\), the linear Taylor term is \(-x_2y_1\), whose component containing \(e\) has \(y_1>0\); the dual is the nonnegative \((1,0)\) ray. At \(x_1=x_2\ne0\), it is \(x_1(y_1-y_2)\), giving the nonnegative \((1,-1)\) ray. Off the two lines the dual is \(\{0\}\). The two limiting rays at the intersection both belong to (40), so the bundle is closed; a convergent nonzero covector sequence based on a line cannot leave that ray except by reaching the intersection. The ray \((1,0)\) annihilates the tangent \((0,1)\), and \((1,-1)\) annihilates \((1,1)\). Theorem 7 identifies the convexly generated vertex wavefront with (40); this calculation alone does not assert that every covector inside it is an actual wavefront covector.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}imaginary-\allowbreak{}displacements-\allowbreak{}and-\allowbreak{}microhyperbolic-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}500-\allowbreak{}500}\end{unitnotes}
+\begin{exercise}[Exercise 5 (advanced: two negative-root tests)\unittag{0FJG}]\label{ma:imaginary-displacements-and-microhyperbolic-cones-exercise-5}
+Suppose \(P_1,P_2\) are homogeneous hyperbolic polynomials with the same direction \(e\). Show that the component for \(P_1P_2\) is \(\Gamma_1\cap\Gamma_2\). Explain why a nonzero analytic unit multiplying \(F\) changes neither its cones nor the wavefront of its boundary inverse.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The roots of \((P_1P_2)(x+te)\), with multiplicities, are the union of the two root multisets. The strict-negative-root criterion in Theorem 3 therefore gives exactly the intersection. The product is hyperbolic because its factors are zero-free in direction \(e\), and its value at \(e\) is nonzero, so applying that criterion is legitimate. Constant nonzero factors cause no exception.
+
+If \(a\) is an analytic unit near the real point, shrink to a complex neighborhood on which it is nonzero. The leading polynomial of \(aF\) is \(a(x)P_x\); multiplication by a nonzero scalar preserves its nonzero set and component. By the moving-test boundary theorem, \((aF)_e^{-1}=a^{-1}F_e^{-1}\). Multiplication by an analytic function cannot create analytic wavefront directions, by U074's analytic differential rule at order zero. Applying that rule also to \(a\), the inverse multiplier, gives equality of the two wavefronts.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}imaginary-\allowbreak{}displacements-\allowbreak{}and-\allowbreak{}microhyperbolic-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}514-\allowbreak{}514}\end{unitnotes}
+\begin{exercise}[Exercise 6 (intermediate: changing the approach direction)\unittag{0FJH}]\label{ma:imaginary-displacements-and-microhyperbolic-cones-exercise-6}
+If \(v\in\Gamma_{x_0}\), prove that on a neighborhood of \(x_0\) the boundary \(F_v^{-1}\) exists and equals \(F_e^{-1}\). Determine the corresponding cone for \(F^k\), \(k\ge1\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Choose an open convex cone containing \(e,v\), with closed unit directions inside \(\Gamma_{x_0}\). Lemma 4 makes \(1/F\) holomorphic and polynomially bounded over a common real neighborhood in that entire cone. U015 gives one limit for every approach within it, so both rays have the same boundary. The leading term of \(F^k\) is \(P_x^k\); its nonzero set and component are identical to those of \(P_x\), while its degree is \(k\,m(x)\). The reciprocal growth estimate becomes \(C|y|^{-k m(x)}\), and its boundary exists by the same theorem. No product of already singular boundary distributions is required to define it.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}imaginary-\allowbreak{}displacements-\allowbreak{}and-\allowbreak{}microhyperbolic-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}520-\allowbreak{}520}\end{unitnotes}
+\begin{exercise}[Exercise 7 (foundation: powers of a linear pole)\unittag{0FJI}]\label{ma:imaginary-displacements-and-microhyperbolic-cones-exercise-7}
+For \(k\ge1\), compute \((x+i0)^{-k}\) as a derivative of \((x+i0)^{-1}\), and determine its exact analytic wavefront.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Differentiation of the holomorphic reciprocal and continuity of distributional differentiation give
+
+\begin{equation*}
+(x+i0)^{-k}
+   =\frac{(-1)^{k-1}}{(k-1)!}
+                 \partial_x^{k-1}(x+i0)^{-1}.
+\tag{41}
+\end{equation*}
+
+The starting boundary is \(\operatorname{pv}(1/x)-i\pi\delta_0\), proved in U075's linear-pole calculation. The function \(F(z)=z^k\), with \(e=1\), has component \((0,\infty)\) and dual \([0,\infty)\) at zero. It has no other real zero. Theorem 5 gives a nonempty fiber at zero contained in the positive ray; conicity gives exactly that ray. Equivalently the upper estimate follows by differentiating the known pole, while the identity \(x^k(x+i0)^{-k}=1\) excludes smoothness at zero.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}imaginary-\allowbreak{}displacements-\allowbreak{}and-\allowbreak{}microhyperbolic-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}524-\allowbreak{}524}\end{unitnotes}
+\begin{exercise}[Exercise 8 (advanced: an exact nonconvex fiber)\unittag{0FJJ}]\label{ma:imaginary-displacements-and-microhyperbolic-cones-exercise-8}
+Verify the normalization in (38), identify the two sections in the figure, and show that the midpoint of two vertex wavefront covectors may fail to be a wavefront covector.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The measure in (37) has radial factor \(r\,dr/2\). Multiplication by the angular integral \(4\pi\sin(r\rho)/(r\rho)\) leaves \(2\pi\sin(r\rho)dr/\rho\); inverse Fourier normalization contributes \((2\pi)^{-4}\). The elementary integral is \(-\rho/(a^2-\rho^2)\), giving \(-1/(8\pi^3)\) as claimed. The left section sets \(y_2=y_3=0\), so its boundary lines are \(y_0=\pm y_1\), with the region \(y_0>|y_1|\). The right section fixes \(\xi_0=1,\ \xi_3=0\), giving the unit circle for (36) and its closed disk for (35). In full four-dimensional coordinates, \((1,1,0,0)\) and \((1,-1,0,0)\) are both vertex wavefront covectors. Their midpoint \((1,0,0,0)\) is timelike and is excluded by (36), although it belongs to the optimal convex bound.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}imaginary-\allowbreak{}displacements-\allowbreak{}and-\allowbreak{}microhyperbolic-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}537-\allowbreak{}537}\end{unitnotes}
+\begin{exercise}[Exercise 9 (foundation: a cone need not have interior)\unittag{0FJK}]\label{ma:imaginary-displacements-and-microhyperbolic-cones-exercise-9}
+In \(\mathbb R^2\), compute the open cone paired by Lemma 7a with \(C=\{(s,0):s\ge0\}\). Compare with \(C=\{(s,0):s\in\mathbb R\}\), and with \(C=\{0\}\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} For the ray, strict positivity against every \((s,0)\), \(s>0\), means exactly \(y_1>0\); \(y_2\) is arbitrary. This open half-space has dual precisely the original ray: arbitrary positive and negative \(y_2\) force the second dual coordinate to vanish, and positive \(y_1\) force the first to be nonnegative. The ray is proper despite having empty interior. For the line, the weak dual is \(\{y_1=0\}\), whose interior is empty; strict positivity against both \((1,0)\) and \((-1,0)\) is impossible. Thus properness is necessary. For the zero cone the condition has no nonzero vector to test, giving the whole plane; its dual is \(\{0\}\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}imaginary-\allowbreak{}displacements-\allowbreak{}and-\allowbreak{}microhyperbolic-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}541-\allowbreak{}541}\end{unitnotes}
+\begin{exercise}[Exercise 10 (intermediate: why the open cone is convex)\unittag{0FJL}]\label{ma:imaginary-displacements-and-microhyperbolic-cones-exercise-10}
+Let \(\Omega=\{y_1>0\}\cup\{y_2>0\}\). It is open and invariant under positive scaling. Compute \(\Omega^*\) and explain why it does not recover \(\Omega\) through (D1).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} If \(\xi\in\Omega^*\), testing \((1,t)\) for all real \(t\) forces \(\xi_2=0\) and \(\xi_1\ge0\). Testing \((t,1)\) for all real \(t\) then forces \(\xi_1=0\). Hence \(\Omega^*=\{0\}\), whose strict dual is the whole plane. But \((-1,-1)\notin\Omega\). The set is not convex: \((1,-3)\) and \((-3,1)\) belong to it while their midpoint does not. The convexity hypothesis is therefore essential to this inverse formula.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}imaginary-\allowbreak{}displacements-\allowbreak{}and-\allowbreak{}microhyperbolic-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}545-\allowbreak{}545}\end{unitnotes}
+\begin{standing}X is open in Rⁿ, u∈D′(X), Fourier transform uses e\textasciicircum{}\{−ix·ξ\}, and covectors are nonzero. Analytic absence uses a common compactly supported family u\_N equal to u on one neighborhood, of uniformly bounded order and constants, with |û\_\allowbreak{}N|≤A\textasciicircum{}\{N+1\}N\textasciicircum{}N(1+|ξ|)\textasciicircum{}\{-\allowbreak{}N\} on an open cone. Y is a nonempty open convex cone, Y*=\{ξ:y·ξ≥0 for all y∈Y\}. The holomorphic f(x+iy) is considered below a positive tube height and, on each enlarged compact real neighborhood, satisfies a uniform C|y|\textasciicircum{}\{-M\} estimate near zero. A real growth exponent can be increased to a nonnegative integer for the Taylor polynomial.\end{standing}
+\begin{example}[Two independent upper poles have the entire closed positive quadrant as origin wavefront fiber\unittag{0FJM}]\label{ma:two-upper-simple-poles-full-positive-quadrant-analytic-wavefront-at-origin}
+Let \(f(z_1,z_2)=1/(z_1z_2)\) with \(y_1,y_2>0\). Its common boundary is \(b_+\otimes b_+\), by the tensor-product limit theorem {[}D{]}, Theorem 3.1. For each
+\begin{equation*}
+Y_c=\{y:y_1>c|y|,\ y_2>c|y|\},
+              \qquad 0<c<1/\sqrt2,
+\tag{18}
+\end{equation*}
+the growth estimate is uniform:
+\(|f(x+iy)|\leq c^{-2}|y|^{-2}\).
+Every direction in the open first quadrant lies in some \(Y_c\). The smaller-cone extension of the tube theorem thus gives the analytic upper bound by the closed positive frequency quadrant.
+
+The exact global transform is
+\begin{equation*}
+\widehat{b_+\otimes b_+}
+                    =-4\pi^2H(\xi_1)H(\xi_2).
+\tag{19}
+\end{equation*}
+At the base point \((0,0)\), every interior positive covector is in ordinary wavefront. For any cutoff \(\chi=1\) near that point, (11) gives
+\begin{equation*}
+\widehat{\chi(b_+\otimes b_+)}(\xi)
+      =-\int_{s_1\leq\xi_1,\ s_2\leq\xi_2}\widehat\chi(s)\,ds.
+\tag{20}
+\end{equation*}
+Along any ray with both coordinates positive, this tends to \(-4\pi^2\chi(0,0)=-4\pi^2\), by dominated convergence and inversion. Closedness of ordinary wavefront includes the two positive axes as limits of interior covectors. Ordinary inclusion and the analytic upper bound therefore show that the analytic fiber at the origin is exactly the closed positive quadrant, with its zero covector removed.
+
+The bound on the whole quadrant is not uniform in \(|y|\) as a direction reaches an edge. The known common boundary and the explicitly uniform bounds on \(Y_c\) are what justify this example.
+\end{example}
+\begin{proof}
+The one-dimensional upper traces converge in distributions for every sequence of positive heights approaching zero. For any sequence \((y_{1,j},y_{2,j})\to(0,0)\), {[}D{]}, Theorem 3.1, gives the joint tensor limit \(b_+\otimes b_+\). The analytic functions factor as a product of the two ordinary pole factors, so this is their joint boundary on every compact test. If any one scalar test pairing failed to have the full joint limit, a sequence with error bounded away from zero would contradict that sequential result. Thus every joint approach is covered.
+
+The set \(Y_c\) is an open convex cone: each inequality \(y_j-c|y|>0\) describes an open convex cone, by the triangle inequality, and their intersection is one. It is nonempty for \(c<1/\sqrt2\), since the diagonal satisfies both inequalities. On it, \(|x_j+iy_j|\geq y_j>c|y|\), so
+\[
+ |f(x+iy)|\leq(y_1y_2)^{-1}<c^{-2}|y|^{-2}.
+\]
+Every positive-quadrant direction lies in some such cone, by choosing \(c\) below both positive normalized coordinates. Theorem 4.1 on these cones and the known common trace gives an upper analytic fiber in their intersected polars, which is the nonnegative frequency quadrant.
+
+Fourier transformation of a tensor product factors on separated Schwartz tests; density and the continuous tensor construction extend it to all Schwartz tests. Each factor has transform \(-2\pi iH\), so their product is \(-4\pi^2H(\xi_1)H(\xi_2)\). The coefficient is negative real because \(i^2=-1\).
+
+For an arbitrary compact cutoff equal to one near the origin, formula (11) gives (20), with coefficient \(-4\pi^2/(2\pi)^2=-1\). Along any ray with both frequency coordinates positive, its integration rectangle increases to the whole plane. The Schwartz transform is absolutely integrable, so dominated convergence gives
+\[
+ -\int_{\mathbb R^2}\widehat\chi(s)\,ds
+              =-(2\pi)^2\chi(0,0)=-4\pi^2.
+\]
+Rapid decay fails in every such covector direction. The two positive axes follow by closedness of ordinary wavefront, since they are nonzero limits of interior positive covectors at the same base point. Ordinary inclusion gives the same lower analytic bound; the tube upper bound excludes every other nonzero covector. This proves the complete origin fiber. No uniform radial bound on the whole approach quadrant has been assumed.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}159-\allowbreak{}183}
+\unituses{\ref{ma:joint-weak-sequential-and-separate-strong-continuity-of-tensors}, \ref{ma:fourier-phases-for-simple-poles-and-quadratic-power}, \ref{ma:ordinary-wavefront-is-contained-in-analytic-wavefront}, \ref{ma:multiplication-by-a-compact-smooth-function-has-the-exact-fourier-convolution}, \ref{ma:subcone-growth-and-one-common-boundary-give-the-full-polar-bound}, \texttt{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries\#\allowbreak{}N3}}\end{unitnotes}
+\begin{standing}X is open in Rⁿ, u∈D′(X), Fourier transform uses e\textasciicircum{}\{−ix·ξ\}, and covectors are nonzero. Analytic absence uses a common compactly supported family u\_N equal to u on one neighborhood, of uniformly bounded order and constants, with |û\_\allowbreak{}N|≤A\textasciicircum{}\{N+1\}N\textasciicircum{}N(1+|ξ|)\textasciicircum{}\{-\allowbreak{}N\} on an open cone. Y is a nonempty open convex cone, Y*=\{ξ:y·ξ≥0 for all y∈Y\}. The holomorphic f(x+iy) is considered below a positive tube height and, on each enlarged compact real neighborhood, satisfies a uniform C|y|\textasciicircum{}\{-M\} estimate near zero. A real growth exponent can be increased to a nonnegative integer for the Taylor polynomial.\end{standing}
+\begin{unit}[Tube exclusion remains valid under analytic differentiation and implies ordinary exclusion\unittag{0FJN}]\label{ma:contour-tube-polar-exclusion-after-analytic-differentiation-passes-to-ordinary-wavefront}
+For a separated holomorphic tube contribution, Theorem 4.1 gives the positive-polar analytic-wavefront bound at every polynomial growth exponent, including zero. Corollary 2.3 applies to its analytic differential operators and to the explicitly analytic interior contributions. Theorem 3.1 then passes every resulting analytic exclusion to ordinary wavefront.
+\end{unit}
+\begin{proof}
+These conclusions are proved here at the exact distributional boundary and Fourier inputs stated in the introduction. Noncharacteristic analytic regularity for an Euler operator, general analytic pullback/product/projection estimates, and homogeneous Fourier-wavefront interchange are further results. Differential decrease in (18) alone does not imply those converse regularity or operation theorems.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}650-\allowbreak{}650}
+\unituses{\ref{ma:analytic-multiplier-cc-19-analytic-differential-operators-decrease-analytic-wavefront-and-analytic-functions-have-none}, \ref{ma:ordinary-wavefront-is-contained-in-analytic-wavefront}, \ref{ma:polynomial-tube-boundaries-have-positive-polar-analytic-wavefront}}\end{unitnotes}
+\begin{exercise}[1. A controlled cutoff family, 10 points\unittag{0FJO}]\label{ma:analytic-directions-of-holomorphic-boundaries-exercise-8}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{A controlled cutoff family, 10 points.} In dimension one take \(U=(-1/4,1/4)\), \(d=1/8\), and \(V=(-1,1)\). Choose a fixed smooth cutoff equal to one on the closed \(d\)-neighborhood of \(U\), with support in its open \(2d\)-neighborhood. Determine a common support for the convolved cutoffs, verify the plateau, and prove both high-derivative and uniform fixed-derivative bounds.
+\end{enumerate}
+\end{exercise}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}187-\allowbreak{}187}\end{unitnotes}
+\begin{exercise}[2. The cancellation order, 12 points\unittag{0FJP}]\label{ma:analytic-directions-of-holomorphic-boundaries-exercise-9}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  \textbf{The cancellation order, 12 points.} For growth exponent \(M=2\) and cutoff index \(N=3\), write the full Taylor cutoff polynomial and the exact last-term derivative of the shifted integral. Compute the scalar factorial ratio in the Fourier estimate. Also check the endpoint \(M=0,N=1\).
+\end{enumerate}
+\end{exercise}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}188-\allowbreak{}188}\end{unitnotes}
+\begin{exercise}[3. Two separating imaginary directions, 12 points\unittag{0FJQ}]\label{ma:analytic-directions-of-holomorphic-boundaries-exercise-10}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  \textbf{Two separating imaginary directions, 12 points.} For the first-quadrant approach cone, find unit imaginary directions excluding \(\xi_0=(-2,1)\) and \(\zeta_0=(-1,100)\). Give an explicit positive separation constant for the first direction and compute the polar of the full quadrant.
+\end{enumerate}
+\end{exercise}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}189-\allowbreak{}189}\end{unitnotes}
+\begin{exercise}[4. A multiplier can preserve or remove a singularity, 14 points\unittag{0FJR}]\label{ma:analytic-directions-of-holomorphic-boundaries-exercise-11}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  \textbf{A multiplier can preserve or remove a singularity, 14 points.} Derive (17) from tests. Prove the analytic-wavefront equality for \(e^{\lambda x}\delta_0''\), and compare it with \(xb_+=1\). Identify the precise hypothesis used in the equality argument.
+\end{enumerate}
+\end{exercise}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}190-\allowbreak{}190}\end{unitnotes}
+\begin{exercise}[5. Differential decrease has no automatic converse, 12 points\unittag{0FJS}]\label{ma:analytic-directions-of-holomorphic-boundaries-exercise-12}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  \textbf{Differential decrease has no automatic converse, 12 points.} Let \(P=x\partial_x+1\). Prove \(Pb_+=0\) and \(P\delta_0=0\), with all distributional signs. Explain why the nonempty wavefront of these inputs does not contradict (10), and compute the principal characteristic condition at zero.
+\end{enumerate}
+\end{exercise}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}191-\allowbreak{}191}\end{unitnotes}
+\begin{exercise}[6. One cutoff for every ordinary power, 12 points\unittag{0FJT}]\label{ma:analytic-directions-of-holomorphic-boundaries-exercise-13}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{5}
+\tightlist
+\item
+  \textbf{One cutoff for every ordinary power, 12 points.} In the proof of ordinary inclusion, take common order \(m=3\), dimension \(n=2\), and desired power \(p=4\). Choose valid sequence and Schwartz-tail orders and check the integrability exponent. Explain how the same fixed spatial cutoff serves every \(p\).
+\end{enumerate}
+\end{exercise}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}192-\allowbreak{}192}\end{unitnotes}
+\begin{exercise}[7. The quadrant trace and its complete origin fiber, 14 points\unittag{0FJU}]\label{ma:analytic-directions-of-holomorphic-boundaries-exercise-14}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{6}
+\tightlist
+\item
+  \textbf{The quadrant trace and its complete origin fiber, 14 points.} Prove that the boundary of \(1/(z_1z_2)\) is \(b_+\otimes b_+\) for every joint approach with \(y_1,y_2>0\). Verify the uniform growth on (18), the Fourier constant in (19), and both upper and lower bounds for the analytic fiber at \((0,0)\), including its axes.
+\end{enumerate}
+\end{exercise}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}193-\allowbreak{}193}\end{unitnotes}
+\begin{exercise}[8. Reverse the approach sign, 14 points\unittag{0FJV}]\label{ma:analytic-directions-of-holomorphic-boundaries-exercise-15}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{7}
+\tightlist
+\item
+  \textbf{Reverse the approach sign, 14 points.} Determine the full analytic wavefront of \(b_-=(x-i0)^{-1}\). Compute the sum and difference of \(b_+\) and \(b_-\) and their wavefront fibers at zero. Explain why their sum cannot be the ordinary trace of a holomorphic function on a tube with all real imaginary directions.
+\end{enumerate}
+\end{exercise}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}194-\allowbreak{}194}\end{unitnotes}
 
 \section{Angular growth examples}
 \begin{standing}n>=1; all distribution pairings are complex linear. Fourier transformation uses exp(-i x dot xi). Analytic wavefront witnesses have one compact support, one uniform finite-order bound and one common neighborhood on which they equal the distribution. The analytic scale is L\_N=N+1; positive conicity concerns nonzero real covectors. Holomorphic functions are jointly continuous and complex differentiable on each coordinate slice, so the earlier polydisk result supplies smoothness and power series. Here n=2, f=1/z1, Gamma is the positive quadrant and the strict-cone definition is the angular one in\#14.\end{standing}
@@ -2095,6 +2627,33 @@ Every slice \(K(\,·+iy)\) is Schwartz, by Fourier inversion and Lemma 2. Its sp
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}holomorphic-\allowbreak{}decompositions-\allowbreak{}of-\allowbreak{}tempered-\allowbreak{}distributions.\allowbreak{}md:\allowbreak{}144-\allowbreak{}153}
 \unitcredit{Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators I: Distribution Theory and Fourier Analysis} (1983)}
 \unituses{\ref{ma:closed-ball-spherical-multipliers-act-continuously-on-schwartz-space-with-uniform-seminorm-bounds-an01}, \ref{ma:every-tempered-distribution-has-a-normalized-spherical-tube-representation-with-a-closed-ball-boundary-family-an01}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
+\begin{standing}For n≥1 in ℝⁿ, use Fourier kernel exp(−ix·ξ) and inverse factor (2π)⁻ⁿ. With ordinary sphere area σ (two unit atoms for n=1), set I(ξ)=∫exp(−ω·ξ)dσ(ω).\allowbreak{} On T=\{|Im z|<1\}, K is the inverse Fourier integral of 1/I at z. Its continuation is defined on Q=\{z:z·z∉(−∞,−1]\}, using the complex bilinear square. S is a closed positively conic subset of the punctured cotangent bundle of ℝⁿ. Its unit section S₁ consists of its pairs (x,θ) with |θ|=1. For nonempty S₁ choose a finite or countable distinct dense list (xⱼ,θⱼ). Put cⱼ=4⁻ʲ and U(z)=Σ cⱼK((z−xⱼ−iθⱼ)/2).\end{standing}
+\begin{lemma}[A summable superposition of shifted spherical kernels represents a unique tempered distribution\unittag{0FJW}]\label{ma:tempered-representation-by-summable-shifted-spherical-kernels}
+The series (7) converges uniformly on compact subsets of \(T\), is holomorphic there, and satisfies
+
+\begin{equation*}
+|U(x+iy)|\le C_1(1-|y|)^{-n}.
+\tag{8}
+\end{equation*}
+
+There is a unique tempered distribution \(u\) whose spherical tube representation is \(U\).
+\end{lemma}
+\begin{proof}
+The imaginary part of the \(j\)-th kernel argument has norm
+\(|y-\theta_j|/2\le(1+|y|)/2<1\). Lemma 1 gives
+
+\begin{equation*}
+\left|K\left(\frac{x+iy-x_j-i\theta_j}{2}\right)\right|
+       \le C2^n(1-|y|)^{-n},
+\tag{9}
+\end{equation*}
+
+independently of both \(j\) and \(x\). The summable coefficients prove uniform convergence on compact subsets and (8).
+
+To justify holomorphy, take a closed polydisk and a slightly larger one inside \(T\). The partial sums are holomorphic. Apply the proved polydisk Cauchy formula on the larger polydisk and pass to the uniform limit in its compact boundary integral. The denominators stay away from zero on the smaller polydisk. Differentiating that integral therefore gives every complex derivative of the limit, uniformly on still smaller polydisks. Thus the limit is holomorphic, without any assertion about convergence merely on real slices. The polynomial-growth converse in Theorem 4 of the representation lesson applies to (8), with real-space growth exponent zero and boundary exponent \(n\). It supplies precisely the unique tempered distribution claimed, by averaging the distributional boundaries of \(U\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}prescribing-\allowbreak{}every-\allowbreak{}singular-\allowbreak{}direction.\allowbreak{}md:\allowbreak{}79-\allowbreak{}86}
+\unituses{\ref{ma:spherical-tube-kernel-monotone-radial-majorant}, \ref{ma:dense-unit-covector-selection-and-geometric-tail-control}, \ref{ma:polydisk-cauchy-power-series}, \ref{ma:every-polynomial-growth-holomorphic-tube-function-is-recovered-from-its-spherical-boundary-average-an01}}\end{unitnotes}
 
 \section{Spherical kernel continuation}
 \begin{standing}The dimension n is at least one. The bilinear square z dot z is sum z\_j\textasciicircum{}2, whereas |z|\textasciicircum{}2 is sum |z\_j|\textasciicircum{}2. The measure sigma\_m on S\textasciicircum{}(m-1) is ordinary Euclidean surface area, with area A\_m and A\_1=2. The spherical kernel has inverse Fourier normalization (2pi)\textasciicircum{}(-n), denominator I(xi)=integral exp(-omega dot xi) d sigma\_n and initial tube |Im z|<1. All complex powers use the specified holomorphic logarithm on their stated domain. Closed cones exclude zero in directional assertions. \end{standing}
@@ -2187,6 +2746,50 @@ On real \(z\), the polar calculation gives \(K(z)=H(z\cdot z)\). Both functions 
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}continuing-\allowbreak{}the-\allowbreak{}spherical-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}178-\allowbreak{}183}
 \unituses{\ref{ma:the-normalized-spherical-fourier-kernel-is-schwartz-on-each-interior-horizontal-slice-and-averages-to-a-point-mass-an01}, \ref{ma:rotated-radial-integrals-glue-the-scalar-kernel-through-overlapping-tilted-strips-an01}, \ref{ma:even-holomorphic-scalar-kernels-descend-through-the-complex-square-map-an01}, \ref{ma:every-zero-of-the-spherical-exponential-integral-is-nonzero-and-purely-imaginary-an01}, \ref{ma:holomorphic-identity-principle-on-connected-open-sets}, \ref{ma:several-variable-holomorphic-identity}}
 \unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}resolving-\allowbreak{}singular-\allowbreak{}directions-\allowbreak{}at-\allowbreak{}a-\allowbreak{}holomorphic-\allowbreak{}boundary.\allowbreak{}md:\allowbreak{}427-\allowbreak{}430}\end{unitnotes}
+\begin{standing}For n≥1 in ℝⁿ, use Fourier kernel exp(−ix·ξ) and inverse factor (2π)⁻ⁿ. With ordinary sphere area σ (two unit atoms for n=1), set I(ξ)=∫exp(−ω·ξ)dσ(ω).\allowbreak{} On T=\{|Im z|<1\}, K is the inverse Fourier integral of 1/I at z. Its continuation is defined on Q=\{z:z·z∉(−∞,−1]\}, using the complex bilinear square. S is a closed positively conic subset of the punctured cotangent bundle of ℝⁿ. Its unit section S₁ consists of its pairs (x,θ) with |θ|=1. For nonempty S₁ choose a finite or countable distinct dense list (xⱼ,θⱼ). Put cⱼ=4⁻ʲ and U(z)=Σ cⱼK((z−xⱼ−iθⱼ)/2).\end{standing}
+\begin{lemma}[The shifted spherical series continues across every boundary point outside the prescribed directions\unittag{0FJX}]\label{ma:uniform-spherical-series-continuation-off-prescribed-directions}
+If \((x,\theta)\notin S_1\), with \(|\theta|=1\), then (7) extends holomorphically to a full complex neighborhood of \(p=x-i\theta\).
+\end{lemma}
+\begin{proof}
+Since \(S_1\) is closed, its complement is open. Some \(\varepsilon>0\) satisfies
+
+\begin{equation*}
+|x-x_j|^2+|\theta-\theta_j|^2\ge\varepsilon^2
+                         \quad\hbox{for every }j.
+\tag{13}
+\end{equation*}
+
+At \(p\) the kernel arguments \(w_j(p)=(p-x_j-i\theta_j)/2\) obey
+
+\begin{equation*}
+\begin{aligned}
+ \operatorname{Re}(w_j(p)\cdot w_j(p))+1
+       &=\frac{|x-x_j|^2+|\theta-\theta_j|^2}{4}\\
+       &\ge\frac{\varepsilon^2}{4}.
+ \end{aligned}
+\tag{14}
+\end{equation*}
+
+We need one complex neighborhood and one bound for every term, not a different neighborhood for each \(j\). First restrict \(z\) to \(|z-p|\le1\). Then \(|\operatorname{Im}w_j(z)|\le3/2\), whereas \(|\operatorname{Re}w_j(z)|\ge(|x_j|-|x|-1)/2\). Choose \(R\) so large that \(|x_j|>R\) implies
+
+\begin{equation*}
+|w_j(z)|\ge1,\qquad
+ |\operatorname{Im}w_j(z)|\le\tfrac14|\operatorname{Re}w_j(z)|
+                       \quad(|z-p|\le1).
+\tag{15}
+\end{equation*}
+
+The directions with \(|\operatorname{Im}w|\le|\operatorname{Re}w|/4\) form a compact set on the complex unit sphere, and
+\(\operatorname{Re}(w\cdot w)\ge(15/16)|\operatorname{Re}w|^2>0\) there. The conic decay theorem for \(K\) therefore gives \(|K(w_j(z))|\le C_2e^{-c|w_j(z)|}\le C_2\) for these indices, uniformly on this full ball.
+
+For \(|x_j|\le R\), consider all parameter pairs \((a,b)\) with \(|a|\le R\), \(|b|=1\), and \(|x-a|^2+|\theta-b|^2\ge\varepsilon^2\). This is a compact set containing every remaining selected pair. Formula (14) and uniform continuity of the polynomial
+\(\operatorname{Re}(((z-a-ib)/2)\cdot((z-a-ib)/2))+1\)
+give \(0<\rho<1\) for which this expression is at least \(\varepsilon^2/8\) whenever \(|z-p|\le\rho\) and the parameters belong to that compact set. Their arguments form a compact subset of \(Q\). Continuity of \(K\) gives one bound \(C_3\) for all these arguments.
+
+Every summand in (7) is consequently holomorphic on \(|z-p|<\rho\), with magnitude at most \(c_j\max(C_2,C_3)\). The series converges uniformly on this ball and is holomorphic by the polydisk argument in Lemma 2. On its intersection with \(T\), the continued kernel equals the original kernel, so the sum equals the original \(U\). This proves the full-neighborhood extension.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}prescribing-\allowbreak{}every-\allowbreak{}singular-\allowbreak{}direction.\allowbreak{}md:\allowbreak{}133-\allowbreak{}133}
+\unituses{\ref{ma:the-spherical-fourier-kernel-continues-to-the-bilinear-square-cut-domain-an01}, \ref{ma:the-continued-spherical-kernel-and-all-derivatives-decay-exponentially-on-separated-complex-cones-an01}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:tempered-representation-by-summable-shifted-spherical-kernels}, \ref{ma:dense-unit-covector-selection-and-geometric-tail-control}}\end{unitnotes}
 
 \section{Spherical kernel estimates}
 \begin{standing}The dimension n is at least one. The bilinear square z dot z is sum z\_j\textasciicircum{}2, whereas |z|\textasciicircum{}2 is sum |z\_j|\textasciicircum{}2. The measure sigma\_m on S\textasciicircum{}(m-1) is ordinary Euclidean surface area, with area A\_m and A\_1=2. The spherical kernel has inverse Fourier normalization (2pi)\textasciicircum{}(-n), denominator I(xi)=integral exp(-omega dot xi) d sigma\_n and initial tube |Im z|<1. All complex powers use the specified holomorphic logarithm on their stated domain. Closed cones exclude zero in directional assertions. \end{standing}
@@ -2325,6 +2928,65 @@ Enlarge this compact set of directions slightly while retaining a positive separ
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}continuing-\allowbreak{}the-\allowbreak{}spherical-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}281-\allowbreak{}295}
 \unituses{\ref{ma:the-spherical-kernel-decays-exponentially-on-real-space-and-is-bounded-on-strict-scalar-sectors-an01}, \ref{ma:the-spherical-fourier-kernel-continues-to-the-bilinear-square-cut-domain-an01}, \ref{ma:a-bounded-sector-holomorphic-function-with-real-axis-exponential-decay-decays-on-every-smaller-sector-an01}, \ref{ma:polydisk-cauchy-power-series}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}For n≥1 in ℝⁿ, use Fourier kernel exp(−ix·ξ) and inverse factor (2π)⁻ⁿ. With ordinary sphere area σ (two unit atoms for n=1), set I(ξ)=∫exp(−ω·ξ)dσ(ω).\allowbreak{} On T=\{|Im z|<1\}, K is the inverse Fourier integral of 1/I at z. Its continuation is defined on Q=\{z:z·z∉(−∞,−1]\}, using the complex bilinear square.\end{standing}
+\begin{lemma}[Radial majorant, monotonicity and boundary growth of the spherical kernel\unittag{0FJY}]\label{ma:spherical-tube-kernel-monotone-radial-majorant}
+For a unit vector \(\theta\), the number \(H(r)=K(ir\theta)\), \(0\le r<1\), is positive, independent of \(\theta\), and nondecreasing. Moreover,
+
+\begin{equation*}
+\begin{gathered}
+ |K(a+ib)|\le H(|b|)\le C(1-|b|)^{-n}\quad(a,b\in\mathbb R^n,\ |b|<1),\\
+ H(r)=\frac{(n-1)!}{(2\pi)^n}(1-r)^{-n}\bigl(1+O(1-r)\bigr)
+                         \quad(r\uparrow1).
+ \end{gathered}
+\tag{3}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The sphere's rotation invariance, already proved with its graph measure, gives \(I(R\xi)=I(\xi)\) for orthogonal \(R\). Orthogonal substitution in (1) then gives the asserted radial independence. Positivity follows from the positive real integrand at \(ir\theta\). Since \(I(-\xi)=I(\xi)\), replacing \(\xi\) by \(-\xi\) and averaging gives
+
+\begin{equation*}
+H(r)=(2\pi)^{-n}\int
+                   \frac{\cosh(r\theta\cdot\xi)}{I(\xi)}\,d\xi.
+\tag{4}
+\end{equation*}
+
+For every real \(t\), \(\cosh(rt)\) is nondecreasing in \(r\ge0\), because its derivative is \(t\sinh(rt)\ge0\). All integrals in question converge absolutely for \(r<1\), so comparison of their nonnegative integrands proves monotonicity. Taking the absolute value inside (1) gives \(|K(a+ib)|\le K(ib)=H(|b|)\). The asymptotic in (3), with its exact coefficient in every dimension including one, is Theorem 7 of the kernel lesson. It gives the upper estimate near one. Continuity bounds \(H\) on a remaining compact interval, so increasing \(C\) gives that estimate on all of \([0,1)\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}prescribing-\allowbreak{}every-\allowbreak{}singular-\allowbreak{}direction.\allowbreak{}md:\allowbreak{}32-\allowbreak{}41}
+\unituses{\ref{ma:polar-integration-with-euclidean-area-gives-the-exact-spherical-slice-and-gamma-normalization-an01}, \ref{ma:the-spherical-kernel-has-the-exact-leading-boundary-blow-up-coefficient-an01}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}For n≥1 in ℝⁿ, use Fourier kernel exp(−ix·ξ) and inverse factor (2π)⁻ⁿ. With ordinary sphere area σ (two unit atoms for n=1), set I(ξ)=∫exp(−ω·ξ)dσ(ω).\allowbreak{} On T=\{|Im z|<1\}, K is the inverse Fourier integral of 1/I at z. Its continuation is defined on Q=\{z:z·z∉(−∞,−1]\}, using the complex bilinear square. S is a closed positively conic subset of the punctured cotangent bundle of ℝⁿ. Its unit section S₁ consists of its pairs (x,θ) with |θ|=1. For nonempty S₁ choose a finite or countable distinct dense list (xⱼ,θⱼ). Put cⱼ=4⁻ʲ and U(z)=Σ cⱼK((z−xⱼ−iθⱼ)/2).\end{standing}
+\begin{lemma}[Every selected direction forces blow-up of the spherical representation at its opposite tube point\unittag{0FJZ}]\label{ma:selected-opposite-boundary-direction-spherical-series-blowup}
+For each selected pair,
+
+\begin{equation*}
+|U(x_k-it\theta_k)|\longrightarrow\infty
+                     \qquad(t\uparrow1).
+\tag{10}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Put \(A(t)=H((1+t)/2)\) for \(0<t<1\). The \(k\)-th term in (7) is exactly the positive real number \(c_kA(t)\). Every later term has absolute value at most \(c_jA(t)\): its imaginary argument is \(-(t\theta_k+\theta_j)/2\), whose norm is at most \((1+t)/2\), so Lemma 1 applies. Thus the whole later tail has magnitude at most \(c_kA(t)/3\).
+
+For each \(j<k\) examine its limiting argument
+\(w_{jk}=(x_k-x_j-i(\theta_k+\theta_j))/2\). The unit-length identities give
+
+\begin{equation*}
+\operatorname{Re}(w_{jk}\cdot w_{jk})+1
+       =\frac{|x_k-x_j|^2+|\theta_k-\theta_j|^2}{4}>0.
+\tag{11}
+\end{equation*}
+
+Strictness uses distinctness of the pairs, even if their base points coincide. Thus \(w_{jk}\in Q\), and the holomorphic continuation (2) bounds its kernel along the approaching path for \(t\) sufficiently close to one. There are only finitely many earlier indices. Their weighted sum has a bound \(C_k\) on a common terminal interval. The triangle inequality now gives
+
+\begin{equation*}
+|U(x_k-it\theta_k)|\ge\frac{2c_k}{3}A(t)-C_k.
+\tag{12}
+\end{equation*}
+
+The asymptotic (3) shows \(A(t)\to\infty\), proving (10). In particular there is no bounded one-sided neighborhood of \(x_k-i\theta_k\), hence no smooth boundary regularity there.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}prescribing-\allowbreak{}every-\allowbreak{}singular-\allowbreak{}direction.\allowbreak{}md:\allowbreak{}101-\allowbreak{}107}
+\unituses{\ref{ma:spherical-tube-kernel-monotone-radial-majorant}, \ref{ma:tempered-representation-by-summable-shifted-spherical-kernels}, \ref{ma:dense-unit-covector-selection-and-geometric-tail-control}, \ref{ma:the-spherical-fourier-kernel-continues-to-the-bilinear-square-cut-domain-an01}}\end{unitnotes}
 
 \section{Spherical kernel examples}
 \begin{standing}The dimension n is at least one. The bilinear square z dot z is sum z\_j\textasciicircum{}2, whereas |z|\textasciicircum{}2 is sum |z\_j|\textasciicircum{}2. The measure sigma\_m on S\textasciicircum{}(m-1) is ordinary Euclidean surface area, with area A\_m and A\_1=2. The spherical kernel has inverse Fourier normalization (2pi)\textasciicircum{}(-n), denominator I(xi)=integral exp(-omega dot xi) d sigma\_n and initial tube |Im z|<1. All complex powers use the specified holomorphic logarithm on their stated domain. Closed cones exclude zero in directional assertions. \end{standing}

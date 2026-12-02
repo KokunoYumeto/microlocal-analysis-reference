@@ -253,6 +253,243 @@ For \(\Phi=F(x)\cdot\eta-x\cdot\xi\), the operator \(\lambda^{-1}\sum b_j\partia
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}pullback-\allowbreak{}and-\allowbreak{}cotangent-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}45-\allowbreak{}68}
 \unituses{\ref{ma:analytic-first-order-transposes-have-a-triangular-derivative-budget-estimate-an01}, \ref{ma:polydisk-cauchy-power-series}, \ref{ma:analytic-power-series-derivative-estimate}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}}\end{unitnotes}
+\begin{standing}X is an arbitrary open subset of ℝⁿ, n≥1, E=x·∇, λ∈ℂ, and distributional pairings are complex-linear with Fourier phase exp(−ix·ξ). Analytic absence requires a common-support, uniformly bounded compact-\allowbreak{}distribution sequence that agrees with u near the point and satisfies the conic Fourier estimates A\textasciicircum{}(N+1)N\textasciicircum{}N(1+|ξ|)\textasciicircum{}(−N).\allowbreak{} For a compact K⊂X and a cone Γ with |x·ξ|≥d|ξ| on K×Γ, d>0, put aξ=(ix·ξ)⁻¹, c=n+λ and Qξ=aξ(E+c−1). Controlled cutoffs χ\_L are supported in int K and have one plateau, uniform low derivatives, and mixed bounds |∂\textasciicircum{}(α+β)χ\_\allowbreak{}L|≤C\_\allowbreak{}β(CL)\textasciicircum{}|α| for |α|≤L.\end{standing}
+\begin{unit}[Exact Euler phase iteration and a distribution-order index shift give the bounded-sequence analytic estimate\unittag{0FHX}]\label{ma:euler-phase-iteration-bounded-sequence-analytic-estimate-overview}
+The transpose of \(E\) is \(-E-n\), so (1) gives
+\begin{equation*}
+u((E+c)\psi)=0,\qquad c=n+\lambda .
+\tag{3}
+\end{equation*}
+On a compact neighborhood and frequency cone where \(x\cdot\xi\ne0\), set
+\begin{equation*}
+a_\xi=(i x\cdot\xi)^{-1},\qquad
+ Q_\xi g=a_\xi(E+c-1)g .
+\tag{4}
+\end{equation*}
+\end{unit}
+\begin{proof}
+Testing (3) with \(a_\xi g e^{-ix\cdot\xi}\) gives
+\begin{equation*}
+u(g e^{-ix\cdot\xi})
+          =u(Q_\xi^L g\,e^{-ix\cdot\xi}),\qquad
+ Q_\xi^L=a_\xi^L\prod_{j=1}^L(E+c-j).
+\tag{5}
+\end{equation*}
+The shifts are exact. Each radial derivative of the reciprocal linear form introduces one further shift.
+
+The product in (5) has a useful normal form. Define the falling factorial
+\begin{equation*}
+(z)_{\underline j}=z(z-1)\cdots(z-j+1),
+                 \qquad (z)_{\underline0}=1.
+\tag{6}
+\end{equation*}
+Then
+\begin{equation*}
+(E+b)_{\underline L}
+   =\sum_{j=0}^L\binom Lj(b)_{\underline{L-j}}
+           \sum_{|\alpha|=j}\frac{j!}{\alpha!}x^\alpha\partial^\alpha .
+\tag{7}
+\end{equation*}
+This formula gives the count of high derivatives without adding an extra analytic factorial scale.
+
+Choose the controlled cutoffs \(\chi_L\) from the preceding analytic-boundary chapter. Their high derivatives through order \(L\) have bounds \((CL)^j\), and all fixed-order derivatives are uniformly bounded. On a region with \(|x\cdot\xi|\geq d|\xi|\), the complete proof obtains
+\begin{equation*}
+\max_{|\beta|\leq m}
+       \|\partial^\beta(Q_\xi^L\chi_L)\|_\infty
+           \leq C_m^{L+1}L^{L+m}|\xi|^{-L}.
+\tag{8}
+\end{equation*}
+Only at most \(m\) derivatives hit the reciprocal coefficient. Their rising factors have fixed length.
+
+If \(u\) has order \(m\) on the compact neighborhood, choose \(L=N+m\) and \(u_N=\chi_Lu\). Derivatives of the Fourier phase cost at most \((1+|\xi|)^m\); the extra \(m\) iterations absorb those powers. Fixed polynomial factors in \(N\) are absorbed into an exponential constant, giving
+\begin{equation*}
+|\widehat u_N(\xi)|\leq A^{N+1}N^N(1+|\xi|)^{-N}.
+\tag{9}
+\end{equation*}
+The cutoff plateau, compact support and finite-order bound are common to the whole sequence. This proves analytic absence when \(x\cdot\xi\ne0\), and ordinary inclusion gives (2).
+
+\textbf{Proof.} In (2), take \(\psi=a_\xi g e^{-ix\cdot\xi}\). The phase derivative is \(E(e^{-ix\cdot\xi})=-i(x\cdot\xi)e^{-ix\cdot\xi}\), so
+\begin{equation*}
+(E+c)\psi=(Q_\xi g-g)e^{-ix\cdot\xi}.
+\tag{5}
+\end{equation*}
+Equation (2) proves the first iteration. Its amplitude stays compactly supported in the same nonzero-denominator neighborhood, so iteration gives the first formula (4).
+
+For the operator formula, \(Ea_\xi^j=a_\xi^j(E-j)\), as an identity acting on tests. If \(Q_\xi^L=a_\xi^LP_L(E)\), multiply by \(Q_\xi=a_\xi(E+c-1)\) on the left. The result is \(a_\xi^{L+1}(E+c-1-L)P_L(E)\), whose commuting Euler factors give \(P_{L+1}(E)\). The case \(L=1\) is (3), completing induction. \(\square\)
+
+\textbf{Proof.} For nonnegative integers \(s,t\), \((s+t)_{\underline L}\) counts ordered choices of \(L\) distinct elements from two disjoint sets. If \(j\) positions are assigned to the first set, there are \(\binom Lj(s)_{\underline j}(t)_{\underline{L-j}}\) choices. Summing gives the scalar addition formula. Both sides are polynomials in \(s,t\). Fixing one nonnegative integer \(t\) gives equality for every complex \(s\), because their difference has infinitely many zeros; then fixing each complex \(s\) gives equality for every complex \(t\). Substituting the commuting operator \(E\) proves the first identity.
+
+For the second identity, start at \(j=0\). If the right side at \(j\) is \(A_j\), Leibniz's rule gives
+\begin{equation*}
+(E-j)A_j
+    =\sum_{|\alpha|=j}\frac{j!}{\alpha!}
+                     \sum_\ell x^{\alpha+e_\ell}
+                                      \partial^{\alpha+e_\ell}.
+\tag{8}
+\end{equation*}
+The \(j\) from differentiating \(x^\alpha\) cancels the displayed \(-j\). For a fixed \(\gamma\) of total order \(j+1\), its coefficient is
+\begin{equation*}
+\sum_{\ell:\gamma_\ell>0}\frac{j!}{(\gamma-e_\ell)!}
+          =\frac{j!}{\gamma!}\sum_\ell\gamma_\ell
+          =\frac{(j+1)!}{\gamma!}.
+\tag{9}
+\end{equation*}
+Thus \((E-j)A_j=A_{j+1}\), proving the formula by induction. \(\square\)
+
+\textbf{Proof.} Put \(b=c-1\), and choose \(R\geq1\) bounding the absolute values of all coordinates on \(K\). A fixed scalar \(b\) satisfies
+\begin{equation*}
+|(b)_{\underline q}|\leq C_b^q q!\quad(q\geq0),
+\tag{13}
+\end{equation*}
+because the factor with index \(\ell\) has modulus at most \(C_b(\ell+1)\).
+
+For \(|\beta|\leq m\), differentiate the second formula (7) applied to \(\chi_L\). Each derivative falling on \(x^\alpha\) contributes at most a factor \(j\), and the remaining powers are bounded by \(R^j\). The derivatives on \(\chi_L\) have the mixed bound (11), with the extra at most \(m\) derivatives in its fixed constant. Since \(\sum_{|\alpha|=j}j!/\alpha!=n^j\), this gives
+\begin{equation*}
+\|\partial^\beta[(E)_{\underline j}\chi_L]\|_\infty
+       \leq C_m L^{|\beta|}(C_1L)^j,\qquad 0\leq j\leq L .
+\tag{14}
+\end{equation*}
+This also covers \(j=0\), using the uniform fixed-order cutoff bounds.
+
+Use the first identity (7) and (13). Its \(j\)-th term is bounded by
+\begin{equation*}
+C_m L^{|\beta|}
+          \frac{L!}{j!}C_b^{L-j}(C_1L)^j
+       \leq C_m L^{L+|\beta|}C_b^{L-j}C_1^j .
+\tag{15}
+\end{equation*}
+Here \(L!/j!\leq L^{L-j}\). Summing \(L+1\) terms, and using \(L+1\leq2^L\) for \(L\geq1\), proves
+\begin{equation*}
+\|\partial^\beta[P_L(E)\chi_L]\|_\infty
+          \leq C_m^{L+1}L^{L+|\beta|}.
+\tag{16}
+\end{equation*}
+
+For the other factor write \(\xi=r\theta\), \(|\theta|=1\). Direct repeated differentiation gives
+\begin{equation*}
+\partial^\gamma(x\cdot\theta)^{-L}
+  =(-1)^{|\gamma|}
+      L(L+1)\cdots(L+|\gamma|-1)\,
+          \theta^\gamma(x\cdot\theta)^{-L-|\gamma|}.
+\tag{17}
+\end{equation*}
+For \(|\gamma|\leq m\), (10) bounds this by \(C_m^{L+1}L^{|\gamma|}\). Thus
+\begin{equation*}
+\|\partial^\gamma a_\xi^L\|_\infty
+         \leq C_m^{L+1}L^{|\gamma|}r^{-L}.
+\tag{18}
+\end{equation*}
+Only fixed-order derivatives of this coefficient are used. Its rising factorial has at most \(m\) factors.
+
+Finally differentiate \(a_\xi^L P_L(E)\chi_L\) with Leibniz's rule. Equations (16) and (18) give a power \(L^{L+|\beta|}\) in each split, since the two fixed derivative orders add to \(|\beta|\). The finitely many binomial constants are absorbed by increasing \(C_m\). This proves (12). \(\square\)
+
+\textbf{Proof.} If \(x_0\cdot\xi_0\ne0\), continuity gives a compact neighborhood \(K\) of \(x_0\), contained in \(X\), and a conic neighborhood \(\Gamma\) of \(\xi_0\) satisfying (10). Take the cutoffs (11) supported in its interior. The distribution \(u\) has some finite order \(m\) on this compact set:
+\begin{equation*}
+|u(\psi)|\leq B\max_{|\beta|\leq m}\sup_K|\partial^\beta\psi|
+                   \quad(\operatorname{supp}\psi\subset K).
+\tag{20}
+\end{equation*}
+For \(N\geq1\), set \(L=N+m\) and \(u_N=\chi_Lu\). These distributions agree with \(u\) on the common cutoff plateau, have common compact support, and have a common order and bound independent of \(N\), by the uniform low-order part of (11).
+
+Use Lemma 1.1 with \(g=\chi_L\), and apply (20) to its iterated test. Derivatives of the phase contribute at most \((1+r)^m\). Lemma 3.1 therefore gives
+\begin{equation*}
+|\widehat u_N(\xi)|
+   \leq C_m^{L+1}L^{L+m}r^{-L}(1+r)^m
+             \quad(\xi\in\Gamma,\ r=|\xi|>0).
+\tag{21}
+\end{equation*}
+For \(r\geq1\), \(r^{-L}(1+r)^m\leq2^m r^{-N}\). Moreover
+\begin{equation*}
+(N+m)^{N+2m}
+       \leq C_m^{N+1}N^{N+2m}.
+\tag{22}
+\end{equation*}
+For example \((1+m/N)^{N+2m}\leq e^m(1+m)^{2m}\). The fixed polynomial \(N^{2m}\) is absorbed into a larger exponential constant, using \(\log N\leq N\). Thus
+\begin{equation*}
+|\widehat u_N(\xi)|
+       \leq A^{N+1}N^N(1+|\xi|)^{-N}
+                         \quad(\xi\in\Gamma).
+\tag{23}
+\end{equation*}
+The replacement of \(r^{-N}\) by \((1+r)^{-N}\) costs \(2^N\) for \(r\geq1\). For \(r\leq1\), the common compact finite-order bound on \(u_N\) supplies (23) after increasing \(A\), as in the bounded-sequence criterion of {[}A{]}, Section 1.
+
+The criterion proves analytic absence at every point with \(x\cdot\xi\ne0\). Ordinary-wavefront inclusion is {[}A{]}, Theorem 3.1, proving (19). At \(x=0\) the condition \(x\cdot\xi=0\) holds for every covector; the theorem removes none there.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}34-\allowbreak{}51; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}54-\allowbreak{}83}
+\unituses{\ref{ma:transposed-euler-exact-phase-iteration-shifted-factors}, \ref{ma:euler-falling-factorial-binomial-expansion-monomial-differentiation}, \ref{ma:iterated-euler-amplitude-single-analytic-scale-fixed-extra-derivatives}, \ref{ma:euler-eigendistribution-analytic-wavefront-radial-annihilator}}\end{unitnotes}
+\begin{standing}X is an arbitrary open subset of ℝⁿ, n≥1, E=x·∇, λ∈ℂ, and distributional pairings are complex-linear with Fourier phase exp(−ix·ξ). Analytic absence requires a common-support, uniformly bounded compact-\allowbreak{}distribution sequence that agrees with u near the point and satisfies the conic Fourier estimates A\textasciicircum{}(N+1)N\textasciicircum{}N(1+|ξ|)\textasciicircum{}(−N).\allowbreak{} For a compact K⊂X and a cone Γ with |x·ξ|≥d|ξ| on K×Γ, d>0, put aξ=(ix·ξ)⁻¹, c=n+λ and Qξ=aξ(E+c−1). Controlled cutoffs χ\_L are supported in int K and have one plateau, uniform low derivatives, and mixed bounds |∂\textasciicircum{}(α+β)χ\_\allowbreak{}L|≤C\_\allowbreak{}β(CL)\textasciicircum{}|α| for |α|≤L.\end{standing}
+\begin{lemma}[The transposed Euler equation gives an exact L-step phase identity with shifted commuting Euler factors\unittag{0FHY}]\label{ma:transposed-euler-exact-phase-iteration-shifted-factors}
+Suppose \(u\in\mathcal D'(X)\) solves \(Eu=\lambda u\). Integration by parts in the distributional definition gives, for every compact smooth test,
+\begin{equation*}
+u\big((E+c)\psi\big)=0,\qquad c=n+\lambda .
+\tag{2}
+\end{equation*}
+Indeed \(E^*=-E-n\).
+
+Fix a nonzero frequency \(\xi\), and a compact test supported where \(x\cdot\xi\ne0\). On a neighborhood of its support define
+\begin{equation*}
+a_\xi(x)=(i\,x\cdot\xi)^{-1},\qquad
+ Q_\xi g=(E+c)(a_\xi g)=a_\xi(E+c-1)g .
+\tag{3}
+\end{equation*}
+The last equality uses \(Ea_\xi=-a_\xi\). Such products are extended by zero outside the test support; the denominator remains nonzero on a neighborhood of that support.
+
+\textbf{Lemma 1.1.} For every integer \(L\geq1\),
+\begin{equation*}
+u(g e^{-ix\cdot\xi})
+       =u(Q_\xi^L g\,e^{-ix\cdot\xi}),\qquad
+ Q_\xi^L=a_\xi^L P_L(E),
+ \quad P_L(E)=\prod_{j=1}^L(E+c-j).
+\tag{4}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+In (2), take \(\psi=a_\xi g e^{-ix\cdot\xi}\). The phase derivative is \(E(e^{-ix\cdot\xi})=-i(x\cdot\xi)e^{-ix\cdot\xi}\), so
+\begin{equation*}
+(E+c)\psi=(Q_\xi g-g)e^{-ix\cdot\xi}.
+\tag{5}
+\end{equation*}
+Equation (2) proves the first iteration. Its amplitude stays compactly supported in the same nonzero-denominator neighborhood, so iteration gives the first formula (4).
+
+For the operator formula, \(Ea_\xi^j=a_\xi^j(E-j)\), as an identity acting on tests. If \(Q_\xi^L=a_\xi^LP_L(E)\), multiply by \(Q_\xi=a_\xi(E+c-1)\) on the left. The result is \(a_\xi^{L+1}(E+c-1-L)P_L(E)\), whose commuting Euler factors give \(P_{L+1}(E)\). The case \(L=1\) is (3), completing induction.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}433-\allowbreak{}446; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}448-\allowbreak{}455}\end{unitnotes}
+\begin{standing}X is an arbitrary open subset of ℝⁿ, n≥1, E=x·∇, λ∈ℂ, and distributional pairings are complex-linear with Fourier phase exp(−ix·ξ). Analytic absence requires a common-support, uniformly bounded compact-\allowbreak{}distribution sequence that agrees with u near the point and satisfies the conic Fourier estimates A\textasciicircum{}(N+1)N\textasciicircum{}N(1+|ξ|)\textasciicircum{}(−N).\allowbreak{}\end{standing}
+\begin{lemma}[The falling factorial of the Euler operator expands exactly into degree-matched monomial derivatives\unittag{0FHZ}]\label{ma:euler-falling-factorial-binomial-expansion-monomial-differentiation}
+For \(b\in\mathbb C\) and \(L\geq0\),
+\begin{equation*}
+\begin{aligned}
+ (E+b)_{\underline L}
+    &=\sum_{j=0}^L\binom Lj(b)_{\underline{L-j}}
+                                      (E)_{\underline j},\\
+ (E)_{\underline j}
+    &=\sum_{|\alpha|=j}\frac{j!}{\alpha!}x^\alpha\partial^\alpha .
+ \end{aligned}
+\tag{7}
+\end{equation*}
+In particular, \(P_L(E)=(E+c-1)_{\underline L}\).
+\end{lemma}
+\begin{proof}
+For nonnegative integers \(s,t\), \((s+t)_{\underline L}\) counts ordered choices of \(L\) distinct elements from two disjoint sets. If \(j\) positions are assigned to the first set, there are \(\binom Lj(s)_{\underline j}(t)_{\underline{L-j}}\) choices. Summing gives the scalar addition formula. Both sides are polynomials in \(s,t\). Fixing one nonnegative integer \(t\) gives equality for every complex \(s\), because their difference has infinitely many zeros; then fixing each complex \(s\) gives equality for every complex \(t\). Substituting the commuting operator \(E\) proves the first identity.
+
+For the second identity, start at \(j=0\). If the right side at \(j\) is \(A_j\), Leibniz's rule gives
+\begin{equation*}
+(E-j)A_j
+    =\sum_{|\alpha|=j}\frac{j!}{\alpha!}
+                     \sum_\ell x^{\alpha+e_\ell}
+                                      \partial^{\alpha+e_\ell}.
+\tag{8}
+\end{equation*}
+The \(j\) from differentiating \(x^\alpha\) cancels the displayed \(-j\). For a fixed \(\gamma\) of total order \(j+1\), its coefficient is
+\begin{equation*}
+\sum_{\ell:\gamma_\ell>0}\frac{j!}{(\gamma-e_\ell)!}
+          =\frac{j!}{\gamma!}\sum_\ell\gamma_\ell
+          =\frac{(j+1)!}{\gamma!}.
+\tag{9}
+\end{equation*}
+Thus \((E-j)A_j=A_{j+1}\), proving the formula by induction.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}478-\allowbreak{}489}\end{unitnotes}
 
 \section{Analytic parameter bounds}
 \begin{standing}Input and output domains are open Euclidean sets of positive dimensions p,d. Functions may be real or complex valued. Finite Taylor statements require only the stated smoothness, not analyticity of the outer function. Whenever growth classes are invoked, L0=1, L is positive and nondecreasing, k<=Lk and L(k+1)<=Q Lk. For a compact K in the input, the outer bounds are A(B L\_|beta|)\textasciicircum{}|beta| on F(K), and positive-order component derivatives of an analytic inner map are bounded by C D\textasciicircum{}|alpha| |alpha|! on K, with A,B,C,D>=1 independent of derivative order. Zero-th powers are one. Compactness of F(K) supplies one pair of outer constants; values of F are controlled by its compact image, not by a positive-order derivative bound. \end{standing}
@@ -775,7 +1012,8 @@ Indeed both sides evaluate the same test \(e^{-ix\cdot\xi}\) with a cutoff equal
 For ordinary wavefront use the same finite regular cover and fixed smooth partition. The cutoff localization theorem {[}G{]}, Section 18.1, gives rapid decrease for each localized transform in the common cone. Their finite sum and (45) give every target inverse power with one fixed localization. This proves the ordinary assertion.
 \end{proof}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}pulling-\allowbreak{}back-\allowbreak{}and-\allowbreak{}combining-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}730-\allowbreak{}737}
-\unituses{\ref{ma:analytic-operation-cc-31-proper-support-projection-gives-a-cutoff-independent-continuous-distributional-integral}, \ref{ma:one-controlled-compact-family-localizes-finitely-many-analytic-directions}, \ref{ma:ordered-controlled-partitions-retain-support-and-analytic-chart-bounds}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:fourier-cutoff-stability-and-the-local-wavefront-definition-an01}}\end{unitnotes}
+\unituses{\ref{ma:analytic-operation-cc-31-proper-support-projection-gives-a-cutoff-independent-continuous-distributional-integral}, \ref{ma:one-controlled-compact-family-localizes-finitely-many-analytic-directions}, \ref{ma:ordered-controlled-partitions-retain-support-and-analytic-chart-bounds}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:fourier-cutoff-stability-and-the-local-wavefront-definition-an01}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}pulling-\allowbreak{}back-\allowbreak{}and-\allowbreak{}combining-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}88-\allowbreak{}103}\end{unitnotes}
 \begin{standing}All distributions act complex-linearly. The Fourier convention is exp(-ix dot xi), with inverse factor(2pi)\textasciicircum{}(-n). Analytic wavefront uses one common compact support and finite distribution order for its analytic witness sequence. Covectors and closures exclude the zero section, and conicity is positive. Support and supporting functions are local. \end{standing}
 \begin{lemma}[Conjugation reflects analytic frequency covectors and preserves support\unittag{04M6}]\label{ma:support-normal-cc-30-conjugation-reflects-analytic-frequency-covectors-and-preserves-support}
 Conjugation changes the frequency sign exactly. For a complex-linear distribution define \(\overline w(\phi)=\overline{w(\overline\phi)}\). Directly,
@@ -952,6 +1190,394 @@ Analytic diffeomorphism covariance gives equality for \(\operatorname{WF}_L\) an
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}quadratic-\allowbreak{}cones-\allowbreak{}point-\allowbreak{}sources-\allowbreak{}and-\allowbreak{}vertex-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}533-\allowbreak{}538}
 \unituses{\ref{ma:quadratic-and-causal-wavefronts-at-all-growth-scales}, \ref{ma:analytic-changes-of-coordinates-transport-every-growth-wavefront-exactly-an01}, \ref{ma:growth-wavefront-under-algebra-and-differentiation}, \ref{ma:uniform-analytic-reciprocal-estimates}, \ref{ma:exact-wavefront-covariance-under-a-diffeomorphism-an01}}\end{unitnotes}
+\begin{standing}X is open in Rⁿ, u∈D′(X), Fourier transform uses e\textasciicircum{}\{−ix·ξ\}, and covectors are nonzero. Analytic absence uses a common compactly supported family u\_N equal to u on one neighborhood, of uniformly bounded order and constants, with |û\_\allowbreak{}N|≤A\textasciicircum{}\{N+1\}N\textasciicircum{}N(1+|ξ|)\textasciicircum{}\{-\allowbreak{}N\} on an open cone.\end{standing}
+\begin{unit}[Analytic differential decrease, ordinary inclusion, and invariance under analytic units\unittag{0FI0}]\label{ma:analytic-differential-decrease-ordinary-inclusion-and-analytic-unit-invariance-overview}
+For an analytic-coefficient differential operator \(P\),
+\begin{equation*}
+\operatorname{WF}_A(Pu)\subseteq\operatorname{WF}_A(u).
+\tag{10}
+\end{equation*}
+Constant derivatives are handled by shifting the sequence index to absorb their Fourier powers. For multiplication by an analytic coefficient, the proof localizes that coefficient with controlled cutoffs and uses the exact convolution formula
+\begin{equation*}
+\widehat{gu}(\xi)
+       =(2\pi)^{-n}\int\widehat g(\xi-\eta)\widehat u(\eta)\,d\eta .
+\tag{11}
+\end{equation*}
+The analytic sequence estimate handles the near frequency region. Outside it, cone separation and the controlled Fourier tail of the multiplier give the same bound. The proof retains the common finite order throughout.
+
+The ordinary set satisfies
+\begin{equation*}
+\operatorname{WF}(u)\subseteq\operatorname{WF}_A(u).
+\tag{12}
+\end{equation*}
+Here choose a single smooth cutoff inside the neighborhood where every analytic sequence term equals \(u\). For each desired ordinary decay power, choose one sufficiently high sequence index. Formula (11) and cone separation give that power for the same fixed cutoff. The index may depend on the desired power; the cutoff does not.
+
+Analytic functions have empty analytic wavefront. This follows by applying (3) directly to the controlled cutoffs for the constant function and then applying analytic multiplication. If an analytic multiplier is nowhere zero, its analytic reciprocal gives equality of the input and output analytic wavefront sets.
+\end{unit}
+\begin{proof}
+Take the sequence \(u_L\), common order \(m\), and cone \(\Gamma\) of (2)--(4) at an absent point for \(u\). Choose cutoffs of Lemma 1.1 supported inside the neighborhood where \(u_L=u\). On a smaller neighborhood they equal one. Let \(b=m+n+2\), \(L=N+b\), and set
+\begin{equation*}
+v_N=g_Lu_L,\qquad g_L=a\chi_L .
+\tag{14}
+\end{equation*}
+These distributions agree with \(au\) on that smaller neighborhood. Their supports are in the fixed cutoff support. Leibniz's rule and the uniform fixed-order derivatives of \(g_L\) show that they have a common finite-order bound, independently of \(N\).
+
+Shrink to a cone \(\Gamma'\) whose spherical closure lies inside \(\Gamma\). There is \(c>0\) such that
+\begin{equation*}
+|\xi-\eta|\geq c(|\xi|+|\eta|)
+          \quad(\xi\in\Gamma',\ \eta\notin\Gamma).
+\tag{15}
+\end{equation*}
+Otherwise normalize a contradicting sequence by \(|\xi|+|\eta|\). Compactness gives equal nonzero limiting directions, one in the closed smaller cone and one outside the larger cone, a contradiction. Zero or unequal limiting lengths cannot make the difference zero.
+
+Use (9) and write \(r=|\xi|\). On \(\eta\in\Gamma\), \(|\eta|\geq r/2\), (4) and the uniform \(L^1\)-bound in (11) give
+\begin{equation*}
+\left|\int_{\mathrm{this\ region}}\widehat g_L(\xi-\eta)\widehat u_L(\eta)\,d\eta\right|
+       \leq C^{L+1}L^L(1+r)^{-L}.
+\tag{16}
+\end{equation*}
+The factor \(2^L\) from \(r/2\) is included in \(C^{L+1}\).
+
+On the complement, either (15) applies or \(|\eta|<r/2\), which itself gives \(|\xi-\eta|\geq(r+|\eta|)/3\). Use the \(j=L\) estimate in (11) and the common polynomial bound (3). The absolute integral is at most
+\begin{equation*}
+\begin{aligned}
+ C^{L+1}L^L\int(1+r+|\eta|)^{-L}(1+|\eta|)^m\,d\eta
+ &\leq C^{L+1}L^L(1+r)^{m+n-L}.
+ \end{aligned}
+\tag{17}
+\end{equation*}
+For the last estimate put \(\eta=(1+r)z\). The remaining integral is bounded by \(\int(1+|z|)^{m-b}\,dz\), a fixed finite constant, since \(L\geq b\).
+
+For \(r\geq N\), \(L=N+b\) satisfies \(L^L\leq C_b^{N+1}N^{N+b}\): expand \((1+b/N)^{N+b}\) and bound it by a constant times \(e^b\), absorbing the finitely many small \(N\). Equation (16) is therefore at most \(C^{N+1}N^N(1+r)^{-N}\). Equation (17) has the same bound with the extra factor at most \(N^{m+n}\), because \(b=m+n+2\); this fixed polynomial is absorbed in a larger \(C^{N+1}\), using \(\log N\leq N\).
+
+For \(r<N\), the common finite-order bound on \(v_N\) gives \(C(1+r)^m\). This also satisfies (4) with a larger constant: \((1+r)\leq N+1\leq2^N\) and \(N/(1+r)\geq1/2\). Thus all frequencies in \(\Gamma'\) satisfy the required analytic estimate. This proves (13). \(\square\)
+
+\textbf{Corollary 2.3 (analytic differential decrease and analytic functions).} If
+\(P=\sum_{|\alpha|\leq q}a_\alpha(x)\partial^\alpha\) has real analytic coefficients, then
+\begin{equation*}
+\operatorname{WF}_A(Pu)\subseteq\operatorname{WF}_A(u).
+\tag{18}
+\end{equation*}
+Every real analytic function has empty analytic wavefront.
+
+\textbf{Proof.} For a constant derivative \(\partial^\alpha\), of order \(j\), use \(\partial^\alpha u_{N+j}\). The sequence has a common compact support and order at most \(m+j\). Its Fourier multiplier is \((i\xi)^\alpha\). The estimate (4) at index \(N+j\) implies the estimate at index \(N\), after increasing its constant: the extra frequency factor is absorbed by the extra \(j\) decay powers, and the remaining \(N^j\) is absorbed exponentially as in Theorem 2.2. It agrees with \(\partial^\alpha u\) on the same neighborhood. Apply Theorem 2.2 to each coefficient.
+
+For a finite sum, intersect its finitely many neighborhoods and cones. Add the finitely many regular sequences, extend their compact supports to their finite union, and take the maximum of their finite orders. Their Fourier estimates add and are absorbed by one larger constant in (4). This proves (18).
+
+For the constant function one, take the cutoffs \(\chi_N\). The integration-by-parts calculation of Lemma 2.1 with \(a=1,j=N\) proves (4) on all nonzero frequency directions; their zeroth-order bounds are uniform. Thus \(\operatorname{WF}_A(1)\) is empty. Theorem 2.2 applied to \(a\cdot1\) gives the assertion for any analytic function \(a\). \(\square\)
+
+If \(a\) is analytic and nowhere zero locally, its reciprocal is analytic by the convergent geometric series in a sufficiently small power-series neighborhood. Applying Theorem 2.2 twice gives equality of the analytic wavefront sets of \(au\) and \(u\) there.
+
+\textbf{Proof.} At an analytically absent point, let \(u_N\) be the sequence in (2)--(4). Choose a fixed compact smooth \(\chi\), equal to one near the point, with support inside the neighborhood where every \(u_N=u\). Thus \(\chi u_N=\chi u\) for every \(N\). Apply (9), now with the single multiplier \(\chi\).
+
+Fix a smaller cone \(\Gamma'\) as in (15) and any desired inverse-power order \(p\). Choose one fixed index \(N>p+n\). On \(\eta\in\Gamma\), use (4) at this index and
+\begin{equation*}
+1+|\xi|\leq(1+|\xi-\eta|)(1+|\eta|).
+\tag{20}
+\end{equation*}
+The weighted integral in (9) is bounded by the \(L^1\)-norm of
+\((1+|\zeta|)^p\widehat\chi(\zeta)\) times the finite constant
+\(\sup_{\eta\in\Gamma}(1+|\eta|)^p|\widehat u_N(\eta)|\).
+Both are finite. The potentially large \(A^{N+1}N^N\) is fixed for this \(p\), which is exactly what ordinary rapid decay allows.
+
+On \(\eta\notin\Gamma\), use (15), the common polynomial bound (3), and a rapid-decay order \(\ell>p+m+n\) for \(\widehat\chi\). The absolute integral is at most
+\begin{equation*}
+C(1+|\xi|)^{-p}
+       \int(1+|\eta|)^{m-\ell+p}\,d\eta ,
+\tag{21}
+\end{equation*}
+which is finite. To see the factorization, both \(1+|\xi|\) and \(1+|\eta|\) are bounded by a constant times \(1+|\xi-\eta|\) on this region; distributing the exponent \(\ell\) as \(p\) and \(\ell-p\) gives (21).
+
+Thus \(\widehat{\chi u}\) decreases with every desired order on \(\Gamma'\), using the same \(\chi\). The point is ordinarily absent. Taking complements proves (19).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}81-\allowbreak{}101}
+\unituses{\ref{ma:analytic-multiplier-cc-18-real-analytic-multiplication-cannot-introduce-analytic-wavefront-directions}, \ref{ma:analytic-multiplier-cc-19-analytic-differential-operators-decrease-analytic-wavefront-and-analytic-functions-have-none}, \ref{ma:ordinary-wavefront-is-contained-in-analytic-wavefront}, \ref{ma:locally-nonzero-analytic-coefficient-preserves-entire-analytic-wavefront}}\end{unitnotes}
+\begin{standing}X is open in Rⁿ, u∈D′(X), Fourier transform uses e\textasciicircum{}\{−ix·ξ\}, and covectors are nonzero. Analytic absence uses a common compactly supported family u\_N equal to u on one neighborhood, of uniformly bounded order and constants, with |û\_\allowbreak{}N|≤A\textasciicircum{}\{N+1\}N\textasciicircum{}N(1+|ξ|)\textasciicircum{}\{-\allowbreak{}N\} on an open cone.\end{standing}
+\begin{definition}[Bounded common-support local Fourier sequences define analytic wavefront in Euclidean coordinates\unittag{0FI1}]\label{ma:analytic-wavefront-absence-by-uniform-common-compact-order-fourier-sequence}
+The analytic absence criterion requires a sequence \(u_N\), equal to \(u\) near the point, with a common compact support and a common finite distributional order, satisfying
+\begin{equation*}
+|\widehat u_N(\xi)|
+       \leq A^{N+1}N^N(1+|\xi|)^{-N}
+\tag{3}
+\end{equation*}
+on a frequency cone. The constants in the finite-order bound are also independent of \(N\). These requirements distinguish analytic control from an arbitrary collection of Fourier estimates.
+
+A sequence \(v_N\) is bounded with common compact support if there are a compact set \(K\), an integer \(m\geq0\), and a constant \(B\) such that every \(v_N\) is supported in \(K\) and
+\begin{equation*}
+|v_N(\phi)|\leq B\max_{|\alpha|\leq m}\sup_K|\partial^\alpha\phi|
+                   \quad(\phi\in C^\infty(\mathbb R^n)).
+\tag{2}
+\end{equation*}
+
+For \(u\in\mathcal D'(X)\), \(X\subset\mathbb R^n\) open, say that \((x_0,\xi_0)\), \(\xi_0\ne0\), is absent from \(\operatorname{WF}_A(u)\) if there are a neighborhood \(U\) of \(x_0\), an open cone \(\Gamma\) containing \(\xi_0\), a sequence as in (2) with \(v_N=u\) on \(U\), and a constant \(A\) such that
+\begin{equation*}
+|\widehat v_N(\xi)|
+       \leq A^{N+1}N^N(1+|\xi|)^{-N},
+            \qquad \xi\in\Gamma,\quad N\geq1 .
+\tag{4}
+\end{equation*}
+This is the bounded-sequence definition of analytic wavefront in Euclidean coordinates. Replacing \(1+|\xi|\) by \(|\xi|\), or \(N\) by \(N+1\), gives the same condition. For \(|\xi|\geq1\), the weights differ by at most \(2^N\); \((1+1/N)^N\leq e\). For \(|\xi|\leq1\), the common bound (3) is absorbed by increasing \(A\). Thus those conventional choices do not change the set.
+\end{definition}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}26-\allowbreak{}32; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}370-\allowbreak{}375; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}383-\allowbreak{}390}
+\unitcredit{Alexander Strohmaier and Edward Witten, \emph{Analytic States in Quantum Field Theory on Curved Spacetimes, Annales Henri Poincaré 25, 4543–4590, Appendix B} (2024)}\end{unitnotes}
+\begin{standing}X is open in Rⁿ, u∈D′(X), Fourier transform uses e\textasciicircum{}\{−ix·ξ\}, and covectors are nonzero. Analytic absence uses a common compactly supported family u\_N equal to u on one neighborhood, of uniformly bounded order and constants, with |û\_\allowbreak{}N|≤A\textasciicircum{}\{N+1\}N\textasciicircum{}N(1+|ξ|)\textasciicircum{}\{-\allowbreak{}N\} on an open cone.\end{standing}
+\begin{lemma}[Equivalent Fourier weights and index conventions in the analytic absence test\unittag{0FI2}]\label{ma:equivalent-one-plus-frequency-and-index-conventions-analytic-absence}
+For \(u\in\mathcal D'(X)\), \(X\subset\mathbb R^n\) open, say that \((x_0,\xi_0)\), \(\xi_0\ne0\), is absent from \(\operatorname{WF}_A(u)\) if there are a neighborhood \(U\) of \(x_0\), an open cone \(\Gamma\) containing \(\xi_0\), a sequence as in (2) with \(v_N=u\) on \(U\), and a constant \(A\) such that
+\begin{equation*}
+|\widehat v_N(\xi)|
+       \leq A^{N+1}N^N(1+|\xi|)^{-N},
+            \qquad \xi\in\Gamma,\quad N\geq1 .
+\tag{4}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Compact distributions act on these smooth tests by inserting any fixed cutoff equal to one near their support. Definition (2) also gives the uniform Fourier bound
+\begin{equation*}
+|\widehat v_N(\xi)|\leq B'(1+|\xi|)^m.
+\tag{3}
+\end{equation*}
+Indeed apply (2) to \(e^{-ix\cdot\xi}\); its derivatives are powers of \(-i\xi\).
+
+This is the bounded-sequence definition of analytic wavefront in Euclidean coordinates. Replacing \(1+|\xi|\) by \(|\xi|\), or \(N\) by \(N+1\), gives the same condition. For \(|\xi|\geq1\), the weights differ by at most \(2^N\); \((1+1/N)^N\leq e\). For \(|\xi|\leq1\), the common bound (3) is absorbed by increasing \(A\). Thus those conventional choices do not change the set.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}376-\allowbreak{}390}
+\unituses{\ref{ma:analytic-wavefront-absence-by-uniform-common-compact-order-fourier-sequence}}\end{unitnotes}
+\begin{standing}X is open in Rⁿ, u∈D′(X), Fourier transform uses e\textasciicircum{}\{−ix·ξ\}, and covectors are nonzero. Analytic absence uses a common compactly supported family u\_N equal to u on one neighborhood, of uniformly bounded order and constants, with |û\_\allowbreak{}N|≤A\textasciicircum{}\{N+1\}N\textasciicircum{}N(1+|ξ|)\textasciicircum{}\{-\allowbreak{}N\} on an open cone.\end{standing}
+\begin{corollary}[A locally nonzero real analytic multiplier preserves analytic wavefront in both directions\unittag{0FI3}]\label{ma:locally-nonzero-analytic-coefficient-preserves-entire-analytic-wavefront}
+Analytic functions have empty analytic wavefront. This follows by applying (3) directly to the controlled cutoffs for the constant function and then applying analytic multiplication. If an analytic multiplier is nowhere zero, its analytic reciprocal gives equality of the input and output analytic wavefront sets.
+\end{corollary}
+\begin{proof}
+If \(a\) is analytic and nowhere zero locally, its reciprocal is analytic by the convergent geometric series in a sufficiently small power-series neighborhood. Applying Theorem 2.2 twice gives equality of the analytic wavefront sets of \(au\) and \(u\) there.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}101-\allowbreak{}101; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}531-\allowbreak{}531}
+\unituses{\ref{ma:analytic-multiplier-cc-18-real-analytic-multiplication-cannot-introduce-analytic-wavefront-directions}}\end{unitnotes}
+\begin{standing}Scalar distributions act complex linearly on compactly supported smooth test densities. Fourier phase is −x·ξ with inverse factor (2π)\textasciicircum{}−d. Wavefront excludes zero; when used in tensor and product bounds the zero covector is adjoined only over the corresponding distribution support. Analytic operations use real analytic charts and maps and nonvanishing analytic density changes. Smooth operations use smooth charts and maps. Projection integrates a fiber density, under properness on the source support.\end{standing}
+\begin{unit}[Transverse pullback uses the same transpose covector map for ordinary and analytic wavefront\unittag{0FI4}]\label{ma:transpose-covector-transverse-pullback-for-smooth-and-analytic-wavefront}
+For a smooth map \(F:X\to Y\), its normal set consists of the nonzero target covectors killed by its transpose derivative:
+\begin{equation*}
+N_F=\{(F(x),\eta):\eta\ne0,\ DF(x)^T\eta=0\}.
+\tag{1}
+\end{equation*}
+If this set misses the ordinary wavefront of \(u\), the smooth pullback exists. Its wavefront has the bound
+\begin{equation*}
+\operatorname{WF}(F^*u)
+       \subseteq\{(x,DF(x)^T\eta):(F(x),\eta)\in\operatorname{WF}(u)\}.
+\tag{2}
+\end{equation*}
+For an analytic map, the corresponding analytic condition and bound are
+\begin{equation*}
+N_F\cap\operatorname{WF}_A(u)=\varnothing,\qquad
+ \operatorname{WF}_A(F^*u)
+       \subseteq\{(x,DF(x)^T\eta):(F(x),\eta)\in\operatorname{WF}_A(u)\}.
+\tag{3}
+\end{equation*}
+All displayed wavefront covectors are nonzero. The analytic condition implies smooth existence, because ordinary wavefront is contained in analytic wavefront.
+
+An embedding is the restriction case. Its killed covectors are exactly the conormals of the embedded submanifold. For a diffeomorphism the transpose derivative is invertible, so the bounds become equalities. The scalar distributional pullback includes the absolute determinant of the inverse map on tests; the covector map itself remains \(DF^T\).
+\end{unit}
+\begin{proof}
+The analytic proof is local. It writes the pullback Fourier transform with phase
+\begin{equation*}
+\Phi(x,\xi,\eta)=F(x)\cdot\eta-x\cdot\xi,\qquad
+ \nabla_x\Phi=DF(x)^T\eta-\xi.
+\tag{4}
+\end{equation*}
+Where this gradient has a uniform lower bound by \(d(|\xi|+|\eta|)\), \(L\) integrations by parts with a controlled cutoff give
+\begin{equation*}
+\left|\int b_L(x)e^{i\Phi(x,\xi,\eta)}dx\right|
+       \leq C^{L+1}L^L(1+|\xi|+|\eta|)^{-L}.
+\tag{5}
+\end{equation*}
+The complete proof retains the differentiated analytic coefficients and shows why they produce just one analytic factorial scale. Regular input directions supply the other part of the integral. The choice \(L=N+m+a+2\), for target dimension \(a\) and compact input order \(m\), gives the analytic-wavefront estimate at order \(N\). Its localized output sequence has a fixed plateau, common compact support and a common finite-order bound.
+
+Let \(F:X\subset\mathbb R^b\to Y\subset\mathbb R^a\) be smooth. Its normal set is
+\begin{equation*}
+N_F=\{(F(x),\eta):\eta\ne0,\ DF(x)^T\eta=0\}.
+\tag{2}
+\end{equation*}
+If \(N_F\cap\operatorname{WF}(u)=\varnothing\), {[}G{]}, Section 18.5, formulas (WF11)--(WF14), constructs \(F^*u\) and proves
+\begin{equation*}
+\operatorname{WF}(F^*u)
+ \subseteq\{(x,DF(x)^T\eta):(F(x),\eta)\in\operatorname{WF}(u)\}.
+\tag{3}
+\end{equation*}
+Here and throughout, zero output covectors are removed from such displayed wavefront bounds.
+
+We state its local formula because the analytic estimate will use the same operation. Choose a target cutoff \(\chi=1\) near the image of the source test support, and put \(w=\chi u\). For a sufficiently small source neighborhood and \(\psi\) supported there,
+\begin{equation*}
+(F^*u)(\psi)=(2\pi)^{-a}
+    \int\widehat w(\eta)
+       \left(\int\psi(x)e^{iF(x)\cdot\eta}\,dx\right)d\eta.
+\tag{4}
+\end{equation*}
+The proof in {[}G{]} splits target directions into a regular cone containing the kernel directions and its complement. On the first it uses rapid Fourier decrease. On the second it integrates by parts with the nonzero gradient \(DF(x)^T\eta\). This proves absolute convergence and a finite-order test bound. Its Gaussian approximation proves independence of \(\chi\), locality and gluing. For a diffeomorphism it gives
+\begin{equation*}
+(F^*u)(\psi)
+    =u\big((\psi\circ F^{-1})|\det DF^{-1}|\big).
+\tag{5}
+\end{equation*}
+It therefore fixes the scalar pullback and its actual Jacobian; no pullback at a forbidden covector is being defined.
+
+\textbf{Theorem 4.1.} Let \(F:X\to Y\) be real analytic and
+\begin{equation*}
+N_F\cap\operatorname{WF}_A(u)=\varnothing.
+\tag{26}
+\end{equation*}
+Then the smooth pullback constructed in Section 1 exists, and
+\begin{equation*}
+\operatorname{WF}_A(F^*u)
+ \subseteq\{(x,DF(x)^T\eta):
+                    (F(x),\eta)\in\operatorname{WF}_A(u)\}.
+\tag{27}
+\end{equation*}
+
+\textbf{Proof.} Ordinary-wavefront inclusion {[}A{]}, Theorem 3.1, makes (26) imply the smooth existence condition.
+
+Fix \(x_0\) and a nonzero \(\xi_0\) outside the right side of (27); put \(y_0=F(x_0)\). The unit analytic singular directions over \(y_0\) form a compact set. Condition (26) makes their images under \(DF(x_0)^T\) nonzero. None of these images has the positive direction of \(\xi_0\). Compactness therefore gives a closed angular neighborhood \(\Omega\) of that singular set, a compact source neighborhood \(K\) and a cone \(\Gamma\) about \(\xi_0\), such that
+\begin{equation*}
+|DF(x)^T\eta-\xi|
+       \geq d(|\eta|+|\xi|)
+       \quad(x\in K,\ \eta\in\Omega,\ \xi\in\Gamma).
+\tag{28}
+\end{equation*}
+For justification normalize the two lengths to sum to one. A zero minimum would either give equal nonzero covectors with the excluded direction, or a nonzero target covector in \(\Omega\) mapping to zero. Both contradict the compact margins. Enlarge or shrink the neighborhoods slightly to keep the margins. If the singular set is empty, take \(\Omega=\varnothing\).
+
+The complementary unit directions outside the interior of \(\Omega\) have a finite analytic-absence cover. Lemma 2.1 gives one controlled target cutoff sequence \(w_L\), with common order \(m\), equal to \(u\) on a fixed neighborhood of \(y_0\), such that
+\begin{equation*}
+|\widehat w_L(\eta)|\leq B(1+|\eta|)^m
+       \quad\hbox{everywhere},\qquad
+ |\widehat w_L(\eta)|\leq A^{L+1}L^L(1+|\eta|)^{-L}
+       \quad(\eta\notin\Omega).
+\tag{29}
+\end{equation*}
+More explicitly \(w_L=h_{L+c}u\) with a fixed \(c\) from Lemma 2.1. Choose its common plateau first and then shrink \(K\) until \(F(K)\) lies in that plateau. Choose controlled source cutoffs \(b_L\), supported in \(K\), equal to one on a common neighborhood of \(x_0\).
+
+Set \(L=N+m+a+2\) and \(v_N=b_LF^*u\). This is a common compact bounded sequence: \(F^*u\) is a fixed distribution, and all the cutoff derivatives through its compact order are uniform. By locality \(v_N=b_LF^*w_L\). Formula (4) gives
+\begin{equation*}
+\widehat v_N(\xi)=(2\pi)^{-a}
+        \int\widehat w_L(\eta)I_L(\xi,\eta)\,d\eta,\qquad
+ I_L=\int b_L(x)e^{i(F(x)\cdot\eta-x\cdot\xi)}\,dx.
+\tag{30}
+\end{equation*}
+This is the absolutely convergent smooth pullback formula; each \(w_L\) is a smooth-cutoff localization of \(u\), so its ordinary wavefront satisfies the same local transversality condition. We estimate that formula uniformly in \(L\).
+
+On \(\eta\in\Omega\), (28), Lemma 3.1 and the polynomial bound (29) give an absolute integral at most
+\begin{equation*}
+C^{L+1}L^L
+       \int(1+|\xi|+|\eta|)^{-L}(1+|\eta|)^m\,d\eta
+ \leq C^{L+1}L^L(1+|\xi|)^{m+a-L}.
+\tag{31}
+\end{equation*}
+Scaling \(\eta=(1+|\xi|)z\) proves the last inequality; \(L\geq m+a+3\) leaves a fixed integrable power in \(z\).
+
+On \(\eta\notin\Omega\), split at \(|\eta|=c_0|\xi|\), where \(c_0>0\) is smaller than \(1/(2\sup_K\|DF^T\|)\); if the norm is zero take any fixed \(c_0\leq1\). On the smaller-frequency part the gradient is at least \(|\xi|/2\), and combined lengths are comparable with \(|\xi|\). Lemma 3.1 and the uniform polynomial bound give the same bound (31). On the other part use the analytic estimate (29) and \(|I_L|\leq C\). Its tail integral is at most
+\begin{equation*}
+C^{L+1}L^L(1+|\xi|)^{a-L}.
+\tag{32}
+\end{equation*}
+For small \(|\xi|\) the same estimate with a larger constant follows by integrating the full analytic bound. For large \(|\xi|\), radial integration of the tail proves it, with \(c_0^{-L}\) absorbed in the exponential constant.
+
+Since \(L=N+m+a+2\), (31)--(32) give the analytic estimate
+\begin{equation*}
+|\widehat v_N(\xi)|
+       \leq C^{N+1}N^N(1+|\xi|)^{-N}
+                         \quad(\xi\in\Gamma).
+\tag{33}
+\end{equation*}
+For \(|\xi|\geq N\), use \(L^L\leq C^{N+1}N^{N+m+a+2}\), the extra decay powers, and absorb each fixed polynomial in \(N\) exponentially. For \(|\xi|<N\), use the common finite-order bound on \(v_N\), as in Lemma 2.1. The common plateau and compact support complete the analytic-wavefront witness. This proves (27). \(\square\)
+
+\textbf{Corollary 4.2 (analytic coordinates).} If \(F\) is an analytic diffeomorphism, then
+\begin{equation*}
+\operatorname{WF}_A(F^*u)
+   =\{(x,DF(x)^T\eta):(F(x),\eta)\in\operatorname{WF}_A(u)\}.
+\tag{34}
+\end{equation*}
+
+\textbf{Proof.} Its transpose derivative has no nonzero kernel. Apply Theorem 4.1 to \(F\) and \(F^{-1}\), using the exact composition law for the scalar pullback (5). The two inclusions are inverse. \(\square\)
+
+\textbf{Corollary 6.1 (submanifold restriction).} Let \(j:S\to X\) be a smooth embedding. If its nonzero conormal bundle is disjoint from \(\operatorname{WF}(u)\), then \(j^*u\) exists and satisfies (3). If \(j\) is analytic and its conormal bundle is disjoint from \(\operatorname{WF}_A(u)\), it satisfies (27).
+
+\textbf{Proof.} A covector is conormal exactly when it annihilates \(Dj(TS)\), equivalently when \(Dj^T\eta=0\). Thus the conditions are (2) and (26). Apply the two pullback theorems in charts. Smooth coordinate compatibility is {[}G{]}, Section 18.3; analytic compatibility is Corollary 4.2. The scalar Jacobian (5) and analytic nonvanishing density changes give the same intrinsic restriction on overlaps.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}pulling-\allowbreak{}back-\allowbreak{}and-\allowbreak{}combining-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}11-\allowbreak{}31}
+\unituses{\texttt{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}geometric-\allowbreak{}microlocal-\allowbreak{}calculus\#\allowbreak{}56}, \ref{ma:analytic-transverse-pullback-retains-the-exact-transpose-covector-map}, \ref{ma:analytic-operation-cc-22-analytic-diffeomorphisms-transport-analytic-wavefront-by-the-exact-transpose-derivative}, \ref{ma:noncharacteristic-submanifold-restriction-corollary}}\end{unitnotes}
+\begin{standing}Scalar distributions act complex linearly on compactly supported smooth test densities. Fourier phase is −x·ξ with inverse factor (2π)\textasciicircum{}−d. Wavefront excludes zero; when used in tensor and product bounds the zero covector is adjoined only over the corresponding distribution support. Analytic operations use real analytic charts and maps and nonvanishing analytic density changes. Smooth operations use smooth charts and maps. Projection integrates a fiber density, under properness on the source support.\end{standing}
+\begin{corollary}[A tangential Euler wavefront bound gives an actual restriction to every positive-radius sphere\unittag{0FI5}]\label{ma:tangential-euler-wavefront-gives-distributional-trace-on-every-positive-sphere}
+In particular the tangential Euler bound in {[}Dilation equations and tangential analytic singularities{]}{[}E{]}, Theorem 4.1 and Corollary 4.2, now gives actual restriction to every nonzero-radius sphere, rather than only a conormal-disjointness statement.
+\end{corollary}
+\begin{proof}
+\textbf{Corollary 6.1 (submanifold restriction).} Let \(j:S\to X\) be a smooth embedding. If its nonzero conormal bundle is disjoint from \(\operatorname{WF}(u)\), then \(j^*u\) exists and satisfies (3). If \(j\) is analytic and its conormal bundle is disjoint from \(\operatorname{WF}_A(u)\), it satisfies (27).
+
+\textbf{Proof.} A covector is conormal exactly when it annihilates \(Dj(TS)\), equivalently when \(Dj^T\eta=0\). Thus the conditions are (2) and (26). Apply the two pullback theorems in charts. Smooth coordinate compatibility is {[}G{]}, Section 18.3; analytic compatibility is Corollary 4.2. The scalar Jacobian (5) and analytic nonvanishing density changes give the same intrinsic restriction on overlaps. \(\square\)
+
+\par\noindent\textbf{Solution 6}\par 
+
+At every nonzero point of the ray the Euler bound makes each wavefront covector perpendicular to that point. A circle conormal is a nonzero multiple of the radius vector, whose pairing with the radius is nonzero. Therefore the analytic restriction theorem applies. The circle does not contain the singular endpoint of the ray.
+
+The only possible intersections with \(t=0\) are \(\theta=0,\pi\). Near zero, \(s=a\cos\theta>0\), so \(H(s)=1\), and the coordinate \(r=a\sin\theta\) is a local diffeomorphism with derivative \(a\). A delta pulled back by such a one-variable coordinate pairs as the value of the angular test at zero divided by the absolute derivative \(a\). Near \(\pi\), the Heaviside factor is zero. Elsewhere the line delta is zero. Thus on periodic tests
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}pulling-\allowbreak{}back-\allowbreak{}and-\allowbreak{}combining-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}686-\allowbreak{}686}
+\unituses{\ref{ma:euler-eigendistribution-analytic-wavefront-radial-annihilator}, \ref{ma:euler-wavefront-disjoint-conormals-radially-transverse-hypersurfaces}, \ref{ma:noncharacteristic-submanifold-restriction-corollary}}\end{unitnotes}
+\begin{standing}Scalar distributions act complex linearly on compactly supported smooth test densities. Fourier phase is −x·ξ with inverse factor (2π)\textasciicircum{}−d. Wavefront excludes zero; when used in tensor and product bounds the zero covector is adjoined only over the corresponding distribution support. Fixed-wavefront normal topology uses an ordinary closed conic upper bound Γ, strong distribution seminorms on bounded compact-test families, and rapid localized Fourier seminorms on closed cones disjoint from Γ. Analytic operations use real analytic charts and maps and nonvanishing analytic density changes. Smooth operations use smooth charts and maps. Projection integrates a fiber density, under properness on the source support.\end{standing}
+\begin{unit}[Wavefront operation bounds persist in analytic charts and reduce to the scalar formulas in dimension zero\unittag{0FI6}]\label{ma:wavefront-operation-formulas-in-analytic-charts-and-zero-dimensional-factors}
+When a target or fiber dimension is zero, its Fourier factor is the constant one and the integration is over a point with mass one. The corresponding wavefront has no nonzero covectors. The formulas above reduce to ordinary scalar multiplication, evaluation under the stated smooth transversality condition, or the unchanged distribution. They introduce no additional exceptional covectors.
+
+On manifolds, distributions acting on test densities use (5) for scalar pullback, with the local density factors stated in the chosen coordinates. Proper projection integrates the corresponding fiber densities. Analytic transition maps transport the analytic wavefront by (34), and a nonvanishing analytic density multiplier preserves it by {[}A{]}, Theorem 2.2. Thus the covector statements are coordinate invariant. Smooth fixed-wavefront convergence is the exact chart-independent convention proved in {[}G{]}, Section 10; the normal-topology continuity proofs retain the corresponding bounded test families.
+\end{unit}
+\begin{proof}
+All Euclidean opens below may have arbitrary dimension. Pairings are complex-linear, the Fourier phase is \(e^{-ix\cdot\xi}\), and inverse transformation has factor \((2\pi)^{-d}\) in dimension \(d\). Wavefront sets contain only nonzero covectors. For a distribution \(u\), put
+\begin{equation*}
+Z_u=\{(x,0):x\in\operatorname{supp}u\},\qquad
+ \operatorname{WF}_0(u)=\operatorname{WF}(u)\cup Z_u,\qquad
+ \operatorname{WF}_{A,0}(u)=\operatorname{WF}_A(u)\cup Z_u.
+\tag{1}
+\end{equation*}
+The zero terms will be retained in tensor and product bounds; omitting them would lose singularities when one factor is smooth and nonzero.
+
+\textbf{Corollary 4.2 (analytic coordinates).} If \(F\) is an analytic diffeomorphism, then
+\begin{equation*}
+\operatorname{WF}_A(F^*u)
+   =\{(x,DF(x)^T\eta):(F(x),\eta)\in\operatorname{WF}_A(u)\}.
+\tag{34}
+\end{equation*}
+
+\textbf{Proof.} Its transpose derivative has no nonzero kernel. Apply Theorem 4.1 to \(F\) and \(F^{-1}\), using the exact composition law for the scalar pullback (5). The two inclusions are inverse. \(\square\)
+
+For the projection \(\pi(x,y)=x\), its pullback is \(u\otimes1\), and both wavefront sets obey the exact equality
+\begin{equation*}
+\operatorname{WF}_{\star}(\pi^*u)
+    =\{(x,y;\xi,0):(x,\xi)\in\operatorname{WF}_{\star}(u)\},
+             \qquad \star\in\{\text{ordinary},A\}.
+\tag{37}
+\end{equation*}
+The ordinary equality is the complete {[}G{]}, Section 18.4, formula (WF10). For the analytic upper inclusion use (35) and the empty analytic wavefront of the constant function, {[}A{]}, Corollary 2.3. For the reverse inclusion use the analytic slice map \(j_y(x)=(x,y)\): its normal covectors have first component zero, so the upper inclusion makes it transverse to \(\pi^*u\). Local Gaussian approximation in the smooth construction gives \(j_y^*(u\otimes1)=u\), by its ordinary constant-factor identity and locality. Theorem 4.1 then puts every analytic singular covector of \(u\) into the corresponding fiber of \(\pi^*u\).
+
+\par\noindent\textbf{6. Restrictions and products are particular pullbacks}\par 
+
+\textbf{Corollary 6.1 (submanifold restriction).} Let \(j:S\to X\) be a smooth embedding. If its nonzero conormal bundle is disjoint from \(\operatorname{WF}(u)\), then \(j^*u\) exists and satisfies (3). If \(j\) is analytic and its conormal bundle is disjoint from \(\operatorname{WF}_A(u)\), it satisfies (27).
+
+\textbf{Proof.} A covector is conormal exactly when it annihilates \(Dj(TS)\), equivalently when \(Dj^T\eta=0\). Thus the conditions are (2) and (26). Apply the two pullback theorems in charts. Smooth coordinate compatibility is {[}G{]}, Section 18.3; analytic compatibility is Corollary 4.2. The scalar Jacobian (5) and analytic nonvanishing density changes give the same intrinsic restriction on overlaps. \(\square\)
+
+Let \(\pi:X\times Y\to X\) be the projection, and let its restriction to \(\operatorname{supp}u\) be proper. For a compact test \(\psi(x)\), choose a compact cutoff \(\rho(x,y)=1\) near the part of \(\operatorname{supp}u\) over \(\operatorname{supp}\psi\). Define
+\begin{equation*}
+(\pi_*u)(\psi)=u(\rho(x,y)\psi(x)).
+\tag{42}
+\end{equation*}
+Properness makes that part compact. A cutoff difference vanishes near it, so the value is independent of the choice. On each fixed target compact, one fixed cutoff gives a continuous finite-order test map. This defines a distribution. For functions or densities it is integration in the fiber variables, with the corresponding coordinate density.
+
+Set \(U_N=\sum_jp_{N+c,j}u\) and \(v_N=\pi_*U_N\). The supports of all \(U_N\) lie in one compact set, so projection gives a common compact support and finite-order bound for \(v_N\); insert one fixed fiber cutoff in (42). Near \(x_0\), the partition identity makes \(v_N=\pi_*u\). The compact Fourier identity is
+\begin{equation*}
+\widehat v_N(\xi)=\widehat U_N(\xi,0).
+\tag{45}
+\end{equation*}
+Indeed both sides evaluate the same test \(e^{-ix\cdot\xi}\) with a cutoff equal to one near the compact source support. Sum (44) and restrict to \((\xi,0)\). This is precisely the bounded analytic sequence estimate at the target covector. It proves the analytic bound.
+
+For ordinary wavefront use the same finite regular cover and fixed smooth partition. The cutoff localization theorem {[}G{]}, Section 18.1, gives rapid decrease for each localized transform in the common cone. Their finite sum and (45) give every target inverse power with one fixed localization. This proves the ordinary assertion. \(\square\)
+
+The same proof applies to projection integration on analytic manifolds. Work in one target chart and finitely many product charts over the compact fiber. Use the controlled partition (15), whose analytic coordinate compatibility was proved in (16)--(17). The density Jacobians are analytic and nonvanishing on each chart, so {[}A{]}, Theorem 2.2, preserves the analytic bounds. Smooth chart transport is {[}G{]}, Section 18.3. Thus chart sums represent the intrinsic fiber integral with the same condition of zero fiber covector.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}pulling-\allowbreak{}back-\allowbreak{}and-\allowbreak{}combining-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}901-\allowbreak{}903}
+\unituses{\ref{ma:analytic-operation-cc-22-analytic-diffeomorphisms-transport-analytic-wavefront-by-the-exact-transpose-derivative}, \ref{ma:analytic-operation-cc-32-proper-projection-has-the-same-wavefront-bound-in-analytic-manifold-charts}, \ref{ma:analytic-operation-cc-33-projection-pullback-preserves-exactly-the-ordinary-and-analytic-singular-covectors-with-zero-fiber-component}, \ref{ma:a-transverse-pullback-of-a-closed-cone-is-closed-offzero}}\end{unitnotes}
 
 \section{Analytic wavefront examples}
 \begin{standing}X is open in R\textasciicircum{}n,n>=1. F is relatively closed in X; in distributional assertions F=supp(u),u is an arbitrary complex distribution. An actual exterior normal is a nonzero differential of a real C2 function with a local maximum on F. Negative normals reverse only the covector, and all closures are taken in T*X minus the zero section. Analytic wavefront uses Lk=k+1 and the Fourier convention exp(-ix dot xi). Pairings are complex bilinear. C1 witnesses give limiting normals, not necessarily actual C2 normals. Analytic changes of coordinates are required for analytic wavefront covariance; C2 changes suffice for the geometric normal definitions.\end{standing}
@@ -1005,6 +1631,381 @@ Let \(u\ne0\) have compact support in \(\mathbb R^n\), \(n\ge1\). Show that for 
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}both-\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}at-\allowbreak{}support-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}280-\allowbreak{}280}
 \unituses{\ref{ma:support-boundary-both-analytic-normal-signs}, \ref{ma:compact-continuity-and-intermediate-values}}\end{unitnotes}
+\begin{standing}X is open in Rⁿ, u∈D′(X), Fourier transform uses e\textasciicircum{}\{−ix·ξ\}, and covectors are nonzero. Analytic absence uses a common compactly supported family u\_N equal to u on one neighborhood, of uniformly bounded order and constants, with |û\_\allowbreak{}N|≤A\textasciicircum{}\{N+1\}N\textasciicircum{}N(1+|ξ|)\textasciicircum{}\{-\allowbreak{}N\} on an open cone. Y is a nonempty open convex cone, Y*=\{ξ:y·ξ≥0 for all y∈Y\}. The holomorphic f(x+iy) is considered below a positive tube height and, on each enlarged compact real neighborhood, satisfies a uniform C|y|\textasciicircum{}\{-M\} estimate near zero. A real growth exponent can be increased to a nonnegative integer for the Taylor polynomial.\end{standing}
+\begin{example}[The upper simple pole has exactly the positive ordinary and analytic ray at zero\unittag{0FI7}]\label{ma:upper-simple-pole-exact-positive-ordinary-and-analytic-wavefront-ray}
+Let \(b_+=(x+i0)^{-1}\), the boundary of \(1/z\) from the upper half-plane. Its exact normalized value and transform, proved in {[}B{]}, are
+\begin{equation*}
+b_+=\operatorname{pv}\frac1x-i\pi\delta_0,\qquad
+ \widehat b_+=-2\pi iH(\xi).
+\tag{13}
+\end{equation*}
+\end{example}
+\begin{proof}
+The approach cone is \(Y=(0,\infty)\), with positive polar \([0,\infty)\). The bound \(|1/(x+iy)|\leq y^{-1}\) gives (6), so only the positive covector ray at zero can remain.
+
+It does remain. For any compact smooth \(\chi\), equal to one near zero, (11) gives
+\begin{equation*}
+\widehat{\chi b_+}(\xi)
+      =-i\int_{-\infty}^{\xi}\widehat\chi(s)\,ds
+         \longrightarrow -2\pi i
+                     \quad(\xi\longrightarrow+\infty).
+\tag{14}
+\end{equation*}
+The limit is Fourier inversion at \(\chi(0)=1\). Hence that positive direction is in ordinary wavefront and, by (12), in analytic wavefront. Away from zero the boundary is the analytic function \(1/x\). Thus both sets are exactly the positive ray based at zero.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}111-\allowbreak{}127}
+\unituses{\ref{ma:fourier-phases-for-simple-poles-and-quadratic-power}, \ref{ma:ordinary-wavefront-is-contained-in-analytic-wavefront}, \ref{ma:polynomial-tube-boundaries-have-positive-polar-analytic-wavefront}, \ref{ma:multiplication-by-a-compact-smooth-function-has-the-exact-fourier-convolution}}\end{unitnotes}
+\begin{standing}X is open in Rⁿ, u∈D′(X), Fourier transform uses e\textasciicircum{}\{−ix·ξ\}, and covectors are nonzero. Analytic absence uses a common compactly supported family u\_N equal to u on one neighborhood, of uniformly bounded order and constants, with |û\_\allowbreak{}N|≤A\textasciicircum{}\{N+1\}N\textasciicircum{}N(1+|ξ|)\textasciicircum{}\{-\allowbreak{}N\} on an open cone. Y is a nonempty open convex cone, Y*=\{ξ:y·ξ≥0 for all y∈Y\}. The holomorphic f(x+iy) is considered below a positive tube height and, on each enlarged compact real neighborhood, satisfies a uniform C|y|\textasciicircum{}\{-M\} estimate near zero. A real growth exponent can be increased to a nonnegative integer for the Taylor polynomial.\end{standing}
+\begin{example}[The upper cubic pole has the same positive ray with quadratic Fourier growth\unittag{0FI8}]\label{ma:upper-cubic-pole-positive-analytic-wavefront-and-quadratic-localized-fourier-limit}
+For \(b_3=(x+i0)^{-3}\), the growth exponent is \(M=3\). The same tube gives a positive-ray analytic upper bound. The exact derivative normalization is \(b_3=\frac12\partial_x^2b_+\), and
+\begin{equation*}
+\widehat b_3=\pi i\,\xi^2H(\xi).
+\tag{15}
+\end{equation*}
+For every cutoff equal to one near zero,
+\begin{equation*}
+\xi^{-2}\widehat{\chi b_3}(\xi)
+       \longrightarrow i\pi
+                    \quad(\xi\longrightarrow+\infty).
+\tag{16}
+\end{equation*}
+Indeed (11) gives \(\frac i2\int_{s\leq\xi}(\xi-s)^2\widehat\chi(s)\,ds\). Divide by \(\xi^2\), use the integrable majorant \(C(1+s^2)|\widehat\chi(s)|\), and apply inversion. Ordinary rapid decay is impossible on the positive ray. Thus its analytic wavefront is again exactly that ray, despite the higher boundary order.
+\end{example}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}131-\allowbreak{}143}
+\unituses{\ref{ma:boundary-power-differentiation-and-homogeneity}, \ref{ma:upper-simple-pole-exact-positive-ordinary-and-analytic-wavefront-ray}, \ref{ma:ordinary-wavefront-is-contained-in-analytic-wavefront}, \ref{ma:polynomial-tube-boundaries-have-positive-polar-analytic-wavefront}, \ref{ma:multiplication-by-a-compact-smooth-function-has-the-exact-fourier-convolution}}\end{unitnotes}
+\begin{standing}X is open in Rⁿ, u∈D′(X), Fourier transform uses e\textasciicircum{}\{−ix·ξ\}, and covectors are nonzero. Analytic absence uses a common compactly supported family u\_N equal to u on one neighborhood, of uniformly bounded order and constants, with |û\_\allowbreak{}N|≤A\textasciicircum{}\{N+1\}N\textasciicircum{}N(1+|ξ|)\textasciicircum{}\{-\allowbreak{}N\} on an open cone.\end{standing}
+\begin{example}[A nonvanishing analytic exponential preserves a second jet while a vanishing multiplier can remove a pole\unittag{0FI9}]\label{ma:analytic-exponential-times-second-point-jet-versus-vanishing-multiplier-at-pole}
+In dimension one, \(e^{\lambda x}\), \(\lambda\in\mathbb R\), has an analytic reciprocal. Its multiplication therefore preserves analytic wavefront. For a second point jet,
+\begin{equation*}
+e^{\lambda x}\delta_0''
+          =\delta_0''-2\lambda\delta_0'+\lambda^2\delta_0.
+\tag{17}
+\end{equation*}
+Both nonzero covector rays at zero remain: with a cutoff equal to one there, the leading Fourier term of \(\delta_0''\) is \(-\xi^2\), which cannot decrease rapidly. Ordinary inclusion and the reciprocal argument prove equality of analytic wavefront. At other base points both distributions are zero and hence analytic.
+
+The nonvanishing condition matters. Multiplication by \(x\) gives \(xb_+=1\), because \(x\operatorname{pv}(1/x)=1\) and \(x\delta_0=0\). Its analytic wavefront becomes empty.
+\end{example}
+\begin{proof}
+By the complex-linear distributional derivative convention,
+\[
+ (e^{\lambda x}\delta_0'')(\phi)
+       =\partial_x^2(e^{\lambda x}\phi)(0)
+       =\phi''(0)+2\lambda\phi'(0)+\lambda^2\phi(0).
+\]
+Since \(\delta_0'(\phi)=-\phi'(0)\), this is
+\((\delta_0''-2\lambda\delta_0'+\lambda^2\delta_0)(\phi)\),
+which proves (17), including the middle minus sign.
+
+Both \(e^{\lambda x}\) and \(e^{-\lambda x}\) are analytic. Apply analytic multiplication first to \(\delta_0''\), then to the output with the reciprocal. The two inclusions give equality. The wavefront of \(\delta_0''\) has both nonzero rays at zero: a cutoff equal to one there leaves its transform \(-\xi^2\), which has no rapid decay on either ray. Ordinary inclusion gives both analytic rays; away from zero the distribution is zero, so no other base point occurs.
+
+For the pole, the symmetric principal-value definition gives \(x\operatorname{pv}(1/x)=1\) on tests, and \(x\delta_0=0\). Hence \(xb_+=1\), whose analytic wavefront is empty. Equality in the first argument used a locally nowhere-zero analytic multiplier and its analytic reciprocal. The multiplier \(x\) has no such reciprocal near zero.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}147-\allowbreak{}155}
+\unituses{\ref{ma:locally-nonzero-analytic-coefficient-preserves-entire-analytic-wavefront}, \ref{ma:ordinary-wavefront-is-contained-in-analytic-wavefront}, \ref{ma:boundary-power-differentiation-and-homogeneity}}\end{unitnotes}
+\begin{standing}X is an arbitrary open subset of ℝⁿ, n≥1, E=x·∇, λ∈ℂ, and distributional pairings are complex-linear with Fourier phase exp(−ix·ξ). Analytic absence requires a common-support, uniformly bounded compact-\allowbreak{}distribution sequence that agrees with u near the point and satisfies the conic Fourier estimates A\textasciicircum{}(N+1)N\textasciicircum{}N(1+|ξ|)\textasciicircum{}(−N).\allowbreak{}\end{standing}
+\begin{example}[Every complex radial power is analytic away from the origin and has empty analytic wavefront there\unittag{0FIA}]\label{ma:complex-radial-power-empty-analytic-wavefront-off-origin}
+On \(\mathbb R^n\setminus0\), take
+\[
+ u(x)=|x|^\lambda=\exp(\lambda\log|x|),\qquad \lambda\in\mathbb C.
+\]
+\end{example}
+\begin{proof}
+It solves \(Eu=\lambda u\). The positive square root and logarithm are real analytic away from zero, so this function is analytic there and has empty analytic wavefront by {[}A{]}, Corollary 2.3. Equation (2) permits tangential covectors, but does not require any of them.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}89-\allowbreak{}93}
+\unituses{\ref{ma:analytic-multiplier-cc-19-analytic-differential-operators-decrease-analytic-wavefront-and-analytic-functions-have-none}}\end{unitnotes}
+\begin{standing}X is an arbitrary open subset of ℝⁿ, n≥1, E=x·∇, λ∈ℂ, and distributional pairings are complex-linear with Fourier phase exp(−ix·ξ). Analytic absence requires a common-support, uniformly bounded compact-\allowbreak{}distribution sequence that agrees with u near the point and satisfies the conic Fourier estimates A\textasciicircum{}(N+1)N\textasciicircum{}N(1+|ξ|)\textasciicircum{}(−N).\allowbreak{}\end{standing}
+\begin{example}[The positive-ray measure has both normal rays in its interior and the full smooth and analytic fiber at its endpoint\unittag{0FIB}]\label{ma:positive-ray-measure-euler-degree-and-exact-smooth-analytic-wavefront}
+In \(\mathbb R^2\), with coordinates \((s,t)\), define
+\begin{equation*}
+u(\psi)=\int_0^\infty\psi(s,0)\,ds .
+\tag{10}
+\end{equation*}
+\end{example}
+\begin{proof}
+This is \(H(s)\delta_0(t)\), and its degree is \(-1\). Integration by parts gives \(Eu=-u\); the endpoint term contains \(s\psi(s,0)\), which vanishes at zero.
+
+At \((s_0,0)\), \(s_0>0\), the local distribution is \(\delta_0(t)\). The Euler upper bound permits only normal covectors \((0,\eta)\), \(\eta\ne0\). They are present in ordinary wavefront: for any cutoff \(\chi=1\) near that point,
+\begin{equation*}
+\widehat{\chi u}(\xi,\eta)
+          =\int_{\mathbb R}\chi(s,0)e^{-is\xi}\,ds
+\tag{11}
+\end{equation*}
+on a sufficiently small neighborhood wholly in \(s>0\). This nonzero function of \(\xi\) is independent of \(\eta\). Choose one \(\xi\) where it is nonzero, then let \(\eta\to+\infty\) or \(-\infty\). Every cone about the corresponding normal ray contains this path, so rapid decay is impossible. The analytic fiber there is exactly both normal rays.
+
+At the endpoint, for any cutoff equal to one near zero,
+\begin{equation*}
+\widehat{\chi u}(\xi,\eta)
+           =\frac1{i\xi}+O(|\xi|^{-p})
+           \quad(|\xi|\to\infty)
+\tag{12}
+\end{equation*}
+for every desired \(p\), after increasing its constant. Its exact derivation is in Solution 7. Along any covector with nonzero \(\xi\), this has only first-power decay; closedness includes the remaining vertical covectors. Thus the endpoint has every nonzero smooth and analytic covector. At other base points outside the closed positive ray, the distribution is zero.
+
+For the positive-ray distribution (10), the transpose formula in dimension two gives
+\[
+ (Eu)(\psi)
+       =-\int_0^\infty
+            [s\partial_s\psi(s,0)+2\psi(s,0)]\,ds.
+\]
+Integration of the first term by parts has zero boundary values: at infinity the test vanishes, and at zero its factor \(s\) vanishes. It equals \(-\int_0^\infty\psi(s,0)\,ds\). Thus \(Eu=-u\), so its degree is \(-1\).
+
+At a positive base point on the ray, localize inside \(s>0\). Complete-proof Theorem 4.1 allows only \((0,\eta)\), \(\eta\ne0\). For any such local cutoff equal to one near the base point, \(h(s)=\chi(s,0)\) is nonzero and compactly supported. Fourier inversion {[}F{]} shows that \(\widehat h\) cannot vanish identically. Choose \(\xi_*\) with \(\widehat h(\xi_*)\ne0\). The localized transform is \(\widehat h(\xi)\), independent of \(\eta\), and along \((\xi_*,R)\) or \((\xi_*,-R)\) it is the same nonzero constant. These paths eventually lie in every cone about the corresponding normal covector. Hence both normal rays belong to ordinary wavefront, and ordinary inclusion gives both in analytic wavefront. Together with the upper bound, these are the exact fibers.
+
+At the origin take any cutoff equal to one on a neighborhood of zero, and again write \(h(s)=\chi(s,0)\). On the positive half-line \(h(0)=1\), and \(h'\) vanishes near zero. Integration by parts gives, for \(\xi\ne0\),
+\[
+ \int_0^\infty h(s)e^{-is\xi}\,ds
+       =\frac1{i\xi}
+          +\frac1{i\xi}\int_0^\infty h'(s)e^{-is\xi}\,ds.
+\]
+Extending \(h'\) by zero to the negative half-line gives a compact smooth function, since it vanishes near zero. Repeated integration by parts in its Fourier transform gives decay faster than every inverse power. This proves (12), for positive and negative \(\xi\).
+
+If a covector direction \((\xi_0,\eta_0)\) has \(\xi_0\ne0\), evaluate on its multiples \((R\xi_0,R\eta_0)\). The transform has leading term \(1/(iR\xi_0)\), so it cannot have rapid decay in any cone about that direction, for any cutoff. All these directions are in ordinary wavefront at zero. The ordinary wavefront set is closed: its complement is open because a qualifying neighborhood and frequency cone also qualify at every smaller pair of neighborhoods. Taking limits of directions with \(\xi_0\ne0\) includes the two vertical directions. Ordinary inclusion then gives every nonzero analytic covector at the endpoint. Outside the closed positive ray the distribution vanishes on a neighborhood, so both wavefront sets are empty.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}97-\allowbreak{}104; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}110-\allowbreak{}119}
+\unituses{\ref{ma:euler-eigendistribution-analytic-wavefront-radial-annihilator}, \ref{ma:ordinary-wavefront-is-contained-in-analytic-wavefront}}\end{unitnotes}
+\begin{standing}X is an arbitrary open subset of ℝⁿ, n≥1, E=x·∇, λ∈ℂ, and distributional pairings are complex-linear with Fourier phase exp(−ix·ξ). Analytic absence requires a common-support, uniformly bounded compact-\allowbreak{}distribution sequence that agrees with u near the point and satisfies the conic Fourier estimates A\textasciicircum{}(N+1)N\textasciicircum{}N(1+|ξ|)\textasciicircum{}(−N).\allowbreak{}\end{standing}
+\begin{example}[A nonzero derivative of a point mass has Euler eigenvalue minus n minus its order and a full wavefront fiber at zero\unittag{0FIC}]\label{ma:delta-jet-euler-eigenvalue-and-full-smooth-analytic-fiber}
+For any multi-index \(\alpha\),
+\begin{equation*}
+E\partial^\alpha\delta_0=-(n+|\alpha|)\partial^\alpha\delta_0 .
+\tag{13}
+\end{equation*}
+\end{example}
+\begin{proof}
+This follows by the distributional transpose and the product rule. A cutoff equal to one near zero leaves the jet unchanged; its Fourier transform is the nonzero polynomial \((i\xi)^\alpha\). Every open frequency cone contains a ray on which that polynomial is nonzero. Hence it has no rapid decay on any cone, even if it vanishes on particular individual covectors. Its analytic wavefront is every nonzero covector based at zero. This is compatible with the Euler bound, whose characteristic fiber there is the whole nonzero cotangent space.
+
+For each coordinate, the distributional derivative gives
+\[
+ (x_j\partial_j u)(\psi)
+       =-u(\partial_j(x_j\psi))
+       =-u(x_j\partial_j\psi+\psi).
+\]
+Summing proves \(E^*=-E-n\). Thus \(Eu=\lambda u\) says
+\[
+ -u(E\psi+n\psi)=\lambda u(\psi),
+       \qquad u((E+n+\lambda)\psi)=0.
+\]
+There is no conjugation of \(\lambda\), because the pairings are complex-linear.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}123-\allowbreak{}128}
+\unituses{\ref{ma:ordinary-wavefront-is-contained-in-analytic-wavefront}}\end{unitnotes}
+\begin{standing}X is an arbitrary open subset of ℝⁿ, n≥1, E=x·∇, λ∈ℂ, and distributional pairings are complex-linear with Fourier phase exp(−ix·ξ). Analytic absence requires a common-support, uniformly bounded compact-\allowbreak{}distribution sequence that agrees with u near the point and satisfies the conic Fourier estimates A\textasciicircum{}(N+1)N\textasciicircum{}N(1+|ξ|)\textasciicircum{}(−N).\allowbreak{}\end{standing}
+\begin{example}[Two crossing full-line measures have exactly the two nonzero frequency axes as their smooth and analytic fiber at the crossing\unittag{0FID}]\label{ma:crossing-coordinate-lines-exact-smooth-and-analytic-wavefront-fiber}
+Take
+\begin{equation*}
+v=1\otimes\delta_0+\delta_0\otimes1
+                       \quad\hbox{on }\mathbb R^2 .
+\tag{14}
+\end{equation*}
+\end{example}
+\begin{proof}
+It has degree \(-1\), so \(Ev=-v\). Away from the crossing, its wavefront is the normal line to the occupied coordinate axis. At the crossing, the analytic fiber is the union of the two nonzero frequency axes, not every covector.
+
+To prove the upper bound at the crossing, take a one-dimensional controlled cutoff \(\chi_N\), equal to one near zero. The localized sequence has transform
+\begin{equation*}
+\widehat v_N(\xi,\eta)=\widehat\chi_N(\xi)+\widehat\chi_N(\eta).
+\tag{15}
+\end{equation*}
+It has common support and a uniform order-zero bound. On a cone away from both axes, each component has magnitude at least \(d|(\xi,\eta)|\), so the cutoff Fourier estimate gives (9). The lower ordinary bound on each axis follows from (11) for the corresponding nonzero trace of a general cutoff; Solution 8 below explains the same nondecay mechanism. Ordinary inclusion then proves the exact analytic fiber. The Euler characteristic fiber at the origin allows more than this particular solution uses.
+
+For the crossing \(v=1\otimes\delta_0+\delta_0\otimes1\), each summand has degree \(-1\), and hence so does \(v\). Away from the origin only one axis is present locally, and the line-delta argument gives its complete normal fiber.
+
+At zero let \(\chi_N\) be one-dimensional controlled cutoffs on a fixed interval, equal to one on a smaller interval. Set
+\[
+ v_N=\chi_N(s)\delta_0(t)+\delta_0(s)\chi_N(t).
+\]
+The two fixed finite segments give common compact support, and uniform bounds on \(\chi_N\) give a common order-zero distributional bound. The sequence agrees with \(v\) on a fixed square near zero. Its Fourier transform is (15). On any closed smaller cone avoiding both frequency axes, both \(|\xi|\) and \(|\eta|\) are at least \(d|(\xi,\eta)|\). Integrating by parts \(N\) times in a one-dimensional cutoff gives
+\[
+ |\widehat\chi_N(\zeta)|
+      \leq C^{N+1}N^N|\zeta|^{-N}\quad(|\zeta|\geq1).
+\]
+The uniform \(L^1\) bound covers small \(\zeta\). Thus (15) has the bounded-sequence analytic estimate on that cone, proving absence away from the axes.
+
+For the lower bound take any compact two-dimensional cutoff \(\chi=1\) near zero. Its transform on \(v\) is \(f(\xi)+g(\eta)\), where
+\[
+ f=\widehat{\chi(\,\cdot\,,0)},\qquad
+ g=\widehat{\chi(0,\,\cdot\,)}.
+\]
+Both traces are nonzero compact smooth functions, so their Fourier transforms are rapidly decreasing and not identically zero. Fix \(\eta_*\) with \(g(\eta_*)\ne0\). As \(\xi\to+\infty\) or \(-\infty\), \(f(\xi)\to0\), while \(g(\eta_*)\) stays nonzero. This proves both horizontal covector rays in ordinary wavefront. Fixing \(\xi_*\) with \(f(\xi_*)\ne0\) and sending \(\eta\) to either infinity gives both vertical rays. Ordinary inclusion supplies their analytic membership. The exact crossing fiber is therefore
+\[
+ \{(\xi,0):\xi\ne0\}\ \cup\ \{(0,\eta):\eta\ne0\}.
+\]
+It is strictly smaller than the full nonzero fiber of the positive-ray endpoint, although both distributions solve the same Euler equation. Neither calculation assumes a general tensor-wavefront theorem.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}132-\allowbreak{}145}
+\unituses{\ref{ma:positive-ray-measure-euler-degree-and-exact-smooth-analytic-wavefront}, \ref{ma:finite-convolution-cutoffs-have-uniform-low-and-controlled-high-derivatives}, \ref{ma:analytic-cutoff-multipliers-have-controlled-fourier-decay-and-uniform-L1-transform}, \ref{ma:ordinary-wavefront-is-contained-in-analytic-wavefront}}\end{unitnotes}
+\begin{standing}Scalar distributions act complex linearly on compactly supported smooth test densities. Fourier phase is −x·ξ with inverse factor (2π)\textasciicircum{}−d. Wavefront excludes zero; when used in tensor and product bounds the zero covector is adjoined only over the corresponding distribution support. Analytic operations use real analytic charts and maps and nonvanishing analytic density changes. Smooth operations use smooth charts and maps. Projection integrates a fiber density, under properness on the source support.\end{standing}
+\begin{example}[The positive-ray trace on a circle of radius a is one angular delta divided by a\unittag{0FIE}]\label{ma:positive-ray-trace-on-radius-a-circle-one-angular-delta-over-a}
+In the plane let \(u=H(s)\delta_0(t)\), the positive-ray distribution. It has degree \(-1\). The Euler theorem {[}E{]}, Theorem 4.1, places its wavefront covectors at nonzero base points in \(s\xi+t\eta=0\). Sphere conormals are nonzero multiples of \((s,t)\), with nonzero radial pairing. Therefore restriction to every circle of radius \(a>0\) exists, by complete-proof Corollary 6.1.
+\end{example}
+\begin{proof}
+Parameterize the circle by \(j(\theta)=(a\cos\theta,a\sin\theta)\), and use test density \(d\theta\). Near \(\theta=0\) the positive-ray factor is one, and the scalar delta composition is
+\begin{equation*}
+\delta_0(a\sin\theta)=\frac1a\delta_0(\theta).
+\tag{12}
+\end{equation*}
+Indeed the coordinate \(r=a\sin\theta\) has derivative \(a\) at zero; the scalar pullback of a point delta carries the reciprocal absolute derivative. Near \(\theta=\pi\) the positive-ray factor is zero, and outside those two possible intersections the line delta vanishes. Thus the full periodic trace is one angular point delta with coefficient \(1/a\).
+
+At the positive-ray point \((a,0)\), the original covectors are \((0,\eta)\), of either nonzero sign. The transpose of \(Dj=(0,a)^T\) sends them to \(a\eta\), giving every nonzero angular covector at \(\theta=0\). Formula (12) confirms this exact fiber. The coefficient is stated for \(d\theta\); converting the test density to arclength \(a\,d\theta\) converts its pairing accordingly.
+
+At every nonzero point of the ray the Euler bound makes each wavefront covector perpendicular to that point. A circle conormal is a nonzero multiple of the radius vector, whose pairing with the radius is nonzero. Therefore the analytic restriction theorem applies. The circle does not contain the singular endpoint of the ray.
+
+The only possible intersections with \(t=0\) are \(\theta=0,\pi\). Near zero, \(s=a\cos\theta>0\), so \(H(s)=1\), and the coordinate \(r=a\sin\theta\) is a local diffeomorphism with derivative \(a\). A delta pulled back by such a one-variable coordinate pairs as the value of the angular test at zero divided by the absolute derivative \(a\). Near \(\pi\), the Heaviside factor is zero. Elsewhere the line delta is zero. Thus on periodic tests
+\[
+ (j^*u)(\psi(\theta)\,d\theta)=\frac{\psi(0)}a.
+\]
+At the intersection, \(Dj(0)=(0,a)^T\). The two nonzero normal signs \((0,\eta)\) are sent to \(a\eta\), so both angular signs remain. The point delta in the preceding pairing verifies the exact fiber.
+For an arclength test \(\psi\,d\sigma=\psi a\,d\theta\), the pairing becomes \((a\psi(0))/a=\psi(0)\). This changes the test density, not the scalar pullback convention.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}pulling-\allowbreak{}back-\allowbreak{}and-\allowbreak{}combining-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}109-\allowbreak{}118}
+\unituses{\ref{ma:positive-ray-measure-euler-degree-and-exact-smooth-analytic-wavefront}, \ref{ma:noncharacteristic-submanifold-restriction-corollary}, \ref{ma:tangential-euler-wavefront-gives-distributional-trace-on-every-positive-sphere}}\end{unitnotes}
+\begin{standing}Scalar distributions act complex linearly on compactly supported smooth test densities. Fourier phase is −x·ξ with inverse factor (2π)\textasciicircum{}−d. Wavefront excludes zero; when used in tensor and product bounds the zero covector is adjoined only over the corresponding distribution support.\end{standing}
+\begin{example}[Opposite regularized poles on a line have divergent product despite transverse coordinate poles multiplying\unittag{0FIF}]\label{ma:opposite-regularized-poles-diverge-while-transverse-coordinate-poles-multiply}
+The upper pole \(p(r)=(r+i0)^{-1}\) has only positive covectors at zero, with the convention in {[}A{]}, Example 1. Put
+\begin{equation*}
+u(s,t)=p(s),\qquad v(s,t)=p(t).
+\tag{13}
+\end{equation*}
+\end{example}
+\begin{proof}
+Their covectors lie respectively in the positive horizontal and positive vertical frequency directions, so they never oppose. The product is \(p(s)\otimes p(t)\), and the analytic sum bound at the crossing is the closed positive quadrant with zero removed.
+
+This is the exact fiber, as proved for the same two-pole distribution in {[}A{]}, Example 4. The tensor transform is \((-2\pi i)^2H(\xi)H(\eta)\). For any compact cutoff equal to one at zero, convolution with its Schwartz transform approaches the nonzero constant \(-4\pi^2\) along each interior positive-quadrant ray. Ordinary wavefront therefore contains those rays; closedness adds the two boundary rays. The analytic upper bound and ordinary inclusion give the exact analytic quadrant. Along either occupied axis away from the crossing, only the positive normal covectors remain.
+
+In contrast, on one line the regularized opposite poles give
+\begin{equation*}
+\frac1{r+i\varepsilon}\frac1{r-i\varepsilon}
+                 =\frac1{r^2+\varepsilon^2}.
+\tag{14}
+\end{equation*}
+For a nonnegative compact test \(\psi\) with \(\psi(0)>0\),
+\begin{equation*}
+\varepsilon\int\frac{\psi(r)}{r^2+\varepsilon^2}\,dr
+     =\int\frac{\psi(\varepsilon z)}{1+z^2}\,dz
+            \longrightarrow\pi\psi(0)>0.
+\tag{15}
+\end{equation*}
+Dominated convergence uses \(\|\psi\|_\infty/(1+z^2)\). The unscaled pairings diverge. This proposed common regularization has no distributional limit. Its two singular covectors oppose, exactly the obstruction left out of the product theorem.
+
+For \(p(s)\) and \(p(t)\), at a nonzero point of \(s=0\), the second factor is a nonvanishing analytic function, so the fiber is the positive \(s\)-normal ray. At a nonzero point of \(t=0\) it is the positive \(t\)-normal ray. Off both axes the product is analytic. At the crossing its fiber is
+\[
+ \{(\xi,\eta):\xi\geq0,\ \eta\geq0,\ (\xi,\eta)\ne(0,0)\}.
+\]
+The upper inclusion follows from the sum theorem, including the zero components. On every interior positive ray the cutoff transform tends to \(-4\pi^2\chi(0,0)=-4\pi^2\), by convolution with the quadrant Fourier transform and dominated convergence of the Schwartz cutoff transform. Thus these directions are ordinarily singular. Closedness includes the two boundary rays; ordinary inclusion proves the exact analytic fiber.
+
+\par\noindent\textbf{Solution 5}\par 
+
+The derivative of the diagonal sends a tangent vector \(h\) to \((h,h)\). Its transpose sends \((\xi,\eta)\) to \(\xi+\eta\). The nonzero killed covectors are therefore \((\xi,-\xi)\), \(\xi\ne0\).
+The two positive-coordinate pole covectors in the plane cannot sum to zero unless both are zero, which is excluded from a normal obstruction. They are transverse to the diagonal. On one line the upper and lower poles have opposite covector signs, so their nonzero covectors do meet the diagonal normal set.
+
+The product of their common regularizations is exactly \(1/(r^2+\varepsilon^2)\). Substitute \(r=\varepsilon z\); multiplying its pairing by \(\varepsilon\) gives the integral in (15). The test is bounded, and \(1/(1+z^2)\) is integrable with integral \(\pi\), by its antiderivative \(\arctan z\). Dominated convergence gives \(\pi\psi(0)>0\).
+Consequently the unscaled pairings have magnitude asymptotic to \(\pi\psi(0)/\varepsilon\) and diverge. Distributional convergence would require a finite limit on this one test, so it is impossible for this regularization. The wavefront criterion explains its obstruction; the divergence supplies the separate impossibility proof.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}pulling-\allowbreak{}back-\allowbreak{}and-\allowbreak{}combining-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}122-\allowbreak{}144}
+\unituses{\ref{ma:two-upper-simple-poles-full-positive-quadrant-analytic-wavefront-at-origin}, \ref{ma:nonopposing-distribution-product-corollary}}\end{unitnotes}
+\begin{standing}Scalar distributions act complex linearly on compactly supported smooth test densities. Fourier phase is −x·ξ with inverse factor (2π)\textasciicircum{}−d. Wavefront excludes zero; when used in tensor and product bounds the zero covector is adjoined only over the corresponding distribution support. Analytic operations use real analytic charts and maps and nonvanishing analytic density changes. Smooth operations use smooth charts and maps. Projection integrates a fiber density, under properness on the source support.\end{standing}
+\begin{example}[A line delta pulls back to a point delta transversely and its quadratic tangent Gaussian trace diverges\unittag{0FIG}]\label{ma:line-delta-transverse-parabola-trace-and-quadratic-tangent-gaussian-divergence}
+Let \(U(s,t)=\delta_0(s)\). Its smooth and analytic wavefront at \((0,t)\) is exactly \((\tau,0)\), \(\tau\ne0\). The tensor bound gives the upper inclusion; the Fourier transform of a localized trace is independent of the normal frequency and supplies both signs for the ordinary lower bound.
+
+For \(F(r)=(r,r^2)\),
+\begin{equation*}
+DF(r)^T(\tau,0)=\tau,
+             \qquad F^*U=\delta_0(r).
+\tag{16}
+\end{equation*}
+It is transverse at the only intersection \(r=0\). Both smooth and analytic fibers there are every nonzero one-dimensional covector.
+
+For \(G(r)=(r^2,r)\), the transpose sends the same covector to \(2r\tau\), which vanishes at zero. Transversality fails. The Gaussian regularization
+\begin{equation*}
+g_\varepsilon(s)=(4\pi\varepsilon)^{-1/2}e^{-s^2/(4\varepsilon)}
+\tag{17}
+\end{equation*}
+would give \(g_\varepsilon(r^2)\). Its test pairing is
+\begin{equation*}
+\int g_\varepsilon(r^2)\psi(r)\,dr
+   =\frac{\varepsilon^{-1/4}}{\sqrt{4\pi}}
+       \int e^{-z^4/4}\psi(\varepsilon^{1/4}z)\,dz.
+\tag{18}
+\end{equation*}
+The integral after the prefactor tends to a positive constant when \(\psi(0)>0\). For nonnegative \(\psi\), dominated convergence is immediate from the integrable quartic exponential. Thus these pairings diverge like \(\varepsilon^{-1/4}\). This natural proposed trace has no distributional limit.
+\end{example}
+\begin{proof}
+The derivative is the column \((1,2r)^T\), so
+\[
+ DF(r)^T(\xi,\eta)=\xi+2r\eta.
+\]
+At zero the normal directions are \((0,\eta)\), \(\eta\ne0\).
+The line delta \(\delta_0(s)\) has covectors \((\xi,0)\), \(\xi\ne0\), at \(s=0\), so none is normal to this map. Its first coordinate is \(r\), giving the point delta \(\delta_0(r)\) with coefficient one, because that derivative is one. Its complete fiber has both nonzero signs.
+
+The line delta \(\delta_0(t)\) has covectors \((0,\eta)\) at \(t=0\). At the intersection \(r=0\) these are killed. Thus the theorem does not define its trace along \(F\). It is the same scalar difficulty as \(\delta_0(r^2)\) in Example 3: applying the Gaussian regularization in the \(t\) variable gives (18), whose pairings diverge for a nonnegative test nonzero at zero.
+
+For the forbidden trace, insert \(s=r^2\) into the Gaussian (17):
+\[
+ g_\varepsilon(r^2)
+    =(4\pi\varepsilon)^{-1/2}e^{-r^4/(4\varepsilon)}.
+\]
+Substitute \(r=\varepsilon^{1/4}z\). The differential contributes \(\varepsilon^{1/4}\), yielding the factor \(\varepsilon^{-1/4}/\sqrt{4\pi}\) in (18). The remaining integral tends to
+\(\psi(0)\int e^{-z^4/4}dz\), a positive finite number when \(\psi(0)>0\). Its domination is \(\|\psi\|_\infty e^{-z^4/4}\), integrable since it decreases faster than \(e^{-|z|}\) outside a sufficiently large interval. Thus the natural trace approximation diverges with the stated power.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}pulling-\allowbreak{}back-\allowbreak{}and-\allowbreak{}combining-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}148-\allowbreak{}170}
+\unituses{\ref{ma:analytic-transverse-pullback-retains-the-exact-transpose-covector-map}, \ref{ma:noncharacteristic-submanifold-restriction-corollary}, \ref{ma:coordinate-line-delta-exact-ordinary-and-analytic-punctured-conormal}}\end{unitnotes}
+\begin{standing}Scalar distributions act complex linearly on compactly supported smooth test densities. Fourier phase is −x·ξ with inverse factor (2π)\textasciicircum{}−d. Wavefront excludes zero; when used in tensor and product bounds the zero covector is adjoined only over the corresponding distribution support. Analytic operations use real analytic charts and maps and nonvanishing analytic density changes. Smooth operations use smooth charts and maps. Projection integrates a fiber density, under properness on the source support.\end{standing}
+\begin{example}[A compactly weighted fold pushes forward to H(s)/√s near its vertex with both wavefront signs\unittag{0FIH}]\label{ma:proper-parabolic-fold-density-square-root-singularity-both-origin-covectors}
+Choose a real compact smooth \(\chi(t)\), equal to one near zero, and define
+\begin{equation*}
+w(\Psi)=\int\chi(t)\Psi(t^2,t)\,dt.
+\tag{19}
+\end{equation*}
+\end{example}
+\begin{proof}
+Its support is a compact portion of a parabola, so \(\pi(s,t)=s\) is proper on its support. Substitution at the two roots gives the projected density, for \(s>0\),
+\begin{equation*}
+(\pi_*w)(s)
+       =\frac{\chi(\sqrt s)+\chi(-\sqrt s)}{2\sqrt s},
+              \qquad(\pi_*w)(s)=0\quad(s<0).
+\tag{20}
+\end{equation*}
+Near zero this is \(H(s)/\sqrt s\), a locally integrable density that is not smooth at zero. Its realness makes ordinary wavefront symmetric under covector negation: Fourier conjugation replaces a qualifying cutoff by its conjugate and reverses the frequency. In one dimension there are only two direction rays. Absence of both would imply smoothness, so both occur. Ordinary inclusion gives every nonzero analytic covector at zero; away from zero the local density is analytic.
+
+The source covectors near the vertex explain where this happens. The analytic coordinate map \(\kappa(s,t)=(s-t^2,t)\) has determinant one and carries \(w\), where \(\chi=1\), to the line-delta model. Its normal covectors are
+\begin{equation*}
+(s,t;\tau,-2t\tau),\qquad s=t^2,\quad\tau\ne0.
+\tag{21}
+\end{equation*}
+The projection rule retains a covector only when \(-2t\tau=0\), hence only at \(t=0\). Its source base projects to \(s=0\), exactly the singular point of (20).
+
+For the fold projection, start from \((\pi_*w)(\psi)=\int\chi(t)\psi(t^2)dt\). Split into \(t>0\) and \(t<0\). On each half put \(s=t^2\). The absolute derivatives are \(dt=ds/(2\sqrt s)\) and \(|dt|=ds/(2\sqrt s)\), with the negative branch evaluated at \(-\sqrt s\). Their sum is precisely (20). This density is integrable at zero because \(\int_0^\delta s^{-1/2}ds=2\sqrt\delta\).
+
+Near the vertex the source is the analytic pullback of \(\delta_0(r)\otimes1\) by \(\kappa(s,t)=(s-t^2,t)\). The exact analytic coordinate theorem and its smooth counterpart give
+\[
+ D\kappa(s,t)^T(\tau,0)=(\tau,-2t\tau).
+\]
+Both signs occur for every \(\tau\ne0\), giving (21).
+The projected density near zero is real and equals \(H(s)/\sqrt s\). It is not smooth at zero: any smooth representative would agree on \(s>0\) with \(s^{-1/2}\), which is unbounded approaching zero. Ordinary wavefront is symmetric for a real distribution, since conjugating a localization reverses the Fourier frequency. In one dimension, absence of one sign would therefore give absence of both, which would imply local smoothness. Hence both ordinary signs occur. Ordinary inclusion gives both analytic signs. At nonzero sufficiently small \(s\), the density is either the analytic function \(s^{-1/2}\) or zero, so there are no other nearby analytic singular base points.
+
+Projection is allowed because the source support is compact and hence proper; its rule may retain a critical-source normal with zero fiber component. Restriction instead requires every singular normal to survive the transpose derivative. For \(r\mapsto(r^2,r)\), the line-delta normal is annihilated at zero, so that condition fails. These are different geometric requirements.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}pulling-\allowbreak{}back-\allowbreak{}and-\allowbreak{}combining-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}174-\allowbreak{}193}
+\unituses{\ref{ma:analytic-operation-cc-22-analytic-diffeomorphisms-transport-analytic-wavefront-by-the-exact-transpose-derivative}, \ref{ma:analytic-operation-cc-26-proper-projection-retains-only-source-wavefront-covectors-with-zero-fiber-component}, \ref{ma:coordinate-line-delta-exact-ordinary-and-analytic-punctured-conormal}}\end{unitnotes}
+\begin{standing}Scalar distributions act complex linearly on compactly supported smooth test densities. Fourier phase is −x·ξ with inverse factor (2π)\textasciicircum{}−d. Wavefront excludes zero; when used in tensor and product bounds the zero covector is adjoined only over the corresponding distribution support.\end{standing}
+\begin{example}[The ordinary and analytic wavefront of a scalar coordinate line delta is its full punctured conormal\unittag{0FII}]\label{ma:coordinate-line-delta-exact-ordinary-and-analytic-punctured-conormal}
+Let \(U(s,t)=\delta_0(s)\). Its smooth and analytic wavefront at \((0,t)\) is exactly \((\tau,0)\), \(\tau\ne0\). The tensor bound gives the upper inclusion; the Fourier transform of a localized trace is independent of the normal frequency and supplies both signs for the ordinary lower bound.
+\end{example}
+\begin{proof}
+A one-dimensional point delta has every nonzero smooth and analytic covector at zero, {[}E{]}, Example 3. The constant factor has empty wavefront and full support. The tensor bound therefore permits exactly
+\[
+ \{(0,t;\xi,0):t\in\mathbb R,\ \xi\ne0\}.
+\]
+Every permitted direction occurs in ordinary wavefront. For any cutoff equal to one near \((0,t_0)\), the localized transform is
+\[
+ \widehat{\chi(\delta_0\otimes1)}(\xi,\eta)
+                  =\widehat{\chi(0,\cdot)}(\eta).
+\]
+The nonzero compact trace has a Fourier transform that is not identically zero. Fix an \(\eta_*\) where it is nonzero, and send \(\xi\) to either infinity. These paths eventually lie in any cone about the corresponding nonzero horizontal covector; rapid decrease is impossible. Ordinary inclusion gives analytic membership, proving equality. Without the zero term in the smooth constant factor, the tensor upper bound would incorrectly be empty.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}pulling-\allowbreak{}back-\allowbreak{}and-\allowbreak{}combining-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}148-\allowbreak{}148; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}pulling-\allowbreak{}back-\allowbreak{}and-\allowbreak{}combining-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}274-\allowbreak{}283}
+\unituses{\ref{ma:analytic-operation-cc-23-the-analytic-tensor-bound-retains-each-factor-support-at-zero-frequency}, \ref{ma:analytic-operation-cc-33-projection-pullback-preserves-exactly-the-ordinary-and-analytic-singular-covectors-with-zero-fiber-component}, \ref{ma:delta-jet-euler-eigenvalue-and-full-smooth-analytic-fiber}}\end{unitnotes}
 
 \section{Basic growth wavefront examples}
 \begin{standing}X and Y are open Euclidean sets. Initially their dimensions n,m are positive; the explicit zero-dimensional extension is a separate unit. Pairings are complex linear. Fourier transform uses exp(-i x dot xi), with inverse factor(2pi)\textasciicircum{}(-\allowbreak{}dimension).\allowbreak{} L0=1, L is positive and nondecreasing, k<=Lk and L(k+1)<=Q Lk for one Q>=1; the analytic class is Lk=k+1. L-regularity uses a bounded E-prime sequence with a common compact support and common finite order, equal to u on one fixed base neighborhood and with A(B L\_N/|xi|)\textasciicircum{}N bounds on one fixed open cone. Normal covectors lie in the nonzero target cotangent space; F-sharp transports covectors by the transpose derivative and discards zero output covectors. Analyticity and rank assumptions are those stated in the individual result. Only the sentences from "The target |y| has every nonzero wavefront covector at zero" through "Away from zero it is analytic" in 335 belong to this recovered component; exact character locators are added below.\end{standing}
@@ -1591,6 +2592,66 @@ Suppose the uniform derivative bounds are \(B H^k k!\). Explain the conclusion f
 \end{proof}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}support-\allowbreak{}and-\allowbreak{}the-\allowbreak{}carleman-\allowbreak{}condition.\allowbreak{}md:\allowbreak{}573-\allowbreak{}573}
 \unituses{\ref{ma:analytic-size-global-derivative-budgets-exclude-nonzero-compact-functions}, \ref{ma:sine-shows-that-arbitrary-smoothness-cannot-replace-compact-support}}\end{unitnotes}
+\begin{standing}X is an arbitrary open subset of ℝⁿ, n≥1, E=x·∇, λ∈ℂ, and distributional pairings are complex-linear with Fourier phase exp(−ix·ξ). Analytic absence requires a common-support, uniformly bounded compact-\allowbreak{}distribution sequence that agrees with u near the point and satisfies the conic Fourier estimates A\textasciicircum{}(N+1)N\textasciicircum{}N(1+|ξ|)\textasciicircum{}(−N).\allowbreak{} For a compact K⊂X and a cone Γ with |x·ξ|≥d|ξ| on K×Γ, d>0, put aξ=(ix·ξ)⁻¹, c=n+λ and Qξ=aξ(E+c−1). Controlled cutoffs χ\_L are supported in int K and have one plateau, uniform low derivatives, and mixed bounds |∂\textasciicircum{}(α+β)χ\_\allowbreak{}L|≤C\_\allowbreak{}β(CL)\textasciicircum{}|α| for |α|≤L.\end{standing}
+\begin{lemma}[The L-fold Euler phase amplitude and its fixed derivatives cost a single analytic scale times inverse frequency to order L\unittag{0FIJ}]\label{ma:iterated-euler-amplitude-single-analytic-scale-fixed-extra-derivatives}
+For every fixed integer \(m\geq0\), there is \(C_m\), independent of \(L\geq1\), \(\xi\in\Gamma\), and \(r=|\xi|>0\), such that
+\begin{equation*}
+\max_{|\beta|\leq m}
+       \|\partial^\beta[Q_\xi^L\chi_L]\|_\infty
+            \leq C_m^{L+1}L^{L+m}r^{-L}.
+\tag{12}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Put \(b=c-1\), and choose \(R\geq1\) bounding the absolute values of all coordinates on \(K\). A fixed scalar \(b\) satisfies
+\begin{equation*}
+|(b)_{\underline q}|\leq C_b^q q!\quad(q\geq0),
+\tag{13}
+\end{equation*}
+because the factor with index \(\ell\) has modulus at most \(C_b(\ell+1)\).
+
+For \(|\beta|\leq m\), differentiate the second formula (7) applied to \(\chi_L\). Each derivative falling on \(x^\alpha\) contributes at most a factor \(j\), and the remaining powers are bounded by \(R^j\). The derivatives on \(\chi_L\) have the mixed bound (11), with the extra at most \(m\) derivatives in its fixed constant. Since \(\sum_{|\alpha|=j}j!/\alpha!=n^j\), this gives
+\begin{equation*}
+\|\partial^\beta[(E)_{\underline j}\chi_L]\|_\infty
+       \leq C_m L^{|\beta|}(C_1L)^j,\qquad 0\leq j\leq L .
+\tag{14}
+\end{equation*}
+This also covers \(j=0\), using the uniform fixed-order cutoff bounds.
+
+Use the first identity (7) and (13). Its \(j\)-th term is bounded by
+\begin{equation*}
+C_m L^{|\beta|}
+          \frac{L!}{j!}C_b^{L-j}(C_1L)^j
+       \leq C_m L^{L+|\beta|}C_b^{L-j}C_1^j .
+\tag{15}
+\end{equation*}
+Here \(L!/j!\leq L^{L-j}\). Summing \(L+1\) terms, and using \(L+1\leq2^L\) for \(L\geq1\), proves
+\begin{equation*}
+\|\partial^\beta[P_L(E)\chi_L]\|_\infty
+          \leq C_m^{L+1}L^{L+|\beta|}.
+\tag{16}
+\end{equation*}
+
+For the other factor write \(\xi=r\theta\), \(|\theta|=1\). Direct repeated differentiation gives
+\begin{equation*}
+\partial^\gamma(x\cdot\theta)^{-L}
+  =(-1)^{|\gamma|}
+      L(L+1)\cdots(L+|\gamma|-1)\,
+          \theta^\gamma(x\cdot\theta)^{-L-|\gamma|}.
+\tag{17}
+\end{equation*}
+For \(|\gamma|\leq m\), (10) bounds this by \(C_m^{L+1}L^{|\gamma|}\). Thus
+\begin{equation*}
+\|\partial^\gamma a_\xi^L\|_\infty
+         \leq C_m^{L+1}L^{|\gamma|}r^{-L}.
+\tag{18}
+\end{equation*}
+Only fixed-order derivatives of this coefficient are used. Its rising factorial has at most \(m\) factors.
+
+Finally differentiate \(a_\xi^L P_L(E)\chi_L\) with Leibniz's rule. Equations (16) and (18) give a power \(L^{L+|\beta|}\) in each split, since the two fixed derivative orders add to \(|\beta|\). The finitely many binomial constants are absorbed by increasing \(C_m\). This proves (12).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}526-\allowbreak{}532}
+\unituses{\ref{ma:transposed-euler-exact-phase-iteration-shifted-factors}, \ref{ma:euler-falling-factorial-binomial-expansion-monomial-differentiation}, \ref{ma:finite-convolution-cutoffs-have-uniform-low-and-controlled-high-derivatives}}\end{unitnotes}
 
 \section{Compact hyperfunction frequency coverage}
 \begin{standing}Hyperfunctions and analytic-\allowbreak{}functional pairings are complex-linear. Real compact carriers require a supremum bound on every complex neighborhood and have unique holomorphic-germ action; compact sections are identified with their actual supports. In the carrier-separation theorem L is a closed real box, J=[a,b]with a<b, and E is a nonempty compact subset of J, with the empty-E and zero-\allowbreak{}dimensional-\allowbreak{}factor cases stated separately. Every analytic fiber germ is tested, not merely a finite family or an unweighted marginal. An exterior normal has its base point x0inF, as required by the cited geometric definition, and is a nonzero differential of a real C2supporting function; N1is read with that base condition. Signed normals include covector reversal, and closures exclude the zero section. C1differentials give limiting normals, not necessarily actual C2witnesses. Analytic maps are used to transport analytic wavefront, while the normal geometry alone is C2covariant. No finite distributional order, real-valuedness, equation or polynomial boundary growth is assumed. \end{standing}
@@ -1685,6 +2746,41 @@ For the preceding one-dimensional splitting, prove that \(P_1^2\ne P_1\). Show n
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}boundary-\allowbreak{}regularity-\allowbreak{}and-\allowbreak{}conic-\allowbreak{}decomposition.\allowbreak{}md:\allowbreak{}285-\allowbreak{}285}
 \unituses{\ref{ma:one-ordered-closed-conic-cover-yields-linear-decompositions-preserving-all-wavefront-classes-simultaneously-an01}, \ref{ma:the-positive-one-dimensional-conic-piece-comes-from-the-lower-spherical-boundary-an01}, \ref{ma:growth-wavefront-singular-support-projection}}\end{unitnotes}
+\begin{standing}For n≥1 in ℝⁿ, use Fourier kernel exp(−ix·ξ) and inverse factor (2π)⁻ⁿ. With ordinary sphere area σ (two unit atoms for n=1), set I(ξ)=∫exp(−ω·ξ)dσ(ω).\allowbreak{} On T=\{|Im z|<1\}, K is the inverse Fourier integral of 1/I at z. Its continuation is defined on Q=\{z:z·z∉(−∞,−1]\}, using the complex bilinear square. S is a closed positively conic subset of the punctured cotangent bundle of ℝⁿ. Its unit section S₁ consists of its pairs (x,θ) with |θ|=1. For nonempty S₁ choose a finite or countable distinct dense list (xⱼ,θⱼ). Put cⱼ=4⁻ʲ and U(z)=Σ cⱼK((z−xⱼ−iθⱼ)/2). An admissible scale is positive and nondecreasing, with L₀=1, k≤Lₖ and Lₖ₊₁≤Q Lₖ for one fixed Q. WF\_L denotes its derivative-growth wavefront, WF\_A uses Lₖ=k+1, and WF is the ordinary smooth wavefront. Conicity means positive scaling in the nonzero covector.\end{standing}
+\begin{example}[Two opposite one-dimensional rays at different base points in every wavefront class\unittag{0FIK}]\label{ma:opposite-prescribed-wavefront-rays-at-distinct-line-points}
+In dimension one the kernel has the exact continuation
+
+\begin{equation*}
+U(z)=\frac14 K\left(\frac{z-i}{2}\right)
+       +\frac1{16}K\left(\frac{z-2+i}{2}\right).
+\tag{19}
+\end{equation*}
+\end{example}
+\begin{proof}
+\(K(w)=1/(4\cosh(\pi w/2))\), proved by the contour calculation in Exercise 4 of the kernel lesson. Choose the two pairs \((0,+1)\), \((2,-1)\). Formula (7) becomes
+
+The resulting tempered distribution has, in every class in (16), exactly the positive ray over zero and the negative ray over two. No singularity occurs over other real points. This does not assert that the distribution is supported at those two points; wavefront describes failure of local regularity, not physical support.
+
+Along \(z=-it\), \(0\le t<1\), its first unweighted term and its remaining term are
+
+\begin{equation*}
+A(t)=\frac{1}{4\cos(\pi(1+t)/4)},\qquad
+ R(t)=\frac1{16}K\left(-1+\frac{i(1-t)}2\right).
+\tag{20}
+\end{equation*}
+
+Consequently
+
+\begin{equation*}
+U(-it)=\frac{A(t)}4+R(t),\qquad
+ |U(-it)|\ge\frac{A(t)}4-|R(t)|.
+\tag{21}
+\end{equation*}
+
+Here \(R\) stays bounded up to \(t=1\), whereas \(A(t)\) diverges. This is a concrete version of the general cancellation argument.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}prescribing-\allowbreak{}every-\allowbreak{}singular-\allowbreak{}direction.\allowbreak{}md:\allowbreak{}212-\allowbreak{}221; AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}prescribing-\allowbreak{}every-\allowbreak{}singular-\allowbreak{}direction.\allowbreak{}md:\allowbreak{}223-\allowbreak{}237}
+\unituses{\ref{ma:the-one-dimensional-spherical-kernel-is-the-reciprocal-of-four-cosh-pi-z-divided-by-two-an01}, \ref{ma:selected-opposite-boundary-direction-spherical-series-blowup}, \ref{ma:common-realization-smooth-analytic-and-admissible-wavefronts}}\end{unitnotes}
 
 \section{Conormal densities}
 \begin{standing}X is open in R\textasciicircum{}n, n>=1. Fourier transform uses exp(-ix dot xi) and inverse factor(2pi)\textasciicircum{}-n. Pairings are complex bilinear. L is positive nondecreasing with L0=1, k<=Lk and L(k+1)<=Q Lk. Frequency cones are positive-\allowbreak{}scaling-\allowbreak{}invariant subsets of nonzero real covectors; angular closure means closure on the unit sphere. L-regularity uses a strongly bounded E-prime sequence with one compact support and uniform finite order, equal to u on one fixed neighborhood and satisfying A(B L\_N/|xi|)\textasciicircum{}N on one open cone. A controlled amplitude has one compact support and, for each fixed alpha, bounds C\_alpha(B\_alpha L\_N)\textasciicircum{}|beta| for derivatives alpha+beta with|beta|<=N. Ordinary smooth wavefront instead uses one fixed cutoff and arbitrary rapid-decay powers.\end{standing}
@@ -3852,6 +4948,30 @@ Both terms of (23) have wavefront in the intersection in (22), by (20) applied s
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}boundary-\allowbreak{}regularity-\allowbreak{}and-\allowbreak{}conic-\allowbreak{}decomposition.\allowbreak{}md:\allowbreak{}241-\allowbreak{}253}
 \unituses{\ref{ma:one-ordered-closed-conic-cover-yields-linear-decompositions-preserving-all-wavefront-classes-simultaneously-an01}, \ref{ma:all-order-bounds-on-one-spherical-boundary-ball-give-the-smooth-angular-wavefront-estimate-an01}, \ref{ma:smooth-wavefront-localization-survives-a-smaller-cutoff-and-finite-sums-an01}, \ref{ma:growth-wavefront-under-algebra-and-differentiation}}
 \unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}resolving-\allowbreak{}singular-\allowbreak{}directions-\allowbreak{}at-\allowbreak{}a-\allowbreak{}holomorphic-\allowbreak{}boundary.\allowbreak{}md:\allowbreak{}644-\allowbreak{}651}\end{unitnotes}
+\begin{standing}An admissible growth scale L has L₀=1, j≤Lⱼ, L nondecreasing, and Lⱼ₊₁≤C Lⱼ. WF\_L is its derivative-growth wavefront set. WF\_A is the analytic wavefront, given by Lⱼ=j+1. For a finite closed conic cover of punctured frequency space, Πⱼ are the operators obtained by integrating boundary values of the spherical representation over the corresponding disjoint Borel partition, as in U079 Theorem 4.\end{standing}
+\begin{lemma}[Conic wavefront decompositions commute with constant-coefficient differential operators\unittag{0FIL}]\label{ma:spherical-conic-decomposition-commutes-constant-differential-operators}
+The conic-decomposition operators \(\Pi_j\) of U079 Theorem 4 satisfy
+\begin{equation*}
+\sum_j\Pi_j u=u,\qquad
+ \operatorname{WF}_L(\Pi_j u)
+   \subset\operatorname{WF}_L(u)\cap(\mathbb R^n\times\Gamma_j),
+ \qquad P(D)\Pi_j u=\Pi_jP(D)u
+\tag{22}
+\end{equation*}
+for \(u\in\mathcal S'\) and every constant-coefficient polynomial \(P\).
+\end{lemma}
+\begin{proof}
+The first two assertions are that theorem, for any finite closed conic cover. Its actual construction integrates the boundary values of the spherical representation \(U\) over disjoint Borel pieces of the sphere. In the open tube,
+\begin{equation*}
+U(z)=(2\pi)^{-n}\widehat u
+       \left(e^{iz\cdot\xi}/I(\xi)\right),
+ \qquad I(\xi)=\int_{S^{n-1}}e^{-\omega\cdot\xi}\,d\sigma(\omega).
+\tag{23}
+\end{equation*}
+Differentiating in \(z\) multiplies the test inside the pairing by the corresponding polynomial in \(\xi\). Thus the representation of \(P(D)u\) is exactly \(P(D)U\). The boundary limit commutes with a fixed distributional derivative, since on each test this is the same limit paired with its fixed derivative. Integration over a sphere piece also commutes with that derivative: the common finite Schwartz-seminorm bound from the representation theorem applies to that derivative test, and the piece has finite measure. These facts prove the last equality in (22). No smoothness of the boundaries of the sphere pieces is needed.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}parametrices-\allowbreak{}and-\allowbreak{}straight-\allowbreak{}characteristics.\allowbreak{}md:\allowbreak{}290-\allowbreak{}298}
+\unituses{\ref{ma:one-ordered-closed-conic-cover-yields-linear-decompositions-preserving-all-wavefront-classes-simultaneously-an01}, \ref{ma:fourier-transform-controls-every-schwartz-seminorm}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
 
 \section{Finite kernel relation closedness}
 \begin{standing}All hyperfunctions are scalar and complex-linear, and fiber integrals use ordinary Lebesgue density. Moving complex contours instead use the oriented complex determinant, not its absolute value. The local fixed-boundary construction uses bounded output and fiber boxes, a convex wedge and analytic continuation in a fiber-boundary collar. Cancellation is imposed on the sum of holomorphic tail traces, with exponential bounds for every fixed derivative; individual sides need not be properly supported. Base change assumes properness of the original support over the output and excludes precisely horizontal wavefront covectors killed by the analytic base map. Finite kernel chains require joint support properness and the triviality of every zero-ended extended-relation path for every contiguous block. A support zero belongs to the extended relation only over actual support, and every intermediate covector may be zero. \end{standing}
@@ -5972,7 +7092,8 @@ Deduce that a real distribution on the line which is not analytic near \(x_0\) h
 \textbf{Solution.} Conjugation preserves the common compact finite-order bound, and direct evaluation of the exponential gives \(\widehat{\overline v_N}(\xi)=\overline{\widehat v_N(-\xi)}\). Thus witnesses on \(\Gamma\) for \(u\) give witnesses on \(-\Gamma\) for \(\overline u\). Apply the same implication a second time, using \(\overline{\overline u}=u\), to obtain equality. For real \(u\), its wavefront set is therefore symmetric. Theorem 5 supplies at least one nonzero covector over \(x_0\), and symmetry and conicity supply both rays.
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}cones-\allowbreak{}and-\allowbreak{}derivative-\allowbreak{}growth-\allowbreak{}wavefronts.\allowbreak{}md:\allowbreak{}472-\allowbreak{}480}
-\unituses{\ref{ma:growth-wavefront-singular-support-projection}, \ref{ma:derivative-growth-wavefront-definition}, \ref{ma:bounded-compact-distribution-sequences}}\end{unitnotes}
+\unituses{\ref{ma:growth-wavefront-singular-support-projection}, \ref{ma:derivative-growth-wavefront-definition}, \ref{ma:bounded-compact-distribution-sequences}}
+\unitalso{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}exact-\allowbreak{}waves-\allowbreak{}on-\allowbreak{}a-\allowbreak{}single-\allowbreak{}light-\allowbreak{}ray.\allowbreak{}md:\allowbreak{}154-\allowbreak{}154; AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}exact-\allowbreak{}waves-\allowbreak{}on-\allowbreak{}a-\allowbreak{}single-\allowbreak{}light-\allowbreak{}ray.\allowbreak{}md:\allowbreak{}162-\allowbreak{}162}\end{unitnotes}
 \begin{standing}X is open in R\textasciicircum{}n, n>=1. Fourier transform uses exp(-ix dot xi) and inverse factor(2pi)\textasciicircum{}-n. Pairings are complex bilinear. L is positive nondecreasing with L0=1, k<=Lk and L(k+1)<=Q Lk. Frequency cones are positive-\allowbreak{}scaling-\allowbreak{}invariant subsets of nonzero real covectors; angular closure means closure on the unit sphere. L-regularity uses a strongly bounded E-prime sequence with one compact support and uniform finite order, equal to u on one fixed neighborhood and satisfying A(B L\_N/|xi|)\textasciicircum{}N on one open cone. A controlled amplitude has one compact support and, for each fixed alpha, bounds C\_alpha(B\_alpha L\_N)\textasciicircum{}|beta| for derivatives alpha+beta with|beta|<=N. Ordinary smooth wavefront instead uses one fixed cutoff and arbitrary rapid-decay powers.\end{standing}
 \begin{lemma}[Derivative-growth wavefront is relatively closed and positively conic\unittag{04SD}]\label{ma:growth-wavefront-closed-and-conic}
 The complement of the regular pairs is \(\operatorname{WF}_L(u)\). It is closed in \(X\times(\mathbb R^n\setminus\{0\})\) and conic in the second variable: a witness in (3) works throughout the product \(U\times\Gamma\). With \(L_k=k+1\), write \(\operatorname{WF}_A\), the analytic wavefront set. With \(L_k=(k+1)^s\), \(s\ge1\), this is the Gevrey wavefront set of order \(s\).
@@ -6355,7 +7476,8 @@ Combining (D4) with the carrier bound for \(\partial_j(a-a_y)\) gives exactly th
 At a pair outside \(W(u)\), take the fine conic decomposition (T3) with every singular cone excluding the given covector. Differentiating its sides preserves their approach cones; the analytic remainder remains analytic. The boundary bound and the sum rule prove \(W(\partial^\alpha u)\subset W(u)\). Analytic multiplication has this same wavefront inclusion by Theorem 4 of the preceding pullback lesson. Applying it to every coefficient and summing proves (D2).
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tensor-\allowbreak{}directions-\allowbreak{}and-\allowbreak{}admissible-\allowbreak{}hyperfunction-\allowbreak{}products.\allowbreak{}md:\allowbreak{}66-\allowbreak{}74}
-\unituses{\ref{ma:analytic-functionals-admit-derivatives-local-analytic-multipliers-tensors-transport-and-convolution-with-exact-carrier-bounds-an01}, \ref{ma:differentiation-analytic-multiplication-tensor-products-and-analytic-scalar-pullback-act-canonically-on-hyperfunctions-an01}, \ref{ma:every-holomorphic-wedge-function-has-a-unique-growth-free-hyperfunction-boundary-class-an01}, \ref{ma:a-holomorphic-side-with-zero-hyperfunction-boundary-vanishes-on-every-component-reached-from-that-edge-an01}, \ref{ma:a-growth-free-holomorphic-boundary-has-analytic-wavefront-in-the-positive-dual-cone-an01}, \ref{ma:finite-closed-conic-covers-give-exact-hyperfunction-splitting-and-its-full-common-wavefront-ambiguity-an01}, \ref{ma:analytic-multiplication-commutes-with-holomorphic-boundaries-and-cannot-enlarge-hyperfunction-analytic-wavefront-an01}, \ref{ma:polydisk-cauchy-power-series}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:signed-substitution-and-integration-by-parts}}\end{unitnotes}
+\unituses{\ref{ma:analytic-functionals-admit-derivatives-local-analytic-multipliers-tensors-transport-and-convolution-with-exact-carrier-bounds-an01}, \ref{ma:differentiation-analytic-multiplication-tensor-products-and-analytic-scalar-pullback-act-canonically-on-hyperfunctions-an01}, \ref{ma:every-holomorphic-wedge-function-has-a-unique-growth-free-hyperfunction-boundary-class-an01}, \ref{ma:a-holomorphic-side-with-zero-hyperfunction-boundary-vanishes-on-every-component-reached-from-that-edge-an01}, \ref{ma:a-growth-free-holomorphic-boundary-has-analytic-wavefront-in-the-positive-dual-cone-an01}, \ref{ma:finite-closed-conic-covers-give-exact-hyperfunction-splitting-and-its-full-common-wavefront-ambiguity-an01}, \ref{ma:analytic-multiplication-commutes-with-holomorphic-boundaries-and-cannot-enlarge-hyperfunction-analytic-wavefront-an01}, \ref{ma:polydisk-cauchy-power-series}, \ref{ma:flat-function-euclidean-cutoffs}, \ref{ma:signed-substitution-and-integration-by-parts}}
+\unitalso{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}noncharacteristic-\allowbreak{}equations-\allowbreak{}for-\allowbreak{}hyperfunctions.\allowbreak{}md:\allowbreak{}25-\allowbreak{}30}\end{unitnotes}
 
 \section{Hyperfunction directional localization}
 \begin{standing}Euclidean n>=1; S has ordinary unnormalized surface measure, two unit masses when n=1. Analytic functionals pair complex-linearly with entire tests and are bounded on every complex carrier neighborhood. Angular convergence is in every such carrier seminorm, not merely testwise. U is holomorphic on the unit tube. V is bounded open with arbitrary boundary; admissible angular sets have continuation at every real boundary point. Finite complex Borel measures have compact admissible support. Splitting is on bounded open X; its closed cones in the punctured cotangent space may be empty or nonconvex. Convex geometry instead includes zero, uses the positive dual, and assumes pointedness where stated. Holomorphic sides are actual local wedge germs; a full-space approach cone means an ordinary holomorphic germ with analytic trace. No polynomial growth, quotient topology, canonical angular decomposition or quotient descent of individual angular operators is asserted. \end{standing}
@@ -7926,6 +9048,39 @@ The closed set \(S=\operatorname{supp}u\) has nonempty complement. If it were no
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}from-\allowbreak{}wavefront-\allowbreak{}cones-\allowbreak{}to-\allowbreak{}holomorphic-\allowbreak{}wedges.\allowbreak{}md:\allowbreak{}223-\allowbreak{}223}
 \unituses{\ref{ma:every-support-boundary-point-on-a-line-has-both-analytic-wavefront-directions-an01}, \ref{ma:real-completeness-and-field-uniqueness}}\end{unitnotes}
+\begin{standing}D=−i∂, P is a nonzero complex polynomial of degree m in n real variables, and P\_m is its highest homogeneous part. A real affine hyperplane with nonzero normal ν is characteristic if P\_m(ν)=0. All solutions are distributions unless specified. Fix a real N≠0 with P\_m(N)=0 and independent real Z, a holomorphic correction T with P(sN+T(s)Z)=0, |T(s)|≤C|s|\textasciicircum{}α, and 0≤α<ρ<1 in the upper contour region. For sufficiently large fixed τ, u(x)=∫\_\allowbreak{}\{ℝ+iτ\}exp(i(x·N)s+i(x·Z)T(s)−(s/\allowbreak{}i)\textasciicircum{}ρ)ds uses the right-half-plane branch. The preceding construction gives a smooth u with support exactly \{x·N≤0\} and holomorphic continuation on Re(x·N)<0.\end{standing}
+\begin{proposition}[Exact analytic conormals of the flat solution supported on a characteristic half-space\unittag{0FIM}]\label{ma:ramified-halfspace-solution-exact-analytic-wavefront}
+This particular solution satisfies
+\begin{equation*}
+\operatorname{WF}_A(u)
+   =\{(x,tN):x\cdot N=0,\ t\in\mathbb R\setminus\{0\}\}.
+\tag{4}
+\end{equation*}
+Its ordinary smooth wavefront set is empty.
+\end{proposition}
+\begin{proof}
+Split (3) into \(\sigma\ge0\) and \(\sigma\le0\), where \(s=\sigma+i\tau\), and replace the real argument \(x\) by \(z=x+iy\). On the positive part the real contribution of \(i(z\cdot N)s\) is
+\begin{equation*}
+-\tau(x\cdot N)-\sigma(y\cdot N).
+\tag{5}
+\end{equation*}
+Thus, for \(y\cdot N\ge0\), bounded \(x\) and bounded \(y\), the modulus of the integrand is at most
+\begin{equation*}
+C_K\exp\{C_K'|s|^\alpha-c_\rho|s|^\rho\},
+ \qquad c_\rho=\cos(\pi\rho/2)>0.
+\tag{6}
+\end{equation*}
+The term containing \(z\cdot Z\) is bounded in absolute real part by a constant times \(|s|^\alpha\). Every fixed derivative in \(z\) adds only a polynomial in \(s,T(s)\). Because \(\alpha<\rho\), the bound and all these polynomial multiples are integrable, uniformly on every such bounded parameter set. Dominated difference quotients show that the positive integral \(F_+(z)\) is holomorphic when \(y\cdot N>0\). They also show convergence, with every fixed real derivative, to a smooth boundary \(u_+\) as \(y\to0\) through that half-space. The same estimate gives a \textbf{uniform bound} for all small \(y\) in the cone, including directions approaching its edge; this is the earlier boundary theorem's growth condition with exponent zero.
+
+For the negative part, \(-\sigma(y\cdot N)\le0\) when \(y\cdot N\le0\). The identical argument gives \(F_-\) in that opposite tube with smooth boundary \(u_-\), and \(u=u_++u_-\).
+
+The positive dual of \(\{y:y\cdot N>0\}\) is \(\{tN:t\ge0\}\). To check it, write any covector as \(tN+\eta\), with \(\eta\cdot N=0\). If \(\eta\ne0\), the vectors \(y=N-M\eta\) remain in the cone and have negative pairing with that covector for large \(M\). Thus a dual covector has \(\eta=0\); testing \(y=N\) then gives \(t\ge0\). The reverse inclusion is immediate. The negative cone has dual \(\{tN:t\le0\}\).
+
+U075 Theorem 2 and the analytic sum rule now put \(\operatorname{WF}_A(u)\) in the two normal rays over all real base points. Analyticity on the negative half-space and vanishing on the positive half-space remove all bases except the boundary. At each boundary point, the support is exactly the closed negative half-space, so \(N\) is an exterior support normal. The both-sign support theorem of U085 gives both \(N\) and \(-N\) in the analytic wavefront. Positive conicity gives every \(tN\), \(t\ne0\). This proves (4). Smoothness, already proved for (3), gives the empty ordinary wavefront set.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}characteristic-\allowbreak{}planes-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}domain-\allowbreak{}uniqueness.\allowbreak{}md:\allowbreak{}33-\allowbreak{}39}
+\unitcredit{Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators I, second edition, 2003 reprint, §8.6, remark following Theorem 8.6.7, pp. 312–313} (1990 (2nd ed.; 2003 reprint))}
+\unituses{\texttt{AN-\allowbreak{}01/\allowbreak{}characteristic-\allowbreak{}half-\allowbreak{}spaces-\allowbreak{}and-\allowbreak{}ramified-\allowbreak{}roots\#\allowbreak{}5}, \ref{ma:holomorphic-boundaries-have-analytic-wavefront-in-the-positive-dual-cone}, \ref{ma:growth-wavefront-singular-support-projection}, \ref{ma:growth-wavefront-under-algebra-and-differentiation}, \ref{ma:support-boundary-both-analytic-normal-signs}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
 
 \section{Support uniqueness examples}
 \begin{standing}The dimension n is at least one and all distribution pairings are complex-linear. Fourier transform uses exp(-i x dot xi). Gamma is a nonempty open convex cone invariant under positive scaling, with the full space allowed; Gamma-star consists of covectors having nonnegative pairing with every vector of Gamma. Gamma\_1 is a nonempty open convex cone whose nonzero closed directions lie inside Gamma. In dimension one Gamma\_1 may equal Gamma. Real localization sets X\_1 have compact closure in X. A growth sequence L is positive nondecreasing, L\_0=1, k<=L\_k and L\_(k+1)<=Q L\_k. Spherical representations use ordinary area, boundary values B\_omega at x+i omega, and the opposite-point direction x-i theta. \end{standing}
@@ -8003,7 +9158,8 @@ Differentiation is conically continuous: \(\phi\partial_k w=\partial_k(\phi w)-(
 Both wavefront sets are closed conic subsets of the cotangent bundle with the zero covectors removed. Their projections are respectively the smooth and analytic singular supports; the latter lies in the support. Differential operators do not increase either wavefront set. Elliptic regularity at a covector means
 \end{proposition}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}boundary-\allowbreak{}distance-\allowbreak{}and-\allowbreak{}propagation.\allowbreak{}md:\allowbreak{}71-\allowbreak{}71}
-\unituses{\ref{ma:growth-wavefront-closed-and-conic}, \ref{ma:growth-wavefront-singular-support-projection}}\end{unitnotes}
+\unituses{\ref{ma:growth-wavefront-closed-and-conic}, \ref{ma:growth-wavefront-singular-support-projection}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}directions-\allowbreak{}of-\allowbreak{}holomorphic-\allowbreak{}boundaries.\allowbreak{}md:\allowbreak{}392-\allowbreak{}394}\end{unitnotes}
 
 \section{Zero middle kernel relations}
 \begin{standing}Euclidean open sets carry scalar complex-linear hyperfunctions and ordinary Lebesgue fiber density. R(K) primes the input sign: raw(x,y;xi,-eta) corresponds to(x,xi;y,eta). Its joint covector is nonzero, but either endpoint and any matched middle covector may be zero. The extended relation adds joint zero exactly over supp(K), never as a singularity. Endpoint-axis sets A(K),B(K) have nonzero displayed covectors and need not be closed without proper support. Kernel action requires properness of the intersected actual support over output; contraction requires properness of the joint support over both exterior bases. Proper convolution requires total addition proper on actual supports. Finite associativity assumes nonempty original supports, or separately admitted intermediate operations for zero factors. \end{standing}
@@ -8026,3 +9182,476 @@ A point delta in two dimensions has every nonzero ordinary covector: its localiz
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}singular-\allowbreak{}inputs-\allowbreak{}and-\allowbreak{}zero-\allowbreak{}covectors-\allowbreak{}in-\allowbreak{}hyperfunction-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}302-\allowbreak{}308}
 \unituses{\ref{ma:two-hyperfunction-kernels-contract-over-a-proper-joint-support-with-the-full-supported-relation-composition-including-zero-middle-covectors-an01}, \ref{ma:restriction-of-a-two-kernel-tensor-to-its-matching-middle-diagonal-equals-the-admissible-product-of-the-two-projected-kernels-an01}, \ref{ma:independent-noncharacteristic-analytic-pullbacks-commute-with-the-actual-hyperfunction-tensor-an01}, \ref{ma:the-nonopposition-condition-defines-a-local-hyperfunction-product-with-exact-supported-zero-wavefront-bound-and-full-leibniz-calculus-an01}, \ref{ma:properly-supported-hyperfunctions-have-a-representative-independent-local-fiber-integral-agreeing-with-the-existing-distribution-integral-an01}, \ref{ma:dirac-wavefront-at-every-growth-scale}, \ref{ma:projection-pullback-detects-every-hyperfunction-support-point-and-analytic-wavefront-covector-at-every-fiber-point-an01}}\end{unitnotes}
+
+\section{Simultaneous realization of derivative-growth wavefront sets}
+\begin{standing}An admissible scale is positive and nondecreasing, with L₀=1, k≤Lₖ and Lₖ₊₁≤Q Lₖ for one fixed Q. WF\_L denotes its derivative-growth wavefront, WF\_A uses Lₖ=k+1, and WF is the ordinary smooth wavefront. Conicity means positive scaling in the nonzero covector.\end{standing}
+\begin{construction}[Dense unit covector pairs and summable coefficients with a strict tail bound\unittag{0FIN}]\label{ma:dense-unit-covector-selection-and-geometric-tail-control}
+A cone is invariant under multiplication of its covector by every positive number. Let \(S\) be a closed conic subset of \(\mathbb R^n\times(\mathbb R^n\setminus\{0\})\), and write
+
+\begin{equation*}
+S_1=S\cap(\mathbb R^n\times S^{n-1}).
+\tag{5}
+\end{equation*}
+\end{construction}
+\begin{proof}
+It is closed in the unit-direction space. Suppose initially that it is nonempty. Choose distinct pairs \((x_j,\theta_j)\), indexed either by \(1\le j\le J<\infty\) or by all positive integers, whose set is dense in \(S_1\). Here is the elementary selection argument. Rational numbers are countable by listing their integer numerators and positive denominators in finite boxes of increasing size; finite tuples are countable by the same finite-box enumeration. Thus ambient rational-center, positive rational-radius balls are countable. They form a base: inside any open ball about a point, choose a rational center sufficiently close to that point, then a positive rational radius larger than that distance but small enough that the new ball remains inside the original ball. Density of the rationals is proved in Section 12 of the metric foundation. Intersecting these balls with the unit-direction space gives its countable base. Select a point from every such ball meeting \(S_1\), using the countable choice in the foundational assumptions, and remove repetitions. Every relative neighborhood contains one of these basis sets and therefore a selected point. If only finitely many distinct points result, keep that finite list. No infinite list without repetitions is required for a finite set.
+
+Choose \(c_j=4^{-j}\). In either the finite or infinite case,
+
+\begin{equation*}
+\sum_j c_j\le\frac13,\qquad
+ \sum_{j>k}c_j\le\frac{c_k}{3}.
+\tag{6}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}prescribing-\allowbreak{}every-\allowbreak{}singular-\allowbreak{}direction.\allowbreak{}md:\allowbreak{}55-\allowbreak{}62; AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}prescribing-\allowbreak{}every-\allowbreak{}singular-\allowbreak{}direction.\allowbreak{}md:\allowbreak{}64-\allowbreak{}70}
+\unituses{\ref{ma:countable-euclidean-bases-local-finiteness}, \ref{ma:zorn-choice-and-baire-recursion}}\end{unitnotes}
+\begin{standing}For n≥1 in ℝⁿ, use Fourier kernel exp(−ix·ξ) and inverse factor (2π)⁻ⁿ. With ordinary sphere area σ (two unit atoms for n=1), set I(ξ)=∫exp(−ω·ξ)dσ(ω).\allowbreak{} On T=\{|Im z|<1\}, K is the inverse Fourier integral of 1/I at z. Its continuation is defined on Q=\{z:z·z∉(−∞,−1]\}, using the complex bilinear square. An admissible scale is positive and nondecreasing, with L₀=1, k≤Lₖ and Lₖ₊₁≤Q Lₖ for one fixed Q. WF\_L denotes its derivative-growth wavefront, WF\_A uses Lₖ=k+1, and WF is the ordinary smooth wavefront. Conicity means positive scaling in the nonzero covector.\end{standing}
+\begin{theorem}[One distribution realizes a closed conic set as its smooth, analytic and all admissible wavefront sets\unittag{0FIO}]\label{ma:common-realization-smooth-analytic-and-admissible-wavefronts}
+Let \(X\subset\mathbb R^n\) be any open set, and let \(S\) be relatively closed and conic in \(X\times(\mathbb R^n\setminus\{0\})\). There is a complex distribution \(u\in\mathcal D'(X)\) such that
+
+\begin{equation*}
+\operatorname{WF}(u)=\operatorname{WF}_L(u)
+                     =\operatorname{WF}_A(u)=S
+           \quad\hbox{for every admissible }L.
+\tag{16}
+\end{equation*}
+
+When \(X=\mathbb R^n\), \(u\) can be chosen tempered. More generally the construction on any \(X\) can be obtained by restricting a tempered distribution on \(\mathbb R^n\).
+\end{theorem}
+\begin{proof}
+If \(S\) is empty, take \(u=0\); zero Fourier witnesses prove every stated wavefront empty. Otherwise use (7) and the tempered distribution of Lemma 2. Lemma 3 and the exact smooth boundary characterization in Theorem 3 of the preceding lesson put every selected \((x_k,\theta_k)\) in \(\operatorname{WF}(u)\). That wavefront is closed and conic. Density of the selected pairs in \(S_1\), followed by positive scaling, gives \(S\subset\operatorname{WF}(u)\).
+
+Lemma 4 and the analytic extension part of the same characterization exclude every unit pair outside \(S_1\) from \(\operatorname{WF}_A(u)\). Conicity gives \(\operatorname{WF}_A(u)\subset S\). The already proved comparison
+
+\begin{equation*}
+\operatorname{WF}(u)\subset\operatorname{WF}_L(u)
+                         \subset\operatorname{WF}_A(u)
+\tag{17}
+\end{equation*}
+
+places every intermediate set between these equal endpoints. The same one \(u\) works for every admissible \(L\), without choosing a new sequence or constants for each class. \(\square\)
+
+\textbf{Proof on an arbitrary open set.} Take the closure \(\overline S\) in \(\mathbb R^n\times(\mathbb R^n\setminus\{0\})\). Relative closedness means
+
+\begin{equation*}
+\overline S\cap\bigl(X\times(\mathbb R^n\setminus\{0\})\bigr)=S.
+\tag{18}
+\end{equation*}
+
+It remains conic: positive scaling is a homeomorphism carrying \(S\) onto itself, hence carrying its closure onto itself. The whole-space result gives a tempered \(v\) with all its wavefront sets equal to \(\overline S\). Set \(u=v|_X\).
+
+For clarity, restriction preserves the precise local wavefront set in each class. Near any \(x_0\in X\), choose a compact cutoff supported inside \(X\) and equal to one on a smaller neighborhood. The controlled localization theorem in the conic lesson moves each \(L\)-witness into that compact neighborhood, retaining boundedness and its conic estimate on a smaller cone. The resulting compact distributions extend by zero to the whole space with the same finite-order bound. Conversely a global witness can be localized in that neighborhood and read as a witness on \(X\). For ordinary smooth wavefront the corresponding operation is the fixed-cutoff Fourier convolution estimate proved in the preceding lesson, Lemma 2 and Exercise 5. Thus restriction gives intersection with the cotangent bundle over \(X\), for every wavefront in (16). Equation (18) proves the assertion. The argument includes disconnected or empty open sets and does not identify \(X\) with \(\mathbb R^n\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}prescribing-\allowbreak{}every-\allowbreak{}singular-\allowbreak{}direction.\allowbreak{}md:\allowbreak{}176-\allowbreak{}185}
+\unitcredit{Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators I, 2nd ed. (1990), Springer reprint, §8.4, Theorem 8.4.14} (2003)}
+\unituses{\ref{ma:dense-unit-covector-selection-and-geometric-tail-control}, \ref{ma:tempered-representation-by-summable-shifted-spherical-kernels}, \ref{ma:selected-opposite-boundary-direction-spherical-series-blowup}, \ref{ma:uniform-spherical-series-continuation-off-prescribed-directions}, \ref{ma:the-spherical-boundary-regularity-locus-is-exactly-the-complement-of-each-wavefront-class-an01}, \ref{ma:local-compact-extensions-give-a-cutoff-independent-spherical-test-of-wavefront-regularity-an01}, \ref{ma:smooth-wavefront-localization-survives-a-smaller-cutoff-and-finite-sums-an01}, \ref{ma:growth-wavefront-local-transfer}, \ref{ma:growth-wavefront-scale-comparison}}\end{unitnotes}
+
+\section{Gaussian growth and singular fiber geometry}
+\begin{standing}Use Euclidean coordinates on Rⁿ, complex-linear pairings, D\_j=−i∂\_j and the negative-\allowbreak{}exponential Fourier transform. Identify vectors and covectors inside a fixed fiber by the Euclidean scalar product. At a support point x₀ (translated to 0 for dilations), F is the punctured analytic wavefront fiber of the local hyperfunction u, W=F∪\{0\}, and h\_\allowbreak{}W(η)=(|η|²−d(η,−W)²)/\allowbreak{}2.\allowbreak{} Use a compact representative and u\_δ(x)=u(δx). G\_λ is its Gaussian pairing with exp(−λΣ(z\_\allowbreak{}j−y\_\allowbreak{}j)²/\allowbreak{}2).\allowbreak{}\end{standing}
+\begin{theorem}[Gaussian growth of dilated hyperfunctions from the singular cotangent fiber\unittag{0FIP}]\label{ma:rescaled-hyperfunction-gaussian-growth-from-singular-fiber}
+Let \(K\subset\mathbb C^n\) be compact and let \(\Phi\) be continuous on a neighborhood of \(K\), with
+\begin{equation*}
+\Phi(z)>h_W(\operatorname{Im}z)\qquad(z\in K).
+\tag{T7}
+\end{equation*}
+There is \(\delta_0>0\) such that, for every \(0<\delta<\delta_0\), a constant \(C_\delta>0\) satisfies
+\begin{equation*}
+|G_\lambda u_\delta(z)|\le C_\delta e^{\lambda\Phi(z)}
+ \qquad(z\in K,\ \lambda>0).
+\tag{T8}
+\end{equation*}
+No uniform bound on \(C_\delta\) as \(\delta\downarrow0\) is asserted.
+\end{theorem}
+\begin{proof}
+Cover the unit sphere by finitely many small closed spherical caps whose cones \(\Gamma_j\) are convex and pointed. The closed-cone decomposition gives local summands with wavefronts confined to these cones, and holomorphic representatives on wedges with imaginary direction in \(G_j=\operatorname{int}\Gamma_j^*\). On a smaller common real neighborhood \(X\) of \(0\), choose compact representatives of all the summands. Their sum differs from \(u\) by a compact hyperfunction zero on \(X\).
+
+A cone missing \(F\) gives a summand whose entire fiber at \(0\) is regular. That summand is analytic on a smaller neighborhood by the analytic-singular-support theorem, so it has a representative holomorphic on a full small complex tube. There are finitely many such shrinkings. The other cones meet \(F\). Let \(C\) be their union, with \(0\) adjoined.
+
+We first control how much the cones enlarge \(W\). Suppose their angular diameters are at most \(\varepsilon\), and \(|\eta|\le R\). A nearest point \(q\) in \(-C\) can be chosen with \(|q|\le2R\), using \(0\) as competitor. If \(q\ne0\), its cone meets \(F\); at the same radius there is a point \(q'\in-W\) with \(|q-q'|\le2R\varepsilon\). Thus
+\begin{equation*}
+0\le d(\eta,-W)-d(\eta,-C)\le2R\varepsilon.
+\tag{T9}
+\end{equation*}
+If \(C=\{0\}\), all summands are analytic and the same conclusion is immediate. Both distances are at most \(R\), so their squared difference tends to zero uniformly on bounded \(\eta\)-sets as the caps shrink. The positive minimum of \(\Phi-h_W\) on \(K\) therefore permits a finite decomposition for which
+\begin{equation*}
+h_C(\operatorname{Im}z)<\Phi(z)\qquad(z\in K).
+\tag{T10}
+\end{equation*}
+
+For a singular summand, (T4) gives
+\begin{equation*}
+\frac12d(\eta,G_j)^2
+ =\frac{|\eta|^2-d(\eta,-\Gamma_j)^2}{2}
+ \le h_C(\eta).
+\tag{T11}
+\end{equation*}
+Fix \(z_*\in K\), with \(\eta_*=\operatorname{Im}z_*\). Choose \(q\in G_j\) with \(|\eta_*-q|^2/2<\Phi(z_*)\). Take a small convex approach cone about \(q\) whose angular closure lies in \(G_j\). The wedge representative has a fixed positive height on this smaller cone over a sufficiently small real base. Intersecting the cone with a small ball gives a convex imaginary set \(\Omega\), with \(0\in\overline\Omega\). For all sufficiently small \(\delta\), \(\delta q\in\Omega\), hence
+\begin{equation*}
+\frac12d(\operatorname{Im}z,\Omega/\delta)^2
+ \le \frac12|\operatorname{Im}z-q|^2<\Phi(z)
+\tag{T12}
+\end{equation*}
+on a neighborhood of \(z_*\). A finite cover of \(K\), and the finite number of summands, give one real base and one upper bound for \(\delta\). This argument uses fixed heights only on strict approach cones.
+
+The other hypothesis in the Gaussian carrier estimate is
+\begin{equation*}
+\Phi(z)>
+ \frac{|\operatorname{Im}z|^2-d(\operatorname{Re}z,\mathbb R^n\setminus(X/\delta))^2}{2}.
+\tag{T13}
+\end{equation*}
+It holds uniformly on \(K\) for small \(\delta\), because \(X\) contains a ball about \(0\) and the displayed real distance tends to infinity. The carrier estimate now proves (T8) for each singular summand. For an analytic summand take \(\Omega\) to be a ball about \(0\); its dilates eventually contain every imaginary point in \(K\), so the imaginary distance is zero. Here \(\Phi>h_W\ge0\). Finally the zero-on-\(X\) remainder needs only (T13), by the zero-region part of the same carrier estimate. Sum the finitely many constants.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}tangent-\allowbreak{}support-\allowbreak{}and-\allowbreak{}analytic-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}63-\allowbreak{}74}
+\unitcredit{Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators I: Distribution Theory and Fourier Analysis, 2nd-edition reprint, Springer, §9.6, pp. 363–368} (2003)}
+\unituses{\ref{ma:orthogonal-cone-polar-distance-decomposition}, \ref{ma:real-distance-and-imaginary-displacement-give-a-uniform-gaussian-exponential-bound}, \ref{ma:gaussian-regularity-is-independent-of-the-compact-local-representative}, \ref{ma:angular-analytic-functional-integration-preserves-exactly-the-selected-possible-singular-directions-in-the-interior-an01}, \ref{ma:finite-closed-conic-covers-give-exact-hyperfunction-splitting-and-its-full-common-wavefront-ambiguity-an01}, \ref{ma:the-spherical-analytic-wavefront-of-a-hyperfunction-is-local-and-projects-exactly-onto-its-analytic-singular-support-an01}, \ref{ma:every-hyperfunction-with-wavefront-in-a-positive-dual-cone-has-a-unique-holomorphic-side-germ-an01}}\end{unitnotes}
+
+\section{Euler equations and tangential analytic wavefront}
+\begin{standing}X is an arbitrary open subset of ℝⁿ, n≥1, E=x·∇, λ∈ℂ, and distributional pairings are complex-linear with Fourier phase exp(−ix·ξ). Analytic absence requires a common-support, uniformly bounded compact-\allowbreak{}distribution sequence that agrees with u near the point and satisfies the conic Fourier estimates A\textasciicircum{}(N+1)N\textasciicircum{}N(1+|ξ|)\textasciicircum{}(−N).\allowbreak{}\end{standing}
+\begin{unit}[Euler eigendistributions have only radial-annihilating wavefront covectors and miss all nonzero sphere conormals\unittag{0FIQ}]\label{ma:euler-eigensolutions-tangential-covectors-and-sphere-conormal-exclusion-overview}
+On any open \(X\subset\mathbb R^n\), let
+\begin{equation*}
+E=x\cdot\nabla,\qquad Eu=\lambda u,\qquad \lambda\in\mathbb C .
+\tag{1}
+\end{equation*}
+The conclusion is
+\begin{equation*}
+\operatorname{WF}(u)\subseteq\operatorname{WF}_A(u)
+               \subseteq\{(x,\xi):\xi\ne0,\ x\cdot\xi=0\}.
+\tag{2}
+\end{equation*}
+This is an upper bound. Some solutions are analytic, some have angular singularities, and some have every covector at the origin.
+\end{unit}
+\begin{proof}
+At a nonzero point, the characteristic covectors form the hyperplane perpendicular to \(x\). At \(x=0\), the equation \(x\cdot\xi=0\) holds for every \(\xi\). No restriction on the shape of \(X\) is imposed: the proof is local.
+
+For a sphere \(|x|=a>0\), its conormal has the form \(\xi=t x\), \(t\ne0\). Then \(x\cdot\xi=t a^2\ne0\). Thus the wavefront bound is disjoint from the nonzero sphere conormal. This supplies the geometric hypothesis for a restriction theorem; the general operation theorem itself is a further result.
+
+\textbf{Proof.} If \(x_0\cdot\xi_0\ne0\), continuity gives a compact neighborhood \(K\) of \(x_0\), contained in \(X\), and a conic neighborhood \(\Gamma\) of \(\xi_0\) satisfying (10). Take the cutoffs (11) supported in its interior. The distribution \(u\) has some finite order \(m\) on this compact set:
+\begin{equation*}
+|u(\psi)|\leq B\max_{|\beta|\leq m}\sup_K|\partial^\beta\psi|
+                   \quad(\operatorname{supp}\psi\subset K).
+\tag{20}
+\end{equation*}
+For \(N\geq1\), set \(L=N+m\) and \(u_N=\chi_Lu\). These distributions agree with \(u\) on the common cutoff plateau, have common compact support, and have a common order and bound independent of \(N\), by the uniform low-order part of (11).
+
+Use Lemma 1.1 with \(g=\chi_L\), and apply (20) to its iterated test. Derivatives of the phase contribute at most \((1+r)^m\). Lemma 3.1 therefore gives
+\begin{equation*}
+|\widehat u_N(\xi)|
+   \leq C_m^{L+1}L^{L+m}r^{-L}(1+r)^m
+             \quad(\xi\in\Gamma,\ r=|\xi|>0).
+\tag{21}
+\end{equation*}
+For \(r\geq1\), \(r^{-L}(1+r)^m\leq2^m r^{-N}\). Moreover
+\begin{equation*}
+(N+m)^{N+2m}
+       \leq C_m^{N+1}N^{N+2m}.
+\tag{22}
+\end{equation*}
+For example \((1+m/N)^{N+2m}\leq e^m(1+m)^{2m}\). The fixed polynomial \(N^{2m}\) is absorbed into a larger exponential constant, using \(\log N\leq N\). Thus
+\begin{equation*}
+|\widehat u_N(\xi)|
+       \leq A^{N+1}N^N(1+|\xi|)^{-N}
+                         \quad(\xi\in\Gamma).
+\tag{23}
+\end{equation*}
+The replacement of \(r^{-N}\) by \((1+r)^{-N}\) costs \(2^N\) for \(r\geq1\). For \(r\leq1\), the common compact finite-order bound on \(u_N\) supplies (23) after increasing \(A\), as in the bounded-sequence criterion of {[}A{]}, Section 1.
+
+The criterion proves analytic absence at every point with \(x\cdot\xi\ne0\). Ordinary-wavefront inclusion is {[}A{]}, Theorem 3.1, proving (19). At \(x=0\) the condition \(x\cdot\xi=0\) holds for every covector; the theorem removes none there. \(\square\)
+
+\textbf{Corollary 4.2 (radial hypersurfaces are noncharacteristic for the wavefront bound).} Let \(\Sigma\subset X\) be an analytic hypersurface defined near a point by \(\rho=0\), with \(d\rho\ne0\), and suppose \(x\cdot\nabla\rho(x)\ne0\) on \(\Sigma\). Then neither wavefront set in (19) meets its nonzero conormal bundle.
+
+\textbf{Proof.} A conormal is \(\xi=t\nabla\rho(x)\), \(t\ne0\). Its radial pairing is \(x\cdot\xi=t\,x\cdot\nabla\rho(x)\ne0\), so Theorem 4.1 excludes it. For a sphere of radius \(a>0\), use \(\rho(x)=|x|^2-a^2\), giving \(x\cdot\xi=2ta^2\ne0\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}11-\allowbreak{}26}
+\unituses{\ref{ma:euler-eigendistribution-analytic-wavefront-radial-annihilator}, \ref{ma:euler-wavefront-disjoint-conormals-radially-transverse-hypersurfaces}}\end{unitnotes}
+\begin{standing}X is an arbitrary open subset of ℝⁿ, n≥1, E=x·∇, λ∈ℂ, and distributional pairings are complex-linear with Fourier phase exp(−ix·ξ). Analytic absence requires a common-support, uniformly bounded compact-\allowbreak{}distribution sequence that agrees with u near the point and satisfies the conic Fourier estimates A\textasciicircum{}(N+1)N\textasciicircum{}N(1+|ξ|)\textasciicircum{}(−N).\allowbreak{} At x₀≠0, an analytic forcing function or analytic zeroth-order coefficient is defined on a neighbourhood of x₀. All radial segments and analytic branches may be restricted to a smaller neighbourhood.\end{standing}
+\begin{unit}[Analytic forcing and an analytic zeroth-order potential preserve tangential wavefront exclusion away from the Euler origin\unittag{0FIR}]\label{ma:analytic-euler-forcing-and-potential-tangential-exclusion-overview}
+Suppose \((E-\lambda)u=f\) near \(x_0\ne0\), where \(f\) is analytic. Choose the transverse affine hyperplane through \(x_0\), with normal \(v=x_0\), and write
+\[
+ a=|x_0|^2,\qquad t_0(x)=a/(v\cdot x).
+\]
+The complete proof constructs the analytic particular solution
+\begin{equation*}
+w(x)=\int_{t_0(x)}^1 s^{-\lambda-1}f(sx)\,ds .
+\tag{16}
+\end{equation*}
+All arguments lie near \(x_0\), and the powers use the branch close to one. Differentiating along dilation gives \((E-\lambda)w=f\). Thus \(u-w\) solves the homogeneous equation and has the same analytic wavefront as \(u\). The bound (2) holds locally.
+
+An analytic zeroth-order potential is also allowed. For \((E-a(x))u=f\), choose an analytic \(\varphi\) with \(E\varphi=a\) by (16) at degree zero. Then
+\begin{equation*}
+v=e^{-\varphi}u,\qquad Ev=e^{-\varphi}f .
+\tag{17}
+\end{equation*}
+The analytic multiplier is nonvanishing, so it preserves analytic wavefront. Apply the analytic-forcing result to \(v\).
+\end{unit}
+\begin{proof}
+Put \(v=x_0\), \(a=|x_0|^2>0\), and choose a small neighborhood \(V\) of \(x_0\). The function
+\begin{equation*}
+t_0(x)=\frac{a}{v\cdot x}
+\tag{25}
+\end{equation*}
+is positive and close to one on \(V\). Shrink \(V\) so that the real segment \(s x\), between \(s=t_0(x)\) and \(s=1\), lies in the analytic neighborhood of \(f\). Define
+\begin{equation*}
+w(x)=\int_{t_0(x)}^1 s^{-\lambda-1}f(sx)\,ds .
+\tag{26}
+\end{equation*}
+An integral whose lower endpoint exceeds its upper endpoint has its usual signed meaning.
+
+We verify analyticity. Write \(s=t_0(x)+q(1-t_0(x))\), \(0\leq q\leq1\). Then
+\begin{equation*}
+w(x)=(1-t_0(x))
+       \int_0^1
+       \bigl[t_0(x)+q(1-t_0(x))\bigr]^{-\lambda-1}
+       f\bigl([t_0(x)+q(1-t_0(x))]x\bigr)\,dq .
+\tag{27}
+\end{equation*}
+The analytic power series of \(f\) extends to a complex polydisk about \(x_0\). On a smaller complex neighborhood of \(x_0\), \(t_0\) is holomorphic, and all the displayed brackets are uniformly close to one for \(q\in[0,1]\). Their powers use the convergent logarithm series near one. Their products with \(x\) stay uniformly inside the polydisk of \(f\). The integrand is therefore holomorphic in \(x\), continuous in \(q\), and uniformly bounded on a smaller closed complex polydisk times \([0,1]\).
+
+The successive circle formulas on that smaller polydisk give Taylor coefficient bounds uniform in \(q\), exactly the power-series calculation in {[}Holomorphic boundaries in convex cones{]}{[}T{]}, Section 3, formula (3.1). The coefficient series converges uniformly on every still smaller polydisk. Integrating its coefficients over \(q\) therefore gives a convergent holomorphic power series for (27). Its real restriction is analytic.
+
+For positive \(t\) close to one, \(t_0(tx)=t_0(x)/t\). Substitution \(s=t\sigma\) in (26) gives
+\begin{equation*}
+w(tx)=t^\lambda\int_{t_0(x)}^t s^{-\lambda-1}f(sx)\,ds .
+\tag{28}
+\end{equation*}
+Differentiating at \(t=1\) proves \(Ew=\lambda w+f\). All paths lie in the chosen local neighborhood; no global radial flow is assumed.
+
+Thus \(h=u-w\) solves \(Eh=\lambda h\) on a smaller neighborhood. Theorem 4.1 gives its tangential analytic-wavefront bound. Analytic functions have empty analytic wavefront by {[}A{]}, Corollary 2.3, and its finite-sum argument gives \(\operatorname{WF}_A(u)=\operatorname{WF}_A(h)\). This proves (24); ordinary inclusion gives the final assertion. \(\square\)
+
+\textbf{Proof.} Construction (26) with \(\lambda=0\) and forcing \(a\) gives a local analytic function \(\varphi\) with \(E\varphi=a\). Set \(v=e^{-\varphi}u\). The distributional product rule gives \(Ev=e^{-\varphi}(Eu-a u)=e^{-\varphi}f\), an analytic function. Apply Theorem 5.1 at degree zero. The multiplier and its reciprocal are analytic and nonvanishing, so {[}A{]}, Theorem 2.2, gives \(\operatorname{WF}_A(v)=\operatorname{WF}_A(u)\). Ordinary inclusion gives the ordinary exclusion as well.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}153-\allowbreak{}169}
+\unituses{\ref{ma:analytic-forcing-euler-equation-tangential-wavefront-off-origin}, \ref{ma:analytic-euler-zeroth-order-gauge-preserves-radial-wavefront-exclusion}}\end{unitnotes}
+\begin{standing}X is an arbitrary open subset of ℝⁿ, n≥1, E=x·∇, λ∈ℂ, and distributional pairings are complex-linear with Fourier phase exp(−ix·ξ). Analytic absence requires a common-support, uniformly bounded compact-\allowbreak{}distribution sequence that agrees with u near the point and satisfies the conic Fourier estimates A\textasciicircum{}(N+1)N\textasciicircum{}N(1+|ξ|)\textasciicircum{}(−N).\allowbreak{} For a compact K⊂X and a cone Γ with |x·ξ|≥d|ξ| on K×Γ, d>0, put aξ=(ix·ξ)⁻¹, c=n+λ and Qξ=aξ(E+c−1). Controlled cutoffs χ\_L are supported in int K and have one plateau, uniform low derivatives, and mixed bounds |∂\textasciicircum{}(α+β)χ\_\allowbreak{}L|≤C\_\allowbreak{}β(CL)\textasciicircum{}|α| for |α|≤L.\end{standing}
+\begin{theorem}[The smooth and analytic wavefront of an Euler eigendistribution annihilate the radial vector on any open domain\unittag{0FIS}]\label{ma:euler-eigendistribution-analytic-wavefront-radial-annihilator}
+For any \(\lambda\in\mathbb C\) and \(u\in\mathcal D'(X)\) satisfying \(Eu=\lambda u\),
+\begin{equation*}
+\operatorname{WF}(u)\subseteq\operatorname{WF}_A(u)
+             \subseteq\{(x,\xi):\xi\ne0,\ x\cdot\xi=0\}.
+\tag{19}
+\end{equation*}
+No conic or star-shaped hypothesis on \(X\) is required.
+\end{theorem}
+\begin{proof}
+If \(x_0\cdot\xi_0\ne0\), continuity gives a compact neighborhood \(K\) of \(x_0\), contained in \(X\), and a conic neighborhood \(\Gamma\) of \(\xi_0\) satisfying (10). Take the cutoffs (11) supported in its interior. The distribution \(u\) has some finite order \(m\) on this compact set:
+\begin{equation*}
+|u(\psi)|\leq B\max_{|\beta|\leq m}\sup_K|\partial^\beta\psi|
+                   \quad(\operatorname{supp}\psi\subset K).
+\tag{20}
+\end{equation*}
+For \(N\geq1\), set \(L=N+m\) and \(u_N=\chi_Lu\). These distributions agree with \(u\) on the common cutoff plateau, have common compact support, and have a common order and bound independent of \(N\), by the uniform low-order part of (11).
+
+Use Lemma 1.1 with \(g=\chi_L\), and apply (20) to its iterated test. Derivatives of the phase contribute at most \((1+r)^m\). Lemma 3.1 therefore gives
+\begin{equation*}
+|\widehat u_N(\xi)|
+   \leq C_m^{L+1}L^{L+m}r^{-L}(1+r)^m
+             \quad(\xi\in\Gamma,\ r=|\xi|>0).
+\tag{21}
+\end{equation*}
+For \(r\geq1\), \(r^{-L}(1+r)^m\leq2^m r^{-N}\). Moreover
+\begin{equation*}
+(N+m)^{N+2m}
+       \leq C_m^{N+1}N^{N+2m}.
+\tag{22}
+\end{equation*}
+For example \((1+m/N)^{N+2m}\leq e^m(1+m)^{2m}\). The fixed polynomial \(N^{2m}\) is absorbed into a larger exponential constant, using \(\log N\leq N\). Thus
+\begin{equation*}
+|\widehat u_N(\xi)|
+       \leq A^{N+1}N^N(1+|\xi|)^{-N}
+                         \quad(\xi\in\Gamma).
+\tag{23}
+\end{equation*}
+The replacement of \(r^{-N}\) by \((1+r)^{-N}\) costs \(2^N\) for \(r\geq1\). For \(r\leq1\), the common compact finite-order bound on \(u_N\) supplies (23) after increasing \(A\), as in the bounded-sequence criterion of {[}A{]}, Section 1.
+
+The criterion proves analytic absence at every point with \(x\cdot\xi\ne0\). Ordinary-wavefront inclusion is {[}A{]}, Theorem 3.1, proving (19). At \(x=0\) the condition \(x\cdot\xi=0\) holds for every covector; the theorem removes none there.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}583-\allowbreak{}589}
+\unituses{\ref{ma:transposed-euler-exact-phase-iteration-shifted-factors}, \ref{ma:iterated-euler-amplitude-single-analytic-scale-fixed-extra-derivatives}, \ref{ma:finite-convolution-cutoffs-have-uniform-low-and-controlled-high-derivatives}, \ref{ma:ordinary-wavefront-is-contained-in-analytic-wavefront}}\end{unitnotes}
+\begin{standing}X is an arbitrary open subset of ℝⁿ, n≥1, E=x·∇, λ∈ℂ, and distributional pairings are complex-linear with Fourier phase exp(−ix·ξ). Analytic absence requires a common-support, uniformly bounded compact-\allowbreak{}distribution sequence that agrees with u near the point and satisfies the conic Fourier estimates A\textasciicircum{}(N+1)N\textasciicircum{}N(1+|ξ|)\textasciicircum{}(−N).\allowbreak{}\end{standing}
+\begin{corollary}[An Euler eigendistribution has no conormal wavefront to any analytic hypersurface transverse to radial flow\unittag{0FIT}]\label{ma:euler-wavefront-disjoint-conormals-radially-transverse-hypersurfaces}
+\textbf{Corollary 4.2 (radial hypersurfaces are noncharacteristic for the wavefront bound).} Let \(\Sigma\subset X\) be an analytic hypersurface defined near a point by \(\rho=0\), with \(d\rho\ne0\), and suppose \(x\cdot\nabla\rho(x)\ne0\) on \(\Sigma\). Then neither wavefront set in (19) meets its nonzero conormal bundle.
+\end{corollary}
+\begin{proof}
+A conormal is \(\xi=t\nabla\rho(x)\), \(t\ne0\). Its radial pairing is \(x\cdot\xi=t\,x\cdot\nabla\rho(x)\ne0\), so Theorem 4.1 excludes it. For a sphere of radius \(a>0\), use \(\rho(x)=|x|^2-a^2\), giving \(x\cdot\xi=2ta^2\ne0\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}625-\allowbreak{}625}
+\unituses{\ref{ma:euler-eigendistribution-analytic-wavefront-radial-annihilator}}\end{unitnotes}
+\begin{standing}X is an arbitrary open subset of ℝⁿ, n≥1, E=x·∇, λ∈ℂ, and distributional pairings are complex-linear with Fourier phase exp(−ix·ξ). Analytic absence requires a common-support, uniformly bounded compact-\allowbreak{}distribution sequence that agrees with u near the point and satisfies the conic Fourier estimates A\textasciicircum{}(N+1)N\textasciicircum{}N(1+|ξ|)\textasciicircum{}(−N).\allowbreak{} At x₀≠0, an analytic forcing function or analytic zeroth-order coefficient is defined on a neighbourhood of x₀. All radial segments and analytic branches may be restricted to a smaller neighbourhood.\end{standing}
+\begin{theorem}[Analytic forcing for the shifted Euler equation away from the origin preserves the homogeneous tangential wavefront bound\unittag{0FIU}]\label{ma:analytic-forcing-euler-equation-tangential-wavefront-off-origin}
+Suppose \((E-\lambda)u=f\) near \(x_0\ne0\), with \(f\) analytic there. Then
+\begin{equation*}
+\operatorname{WF}_A(u)\cap\{(x,\xi):x\text{ near }x_0,\ x\cdot\xi\ne0\}
+                                    =\varnothing .
+\tag{24}
+\end{equation*}
+The same exclusion holds for ordinary wavefront.
+\end{theorem}
+\begin{proof}
+Put \(v=x_0\), \(a=|x_0|^2>0\), and choose a small neighborhood \(V\) of \(x_0\). The function
+\begin{equation*}
+t_0(x)=\frac{a}{v\cdot x}
+\tag{25}
+\end{equation*}
+is positive and close to one on \(V\). Shrink \(V\) so that the real segment \(s x\), between \(s=t_0(x)\) and \(s=1\), lies in the analytic neighborhood of \(f\). Define
+\begin{equation*}
+w(x)=\int_{t_0(x)}^1 s^{-\lambda-1}f(sx)\,ds .
+\tag{26}
+\end{equation*}
+An integral whose lower endpoint exceeds its upper endpoint has its usual signed meaning.
+
+We verify analyticity. Write \(s=t_0(x)+q(1-t_0(x))\), \(0\leq q\leq1\). Then
+\begin{equation*}
+w(x)=(1-t_0(x))
+       \int_0^1
+       \bigl[t_0(x)+q(1-t_0(x))\bigr]^{-\lambda-1}
+       f\bigl([t_0(x)+q(1-t_0(x))]x\bigr)\,dq .
+\tag{27}
+\end{equation*}
+The analytic power series of \(f\) extends to a complex polydisk about \(x_0\). On a smaller complex neighborhood of \(x_0\), \(t_0\) is holomorphic, and all the displayed brackets are uniformly close to one for \(q\in[0,1]\). Their powers use the convergent logarithm series near one. Their products with \(x\) stay uniformly inside the polydisk of \(f\). The integrand is therefore holomorphic in \(x\), continuous in \(q\), and uniformly bounded on a smaller closed complex polydisk times \([0,1]\).
+
+The successive circle formulas on that smaller polydisk give Taylor coefficient bounds uniform in \(q\), exactly the power-series calculation in {[}Holomorphic boundaries in convex cones{]}{[}T{]}, Section 3, formula (3.1). The coefficient series converges uniformly on every still smaller polydisk. Integrating its coefficients over \(q\) therefore gives a convergent holomorphic power series for (27). Its real restriction is analytic.
+
+For positive \(t\) close to one, \(t_0(tx)=t_0(x)/t\). Substitution \(s=t\sigma\) in (26) gives
+\begin{equation*}
+w(tx)=t^\lambda\int_{t_0(x)}^t s^{-\lambda-1}f(sx)\,ds .
+\tag{28}
+\end{equation*}
+Differentiating at \(t=1\) proves \(Ew=\lambda w+f\). All paths lie in the chosen local neighborhood; no global radial flow is assumed.
+
+Thus \(h=u-w\) solves \(Eh=\lambda h\) on a smaller neighborhood. Theorem 4.1 gives its tangential analytic-wavefront bound. Analytic functions have empty analytic wavefront by {[}A{]}, Corollary 2.3, and its finite-sum argument gives \(\operatorname{WF}_A(u)=\operatorname{WF}_A(h)\). This proves (24); ordinary inclusion gives the final assertion.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}633-\allowbreak{}639}
+\unituses{\ref{ma:transverse-radial-integral-local-analytic-right-inverse-euler-minus-lambda}, \ref{ma:euler-eigendistribution-analytic-wavefront-radial-annihilator}, \ref{ma:analytic-multiplier-cc-19-analytic-differential-operators-decrease-analytic-wavefront-and-analytic-functions-have-none}, \ref{ma:ordinary-wavefront-is-contained-in-analytic-wavefront}}\end{unitnotes}
+\begin{standing}X is an arbitrary open subset of ℝⁿ, n≥1, E=x·∇, λ∈ℂ, and distributional pairings are complex-linear with Fourier phase exp(−ix·ξ). Analytic absence requires a common-support, uniformly bounded compact-\allowbreak{}distribution sequence that agrees with u near the point and satisfies the conic Fourier estimates A\textasciicircum{}(N+1)N\textasciicircum{}N(1+|ξ|)\textasciicircum{}(−N).\allowbreak{} At x₀≠0, an analytic forcing function or analytic zeroth-order coefficient is defined on a neighbourhood of x₀. All radial segments and analytic branches may be restricted to a smaller neighbourhood.\end{standing}
+\begin{corollary}[An analytic variable zeroth-order coefficient in the Euler equation preserves radial wavefront exclusion off the origin\unittag{0FIV}]\label{ma:analytic-euler-zeroth-order-gauge-preserves-radial-wavefront-exclusion}
+Suppose \((E-a(x))u=f\) near a nonzero point, with \(a\) and \(f\) analytic. Then the tangential wavefront exclusion (24) holds there.
+\end{corollary}
+\begin{proof}
+Construction (26) with \(\lambda=0\) and forcing \(a\) gives a local analytic function \(\varphi\) with \(E\varphi=a\). Set \(v=e^{-\varphi}u\). The distributional product rule gives \(Ev=e^{-\varphi}(Eu-a u)=e^{-\varphi}f\), an analytic function. Apply Theorem 5.1 at degree zero. The multiplier and its reciprocal are analytic and nonvanishing, so {[}A{]}, Theorem 2.2, gives \(\operatorname{WF}_A(v)=\operatorname{WF}_A(u)\). Ordinary inclusion gives the ordinary exclusion as well.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}674-\allowbreak{}674}
+\unituses{\ref{ma:transverse-radial-integral-local-analytic-right-inverse-euler-minus-lambda}, \ref{ma:analytic-forcing-euler-equation-tangential-wavefront-off-origin}, \ref{ma:analytic-multiplier-cc-18-real-analytic-multiplication-cannot-introduce-analytic-wavefront-directions}, \ref{ma:ordinary-wavefront-is-contained-in-analytic-wavefront}}\end{unitnotes}
+\begin{standing}X is an arbitrary open subset of ℝⁿ, n≥1, E=x·∇, λ∈ℂ, and distributional pairings are complex-linear with Fourier phase exp(−ix·ξ). Analytic absence requires a common-support, uniformly bounded compact-\allowbreak{}distribution sequence that agrees with u near the point and satisfies the conic Fourier estimates A\textasciicircum{}(N+1)N\textasciicircum{}N(1+|ξ|)\textasciicircum{}(−N).\allowbreak{} At x₀≠0, an analytic forcing function or analytic zeroth-order coefficient is defined on a neighbourhood of x₀. All radial segments and analytic branches may be restricted to a smaller neighbourhood.\end{standing}
+\begin{construction}[The transverse radial integral gives a local analytic right inverse for E−λ at every nonzero base point\unittag{0FIW}]\label{ma:transverse-radial-integral-local-analytic-right-inverse-euler-minus-lambda}
+Put \(v=x_0\), \(a=|x_0|^2>0\), and choose a small neighborhood \(V\) of \(x_0\). The function
+\begin{equation*}
+t_0(x)=\frac{a}{v\cdot x}
+\tag{25}
+\end{equation*}
+is positive and close to one on \(V\). Shrink \(V\) so that the real segment \(s x\), between \(s=t_0(x)\) and \(s=1\), lies in the analytic neighborhood of \(f\). Define
+\begin{equation*}
+w(x)=\int_{t_0(x)}^1 s^{-\lambda-1}f(sx)\,ds .
+\tag{26}
+\end{equation*}
+An integral whose lower endpoint exceeds its upper endpoint has its usual signed meaning.
+
+For positive \(t\) close to one, \(t_0(tx)=t_0(x)/t\). Substitution \(s=t\sigma\) in (26) gives
+\begin{equation*}
+w(tx)=t^\lambda\int_{t_0(x)}^t s^{-\lambda-1}f(sx)\,ds .
+\tag{28}
+\end{equation*}
+Differentiating at \(t=1\) proves \(Ew=\lambda w+f\). All paths lie in the chosen local neighborhood; no global radial flow is assumed.
+\end{construction}
+\begin{proof}
+We verify analyticity. Write \(s=t_0(x)+q(1-t_0(x))\), \(0\leq q\leq1\). Then
+\begin{equation*}
+w(x)=(1-t_0(x))
+       \int_0^1
+       \bigl[t_0(x)+q(1-t_0(x))\bigr]^{-\lambda-1}
+       f\bigl([t_0(x)+q(1-t_0(x))]x\bigr)\,dq .
+\tag{27}
+\end{equation*}
+The analytic power series of \(f\) extends to a complex polydisk about \(x_0\). On a smaller complex neighborhood of \(x_0\), \(t_0\) is holomorphic, and all the displayed brackets are uniformly close to one for \(q\in[0,1]\). Their powers use the convergent logarithm series near one. Their products with \(x\) stay uniformly inside the polydisk of \(f\). The integrand is therefore holomorphic in \(x\), continuous in \(q\), and uniformly bounded on a smaller closed complex polydisk times \([0,1]\).
+
+The successive circle formulas on that smaller polydisk give Taylor coefficient bounds uniform in \(q\), exactly the power-series calculation in {[}Holomorphic boundaries in convex cones{]}{[}T{]}, Section 3, formula (3.1). The coefficient series converges uniformly on every still smaller polydisk. Integrating its coefficients over \(q\) therefore gives a convergent holomorphic power series for (27). Its real restriction is analytic.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}641-\allowbreak{}651; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}665-\allowbreak{}670}
+\unituses{\ref{ma:cauchy-bounds-cc-1-polydisk-cauchy-estimates-retain-the-anisotropic-radii-and-the-euclidean-ball-loss}, \ref{ma:cauchy-bounds-cc-2-compact-uniform-holomorphic-limits-and-fixed-contour-differentiation-preserve-all-stated-derivatives}}\end{unitnotes}
+\begin{exercise}[1. The transpose and phase signs, 10 points\unittag{0FIX}]\label{ma:dilation-equations-and-tangential-analytic-singularities-exercise-8}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{The transpose and phase signs, 10 points.} Derive (3) and (4) from tests. For \(n=3\), \(\lambda=-5+i\), write the exact first phase operator. Explain why division by \(x\cdot\xi\) is used only near a compact noncharacteristic test support.
+\end{enumerate}
+\end{exercise}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}175-\allowbreak{}175}\end{unitnotes}
+\begin{exercise}[2. Three exact iterations, 12 points\unittag{0FIY}]\label{ma:dilation-equations-and-tangential-analytic-singularities-exercise-9}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  \textbf{Three exact iterations, 12 points.} Compute \(Q_\xi^3\) in terms of \(a_\xi^3\) and a cubic polynomial in \(E\). Give all coefficients for arbitrary \(c\), and specialize to \(c=0\). Identify the error in replacing the shifted product by \((E+c-1)^3\).
+\end{enumerate}
+\end{exercise}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}176-\allowbreak{}176}\end{unitnotes}
+\begin{exercise}[3. Falling Euler derivatives, 12 points\unittag{0FIZ}]\label{ma:dilation-equations-and-tangential-analytic-singularities-exercise-10}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  \textbf{Falling Euler derivatives, 12 points.} In dimension two, expand \((E)_{\underline2}\) and \((E)_{\underline3}\) in ordinary partial derivatives. Derive the addition formula (7) at \(L=3\) and verify that \(b=c-1\) gives the polynomial from Exercise 2.
+\end{enumerate}
+\end{exercise}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}177-\allowbreak{}177}\end{unitnotes}
+\begin{exercise}[4. An exact cone witness, 14 points\unittag{0FJ0}]\label{ma:dilation-equations-and-tangential-analytic-singularities-exercise-11}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  \textbf{An exact cone witness, 14 points.} Let \(x_0=(3/5,4/5)\), let \(|x-x_0|\leq1/10\), and let unit \(\theta\) have angle at most \(\pi/12\) from \(e_1\). Prove \(x\cdot\theta>1/4\). Give a tangential covector at \(x_0\), and verify that every nonzero sphere conormal is excluded by the Euler bound.
+\end{enumerate}
+\end{exercise}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}178-\allowbreak{}178}\end{unitnotes}
+\begin{exercise}[5. Fixed-order coefficient derivatives, 12 points\unittag{0FJ1}]\label{ma:dilation-equations-and-tangential-analytic-singularities-exercise-12}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  \textbf{Fixed-order coefficient derivatives, 12 points.} Derive (17) of the complete proof for an arbitrary multi-index. Give a bound for derivatives through a fixed order \(m\), including the factor \(r^{-L}\) when \(\xi=r\theta\). Explain why the rising factorial has fixed length here.
+\end{enumerate}
+\end{exercise}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}179-\allowbreak{}179}\end{unitnotes}
+\begin{exercise}[6. The finite-order shift, 12 points\unittag{0FJ2}]\label{ma:dilation-equations-and-tangential-analytic-singularities-exercise-13}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{5}
+\tightlist
+\item
+  \textbf{The finite-order shift, 12 points.} If \(u\) has order \(m=2\) on the compact neighborhood, choose the iteration and cutoff indices for an analytic estimate of order \(N\). Bound the resulting frequency power and explain how \((N+2)^{N+4}\) is converted to the single analytic scale \(C^{N+1}N^N\). Verify the common finite-order bound of the localized sequence.
+\end{enumerate}
+\end{exercise}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}180-\allowbreak{}180}\end{unitnotes}
+\begin{exercise}[7. The complete positive-ray wavefront, 14 points\unittag{0FJ3}]\label{ma:dilation-equations-and-tangential-analytic-singularities-exercise-14}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{6}
+\tightlist
+\item
+  \textbf{The complete positive-ray wavefront, 14 points.} Prove the Euler equation and exact smooth/analytic fibers described in Example 2, including both signs of the normal covector and every covector at the endpoint. Derive the asymptotic (12) on an arbitrary cutoff equal to one there.
+\end{enumerate}
+\end{exercise}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}181-\allowbreak{}181}\end{unitnotes}
+\begin{exercise}[8. Analytic forcing can retain tangential singularities, 14 points\unittag{0FJ4}]\label{ma:dilation-equations-and-tangential-analytic-singularities-exercise-15}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{7}
+\tightlist
+\item
+  \textbf{Analytic forcing can retain tangential singularities, 14 points.} On \(X=\mathbb R^2\setminus0\), put \(\varphi(s,t)=s+t^2/2\) and \(u=e^\varphi(\log|(s,t)|+H(t))\). Compute \((E-(s+t^2))u\) and its analyticity. Determine the analytic wavefront of \(u\) on \(X\), using the Euler bound, analytic multiplication and the line-delta example, without assuming a general tensor-wavefront theorem. Then give the complete crossing fiber of Example 4.
+\end{enumerate}
+\end{exercise}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}dilation-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}tangential-\allowbreak{}analytic-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}182-\allowbreak{}182}\end{unitnotes}

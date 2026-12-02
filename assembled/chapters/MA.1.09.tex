@@ -77,6 +77,18 @@ At its singular set the meaning of (SP8) is the distribution defined by (SP7), o
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261011-\allowbreak{}symplectic-\allowbreak{}model-\allowbreak{}parametrices/\allowbreak{}symplectic-\allowbreak{}model-\allowbreak{}projectors-\allowbreak{}and-\allowbreak{}solvability.\allowbreak{}md:\allowbreak{}79-\allowbreak{}96}
 \unituses{\ref{ma:smp-fiber-kernels-3-run3}, \ref{ma:smp-fiber-kernels-31-run3}, \ref{ma:smp-fiber-kernels-32-run3}, \ref{ma:smp-fiber-kernels-33-run3}}\end{unitnotes}
+\begin{standing}In dimension n≥1 use D=−i∂, forward Fourier kernel exp(−ix·ξ), inverse (2π)\textasciicircum{}(−n)exp(ix·ξ), bilinear pairings and Euclidean sphere measure. P is a complex polynomial of order m≥1, with homogeneous principal part nonzero at every real ξ≠0. For the homogeneous case P=p, set q=m−n, take T and R as finite part and residue at λ=0 of |ξ|\textasciicircum{}λ/p(ξ), and set E=ℱ⁻¹T, Q=ℱ⁻¹R.\end{standing}
+\begin{example}[The planar biharmonic point kernel has logarithmic coefficient minus |x|²/(8π)\unittag{0EQT}]\label{ma:plane-biharmonic-fundamental-solution-negative-quadratic-log-coefficient}
+In dimension two take \(p(\xi)=|\xi|^4\), so \(q=2\). Rotational symmetry and \(\int_0^{2\pi}\cos^2\theta\,d\theta=\pi\) give
+\begin{equation*}
+Q(x)=-\frac{|x|^2}{8\pi},\qquad
+                         E(x)=\frac{|x|^2\log|x|}{8\pi}.
+\tag{4.3}
+\end{equation*}
+Here \(p(D)=\Delta^2\). Off zero, \(\Delta(|x|^2\log|x|)=4\log|x|+4\). This equality holds distributionally on all of the plane: in integration by parts outside a circle of radius \(\varepsilon\), the boundary terms have bounds \(C\varepsilon^2|\log\varepsilon|\) and \(C\varepsilon^3|\log\varepsilon|\), and tend to zero. Applying \(\Delta\) once more and using \(\Delta\log|x|=2\pi\delta_0\) gives \(\Delta^2E=\delta_0\). The dilation defect is \(t^2|x|^2\log t/(8\pi)=-t^2Q(x)\log t\), with exactly the sign in (3.4).
+\end{example}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}homogeneous-\allowbreak{}elliptic-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}scaling.\allowbreak{}md:\allowbreak{}219-\allowbreak{}225}
+\unituses{\texttt{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}homogeneous-\allowbreak{}elliptic-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}scaling\#\allowbreak{}3}, \ref{ma:laplace-point-kernels-planar-log-three-dimensional-inverse-radius}}\end{unitnotes}
 
 \section{Explicit model inverse kernels}
 \begin{standing}k>=1 is an integer, delta=1/(k+1), V(r)=r\textasciicircum{}(k+1)/\allowbreak{}(k+1), D=-i partial. Fibers act in complex L2(R,dr), linear-first. Fourier transformation in t has kernel exp(-it tau). Positive lambda is kept distinct from negative tau; parity and compact supports are stated in each component. This batch constructs actual fibers and two-dimensional distribution kernels; it does not yet prove their full wavefront or all-real ordinary Sobolev mapping. k is odd; positive and negative frequency kernels are related by the actual Hilbert adjoint.\end{standing}
@@ -215,7 +227,187 @@ Given a compact smooth test, choose a disk containing both its support and \(\ze
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}cauchy-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}limits.\allowbreak{}md:\allowbreak{}137-\allowbreak{}145}
 \unituses{\ref{ma:cauchy-pompeiu-relative-boundary}, \ref{ma:distribution-derivatives-and-smooth-multipliers-cauchy}}
-\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}cauchy-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}limits.\allowbreak{}md:\allowbreak{}66-\allowbreak{}74}\end{unitnotes}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}cauchy-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}limits.\allowbreak{}md:\allowbreak{}66-\allowbreak{}74; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}fundamental-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}active-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}233-\allowbreak{}242; AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms/\allowbreak{}real-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}symplectic-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}440-\allowbreak{}445}\end{unitnotes}
+\begin{standing}In Euclidean dimension d≥1 the Fourier phase is exp(−ix·ξ), the inverse factor is (2π)⁻ᵈ and the distributional pairing is complex bilinear. Lᵖ uses Lebesgue measure. In ℝ³ use (x,y,z) before and (x,y,τ) after Fourier transformation in z. Set k(x,y)=1/\allowbreak{}[2π(x+iy)] and L=∂ₓ+i∂ᵧ+∂²\_z. Strong convergence in the tempered dual is uniform convergence on bounded Schwartz test families.\end{standing}
+\begin{theorem}[A locally integrable tempered fundamental solution of ∂ₓ+i∂ᵧ+∂²\_z\unittag{0EQU}]\label{ma:cauchy-schrodinger-tempered-fundamental-solution-on-three-space}
+In original coordinates \((x,y,z)\in\mathbb R^3\), one tempered fundamental solution of
+\(L=\partial_x+i\partial_y+\partial_z^2\) is the locally integrable function
+
+\begin{equation*}
+\begin{gathered}
+E(x,y,z)=
+\\ \frac{e^{iz^2/(4y)-i\pi\operatorname{sgn}y/4}}
+{2\pi(x+iy)\sqrt{4\pi|y|}},
+\\ y\ne0,\quad LE=\delta_{(0,0,0)}.
+\end{gathered}
+\tag{D1}
+\end{equation*}
+
+The values on \(y=0\) do not affect this locally integrable representative.
+\end{theorem}
+\begin{proof}
+The full Cauchy source formula gives
+\(k(x,y)=1/[2\pi(x+iy)]\) and \((\partial_x+i\partial_y)k=\delta_{(0,0)}\). The factor is half the \(1/\pi z\) kernel because the operator is \(2\bar\partial\). Consider the mixed-coordinate tempered function
+
+\begin{equation*}
+V(x,y,\tau)=k(x,y)e^{-iy\tau^2}.
+\tag{D2}
+\end{equation*}
+
+The kernel \(1/\sqrt{x^2+y^2}\) is locally integrable, and polynomial weights make it integrable at infinity together with the remaining \(\tau\) coordinate. Hence \(k\otimes1\) is tempered. Every derivative of the modulus-one smooth factor is a polynomial in \(y,\tau\) times that factor; its multiplication preserves \(\mathcal S\) and is therefore defined on \(\mathcal S'\). Distributional product differentiation yields
+
+\begin{equation*}
+(\partial_x+i\partial_y-\tau^2)V=\delta_{(0,0)}\otimes1.
+\tag{D3}
+\end{equation*}
+
+Indeed \(i\partial_y e^{-iy\tau^2}=\tau^2e^{-iy\tau^2}\), which cancels the displayed negative multiplier, while multiplication at the point source evaluates the exponential at \(y=0\) and gives one.
+
+The exact partial inverse Fourier transform in \(\tau\), with coefficient \((2\pi)^{-1}\), converts the right side of (D3) to \(\delta_{(0,0,0)}\) and converts multiplication by \(-\tau^2\) to \(\partial_z^2\). It remains to prove that this inverse is the actual function (D1), including its behavior at \(y=0\).
+
+For \(a>0\), insert \(e^{-a\tau^2}\) into (D2). Its partial inverse is, by an absolute Gaussian integral,
+
+\begin{equation*}
+\begin{gathered}
+E_a(x,y,z)=k(x,y)(4\pi)^{-1/2}
+\\ {}\cdot(a+iy)^{-1/2}e^{-z^2/[4(a+iy)]}.
+\end{gathered}
+\tag{D4}
+\end{equation*}
+
+Fubini against a fixed Schwartz test is absolute: the damped \(\tau\) integral has finite mass, and \(|k|\) is integrable with the remaining test weights. For \(y\ne0\),
+\(|E_a|\leq C|y|^{-1/2}/\sqrt{x^2+y^2}\), independently of \(z\). This majorant is locally integrable. To check the only delicate planar corner, for \(0<|y|<1\),
+\(\int_{-1}^1(x^2+y^2)^{-1/2}dx\leq C(1+|\log|y||)\); integrating its product with \(|y|^{-1/2}\) is finite. The first inequality follows by splitting \(|x|\leq|y|\) and \(|y|<|x|\leq1\).
+
+The same majorant integrates against every Schwartz test globally. Specifically, its integral in \(x\) with weight \((1+|x|)^{-2}\) is bounded by \(C(1+|\log|y||)\) for \(|y|\leq1\), and by \(C/|y|\) for \(|y|>1\). Multiply by \((1+|y|)^{-2}(1+|z|)^{-2}\) and integrate; a finite monomial Schwartz seminorm controls that product weight. Thus (D1) is tempered and dominated convergence gives \(E_a\to E\) on all Schwartz tests. On the mixed side, dominated convergence gives \(e^{-a\tau^2}V\to V\); the exact partial-transform continuity identifies the limits. The right-half-plane root in (D4) has precisely the phase in (D1). Applying the partial inverse to (D3) now proves the full weak point-source identity, with no extra sheet term at \(y=0\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}dispersion-\allowbreak{}measures-\allowbreak{}and-\allowbreak{}tempered-\allowbreak{}point-\allowbreak{}sources.\allowbreak{}md:\allowbreak{}170-\allowbreak{}182}
+\unitcredit{Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators I: Distribution Theory and Fourier Analysis, 2nd ed., Exercise 7.6.4, p. 392, answer p. 416} (1990)}
+\unituses{\ref{ma:cauchy-riemann-fundamental-solution-normalization}, \ref{ma:mixed-cauchy-kernel-quadratic-phase-source}, \ref{ma:partial-fourier-transforms-and-strong-dual-continuity}, \ref{ma:complex-gaussian-transform-concentration}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
+\begin{standing}In Euclidean dimension d≥1 the Fourier phase is exp(−ix·ξ), the inverse factor is (2π)⁻ᵈ and the distributional pairing is complex bilinear. Lᵖ uses Lebesgue measure. In ℝ³ use (x,y,z) before and (x,y,τ) after Fourier transformation in z. Set k(x,y)=1/\allowbreak{}[2π(x+iy)] and L=∂ₓ+i∂ᵧ+∂²\_z. Strong convergence in the tempered dual is uniform convergence on bounded Schwartz test families.\end{standing}
+\begin{lemma}[The mixed Cauchy kernel with quadratic phase has a planar point source at every frequency\unittag{0EQV}]\label{ma:mixed-cauchy-kernel-quadratic-phase-source}
+\begin{equation*}
+V(x,y,\tau)=k(x,y)e^{-iy\tau^2}.
+\tag{D2}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The full Cauchy source formula gives
+\(k(x,y)=1/[2\pi(x+iy)]\) and \((\partial_x+i\partial_y)k=\delta_{(0,0)}\). The factor is half the \(1/\pi z\) kernel because the operator is \(2\bar\partial\). Consider the mixed-coordinate tempered function
+
+The kernel \(1/\sqrt{x^2+y^2}\) is locally integrable, and polynomial weights make it integrable at infinity together with the remaining \(\tau\) coordinate. Hence \(k\otimes1\) is tempered. Every derivative of the modulus-one smooth factor is a polynomial in \(y,\tau\) times that factor; its multiplication preserves \(\mathcal S\) and is therefore defined on \(\mathcal S'\). Distributional product differentiation yields
+
+\begin{equation*}
+(\partial_x+i\partial_y-\tau^2)V=\delta_{(0,0)}\otimes1.
+\tag{D3}
+\end{equation*}
+
+Indeed \(i\partial_y e^{-iy\tau^2}=\tau^2e^{-iy\tau^2}\), which cancels the displayed negative multiplier, while multiplication at the point source evaluates the exponential at \(y=0\) and gives one.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}dispersion-\allowbreak{}measures-\allowbreak{}and-\allowbreak{}tempered-\allowbreak{}point-\allowbreak{}sources.\allowbreak{}md:\allowbreak{}184-\allowbreak{}189; AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}dispersion-\allowbreak{}measures-\allowbreak{}and-\allowbreak{}tempered-\allowbreak{}point-\allowbreak{}sources.\allowbreak{}md:\allowbreak{}193-\allowbreak{}195}
+\unituses{\ref{ma:cauchy-riemann-fundamental-solution-normalization}, \ref{ma:distribution-derivatives-and-smooth-multipliers-cauchy}, \ref{ma:commuting-distribution-derivatives-and-leibniz-cauchy}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}}\end{unitnotes}
+\begin{standing}In Euclidean dimension d≥1 the Fourier phase is exp(−ix·ξ), the inverse factor is (2π)⁻ᵈ and the distributional pairing is complex bilinear. Lᵖ uses Lebesgue measure. In ℝ³ use (x,y,z) before and (x,y,τ) after Fourier transformation in z. Set k(x,y)=1/\allowbreak{}[2π(x+iy)] and L=∂ₓ+i∂ᵧ+∂²\_z. Strong convergence in the tempered dual is uniform convergence on bounded Schwartz test families.\end{standing}
+\begin{example}[Gaussian regularization of the Cauchy–Schrödinger source and strong convergence of its solution\unittag{0EQW}]\label{ma:gaussian-line-source-regularization-strong-solution-limit}
+Keep the Gaussian \(e^{-a\tau^2}\), \(a>0\), in the mixed-coordinate construction of Theorem D. Its inverse in the \(z\) coordinate is the displayed \(E_a\) in (D4). The exact mixed equation, now with that Gaussian retained, gives
+\begin{equation*}
+\begin{gathered}
+LE_a=\delta_{(0,0)}(x,y)\otimes r_a(z),\\
+r_a(z)=(4\pi a)^{-1/2}e^{-z^2/(4a)},\\
+\int r_a(z)dz=1,\\
+\int z^2r_a(z)dz=2a.
+\end{gathered}
+\tag{M5}
+\end{equation*}
+
+\begin{equation*}
+\begin{gathered}
+\bigl|\langle LE_a-\delta_{(0,0,0)},\phi\rangle\bigr|\\
+\leq a\|\partial_z^2\phi\|_\infty.
+\end{gathered}
+\tag{M6}
+\end{equation*}
+\end{example}
+\begin{proof}
+Indeed, multiplying (D3) by \(e^{-a\tau^2}\) commutes with its \(x,y\) derivatives and \(\tau^2\) multiplier. At the point source the factor is exactly \(e^{-a\tau^2}\). The partial inverse Fourier map turns it into \(r_a\), with coefficient \((2\pi)^{-1}\). The Gaussian moments follow by substitution and one integration by parts. At positive \(a\), the source is therefore a Gaussian of width \(\sqrt{2a}\) along \(z\), supported on the line \(x=y=0\); it is not yet a point mass in all three coordinates.
+
+For a Schwartz test \(\phi\), Taylor's formula for \(\phi(0,0,z)\), cancellation of the odd first moment and (M5) give
+
+This proves strong source convergence, uniformly on bounded test families. The regularized solutions themselves also converge strongly to \(E\). Theorem D supplies a common integrable weighted majorant for \(|E_a|\) and \(|E|\). Choose a fixed sufficiently high radial weight \(w(s)=(1+|s|)^{-N}\); then
+\(\int w(s)|E_a(s)-E(s)|ds\to0\) by dominated convergence, since the functions converge for almost every \(y\ne0\). On any bounded Schwartz family, \(|\phi(s)|\leq M w(s)\) with one common \(M\), so its pairing error is bounded by that vanishing weighted integral times \(M\). No uniform bound on the unweighted absolute values is needed. Solution 11 follows this construction when the coefficient of \(\partial_z^2\) also tends to zero from either sign.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}dispersion-\allowbreak{}measures-\allowbreak{}and-\allowbreak{}tempered-\allowbreak{}point-\allowbreak{}sources.\allowbreak{}md:\allowbreak{}218-\allowbreak{}227; AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}dispersion-\allowbreak{}measures-\allowbreak{}and-\allowbreak{}tempered-\allowbreak{}point-\allowbreak{}sources.\allowbreak{}md:\allowbreak{}230-\allowbreak{}239}
+\unituses{\ref{ma:cauchy-schrodinger-tempered-fundamental-solution-on-three-space}, \ref{ma:mixed-cauchy-kernel-quadratic-phase-source}, \ref{ma:partial-fourier-transforms-and-strong-dual-continuity}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:integral-taylor-formulas-on-compact-neighborhoods}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:signed-substitution-and-integration-by-parts}}\end{unitnotes}
+\begin{exercise}[Exercise 1 (foundation: a dispersed Gaussian)\unittag{0EQX}]\label{ma:dispersion-measures-and-tempered-point-sources-exercise-1}
+Let \(f(x)=e^{-b|x|^2}\), \(b>0\), on \(\mathbb R^d\), \(d\geq1\), and define \(\widehat f_t=\widehat f e^{it|\xi|^2}\), \(t\in\mathbb R\). Compute \(f_t\) and all its \(L^p\) norms for \(1\leq p\leq\infty\). Determine the large-time behavior in each range of \(p\).
+\end{exercise}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}dispersion-\allowbreak{}measures-\allowbreak{}and-\allowbreak{}tempered-\allowbreak{}point-\allowbreak{}sources.\allowbreak{}md:\allowbreak{}243-\allowbreak{}243}\end{unitnotes}
+\begin{exercise}[Exercise 2 (intermediate: the outgoing profile and the best constant)\unittag{0EQY}]\label{ma:dispersion-measures-and-tempered-point-sources-exercise-2}
+For \(f\in C_c^\infty(\mathbb R^d)\), derive a uniform asymptotic for
+\(t^{d/2}e^{it|v|^2}f_t(2tv)\) as \(t\to+\infty\), valid for all \(v\in\mathbb R^d\). Give an explicit error bound. Use a nonnegative nonzero \(f\) to show that the constant \((4\pi)^{-d/2}\) in the dispersive \(L^1\)-to-supremum bound cannot be decreased.
+\end{exercise}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}dispersion-\allowbreak{}measures-\allowbreak{}and-\allowbreak{}tempered-\allowbreak{}point-\allowbreak{}sources.\allowbreak{}md:\allowbreak{}245-\allowbreak{}246}\end{unitnotes}
+\begin{exercise}[Exercise 3 (intermediate: a Schwartz group and its equation)\unittag{0EQZ}]\label{ma:dispersion-measures-and-tempered-point-sources-exercise-3}
+On \(\mathcal S(\mathbb R^d)\), define \(U_t f\) by the same Fourier multiplier for every real \(t\). Prove the group law, differentiation with respect to time in the Schwartz topology, its differential equation, and preservation of the square-integral norm.
+\end{exercise}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}dispersion-\allowbreak{}measures-\allowbreak{}and-\allowbreak{}tempered-\allowbreak{}point-\allowbreak{}sources.\allowbreak{}md:\allowbreak{}248-\allowbreak{}248}\end{unitnotes}
+\begin{exercise}[Exercise 4 (intermediate: a quantitative local-measure estimate)\unittag{0ER0}]\label{ma:dispersion-measures-and-tempered-point-sources-exercise-4}
+For \(1<p<2\), \(f\in L^p(\mathbb R^d)\), and a compact set \(K\) of positive Lebesgue measure, prove that \(\widehat f\) has an \(L^1(K)\) density and that
+\[
+\|\widehat f\|_{L^1(K)}
+\leq 2(2\pi)^{d(1-1/p)}|K|^{1/p}\|f\|_p.
+\]
+Use a threshold split of the input rather than an interpolation theorem. State the direct endpoint bounds when \(p=1,2\). No optimality claim is requested for the displayed constant.
+\end{exercise}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}dispersion-\allowbreak{}measures-\allowbreak{}and-\allowbreak{}tempered-\allowbreak{}point-\allowbreak{}sources.\allowbreak{}md:\allowbreak{}250-\allowbreak{}255}\end{unitnotes}
+\begin{exercise}[Exercise 5 (advanced: an explicit bounded input whose transform is not a measure)\unittag{0ER1}]\label{ma:dispersion-measures-and-tempered-point-sources-exercise-5}
+\textbf{Exercise 5 (advanced: an explicit bounded input whose transform is not a measure).} In one dimension compute \(\mathcal F(\operatorname{sgn}x)\) by damping the input with \(e^{-a|x|}\). Prove that the resulting distribution is not a locally finite measure on any neighborhood of frequency zero. Compare this example's singular region with the stronger Baire conclusion in Theorem B.
+\end{exercise}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}dispersion-\allowbreak{}measures-\allowbreak{}and-\allowbreak{}tempered-\allowbreak{}point-\allowbreak{}sources.\allowbreak{}md:\allowbreak{}257-\allowbreak{}257}\end{unitnotes}
+\begin{exercise}[Exercise 6 (intermediate: an anisotropic point source and its degenerate limit)\unittag{0ER2}]\label{ma:dispersion-measures-and-tempered-point-sources-exercise-6}
+For \(\beta>0\), find a tempered fundamental solution \(E_\beta\) of
+\(L_\beta=\partial_x+i\partial_y+\beta\partial_z^2\)
+from Theorem D's \(E\). Prove the exact delta normalization and show
+\(E_\beta\to k(x,y)\otimes\delta_0(z)\) strongly in \(\mathcal S'\) as \(\beta\downarrow0\), where \(k=1/[2\pi(x+iy)]\).
+\end{exercise}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}dispersion-\allowbreak{}measures-\allowbreak{}and-\allowbreak{}tempered-\allowbreak{}point-\allowbreak{}sources.\allowbreak{}md:\allowbreak{}259-\allowbreak{}262}\end{unitnotes}
+\begin{exercise}[Exercise 7 (advanced: a dipole is a distribution, not an absolute density)\unittag{0ER3}]\label{ma:dispersion-measures-and-tempered-point-sources-exercise-7}
+Show that \(T=\partial_zE\) is a tempered solution of \(LT=\partial_z\delta_0\). Give its classical formula where \(y\ne0\), and prove that \(T\) cannot be represented by a locally finite measure on a neighborhood of \((1,0,1)\). Explain why differentiating the locally integrable \(E\) remains legitimate.
+\end{exercise}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}dispersion-\allowbreak{}measures-\allowbreak{}and-\allowbreak{}tempered-\allowbreak{}point-\allowbreak{}sources.\allowbreak{}md:\allowbreak{}264-\allowbreak{}264}\end{unitnotes}
+\begin{exercise}[Exercise 8 (advanced: solving compact smooth forcing)\unittag{0ER4}]\label{ma:dispersion-measures-and-tempered-point-sources-exercise-8}
+Let \(g\in C_c^\infty(\mathbb R^3)\). Define \(w(x)=\int E(s)g(x-s)ds\), using Theorem D's actual locally integrable representative. Prove that \(w\) is smooth, has polynomial growth together with all derivatives, is tempered, and satisfies \(Lw=g\). Justify the integrals and the weak source calculation.
+\end{exercise}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}dispersion-\allowbreak{}measures-\allowbreak{}and-\allowbreak{}tempered-\allowbreak{}point-\allowbreak{}sources.\allowbreak{}md:\allowbreak{}266-\allowbreak{}266}\end{unitnotes}
+\begin{exercise}[Exercise 9 (intermediate: the Gaussian packet's probability current)\unittag{0ER5}]\label{ma:dispersion-measures-and-tempered-point-sources-exercise-9}
+For the normalized \(U_tg\) in (M2), put \(\rho_t=|U_tg|^2\) and \(J_t=-2\operatorname{Im}(\overline{U_tg}\nabla U_tg)\). Derive the exact current and prove the continuity equation with the sign of the lesson's evolution. Compute the density's mean, coordinate covariance, mean momentum and total current. Relate the total current to the velocity of the moving center.
+\end{exercise}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}dispersion-\allowbreak{}measures-\allowbreak{}and-\allowbreak{}tempered-\allowbreak{}point-\allowbreak{}sources.\allowbreak{}md:\allowbreak{}268-\allowbreak{}268}\end{unitnotes}
+\begin{exercise}[Exercise 10 (advanced: a quantitative obstruction in any input ball)\unittag{0ER6}]\label{ma:dispersion-measures-and-tempered-point-sources-exercise-10}
+Fix \(2<p\leq\infty\), a closed frequency ball \(Q\) with nonempty interior, an input \(g_0\in L^p\), and a radius \(r>0\). Use the compact smooth \(f\) and the tests \(\phi_t\) in Theorem B to give a power-law lower bound for their pairings with \(f_t/\|f_t\|_p\). For any \(N>0\), construct an \(h\) with \(\|h\|_p<r\) and a test supported in \(Q\) such that
+\(|\langle\widehat{g_0+h},\phi\rangle|>N\|\phi\|_\infty\).
+Give an explicit sufficient choice of \(t\), including \(p=\infty\), and explain its role in the complete Baire proof.
+\end{exercise}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}dispersion-\allowbreak{}measures-\allowbreak{}and-\allowbreak{}tempered-\allowbreak{}point-\allowbreak{}sources.\allowbreak{}md:\allowbreak{}270-\allowbreak{}272}\end{unitnotes}
+\begin{exercise}[Exercise 11 (advanced: signed coefficients and commuting source limits)\unittag{0ER7}]\label{ma:dispersion-measures-and-tempered-point-sources-exercise-11}
+For real \(\beta\) and \(a\geq0\), define the tempered mixed function
+\(V_{\beta,a}(x,y,\tau)=k(x,y)e^{-a\tau^2-i\beta y\tau^2}\), with
+\(k=1/[2\pi(x+iy)]\), and let \(E_{\beta,a}\) be its exact partial inverse in \(\tau\). Find the ordinary formula when \(a>0\), and its full source for \(L_\beta=\partial_x+i\partial_y+\beta\partial_z^2\). Determine the undamped formula for either nonzero sign of \(\beta\), the case \(\beta=0\), and a strong joint estimate as \((a,\beta)\to(0,0)\). Prove that the two iterated limits agree and retain every root and inverse factor.
+\end{exercise}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}dispersion-\allowbreak{}measures-\allowbreak{}and-\allowbreak{}tempered-\allowbreak{}point-\allowbreak{}sources.\allowbreak{}md:\allowbreak{}274-\allowbreak{}276}\end{unitnotes}
+\begin{standing}In dimension n≥1 use D=−i∂, forward Fourier kernel exp(−ix·ξ), inverse (2π)\textasciicircum{}(−n)exp(ix·ξ), bilinear pairings and Euclidean sphere measure. P is a complex polynomial of order m≥1, with homogeneous principal part nonzero at every real ξ≠0.\end{standing}
+\begin{example}[A complex first-order elliptic symbol has the homogeneous Cauchy kernel i/(2πz)\unittag{0ER8}]\label{ma:complex-first-order-symbol-point-kernel-i-over-two-pi-z}
+In the plane, \(p(\xi)=\xi_1+i\xi_2\) has no nonzero real zero. With \(z=x_1+ix_2\),
+\begin{equation*}
+E(z)=\frac{i}{2\pi z},\qquad
+                       p(D)=-2i\,\partial_{\bar z}.
+\tag{4.4}
+\end{equation*}
+\end{example}
+\begin{proof}
+The Cauchy identity \(\partial_{\bar z}(1/(\pi z))=\delta_0\), proved in the linked Cauchy-kernel reading, gives \(p(D)E=\delta_0\). This is a locally integrable homogeneous kernel of degree \(-1\); \(m<n\) and no logarithm occurs. Ellipticity here does not require a real principal symbol.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}homogeneous-\allowbreak{}elliptic-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}scaling.\allowbreak{}md:\allowbreak{}227-\allowbreak{}233}
+\unituses{\texttt{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}cauchy-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}limits\#\allowbreak{}2}}\end{unitnotes}
 
 \section{Causal classical point sources}
 \begin{standing}All distributions act complex linearly on smooth compact tests, with partial\_j T(phi)=-\allowbreak{}T(partial\_\allowbreak{}j phi). Multiplication by a smooth h is hT(phi)=T(h phi). No growth condition at infinity is imposed for Dprime. H is the positive half-line indicator, and a point mass or its derivative uses the stated distributional convention. Proper convolution uses closed support envelopes and compact preimages under addition. The one-dimensional entire family is R\_a=C\_(a-1), initially x\_+\textasciicircum{}(a-1)/Gamma(a) for Re a>0, with R\_0=delta0, R\_a prime=R\_(a-1), support in[0,infinity), and R\_a*R\_b=R\_(a+b). Here the ambient space is R\textasciicircum{}d, Q\_d=[0,infinity)\textasciicircum{}d and every entry of alpha is a positive integer. Both forcing and the required solution are supported in Q\_d.\end{standing}
@@ -1016,7 +1208,8 @@ For \(G=HFb\), the proved step derivative and product rule yield \(G'=AG+b\delta
 For uniqueness, a homogeneous distributional solution \(w\) has companion vector \(W=(w,\partial w,\ldots,\partial^{m-1}w)^T\) satisfying \(W'=AW\). The product rule gives \((F(-x)W)'=0\), so U032, Lemma 1.3, gives a constant vector \(d\). Thus \(W=F(x)d\). If \(w\) is compact, this vector is zero on an exterior interval; invertibility forces \(d=0\). Applying the same support conclusion to every containing interval gives the stated smallest interval. For zero forcing uniqueness gives the zero solution.
 \end{lemma}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}forcing-\allowbreak{}moments-\allowbreak{}and-\allowbreak{}positive-\allowbreak{}error-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}111-\allowbreak{}111}
-\unituses{\ref{ma:the-matrix-exponential-series-has-all-derivatives-an-inverse-and-the-addition-law}, \ref{ma:one-constant-distributional-parameter}, \ref{ma:local-differentiation-and-multiplication-preserve-support-and-obey-the-full-product-rule-an01}}\end{unitnotes}
+\unituses{\ref{ma:the-matrix-exponential-series-has-all-derivatives-an-inverse-and-the-addition-law}, \ref{ma:one-constant-distributional-parameter}, \ref{ma:local-differentiation-and-multiplication-preserve-support-and-obey-the-full-product-rule-an01}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}anisotropic-\allowbreak{}derivative-\allowbreak{}classes-\allowbreak{}and-\allowbreak{}analyticity.\allowbreak{}md:\allowbreak{}179-\allowbreak{}199; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}anisotropic-\allowbreak{}derivative-\allowbreak{}classes-\allowbreak{}and-\allowbreak{}analyticity.\allowbreak{}md:\allowbreak{}203-\allowbreak{}211}\end{unitnotes}
 \begin{standing}Distributions and tests are complex, with complex-linear pairing and no conjugation. Ordinary coordinate derivatives act by transposition with a minus sign. A compact distribution acts on smooth functions through a cutoff equal to one near its support and has finite order on that fixed cutoff support. Laplacian means the sum of ordinary second derivatives, with Phi\_2=log|z|/(2pi) and Phi\_3=-1/(4pi|x|). All principal values here use the explicitly stated spherical excision. P is an arbitrary complex polynomial, including the zero polynomial and nonzero constants; f is compact on R. Adjoint null tests are all smooth functions on the whole line. The smallest support interval statement concerns nonzero P, with zero forcing giving u=0.\end{standing}
 \begin{theorem}[adjoint null moments characterize compact solvability for every scalar constant ode\unittag{01WV}]\label{ma:adjoint-null-moments-characterize-compact-solvability-for-every-scalar-constant-ode}
 For a complex polynomial \(P\) and \(f\in\mathcal E'(\mathbb R)\), a compact solution of \(P(\partial)u=f\) exists if and only if
@@ -1294,6 +1487,266 @@ The Fourier transform of (25) is consequently \(\sin(t|\xi|)/|\xi|\), so Fourier
 \end{proof}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}wave-\allowbreak{}kernels-\allowbreak{}with-\allowbreak{}complex-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}265-\allowbreak{}271}
 \unituses{\ref{ma:uniform-sphere-measure-has-the-three-dimensional-sinc-transform}, \ref{ma:complex-mass-wave-multiplier-is-entire-without-a-root-choice}, \ref{ma:every-complex-mass-wave-has-the-entire-light-front-in-support}, \ref{ma:tempered-dual-transposes-and-fourier-identities}, \ref{ma:localization-gluing-and-support-relative-pairings}}\end{unitnotes}
+\begin{standing}On R\_t×Rⁿ\_x let c>0 and P=c\textasciicircum{}(−2)∂²\_t−Δ\_x. Spatial Fourier inversion has factor (2π)\textasciicircum{}(−n).\end{standing}
+\begin{theorem}[Wave Cauchy kernel and normalized forward and backward fundamental solutions\unittag{0ER9}]\label{ma:wave-cauchy-kernel-causal-halves-speed-normalization}
+Define
+\begin{equation*}
+E(t)=\mathcal F_x^{-1}
+       \left(\frac{\sin(ct|\xi|)}{c|\xi|}\right),
+\tag{O20}
+\end{equation*}
+where the multiplier at \(\xi=0\) is \(t\). This is a smooth function of \(t\) with values in tempered distributions and satisfies
+\begin{equation*}
+PE=0,\qquad E(0)=0,\qquad \partial_tE(0)=\delta_0,\qquad
+ \operatorname{sing\,supp}E
+       \subset\{(t,x):|x|=c|t|\}.
+\tag{O21}
+\end{equation*}
+There are unique fundamental solutions \(F_+\) and \(F_-\) supported respectively in \(t\ge0\) and \(t\le0\). They satisfy
+\begin{equation*}
+F_+=c^2H(t)E(t),\qquad F_-=-c^2H(-t)E(t),\qquad
+ F_+-F_-=c^2E,
+\tag{O22}
+\end{equation*}
+and their supports are contained in \(|x|\le c|t|\) with the respective time sign.
+\end{theorem}
+\begin{proof}
+The power series
+\begin{equation*}
+\frac{\sin(ct|\xi|)}{c|\xi|}
+ =\sum_{j=0}^\infty
+       \frac{(-1)^j c^{2j}t^{2j+1}|\xi|^{2j}}{(2j+1)!}
+\tag{O23}
+\end{equation*}
+and all its derivatives converge on compact sets, proving smoothness at zero. Away from zero, each time derivative is a sine or cosine times a power of \(c|\xi|\); on a compact time interval it has polynomial growth, uniformly in time. For the zeroth derivative use the bound \(|\sin(ct|\xi|)/(c|\xi|)|\le |t|\). Schwartz decay therefore justifies differentiating the test pairing any number of times, uniformly on bounded Schwartz families. The Fourier identities in F2--F5 give the differential equation from the elementary multiplier equation \(\partial_t^2m=-c^2|\xi|^2m\). They give \(E(0)=0\) and \(\partial_tE(0)=\mathcal F^{-1}1=\delta_0\).
+
+Choose a smooth cutoff \(\chi_0=1\) near \(\xi=0\). The high-frequency part is the difference of the two oscillatory integrals
+\begin{equation*}
+(2\pi)^{-n}\int (1-\chi_0(\xi))
+  \frac{e^{i(x\cdot\xi+ct|\xi|)}
+              -e^{i(x\cdot\xi-ct|\xi|)}}{2ic|\xi|}\,d\xi.
+\tag{O24}
+\end{equation*}
+The high-frequency amplitudes have order \(-1\) and type \((1,0)\). Both phases are real, degree one in \(\xi\), and have nonzero joint gradient since their \(x\)-gradient is \(\xi\ne0\). The cutoff limits agree with (O20): after pairing first in \(x\), rapid decrease of the transformed compact test gives absolute convergence, uniformly for \(t\) in its compact support. The low-frequency part is smooth in \((t,x)\). The frequency gradients of the two phases are
+\begin{equation*}
+x+ct\,\xi/|\xi|\quad\hbox{and}\quad x-ct\,\xi/|\xi|.
+\tag{O25}
+\end{equation*}
+Their possible zeros project into \(|x|=c|t|\); Theorem 3 proves the singular-support inclusion in (O21).
+
+The products in (O22) are defined by integrating the smooth distribution-valued function over the indicated time half-line against a compact test. To justify time integration by parts, pair with its smooth, compactly supported spatial test depending on \(t\); the Fourier estimates above and the parameter pairing proof B1 justify the product rule. Two integrations by parts give
+\begin{equation*}
+\partial_t^2(H(t)E(t))
+ =H(t)\partial_t^2E(t)
+        +\delta(t)\partial_tE(0)+\delta'(t)E(0)
+ =H(t)\partial_t^2E(t)+\delta_{(0,0)}.
+\tag{O26}
+\end{equation*}
+Thus \(P(c^2H(t)E)=\delta_{(0,0)}\). Since \(E\) is odd in \(t\), time reflection gives the negative-half-line formula and the same unit point source. Also \(H(t)+H(-t)=1\) almost everywhere in the defining time integral, proving the difference formula in (O22).
+
+It remains to establish uniqueness and cone support; singular support alone would not establish the latter. Lemma 4.0 of the causal-point-source lesson constructs a distribution \(R_1\) on \(\mathbb R^{1+n}\) with
+\begin{equation*}
+(\partial_s^2-\Delta_x)R_1=\delta_{(0,0)},\qquad
+ \operatorname{supp}R_1\subset\{s\ge|x|\}.
+\tag{O27}
+\end{equation*}
+Its proved linear pullback formulas give \(G_+(t,x)=cR_1(ct,x)\) and \(PG_+=\delta_{(0,0)}\): the pullback of the point mass is \(c^{-1}\delta_{(0,0)}\). If \(w\) has support in \(t\ge0\) and \(Pw=0\), addition is proper on \(\operatorname{supp}G_+\times\operatorname{supp}w\). In fact, a bounded output time bounds both nonnegative input times, the cone inequality bounds the first spatial input, and bounded spatial sum then bounds the second. The set of pairs is closed, hence compact. The complete convolution identities in Theorem 1.1 of the convolution lesson consequently give
+\begin{equation*}
+w=\delta*w=(PG_+)*w=G_+*(Pw)=0.
+\tag{O28}
+\end{equation*}
+Apply this to the difference of \(G_+\) and \(c^2H(t)E\). They are equal, proving both uniqueness and the forward cone support. Reflection gives the backward assertions. The coefficient \(c^2\) in (O22) is also forced directly by (O26) and the normalization \(\partial_tE(0)=\delta_0\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}complex-\allowbreak{}phases-\allowbreak{}and-\allowbreak{}oscillatory-\allowbreak{}distributions.\allowbreak{}md:\allowbreak{}318-\allowbreak{}337}
+\unitcredit{Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators I: Distribution Theory and Fourier Analysis, 2nd-edition reprint, Springer, Theorem 6.2.3 (wave-kernel antecedent)} (2003)}
+\unituses{\ref{ma:projected-complex-stationary-set-and-base-differentiation}, \ref{ma:entire-normalized-causal-wave-powers-including-the-vertex}, \ref{ma:differentiation-and-integration-of-distributional-parameters}, \ref{ma:convolution-on-properly-summing-supports}, \ref{ma:allocation-of-derivatives-between-two-convolution-factors}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:tempered-dual-transposes-and-fourier-identities}}\end{unitnotes}
+\begin{exercise}[Exercise 1 (foundation: order and forbidden endpoints)\unittag{0ERA}]\label{ma:complex-phases-and-oscillatory-distributions-exercise-1}
+For \(N=2\), \(m=1\), \(\rho=1/3\), \(\delta=3/4\), find the smallest integer \(k\) certified by (O5). Show by examples that allowing \(\rho=0\), or allowing \(\delta=1\), would make the general existence assertion false.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Here \(\kappa=\min(1/3,1/4)=1/4\). The inequality \(3-k/4<0\) requires \(k>12\), so the smallest certified order is \(13\); this is an upper bound, not a claim of exact order.
+
+For \(\rho=0,\delta=0\), take one frequency variable, phase \(\phi=\theta\), and \(a=e^{-i\theta}\). Every frequency derivative is bounded, and every nonzero base derivative vanishes, so \(a\in S^0_{0,0}\). With a nonnegative cutoff and a test \(u\) of positive integral, the regulated pairing is \((\int u)R\int\chi\), which diverges.
+
+For \(\delta=1,\rho=1\), let \(X=\mathbb R\), \(\phi=x\theta\), and
+\begin{equation*}
+a(x,\theta)=b(\theta)\,h(x\theta)e^{-ix\theta},
+\tag{O29}
+\end{equation*}
+where \(h\ge0\) is smooth, compactly supported and has positive integral, while \(b\) is zero for \(\theta\le1\), one for \(\theta\ge2\), and smooth. Write \(f(s)=h(s)e^{-is}\). For \(\theta\ge2\), \(q\) base derivatives give \(\theta^q f^{(q)}(x\theta)\). Each frequency derivative either differentiates that power or contributes \(x\); on the support of the resulting profile, \(|x|\le C/\theta\). Induction therefore bounds the mixed derivative with \(p\) frequency and \(q\) base derivatives by \(C_{p,q}\theta^{q-p}\). The bounded transition region obeys all required estimates. Thus \(a\in S^0_{1,1}\). After cancellation of the phase,
+\begin{equation*}
+\int h(x\theta)u(x)\,dx
+       =\theta^{-1}\int h(s)u(s/\theta)\,ds.
+\tag{O30}
+\end{equation*}
+For a nonnegative compact test with \(u(0)>0\), this is bounded below by a positive constant times \(\theta^{-1}\) for all sufficiently large \(\theta\). A nonnegative frequency cutoff equal to one on \([-1,1]\) makes the pairing grow at least like \(\log R\). Existence fails at this endpoint even with maximal positive \(\rho\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}complex-\allowbreak{}phases-\allowbreak{}and-\allowbreak{}oscillatory-\allowbreak{}distributions.\allowbreak{}md:\allowbreak{}387-\allowbreak{}387}\end{unitnotes}
+\begin{exercise}[Exercise 2 (intermediate: a range with \textbackslash\{\}(\textbackslash\{\}delta>\textbackslash\{\}rho\textbackslash\{\}))\unittag{0ERB}]\label{ma:complex-phases-and-oscillatory-distributions-exercise-2}
+Let \(\eta\in C_c^\infty(\mathbb R)\) and
+\begin{equation*}
+a(x,\theta)=\eta(x)\exp\!\bigl(ix\langle\theta\rangle^{1/2}\bigr).
+\tag{O31}
+\end{equation*}
+Prove \(a\in S^0_{1/4,\,1/2}\). Apply the distribution theorem to phase \(x\theta\), and locate its possible singular support.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Put \(q(\theta)=\langle\theta\rangle^{1/2}\). Repeated differentiation of \((1+\theta^2)^{1/4}\) gives \(|q^{(j)}|\le C_j\langle\theta\rangle^{1/2-j}\); this follows inductively by differentiating the polynomial numerator and the power of \(1+\theta^2\). Each base derivative of the exponential contributes \(q\), so \(b\) such derivatives cost at most \(\langle\theta\rangle^{b/2}\). A frequency derivative falling on a profile \(q\) improves its order by one; one falling on the exponential contributes \(xq'\), improving by at least one half on the fixed support of \(\eta\). Induction and the finite product rule give the stronger estimate \(C_{\alpha,\beta}\langle\theta\rangle^{-|\alpha|/2+|\beta|/2}\). This implies (O1) for \((\rho,\delta)=(1/4,1/2)\). Here \(N=1,m=0,\kappa=1/4\), so \(k=5\) is a permissible order bound. The stationary condition is \(\phi_\theta=x=0\); Theorem 3 gives smoothness on \(\mathbb R\setminus\{0\}\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}complex-\allowbreak{}phases-\allowbreak{}and-\allowbreak{}oscillatory-\allowbreak{}distributions.\allowbreak{}md:\allowbreak{}406-\allowbreak{}411}\end{unitnotes}
+\begin{exercise}[Exercise 3 (intermediate: frequency moments)\unittag{0ERC}]\label{ma:complex-phases-and-oscillatory-distributions-exercise-3}
+For a multiindex \(\alpha\), compute \(I_{x\cdot\theta}(\theta^\alpha)\). In dimension one compute the integral with phase \(x\theta+i\varepsilon|\theta|\) and amplitude \(\theta\), and its limit as \(\varepsilon\downarrow0\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Repeated differentiation in (O13) and (O17) gives
+\begin{equation*}
+I_{x\cdot\theta}(\theta^\alpha)
+       =(2\pi)^n i^{-|\alpha|}\partial_x^\alpha\delta_0.
+\tag{O32}
+\end{equation*}
+For positive \(\varepsilon\), ordinary differentiation of the absolutely convergent integral is permitted by exponential decay. Hence
+\begin{equation*}
+I_{x\theta+i\varepsilon|\theta|}(\theta)
+ =\frac1i\,\frac{d}{dx}
+                 \frac{2\varepsilon}{x^2+\varepsilon^2}
+ =\frac{4i\varepsilon x}{(x^2+\varepsilon^2)^2}
+ \longrightarrow-2\pi i\,\delta_0'.
+\tag{O33}
+\end{equation*}
+The limit follows by testing the derivative against \(-u'\) in (O18). This also checks the sign in (O32).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}complex-\allowbreak{}phases-\allowbreak{}and-\allowbreak{}oscillatory-\allowbreak{}distributions.\allowbreak{}md:\allowbreak{}415-\allowbreak{}415}\end{unitnotes}
+\begin{exercise}[Exercise 4 (advanced: the one-dimensional light cone)\unittag{0ERD}]\label{ma:complex-phases-and-oscillatory-distributions-exercise-4}
+When \(n=1\), express \(E(t,x)\) and both \(F_\pm\) as locally integrable functions. Verify the initial velocity and the constant in (O22) directly.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} For \(t>0\), direct integration gives
+\begin{equation*}
+\mathcal F_x\!\left(\frac1{2c}\mathbf1_{\{|x|<ct\}}\right)(\xi)
+   =\frac{\sin(ct\xi)}{c\xi}
+   =\frac{\sin(ct|\xi|)}{c|\xi|}.
+\tag{O34}
+\end{equation*}
+At zero, both sides have the same continuous value \(t\). Fourier inversion on tempered distributions and oddness in time yield
+\begin{equation*}
+E(t,x)=\frac{\operatorname{sgn}t}{2c}
+               \mathbf1_{\{|x|<c|t|\}},\qquad
+ F_\pm(t,x)=\frac c2\,
+        \mathbf1_{\{\pm t>0,\ |x|<c|t|\}} .
+\tag{O35}
+\end{equation*}
+These formulas are understood almost everywhere, so boundary values do not matter. For every spatial test \(u\),
+\begin{equation*}
+\frac1t\langle E(t),u\rangle
+       =\frac1{2c|t|}\int_{-c|t|}^{c|t|}u(x)\,dx
+       \longrightarrow u(0).
+\tag{O36}
+\end{equation*}
+Thus \(\partial_tE(0)=\delta_0\). Subtracting the two nonnegative cone indicators gives \(F_+-F_-=c^2E\), in agreement with the point-source calculation.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}complex-\allowbreak{}phases-\allowbreak{}and-\allowbreak{}oscillatory-\allowbreak{}distributions.\allowbreak{}md:\allowbreak{}434-\allowbreak{}434}\end{unitnotes}
+\begin{exercise}[Exercise 5 (intermediate: summing a negative annular order)\unittag{0ERE}]\label{ma:complex-phases-and-oscillatory-distributions-exercise-5}
+In (D7), take \(N=1,m=-3,\rho=1,\delta=0\). Prove the uniform bound
+\(\sum_{j\ge1}2^{-2j}(2^j+t)^{-k}\le C t^{-k}\) for \(t\ge2,k\ge0\). Explain why this case must be retained when summing annuli.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Here \(\gamma=0,\kappa=1\), so \(b=N+m+\gamma k=-2\) for every \(k\). Each denominator is at least \(t^k\), and
+\(\sum_{j\ge1}2^{-2j}=1/3\). Thus \(C=1/3\) works. In this case increasing \(k\) never makes \(b\) positive; an argument requiring \(b>0\) would omit these valid orders. Formula (D8) retains the correct exponent
+\(\min(k,k+2)=k\). Since \(k\) is arbitrary, it still gives rapid decrease.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}complex-\allowbreak{}phases-\allowbreak{}and-\allowbreak{}oscillatory-\allowbreak{}distributions.\allowbreak{}md:\allowbreak{}460-\allowbreak{}461}\end{unitnotes}
+\begin{exercise}[Exercise 6 (advanced: reality restores both directions)\unittag{0ERF}]\label{ma:complex-phases-and-oscillatory-distributions-exercise-6}
+Let \(U\) be (D9). Determine the smooth wavefront sets of \(\overline U\) and \(\operatorname{Re}U\). Contrast them with that of \(U_\varepsilon\), \(\varepsilon>0\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Choose real spatial cutoffs. Complex conjugation of their Fourier pairings gives
+\begin{equation*}
+\widehat{\chi\overline v}(\xi)
+       =\overline{\widehat{\chi v}(-\xi)},\qquad
+ \operatorname{WF}(\overline v)
+       =\{(x,-\xi):(x,\xi)\in\operatorname{WF}(v)\}.
+\tag{D14}
+\end{equation*}
+For distributions the first formula follows directly from the definition
+\(\langle\overline v,f\rangle=\overline{\langle v,\overline f\rangle}\).
+Applying it twice proves equality of the regularity tests. Real cutoffs suffice by the fixed-cutoff estimate. Thus
+\begin{equation*}
+\begin{aligned}
+ \operatorname{WF}(\overline U)
+     &=\{(0,0;-\lambda,0):\lambda>0\},\\
+ \operatorname{WF}(\operatorname{Re}U)
+     &=\{(0,0;\lambda,0):\lambda\in\mathbb R\setminus0\}.
+ \end{aligned}
+\tag{D15}
+\end{equation*}
+For the second equality, the sum rule first gives inclusion in the two rays. At a positive covector \(\overline U\) is regular. If \(2\operatorname{Re}U=U+\overline U\) were regular there, subtracting the regular \(\overline U\) would make \(U\) regular, contrary to (D10). The negative covectors follow by the same argument with the two terms interchanged. Multiplication by the nonzero scalar two preserves wavefront in both directions. Off the origin,
+\(\operatorname{Re}U=y^2/(y^4+x^2)\), interpreted as the already proved locally integrable function. Each \(U_\varepsilon\) is smooth everywhere, so its wavefront is empty. Distributional convergence alone therefore need not preserve the empty wavefront condition.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}complex-\allowbreak{}phases-\allowbreak{}and-\allowbreak{}oscillatory-\allowbreak{}distributions.\allowbreak{}md:\allowbreak{}467-\allowbreak{}467}\end{unitnotes}
+\begin{standing}Distributions are complex-linear; D\_j=−i∂\_j, P(D)=Σc\_αD\textasciicircum{}α, transpose P(−D) without complex conjugation. A fundamental solution E on Rⁿ satisfies P(D)E=δ₀. For Re c≥0, L\_c=∂\_t−cΔ\_x, Δ\_x=Σ∂²\_\{x\_j\}, and K\_\{c,t\} is the spatial inverse Fourier transform (2π)\textasciicircum{}(−n) of exp(−ct|ξ|²), t≥0.\end{standing}
+\begin{theorem}[Causal tempered kernels for complex diffusion on the closed right half-plane\unittag{0ERG}]\label{ma:causal-tempered-complex-diffusion-boundary-kernel-and-uniqueness}
+There is a unique tempered fundamental solution of \(L_c\) supported in \(t\geq0\). It is defined by
+\begin{equation*}
+\begin{aligned}
+ \langle E_c,\phi\rangle
+   &=(2\pi)^{-n}\int_0^\infty\int_{\mathbb R^n}
+          e^{-ct|\xi|^2}\,
+          \widehat{\phi(\cdot,t)}(-\xi)\,d\xi\,dt .
+ \end{aligned}
+\tag{G3}
+\end{equation*}
+The map \(c\mapsto E_c\) is weakly continuous on the closed half-plane. Also \(K_{c,t}\to\delta_0\) in tempered distributions as \(t\downarrow0\). For \(c\ne0\) and \(t>0\), the spatial distribution is the smooth function
+\begin{equation*}
+K_{c,t}(x)=(4\pi ct)^{-n/2}
+                     \exp\!\left(-\frac{|x|^2}{4ct}\right),
+\tag{G4}
+\end{equation*}
+where the power uses \(-\pi/2\leq\arg c\leq\pi/2\).
+\end{theorem}
+\begin{proof}
+The partial spatial transform of a Schwartz function is Schwartz in \((\xi,t)\). This follows from the same differentiation and integration-by-parts seminorm estimates as the full transform in Schwartz Fourier foundations. Apply its inverse identities for each fixed \(t\): the partial transform is a continuous isomorphism of the joint Schwartz space, and its transpose is consequently an isomorphism of the joint tempered distributions. For example its product with \((1+t)^2(1+|\xi|)^{n+1}\), for \(t\geq0\), is bounded by a fixed Schwartz seminorm. The inverse of this weight is integrable. Since the exponential in (G3) has modulus at most one, (G3) is a continuous functional on \(\mathcal S(\mathbb R^{n+1})\), with support in \(t\geq0\).
+
+In the spatial Fourier variables, integration by parts in time gives
+\begin{equation*}
+(\partial_t+c|\xi|^2)
+                        (H(t)e^{-ct|\xi|^2})=\delta_0(t).
+\tag{G5}
+\end{equation*}
+The boundary at zero is one; the boundary at infinity vanishes on Schwartz tests. Both the differentiated integrals are absolutely convergent after multiplication by a sufficiently high Schwartz weight, so this integration is also valid jointly in \((\xi,t)\). Inverse spatial Fourier transformation gives
+\begin{equation*}
+L_cE_c=\delta_0(x,t).
+\tag{G6}
+\end{equation*}
+For the limit in (G2), test against a spatial Schwartz function and use its integrable Fourier transform to pass to the limit \(e^{-ct|\xi|^2}\to1\). The same domination in (G3) proves weak continuity when \(c\) varies within the closed half-plane. This includes \(c=0\), for which \(E_0=\delta_0(x)\otimes H(t)\).
+
+\textbf{Proof of the explicit Gaussian.} For a complex number \(a\) with \(\operatorname{Re}a>0\), both sides of
+\begin{equation*}
+(2\pi)^{-n}\int e^{ix\cdot\xi-a|\xi|^2}\,d\xi
+                  =(4\pi a)^{-n/2}e^{-|x|^2/(4a)}
+\tag{G7}
+\end{equation*}
+are holomorphic in \(a\) on that half-plane. On its compact subsets, a Gaussian dominates all parameter derivatives of the left side. The right side uses the holomorphic logarithm which is real on the positive axis. For real \(a>0\), (G7) is precisely the Gaussian transform proved in the Fourier foundation reading, Section F3. The scalar identity theorem proves (G7) throughout the connected half-plane. Substitution \(a=ct\) proves (G4) when \(\operatorname{Re}c>0\).
+
+If \(c=i\sigma\), with nonzero real \(\sigma\), let \(c_\epsilon=\epsilon+i\sigma\). The Fourier multipliers converge on Schwartz tests by domination with one. The functions in (G4) converge on every spatial compact set with all spatial derivatives, and their moduli are uniformly bounded for each fixed \(t>0\). They consequently converge as tempered distributions too, by domination with an integrable Schwartz test. The limit is
+\begin{equation*}
+K_{i\sigma,t}(x)
+   =(4\pi|\sigma|t)^{-n/2}
+       e^{-i\,\operatorname{sgn}(\sigma)n\pi/4}
+       e^{\,i|x|^2/(4\sigma t)} .
+\tag{G8}
+\end{equation*}
+This proves (G4) also on both nonzero boundary rays and fixes its phase.
+
+\textbf{Proof of causal uniqueness.} Let \(w\) be the difference of two tempered inverses with that support. Its partial spatial transform is tempered, is supported in \(t\geq0\), and satisfies \((\partial_t+c|\xi|^2)\widetilde w=0\). In ordinary distributions, multiplication by the smooth nowhere-zero function \(e^{ct|\xi|^2}\) is legitimate, even when it does not preserve temperedness. Thus \(v=e^{ct|\xi|^2}\widetilde w\) satisfies \(\partial_t v=0\).
+
+Such a distribution has the form \(C(\xi)\otimes1\). To prove this, choose \(\rho\in C_c^\infty(\mathbb R)\) with integral one. For a compact test \(h(\xi,t)\), put \(I(\xi)=\int h(\xi,s)\,ds\). The function \(h-\rho I\) has zero time integral and is the time derivative of the compact smooth function
+\[
+              \int_{-\infty}^t(h(\xi,s)-\rho(s)I(\xi))\,ds .
+\]
+Therefore \(v(h)=v(\rho I)\). The functional \(C(I)=v(\rho I)\) is a distribution, by continuity of this test map. Now choose \(\rho\) supported in \(t<0\). The support of \(v\) is still in \(t\geq0\), so \(C=0\), then \(v=0\) and \(w=0\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}fundamental-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}active-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}275-\allowbreak{}291}
+\unituses{\ref{ma:partial-fourier-transforms-and-strong-dual-continuity}, \ref{ma:gaussian-mass-and-fourier-transform-without-polar-substitution}, \ref{ma:fourier-inversion-on-schwartz-space-by-gaussian-regularization}, \ref{ma:cauchy-circle-series-and-continuation}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:distributions-constant-in-a-group-of-variables}}\end{unitnotes}
 
 \section{Constant potentials solutions and original source adapters}
 \begin{standing}Spatial dimension n>=1; spacetime dimension n+1. L=partial\_\allowbreak{}t\textasciicircum{}2-\allowbreak{}Delta\_\allowbreak{}x, q=t\textasciicircum{}2-|x|\textasciicircum{}2, and Cplus=\{t>=|x|\}. Fourier phase is exp(-i x dot xi), with inverse factor(2pi)\textasciicircum{}(-\allowbreak{}dimension), including time. Distribution pairings are complex-linear, without conjugation. Reflection sends(t,x) to(-t,-x); radiality permits time reflection alone. R\_lambda is the entire normalized causal family and E\_nu=nu! R\_(nu+1) for integers nu>=0. All distribution formulas include the vertex only by the defined entire family, never by an unqualified singular pullback at a critical point. X is open in R\textasciicircum{}n, n>=1. The fixed finite rank r may be zero. P=-partial\_j(g\textasciicircum{}jk partial\_k)I\_r+b\textasciicircum{}j partial\_j+c acts on complex column vectors. G is real symmetric smooth and pointwise positive definite; b\textasciicircum{}j,c are arbitrary smooth complex matrices in their original multiplication order. H=G\textasciicircum{}(-1). Bounds are on specified compact sets; no global uniform ellipticity, self-adjointness, positivity of c, commutation, completeness of X or boundary condition is assumed. The unnormalized normal chart gamma(v,y) has derivative I atzero and J=|det d\_v gamma|; distance means the actual ambient H distance on the proved smaller normal neighborhood. \end{standing}
@@ -2753,7 +3206,8 @@ P(x,t)=\partial_tE(x,t)
 It is harmonic away from zero and odd in \(t\).
 \end{proposition}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}recovering-\allowbreak{}analytic-\allowbreak{}data-\allowbreak{}from-\allowbreak{}harmonic-\allowbreak{}fields.\allowbreak{}md:\allowbreak{}90-\allowbreak{}107}
-\unituses{\ref{ma:positive-laplacian-point-source}, \ref{ma:distributional-derivative-continuity}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}}\end{unitnotes}
+\unituses{\ref{ma:positive-laplacian-point-source}, \ref{ma:distributional-derivative-continuity}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}harmonic-\allowbreak{}potentials-\allowbreak{}and-\allowbreak{}real-\allowbreak{}carriers.\allowbreak{}md:\allowbreak{}248-\allowbreak{}265}\end{unitnotes}
 
 \section{Harmonic convergence}
 \begin{standing}The Euclidean dimension is n>=2 as inherited in this lesson, except that the finite-measure norm calculation itself is dimension independent. Distribution pairings are complex linear; test supports are compact inside their open domain. h\_j and h are harmonic distributions on an arbitrary open U in the lesson dimension n>=2. The fixed-kernel proof is dimension independent, but its one-dimensional use is separately recorded in the supplement\#26; no broader inherited dimension premise is silently inserted here.\end{standing}
@@ -2779,6 +3233,42 @@ Continuity as \(r\downarrow0\) gives \(M_h(r)=h(0)\). For complex \(h\), apply t
 \end{lemma}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}fundamental-\allowbreak{}solutions-\allowbreak{}continuation-\allowbreak{}and-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}481-\allowbreak{}486}
 \unituses{\ref{ma:surface-measure-compatibility-and-indicator-gradient}, \ref{ma:polar-integration-from-graph-surface-measure-and-flux}, \ref{ma:sphere-area-and-circle-second-moment-from-independent-gaussian}, \ref{ma:uniform-differentiation-exponential-series}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
+\begin{lemma}[Nonnegative harmonic values at the centre and in the half-radius ball differ by at most a dimensional factor 4\textasciicircum{}d\unittag{0ERH}]\label{ma:half-ball-two-step-harmonic-comparison-factor-four-to-d}
+Let \(h\) be a nonnegative harmonic function on a real ball \(B(0,2r)\subset\mathbb R^d\). For \(|z|\le r\),
+\begin{equation*}
+h(0)\le C_d h(z),\qquad C_d=4^d.
+\tag{3.1}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+A smooth harmonic function has the ball mean property. To verify it, differentiate its spherical average with respect to the radius. The divergence theorem expresses that derivative as the integral of its Laplacian over the ball, divided by the sphere's area, so it is zero. The average tends to the center value as the radius tends to zero. Integrating the sphere means radially gives the ball mean. Positive radial smooth averaging kernels have the same property.
+
+Put \(w=z/2\). All the following balls lie in the domain:
+\begin{equation*}
+B(0,r/2)\subset B(w,r),\qquad
+ B(w,r/2)\subset B(z,r).
+\tag{3.2}
+\end{equation*}
+Nonnegativity, the ball means and the ratio \(2^d\) of the two volumes give \(h(0)\le2^dh(w)\le4^dh(z)\). The corresponding containments with zero and \(z\) interchanged also give \(h(z)\le4^dh(0)\). If a largest ball approaches the domain boundary, obtain its mean by increasing smaller radii; nonnegativity permits monotone convergence of the integrals.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}logarithmic-\allowbreak{}zero-\allowbreak{}retreat-\allowbreak{}and-\allowbreak{}reflected-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}417-\allowbreak{}421}\end{unitnotes}
+\begin{lemma}[A global harmonic function with only a linear upper growth bound is affine\unittag{0ERI}]\label{ma:one-sided-linear-upper-growth-entire-harmonic-implies-affine}
+A harmonic \(v\) on \(\mathbb R^d\) with \(v(z)\le C(1+|z|)\) is real affine.
+\end{lemma}
+\begin{proof}
+Fix a center \(z_0\). On \(B(z_0,2R)\) subtract \(v\) from the positive constant \(M_R=C(1+|z_0|+2R)+1\). The reverse comparison in Lemma 3.1 bounds this positive harmonic difference on the half-radius ball by a dimensional multiple of its value at \(z_0\). Hence
+\(\sup_{B(z_0,R)}|v|\le C_{z_0}(1+R)\).
+Choose a fixed smooth radial nonnegative kernel \(\rho\), supported in the unit ball and of integral one. The proved mean property gives \(v=v*\rho_R\), where \(\rho_R(x)=R^{-d}\rho(x/R)\). Twice differentiate this convolution, putting the derivatives on the compact smooth factor. Its derivative \(L^1\) norm is \(R^{-2}\|\partial_j\partial_k\rho\|_1\), so
+\begin{equation*}
+|\partial_j\partial_k v(z_0)|
+       \le C_\rho R^{-2}\sup_{B(z_0,R)}|v|
+       \longrightarrow0.
+\tag{3.3}
+\end{equation*}
+Every second derivative vanishes at every center; the gradient is constant.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}logarithmic-\allowbreak{}zero-\allowbreak{}retreat-\allowbreak{}and-\allowbreak{}reflected-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}433-\allowbreak{}433}
+\unituses{\ref{ma:half-ball-two-step-harmonic-comparison-factor-four-to-d}}\end{unitnotes}
 
 \section{Heat kernels}
 \begin{standing}All pairings are complex bilinear (no conjugation). S(R\textasciicircum{}n) has increasing seminorms P\_\allowbreak{}N=max\_\allowbreak{}\{|alpha|<=N\} sup <x>\textasciicircum{}N|partial\textasciicircum{}alpha phi|, with <x>=(1+|x|\textasciicircum{}2)\textasciicircum{}(1/\allowbreak{}2).\allowbreak{} Fphi(xi)=integral exp(-\allowbreak{}ix.\allowbreak{}xi)phi(x)dx and Gphi(x)=(2pi)\textasciicircum{}(-\allowbreak{}n)integral exp(ix.\allowbreak{}xi)phi(xi)dx; distribution transforms are the corresponding test transposes. S-prime is the continuous dual. Weak topology tests individual Schwartz functions and strong topology is uniform on bounded Schwartz families. n is a positive integer unless the statement explicitly discusses dimension zero; support and local order are distributional.\end{standing}
@@ -2879,7 +3369,8 @@ by its complete radial test and flux calculation. Taking the divergence of (1.2)
 into the two half-lines. Integration by parts on each gives \(\phi(0)/2\); the boundary terms at infinity vanish by compact support. Their sum is \(\phi(0)\). This covers every dimension.
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}point-\allowbreak{}sources-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}gaussian-\allowbreak{}kernels.\allowbreak{}md:\allowbreak{}15-\allowbreak{}29}
-\unituses{\ref{ma:polar-integration-from-graph-surface-measure-and-flux}, \ref{ma:coulomb-vector-field-divergence-and-sphere-area-source}, \ref{ma:surface-measure-compatibility-and-indicator-gradient}, \ref{ma:distributional-derivative-continuity}, \ref{ma:locally-integrable-distribution}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
+\unituses{\ref{ma:polar-integration-from-graph-surface-measure-and-flux}, \ref{ma:coulomb-vector-field-divergence-and-sphere-area-source}, \ref{ma:surface-measure-compatibility-and-indicator-gradient}, \ref{ma:distributional-derivative-continuity}, \ref{ma:locally-integrable-distribution}, \ref{ma:fundamental-theorem-integrable-derivative}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}fundamental-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}active-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}245-\allowbreak{}255}\end{unitnotes}
 \begin{standing}n>=1 is an integer. Distribution and Fourier-transpose pairings are complex bilinear. Delta is the point mass at the origin and Delta\_x=sum partial\_j\textasciicircum{}2 is the positive-sign differential expression, with Fourier symbol -|xi|\textasciicircum{}2. Fourier transform uses exp(-i x dot xi), inverse uses (2 pi)\textasciicircum{}-n exp(i x dot xi). B and A are complex symmetric invertible matrices whose entrywise real parts are positive semidefinite; strict positivity is specified when required. g is the matrix-domain square root of the determinant, positive on real positive definite matrices, extended from that domain to its invertible semidefinite boundary. It is not the scalar principal square root of det. t>0. N(h)=||h||\_\allowbreak{}1+||h||\_\allowbreak{}infinity.\allowbreak{} Fixed-B estimates do not assert a uniform constant in B. All compact tests are supported in Euclidean space; compact C\textasciicircum{}k tests are extended by zero.\end{standing}
 \begin{corollary}[Zeros and poles give signed planar Laplacian sources\unittag{01ZV}]\label{ma:meromorphic-divisor-planar-laplacian}
 If \(f\) is a meromorphic function, not identically zero, on a connected planar open set \(X\), then \(\log|f|\) is locally integrable and
@@ -3412,6 +3903,26 @@ for every finite \(p\ge1\). The kernel is smooth elsewhere. It is unbounded at z
 \end{lemma}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}local-\allowbreak{}newtonian-\allowbreak{}potentials-\allowbreak{}and-\allowbreak{}subharmonic-\allowbreak{}regularity.\allowbreak{}md:\allowbreak{}350-\allowbreak{}388}
 \unituses{\ref{ma:surface-measure-compatibility-and-indicator-gradient}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:real-exponential-logarithm-powers}, \ref{ma:polar-integration-from-graph-surface-measure-and-flux}, \ref{ma:sphere-area-and-circle-second-moment-from-independent-gaussian}, \ref{ma:general-measure-completion-convergence}}\end{unitnotes}
+\begin{standing}In dimension n≥1 use D=−i∂, forward Fourier kernel exp(−ix·ξ), inverse (2π)\textasciicircum{}(−n)exp(ix·ξ), bilinear pairings and Euclidean sphere measure. P is a complex polynomial of order m≥1, with homogeneous principal part nonzero at every real ξ≠0. For the homogeneous case P=p, set q=m−n, take T and R as finite part and residue at λ=0 of |ξ|\textasciicircum{}λ/p(ξ), and set E=ℱ⁻¹T, Q=ℱ⁻¹R.\end{standing}
+\begin{example}[The normalized planar and three-dimensional Laplace kernels have different exact dilation laws\unittag{0ERJ}]\label{ma:laplace-point-kernels-planar-log-three-dimensional-inverse-radius}
+For \(p(\xi)=|\xi|^2\), the operator is \(-\Delta\). In dimension two, (3.3) gives \(Q=1/(2\pi)\). In dimension three, \(m<n\), so \(Q=0\). Choose the familiar representatives
+\begin{equation*}
+E_2(x)=-\frac1{2\pi}\log|x|,\qquad
+ E_3(x)=\frac1{4\pi|x|}.
+\tag{4.1}
+\end{equation*}
+Their point-source normalizations are the Green-flux calculation in the fundamental-solution chapter, also given in Harmonic potentials and real carriers, equation RC4. A constant may be subtracted from the two-dimensional radial finite part to obtain the displayed representative. The scaling laws are
+\begin{equation*}
+E_2(tx)-E_2(x)=-\frac{\log t}{2\pi},\qquad
+                              tE_3(tx)=E_3(x).
+\tag{4.2}
+\end{equation*}
+\end{example}
+\begin{proof}
+Thus the logarithm measures a precise failure of homogeneous scaling; it is not a large-frequency approximation.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}homogeneous-\allowbreak{}elliptic-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}scaling.\allowbreak{}md:\allowbreak{}201-\allowbreak{}211}
+\unituses{\texttt{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}homogeneous-\allowbreak{}elliptic-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}scaling\#\allowbreak{}3}, \ref{ma:the-signed-newtonian-kernel-has-unit-source-and-exact-local-integrability-an02}}\end{unitnotes}
 
 \section{Null solution convergence}
 \begin{standing}The ambient dimension n is positive, all distribution pairings are complex linear, and derivatives act by the formal transpose with no conjugation. X and Y are arbitrary open Euclidean sets, possibly empty, disconnected or unbounded. In kernel assertions P=sum a\_alpha partial\textasciicircum{}alpha has constant complex coefficients and E is a distribution with PE=delta\_0; thus P is nonzero. Smoothness or real analyticity of E off zero is imposed exactly where the statement requires it. No temperedness or bound at infinity is assumed. A compact second factor gives the convolution support hypothesis. Compact-\allowbreak{}distribution pairings with smooth functions use a cutoff equal to one near the support. The smooth topology is uniform convergence of every derivative on compact subsets. Representation assertions impose no P or fundamental-\allowbreak{}solution hypothesis. Here E is smooth on R\textasciicircum{}n minus\{0\}; (u\_j) is a sequence with one fixed null equation and a weak distributional limit. No conclusion for arbitrary varying forcing or arbitrary nets is asserted.\end{standing}
@@ -6231,3 +6742,574 @@ Iteration proves the displayed source identity, with the factor \(s\) retained f
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}quadratic-\allowbreak{}cones-\allowbreak{}point-\allowbreak{}sources-\allowbreak{}and-\allowbreak{}vertex-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}309-\allowbreak{}321}
 \unituses{\ref{ma:entire-normalized-causal-wave-powers-including-the-vertex}, \ref{ma:forward-wave-powers-have-exact-support-and-unique-causal-inverses}, \ref{ma:scalar-boundary-power-wavefronts}, \ref{ma:nonzero-point-source-forces-full-wavefront-fibre}, \ref{ma:speed-rescaling-wave-source-normalization}, \ref{ma:exact-wavefront-covariance-under-a-diffeomorphism-an01}, \ref{ma:noncharacteristic-smooth-pullback-and-its-exact-submersion-case-an01}}\end{unitnotes}
+
+\section{Monomial point-source kernels}
+\begin{standing}Distributions are complex-linear; D\_j=−i∂\_j, P(D)=Σc\_αD\textasciicircum{}α, transpose P(−D) without complex conjugation. A fundamental solution E on Rⁿ satisfies P(D)E=δ₀. For one variable g₀=δ₀, g\_\allowbreak{}j=1\_\allowbreak{}\{x>0\}x\textasciicircum{}(j−1)/\allowbreak{}(j−1)! for j≥1. Tensor products follow the given coordinate order.\end{standing}
+\begin{theorem}[Orthant fundamental solutions for every monomial differential operator\unittag{0ERK}]\label{ma:tensor-orthant-fundamental-solutions-for-derivative-monomials}
+For every multi-index \(\alpha\in\mathbb N_0^n\), the tempered distribution
+\begin{equation*}
+G_\alpha=\bigotimes_{j=1}^n g_{\alpha_j},\qquad
+ E_\alpha=i^{|\alpha|}G_\alpha
+\tag{M2}
+\end{equation*}
+satisfies
+\begin{equation*}
+\partial^\alpha G_\alpha=\delta_0,\qquad
+                        D^\alpha E_\alpha=\delta_0.
+\tag{M3}
+\end{equation*}
+If \(\alpha_j=0\), the support in that coordinate is the point zero. If \(\alpha_j>0\), it is the positive closed half-line.
+\end{theorem}
+\begin{proof}
+The distributional derivative of \(g_1=H\) is delta, since
+\[
+                  -\int_0^\infty\phi'(x)\,dx=\phi(0).
+\]
+For \(j\geq2\), integration by parts gives \(g'_j=g_{j-1}\). There is no term at zero because \(x^{j-1}\) vanishes there, and there is no term at infinity because the test is compactly supported. Induction gives \(\partial^j g_j=\delta_0\).
+
+The tensor in (M2) has a direct description which also proves temperedness. Put \(I=\{j:\alpha_j>0\}\). Its pairing on a Schwartz test is
+\begin{equation*}
+\langle G_\alpha,\phi\rangle
+  =\int_{(0,\infty)^I}
+       \prod_{j\in I}\frac{x_j^{\alpha_j-1}}{(\alpha_j-1)!}\,
+               \phi(x_I,0_{I^c})\,dx_I.
+\tag{M4}
+\end{equation*}
+For \(I=\varnothing\), this means \(\phi(0)\). Polynomial weights times the restriction of a Schwartz test to a coordinate plane are integrable. A sufficiently high Schwartz seminorm bounds the absolute value of (M4), proving continuity. Integrate by parts in each positive coordinate, using the one-variable calculation and Fubini. This gives the first equality in (M3); the zero coordinates already carry delta. Finally \((-i)^{|\alpha|}i^{|\alpha|}=1\), proving the second equality. Formula (M4) also gives the stated supports.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}fundamental-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}active-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}194-\allowbreak{}206}
+\unituses{\ref{ma:product-test-density-and-the-tensor-distribution}, \ref{ma:euclidean-convergence-fubini-affine-change}, \ref{ma:schwartz-seminorm-operations-cutoff-density-and-integrable-bounds}}\end{unitnotes}
+\begin{standing}Distributions are complex-linear; D\_j=−i∂\_j, P(D)=Σc\_αD\textasciicircum{}α, transpose P(−D) without complex conjugation. A fundamental solution E on Rⁿ satisfies P(D)E=δ₀. For a complex polynomial P on real frequency space, N\_P=\{v real:v·∇P(ξ)=0 for every real ξ\}, V\_P=N\_P\textasciicircum{}⊥, and S\_P=(Σ\_\{|α|≤deg P\}|∂\textasciicircum{}αP|²)\textasciicircum{}(1/2). For one variable g₀=δ₀, g\_\allowbreak{}j=1\_\allowbreak{}\{x>0\}x\textasciicircum{}(j−1)/\allowbreak{}(j−1)! for j≥1. Tensor products follow the given coordinate order.\end{standing}
+\begin{example}[Positive-quadrant fundamental solution of D₁²D₃³ in R³\unittag{0ERL}]\label{ma:mixed-fifth-derivative-quadrant-point-source}
+On three-dimensional space, the monomial operator \(D_1^2D_3^3\) has
+\begin{equation*}
+E(x)=\frac i2\,x_{1,+}\,x_{3,+}^{\,2}\delta_0(x_2).
+\tag{M5}
+\end{equation*}
+\end{example}
+\begin{proof}
+The factor \(i=i^5\) converts the five ordinary derivatives to \(D\)-derivatives. The inactive coordinate carries delta, so the support lies in the smallest linear support plane \(x_2=0\), and within it in a positive quadrant.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}fundamental-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}active-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}224-\allowbreak{}229}
+\unituses{\ref{ma:tensor-orthant-fundamental-solutions-for-derivative-monomials}, \ref{ma:a-nonzero-constant-coefficient-operator-has-a-fundamental-solution-supported-in-its-active-space-and-no-smaller-real-linear-subspace-can-support-one-an01}}\end{unitnotes}
+
+\section{Causal diffusion and Schrödinger kernels}
+\begin{standing}Distributions are complex-linear; D\_j=−i∂\_j, P(D)=Σc\_αD\textasciicircum{}α, transpose P(−D) without complex conjugation. A fundamental solution E on Rⁿ satisfies P(D)E=δ₀. For Re c≥0, L\_c=∂\_t−cΔ\_x, Δ\_x=Σ∂²\_\{x\_j\}, and K\_\{c,t\} is the spatial inverse Fourier transform (2π)\textasciicircum{}(−n) of exp(−ct|ξ|²), t≥0.\end{standing}
+\begin{remark}[Failure of absolute space-time integrability for the Schrödinger point source in dimension at least two\unittag{0ERM}]\label{ma:schrodinger-causal-kernel-fails-joint-local-absolute-integrability}
+For real \(c>0\), (G4) is the heat kernel. For the operator \(i\partial_t+\Delta_x=iL_i\), the causal inverse is \(-iE_i\); multiplication of the operator by \(i\) divides its fundamental solution by \(i\).
+
+The oscillatory expression (G8) is asserted as a function only for \(t>0\). Its causal extension at \(t=0\) is (G3). In dimensions \(n\geq2\), its absolute value is not locally integrable on a spatial box times a time interval starting at zero, because it is a constant times \(t^{-n/2}\). The joint distribution is nevertheless well defined by (G3).
+\end{remark}
+\begin{proof}
+If \(c=i\sigma\), with nonzero real \(\sigma\), let \(c_\epsilon=\epsilon+i\sigma\). The Fourier multipliers converge on Schwartz tests by domination with one. The functions in (G4) converge on every spatial compact set with all spatial derivatives, and their moduli are uniformly bounded for each fixed \(t>0\). They consequently converge as tempered distributions too, by domination with an integrable Schwartz test. The limit is
+\begin{equation*}
+K_{i\sigma,t}(x)
+   =(4\pi|\sigma|t)^{-n/2}
+       e^{-i\,\operatorname{sgn}(\sigma)n\pi/4}
+       e^{\,i|x|^2/(4\sigma t)} .
+\tag{G8}
+\end{equation*}
+This proves (G4) also on both nonzero boundary rays and fixes its phase.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}fundamental-\allowbreak{}solutions-\allowbreak{}and-\allowbreak{}active-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}334-\allowbreak{}336}
+\unituses{\ref{ma:causal-tempered-complex-diffusion-boundary-kernel-and-uniqueness}}\end{unitnotes}
+
+\section{Translated elliptic fundamental solutions}
+\begin{standing}On ℝⁿ, n≥1, μ is a compact distribution, F(ζ)=⟨μ,exp(−ix·ζ)⟩ with complex-bilinear pairing, S=sing supp μ, and H\_S is the support function of S when nonempty. D=−i∂. Compact factors convolve with arbitrary global distributions.\end{standing}
+\begin{example}[A translated elliptic point kernel has an explicit reflected fundamental solution and compact cutoff parametrix\unittag{0ERN}]\label{ma:shifted-one-minus-second-derivative-reflected-exponential-green-function}
+On the line let \(a=3/5\) and
+\begin{equation*}
+\mu=(1-\partial_x^2)\delta_a,\qquad
+ F(z)=(1+z^2)e^{-iaz},\qquad
+ G_0(x)=\tfrac12e^{-|x|}.
+\tag{E3.1}
+\end{equation*}
+\end{example}
+\begin{proof}
+The only transform zeros are \(i\) and \(-i\), so there is no escaping zero sequence. For real \(c\), \(|F(c)|=1+c^2\), which gives slow decrease.
+
+The derivative of \(G_0\) jumps from \(1/2\) to \(-1/2\) at zero. Its ordinary second derivative off zero equals \(G_0\), while its distributional second derivative includes the jump:
+\begin{equation*}
+G_0''=G_0-\delta_0,\qquad
+ (1-\partial_x^2)G_0=\delta_0.
+\tag{E3.2}
+\end{equation*}
+Consequently \(E(x)=G_0(x+a)\) satisfies \(\mu*E=\delta_0\). Its singularity is exactly at \(-a\); the derivative jump prevents smoothness there.
+
+Choose a smooth compact cutoff \(\chi\) equal to one for \(|x|\le1\) and zero for \(|x|\ge2\). Then
+\begin{equation*}
+\nu(x)=\chi(x+a)G_0(x+a)
+\tag{E3.3}
+\end{equation*}
+is a compact parametrix with the same singular point. Direct differentiation gives
+\begin{equation*}
+\mu*\nu=\delta_0+r,\qquad
+ r(x)=-\chi''(x)G_0(x)-2\chi'(x)G_0'(x).
+\tag{E3.4}
+\end{equation*}
+The error is smooth and supported in the two cutoff transition bands. The shifted argument in \(\nu\) becomes \(x\) after convolution with \(\delta_a\), explaining why \(r\) has no remaining \(a\).
+
+\emph{Solution.} Product differentiation gives \((\chi G_0)''=\chi''G_0+2\chi'G_0'+\chi(G_0-\delta_0)\). Since \(\chi=1\) at zero, \((1-\partial^2)(\chi G_0)=\delta_0-\chi''G_0-2\chi'G_0'\). Convolution by the shifted differential kernel evaluates the parametrix at \(x-a\), turning \(\chi(x-a+a)G_0(x-a+a)\) into \(\chi(x)G_0(x)\); this proves (E3.4). Both cutoff derivatives vanish on \([-1,1]\) and outside \([-2,2]\). In their transition bands \(G_0\) is smooth, so the error is smooth there and everywhere. The parametrix has precisely the derivative jump at \(x=-a\), with no additional singularities from its smooth cutoff.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}logarithmic-\allowbreak{}zero-\allowbreak{}retreat-\allowbreak{}and-\allowbreak{}reflected-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}93-\allowbreak{}101; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}logarithmic-\allowbreak{}zero-\allowbreak{}retreat-\allowbreak{}and-\allowbreak{}reflected-\allowbreak{}singularities.\allowbreak{}md:\allowbreak{}108-\allowbreak{}121}\end{unitnotes}
+
+\section{Signature formulas for quadratic fundamental solutions}
+\begin{standing}A is real, symmetric and invertible in Rⁿ with signature (p,q), p+q=n, Q(x)=xᵀAx, d\_A=|det A|\textasciicircum{}(−1/2), L\_A=Σ(A⁻¹)ⱼₖ∂ⱼ∂ₖ. The D=−i∂ symbol ξᵀA⁻¹ξ represents −L\_A. Distribution pairings and limits are taken on Schwartz tests. The upper and lower branches are obtained from Q±iε|x|² with arguments in the corresponding open half-plane. For n>2 set a=(n−2)/2; for real one-sided powers in any n put α=(2−n)/2. σ\_\allowbreak{}\{n−1\}=2π\textasciicircum{}(n/\allowbreak{}2)/\allowbreak{}Γ(n/\allowbreak{}2).\allowbreak{}\end{standing}
+\begin{theorem}[Both quadratic boundary powers have an exact point source with determinant factor and signature phase\unittag{0ERO}]\label{ma:quadratic-boundary-powers-exact-point-source-normalization-by-negative-signature}
+For \(n>2\), put \(a=(n-2)/2\). The homogeneous upper and lower boundary kernels will be
+\begin{equation*}
+U_\pm=\lim_{\varepsilon\downarrow0}
+                  \bigl(Q(x)\pm i\varepsilon|x|^2\bigr)^{-a}
+                   \quad\hbox{in }\mathcal S'(\mathbb R^n).
+\tag{1.3}
+\end{equation*}
+The power uses the logarithm whose argument is between zero and \(\pi\) for the upper side, and between \(-\pi\) and zero for the lower side. We prove the global limits below. In particular the notation includes the vertex; it is not a pointwise prescription only on the punctured space.
+
+\textbf{Theorem 1.1 (the full boundary normalization).} For every \(n>2\), both limits (1.3) exist as tempered distributions. They are homogeneous of degree \(2-n\), smooth off \(Q=0\), and
+\begin{equation*}
+L_AU_\pm
+                    =(2-n)\sigma_{n-1}d_A
+                              e^{\mp i\pi q/2}\delta_0 .
+\tag{1.5}
+\end{equation*}
+Consequently
+\begin{equation*}
+F_\pm=\frac{e^{\pm i\pi q/2}}
+                    {(2-n)\sigma_{n-1}d_A}\,U_\pm
+                   \quad\hbox{satisfy}\quad L_AF_\pm=\delta_0.
+\tag{1.6}
+\end{equation*}
+The coefficient in (1.5) never vanishes. It depends on the full number of negative squares, not just the sign of the determinant.
+\end{theorem}
+\begin{proof}
+For \(n>2\), \(a=(n-2)/2>0\), define
+\begin{equation*}
+U_+=\frac{e^{-i\pi a/2}}{\Gamma(a)}
+                         \int_0^\infty s^{a-1}G_s\,ds .
+\tag{3.1}
+\end{equation*}
+The integral is defined by pairing with a Schwartz test. It converges absolutely in that pairing. Near \(s=0\), use \(\|\varphi\|_1s^{a-1}\), which is integrable because \(a>0\). For \(s\ge1\), (2.3) gives a multiple of
+\begin{equation*}
+s^{a-1-n/2}=s^{-2}.
+\tag{3.2}
+\end{equation*}
+The resulting bound by finitely many Schwartz seminorms proves that (3.1) is a tempered distribution.
+
+It is the boundary limit in (1.3). For \(\varepsilon>0\), the gamma integral gives, pointwise for \(x\ne0\),
+\begin{equation*}
+\bigl(Q(x)+i\varepsilon|x|^2\bigr)^{-a}
+    =\frac{e^{-i\pi a/2}}{\Gamma(a)}
+          \int_0^\infty s^{a-1}G_{s,\varepsilon}(x)\,ds .
+\tag{3.3}
+\end{equation*}
+For completeness, the complex Laplace identity used here follows first for positive real \(w\) by \(u=ws\) in the gamma integral. Both \(\int_0^\infty e^{-ws}s^{a-1}ds\) and \(\Gamma(a)w^{-a}\) are holomorphic for \(\operatorname{Re}w>0\), with differentiation justified by exponential domination on compact parameter sets. The one-variable identity theorem proves it on that half-plane. Take \(w=\varepsilon|x|^2-iQ(x)\).
+
+For each fixed \(\varepsilon\), the function on the left of (3.3) is locally integrable at zero: its absolute value is at most \(\varepsilon^{-a}|x|^{2-n}\). Absolute Fubini against a Schwartz test follows by first integrating \(s\) with the positive damping and \(|\varphi|\). On the pairing side, the bounds near zero and infinity just used are uniform for \(\varepsilon>0\). Dominated convergence in \(s\), using (2.2) at every positive \(s\), proves the global \(\mathcal S'\) limit (1.3). The lower boundary is its complex conjugate.
+
+At every positive \(s\), direct differentiation gives the exact identity
+\begin{equation*}
+L_AG_s=2insG_s+4is^2\partial_sG_s.
+\tag{3.4}
+\end{equation*}
+Indeed the first derivatives of \(Q\) are \(2Ax\), \(L_AQ=2n\), and the corresponding squared gradient is \(4Q\). Since \(a=n/2-1\),
+\begin{equation*}
+s^{a-1}L_AG_s
+                        =4i\,\partial_s\bigl(s^{n/2}G_s\bigr).
+\tag{3.5}
+\end{equation*}
+Pair (3.5) with a Schwartz test and integrate over \([\eta,T]\). Differentiation in \(s\) is legitimate on this finite interval, since it only inserts a quadratic polynomial in \(x\). The full improper integral is convergent by the same estimates applied to \(L_A\varphi\). As \(\eta\downarrow0\), the lower boundary is zero by \(|\langle G_\eta,\varphi\rangle|\le\|\varphi\|_1\). As \(T\to\infty\), (2.5) gives
+\begin{equation*}
+L_AU_+=\frac{4ie^{-i\pi a/2}}{\Gamma(a)}c_A\delta_0
+       =-\frac{4\pi^{n/2}}{\Gamma(a)}
+                       d_A e^{-i\pi q/2}\delta_0.
+\tag{3.6}
+\end{equation*}
+In the phase calculation, \(p+q=n\) gives
+\(i e^{-i\pi(n-2)/4}e^{i\pi(n-2q)/4}=-e^{-i\pi q/2}\).
+The gamma recurrence and (1.4) identify the final coefficient with \((2-n)\sigma_{n-1}\). Conjugation proves the lower sign.
+
+Each approximating function in (1.3) is homogeneous of degree \(2-n\), so the distributional limit is as well. On a compact set disjoint from \(Q=0\), all ordinary derivatives converge to the smooth boundary branch. This completes the proof of Theorem 1.1.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}quadratic-\allowbreak{}boundary-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}signature-\allowbreak{}phases.\allowbreak{}md:\allowbreak{}29-\allowbreak{}36; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}quadratic-\allowbreak{}boundary-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}signature-\allowbreak{}phases.\allowbreak{}md:\allowbreak{}46-\allowbreak{}60}
+\unitcredit{Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators I, 2nd ed., Springer, fundamental solutions associated with real quadratic forms} (1990)}
+\unituses{\ref{ma:quadratic-gaussian-uniform-damping-and-signature-normalized-delta-endpoint}, \ref{ma:convergent-proper-time-gaussian-integral-represents-global-quadratic-boundary-power}, \ref{ma:quadratic-gaussian-source-is-exact-derivative-in-proper-time}, \ref{ma:wave-reciprocal-gamma-normalization-functional-equation-and-all-residues-are-exact}}\end{unitnotes}
+\begin{standing}A is real, symmetric and invertible in Rⁿ with signature (p,q), p+q=n, Q(x)=xᵀAx, d\_A=|det A|\textasciicircum{}(−1/2), L\_A=Σ(A⁻¹)ⱼₖ∂ⱼ∂ₖ. The D=−i∂ symbol ξᵀA⁻¹ξ represents −L\_A. Distribution pairings and limits are taken on Schwartz tests. The upper and lower branches are obtained from Q±iε|x|² with arguments in the corresponding open half-plane. For n>2 set a=(n−2)/2; for real one-sided powers in any n put α=(2−n)/2. σ\_\allowbreak{}\{n−1\}=2π\textasciicircum{}(n/\allowbreak{}2)/\allowbreak{}Γ(n/\allowbreak{}2).\allowbreak{}\end{standing}
+\begin{unit}[The convergent proper-time Gaussian integral represents the full quadratic boundary power\unittag{0ERP}]\label{ma:convergent-proper-time-gaussian-integral-represents-global-quadratic-boundary-power}
+For \(n>2\), \(a=(n-2)/2>0\), define
+\begin{equation*}
+U_+=\frac{e^{-i\pi a/2}}{\Gamma(a)}
+                         \int_0^\infty s^{a-1}G_s\,ds .
+\tag{3.1}
+\end{equation*}
+\end{unit}
+\begin{proof}
+The integral is defined by pairing with a Schwartz test. It converges absolutely in that pairing. Near \(s=0\), use \(\|\varphi\|_1s^{a-1}\), which is integrable because \(a>0\). For \(s\ge1\), (2.3) gives a multiple of
+\begin{equation*}
+s^{a-1-n/2}=s^{-2}.
+\tag{3.2}
+\end{equation*}
+The resulting bound by finitely many Schwartz seminorms proves that (3.1) is a tempered distribution.
+
+It is the boundary limit in (1.3). For \(\varepsilon>0\), the gamma integral gives, pointwise for \(x\ne0\),
+\begin{equation*}
+\bigl(Q(x)+i\varepsilon|x|^2\bigr)^{-a}
+    =\frac{e^{-i\pi a/2}}{\Gamma(a)}
+          \int_0^\infty s^{a-1}G_{s,\varepsilon}(x)\,ds .
+\tag{3.3}
+\end{equation*}
+For completeness, the complex Laplace identity used here follows first for positive real \(w\) by \(u=ws\) in the gamma integral. Both \(\int_0^\infty e^{-ws}s^{a-1}ds\) and \(\Gamma(a)w^{-a}\) are holomorphic for \(\operatorname{Re}w>0\), with differentiation justified by exponential domination on compact parameter sets. The one-variable identity theorem proves it on that half-plane. Take \(w=\varepsilon|x|^2-iQ(x)\).
+
+For each fixed \(\varepsilon\), the function on the left of (3.3) is locally integrable at zero: its absolute value is at most \(\varepsilon^{-a}|x|^{2-n}\). Absolute Fubini against a Schwartz test follows by first integrating \(s\) with the positive damping and \(|\varphi|\). On the pairing side, the bounds near zero and infinity just used are uniform for \(\varepsilon>0\). Dominated convergence in \(s\), using (2.2) at every positive \(s\), proves the global \(\mathcal S'\) limit (1.3). The lower boundary is its complex conjugate.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}quadratic-\allowbreak{}boundary-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}signature-\allowbreak{}phases.\allowbreak{}md:\allowbreak{}120-\allowbreak{}142}
+\unituses{\ref{ma:quadratic-gaussian-uniform-damping-and-signature-normalized-delta-endpoint}, \ref{ma:wave-reciprocal-gamma-normalization-functional-equation-and-all-residues-are-exact}}\end{unitnotes}
+\begin{standing}A is real, symmetric and invertible in Rⁿ with signature (p,q), p+q=n, Q(x)=xᵀAx, d\_A=|det A|\textasciicircum{}(−1/2), L\_A=Σ(A⁻¹)ⱼₖ∂ⱼ∂ₖ. The D=−i∂ symbol ξᵀA⁻¹ξ represents −L\_A. Distribution pairings and limits are taken on Schwartz tests.\end{standing}
+\begin{lemma}[The quadratic Gaussian differential identity turns the weighted source into a proper-time endpoint\unittag{0ERQ}]\label{ma:quadratic-gaussian-source-is-exact-derivative-in-proper-time}
+At every positive \(s\), direct differentiation gives the exact identity
+\begin{equation*}
+L_AG_s=2insG_s+4is^2\partial_sG_s.
+\tag{3.4}
+\end{equation*}
+Indeed the first derivatives of \(Q\) are \(2Ax\), \(L_AQ=2n\), and the corresponding squared gradient is \(4Q\). Since \(a=n/2-1\),
+\begin{equation*}
+s^{a-1}L_AG_s
+                        =4i\,\partial_s\bigl(s^{n/2}G_s\bigr).
+\tag{3.5}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Pair (3.5) with a Schwartz test and integrate over \([\eta,T]\). Differentiation in \(s\) is legitimate on this finite interval, since it only inserts a quadratic polynomial in \(x\). The full improper integral is convergent by the same estimates applied to \(L_A\varphi\). As \(\eta\downarrow0\), the lower boundary is zero by \(|\langle G_\eta,\varphi\rangle|\le\|\varphi\|_1\). As \(T\to\infty\), (2.5) gives
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}quadratic-\allowbreak{}boundary-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}signature-\allowbreak{}phases.\allowbreak{}md:\allowbreak{}144-\allowbreak{}154}\end{unitnotes}
+\begin{standing}A is real, symmetric and invertible in Rⁿ with signature (p,q), p+q=n, Q(x)=xᵀAx, d\_A=|det A|\textasciicircum{}(−1/2), L\_A=Σ(A⁻¹)ⱼₖ∂ⱼ∂ₖ. The D=−i∂ symbol ξᵀA⁻¹ξ represents −L\_A. Distribution pairings and limits are taken on Schwartz tests. The upper and lower branches are obtained from Q±iε|x|² with arguments in the corresponding open half-plane. For n>2 set a=(n−2)/2; for real one-sided powers in any n put α=(2−n)/2. σ\_\allowbreak{}\{n−1\}=2π\textasciicircum{}(n/\allowbreak{}2)/\allowbreak{}Γ(n/\allowbreak{}2).\allowbreak{}\end{standing}
+\begin{lemma}[Real normalized sign-cone powers are explicit combinations of the two complex quadratic branches\unittag{0ERR}]\label{ma:quadratic-sign-cone-powers-as-explicit-combinations-of-complex-boundary-branches}
+The one-dimensional boundary identities at \(\alpha=1-n/2<0\) give
+\begin{equation*}
+\begin{split}
+ V_+&=\frac{i\Gamma(-\alpha)}{2\pi}
+          \bigl(e^{i\pi\alpha}U_-
+                           -e^{-i\pi\alpha}U_+\bigr),\\
+ V_-&=\frac{i\Gamma(-\alpha)}{2\pi}(U_+-U_-).
+ \end{split}
+\tag{4.6}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+We justify these identities also at the integer poles. For a noninteger half-integer exponent with real part greater than \(-1\), write the ordinary boundary functions as
+\begin{equation*}
+(t\pm i0)^\alpha=t_+^\alpha+e^{\pm i\pi\alpha}(-t)_+^\alpha .
+\tag{4.7}
+\end{equation*}
+Solve this two-by-two system and use
+\(\Gamma(-\alpha)\Gamma(\alpha+1)=-\pi/\sin(\pi\alpha)\).
+Only half-integer values are needed here. This gamma identity follows from \(\Gamma(1/2)^2=\pi\) and the recurrence; increasing \(\alpha\) by one changes both sides' signs. Repeated differentiation, with the same recurrence, proves (4.6) for every negative half-integer.
+
+For \(\alpha=-k\), \(k\ge1\), the higher-pole boundary formula in the Cauchy reading gives
+\begin{equation*}
+(t+i0)^{-k}-(t-i0)^{-k}
+        =-\frac{2\pi i(-1)^{k-1}}{(k-1)!}\delta_0^{(k-1)}.
+\tag{4.8}
+\end{equation*}
+Insert this into (4.6) and use \(e^{\pm i\pi\alpha}=(-1)^k\), \(\Gamma(k)=(k-1)!\), and (4.2). Both identities follow, without division by a vanishing sine.
+
+The identities first pull back on the punctured space. To identify \(U_\pm\) there, use polar coordinates on any fixed annulus: its approximants are \(r^{2\alpha}(Q(\omega)\pm i\varepsilon)^\alpha\). The Cauchy boundary theorem provides a common finite-order estimate in every normal coordinate \(t=Q(\omega)\); integration against the remaining compact parameters therefore commutes with the limit. Homogeneity of the one-dimensional boundary distributions identifies this with the stated pullback by \(Q=r^2Q(\omega)\). Uniqueness of the homogeneous extension of degree \(2-n\) then proves (4.6) on the whole space.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}quadratic-\allowbreak{}boundary-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}signature-\allowbreak{}phases.\allowbreak{}md:\allowbreak{}215-\allowbreak{}224}
+\unituses{\ref{ma:convergent-proper-time-gaussian-integral-represents-global-quadratic-boundary-power}, \ref{ma:normalized-one-sided-powers-primitive-order-and-signed-negative-integer-delta-derivatives}, \ref{ma:sign-cone-powers-unique-tempered-homogeneous-extension-at-quadratic-vertex}, \ref{ma:wave-reciprocal-gamma-normalization-functional-equation-and-all-residues-are-exact}, \ref{ma:moving-tests-and-two-sided-strip-boundaries}, \ref{ma:higher-pole-boundary-values-finite-tests}}\end{unitnotes}
+\begin{standing}A is real, symmetric and invertible in Rⁿ with signature (p,q), p+q=n, Q(x)=xᵀAx, d\_A=|det A|\textasciicircum{}(−1/2), L\_A=Σ(A⁻¹)ⱼₖ∂ⱼ∂ₖ. The D=−i∂ symbol ξᵀA⁻¹ξ represents −L\_A. Distribution pairings and limits are taken on Schwartz tests. The upper and lower branches are obtained from Q±iε|x|² with arguments in the corresponding open half-plane. For n>2 set a=(n−2)/2; for real one-sided powers in any n put α=(2−n)/2. σ\_\allowbreak{}\{n−1\}=2π\textasciicircum{}(n/\allowbreak{}2)/\allowbreak{}Γ(n/\allowbreak{}2).\allowbreak{}\end{standing}
+\begin{theorem}[Real quadratic sign-cone kernels have sine source coefficients in every dimension\unittag{0ERS}]\label{ma:quadratic-sign-cone-kernel-real-sine-source-coefficients-all-dimensions}
+For every \(n\ge1\),
+\begin{equation*}
+\begin{split}
+ L_AV_+&=4\pi^{(n-2)/2}d_A\sin(\pi p/2)\,\delta_0,\\
+ L_AV_-&=-4\pi^{(n-2)/2}d_A\sin(\pi q/2)\,\delta_0.
+ \end{split}
+\tag{4.5}
+\end{equation*}
+A branch with nonzero coefficient, divided by that coefficient, is a fundamental solution. A zero coefficient gives a homogeneous solution, not a normalized inverse.
+\end{theorem}
+\begin{proof}
+The one-dimensional boundary identities at \(\alpha=1-n/2<0\) give
+\begin{equation*}
+\begin{split}
+ V_+&=\frac{i\Gamma(-\alpha)}{2\pi}
+          \bigl(e^{i\pi\alpha}U_-
+                           -e^{-i\pi\alpha}U_+\bigr),\\
+ V_-&=\frac{i\Gamma(-\alpha)}{2\pi}(U_+-U_-).
+ \end{split}
+\tag{4.6}
+\end{equation*}
+We justify these identities also at the integer poles. For a noninteger half-integer exponent with real part greater than \(-1\), write the ordinary boundary functions as
+\begin{equation*}
+(t\pm i0)^\alpha=t_+^\alpha+e^{\pm i\pi\alpha}(-t)_+^\alpha .
+\tag{4.7}
+\end{equation*}
+Solve this two-by-two system and use
+\(\Gamma(-\alpha)\Gamma(\alpha+1)=-\pi/\sin(\pi\alpha)\).
+Only half-integer values are needed here. This gamma identity follows from \(\Gamma(1/2)^2=\pi\) and the recurrence; increasing \(\alpha\) by one changes both sides' signs. Repeated differentiation, with the same recurrence, proves (4.6) for every negative half-integer.
+
+For \(\alpha=-k\), \(k\ge1\), the higher-pole boundary formula in the Cauchy reading gives
+\begin{equation*}
+(t+i0)^{-k}-(t-i0)^{-k}
+        =-\frac{2\pi i(-1)^{k-1}}{(k-1)!}\delta_0^{(k-1)}.
+\tag{4.8}
+\end{equation*}
+Insert this into (4.6) and use \(e^{\pm i\pi\alpha}=(-1)^k\), \(\Gamma(k)=(k-1)!\), and (4.2). Both identities follow, without division by a vanishing sine.
+
+The identities first pull back on the punctured space. To identify \(U_\pm\) there, use polar coordinates on any fixed annulus: its approximants are \(r^{2\alpha}(Q(\omega)\pm i\varepsilon)^\alpha\). The Cauchy boundary theorem provides a common finite-order estimate in every normal coordinate \(t=Q(\omega)\); integration against the remaining compact parameters therefore commutes with the limit. Homogeneity of the one-dimensional boundary distributions identifies this with the stated pullback by \(Q=r^2Q(\omega)\). Uniqueness of the homogeneous extension of degree \(2-n\) then proves (4.6) on the whole space.
+
+Apply (1.5) to (4.6). Since
+\begin{equation*}
+(2-n)\sigma_{n-1}
+                    =-\frac{4\pi^{n/2}}{\Gamma(-\alpha)},\qquad
+ \sin(\pi\alpha+\pi q/2)=\sin(\pi p/2),
+\tag{4.9}
+\end{equation*}
+the first coefficient is \(4\pi^{(n-2)/2}d_A\sin(\pi p/2)\). The difference in the second identity gives the negative coefficient in (4.5). The low dimensions are proved next. \(\square\)
+
+The real functions \(\log|Q|\) and \(H(\pm Q)\) are locally integrable. To check the logarithm at the vertex, use
+\(\log|Q(r\omega)|=2\log r+\log|Q(\omega)|\).
+On the sphere, a zero of \(Q\) is a regular zero, so a normal coordinate reduces the angular logarithm to the integrable function \(\log|t|\). Radial integration then proves local integrability. The same argument, with \(|\log|t+i\varepsilon||\le C+|\log|t||\) on bounded normal intervals, proves
+\begin{equation*}
+W_\pm=\log|Q|\pm i\pi H(-Q)
+                          \quad(n=2)
+\tag{5.6}
+\end{equation*}
+as locally integrable distributions.
+
+If \((p,q)=(1,1)\), equation (5.2) and its conjugate show that \(L_A\log|Q|=0\) and
+\begin{equation*}
+L_AH(Q)=4d_A\delta_0,\qquad
+                      L_AH(-Q)=-4d_A\delta_0.
+\tag{5.7}
+\end{equation*}
+If the form is definite, the Heaviside functions are constant or zero almost everywhere and both images vanish. These are exactly (4.5) in dimension two.
+
+For \(n=1\), write \(A=[b]\), \(b\ne0\). If \(b>0\), the two boundary powers are \(\sqrt b\,|x|\); if \(b<0\), they are \(\pm i\sqrt{|b|}\,|x|\). The identity \((|x|)''=2\delta_0\), proved by integration by parts on the two half-lines, gives
+\begin{equation*}
+L_A(Q\pm i0)^{1/2}
+                              =2d_Ae^{\mp i\pi q/2}\delta_0.
+\tag{5.8}
+\end{equation*}
+Moreover \(\Gamma(3/2)=\sqrt\pi/2\), so direct substitution in (4.1) proves (4.5) in dimension one. This completes all low-dimensional cases.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}quadratic-\allowbreak{}boundary-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}signature-\allowbreak{}phases.\allowbreak{}md:\allowbreak{}205-\allowbreak{}213}
+\unitcredit{Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators I, 2nd ed., Springer, fundamental solutions associated with real quadratic forms} (1990)}
+\unituses{\ref{ma:quadratic-boundary-powers-exact-point-source-normalization-by-negative-signature}, \ref{ma:normalized-one-sided-powers-primitive-order-and-signed-negative-integer-delta-derivatives}, \ref{ma:sign-cone-powers-unique-tempered-homogeneous-extension-at-quadratic-vertex}, \ref{ma:quadratic-sign-cone-powers-as-explicit-combinations-of-complex-boundary-branches}, \ref{ma:planar-quadratic-logarithm-heaviside-jump-and-mixed-sign-point-sources}, \ref{ma:one-dimensional-real-quadratic-square-root-branches-exact-delta-sources}}\end{unitnotes}
+\begin{standing}A is real, symmetric and invertible in Rⁿ with signature (p,q), p+q=n, Q(x)=xᵀAx, d\_A=|det A|\textasciicircum{}(−1/2), L\_A=Σ(A⁻¹)ⱼₖ∂ⱼ∂ₖ. The D=−i∂ symbol ξᵀA⁻¹ξ represents −L\_A. Distribution pairings and limits are taken on Schwartz tests. The upper and lower branches are obtained from Q±iε|x|² with arguments in the corresponding open half-plane. For n>2 set a=(n−2)/2; for real one-sided powers in any n put α=(2−n)/2. σ\_\allowbreak{}\{n−1\}=2π\textasciicircum{}(n/\allowbreak{}2)/\allowbreak{}Γ(n/\allowbreak{}2).\allowbreak{}\end{standing}
+\begin{theorem}[Two-dimensional boundary logarithms have an exact signature-normalized source and logarithmic scaling\unittag{0ERT}]\label{ma:two-dimensional-quadratic-boundary-logarithms-source-and-scaling}
+For \(n=2\), define
+\begin{equation*}
+W_\pm=\lim_{\varepsilon\downarrow0}
+                           \log(Q(x)\pm i\varepsilon|x|^2).
+\tag{5.1}
+\end{equation*}
+The branch conventions are those of Section 1.
+
+\textbf{Theorem 5.1.} These limits exist in \(\mathcal S'\), and
+\begin{equation*}
+L_AW_\pm
+                               =4\pi d_Ae^{\mp i\pi q/2}\delta_0.
+\tag{5.2}
+\end{equation*}
+They obey \(W_\pm(tx)=W_\pm(x)+2\log t\). Dividing by the nonzero coefficient in (5.2) gives a fundamental solution.
+\end{theorem}
+\begin{proof}
+For \(\operatorname{Im}z>0\), the scalar identity
+\begin{equation*}
+\log z=\frac{i\pi}{2}
+                 +\int_0^\infty\frac{e^{-s}-e^{isz}}s\,ds
+\tag{5.3}
+\end{equation*}
+follows from the complex Laplace integral. Indeed for \(\operatorname{Re}w>0\), differentiation in \(w\) gives \(1/w\) for the integral with \(e^{-ws}\), and the integral is zero at \(w=1\); hence it is the logarithm of \(w\) on that half-plane. Take \(w=-iz\).
+
+Consequently the upper limit is
+\begin{equation*}
+W_+=\frac{i\pi}{2}
+               +\int_0^\infty \frac{e^{-s}\boldsymbol1-G_s}s\,ds ,
+\tag{5.4}
+\end{equation*}
+where \(\boldsymbol1\) is the constant distribution. Near \(s=0\), pairing the numerator with \(\varphi\) is bounded by \(Cs\int(1+|x|^2)|\varphi(x)|\,dx\). For \(s\ge1\), (2.3), now with \(n=2\), bounds its pairing divided by \(s\) by \(e^{-s}\|\varphi\|_1/s+C s^{-2}\|\widehat\varphi\|_1\). Both are integrable. The same bounds hold uniformly for \(G_{s,\varepsilon}\), \(0<\varepsilon\le1\). For fixed positive \(\varepsilon\), absolute Fubini in (5.3) follows near zero from the preceding Taylor bound and at infinity from the damped Gaussian integral. Dominated convergence thus proves the full global limit (5.1).
+
+Since \(L_A\boldsymbol1=0\), apply \(L_A\) to (5.4). Equation (3.4) in dimension two gives
+\begin{equation*}
+L_AW_+
+                      =-4i\,[\,sG_s\,]_{s=0}^{s=\infty}
+                      =-4ic_A\delta_0
+                      =4\pi d_Ae^{-i\pi q/2}\delta_0.
+\tag{5.5}
+\end{equation*}
+This integration is performed on finite intervals after testing, just as in Section 3; convergence follows with \(L_A\varphi\), and (2.5) supplies the upper endpoint. Conjugation gives the lower branch. Scaling is exact for every approximating logarithm and passes to the limit.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}quadratic-\allowbreak{}boundary-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}signature-\allowbreak{}phases.\allowbreak{}md:\allowbreak{}259-\allowbreak{}273}
+\unitcredit{Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators I, 2nd ed., Springer, fundamental solutions associated with real quadratic forms} (1990)}
+\unituses{\ref{ma:quadratic-gaussian-uniform-damping-and-signature-normalized-delta-endpoint}, \ref{ma:quadratic-gaussian-source-is-exact-derivative-in-proper-time}}\end{unitnotes}
+\begin{standing}A is real, symmetric and invertible in Rⁿ with signature (p,q), p+q=n, Q(x)=xᵀAx, d\_A=|det A|\textasciicircum{}(−1/2), L\_A=Σ(A⁻¹)ⱼₖ∂ⱼ∂ₖ. The D=−i∂ symbol ξᵀA⁻¹ξ represents −L\_A. Distribution pairings and limits are taken on Schwartz tests. The upper and lower branches are obtained from Q±iε|x|² with arguments in the corresponding open half-plane. For n>2 set a=(n−2)/2; for real one-sided powers in any n put α=(2−n)/2. σ\_\allowbreak{}\{n−1\}=2π\textasciicircum{}(n/\allowbreak{}2)/\allowbreak{}Γ(n/\allowbreak{}2).\allowbreak{}\end{standing}
+\begin{corollary}[The planar quadratic logarithm has a locally integrable Heaviside jump giving both mixed-sign point sources\unittag{0ERU}]\label{ma:planar-quadratic-logarithm-heaviside-jump-and-mixed-sign-point-sources}
+The real functions \(\log|Q|\) and \(H(\pm Q)\) are locally integrable. To check the logarithm at the vertex, use
+\(\log|Q(r\omega)|=2\log r+\log|Q(\omega)|\).
+On the sphere, a zero of \(Q\) is a regular zero, so a normal coordinate reduces the angular logarithm to the integrable function \(\log|t|\). Radial integration then proves local integrability. The same argument, with \(|\log|t+i\varepsilon||\le C+|\log|t||\) on bounded normal intervals, proves
+\begin{equation*}
+W_\pm=\log|Q|\pm i\pi H(-Q)
+                          \quad(n=2)
+\tag{5.6}
+\end{equation*}
+as locally integrable distributions.
+
+If \((p,q)=(1,1)\), equation (5.2) and its conjugate show that \(L_A\log|Q|=0\) and
+\begin{equation*}
+L_AH(Q)=4d_A\delta_0,\qquad
+                      L_AH(-Q)=-4d_A\delta_0.
+\tag{5.7}
+\end{equation*}
+If the form is definite, the Heaviside functions are constant or zero almost everywhere and both images vanish. These are exactly (4.5) in dimension two.
+\end{corollary}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}quadratic-\allowbreak{}boundary-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}signature-\allowbreak{}phases.\allowbreak{}md:\allowbreak{}301-\allowbreak{}317}
+\unituses{\ref{ma:two-dimensional-quadratic-boundary-logarithms-source-and-scaling}}\end{unitnotes}
+\begin{standing}A is real, symmetric and invertible in Rⁿ with signature (p,q), p+q=n, Q(x)=xᵀAx, d\_A=|det A|\textasciicircum{}(−1/2), L\_A=Σ(A⁻¹)ⱼₖ∂ⱼ∂ₖ. The D=−i∂ symbol ξᵀA⁻¹ξ represents −L\_A. Distribution pairings and limits are taken on Schwartz tests. The upper and lower branches are obtained from Q±iε|x|² with arguments in the corresponding open half-plane. For n>2 set a=(n−2)/2; for real one-sided powers in any n put α=(2−n)/2. σ\_\allowbreak{}\{n−1\}=2π\textasciicircum{}(n/\allowbreak{}2)/\allowbreak{}Γ(n/\allowbreak{}2).\allowbreak{}\end{standing}
+\begin{corollary}[One-dimensional quadratic square-root branches have their exact delta sources\unittag{0ERV}]\label{ma:one-dimensional-real-quadratic-square-root-branches-exact-delta-sources}
+For \(n=1\), write \(A=[b]\), \(b\ne0\). If \(b>0\), the two boundary powers are \(\sqrt b\,|x|\); if \(b<0\), they are \(\pm i\sqrt{|b|}\,|x|\). The identity \((|x|)''=2\delta_0\), proved by integration by parts on the two half-lines, gives
+\begin{equation*}
+L_A(Q\pm i0)^{1/2}
+                              =2d_Ae^{\mp i\pi q/2}\delta_0.
+\tag{5.8}
+\end{equation*}
+Moreover \(\Gamma(3/2)=\sqrt\pi/2\), so direct substitution in (4.1) proves (4.5) in dimension one. This completes all low-dimensional cases.
+\end{corollary}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}quadratic-\allowbreak{}boundary-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}signature-\allowbreak{}phases.\allowbreak{}md:\allowbreak{}319-\allowbreak{}325}
+\unituses{\ref{ma:normalized-one-sided-powers-primitive-order-and-signed-negative-integer-delta-derivatives}, \ref{ma:wave-reciprocal-gamma-normalization-functional-equation-and-all-residues-are-exact}}\end{unitnotes}
+\begin{standing}A is real, symmetric and invertible in Rⁿ with signature (p,q), p+q=n, Q(x)=xᵀAx, d\_A=|det A|\textasciicircum{}(−1/2), L\_A=Σ(A⁻¹)ⱼₖ∂ⱼ∂ₖ. The D=−i∂ symbol ξᵀA⁻¹ξ represents −L\_A. Distribution pairings and limits are taken on Schwartz tests. In the degenerate case C≠0 is real symmetric of rank r. Orthogonal coordinates separate its nonzero block C\_r from the kernel variables; use A=C\_r⁻¹ on the active block.\end{standing}
+\begin{unit}[Every nonzero real quadratic operator has a fundamental solution supported on its active variables\unittag{0ERW}]\label{ma:real-degenerate-quadratic-fundamental-solution-tensors-inactive-delta}
+Let \(C\ne0\) be any real symmetric matrix, possibly singular, and consider
+\begin{equation*}
+P(D)=\sum_{j,k}C_{jk}D_jD_k .
+\tag{6.1}
+\end{equation*}
+
+Thus every nonzero real homogeneous second-order scalar operator is included. A lower-order perturbation is a separate problem; no signature formula for such a perturbation is asserted here.
+\end{unit}
+\begin{proof}
+The spectral theorem gives orthonormal coordinates \((x,y)\), with \(x\in\mathbb R^r\), \(r=\operatorname{rank}C\ge1\), in which the nonzero block is \(C_r\) and the operator has no \(y\)-derivatives. Put \(A=C_r^{-1}\). Choose any fundamental solution \(F\) of \(L_A\) supplied above, including the appropriate low-dimensional formula. Then
+\begin{equation*}
+E=-F(x)\otimes\delta_0(y)
+                         \quad\hbox{satisfies}\quad P(D)E=\delta_0(x,y).
+\tag{6.2}
+\end{equation*}
+Indeed \(P(D)=-L_A\) on the active variables, and tensor testing transfers that operator to \(F\) while retaining the inactive delta. The orthogonal substitution has absolute Jacobian one, so taking the result back to the original coordinates adds no density factor.
+
+With no inactive variables, omit that tensor factor.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}quadratic-\allowbreak{}boundary-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}signature-\allowbreak{}phases.\allowbreak{}md:\allowbreak{}329-\allowbreak{}344}
+\unituses{\ref{ma:quadratic-boundary-powers-exact-point-source-normalization-by-negative-signature}, \ref{ma:two-dimensional-quadratic-boundary-logarithms-source-and-scaling}, \ref{ma:one-dimensional-real-quadratic-square-root-branches-exact-delta-sources}, \ref{ma:a-nonzero-constant-coefficient-operator-has-a-fundamental-solution-supported-in-its-active-space-and-no-smaller-real-linear-subspace-can-support-one-an01}, \ref{ma:quadratic-spectral-determinant}}\end{unitnotes}
+\begin{standing}A is real, symmetric and invertible in Rⁿ with signature (p,q), p+q=n, Q(x)=xᵀAx, d\_A=|det A|\textasciicircum{}(−1/2), L\_A=Σ(A⁻¹)ⱼₖ∂ⱼ∂ₖ. The D=−i∂ symbol ξᵀA⁻¹ξ represents −L\_A. Distribution pairings and limits are taken on Schwartz tests. The upper and lower branches are obtained from Q±iε|x|² with arguments in the corresponding open half-plane. For n>2 set a=(n−2)/2; for real one-sided powers in any n put α=(2−n)/2. σ\_\allowbreak{}\{n−1\}=2π\textasciicircum{}(n/\allowbreak{}2)/\allowbreak{}Γ(n/\allowbreak{}2).\allowbreak{}\end{standing}
+\begin{example}[The four-dimensional wave cone layer gives the half-sum of advanced and retarded fundamental solutions\unittag{0ERX}]\label{ma:four-dimensional-wave-cone-delta-gives-time-symmetric-half-sum}
+In four dimensions take \(Q(t,x)=t^2-|x|^2\), \(x\in\mathbb R^3\). Then \(L_A=\partial_t^2-\Delta_x\), \((p,q)=(1,3)\), \(d_A=1\), and \(\alpha=-1\). The normalized one-sided distributions in (4.2) both become the homogeneous cone layer \(\delta(Q)\). Equation (4.5) gives
+\begin{equation*}
+L_A\delta(Q)=4\pi\delta_0,\qquad
+                           F=\frac1{4\pi}\delta(Q).
+\tag{7.1}
+\end{equation*}
+The notation \(\delta(Q)\) at the vertex means the homogeneous extension constructed in (4.3); the ordinary submersion definition alone does not apply there.
+
+Away from \(x=0\), writing \(r=|x|\) gives \(\delta(t^2-r^2)=(\delta(t-r)+\delta(t+r))/(2r)\). Thus \(F\) is the half-sum of the retarded and advanced wave kernels. The retarded kernel \(\delta(t-r)/(4\pi r)\), with its full vertex normalization, is proved independently in the linked wave-kernel reading. No undefined multiplication of a general distribution by \(H(t)\) is needed to identify it.
+\end{example}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}quadratic-\allowbreak{}boundary-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}signature-\allowbreak{}phases.\allowbreak{}md:\allowbreak{}348-\allowbreak{}356}
+\unituses{\ref{ma:quadratic-sign-cone-kernel-real-sine-source-coefficients-all-dimensions}, \ref{ma:normalized-one-sided-powers-primitive-order-and-signed-negative-integer-delta-derivatives}, \ref{ma:sign-cone-powers-unique-tempered-homogeneous-extension-at-quadratic-vertex}}\end{unitnotes}
+\begin{standing}A is real, symmetric and invertible in Rⁿ with signature (p,q), p+q=n, Q(x)=xᵀAx, d\_A=|det A|\textasciicircum{}(−1/2), L\_A=Σ(A⁻¹)ⱼₖ∂ⱼ∂ₖ. The D=−i∂ symbol ξᵀA⁻¹ξ represents −L\_A. Distribution pairings and limits are taken on Schwartz tests. The upper and lower branches are obtained from Q±iε|x|² with arguments in the corresponding open half-plane. For n>2 set a=(n−2)/2; for real one-sided powers in any n put α=(2−n)/2. σ\_\allowbreak{}\{n−1\}=2π\textasciicircum{}(n/\allowbreak{}2)/\allowbreak{}Γ(n/\allowbreak{}2).\allowbreak{}\end{standing}
+\begin{example}[In signature (2,2) the cone layer has zero source while a real principal value is a fundamental solution\unittag{0ERY}]\label{ma:split-two-two-cone-layer-zero-source-and-principal-value-fundamental-solution}
+In four dimensions take
+\begin{equation*}
+Q=x_1^2+x_2^2-x_3^2-x_4^2,\qquad (p,q)=(2,2).
+\tag{7.2}
+\end{equation*}
+\end{example}
+\begin{proof}
+Now both sines in (4.5) vanish, so \(L_A\delta(Q)=0\). This distribution is nonzero on each regular piece of its cone. Yet (1.5) gives
+\begin{equation*}
+L_A(Q\pm i0)^{-1}=4\pi^2\delta_0.
+\tag{7.3}
+\end{equation*}
+The average of the two boundary values is the canonical real finite part \(\operatorname{pv}(1/Q)\), defined by the one-dimensional principal value on the punctured space and its unique homogeneous extension. Consequently \(\operatorname{pv}(1/Q)/(4\pi^2)\) is a real fundamental solution. Replacing the signature phase by the positive square root of \(\det A=1\) would give the wrong sign in this example.
+
+\textbf{Solution.} In dimension four \(\alpha=-1\), and \(\chi_+^{-1}=\chi_-^{-1}=\delta_0\) on the line. Their pullbacks agree off the vertex, and uniqueness of the degree \(-2>-4\) homogeneous extension makes \(V_+=V_-=\delta(Q)\) globally. Both sine factors are zero, giving \(L_A\delta(Q)=0\). In contrast the phase in (1.5) is \(-1\) and the radial constant is \(-4\pi^2\), so each \(U_\pm\) has source \(4\pi^2\delta_0\). Their half-sum is the unique degree \(-2\) extension of the ordinary normal principal value \(1/Q\); division by \(4\pi^2\) gives a real inverse. Assign 8 points to the coincident cone layer, 8 to the two source computations and 9 to the finite-part definition and normalization.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}quadratic-\allowbreak{}boundary-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}signature-\allowbreak{}phases.\allowbreak{}md:\allowbreak{}358-\allowbreak{}368}
+\unituses{\ref{ma:quadratic-boundary-powers-exact-point-source-normalization-by-negative-signature}, \ref{ma:quadratic-sign-cone-kernel-real-sine-source-coefficients-all-dimensions}, \ref{ma:sign-cone-powers-unique-tempered-homogeneous-extension-at-quadratic-vertex}, \ref{ma:simple-pole-boundary-values-and-jump}}\end{unitnotes}
+\begin{standing}A is real, symmetric and invertible in Rⁿ with signature (p,q), p+q=n, Q(x)=xᵀAx, d\_A=|det A|\textasciicircum{}(−1/2), L\_A=Σ(A⁻¹)ⱼₖ∂ⱼ∂ₖ. The D=−i∂ symbol ξᵀA⁻¹ξ represents −L\_A. Distribution pairings and limits are taken on Schwartz tests.\end{standing}
+\begin{example}[Mixed planar wave speed c gives time-symmetric and future Heaviside fundamental solutions\unittag{0ERZ}]\label{ma:mixed-planar-wave-speed-heaviside-time-symmetric-and-future-fundamental-solutions}
+In two dimensions use
+\begin{equation*}
+Q(t,x)=c^2t^2-x^2,\qquad c>0,\qquad
+                   L_A=c^{-2}\partial_t^2-\partial_x^2 .
+\tag{7.4}
+\end{equation*}
+\end{example}
+\begin{proof}
+Then \(d_A=1/c\), and (5.7) says \(L_AH(Q)=4\delta_0/c\). This can also be checked without any boundary-value notation. Put \(u=ct-x\), \(v=ct+x\). The operator is \(4\partial_u\partial_v\), and
+\begin{equation*}
+H(Q)=H(u)H(v)+H(-u)H(-v),\qquad
+                 \delta_0(u,v)=\frac1{2c}\delta_0(t,x).
+\tag{7.5}
+\end{equation*}
+Differentiation gives \(L_AH(Q)=8\delta_0(u,v)=4\delta_0(t,x)/c\). Hence \(cH(Q)/4\) is a time-symmetric fundamental solution. The future-supported one is \(cH(u)H(v)/2\), whose image is \(2c\delta_0(u,v)=\delta_0(t,x)\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}quadratic-\allowbreak{}boundary-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}signature-\allowbreak{}phases.\allowbreak{}md:\allowbreak{}370-\allowbreak{}382}
+\unituses{\ref{ma:planar-quadratic-logarithm-heaviside-jump-and-mixed-sign-point-sources}}\end{unitnotes}
+\begin{standing}A is real, symmetric and invertible in Rⁿ with signature (p,q), p+q=n, Q(x)=xᵀAx, d\_A=|det A|\textasciicircum{}(−1/2), L\_A=Σ(A⁻¹)ⱼₖ∂ⱼ∂ₖ. The D=−i∂ symbol ξᵀA⁻¹ξ represents −L\_A. Distribution pairings and limits are taken on Schwartz tests. In the degenerate case C≠0 is real symmetric of rank r. Orthogonal coordinates separate its nonzero block C\_r from the kernel variables; use A=C\_r⁻¹ on the active block.\end{standing}
+\begin{example}[The three-variable rank-two wave operator has a wedge kernel times an inactive point mass\unittag{0ES0}]\label{ma:three-dimensional-rank-two-wave-operator-wedge-kernel-inactive-point-mass}
+For \(P(D)=D_1^2-D_2^2\) in three variables, take the preceding mixed two-dimensional form with \(c=1\). Formula (6.2) gives
+\begin{equation*}
+E=-\frac14 H(x_1^2-x_2^2)\otimes\delta_0(x_3).
+\tag{7.6}
+\end{equation*}
+The minus sign converts ordinary second derivatives to \(D\)-derivatives. Its support lies in the two sign wedges inside the active coordinate plane. Its homogeneity degree is \(0-1=-1=2-3\), as expected for a second-order point-source kernel in three dimensions.
+\end{example}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}quadratic-\allowbreak{}boundary-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}signature-\allowbreak{}phases.\allowbreak{}md:\allowbreak{}384-\allowbreak{}389}
+\unituses{\ref{ma:real-degenerate-quadratic-fundamental-solution-tensors-inactive-delta}, \ref{ma:mixed-planar-wave-speed-heaviside-time-symmetric-and-future-fundamental-solutions}}\end{unitnotes}
+\begin{exercise}[Exercise 1 (20 points)\unittag{0ES1}]\label{ma:quadratic-boundary-kernels-and-signature-phases-exercise-1}
+Let \(A=\operatorname{diag}(4,9,16,-25,-36)\). Compute the source coefficients of \(U_\pm\), \(V_+\) and \(V_-\). Identify which one-sided branch can be divided by its coefficient.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Here \(n=5\), \((p,q)=(3,2)\), \(|\det A|^{1/2}=720\), and \(\sigma_4=8\pi^2/3\). Thus \((2-n)\sigma_4d_A=-\pi^2/90\). Both phases \(e^{\mp i\pi q/2}\) equal \(-1\), giving
+\begin{equation*}
+L_AU_\pm=\frac{\pi^2}{90}\delta_0,\qquad
+ L_AV_+=-\frac{\pi^{3/2}}{180}\delta_0,\qquad L_AV_-=0.
+\tag{8.1}
+\end{equation*}
+Divide \(V_+\) by its negative coefficient for a cone-supported inverse; \(V_-\) must not be divided by zero. Assign 6 points to determinant and area, 8 to phases and sines, and 6 to the normalized branches.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}quadratic-\allowbreak{}boundary-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}signature-\allowbreak{}phases.\allowbreak{}md:\allowbreak{}393-\allowbreak{}393}\end{unitnotes}
+\begin{exercise}[Exercise 2 (25 points)\unittag{0ES2}]\label{ma:quadratic-boundary-kernels-and-signature-phases-exercise-2}
+Use (2.4) to bound the error in \(s^{n/2}\langle G_s,\varphi\rangle-c_A\varphi(0)\). Deduce a uniform \(T^{-1}\) bound for the tail of (3.1), and an \(\eta^a\) bound for its small-parameter part. Compute \(c_A\) for \(A=\operatorname{diag}(1,-4,-9)\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Since \(|e^{-iv}-1|\le|v|\) for real \(v\),
+\begin{equation*}
+\left|s^{n/2}\langle G_s,\varphi\rangle-c_A\varphi(0)\right|
+       \le\frac{|c_A|}{4s}(2\pi)^{-n}
+                    \int|\xi^TA^{-1}\xi|\,|\widehat\varphi(\xi)|\,d\xi .
+\tag{8.2}
+\end{equation*}
+This gives a quantitative version of (2.5). For the unexpanded proper-time tail, (2.3) and \(\int_T^\infty s^{-2}ds=T^{-1}\) give a constant times \(T^{-1}\|\widehat\varphi\|_1\), also uniformly in positive damping. Near zero use \(\int_0^\eta s^{a-1}ds=\eta^a/a\), times the prefactor in (3.1) and \(\|\varphi\|_1\). The stated matrix has \(d_A=1/6\), \(p-q=-1\), hence \(c_A=\pi^{3/2}e^{-i\pi/4}/6\). Assign 10 points to the error, 10 to the two endpoint bounds and 5 to the phase.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}quadratic-\allowbreak{}boundary-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}signature-\allowbreak{}phases.\allowbreak{}md:\allowbreak{}403-\allowbreak{}403}\end{unitnotes}
+\begin{exercise}[Exercise 3 (25 points)\unittag{0ES3}]\label{ma:quadratic-boundary-kernels-and-signature-phases-exercise-3}
+Explain in signature \((2,2)\) why the two one-sided kernels coincide, why their common source is zero, and why a nonzero fundamental solution still results from the boundary values. State precisely how the real finite part is defined at the origin.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} In dimension four \(\alpha=-1\), and \(\chi_+^{-1}=\chi_-^{-1}=\delta_0\) on the line. Their pullbacks agree off the vertex, and uniqueness of the degree \(-2>-4\) homogeneous extension makes \(V_+=V_-=\delta(Q)\) globally. Both sine factors are zero, giving \(L_A\delta(Q)=0\). In contrast the phase in (1.5) is \(-1\) and the radial constant is \(-4\pi^2\), so each \(U_\pm\) has source \(4\pi^2\delta_0\). Their half-sum is the unique degree \(-2\) extension of the ordinary normal principal value \(1/Q\); division by \(4\pi^2\) gives a real inverse. Assign 8 points to the coincident cone layer, 8 to the two source computations and 9 to the finite-part definition and normalization.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}quadratic-\allowbreak{}boundary-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}signature-\allowbreak{}phases.\allowbreak{}md:\allowbreak{}414-\allowbreak{}414}\end{unitnotes}
+\begin{exercise}[Exercise 4 (30 points)\unittag{0ES4}]\label{ma:quadratic-boundary-kernels-and-signature-phases-exercise-4}
+In four variables let \(P(D)=2D_1^2-3D_2^2\). Construct a fundamental solution with no spread in the last two variables. Check its sign, Jacobian and degree.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The active matrix is \(C_2=\operatorname{diag}(2,-3)\), so \(A=C_2^{-1}=\operatorname{diag}(1/2,-1/3)\), \(d_A=\sqrt6\), and \(Q=x_1^2/2-x_2^2/3\). The ordinary-derivative inverse is \(H(Q)/(4\sqrt6)\). Thus
+\begin{equation*}
+E=-\frac1{4\sqrt6}
+                  H(x_1^2/2-x_2^2/3)\otimes\delta_0(x_3,x_4).
+\tag{8.3}
+\end{equation*}
+To check the density directly, put \(y_1=x_1/\sqrt2\), \(y_2=x_2/\sqrt3\). Then \(2\partial_1^2-3\partial_2^2=\partial_{y_1}^2-\partial_{y_2}^2\), and \(\delta_0(y)=\sqrt6\,\delta_0(x_1,x_2)\). Division by \(\sqrt6\) gives the displayed active normalization. The additional minus sign is (1.2). Tensor differentiation leaves the inactive delta unchanged. The Heaviside factor has degree zero and the two-dimensional delta has degree \(-2\), giving \(2-4=-2\). Assign 10 points to the active form, 10 to signs and density, and 10 to tensor testing and homogeneity.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}quadratic-\allowbreak{}boundary-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}signature-\allowbreak{}phases.\allowbreak{}md:\allowbreak{}418-\allowbreak{}418}\end{unitnotes}

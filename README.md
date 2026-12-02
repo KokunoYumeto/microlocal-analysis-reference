@@ -47,19 +47,22 @@ results it rests on, and the original authors credited. Free to use, under CC0 1
 
 
 
+
+
 ## The assembled chapters (working state)
 
-[`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) (10276 pages) is the reference as far as the review
-has reached: 58 chapters with 18974 units, 10306 of them with their proofs, and 1516
-restatements listed under the unit that is their home. It is the review's final return (1 December 2026), and it
-grows as the review goes on.
+[`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) (15063 pages) is the reference as far as the review
+has reached: 64 chapters with 25864 units, 15393 of them with their proofs, and 2652
+restatements listed under the unit that is their home. It is the review's final return of 1 December 2026 with the reading pass over every lesson of the reference (364 lesson files) taken in
+(READING_REFERENCES, from its checkpoint 08, 2 December 2026): the pass decided every record the review had left, as 2,607 new units and 899
+restatements under their homes; the lessons' 1,762 exercises were placed by script after the units before them.
 
 **The same units as web pages:** [kokunoyumeto.github.io/microlocal-analysis-reference](https://kokunoyumeto.github.io/microlocal-analysis-reference/), a page
 per section, each result with its proof, the results it uses and those that use it, the lesson lines it comes from, its
 check events, and search (built by `build_site.py` from the same cut; numbers as in the PDF). The same content for machines:
 [data](https://kokunoyumeto.github.io/microlocal-analysis-reference/data/) (every unit, use, restatement, credit and check by tag, as CSV and JSON). Every unit has a permanent tag of four
 characters, as in the Stacks project (`Tag MA 00K1`, cited as [MA, Tag 00K1]), with its own address, such as
-[t/00K1/](https://kokunoyumeto.github.io/microlocal-analysis-reference/t/00K1/). All 18,986 tags with their labels are in
+[t/00K1/](https://kokunoyumeto.github.io/microlocal-analysis-reference/t/00K1/). All 25,876 tags with their labels are in
 [`tags/tags`](tags/tags). A tag is never changed or reused; a unit that leaves the reference keeps its tag, listed in
 [`tags/obsolete`](tags/obsolete). In the PDF the head of each unit ends with its tag, which links to the unit's web page.
 
@@ -75,11 +78,12 @@ characters, as in the Stacks project (`Tag MA 00K1`, cited as [MA, Tag 00K1]), w
   units of this build), the lesson lines it comes from, and its restatements in other lessons.
 - **The review** is in [`review/`](review/): the units with their cuts, kinds, chapters, standing assumptions, proof
   states and credits; the dependency edges; the chapter outlines; the gaps against the standard material; the check
-  events; the ledger and report. It is done by GPT-6 Astra in ChatGPT Pro mode, reading the lessons; it has not yet
-  reached every lesson, and the proof checks of its later passes are still to come. The units have their permanent tags
+  events; the ledger and report. The review and the reading pass are done by GPT-6 Astra in ChatGPT Pro mode, reading
+  the lessons; the reading pass has read every lesson of the reference (364 lesson files), with 72 faults recorded (`review/READING_FAULTS.tsv`), its
+  check events among the others, and its report in `review/READING_REPORT.md`. The units have their permanent tags
   since 30 November 2026.
 - **Made by:** the chapters were assembled by script (`build_reference.py`, written by Claude Opus 5.5 at effort max)
-  from the review's tables; the PDF builds with pdfLaTeX with no errors and no undefined references, and has no overfull boxes beyond 2pt. Formulas written for
+  from the review's tables, and the reading pass's rows taken in by `intake_reading.py` (the same; `review/INTAKE_REPORT.md`); the PDF builds with pdfLaTeX with no errors and no undefined references, and has no overfull boxes beyond 2pt. Formulas written for
   MathJax are set as LaTeX sets them (a display with one `\tag` as `equation*`, blank lines inside displays removed,
   Unicode symbols declared), with the same mathematics. A display wider than the line is scaled down to the line (the
   list is in [`assembled/FITTED_DISPLAYS.txt`](assembled/FITTED_DISPLAYS.txt)). A figure in SVG is named, not drawn.

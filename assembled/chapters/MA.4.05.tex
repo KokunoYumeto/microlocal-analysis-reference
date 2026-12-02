@@ -1,0 +1,705 @@
+% MA MA.4.05: Gevrey classes and the Cauchy problem. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Gevrey classes and the Cauchy problem}
+\chaptermark{Gevrey classes and the Cauchy problem}
+\label{ma:MA.4.05}
+\begin{chapterintro}
+The planned chapter studies the Cauchy problem in Gevrey classes. It records how derivative growth changes the boundary between solvability and failure beyond the analytic and smooth cases.
+\end{chapterintro}
+
+\section{Anisotropic Gevrey bounds for homogeneous solutions}
+\begin{standing}X is open in real n-space, P is a nonzero, possibly complex constant-\allowbreak{}coefficient polynomial of order m, D=−i∂ and homogeneous solutions are distributions satisfying P(D)u=0 locally. With fixed coordinates and ρ\_j≥1 the anisotropic class G\textasciicircum{}ρ consists of smooth functions whose derivatives on each compact K are bounded by C\_K\textasciicircum{}\{|α|+1\} times ∏α\_j\textasciicircum{}\{ρ\_jα\_j\}, with 0⁰=1. d\_P(ξ) is Euclidean distance to the complex zero set. The directional exponent ρ\_P(y) is the smallest exponent in |y·ξ|≤C(1+d\_\allowbreak{}P(ξ))\textasciicircum{}ρ for real ξ; its sublevel spaces give the directional flag.\end{standing}
+\begin{theorem}[Homogeneous hypoelliptic solutions satisfy mixed Gevrey bounds in coordinates adapted to the directional flag\unittag{0G6T}]\label{ma:mixed-gevrey-estimate-adapted-directional-flag}
+Let \(n\geq2\) and let \(P\) be nonconstant and hypoelliptic. Choose an orthonormal basis adapted to its directional flag, and set \(\rho_j=\rho_P(e_j)\). Every distributional solution of \(P(D)u=0\) in \(X\) belongs to \(\mathcal G^{\boldsymbol\rho}(X)\).
+\end{theorem}
+\begin{proof}
+Hypoellipticity makes \(u\) smooth. Fix a compact \(K\subset X\). Choose a relatively compact open neighborhood \(U\) of \(K\), with closure inside \(X\), and \(0<c<1\) so small that \(K\subset U_{2c}\). All the finitely many fixed derivatives used below have finite \(L^2(U)\) norms.
+
+For \(N=|\alpha|\geq1\), set \(\delta=c/N\), and use the energy
+\begin{equation*}
+\begin{gathered}
+E_\delta(v;V)^2
+\\ =\sum_{0<|\gamma|\leq m}\delta^{-2|\gamma|}
+\|P^{(\gamma)}(D)v\|_{L^2(V)}^2.
+\end{gathered}
+\tag{3}
+\end{equation*}
+Every differentiated homogeneous solution is again homogeneous. Applying the boundary-loss estimate successively to the \(N\) coordinate derivatives gives
+\begin{equation*}
+E_\delta(D^\alpha u;U_c)
+\leq C_0^N
+\delta^{-\sum_j\rho_j\alpha_j}E_\delta(u;U).
+\tag{4}
+\end{equation*}
+The erosion losses add on arbitrary open sets, as proved in the distance-weight lesson. There are only \(n\) directional constants, so their maximum is the single \(C_0\).
+
+Some symbol derivative of degree \(m\) is a nonzero constant. Since \(\delta<1\), the energy controls the unweighted \(L^2\) norm with a constant independent of \(\delta\). Also
+\begin{equation*}
+E_\delta(u;U)\leq C_u\delta^{-m},
+\tag{5}
+\end{equation*}
+because the sum in (3) contains finitely many fixed derivatives. The factor \(N^m\) from (5) is bounded by a fixed exponential in \(N\).
+
+Apply (4) separately to \(D^\beta u\) for each fixed \(|\beta|\leq n\). Their initial energies satisfy the same type of bound (5), with finitely many constants. Local Sobolev embedding on the fixed pair \(K\subset U_c\) therefore gives
+\begin{equation*}
+\sup_K|D^\alpha u|
+\leq C_1^{N+1}N^{\sum_j\rho_j\alpha_j}.
+\tag{6}
+\end{equation*}
+One can obtain this Sobolev estimate by multiplying by a cutoff supported in \(U_c\), applying the Fourier \(H^n\)-to-supremum inequality, and expanding its finitely many cutoff derivatives. The cutoff and its constants are fixed independently of \(\alpha\).
+
+We now retain the exact anisotropic product. Put \(w_j=\alpha_j/N\) and \(\rho_*=\max_j\rho_j\). Omitting zero entries,
+\begin{equation*}
+\begin{gathered}
+\sum_j\rho_j\alpha_j\log(N/\alpha_j)
+\\ \leq \rho_*N\sum_jw_j\log(1/w_j)
+\leq \rho_*N\log n.
+\end{gathered}
+\tag{7}
+\end{equation*}
+The last inequality is the entropy bound for a probability vector. For completeness, concavity of \(\log\), with weights \(w_j\), gives
+\(\sum_jw_j\log(1/w_j)\leq\log\sum_{w_j>0}1\leq\log n\).
+Exponentiating (7) yields
+\begin{equation*}
+N^{\sum_j\rho_j\alpha_j}
+\leq n^{\rho_*N}\prod_j\alpha_j^{\rho_j\alpha_j}.
+\tag{8}
+\end{equation*}
+Absorb the fixed exponential in (6). The case \(\alpha=0\) follows by boundedness on \(K\). This proves (1).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}anisotropic-\allowbreak{}derivative-\allowbreak{}classes-\allowbreak{}and-\allowbreak{}analyticity.\allowbreak{}md:\allowbreak{}35-\allowbreak{}35}
+\unituses{\ref{ma:directional-strip-growth-rational-attained-zero-distance-exponent}, \ref{ma:finite-subspace-flag-of-optimal-directional-zero-growth-exponents}, \ref{ma:open-set-uniform-interior-directional-energy-for-hypoelliptic-null-solutions}, \ref{ma:uniform-interior-estimates-with-distance-weights-exercise-6}, \ref{ma:one-fixed-cutoff-has-no-high-derivative-cost}, \ref{ma:anisotropic-derivative-classes-and-analyticity-exercise-3}}\end{unitnotes}
+\begin{standing}X is open in real n-space, P is a nonzero, possibly complex constant-\allowbreak{}coefficient polynomial of order m, D=−i∂ and homogeneous solutions are distributions satisfying P(D)u=0 locally. d\_P(ξ) is Euclidean distance to the complex zero set. The directional exponent ρ\_P(y) is the smallest exponent in |y·ξ|≤C(1+d\_\allowbreak{}P(ξ))\textasciicircum{}ρ for real ξ; its sublevel spaces give the directional flag.\end{standing}
+\begin{corollary}[A directional polynomial bound by complex-zero distance gives Gevrey derivative growth in that direction\unittag{0G6U}]\label{ma:directional-complex-distance-controls-gevrey-derivatives}
+Assume that the symbol is nonconstant and hypoelliptic. If
+\begin{equation*}
+|y\cdot\xi|\leq C(1+d_P(\xi))^\rho,\qquad \rho\geq1,
+\tag{9}
+\end{equation*}
+then every homogeneous solution near a compact \(K\) has
+\begin{equation*}
+\begin{gathered}
+\sup_K|(y\cdot D)^ju|\leq C_u^{j+1}j^{\rho j},
+\\ j\geq1.
+\end{gathered}
+\tag{10}
+\end{equation*}
+The constants may depend on \(K,u,P,y\), but not \(j\). For \(y=0\), the left side vanishes.
+\end{corollary}
+\begin{proof}
+Use \(\delta=c/j\) and repeat the same directional boundary-loss estimate \(j\) times. Apply it also to finitely many fixed derivatives \(D^\beta u\) before the Sobolev step. The energy contributes at most a fixed power \(j^m\), absorbed into an exponential. This is the proof above with all \(j\) iterations in the same direction.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}anisotropic-\allowbreak{}derivative-\allowbreak{}classes-\allowbreak{}and-\allowbreak{}analyticity.\allowbreak{}md:\allowbreak{}93-\allowbreak{}106}
+\unituses{\ref{ma:open-set-uniform-interior-directional-energy-for-hypoelliptic-null-solutions}, \ref{ma:uniform-interior-estimates-with-distance-weights-exercise-6}, \ref{ma:one-fixed-cutoff-has-no-high-derivative-cost}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}from-\allowbreak{}complex-\allowbreak{}solution-\allowbreak{}representations-\allowbreak{}to-\allowbreak{}real-\allowbreak{}regularity-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}311-\allowbreak{}317; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}from-\allowbreak{}complex-\allowbreak{}solution-\allowbreak{}representations-\allowbreak{}to-\allowbreak{}real-\allowbreak{}regularity-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}348-\allowbreak{}360}\end{unitnotes}
+\begin{standing}With fixed coordinates and ρ\_j≥1 the anisotropic class G\textasciicircum{}ρ consists of smooth functions whose derivatives on each compact K are bounded by C\_K\textasciicircum{}\{|α|+1\} times ∏α\_j\textasciicircum{}\{ρ\_jα\_j\}, with 0⁰=1.\end{standing}
+\begin{definition}[Coordinate powers or coordinate factorials define the same anisotropic Gevrey class\unittag{0G6V}]\label{ma:coordinatewise-factorial-power-anisotropic-definition}
+For a vector of exponents \(\boldsymbol\rho=(\rho_1,\ldots,\rho_n)\), \(\rho_j\geq1\), let
+\(\mathcal G^{\boldsymbol\rho}(X)\) be the smooth functions such that every compact \(K\subset X\) has a constant \(C\geq1\) satisfying
+\begin{equation*}
+\begin{gathered}
+\sup_{x\in K}|D^\alpha u(x)|
+\leq C^{|\alpha|+1}\prod_{j=1}^n\alpha_j^{\rho_j\alpha_j},
+\\ \text{for every }\alpha.
+\end{gathered}
+\tag{1}
+\end{equation*}
+\end{definition}
+\begin{proof}
+We use \(0^0=1\). Equivalently the product can be
+\(\prod_j(\alpha_j!)^{\rho_j}\): for integers \(k\geq1\),
+\begin{equation*}
+k!\leq k^k\leq e^k k!,
+\tag{2}
+\end{equation*}
+and the extra exponential factors enter \(C^{|\alpha|+1}\).
+
+\textbf{Solution.} Every factor of \(k!\) is at most \(k\), giving \(k!\leq k^k\). Since \(\log\) is increasing,
+\[
+\log(k!)\geq\int_1^k\log t\,dt
+=k\log k-k+1.
+\]
+Thus \(k^k\leq e^{k-1}k!\leq e^kk!\). Raise these inequalities to each \(\rho_j\) and multiply. The extra factor is at most \(e^{\rho_*|\alpha|}\), absorbed into \(C^{|\alpha|+1}\). Zero entries contribute one under either convention.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}anisotropic-\allowbreak{}derivative-\allowbreak{}classes-\allowbreak{}and-\allowbreak{}analyticity.\allowbreak{}md:\allowbreak{}15-\allowbreak{}31}\end{unitnotes}
+\begin{standing}X is open in real n-space, P is a nonzero, possibly complex constant-\allowbreak{}coefficient polynomial of order m, D=−i∂ and homogeneous solutions are distributions satisfying P(D)u=0 locally. With fixed coordinates and ρ\_j≥1 the anisotropic class G\textasciicircum{}ρ consists of smooth functions whose derivatives on each compact K are bounded by C\_K\textasciicircum{}\{|α|+1\} times ∏α\_j\textasciicircum{}\{ρ\_jα\_j\}, with 0⁰=1. d\_P(ξ) is Euclidean distance to the complex zero set. The directional exponent ρ\_P(y) is the smallest exponent in |y·ξ|≤C(1+d\_\allowbreak{}P(ξ))\textasciicircum{}ρ for real ξ; its sublevel spaces give the directional flag.\end{standing}
+\begin{corollary}[Semielliptic weights determine sharp mixed Gevrey exponents m/m\_j in the distinguished coordinates\unittag{0G6W}]\label{ma:semielliptic-weight-ratios-sharp-coordinate-gevrey-orders}
+For a semielliptic polynomial with weights \(m_j\) and ordinary order \(m=\max_jm_j\), the exact directional exponents are
+\begin{equation*}
+\rho_j=m/m_j.
+\tag{17}
+\end{equation*}
+Theorem 1.1 therefore gives
+\begin{equation*}
+\sup_K|D^\alpha u|
+\leq C^{|\alpha|+1}
+\prod_j(\alpha_j!)^{m/m_j}.
+\tag{18}
+\end{equation*}
+In dimensions at least two, the lower complex-zero argument proves that each coordinate exponent is optimal for universal homogeneous estimates. In one dimension the upper analytic estimate holds, with the separate ODE degeneracies described above.
+\end{corollary}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}anisotropic-\allowbreak{}derivative-\allowbreak{}classes-\allowbreak{}and-\allowbreak{}analyticity.\allowbreak{}md:\allowbreak{}219-\allowbreak{}231}
+\unituses{\ref{ma:semielliptic-directional-zero-growth-exact-order-ratios}, \ref{ma:universal-directional-derivative-estimates-have-sharp-zero-strip-lower-growth}, \ref{ma:mixed-gevrey-estimate-adapted-directional-flag}, \ref{ma:coordinatewise-factorial-power-anisotropic-definition}, \texttt{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}anisotropic-\allowbreak{}derivative-\allowbreak{}classes-\allowbreak{}and-\allowbreak{}analyticity\#\allowbreak{}N2}}\end{unitnotes}
+\begin{standing}X is open in real n-space, P is a nonzero, possibly complex constant-\allowbreak{}coefficient polynomial of order m, D=−i∂ and homogeneous solutions are distributions satisfying P(D)u=0 locally. With fixed coordinates and ρ\_j≥1 the anisotropic class G\textasciicircum{}ρ consists of smooth functions whose derivatives on each compact K are bounded by C\_K\textasciicircum{}\{|α|+1\} times ∏α\_j\textasciicircum{}\{ρ\_jα\_j\}, with 0⁰=1.\end{standing}
+\begin{example}[Local homogeneous heat solutions are spatially analytic and satisfy sharp time Gevrey order two\unittag{0G6X}]\label{ma:homogeneous-heat-solutions-spatial-analytic-time-gevrey-two}
+For the heat symbol \(i\tau+\xi^2\), (18) becomes
+\begin{equation*}
+\sup_K|D_t^aD_x^bu|
+\leq C^{a+b+1}(a!)^2b!.
+\tag{19}
+\end{equation*}
+Its homogeneous solutions are analytic in the spatial direction with uniform local bounds, and have time Gevrey order two. This is a statement on compact subsets of the open solution domain, without an assertion about initial-boundary limits.
+\end{example}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}anisotropic-\allowbreak{}derivative-\allowbreak{}classes-\allowbreak{}and-\allowbreak{}analyticity.\allowbreak{}md:\allowbreak{}233-\allowbreak{}239}
+\unituses{\ref{ma:semielliptic-weight-ratios-sharp-coordinate-gevrey-orders}}\end{unitnotes}
+\begin{standing}X is open in real n-space, P is a nonzero, possibly complex constant-\allowbreak{}coefficient polynomial of order m, D=−i∂ and homogeneous solutions are distributions satisfying P(D)u=0 locally. With fixed coordinates and ρ\_j≥1 the anisotropic class G\textasciicircum{}ρ consists of smooth functions whose derivatives on each compact K are bounded by C\_K\textasciicircum{}\{|α|+1\} times ∏α\_j\textasciicircum{}\{ρ\_jα\_j\}, with 0⁰=1.\end{standing}
+\begin{example}[The fourth-order plus second-order symbol has analytic first direction and second direction of Gevrey order two\unittag{0G6Y}]\label{ma:quartic-quadratic-symbol-separated-gevrey-orders}
+For \(P(\xi,\eta)=\xi^4+\eta^2\), the weights are \((4,2)\). Its bounds are analytic in the first coordinate and Gevrey order two in the second. Swapping variable names swaps those roles. Ordinary ellipticity would require both exponents to be one.
+\end{example}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}anisotropic-\allowbreak{}derivative-\allowbreak{}classes-\allowbreak{}and-\allowbreak{}analyticity.\allowbreak{}md:\allowbreak{}241-\allowbreak{}241}
+\unituses{\ref{ma:semielliptic-weight-ratios-sharp-coordinate-gevrey-orders}}\end{unitnotes}
+
+\section{Small Gevrey algebras and cutoffs}
+\begin{standing}δ>0. The small (Beurling) Gevrey class γ\textasciicircum{}(δ)(ℝⁿ) consists of smooth f for which every compact L and every ε>0 have a constant C satisfying |∂\textasciicircum{}α f|≤Cε\textasciicircum{}|α|(|α|!)\textasciicircum{}δ on L. Order zero can be included. Its compactly supported subspace is γ₀\textasciicircum{}(δ). D=−i∂.\end{standing}
+\begin{lemma}[Small Gevrey classes are affine-stable algebras with compact plateau cutoffs at every order above one\unittag{0G6Z}]\label{ma:small-gevrey-affine-algebra-and-localized-plateau-cutoffs}
+These classes are closed under sums, products and fixed affine coordinate substitutions. When \(\delta>1\), every compact set inside an open set has a cutoff in \(\gamma^{(\delta)}_0\), equal to one on its neighborhood and supported in that open set.
+\end{lemma}
+\begin{proof}
+Sums follow by adding constants. For a product, use each factor's estimate at scale \(\varepsilon/2\), also for order zero. If \(k=|\alpha|\), each term in Leibniz's formula has
+\((|\beta|!)^\delta((k-|\beta|)!)^\delta\le(k!)^\delta\). The sum of the multi-index binomial coefficients is \(2^k\), so
+\begin{equation*}
+\begin{gathered}
+|\partial^\alpha(fg)|
+ \\
+\le C_{L,\varepsilon/2}^{f}C_{L,\varepsilon/2}^{g}
+       (\varepsilon/2)^k(k!)^\delta
+       \\
+\sum_{\beta \le\alpha}\binom{\alpha}{\beta}
+ \\
+\le C\varepsilon^k(k!)^\delta.
+\end{gathered}
+\tag{2}
+\end{equation*}
+Finite products follow by iteration. For a fixed affine substitution \(x=Ay+b\), each of the \(k\) derivative operations is a linear combination with coefficients from \(A\). Expanding successively bounds the sum of coefficient moduli by \(C_A^k\), for a fixed \(C_A\ge1\). Use the original estimate at scale \(\varepsilon/C_A\) on the compact image set. This proves affine closure without changing the order.
+
+\textbf{Proof of cutoff existence.} Choose \(1<\sigma<\delta\) and \(a>0\) with \(\sigma=1+1/a\). Set
+\begin{equation*}
+h(x)=
+ \begin{cases}e^{-x^{-a}},&x>0,\\0,&x\le0.\end{cases}
+\tag{3}
+\end{equation*}
+For every positive real \(x\), a fixed sufficiently small \(c\in(0,1/2)\), depending only on \(a\), makes the branch \(z^{-a}\) holomorphic on \(|z-x|\le cx\), with
+\(\operatorname{Re}z^{-a}\ge x^{-a}/2\). Indeed, on \(|\omega|<1\) the series \(L(\omega)=\sum_{j\ge1}(-1)^{j+1}\omega^j/j\) converges uniformly on smaller closed disks and has derivative \(1/(1+\omega)\). The function \(\exp(-aL(\omega))\) is holomorphic and equals 1 at zero. On positive real \(1+\omega\), scalar differentiation or the real logarithm identifies it with \((1+\omega)^{-a}\). With \(z=x(1+\omega)\), define \(z^{-a}=x^{-a}\exp(-aL(\omega))\) in that disk. Continuity at zero permits \(c\) so that its normalized real part is at least \(1/2\) for \(|\omega|\le c\). This constructs the required local branch explicitly, using the written complex exponential series in Polynomial and contour interfaces for stable boundary models, Section 9.1. Cauchy's derivative bound gives
+\begin{equation*}
+|h^{(k)}(x)|\le k!(cx)^{-k}e^{-x^{-a}/2}.
+\tag{4}
+\end{equation*}
+For each fixed \(k\), this tends to zero as \(x\downarrow0\): put \(s=x^{-a}\) and use the exponential series to dominate every fixed power \(s^{k/a}\). The derivatives therefore join continuously to zero at the origin. Induction using the mean value theorem shows that these continuous extensions are the derivatives of the joined function. Thus \(h\) is smooth and flat at zero.
+
+For \(k\ge1\), maximize \(s^{k/a}e^{-s/2}\) at \(s=2k/a\). Also
+\begin{equation*}
+k!\ge(k/e)^k,
+\tag{5}
+\end{equation*}
+because \(\log k!=\sum_{j=1}^k\log j\ge\int_1^k\log t\,dt
+=k\log k-k+1\). Equations (4)--(5) imply
+\begin{equation*}
+\begin{gathered}
+\sup_{x\in\mathbb R}|h^{(k)}(x)|
+ \\
+\le c^{-k}(2/a)^{k/a}(k!)^{1+1/a}
+ \\
+\le C^k(k!)^\sigma.
+\end{gathered}
+\tag{6}
+\end{equation*}
+The order-zero bound is \(|h|\le1\).
+
+The bump \(b(x)=h(x)h(1-x)\) is smooth, nonnegative, supported in \([0,1]\), and positive inside. Leibniz's formula and (6) give
+\(\|b^{(k)}\|_\infty\le C_0C_1^k(k!)^\sigma\): after factoring out \((k!)^\sigma\), the sum is at most \(k+1\), since \(\binom{k}{j}^{1-\sigma}\le1\); absorb \(k+1\) into \(2^k\), handling \(k=0\) separately. For every \(\varepsilon>0\),
+\begin{equation*}
+\sup_{k\ge0}\frac{(C_1/\varepsilon)^k}{(k!)^{\delta-\sigma}}
+ <\infty.
+\tag{7}
+\end{equation*}
+This follows from (5), since the denominator's positive factorial power eventually exceeds any fixed exponential. Hence \(b\in\gamma^{(\delta)}_0(\mathbb R)\).
+
+Normalize its primitive \(H(x)=\int_{-\infty}^x b(s)\,ds/\int b\). It is zero for \(x\le0\), one for \(x\ge1\), and its positive-order derivatives are derivatives of \(b\) divided by the nonzero integral. They obey the same order-\(\sigma\) bound after enlarging constants, and thus the small order-\(\delta\) bounds by (7). Products of translated and rescaled copies of \(H\) give a cutoff supported in any prescribed closed interval and equal to one on a smaller interval in its interior. Products in the individual coordinates give cutoffs on rectangular boxes, using the algebra and affine closure already proved.
+
+Cover the given compact set by finitely many inner boxes whose corresponding slightly larger closed boxes are contained in the given open set. If their cutoffs are \(\chi_j\), then \(\chi=1-\prod_j(1-\chi_j)\) has compact support in their union, belongs to the small class by its algebra, and is one near the given compact set. This proves the assertion.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}small-\allowbreak{}gevrey-\allowbreak{}and-\allowbreak{}compact-\allowbreak{}fourier-\allowbreak{}decay.\allowbreak{}md:\allowbreak{}25-\allowbreak{}25}
+\unituses{\ref{ma:flat-half-line-exponential-arbitrary-reciprocal-power-gevrey-derivative-bound}, \ref{ma:smaller-fixed-gevrey-order-absorbs-every-larger-order-derivative-scale}}\end{unitnotes}
+\begin{standing}For the cutoff construction δ>1, choose 1<σ<δ and c₀>0 with σ=1+1/c₀. Let h(x)=exp(−x\textasciicircum{}(−c₀)) for positive x and zero otherwise.\end{standing}
+\begin{lemma}[A flat positive-half-line exponential has a fixed factorial derivative bound of order one plus the reciprocal power\unittag{0G70}]\label{ma:flat-half-line-exponential-arbitrary-reciprocal-power-gevrey-derivative-bound}
+Choose \(1<\sigma<\delta\) and \(a>0\) with \(\sigma=1+1/a\). Set
+\begin{equation*}
+h(x)=
+ \begin{cases}e^{-x^{-a}},&x>0,\\0,&x\le0.\end{cases}
+\tag{3}
+\end{equation*}
+
+\begin{equation*}
+\begin{gathered}
+\sup_{x\in\mathbb R}|h^{(k)}(x)|
+ \\
+\le c^{-k}(2/a)^{k/a}(k!)^{1+1/a}
+ \\
+\le C^k(k!)^\sigma.
+\end{gathered}
+\tag{6}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+For every positive real \(x\), a fixed sufficiently small \(c\in(0,1/2)\), depending only on \(a\), makes the branch \(z^{-a}\) holomorphic on \(|z-x|\le cx\), with
+\(\operatorname{Re}z^{-a}\ge x^{-a}/2\). Indeed, on \(|\omega|<1\) the series \(L(\omega)=\sum_{j\ge1}(-1)^{j+1}\omega^j/j\) converges uniformly on smaller closed disks and has derivative \(1/(1+\omega)\). The function \(\exp(-aL(\omega))\) is holomorphic and equals 1 at zero. On positive real \(1+\omega\), scalar differentiation or the real logarithm identifies it with \((1+\omega)^{-a}\). With \(z=x(1+\omega)\), define \(z^{-a}=x^{-a}\exp(-aL(\omega))\) in that disk. Continuity at zero permits \(c\) so that its normalized real part is at least \(1/2\) for \(|\omega|\le c\). This constructs the required local branch explicitly, using the written complex exponential series in Polynomial and contour interfaces for stable boundary models, Section 9.1. Cauchy's derivative bound gives
+\begin{equation*}
+|h^{(k)}(x)|\le k!(cx)^{-k}e^{-x^{-a}/2}.
+\tag{4}
+\end{equation*}
+For each fixed \(k\), this tends to zero as \(x\downarrow0\): put \(s=x^{-a}\) and use the exponential series to dominate every fixed power \(s^{k/a}\). The derivatives therefore join continuously to zero at the origin. Induction using the mean value theorem shows that these continuous extensions are the derivatives of the joined function. Thus \(h\) is smooth and flat at zero.
+
+For \(k\ge1\), maximize \(s^{k/a}e^{-s/2}\) at \(s=2k/a\). Also
+\begin{equation*}
+k!\ge(k/e)^k,
+\tag{5}
+\end{equation*}
+because \(\log k!=\sum_{j=1}^k\log j\ge\int_1^k\log t\,dt
+=k\log k-k+1\). Equations (4)--(5) imply
+
+The order-zero bound is \(|h|\le1\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}small-\allowbreak{}gevrey-\allowbreak{}and-\allowbreak{}compact-\allowbreak{}fourier-\allowbreak{}decay.\allowbreak{}md:\allowbreak{}45-\allowbreak{}50; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}small-\allowbreak{}gevrey-\allowbreak{}and-\allowbreak{}compact-\allowbreak{}fourier-\allowbreak{}decay.\allowbreak{}md:\allowbreak{}54-\allowbreak{}57; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}small-\allowbreak{}gevrey-\allowbreak{}and-\allowbreak{}compact-\allowbreak{}fourier-\allowbreak{}decay.\allowbreak{}md:\allowbreak{}66-\allowbreak{}76}
+\unituses{\ref{ma:cauchy-bounds-cc-1-polydisk-cauchy-estimates-retain-the-anisotropic-radii-and-the-euclidean-ball-loss}}\end{unitnotes}
+\begin{standing}δ>0. The small (Beurling) Gevrey class γ\textasciicircum{}(δ)(ℝⁿ) consists of smooth f for which every compact L and every ε>0 have a constant C satisfying |∂\textasciicircum{}α f|≤Cε\textasciicircum{}|α|(|α|!)\textasciicircum{}δ on L. Order zero can be included. Its compactly supported subspace is γ₀\textasciicircum{}(δ). D=−i∂. For the cutoff construction δ>1, choose 1<σ<δ and c₀>0 with σ=1+1/c₀. Let h(x)=exp(−x\textasciicircum{}(−c₀)) for positive x and zero otherwise.\end{standing}
+\begin{lemma}[A fixed smaller factorial order yields every derivative scale in a larger Gevrey order\unittag{0G71}]\label{ma:smaller-fixed-gevrey-order-absorbs-every-larger-order-derivative-scale}
+The bump \(b(x)=h(x)h(1-x)\) is smooth, nonnegative, supported in \([0,1]\), and positive inside. Leibniz's formula and (6) give
+\end{lemma}
+\begin{proof}
+For \(k\ge1\), maximize \(s^{k/a}e^{-s/2}\) at \(s=2k/a\). Also
+\begin{equation*}
+k!\ge(k/e)^k,
+\tag{5}
+\end{equation*}
+because \(\log k!=\sum_{j=1}^k\log j\ge\int_1^k\log t\,dt
+=k\log k-k+1\). Equations (4)--(5) imply
+
+\(\|b^{(k)}\|_\infty\le C_0C_1^k(k!)^\sigma\): after factoring out \((k!)^\sigma\), the sum is at most \(k+1\), since \(\binom{k}{j}^{1-\sigma}\le1\); absorb \(k+1\) into \(2^k\), handling \(k=0\) separately. For every \(\varepsilon>0\),
+\begin{equation*}
+\sup_{k\ge0}\frac{(C_1/\varepsilon)^k}{(k!)^{\delta-\sigma}}
+ <\infty.
+\tag{7}
+\end{equation*}
+This follows from (5), since the denominator's positive factorial power eventually exceeds any fixed exponential. Hence \(b\in\gamma^{(\delta)}_0(\mathbb R)\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}small-\allowbreak{}gevrey-\allowbreak{}and-\allowbreak{}compact-\allowbreak{}fourier-\allowbreak{}decay.\allowbreak{}md:\allowbreak{}78-\allowbreak{}85}
+\unituses{\ref{ma:flat-half-line-exponential-arbitrary-reciprocal-power-gevrey-derivative-bound}}\end{unitnotes}
+
+\section{Small Gevrey Cauchy data and finite-speed uniqueness}
+\begin{standing}P(D) is a scalar constant-\allowbreak{}coefficient operator of order m≥1 with principal part hyperbolic in a real direction N≠0, D=−i∂. Write y for the n−1 tangential variables and t=x·N/|N|. The monic time polynomial p=P/c has c=P\_m(N/|N|)≠0; the normalized traces are |N|\textasciicircum{}\{-k\}φ\_k. The small (Beurling) Gevrey class of order δ has derivative bounds on each compact with every positive derivative scale. Assume finite δ>1 with a=1/δ≥β=1−1/m. For m=1 there is no finite upper bound on δ. Tangential dimension d=n−1 can be zero.\end{standing}
+\begin{theorem}[Global small-Gevrey solvability and growth-free uniqueness for hyperbolic principal symbols through the endpoint\unittag{0G72}]\label{ma:small-gevrey-full-cauchy-problem-at-inclusive-hyperbolic-threshold}
+Let \(P\) be of order \(m\ge1\) and let its principal part be hyperbolic with respect to a nonzero real \(N\). If
+\begin{equation*}
+1<\delta\le\frac{m}{m-1},
+\tag{1}
+\end{equation*}
+then, for every \(f\in\gamma^{(\delta)}(\mathbb R^n)\) and every \(\phi_k\in\gamma^{(\delta)}(\Sigma)\), \(0\le k<m\), there is a solution \(u\in\gamma^{(\delta)}(\mathbb R^n)\) of
+\begin{equation*}
+\begin{gathered}
+P(D)u=f,\\
+\qquad
+ \langle D,N\rangle^k u|_\Sigma=\phi_k,\\
+\qquad
+ \Sigma=\{x:x\cdot N=0\}.
+\end{gathered}
+\tag{2}
+\end{equation*}
+For \(m=1\), the upper endpoint means infinity. The solution is unique among global \(C^m\) solutions, using the available Holmgren theorem, and no growth condition is imposed.
+\end{theorem}
+\begin{proof}
+Choose orthogonal coordinates \((y,t)\) with \(t=x\cdot N/|N|\). Then \(\langle D,N\rangle=|N|D_t\), so the prescribed \(D_t\)-data are \(g_k=|N|^{-k}\phi_k\). Hyperbolicity is invariant under this positive normal rescaling. Affine closure of the small class preserves the prescribed order. Write
+\begin{equation*}
+\begin{gathered}
+P(\xi,\tau)=c\,p(\xi,\tau),\\
+\qquad
+ c=P_m(N/|N|)\ne0,
+\end{gathered}
+\tag{3}
+\end{equation*}
+where \(p\) is monic of degree \(m\) in \(\tau\). Thus its equation has forcing \(f/c\). We prove the construction in these coordinates and then transform back, retaining the original \(N\) and its trace factors.
+
+\textbf{Completion of the theorem.} For unrestricted initial data \(g_k\in\gamma^{(\delta)}(\mathbb R^d)\), choose small-class spatial cutoffs \(\psi_\nu\) equal to one on \(|y|\le\nu\), supported in a larger compact set. Proposition 1 supplies global homogeneous solutions \(u_\nu\) for the compact data \(\psi_\nu g_k\). Fix a compact set with \(|y|\le R\), \(|t|\le T\). For all sufficiently large \(\nu,\mu\), their initial differences vanish on a ball containing the bases of all forward and backward cones in Lemma 3 with apex in this compact set. The difference solves the homogeneous equation globally. Lemma 3 therefore makes \(u_\nu=u_\mu\) near every point of the compact set.
+
+For an explicit uniform margin, take \(\nu,\mu>R+L(T+1)+1\). The base balls for times up to \(T+1\) lie inside both initial equality balls. The slightly enlarged cones used in Lemma 3 are thus allowed. A finite cover of the compact set supplies local equality on its neighborhood. These solutions stabilize locally; define \(u_0\) by their common local value. The definitions agree on overlaps. On every compact set \(u_0\) agrees with one of the small-class solutions, so it belongs to \(\gamma^{(\delta)}\), solves the equation and has all the original initial traces. Exact local stabilization, rather than an unproved limit in a Gevrey topology, is used.
+
+For arbitrary forcing \(f\in\gamma^{(\delta)}(\mathbb R^{d+1})\), choose small-class spacetime cutoffs \(\chi_\nu=1\) on the full Euclidean ball of radius \(\nu\). Let \(v_\nu\) be the zero-data solution from Proposition 2 for the compact forcing \(f_\nu=\chi_\nu f\), and put \(u_\nu=u_0+v_\nu\). These have the original initial data and forcing \(f_\nu\).
+
+For a fixed compact set \(|y|\le R,\ |t|\le T\), sufficiently large \(\nu,\mu\) make \(f_\nu=f_\mu=f\) on a neighborhood of every relevant closed cone. For example \(\nu,\mu>R+L(T+1)+T+2\) contains the enlarged cones in the initial equality region. Their solution difference has zero initial traces everywhere and is homogeneous on those neighborhoods. Apply Lemma 3 again. Thus \(u_\nu\) stabilizes near that compact set, giving a global \(u\). Each local representative is in the small class; the equation, forcing and initial traces pass by local equality. This proves existence for all prescribed data and forcing without a growth assumption.
+
+If two global \(C^m\) solutions have the same forcing and initial data, their difference is homogeneous with all zero initial jets. Lemma 3 at any positive or negative time proves it zero there; the order-zero initial trace gives zero on the plane as well. This proves uniqueness. Finally undo the orthogonal change of coordinates and the factors \(g_k=|N|^{-k}\phi_k\). The solution is in the original small class by affine closure and has precisely the original traces in (2).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}small-\allowbreak{}gevrey-\allowbreak{}cauchy-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}15-\allowbreak{}31}
+\unitcredit{Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators II: Differential Operators with Constant Coefficients, Springer (Cauchy-problem context)} (1983)}
+\unituses{\ref{ma:compact-small-gevrey-homogeneous-cauchy-solution}, \ref{ma:compact-small-gevrey-forcing-zero-jet-duhamel-solution}, \ref{ma:smooth-rounded-backward-cone-holmgren-cauchy-uniqueness}, \ref{ma:small-gevrey-affine-algebra-and-localized-plateau-cutoffs}, \ref{ma:all-order-scalar-time-kernel-bound-uniform-through-root-multiplicity}}
+\unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}small-\allowbreak{}gevrey-\allowbreak{}cauchy-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}15-\allowbreak{}31}\end{unitnotes}
+\begin{standing}The small (Beurling) Gevrey class of order δ has derivative bounds on each compact with every positive derivative scale. Assume finite δ>1 with a=1/δ≥β=1−1/m. For m=1 there is no finite upper bound on δ. Tangential dimension d=n−1 can be zero.\end{standing}
+\begin{lemma}[Exponential Fourier moments give every scale of the full mixed-order Gevrey factorial\unittag{0G73}]\label{ma:arbitrary-scale-small-gevrey-frequency-moment-with-fixed-extra-power}
+We record how (4) leads to the total derivative factorial, rather than a factorial only in the spatial variables. For every \(L\ge1\) and \(\eta>0\), a sufficiently large \(B\) gives
+\begin{equation*}
+\begin{gathered}
+L^\ell\int_{\mathbb R^d}(1+|\xi|)^\ell e^{-B|\xi|^a}\,d\xi
+       \\
+\le C_{B,L,\eta}\eta^\ell(\ell!)^\delta,
+ \\
+\qquad \ell\ge0.
+\end{gathered}
+\tag{5}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Indeed, \((1+r)^\ell\le2^\ell(1+r^\ell)\). The moment argument (equation 17 in Small Gevrey classes and compact Fourier decay)--(equation 18 in Small Gevrey classes and compact Fourier decay) bounds the \(r^\ell\) term by
+\(J_{B/2}(2\delta/B)^{\delta\ell}(\ell!)^\delta\). Choose \(B\) with \(2L(2\delta/B)^\delta\le\eta\). The remaining constant term contributes \((2L)^\ell J_B\), which is at most another constant times \(\eta^\ell(\ell!)^\delta\), because a positive factorial power absorbs every fixed exponential, as in (equation 7 in Small Gevrey classes and compact Fourier decay). Order zero is covered by enlarging the constant.
+
+In \(d=0\), integration over the one-point frequency space means evaluation at \(\xi=0\) and \(J_B=1\). The same constant-term factorial argument proves (5); no nonexistent coordinate is selected. A fixed additional power \((1+r)^q\) can be absorbed into \(e^{Br^a/2}\) with a finite constant, so (5) also applies with any fixed nonnegative integer weight \(q\), after replacing \(B\) by a larger decay constant.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}small-\allowbreak{}gevrey-\allowbreak{}cauchy-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}60-\allowbreak{}69; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}small-\allowbreak{}gevrey-\allowbreak{}cauchy-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}74-\allowbreak{}74}
+\unituses{\ref{ma:exact-compact-support-all-decay-scales-small-gevrey-fourier-laplace-theorem}}\end{unitnotes}
+\begin{standing}P(D) is a scalar constant-\allowbreak{}coefficient operator of order m≥1 with principal part hyperbolic in a real direction N≠0, D=−i∂. Write y for the n−1 tangential variables and t=x·N/|N|. The monic time polynomial p=P/c has c=P\_m(N/|N|)≠0; the normalized traces are |N|\textasciicircum{}\{-k\}φ\_k. The small (Beurling) Gevrey class of order δ has derivative bounds on each compact with every positive derivative scale. Assume finite δ>1 with a=1/δ≥β=1−1/m. For m=1 there is no finite upper bound on δ. Tangential dimension d=n−1 can be zero. F\_k are the monic time kernels with D\_t-jet j equal to the Kronecker delta at j=k (0≤j<m); G=F\_\{m−1\}. All integrals from zero to negative t are oriented.\end{standing}
+\begin{proposition}[Compact small-Gevrey homogeneous Cauchy data produce a global solution of the same order\unittag{0G74}]\label{ma:compact-small-gevrey-homogeneous-cauchy-solution}
+If all \(g_k\) have compact support and belong to \(\gamma^{(\delta)}\), the homogeneous problem has a global solution in that small class.
+\end{proposition}
+\begin{proof}
+Let \(\widehat g_k\) be their entire transforms. The preceding Fourier characterization gives, for every \(B_0>0\), a uniform bound
+\(|\widehat g_k(\xi)|\le C_{B_0}e^{-B_0|\xi|^a}\) on real frequencies, for all finitely many \(k\). Define
+\begin{equation*}
+\begin{gathered}
+U(\xi,t)=\sum_{k=0}^{m-1}\widehat g_k(\xi)F_k(\xi,t),
+ \\
+\qquad
+ u(y,t)=(2\pi)^{-d}\int_{\mathbb R^d}e^{iy\cdot\xi}U(\xi,t)\,d\xi.
+\end{gathered}
+\tag{6}
+\end{equation*}
+For every fixed compact time interval \(|t|\le T\), one has
+\((1+r)^\beta\le C_\beta(1+r^a)\), since \(a\ge\beta\). For \(\beta=0\) the left side is 1. Given any desired \(B>0\), choose the data decay constant \(B_0\) larger than \(B+C C_\beta T\). Then (4) bounds each differentiated integrand by a constant times a polynomial in \(r\) times \(e^{-Br^a}\). This is integrable for every finite derivative order. Differentiation under the integral proves smoothness, the homogeneous equation and the exact initial jets by the time kernels and Schwartz inversion.
+
+For a mixed derivative \(D_y^\alpha D_t^j\), set \(\ell=|\alpha|+j\). Bound (4) gives at most \(C_{T,B}K^\ell(1+r)^{\ell+m}e^{-Br^a}\) under the integral. The fixed power \(m\) is absorbed as stated after (5). Apply (5) with any requested scale \(\eta\). Its factorial is the full \((\ell!)^\delta\), with a constant independent of \(\alpha,j\). This proves the small-class bound on every compact time interval, uniformly for all real \(y\), and hence on every compact subset of the full space. At the endpoint \(a=\beta\), the choice of the arbitrarily large \(B_0\) absorbs the time-growth constant exactly; no strict inequality is required.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}small-\allowbreak{}gevrey-\allowbreak{}cauchy-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}78-\allowbreak{}78}
+\unituses{\ref{ma:exact-compact-support-all-decay-scales-small-gevrey-fourier-laplace-theorem}, \ref{ma:all-order-scalar-time-kernel-bound-uniform-through-root-multiplicity}, \ref{ma:arbitrary-scale-small-gevrey-frequency-moment-with-fixed-extra-power}, \ref{ma:compact-frequency-cauchy-data-globally-admissible-and-schwartz-dense}}\end{unitnotes}
+\begin{standing}The small (Beurling) Gevrey class of order δ has derivative bounds on each compact with every positive derivative scale. Assume finite δ>1 with a=1/δ≥β=1−1/m. For m=1 there is no finite upper bound on δ. Tangential dimension d=n−1 can be zero.\end{standing}
+\begin{lemma}[Partial Fourier transform of compact small-Gevrey forcing has independent time and decay scales\unittag{0G75}]\label{ma:partial-spatial-fourier-small-gevrey-decay-uniform-time-jets}
+Partial spatial transformation of the forcing satisfies, for every \(B_0>0\) and every \(\eta>0\),
+\begin{equation*}
+\begin{gathered}
+|D_s^b\widehat f(\xi,s)|
+       \\
+\le C_{B_0,\eta}\eta^b(b!)^\delta e^{-B_0|\xi|^a},
+ \\
+\qquad b\ge0,\\
+\quad s\in\mathbb R,\\
+\quad \xi\in\mathbb R^d.
+\end{gathered}
+\tag{7}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+To prove the simultaneous bound, all forcing derivatives have one compact spatial support, and integration by parts \(k\) times in a coordinate with \(|\xi_j|\ge|\xi|/\sqrt d\) gives a bound by
+\(C_\varepsilon\varepsilon^{k+b}((k+b)!)^\delta\) times that ball's volume. The factorial inequality
+\((k+b)!\le2^{k+b}k!b!\) splits it into
+\(C_\varepsilon(2^\delta\varepsilon)^k(k!)^\delta
+(2^\delta\varepsilon)^b(b!)^\delta\).
+Choose \(\varepsilon\) small enough both to make \(2^\delta\varepsilon\le\eta\) and to obtain the requested \(B_0\) by the forward Fourier optimization (equation 9 in Small Gevrey classes and compact Fourier decay)--(equation 11 in Small Gevrey classes and compact Fourier decay). Its small-frequency constant is independent of \(b\), so (7) follows. In \(d=0\), no integration by parts is needed: the time derivative estimate itself gives (7) at the sole frequency zero.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}small-\allowbreak{}gevrey-\allowbreak{}cauchy-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}100-\allowbreak{}112}
+\unituses{\ref{ma:exact-compact-support-all-decay-scales-small-gevrey-fourier-laplace-theorem}}\end{unitnotes}
+\begin{standing}P(D) is a scalar constant-\allowbreak{}coefficient operator of order m≥1 with principal part hyperbolic in a real direction N≠0, D=−i∂. Write y for the n−1 tangential variables and t=x·N/|N|. The monic time polynomial p=P/c has c=P\_m(N/|N|)≠0; the normalized traces are |N|\textasciicircum{}\{-k\}φ\_k. F\_k are the monic time kernels with D\_t-jet j equal to the Kronecker delta at j=k (0≤j<m); G=F\_\{m−1\}. All integrals from zero to negative t are oriented.\end{standing}
+\begin{lemma}[Iterated Duhamel differentiation gives a single minus-i term at each boundary jet\unittag{0G76}]\label{ma:iterated-oriented-duhamel-integral-boundary-jet-formula}
+The time integral is oriented when \(t<0\). For any smooth scalar function \(h\), repeated differentiation gives
+\begin{equation*}
+\begin{gathered}
+D_t^j\int_0^tG(t-s)h(s)\,ds
+ \\
+=\int_0^tD_t^jG(t-s)h(s)\,ds
+       \\
+-i\sum_{r=0}^{j-1}(D_t^{j-1-r}G)(0)(D_t^rh)(t).
+\end{gathered}
+\tag{9}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The empty sum corresponds to \(j=0\). For \(j=1\), the boundary term is \(-iG(0)h(t)\). Applying \(D_t\) to the integral creates the next \(r=0\) term, and applying it to each previous boundary term increases its derivative of \(h\); this proves the formula inductively, with exactly one copy of every term and its fixed \(-i\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}small-\allowbreak{}gevrey-\allowbreak{}cauchy-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}130-\allowbreak{}140}\end{unitnotes}
+\begin{standing}P(D) is a scalar constant-\allowbreak{}coefficient operator of order m≥1 with principal part hyperbolic in a real direction N≠0, D=−i∂. Write y for the n−1 tangential variables and t=x·N/|N|. The monic time polynomial p=P/c has c=P\_m(N/|N|)≠0; the normalized traces are |N|\textasciicircum{}\{-k\}φ\_k. The small (Beurling) Gevrey class of order δ has derivative bounds on each compact with every positive derivative scale. Assume finite δ>1 with a=1/δ≥β=1−1/m. For m=1 there is no finite upper bound on δ. Tangential dimension d=n−1 can be zero. F\_k are the monic time kernels with D\_t-jet j equal to the Kronecker delta at j=k (0≤j<m); G=F\_\{m−1\}. All integrals from zero to negative t are oriented.\end{standing}
+\begin{proposition}[Compact small-Gevrey forcing has a global solution with zero initial jets\unittag{0G77}]\label{ma:compact-small-gevrey-forcing-zero-jet-duhamel-solution}
+For compactly supported \(f\in\gamma^{(\delta)}(\mathbb R^{d+1})\), the inhomogeneous problem has a global small-class solution with all \(m\) initial \(D_t\)-traces zero.
+\end{proposition}
+\begin{proof}
+Partial spatial transformation of the forcing satisfies, for every \(B_0>0\) and every \(\eta>0\),
+\begin{equation*}
+\begin{gathered}
+|D_s^b\widehat f(\xi,s)|
+       \\
+\le C_{B_0,\eta}\eta^b(b!)^\delta e^{-B_0|\xi|^a},
+ \\
+\qquad b\ge0,\\
+\quad s\in\mathbb R,\\
+\quad \xi\in\mathbb R^d.
+\end{gathered}
+\tag{7}
+\end{equation*}
+To prove the simultaneous bound, all forcing derivatives have one compact spatial support, and integration by parts \(k\) times in a coordinate with \(|\xi_j|\ge|\xi|/\sqrt d\) gives a bound by
+\(C_\varepsilon\varepsilon^{k+b}((k+b)!)^\delta\) times that ball's volume. The factorial inequality
+\((k+b)!\le2^{k+b}k!b!\) splits it into
+\(C_\varepsilon(2^\delta\varepsilon)^k(k!)^\delta
+(2^\delta\varepsilon)^b(b!)^\delta\).
+Choose \(\varepsilon\) small enough both to make \(2^\delta\varepsilon\le\eta\) and to obtain the requested \(B_0\) by the forward Fourier optimization (equation 9 in Small Gevrey classes and compact Fourier decay)--(equation 11 in Small Gevrey classes and compact Fourier decay). Its small-frequency constant is independent of \(b\), so (7) follows. In \(d=0\), no integration by parts is needed: the time derivative estimate itself gives (7) at the sole frequency zero.
+
+Put \(G=F_{m-1}\) and define
+\begin{equation*}
+\begin{gathered}
+V(\xi,t)=\frac{i}{c}\int_0^tG(\xi,t-s)\widehat f(\xi,s)\,ds,
+ \\
+\qquad
+ v(y,t)=(2\pi)^{-d}\int e^{iy\cdot\xi}V(\xi,t)\,d\xi.
+\end{gathered}
+\tag{8}
+\end{equation*}
+The time integral is oriented when \(t<0\). For any smooth scalar function \(h\), repeated differentiation gives
+\begin{equation*}
+\begin{gathered}
+D_t^j\int_0^tG(t-s)h(s)\,ds
+ \\
+=\int_0^tD_t^jG(t-s)h(s)\,ds
+       \\
+-i\sum_{r=0}^{j-1}(D_t^{j-1-r}G)(0)(D_t^rh)(t).
+\end{gathered}
+\tag{9}
+\end{equation*}
+The empty sum corresponds to \(j=0\). For \(j=1\), the boundary term is \(-iG(0)h(t)\). Applying \(D_t\) to the integral creates the next \(r=0\) term, and applying it to each previous boundary term increases its derivative of \(h\); this proves the formula inductively, with exactly one copy of every term and its fixed \(-i\).
+
+The initial jets of \(G\) are zero through order \(m-2\) and one at order \(m-1\). Thus all first \(m\) initial jets of the integral in (8) are zero. When \(p(D_t)\) is applied, the interior terms cancel by its kernel equation, and among the boundary terms only the order-\(m\) term \(-ih(t)\) survives. Multiplication by \(i/c\) gives \(P(\xi,D_t)V=\widehat f\) with the original nonzero leading coefficient \(c\). This verifies both the Duhamel coefficient and its phase.
+
+We spell out the small-class control of all boundary terms in (9). On \(|t|\le T\), (4) and (7) make its integral term, after a mixed derivative of total order \(\ell=|\alpha|+j\), at most
+\[
+\begin{gathered}
+C_{T,B_0}K^\ell(1+|\xi|)^{\ell+1}
+\\
+\exp[-B_0|\xi|^a+CT(1+|\xi|)^\beta]
+\end{gathered}
+\].
+As in Proposition 1, choose \(B_0\) large enough and use (5), absorbing the fixed additional power 1. This gives every scale \(\eta^\ell(\ell!)^\delta\).
+
+For its boundary summand with time derivative \(r\), the kernel derivative order is \(j-1-r\). Since \(G=F_{m-1}\), its polynomial exponent in (4) is \(j-r\). After spatial differentiation the total exponent is \(\ell-r\). Thus integration in \(\xi\), (5) at an arbitrarily small scale \(\eta_1\), and (7) at an arbitrarily small \(\eta_2\) bound this term by
+\begin{equation*}
+\begin{gathered}
+C\,\eta_1^{\ell-r}\eta_2^r
+             ((\ell-r)!)^\delta(r!)^\delta
+ \\
+\le C\,\eta_1^{\ell-r}\eta_2^r(\ell!)^\delta.
+\end{gathered}
+\tag{10}
+\end{equation*}
+The kernel coefficient \(K^{j-1-r}\) is included in the \(L^{\ell-r}\) choice in (5); constants are independent of the derivative indices. Choose both scales at most the requested \(\eta/2\). There are at most \(j\le\ell\) boundary terms, and \(\ell2^{-\ell}\le1\) for \(\ell\ge1\). Their sum has the requested \(\eta^\ell(\ell!)^\delta\) bound. Order zero has only the integral term. Absolute domination also justifies every differentiation, including the variable-time endpoint. Hence \(v\in\gamma^{(\delta)}\), solves the full equation and has zero initial traces.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}small-\allowbreak{}gevrey-\allowbreak{}cauchy-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}98-\allowbreak{}98}
+\unituses{\ref{ma:arbitrary-scale-small-gevrey-frequency-moment-with-fixed-extra-power}, \ref{ma:partial-spatial-fourier-small-gevrey-decay-uniform-time-jets}, \ref{ma:iterated-oriented-duhamel-integral-boundary-jet-formula}, \ref{ma:all-order-scalar-time-kernel-bound-uniform-through-root-multiplicity}}\end{unitnotes}
+\begin{standing}P(D) is a scalar constant-\allowbreak{}coefficient operator of order m≥1 with principal part hyperbolic in a real direction N≠0, D=−i∂. Write y for the n−1 tangential variables and t=x·N/|N|. The monic time polynomial p=P/c has c=P\_m(N/|N|)≠0; the normalized traces are |N|\textasciicircum{}\{-k\}φ\_k.\end{standing}
+\begin{theorem}[A sufficient finite-speed cone for growth-free two-sided and one-sided Cauchy uniqueness\unittag{0G78}]\label{ma:smooth-rounded-backward-cone-holmgren-cauchy-uniqueness}
+There is \(L>0\), depending only on the principal part, with the following property. Let \(T>0\) and let \(w\in C^m\) solve \(P(D)w=0\) on a neighborhood of the closed backward cone
+\begin{equation*}
+\begin{gathered}
+\mathcal K=\{(y,t):0\le t\le T,\\
+\ |y-y_0|\le L(T-t)\}.
+\end{gathered}
+\tag{11}
+\end{equation*}
+If all \(m\) initial traces are zero on a neighborhood of its closed base ball, then \(w=0\) near the apex \((y_0,T)\). The same assertion holds when \(w\) is defined only \(C^m\) up to the plane from \(t\ge0\), on a relative neighborhood of that cone in the closed halfspace. The reversed-time assertion holds as well. This is a sufficient cone for the construction; no smallest-cone claim is made.
+\end{theorem}
+\begin{proof}
+Homogeneity and the nonzero leading coefficient give a constant \(C_*\) such that every root of \(F(\xi,\tau)\) has \(|\tau|\le C_*|\xi|\). To see this, its coefficient of \(\tau^{m-j}\) is homogeneous of degree \(j\) in \(\xi\), so the same finite geometric-sum proof as (equation 3 in Principal roots and uniform time kernels)--(equation 4 in Principal roots and uniform time kernels) has \(|\xi|\) in place of \(1+|\xi|\). At \(\xi=0\), all roots are zero. Choose \(L>C_*\). Therefore
+\begin{equation*}
+F(\xi,1)\ne0\quad\text{whenever }|\xi|\le1/L.
+\tag{12}
+\end{equation*}
+
+The equation is homogeneous on a neighborhood of the compact cone, and its base traces are zero on a neighborhood of the compact base ball. These neighborhoods may be relative to the closed halfspace in the one-sided version. Consequently one may enlarge \(T\) slightly to \(T'>T\), retaining both properties on the enlarged closed cone and base ball. Indeed the cones with \(T'\downarrow T\) approach the original cone in Hausdorff distance, as is seen by scaling their coordinates about \((y_0,0)\); compactness supplies a positive distance to the relative complement of the given neighborhood. The base enlargement has the same property.
+
+Choose \(e>0\) with \(e/L<T'-T\), and use the smooth function
+\begin{equation*}
+h_e(y,t)=t+\frac{\sqrt{|y-y_0|^2+e^2}}{L}.
+\tag{13}
+\end{equation*}
+It has time derivative 1 and \(|\nabla_yh_e|<1/L\), so every level surface is noncharacteristic by (12). Its level below \(T'\), in \(t\ge0\), lies inside the enlarged cone.
+
+Extend \(w\) by zero to \(t<0\) locally along the entire enlarged base ball. The zero-trace calculation (equation 3 in Compact Cauchy data and local coherence) makes this distribution solve the homogeneous equation across the plane wherever that extension is used. Consider the open region with \(|y-y_0|<LT'\), \(t>-\rho\), \(t<T'\), and \(h_e<T'\), for a sufficiently small fixed \(\rho>0\). For positive times it lies in the enlarged cone; for negative times the extension is zero. The equation holds there, including along its plane section.
+
+Suppose the apex belongs to the support of this distribution. Its value of \(h_e\) is \(T+e/L<T'\). The support intersected with the sublevel \(h_e\le T+e/L\) is nonempty and compact inside this open region: support is absent at negative times, and the sublevel bounds \(t\) and the spatial radius strictly below the region's upper and lateral boundaries. Thus \(h_e\) has a minimum at a support point \(p\). In a neighborhood of \(p\), the distribution is zero on the side \(h_e<h_e(p)\). The level surface through \(p\) is \(C^\infty\) and noncharacteristic. The exact available distributional Holmgren theorem makes the distribution zero near \(p\), contradicting its membership in the support. The apex is not in the support, proving local vanishing.
+
+For the reversed-time problem replace \(t\) by \(-t\). Its principal roots have the same modulus bound, its leading coefficient remains nonzero, and the initial zero jets acquire only signs. The same proof applies with the same \(L\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}small-\allowbreak{}gevrey-\allowbreak{}cauchy-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}169-\allowbreak{}177}
+\unituses{\ref{ma:zero-cauchy-jets-imply-one-sided-local-holmgren-uniqueness}, \ref{ma:distributional-holmgren-uniqueness-holds-across-c1-noncharacteristic-surfaces-for-all-finite-scalar-orders-and-invertible-normal-square-systems-an01}, \ref{ma:linear-modulus-and-sublinear-imaginary-displacement-of-principal-hyperbolic-roots}}\end{unitnotes}
+\begin{exercise}[Exercise 1 — basic: the Duhamel coefficient\unittag{0G79}]\label{ma:small-gevrey-cauchy-solutions-exercise-1}
+For \(P=c(D_t-\lambda)\), \(c\ne0\), check the zero-data forcing formula in (8) and its sign.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Here \(m=1\), \(G(t)=e^{i\lambda t}\), and
+\begin{equation*}
+V(t)=\frac{i}{c}\int_0^te^{i\lambda(t-s)}h(s)\,ds.
+\tag{14}
+\end{equation*}
+Differentiation gives
+\(\partial_tV=ih(t)/c+i\lambda V\). Thus
+\((D_t-\lambda)V=-i(ih/c+i\lambda V)-\lambda V=h/c\), and multiplication by \(c\) gives \(h\). The initial value is zero. The same calculation holds at negative times with the oriented integral. A coefficient \(-i/c\) would produce \(-h\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}small-\allowbreak{}gevrey-\allowbreak{}cauchy-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}216-\allowbreak{}216}\end{unitnotes}
+\begin{exercise}[Exercise 2 — intermediate: why the endpoint is included\unittag{0G7A}]\label{ma:small-gevrey-cauchy-solutions-exercise-2}
+Explain, for \(m=2,3,4\), how the maximal small-Gevrey order matches the root-growth exponent, and why a fixed single decay constant would not suffice for the argument on arbitrary time intervals.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The pairs \((\beta,\delta_{\max})\) are \((1/2,2)\), \((2/3,3/2)\), and \((3/4,4/3)\). In each case \(1/\delta_{\max}=\beta\). On \(|t|\le T\), the root/time estimate contributes \(e^{CT(1+r)^\beta}\). At the endpoint the data estimate contributes \(e^{-B_0r^\beta}\), with \(B_0\) available arbitrarily large. Choose it larger than the time-growth coefficient and all requested moment-decay constants; the proof then works on this time interval. Repeat for every \(T\), allowing its constant to change. A single fixed \(B_0\) does not allow this choice uniformly over all \(T\); that is a limitation of this estimate, not an asserted nonexistence theorem for every fixed-scale datum. The small class's every-scale condition supplies the exact freedom used in the proof.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}small-\allowbreak{}gevrey-\allowbreak{}cauchy-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}227-\allowbreak{}227}\end{unitnotes}
+\begin{exercise}[Exercise 3 — advanced: the sideways heat series\unittag{0G7B}]\label{ma:small-gevrey-cauchy-solutions-exercise-3}
+Given \(g_0,g_1\in\gamma^{(2)}(\mathbb R)\), construct the solution of \(u_{xx}=u_t\) with ordinary traces \(u(0,t)=g_0(t)\), \(u_x(0,t)=g_1(t)\) by a series. Show its convergence with all fixed mixed derivatives and identify its small-class regularity.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Define
+\begin{equation*}
+\begin{gathered}
+u(x,t)=\sum_{k=0}^\infty\frac{x^{2k}}{(2k)!}g_0^{(k)}(t)
+       \\
++\sum_{k=0}^\infty\frac{x^{2k+1}}{(2k+1)!}g_1^{(k)}(t).
+\end{gathered}
+\tag{15}
+\end{equation*}
+On a compact \(t\)-interval, each datum has
+\(|g_\ell^{(k)}|\le C_\varepsilon\varepsilon^k(k!)^2\) at every scale. Since \((k!)^2\le(2k)!\), the two series converge uniformly on \(|x|\le R\) by choosing \(\varepsilon R^2<1\).
+
+For a fixed time derivative order \(q\), the factorial inequality
+\((k+q)!\le2^{k+q}k!q!\) gives a bound by
+\(C_\varepsilon(4\varepsilon)^{k+q}(k!)^2(q!)^2\).
+For a fixed spatial derivative order \(p\), differentiating the normalized monomial introduces, relative to its original factorial, a factor at most \((2k+1)^p\), and the remaining power on \(|x|\le R\) is bounded using \(\max(1,R)^{2k+1}\). Choose \(4\varepsilon\max(1,R)^2<1\). The resulting polynomial-in-\(k\) geometric majorant is summable. Finitely many terms of degree less than \(p\) either vanish or are handled individually. Hence every fixed mixed derivative series converges uniformly on compact sets.
+
+Twice differentiating in \(x\) shifts \(k\) to \(k+1\), exactly as one differentiation in \(t\). Thus the smooth sum solves the heat equation and has the stated traces. The full theorem also constructs a global \(\gamma^{(2)}\) solution: its symbol in spatial-normal coordinates is \(\tau^2+i\xi\), whose principal part is hyperbolic; the \(D_x\)-trace is \(-ig_1\), while the order-zero trace is \(g_0\). The uniqueness just proved identifies that solution with this series, so the series belongs to the small order-two class jointly in \((x,t)\). This establishes the joint order-two small-class estimate.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}small-\allowbreak{}gevrey-\allowbreak{}cauchy-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}231-\allowbreak{}231}\end{unitnotes}
+
+\section{Small Gevrey test spaces and retarded Cauchy operators}
+\begin{standing}The finite Gevrey order satisfies 1<δ≤m/(m−1), with no finite upper restriction when m=1. On tests supported in compact K set q\_\allowbreak{}\{K,ε\}=sup\_\allowbreak{}\{α,x\}|∂\textasciicircum{}αφ(x)|/\allowbreak{}[ε\textasciicircum{}\{|α|\}(|α|!)\textasciicircum{}δ]; all scales are finite. The global test space has the final locally convex topology of compact stages.\end{standing}
+\begin{lemma}[Cutoff multiplication and fixed derivatives act continuously on small Gevrey tests and reflection preserves their seminorms\unittag{0G7C}]\label{ma:small-gevrey-compact-tests-continuous-cutoffs-derivatives-reflection}
+Products with fixed small-class cutoffs and constant-coefficient derivatives preserve these test spaces continuously, with a possibly smaller input scale. For products, apply the proof of (equation 2 in Small Gevrey classes and compact Fourier decay) to \(\chi\) at scale \(\varepsilon/2\) and to \(\phi\) using \(q_{K,\varepsilon/2}\). For a derivative of fixed order \(r\), use \((k+r)!\le2^{k+r}k!r!\) and an input scale at most \(\varepsilon/2^\delta\). The fixed remaining factors depend on \(r,\varepsilon\), not on \(k\). Reflection preserves each derivative modulus and replaces \(K\) by \(-K\).
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}small-\allowbreak{}gevrey-\allowbreak{}fundamental-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}39-\allowbreak{}39}
+\unituses{\ref{ma:small-gevrey-affine-algebra-and-localized-plateau-cutoffs}}\end{unitnotes}
+\begin{standing}P has degree m≥1 with complex coefficients, D=−i∂, and its principal part F is hyperbolic in a nonzero real direction N. Γ is the component of N in \{F≠0\} and C=\{x:x·θ≥0 for every θ∈Γ\}. The finite Gevrey order satisfies 1<δ≤m/(m−1), with no finite upper restriction when m=1. On tests supported in compact K set q\_\allowbreak{}\{K,ε\}=sup\_\allowbreak{}\{α,x\}|∂\textasciicircum{}αφ(x)|/\allowbreak{}[ε\textasciicircum{}\{|α|\}(|α|!)\textasciicircum{}δ]; all scales are finite. The global test space has the final locally convex topology of compact stages.\end{standing}
+\begin{proposition}[The retarded small-Gevrey solution is independent of its initial plane and propagates inside a sufficient circular cone\unittag{0G7D}]\label{ma:retarded-small-gevrey-early-plane-independence-circular-support}
+The principal-root estimate and cone Lemma 3 give a number \(L_e>0\) and the closed sufficient cone
+\begin{equation*}
+\begin{gathered}
+C_e^{\,L}=\{t e+z:t\ge0,\\
+\ z\cdot e=0,\ |z|\le L_e t\}.
+\end{gathered}
+\tag{5}
+\end{equation*}
+Then
+\begin{equation*}
+\operatorname{supp}(S_e f)
+          \subset\operatorname{supp}f+C_e^{\,L}.
+\tag{6}
+\end{equation*}
+\end{proposition}
+\begin{proof}
+For a unit vector \(e\in\Gamma\), Theorem 4.1 of Real roots and their convex component makes \(F\) hyperbolic in \(e\). For a compact forcing \(f\in\mathcal D^{(\delta)}\), choose
+\begin{equation*}
+a<\min_{x\in\operatorname{supp}f}x\cdot e
+\tag{4}
+\end{equation*}
+when \(f\ne0\). Construct the global Cauchy solution with all \(m\) data zero on \(x\cdot e=a\). This is the already written full small-Gevrey theorem after translation and orthogonal coordinates. For \(f=0\), use the zero solution.
+
+Call this solution \(S_e f\). It is zero below the forcing. Indeed, backward cone uniqueness below the plane \(a\) makes it zero there, and forward cone uniqueness makes it zero at any intermediate point before the minimum in (4), because the entire cone there misses the forcing. In particular it vanishes on a neighborhood of the initial plane. A different earlier plane gives the same solution: both solutions have zero data on a still earlier plane, and global \(C^m\) Cauchy uniqueness applies. This also proves linearity by choosing one earlier plane for finitely many forcings.
+
+Here the sum is closed: in a convergent sequence of sums, pass to a convergent subsequence of the summands in the compact forcing support, and then the remaining cone summands converge in the closed cone.
+
+To prove (6), take an apex outside this closed sum with time above \(a\). Its entire closed backward cone down to \(a\) misses the forcing: any intersection point would express the apex as a forcing point plus an element of (5). This compact cone has a neighborhood disjoint from the compact forcing support. The equation is homogeneous there and all initial jets on its base are zero, so the one-sided cone lemma makes the solution zero near the apex. Points below \(a\) are already zero. At time \(a\), the solution is zero on a neighborhood because of the strict gap in (4). This proves the support assertion, including its boundary.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}small-\allowbreak{}gevrey-\allowbreak{}fundamental-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}52-\allowbreak{}75}
+\unituses{\ref{ma:constant-coefficient-equations-and-solvability-real-roots-and-their-convex-component-22-the-hyperbolic-component-is-an-open-convex-cone-of-hyperbolic-directions-with-the-exact-negative-root-test-and-zero-free-tube}, \ref{ma:small-gevrey-full-cauchy-problem-at-inclusive-hyperbolic-threshold}, \ref{ma:smooth-rounded-backward-cone-holmgren-cauchy-uniqueness}}\end{unitnotes}
+\begin{standing}P has degree m≥1 with complex coefficients, D=−i∂, and its principal part F is hyperbolic in a nonzero real direction N. Γ is the component of N in \{F≠0\} and C=\{x:x·θ≥0 for every θ∈Γ\}. The finite Gevrey order satisfies 1<δ≤m/(m−1), with no finite upper restriction when m=1. On tests supported in compact K set q\_\allowbreak{}\{K,ε\}=sup\_\allowbreak{}\{α,x\}|∂\textasciicircum{}αφ(x)|/\allowbreak{}[ε\textasciicircum{}\{|α|\}(|α|!)\textasciicircum{}δ]; all scales are finite. The global test space has the final locally convex topology of compact stages. For compact forcing f and unit e∈Γ, S\_e f is the solution with zero Cauchy jets of orders 0,…,m−1 on an e-plane earlier than supp f. Reflection is \ensuremath{\check{φ}}(x)=φ(−x). The functional E is defined by (S\_N \ensuremath{\check{φ}})(0).\end{standing}
+\begin{proposition}[All principal-cone directions give the same retarded solution operator\unittag{0G7E}]\label{ma:retarded-operator-independence-principal-cone-direction}
+Take \(e'\) in that neighborhood and in \(\Gamma\). By (6)--(7), \(S_e f\) is zero on the open halfspace
+\(x\cdot e'<\min_{\operatorname{supp}f}x\cdot e'\).
+The same is true for \(S_{e'}f\) by its own causality. Both solve \(P(D)u=f\), and both have zero data on a common earlier \(e'\)-plane. Global \(C^m\) uniqueness for the \(e'\)-problem gives \(S_e f=S_{e'}f\).
+
+For nonunit \(\theta\in\Gamma\), set \(S_\theta=S_{\theta/|\theta|}\). Positive dilation preserves the component: for \(z\in\Gamma\), the path \(r z\), \(r>0\), stays in \(\{F\ne0\}\) because \(F(rz)=r^mF(z)\ne0\). The preceding comparison makes \(\theta\mapsto S_\theta f\) locally constant on \(\Gamma\). A connected set cannot split into two nonempty disjoint open level sets: the level set of any one value is open, and its complement is the union of the other open level sets. Hence
+\begin{equation*}
+S_\theta f=S_N f=:Sf,\qquad \theta\in\Gamma.
+\tag{8}
+\end{equation*}
+The compared objects are smooth solutions, and every uniqueness application is the declared \(C^m\) Cauchy result.
+\end{proposition}
+\begin{proof}
+If \(e'\) is a unit vector sufficiently close to \(e\), then
+\begin{equation*}
+\begin{gathered}
+e\cdot e'>L_e\,|\operatorname{proj}_{e^\perp}e'|,
+ \\
+\qquad C_e^{\,L}\subset\{v:v\cdot e'\ge0\}.
+\end{gathered}
+\tag{7}
+\end{equation*}
+For \(v=t e+z\) in (5), its pairing with \(e'\) is at least
+\(t(e\cdot e'-L_e|\operatorname{proj}_{e^\perp}e'|)\), proving the inclusion. The strict inequality holds at \(e'=e\) and persists on a neighborhood.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}small-\allowbreak{}gevrey-\allowbreak{}fundamental-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}93-\allowbreak{}102}
+\unituses{\ref{ma:retarded-small-gevrey-early-plane-independence-circular-support}, \ref{ma:small-gevrey-full-cauchy-problem-at-inclusive-hyperbolic-threshold}, \ref{ma:constant-coefficient-equations-and-solvability-real-roots-and-their-convex-component-22-the-hyperbolic-component-is-an-open-convex-cone-of-hyperbolic-directions-with-the-exact-negative-root-test-and-zero-free-tube}}\end{unitnotes}
+\begin{standing}P has degree m≥1 with complex coefficients, D=−i∂, and its principal part F is hyperbolic in a nonzero real direction N. Γ is the component of N in \{F≠0\} and C=\{x:x·θ≥0 for every θ∈Γ\}. The finite Gevrey order satisfies 1<δ≤m/(m−1), with no finite upper restriction when m=1. On tests supported in compact K set q\_\allowbreak{}\{K,ε\}=sup\_\allowbreak{}\{α,x\}|∂\textasciicircum{}αφ(x)|/\allowbreak{}[ε\textasciicircum{}\{|α|\}(|α|!)\textasciicircum{}δ]; all scales are finite. The global test space has the final locally convex topology of compact stages. For compact forcing f and unit e∈Γ, S\_e f is the solution with zero Cauchy jets of orders 0,…,m−1 on an e-plane earlier than supp f. Reflection is \ensuremath{\check{φ}}(x)=φ(−x). The functional E is defined by (S\_N \ensuremath{\check{φ}})(0).\end{standing}
+\begin{lemma}[The reflected retarded evaluation is bounded by one seminorm on each compact Gevrey stage\unittag{0G7F}]\label{ma:retarded-evaluation-one-fixed-stage-seminorm-endpoint}
+Write \(\check\phi(x)=\phi(-x)\), and define
+\begin{equation*}
+E(\phi)=(S\check\phi)(0).
+\tag{9}
+\end{equation*}
+Linearity follows from the retarded construction. We prove a fixed-stage bound, rather than treating existence of \(S\) as a continuity theorem.
+\end{lemma}
+\begin{proof}
+Fix \(K\), take \(e=N/|N|\), and use orthogonal coordinates \((y,t)\) for it. All reflected forcings supported in \(-K\) fit in one fixed spatial box and one time interval \([-T,T]\). Choose a common \(a<-T-1<0\). With \(c=F(e)\ne0\), the existing Duhamel formula, translated to this initial time, gives
+\begin{equation*}
+\begin{gathered}
+E(\phi)=\frac{i}{c}(2\pi)^{-(n-1)}
+ \\
+\int_{\mathbb R^{n-1}}\int_a^0
+       G(\xi,-s)\,\widehat{\check\phi}(\xi,s)\,ds\,d\xi,
+ \\
+\qquad G=F_{m-1}.
+\end{gathered}
+\tag{10}
+\end{equation*}
+The original lower-order coefficients are all retained in \(G\). For \(d=n-1>0\), the compact Fourier integration-by-parts proof, with its constants kept linear in the derivative bound, gives
+\begin{equation*}
+\begin{gathered}
+|\widehat{\check\phi}(\xi,s)|
+ \\
+\le A_{K,\varepsilon}q_{K,\varepsilon}(\phi)
+                  e^{-B_\varepsilon|\xi|^{1/\delta}},
+ \\
+\qquad B_\varepsilon\longrightarrow\infty
+                 \text{ as }\varepsilon\downarrow0.
+\end{gathered}
+\tag{11}
+\end{equation*}
+Explicitly, an orthogonal change of variables replaces the derivative scale by \(A_n\varepsilon\), for a fixed coefficient-sum bound \(A_n\). Spatial integration is over a fixed box of finite volume. Selecting \(|\xi_j|\ge|\xi|/\sqrt d\), integrating by parts \(k\) times and optimizing the integer \(k\) as in the forward part of (equation 9 in Small Gevrey classes and compact Fourier decay) gives \(B_\varepsilon=b_\delta(A_n\sqrt d\,\varepsilon)^{-1/\delta}\), with some fixed \(b_\delta>0\). For bounded frequencies, the order-zero bound supplies \(A_{K,\varepsilon}\); it is independent of \(\phi,s\). This is a bound by a single seminorm, not merely an existential Fourier-decay constant for each individual forcing.
+
+The kernel estimate (equation 4 in Small Gevrey solutions of the full Cauchy problem) with \(j=0,k=m-1\) bounds \(G\), for \(|s|\le|a|\), by a constant times
+\((1+|\xi|)e^{A|a|(1+|\xi|)^{1-1/m}}\).
+Since \(1/\delta\ge1-1/m\), choose \(\varepsilon\) so small that (11) absorbs this exponential with a positive decay remainder. The weighted integrability already proved in (equation 5 in Small Gevrey solutions of the full Cauchy problem) makes (10) absolutely convergent and gives
+\begin{equation*}
+|E(\phi)|\le C_K q_{K,\varepsilon_K}(\phi),
+              \qquad \phi\in\mathcal D_K^{(\delta)}.
+\tag{12}
+\end{equation*}
+This includes equality at the endpoint. In \(d=0\), the spatial transform and integral mean evaluation on the one-point frequency space; the bounded-time kernel and order-zero forcing bound give (12) directly. The stage bounds and the defining final topology in (2) prove continuity of \(E\).
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}small-\allowbreak{}gevrey-\allowbreak{}fundamental-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}106-\allowbreak{}111; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}small-\allowbreak{}gevrey-\allowbreak{}fundamental-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}143-\allowbreak{}148}
+\unituses{\ref{ma:retarded-small-gevrey-early-plane-independence-circular-support}, \ref{ma:compact-small-gevrey-forcing-zero-jet-duhamel-solution}, \ref{ma:exact-compact-support-all-decay-scales-small-gevrey-fourier-laplace-theorem}}\end{unitnotes}

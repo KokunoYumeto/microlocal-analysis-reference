@@ -77,6 +77,297 @@ Multiplication by a compact smooth cutoff in \(t\) is bounded in every tangentia
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261011-\allowbreak{}symplectic-\allowbreak{}model-\allowbreak{}parametrices/\allowbreak{}symplectic-\allowbreak{}model-\allowbreak{}projectors-\allowbreak{}and-\allowbreak{}solvability.\allowbreak{}md:\allowbreak{}174-\allowbreak{}182}
 \unituses{\ref{ma:smp-fiber-kernels-5-run3}, \ref{ma:smp-projection-tangential-46-run3}, \ref{ma:smp-projection-tangential-47-run3}, \ref{ma:smp-projection-tangential-48-run3}}\end{unitnotes}
+\begin{unit}[Weighted half-line interpolation controls any boundary trace by the normal derivative and a positive position weight\unittag{0IQC}]\label{ma:weighted-half-line-interpolation-arbitrary-trace-normal-derivative-and-positive-position-weight}
+If \(v\) is smooth and compactly supported on the closed half-line and \(a>0\), then
+\begin{equation*}
+\|v\|_{L^2_x}\le
+ 9\|x^a v\|_{L^2_x}^{1/(a+1)}
+   \|v'\|_{L^2_x}^{a/(a+1)}.
+\tag{TH5}
+\end{equation*}
+\end{unit}
+\begin{proof}
+There is no zero boundary-value assumption. Choose the continuous cutoff equal to one on \([0,1]\), linear from one to zero on \([1,2]\), and zero after \(2\). Put \(w=\chi v\). Then
+\(\|v-w\|\le\|x^av\|\) and
+\(\|w'\|\le\|v'\|+\|x^av\|\).
+Piecewise integration of \((x|w|^2)'\), with zero endpoint terms, gives
+\(\|w\|^2\le4\|w\|\|w'\|\), since \(x\le2\) on its support. Thus \(\|v\|\le5\|x^av\|+4\|v'\|\).
+Apply this to \(v(x/\lambda)\) and cancel \(\lambda^{1/2}\). The right side becomes
+\(5\lambda^a\|x^av\|+4\lambda^{-1}\|v'\|\).
+Taking \(\lambda^{a+1}=\|v'\|/\|x^av\|\) proves (TH5). If either norm is zero, compact support or positivity of \(x^a\) makes \(v=0\), which handles that case.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261009-\allowbreak{}tricomi-\allowbreak{}hypoellipticity/\allowbreak{}tricomi-\allowbreak{}boundary-\allowbreak{}regularity.\allowbreak{}md:\allowbreak{}42-\allowbreak{}48}
+\unitcredit{Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators III, Definition 24.6.1, Theorem 24.6.2 and Lemmas 24.6.3–24.6.4, pp. 461–464} (2007)}\end{unitnotes}
+\begin{unit}[Actual boundary traces obey the mixed tangential half-line interpolation estimate at the arithmetic mean order\unittag{0IQD}]\label{ma:actual-boundary-traces-mixed-tangential-half-line-interpolation-arithmetic-mean-order}
+Integration of \((|v|^2)'\) gives
+\(|v(0)|^2\le2\|v\|\|v'\|\). Fourier transformation and Cauchy--Schwarz consequently give
+\begin{equation*}
+|\gamma_0v|_{(t_0+t_1)/2}^2
+       \le2\|v\|_{t_0}\|v'\|_{t_1}.
+\tag{TH7}
+\end{equation*}
+It is important that the value is the actual endpoint limit. The estimate extends by completion to the indicated graph norms, using simultaneous smooth approximation.
+\end{unit}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261009-\allowbreak{}tricomi-\allowbreak{}hypoellipticity/\allowbreak{}tricomi-\allowbreak{}boundary-\allowbreak{}regularity.\allowbreak{}md:\allowbreak{}70-\allowbreak{}77}\end{unitnotes}
+\begin{standing}On a compact normal collar the real comparison symbol a≥cx|η|² has uniform order-two symbol bounds including normal derivatives. Tests vanish near the far end; their boundary value g is arbitrary. Norms with tangential order s are L² in x.\end{standing}
+\begin{unit}[The squared Tricomi operator has an exact energy identity with two actual boundary pairings and the second symbol derivative\unittag{0IQE}]\label{ma:squared-tricomi-operator-exact-energy-identity-two-boundary-pairings-second-symbol-derivative}
+Take \(v\) smooth with support away from \(x=h\), and let \(g=v(0)\). Integration in \(x\), using self-adjointness at every \(x\), yields the exact identity
+\begin{equation*}
+\begin{split}
+ \|Qv\|_0^2={}&\|v''\|_0^2+\|Av\|_0^2
+       +2\int_0^h(A v',v')_y\,dx
+       -\int_0^h(A''v,v)_y\,dx\\
+ &+2\operatorname{Re}(v'(0),A(0)g)_y
+       -(A'(0)g,g)_y .
+ \end{split}
+\tag{TH10}
+\end{equation*}
+\end{unit}
+\begin{proof}
+\textbf{E0. Use a self-adjoint tangential principal part.} First suppose (TH3) holds globally for the tangential symbols on \(0\le x\le h\), with uniform ordinary symbol bounds. Let \(a=-r\) be real and let
+\begin{equation*}
+A(x)=\tfrac12\{\operatorname{Op}(a(x))+
+                       \operatorname{Op}(a(x))^*\},\qquad
+ Q=-\partial_x^2+A(x).
+\tag{TH9}
+\end{equation*}
+The complete adjoint calculus makes \(A\) self-adjoint on smooth tests, with symbol \(a+S^1\), uniformly with its normal derivatives. This choice moves only tangential order-one terms from the full operator into the lower part. No real lower-coefficient assumption is introduced.
+
+Our inner product is linear in its first argument. To check every sign, expand the squared norm. In the cross term,
+\(-2\operatorname{Re}(v'',Av)\) becomes
+\(2\operatorname{Re}(v'(0),A(0)g)+2\int(Av',v')+
+2\operatorname{Re}\int(v',A'v)\).
+The last integrand is the derivative of \((v,A'v)\) minus \((v,A''v)\). Its endpoint at zero is \(-(A'(0)g,g)\). These are all boundary terms.
+
+The actual operator is \(P=Q+B_0(x,y,D_y)\partial_x+B_1(x,y,D_y)\), with \(B_j\) of tangential order \(j\). This includes its original differential lower terms and the adjoint correction. We first estimate \(Q\), then absorb both lower terms.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261009-\allowbreak{}tricomi-\allowbreak{}hypoellipticity/\allowbreak{}tricomi-\allowbreak{}boundary-\allowbreak{}regularity.\allowbreak{}md:\allowbreak{}90-\allowbreak{}109}\end{unitnotes}
+\begin{standing}On a compact normal collar the real comparison symbol a≥cx|η|² has uniform order-two symbol bounds including normal derivatives. Tests vanish near the far end; their boundary value g is arbitrary. Norms with tangential order s are L² in x.\end{standing}
+\begin{unit}[Elliptic-side Tricomi energy controls two thirds of a tangential derivative of the first normal derivative with value data\unittag{0IQF}]\label{ma:elliptic-side-tricomi-energy-two-thirds-tangential-gain-first-normal-derivative-with-value-data}
+\begin{equation*}
+\|v''\|_0^2+\|Av\|_0^2+
+       \|x^{1/2}v'\|_1^2+\|v'\|_{2/3}^2
+ \le C\{\|Qv\|_0^2+\|v\|_1^2+\|v'\|_0^2+|g|_{5/3}^2\}.
+\tag{TH14}
+\end{equation*}
+Every constant depends on finitely many symbol bounds and the positive constant \(c\), not on \(v\).
+\end{unit}
+\begin{proof}
+\textbf{E1. Positivity with its lower-order error.} The sharp lower bound CE:G9, applied to the nonnegative symbol \(a-cx|\eta|^2\), gives
+\begin{equation*}
+\int(Av',v')\,dx\ge
+       c\|x^{1/2}v'\|_1^2-C\|v'\|_{1/2}^2-C\|v'\|_0^2.
+\tag{TH11}
+\end{equation*}
+The last term covers the replacement of \(|\eta|\) by \(\langle\eta\rangle\) and bounded \(x\). Normal derivatives of \(A\) have order two, so
+\(|\int(A''v,v)|\le C\|v\|_1^2\).
+At the boundary, order-two continuity and Fourier duality give
+\begin{equation*}
+|(v'(0),A(0)g)|\le C|\gamma_0v'|_{1/3}|g|_{5/3},
+ \qquad |(A'(0)g,g)|\le C|g|_1^2 .
+\tag{TH12}
+\end{equation*}
+This explains why an estimate for nonzero value data cannot simply omit the boundary pairings.
+
+Apply (TH6) to \(v'\), with \(a=1/2,t_0=1,t_1=0\). Apply (TH7) to \(v'\), with indices \(2/3,0\). They give
+\begin{equation*}
+\|v'\|_{2/3}^2\le C\big(\|x^{1/2}v'\|_1^2+\|v''\|_0^2\big),
+ \qquad
+ |\gamma_0v'|_{1/3}^2\le2\|v'\|_{2/3}\|v''\|_0 .
+\tag{TH13}
+\end{equation*}
+The half-order term in (TH11) interpolates between \(0\) and \(2/3\). Choose its higher-norm coefficient small relative to (TH13). Use Young on (TH12) with another sufficiently small coefficient. Equations (TH10)--(TH13), after these absorptions, imply
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261009-\allowbreak{}tricomi-\allowbreak{}hypoellipticity/\allowbreak{}tricomi-\allowbreak{}boundary-\allowbreak{}regularity.\allowbreak{}md:\allowbreak{}120-\allowbreak{}150}
+\unitcredit{Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators III, Definition 24.6.1, Theorem 24.6.2 and Lemmas 24.6.3–24.6.4, pp. 461–464} (2007)}
+\unituses{\ref{ma:actual-boundary-traces-mixed-tangential-half-line-interpolation-arithmetic-mean-order}, \ref{ma:squared-tricomi-operator-exact-energy-identity-two-boundary-pairings-second-symbol-derivative}, \ref{ma:fourier-lift-weighted-half-line-inequality-mixed-tangential-sobolev-interpolation}, \ref{ma:scalar-square-full-scalar-adapted-square-garding}}\end{unitnotes}
+\begin{standing}On a compact normal collar the real comparison symbol a≥cx|η|² has uniform order-two symbol bounds including normal derivatives. Tests vanish near the far end; their boundary value g is arbitrary. Norms with tangential order s are L² in x.\end{standing}
+\begin{unit}[The full symmetric Tricomi estimate controls two normal derivatives, four thirds tangentially, and the weighted second order\unittag{0IQG}]\label{ma:symmetric-tricomi-two-normal-derivatives-four-thirds-tangential-and-weighted-second-order}
+\begin{equation*}
+E_s(v)=\|v''\|_s+\|v'\|_{s+2/3}
+                 +\|v\|_{s+4/3}+\|xv\|_{s+2},
+\tag{TH17}
+\end{equation*}
+\end{unit}
+\begin{proof}
+\textbf{E2. The weighted second-order term.} At each fixed \(x\), the full conjugate \(\Lambda A\Lambda^{-1}\) has principal symbol \(a\) and an order-one error. Applying the same sharp lower bound to its quadratic pairing with \(\Lambda v\) gives
+\begin{equation*}
+c x\|v(x)\|_{H_y^2}^2
+       \le\operatorname{Re}(Av(x),\Lambda^2v(x))_y
+                  +C\|v(x)\|_{H_y^{3/2}}^2 .
+\tag{TH15}
+\end{equation*}
+An additional \(C\|v(x)\|_{H_y^1}^2\) may be absorbed into the displayed last term. Multiply by \(x\) and integrate. Fourier Cauchy--Schwarz gives
+\(\|x^{1/2}v\|_{3/2}^2\le\|xv\|_2\|v\|_1\).
+Therefore, cancelling \(\|xv\|_2\) when it is nonzero, we obtain
+\begin{equation*}
+\|xv\|_2\le C\{\|Av\|_0+\|v\|_1\}.
+\tag{TH16}
+\end{equation*}
+The zero case already satisfies this estimate.
+
+Now (TH6) with \(a=1,t_0=2,t_1=2/3\) gives
+\(\|v\|_{4/3}^2\le C\|xv\|_2\|v'\|_{2/3}\).
+Combine this with (TH14)--(TH16). Interpolate \(\|v\|_1\) between orders \(0,4/3\), and use W2 to interpolate \(\|v'\|_0\) between the zeroth and second normal norms. Absorb the higher terms, in that order. With
+
+the result is
+\begin{equation*}
+E_0(v)\le C\{\|Qv\|_0+\|v\|_0+|g|_{5/3}\}.
+\tag{TH18}
+\end{equation*}
+All intermediate norms are controlled before their absorption; no circular assertion of an unproved weighted derivative bound is used.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261009-\allowbreak{}tricomi-\allowbreak{}hypoellipticity/\allowbreak{}tricomi-\allowbreak{}boundary-\allowbreak{}regularity.\allowbreak{}md:\allowbreak{}154-\allowbreak{}183}
+\unituses{\ref{ma:elliptic-side-tricomi-energy-two-thirds-tangential-gain-first-normal-derivative-with-value-data}, \ref{ma:fourier-lift-weighted-half-line-inequality-mixed-tangential-sobolev-interpolation}, \ref{ma:two-jet-half-line-extension-normal-derivative-interpolation-arbitrary-boundary-data}, \ref{ma:conjugated-scalar-positivity-position-weighted-full-second-tangential-norm}}\end{unitnotes}
+\begin{standing}On a compact normal collar the real comparison symbol a≥cx|η|² has uniform order-two symbol bounds including normal derivatives. Tests vanish near the far end; their boundary value g is arbitrary. Norms with tangential order s are L² in x.\end{standing}
+\begin{unit}[All real tangential orders satisfy the four-thirds Tricomi estimate with complex lower coefficients and nonzero value data\unittag{0IQH}]\label{ma:all-real-four-thirds-tricomi-estimate-complex-lower-coefficients-nonzero-value-data}
+\begin{equation*}
+E_s(v)\le C_s\{\|Pv\|_s+\|v\|_s+|\gamma_0v|_{s+5/3}\},
+                       \qquad s\in\mathbb R .
+\tag{TH19}
+\end{equation*}
+This proves a sufficient \(s+5/3\) value-trace norm; no optimal boundary-data exponent is asserted. The anisotropic interior gain will have a sharp model in Exercise 3.
+\end{unit}
+\begin{proof}
+\textbf{E3. The estimate for the actual operator.} Ordinary continuity gives
+\(\|B_0v'+B_1v\|_0\le C(\|v'\|_0+\|v\|_1)\).
+The two interpolations just used bound this by \(\epsilon E_0(v)+C_\epsilon\|v\|_0\). Thus (TH18) absorbs every complex lower term of \(P\).
+
+For any real \(s\), conjugate by \(\Lambda^s\). The full ordinary composition proof makes
+\(\Lambda^sP\Lambda^{-s}-P\) a tangential operator of order one plus a tangential operator of order at most zero times \(\partial_x\). Indeed the second normal derivative commutes with \(\Lambda^s\); differentiating a tangential symbol in a commutator lowers its order by one, including the complete remainder. The preceding absorption applies to this full conjugated operator. Since \(x,\partial_x\) commute with \(\Lambda^s\), and its trace is \(\Lambda^s g\), we obtain
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261009-\allowbreak{}tricomi-\allowbreak{}hypoellipticity/\allowbreak{}tricomi-\allowbreak{}boundary-\allowbreak{}regularity.\allowbreak{}md:\allowbreak{}187-\allowbreak{}198}
+\unitcredit{Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators III, Definition 24.6.1, Theorem 24.6.2 and Lemmas 24.6.3–24.6.4, pp. 461–464} (2007)}
+\unituses{\ref{ma:symmetric-tricomi-two-normal-derivatives-four-thirds-tangential-and-weighted-second-order}, \ref{ma:two-jet-half-line-extension-normal-derivative-interpolation-arbitrary-boundary-data}}\end{unitnotes}
+\begin{standing}On a compact normal collar the real comparison symbol a≥cx|η|² has uniform order-two symbol bounds including normal derivatives. Tests vanish near the far end; their boundary value g is arbitrary. Norms with tangential order s are L² in x.\end{standing}
+\begin{unit}[Rough Tricomi graphs gain the complete anisotropic estimate by tangential regularization with a uniform full commutator\unittag{0IQI}]\label{ma:rough-tricomi-graphs-complete-anisotropic-estimate-tangential-regularization-uniform-commutator}
+Suppose \(v\) has compact support in the normal collar, belongs to \(H^2_xH_y^{-N}\) for some finite \(N\), has
+\begin{equation*}
+v\in L^2_xH_y^{s+1},\quad
+ v'\in L^2_xH_y^{s-1},\quad
+ Pv\in L^2_xH_y^s,\quad
+ \gamma_0v\in H_y^{s+5/3}.
+\tag{TH20}
+\end{equation*}
+\end{unit}
+\begin{proof}
+Take \(S_\epsilon=\widehat\rho(\epsilon D_y)\), where \(\rho\) is a smooth compactly supported convolution kernel with integral one. For \(0<\epsilon\le1\), its symbols are bounded in \(S^0\), each operator is tangentially smoothing, and it converges to the identity on every Sobolev space in which its input lies. These assertions follow from differentiation of its Schwartz Fourier transform, Plancherel and dominated convergence.
+
+The full uniform composition theorem gives
+\begin{equation*}
+[P,S_\epsilon]=C_{\epsilon,1}
+                       +C_{\epsilon,-1}\partial_x,
+ \quad C_{\epsilon,1}\in\Psi^1,\quad
+ C_{\epsilon,-1}\in\Psi^{-1},
+\tag{TH21}
+\end{equation*}
+bounded in those classes. Here \(S_\epsilon\) is independent of \(x\), so the highest normal term commutes exactly. The \(B_0\) commutator has order minus one. Thus \(PS_\epsilon v\) is uniformly in the right-hand space of (TH19), by (TH20). Trace commutation is exact. The \(H^2_x\) regularity of \(S_\epsilon v\), with every tangential order, permits (TH19): use the two-jet extension in W2, smooth in the normal coordinate, restrict and pass to the limit in all finitely required norms and traces. A cutoff beyond the common support restores normal compactness. The trace estimate (TH7) justifies this limit; exact preservation of zero trace is unnecessary because (TH19) includes its value term.
+
+Consequently \(E_s(S_\epsilon v)\) is uniformly bounded. The complete weak bounded-norm limit argument, or Fourier Fatou after testing compact normal charts, gives finite \(E_s(v)\). Weighted multiplication \(x\) is continuous in distributions and identifies its fourth term. This proves the rough version without first assuming the gained regularity.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261009-\allowbreak{}tricomi-\allowbreak{}hypoellipticity/\allowbreak{}tricomi-\allowbreak{}boundary-\allowbreak{}regularity.\allowbreak{}md:\allowbreak{}202-\allowbreak{}209; AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261009-\allowbreak{}tricomi-\allowbreak{}hypoellipticity/\allowbreak{}tricomi-\allowbreak{}boundary-\allowbreak{}regularity.\allowbreak{}md:\allowbreak{}220-\allowbreak{}222}
+\unituses{\ref{ma:actual-boundary-traces-mixed-tangential-half-line-interpolation-arithmetic-mean-order}, \ref{ma:all-real-four-thirds-tricomi-estimate-complex-lower-coefficients-nonzero-value-data}, \ref{ma:two-jet-half-line-extension-normal-derivative-interpolation-arbitrary-boundary-data}, \ref{ma:normal-independent-tangential-regularizers-tricomi-commutator-orders-one-and-minus-one}}\end{unitnotes}
+\begin{unit}[The elliptic Tricomi normal layer has an exact dilated compact envelope and fixed rescaled profile\unittag{0IQJ}]\label{ma:elliptic-tricomi-normal-layer-exact-dilated-compact-envelope-fixed-rescaled-profile}
+The regularity theorem concerns the elliptic side of the Tricomi boundary. The complementary diffractive realization is given in the diffractive Tricomi lesson. General Airy energy mapping and parameter-dependent propagation have separate analytic hypotheses.
+\end{unit}
+\begin{proof}
+For \(Q=-\partial_x^2+x|D_y|^2\), choose nonzero \(\phi\in C_c^\infty(\mathbb R)\) with support in \([1,2]\) and nonzero smooth compactly supported \(\psi\) in tangential space, and put
+\begin{equation*}
+v_\lambda(x,y)=\phi(\lambda^{2/3}x)\psi(y)e^{i\lambda y_1},
+                          \qquad \lambda\ge1 .
+\tag{TH25}
+\end{equation*}
+Show that a uniform estimate with \(\|v\|_{4/3+\epsilon}\) on the left and only \(\|Qv\|_0+\|v\|_0\) on the right cannot hold for \(\epsilon>0\), even with zero value trace.
+
+\textbf{Solution.} The support is at distance comparable to \(\lambda^{-2/3}\) from the face, and its trace is zero. A change of normal variable gives \(\|v_\lambda\|_0=C\lambda^{-1/3}\). Tangential Fourier translation and rapid decay of \(\widehat\psi\) give \(\|v_\lambda\|_t\asymp\lambda^t\|v_\lambda\|_0\) for fixed \(t\ge0\): a fixed frequency ball with positive Fourier mass gives the lower bound, and splitting into \(|\eta-\lambda e_1|\le\lambda/2\) and its rapidly decreasing complement gives the upper bound.
+
+Both \(-\partial_x^2\) and the principal \(\lambda^2x\) term scale by \(\lambda^{4/3}\). The terms differentiating \(\psi\) are at most \(C\lambda^{1/3}\|v_\lambda\|_0\). Hence \(\|Qv_\lambda\|_0\le C\lambda^{4/3}\|v_\lambda\|_0\). A gain \(4/3+\epsilon\) would imply \(\lambda^\epsilon\le C\), a contradiction. This proves sharpness of the interior tangential gain in this model, without asserting optimality of the nonzero boundary-data norm in (TH19).
+
+\textbf{F0. What the figure represents.} The profiles are exactly
+\(\phi(t)=\exp(4-1/((t-1)(2-t)))\) for \(1<t<2\), zero otherwise, evaluated at \(t=\lambda^{2/3}x\). They are normalized normal envelopes of (TH25), with \(\lambda=1,8,27,64\). The tangential factor and oscillation are omitted. The support endpoints are \(x=\lambda^{-2/3},2\lambda^{-2/3}\). The first horizontal axis is logarithmic in \(x\); the boundary \(x=0\) lies outside that axis. The second panel uses the linear coordinate \(t=\lambda^{2/3}x\); every envelope is then the same curve. This illustrates the precise competing derivative and potential scales, not an Airy solution or numerical PDE experiment. The reproducible source retains the function and all constants.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261009-\allowbreak{}tricomi-\allowbreak{}hypoellipticity/\allowbreak{}tricomi-\allowbreak{}boundary-\allowbreak{}regularity.\allowbreak{}md:\allowbreak{}311-\allowbreak{}314}
+\unituses{\ref{ma:shrinking-zero-trace-normal-layer-rules-out-tangential-gain-beyond-four-thirds-tricomi}}\end{unitnotes}
+\begin{lemma}[Fourier lifting the weighted half-line inequality yields a mixed tangential Sobolev interpolation inequality\unittag{0IQK}]\label{ma:fourier-lift-weighted-half-line-inequality-mixed-tangential-sobolev-interpolation}
+Put \(\Lambda=\langle D_y\rangle\) and
+\(\|v\|_t=\|\Lambda^t v\|_{L^2_{x,y}}\); boundary norms will be denoted \(|g|_t\). Fourier transformation in \(y\), (TH5), and Hölder with exponents \(a+1\) and \((a+1)/a\) give
+\begin{equation*}
+\|v\|_t\le9\|x^av\|_{t_0}^{1/(a+1)}
+                  \|v'\|_{t_1}^{a/(a+1)},\qquad
+ t=\frac{t_0+a t_1}{a+1}.
+\tag{TH6}
+\end{equation*}
+The Fourier weight factors into precisely these two powers; squaring before integration makes Hölder applicable. All transforms, product integrals and limiting versions use the proved Plancherel and measure results.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261009-\allowbreak{}tricomi-\allowbreak{}hypoellipticity/\allowbreak{}tricomi-\allowbreak{}boundary-\allowbreak{}regularity.\allowbreak{}md:\allowbreak{}58-\allowbreak{}66}
+\unituses{\ref{ma:weighted-half-line-interpolation-arbitrary-trace-normal-derivative-and-positive-position-weight}}\end{unitnotes}
+\begin{lemma}[A two-jet half-line extension proves normal derivative interpolation for arbitrary boundary data\unittag{0IQL}]\label{ma:two-jet-half-line-extension-normal-derivative-interpolation-arbitrary-boundary-data}
+We also need \(\|v'\|^2\le C\|v\|\|v''\|\) on the half-line, for arbitrary boundary values. Extend to \(x<0\) by \(3v(-x)-2v(-2x)\). The value and first derivative match at zero because \(3-2=1\) and \(-3+4=1\). The piecewise second derivative is its distributional second derivative: integration by parts on the two half-lines has no jump term. Direct changes of variable bound both the extended zeroth and second derivative norms by fixed multiples of the original ones. The whole-line Fourier inequality \(\|V'\|^2\le\|V\|\|V''\|\) proves the assertion. The same construction for tangential Fourier transforms proves its Hilbert-valued version.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261009-\allowbreak{}tricomi-\allowbreak{}hypoellipticity/\allowbreak{}tricomi-\allowbreak{}boundary-\allowbreak{}regularity.\allowbreak{}md:\allowbreak{}79-\allowbreak{}79}\end{unitnotes}
+\begin{standing}On a compact normal collar the real comparison symbol a≥cx|η|² has uniform order-two symbol bounds including normal derivatives. Tests vanish near the far end; their boundary value g is arbitrary. Norms with tangential order s are L² in x.\end{standing}
+\begin{lemma}[Conjugated scalar positivity recovers the position-weighted full second tangential norm\unittag{0IQM}]\label{ma:conjugated-scalar-positivity-position-weighted-full-second-tangential-norm}
+At each fixed \(x\), the full conjugate \(\Lambda A\Lambda^{-1}\) has principal symbol \(a\) and an order-one error. Applying the same sharp lower bound to its quadratic pairing with \(\Lambda v\) gives
+\begin{equation*}
+c x\|v(x)\|_{H_y^2}^2
+       \le\operatorname{Re}(Av(x),\Lambda^2v(x))_y
+                  +C\|v(x)\|_{H_y^{3/2}}^2 .
+\tag{TH15}
+\end{equation*}
+An additional \(C\|v(x)\|_{H_y^1}^2\) may be absorbed into the displayed last term. Multiply by \(x\) and integrate. Fourier Cauchy--Schwarz gives
+\(\|x^{1/2}v\|_{3/2}^2\le\|xv\|_2\|v\|_1\).
+Therefore, cancelling \(\|xv\|_2\) when it is nonzero, we obtain
+\begin{equation*}
+\|xv\|_2\le C\{\|Av\|_0+\|v\|_1\}.
+\tag{TH16}
+\end{equation*}
+The zero case already satisfies this estimate.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261009-\allowbreak{}tricomi-\allowbreak{}hypoellipticity/\allowbreak{}tricomi-\allowbreak{}boundary-\allowbreak{}regularity.\allowbreak{}md:\allowbreak{}154-\allowbreak{}168}
+\unituses{\ref{ma:scalar-square-full-scalar-adapted-square-garding}}\end{unitnotes}
+\begin{standing}On a compact normal collar the real comparison symbol a≥cx|η|² has uniform order-two symbol bounds including normal derivatives. Tests vanish near the far end; their boundary value g is arbitrary. Norms with tangential order s are L² in x.\end{standing}
+\begin{lemma}[Normal-independent tangential regularizers have a uniformly order-one Tricomi commutator and a minus-one derivative coefficient\unittag{0IQN}]\label{ma:normal-independent-tangential-regularizers-tricomi-commutator-orders-one-and-minus-one}
+Take \(S_\epsilon=\widehat\rho(\epsilon D_y)\), where \(\rho\) is a smooth compactly supported convolution kernel with integral one. For \(0<\epsilon\le1\), its symbols are bounded in \(S^0\), each operator is tangentially smoothing, and it converges to the identity on every Sobolev space in which its input lies. These assertions follow from differentiation of its Schwartz Fourier transform, Plancherel and dominated convergence.
+
+The full uniform composition theorem gives
+\begin{equation*}
+[P,S_\epsilon]=C_{\epsilon,1}
+                       +C_{\epsilon,-1}\partial_x,
+ \quad C_{\epsilon,1}\in\Psi^1,\quad
+ C_{\epsilon,-1}\in\Psi^{-1},
+\tag{TH21}
+\end{equation*}
+bounded in those classes. Here \(S_\epsilon\) is independent of \(x\), so the highest normal term commutes exactly. The \(B_0\) commutator has order minus one. Thus \(PS_\epsilon v\) is uniformly in the right-hand space of (TH19), by (TH20). Trace commutation is exact. The \(H^2_x\) regularity of \(S_\epsilon v\), with every tangential order, permits (TH19): use the two-jet extension in W2, smooth in the normal coordinate, restrict and pass to the limit in all finitely required norms and traces. A cutoff beyond the common support restores normal compactness. The trace estimate (TH7) justifies this limit; exact preservation of zero trace is unnecessary because (TH19) includes its value term.
+\end{lemma}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261009-\allowbreak{}tricomi-\allowbreak{}hypoellipticity/\allowbreak{}tricomi-\allowbreak{}boundary-\allowbreak{}regularity.\allowbreak{}md:\allowbreak{}210-\allowbreak{}220}\end{unitnotes}
+\begin{example}[An exponential half-line Tricomi test measures the exact endpoint correction to the squared operator norm\unittag{0IQO}]\label{ma:exponential-half-line-tricomi-test-exact-endpoint-correction-squared-operator-norm}
+For the one-frequency model \(Q=-d^2/dx^2+4x\), take \(v=e^{-x}\). Check (TH10), including its boundary term.
+\end{example}
+\begin{proof}
+\textbf{Solution.} Here \(v''=v\), \(Av=4xv\), \(A'=4\), \(A''=A(0)=0\), and \(g=1\). The elementary integrals are
+\(\int_0^\infty e^{-2x}dx=1/2\),
+\(\int_0^\infty xe^{-2x}dx=1/4\) and
+\(\int_0^\infty x^2e^{-2x}dx=1/4\), by two integrations by parts. Thus
+\(\|Qv\|^2=\int(4x-1)^2e^{-2x}dx=5/2\).
+The terms on the right of (TH10) are \(1/2+4+2-4=5/2\). Omitting the last term would give \(13/2\), so its sign and presence matter. Exponential decay justifies the endpoint at infinity; compact cutoffs and dominated convergence give the same identity from the compact-support case.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261009-\allowbreak{}tricomi-\allowbreak{}hypoellipticity/\allowbreak{}tricomi-\allowbreak{}boundary-\allowbreak{}regularity.\allowbreak{}md:\allowbreak{}284-\allowbreak{}291}
+\unituses{\ref{ma:squared-tricomi-operator-exact-energy-identity-two-boundary-pairings-second-symbol-derivative}}\end{unitnotes}
+\begin{example}[A shrinking zero-trace normal layer rules out every tangential gain beyond four thirds for the model Tricomi operator\unittag{0IQP}]\label{ma:shrinking-zero-trace-normal-layer-rules-out-tangential-gain-beyond-four-thirds-tricomi}
+For \(Q=-\partial_x^2+x|D_y|^2\), choose nonzero \(\phi\in C_c^\infty(\mathbb R)\) with support in \([1,2]\) and nonzero smooth compactly supported \(\psi\) in tangential space, and put
+\begin{equation*}
+v_\lambda(x,y)=\phi(\lambda^{2/3}x)\psi(y)e^{i\lambda y_1},
+                          \qquad \lambda\ge1 .
+\tag{TH25}
+\end{equation*}
+Show that a uniform estimate with \(\|v\|_{4/3+\epsilon}\) on the left and only \(\|Qv\|_0+\|v\|_0\) on the right cannot hold for \(\epsilon>0\), even with zero value trace.
+\end{example}
+\begin{proof}
+\textbf{Solution.} The support is at distance comparable to \(\lambda^{-2/3}\) from the face, and its trace is zero. A change of normal variable gives \(\|v_\lambda\|_0=C\lambda^{-1/3}\). Tangential Fourier translation and rapid decay of \(\widehat\psi\) give \(\|v_\lambda\|_t\asymp\lambda^t\|v_\lambda\|_0\) for fixed \(t\ge0\): a fixed frequency ball with positive Fourier mass gives the lower bound, and splitting into \(|\eta-\lambda e_1|\le\lambda/2\) and its rapidly decreasing complement gives the upper bound.
+
+Both \(-\partial_x^2\) and the principal \(\lambda^2x\) term scale by \(\lambda^{4/3}\). The terms differentiating \(\psi\) are at most \(C\lambda^{1/3}\|v_\lambda\|_0\). Hence \(\|Qv_\lambda\|_0\le C\lambda^{4/3}\|v_\lambda\|_0\). A gain \(4/3+\epsilon\) would imply \(\lambda^\epsilon\le C\), a contradiction. This proves sharpness of the interior tangential gain in this model, without asserting optimality of the nonzero boundary-data norm in (TH19).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261009-\allowbreak{}tricomi-\allowbreak{}hypoellipticity/\allowbreak{}tricomi-\allowbreak{}boundary-\allowbreak{}regularity.\allowbreak{}md:\allowbreak{}295-\allowbreak{}301}\end{unitnotes}
 
 \section{Finite contact model microlocal gain}
 \begin{standing}Use the actual two-dimensional finite-contact model, k>=1 integer, delta=1/(k+1), D=-i partial and Fourier kernel exp(-it tau). All kernels are the preceding actual Fourier distributions, not chosen extensions. Full kernel cotangent covectors include both input and output variables. Every-real Sobolev statements use fixed compact input and local compact output supports. Higher-dimensional spectator relations remain a later component.\end{standing}
@@ -1839,3 +2130,153 @@ The additional nonnegative matrix damping square can be retained; it was only dr
 \end{proof}
 \begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261009-\allowbreak{}localized-\allowbreak{}diffraction-\allowbreak{}gain/\allowbreak{}localized-\allowbreak{}half-\allowbreak{}order-\allowbreak{}diffraction-\allowbreak{}estimate.\allowbreak{}md:\allowbreak{}136-\allowbreak{}176}
 \unituses{\ref{ma:the-complete-localized-regularized-equation-has-its-precise-lower-norms-and-actual-boundary-traces-localized-diffraction-3-run3}, \ref{ma:every-required-localized-source-pairing-is-uniformly-bounded-without-a-global-l2-source-bound-localized-diffraction-4-run3}, \ref{ma:the-order-of-choices-fixes-damping-before-the-commutants-and-localization-localized-diffraction-34-run3}, \ref{ma:the-actual-h2-completion-test-has-the-full-green-identity-with-the-minus-i-boundary-term-localized-diffraction-35-run3}, \ref{ma:the-additional-smooth-dirichlet-boundary-pairing-is-uniformly-bounded-in-the-exact-complementary-trace-orders-localized-diffraction-36-run3}, \ref{ma:the-normal-face-coefficient-is-made-an-exact-negative-square-while-retaining-the-desired-principal-rows-localized-diffraction-37-run3}, \ref{ma:the-full-normal-boundary-form-keeps-the-signed-square-and-both-smooth-value-cross-terms-localized-diffraction-38-run3}, \ref{ma:the-two-remaining-boundary-terms-are-bounded-by-the-actual-lower-normal-trace-and-smooth-value-trace-localized-diffraction-39-run3}, \ref{ma:the-two-complete-operator-completions-yield-the-half-order-square-and-actual-negative-boundary-square-localized-diffraction-40-run3}, \ref{ma:the-exact-signs-put-both-positive-squares-on-the-left-of-the-incoming-estimate-localized-diffraction-41-run3}}\end{unitnotes}
+
+\section{Marked even and odd finite contact}
+\begin{standing}On a conic cotangent germ at a nonzero marked covector c use ω=∑dξⱼ∧dxⱼ, ι\_Hfω=−df, \{f,g\}=H\_fg, R=∑ξⱼ∂ξⱼ. Equivalence allows a nowhere-zero smooth homogeneous multiplier and homogeneous canonical change. The weighted bracket normalization uses α,β>0 with α+β=1. Fixed contact of order k>1 requires a zero of exactly that order on every nearby real Hamilton curve in Re p=0.\end{standing}
+\begin{unit}[Negative imaginary contact stays at the positive mark in the even model and requires the opposite mark in the odd model\unittag{0IQQ}]\label{ma:negative-imaginary-contact-even-positive-mark-odd-opposite-mark}
+\par\noindent\textbf{9.3. Even and odd contact}\par 
+\end{unit}
+\begin{proof}
+For \(p=\xi_1+i x_1^k h\) on \(h>0\), the zero set is \(\xi_1=x_1=0\). Its real Hamilton field is \(\partial_{x_1}\), and its kth imaginary derivative equals \(k!h\). The imaginary profile on \(\xi_1=0,h=1\) is exactly \(x_1^k\). Its negative is equivalent at the positive mark for even \(k\), using the first-pair flip and multiplier \(-1\); for odd \(k\), the negative case requires the last marked momentum \(-1\).
+
+\begin{figure}
+\centering
+\pandocbounded{\emph{(a figure of the lesson: weighted-contraction-and-contact-signs.svg)}}
+\caption{Projected weighted contraction and exact even/odd contact profiles}
+\end{figure}
+
+The top panel is the \((p,q)\) projection of (2.5) for \(\alpha=2/3,\beta=1/3\), drawn for \(0\le s\le6\), with arrows at increasing backwards time and the limiting origin marked separately. Tangential coordinates may move as in (9.4). The other panels show the exact slices \(h=1,\xi_1=0\) for \(k=2,3\). Each curve uses 1001 samples. The drawing illustrates Theorems 2.1 and 6.1 and their marked sign distinction; the identities and bounds are proved above.
+
+\textbf{Exercise 11 (negative contact and parity).} Normalize \(\xi_1-i x_1^k h\), \(h>0\), separately for \(k=2\) and \(k=3\), recording the mark.
+
+\textbf{Solution.} For \(k=2\), set \(y_1=-x_1\), \(\eta_1=-\xi_1\), retain the last pair, and multiply the symbol by \(-1\). It becomes \(\eta_1+i y_1^2h\) at the positive mark. For \(k=3\), retain the first pair and set \(y_3=-x_3\), \(\eta_3=-h\). It becomes \(\xi_1+i x_1^3\eta_3\) at the negative last-momentum mark. Both pair flips preserve the canonical two-form. A positive-mark cubic model has third derivative \(6\), while the original has \(-6\); equation (5.7) preserves that sign for every admissible nonzero multiplier, so the second mark is necessary.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms/\allowbreak{}real-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}symplectic-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}671-\allowbreak{}677}
+\unituses{\ref{ma:an-04-real-and-complex-symplectic-function-normal-forms-8-the-full-nonconstant-multiplier-contact-law-preserves-fixed-order-and-the-admissible-odd-order-sign}, \ref{ma:an-04-real-and-complex-symplectic-function-normal-forms-9-every-homogeneous-fixed-contact-germ-has-the-exact-marked-canonical-polynomial-model}, \ref{ma:an-04-real-and-complex-symplectic-function-normal-forms-68-negative-even-contact-can-keep-the-positive-mark-by-a-scalar-sign-and-first-pair-flip}, \ref{ma:an-04-real-and-complex-symplectic-function-normal-forms-69-negative-odd-contact-has-the-negative-mark-and-cannot-have-the-positive-marked-model}}\end{unitnotes}
+\begin{exercise}[Exercise 1 (degrees)\unittag{0IQR}]\label{ma:real-and-complex-symplectic-function-normal-forms-exercise-1}
+In Theorem 2.1 take \(m=5/2\), \(m'=3/4\), \(\alpha=2/5\), \(\beta=3/5\). Find the three degrees and check that the normalized bracket has degree zero.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The normalizer degree is \(1-5/2-3/4=-9/4\). The first normalized function has degree \(5/2+(2/5)(-9/4)=8/5\), and the second has degree \(3/4+(3/5)(-9/4)=-3/5\). Their bracket has degree \(8/5-3/5-1=0\). A negative degree in the second function is compatible with the lemma: positive real powers concern the positive function \(u\), and all functions live on a conic germ away from the zero covector.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms/\allowbreak{}real-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}symplectic-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}681-\allowbreak{}681}\end{unitnotes}
+\begin{exercise}[Exercise 2 (marked real map)\unittag{0IQS}]\label{ma:real-and-complex-symplectic-function-normal-forms-exercise-2}
+Verify the inverse of (9.1), and explain why its last position term is necessary. Compare the nonradial field for \(x_1\xi_2\) at \((0,e_2)\) with that for \(x_1\xi_1\) at \((0,e_1)\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The inverse listed after (9.2) follows successively from \(\eta_2=h\), \(\eta_1=x_1h\), \(y_1=-\xi_1/h\), and \(y_2=x_2-x_1y_1\). It is smooth for \(h>0\) and has the required degrees. Omitting the correction in \(y_2\) leaves \(P\,dQ=-x_1d\xi_1+x_1\xi_1dh/h\), which does not restore the original one-form; (9.2) displays both necessary cancellations. At the first mark \(H_{x_1\xi_2}=-\partial_{\xi_1}\) and \(R=\partial_{\xi_2}\) are independent. At the second mark \(H_{x_1\xi_1}=-\partial_{\xi_1}=-R\), so Theorem 1.1 fails.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms/\allowbreak{}real-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}symplectic-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}685-\allowbreak{}685}\end{unitnotes}
+\begin{exercise}[Exercise 3 (a nonconstant normalizer)\unittag{0IQT}]\label{ma:real-and-complex-symplectic-function-normal-forms-exercise-3}
+Put \(K=1+x\), \(p=\xi K^{-\alpha}\), \(q=xK^{-\beta}\), with \(\alpha+\beta=1\). Near \(x=\xi=0\), find the unique normalizer and its bracket \(C\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Taking \(u=K\) gives \(u^\alpha p=\xi\), \(u^\beta q=x\), whose bracket equals one. Its positivity holds on \(K>0\). Direct differentiation gives
+\[
+ C=K^{-1}(1-\beta x/K)=\frac{1+\alpha x}{(1+x)^2},
+\]
+which is positive near zero. Theorem 2.1 proves uniqueness. Both raw functions are homogeneous in \(\xi\), with degrees one and zero, so \(u\) has degree zero, as required by (2.2). In particular a nonconstant positive \(C\) need not make the normalizer constant.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms/\allowbreak{}real-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}symplectic-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}689-\allowbreak{}689}\end{unitnotes}
+\begin{exercise}[Exercise 4 (an integral with exact coefficients)\unittag{0IQU}]\label{ma:real-and-complex-symplectic-function-normal-forms-exercise-4}
+For \(X=(2/3)p\partial_p+(1/3)q\partial_q\), solve \(u+Xu=1+2p-3q+4pq+p^2+5q^3\) by the backwards-flow integral.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} A monomial \(p^iq^j\) becomes \(e^{-(2i+j)s/3}p^iq^j\) under \(\Phi_{-s}\). Integrating with the extra \(e^{-s}\) divides its coefficient by \(1+(2i+j)/3\). Hence
+\[
+ u=1+\frac65p-\frac94q+2pq+\frac37p^2+\frac52q^3.
+\]
+Applying \(1+X\) multiplies each displayed monomial by that same denominator and recovers the datum. The datum and \(u\) are positive on a sufficiently small neighborhood of zero. A bounded solution of the homogeneous equation must vanish by (2.9), so this is the unique smooth germ.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms/\allowbreak{}real-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}symplectic-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}697-\allowbreak{}697}\end{unitnotes}
+\begin{exercise}[Exercise 5 (tangential correction)\unittag{0IQV}]\label{ma:real-and-complex-symplectic-function-normal-forms-exercise-5}
+In (9.3) take \(\alpha=2/3\), \(\beta=1/3\). Find \(h_s\), its limit and the correction in the normalized canonical one-form.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The product \(\xi_1(s)x_1(s)=e^{-s}\xi_1x_1\), and \(K\) stays fixed. Thus \(\dot h_s=-(2/3)e^{-s}\xi_1x_1/K\), yielding
+\[
+ h_s=h-\frac{2\xi_1x_1}{3K}(1-e^{-s}),\qquad
+ h_\infty=h-\frac{2\xi_1x_1}{3K}.
+\]
+With \(P=\xi_1K^{-2/3}\), \(Q=x_1K^{2/3}\), differentiation gives \(P\,dQ=\xi_1dx_1+(2/3)\xi_1x_1K^{-1}dx_2\). Choosing \(\eta_2=h_\infty\) and \(y_2=x_2\) gives (9.6). The correction is degree one and smooth on \(K>0\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms/\allowbreak{}real-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}symplectic-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}705-\allowbreak{}705}\end{unitnotes}
+\begin{exercise}[Exercise 6 (a simple bracket with a multiplier)\unittag{0IQW}]\label{ma:real-and-complex-symplectic-function-normal-forms-exercise-6}
+On \(h=\xi_2>0\), let \(p=e^{x_2}(\xi_1+i x_1h)\). Compute its real/imaginary bracket and give an exact normalizing multiplier. Find the marked sign for its conjugate.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The first coordinate contributes \(e^{2x_2}h\) to the bracket. The second contributes \(-e^{2x_2}x_1\xi_1\), so
+\[
+ \{\operatorname{Re}p,\operatorname{Im}p\}
+          =e^{2x_2}(h-x_1\xi_1).
+\]
+On the zero set \(x_1=\xi_1=0\), this is \(e^{2x_2}h>0\). The nonzero degree-zero multiplier \(e^{-x_2}\) gives the positive model exactly, with identity coordinates. For \(\bar p\), the bracket is negative. After that same multiplier its form is \(\xi_1-i x_1h\). The simultaneous flip \((x_2,h)\mapsto(-x_2,-h)\) gives the positive displayed polynomial at mark \((0,-e_2)\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms/\allowbreak{}real-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}symplectic-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}714-\allowbreak{}714}\end{unitnotes}
+\begin{exercise}[Exercise 7 (an imaginary remainder)\unittag{0IQX}]\label{ma:real-and-complex-symplectic-function-normal-forms-exercise-7}
+On \(h=\xi_3>0\), put \(Q=(1+i x_1x_2)/(1+x_1^2)\) and \(p=(\xi_1-x_1h-i x_2h)/Q\). Give a homogeneous canonical map which realizes the one-momentum reduction.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The multiplier \(Q\) is nowhere zero for real \(x_1,x_2\), since its numerator has real part one. Its division identity is \(\xi_1=Qp+x_1h+i x_2h\). Choose
+\[
+ y_1=x_1,\quad y_2=x_2,\quad y_3=x_3+x_1^2/2,\qquad
+ \eta_1=\xi_1-x_1h,\quad\eta_2=\xi_2,\quad\eta_3=h.
+\]
+Then \(\eta_1dy_1+\eta_2dy_2+\eta_3dy_3=\sum_j\xi_jdx_j\); the \(x_1h\,dx_1\) terms cancel. The inverse is \(x_3=y_3-y_1^2/2\), \(\xi_1=\eta_1+y_1\eta_3\), with the other coordinates unchanged. The mark is preserved and \(Qp=\eta_1-i y_2\eta_3\), whose imaginary part is independent of \(\eta_1\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms/\allowbreak{}real-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}symplectic-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}723-\allowbreak{}723}\end{unitnotes}
+\begin{exercise}[Exercise 8 (two inadequate higher-contact hypotheses)\unittag{0IQY}]\label{ma:real-and-complex-symplectic-function-normal-forms-exercise-8}
+On \(\xi_3=h>0\), consider \(\xi_1+i h(x_1^3+x_1x_2)\) and \(\xi_1+i h(x_1^2+x_2^2)\). Explain why neither satisfies the fixed-order premise near \((0,e_3)\), although the relevant derivative at that point is nonzero.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} For the cubic, \(H_{\xi_1}^3p_2=6h\) at the mark. On nearby curves with \(x_2\ne0\), the zero \(x_1=0\) has first derivative \(hx_2\ne0\), so its order is one. For the quadratic, the second derivative at the mark is \(2h\), but nearby curves with real \(x_2\ne0\) have no zero at all. Requiring order two only at existing zeros would be vacuous on those curves. Both examples violate the existence of a fixed-order zero on every nearby Hamilton curve.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms/\allowbreak{}real-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}symplectic-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}732-\allowbreak{}732}\end{unitnotes}
+\begin{exercise}[Exercise 9 (a full fourth-order coordinate map)\unittag{0IQZ}]\label{ma:real-and-complex-symplectic-function-normal-forms-exercise-9}
+Let \(p=\xi_1+(2/3)x_1h+i x_1^4h\), \(h=\xi_3>0\). Produce the exact fourth-order normal form and verify its fixed contact.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Take \(y_1=x_1\), \(y_2=x_2\), \(y_3=x_3-x_1^2/3\), \(\eta_1=\xi_1+(2/3)x_1h\), \(\eta_2=\xi_2\), \(\eta_3=h\). The extra one-form terms are \(+(2/3)x_1h\,dx_1\) and \(-(2/3)x_1h\,dx_1\), so the map is canonical and invertible, homogeneous, and fixes the mark. It gives \(p=\eta_1+i y_1^4\eta_3\) with multiplier one. In the original coordinates \(H_{\operatorname{Re}p}x_1=1\), \(H_{\operatorname{Re}p}h=0\). Every nearby curve in \(\operatorname{Re}p=0\) crosses \(x_1=0\), and the imaginary part has order four there, with fourth derivative \(24h>0\).
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms/\allowbreak{}real-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}symplectic-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}736-\allowbreak{}736}\end{unitnotes}
+\begin{exercise}[Exercise 10 (nonconstant multiplier law)\unittag{0IR0}]\label{ma:real-and-complex-symplectic-function-normal-forms-exercise-10}
+Let \(p_1=\xi_1\), \(p_2=(1/3+x_1)\xi_1+x_1^3h\), and \(a=1+x_1+\xi_1/h+i(2-x_1^2)\), with \(h=\xi_3>0\). Compute \(H_{\operatorname{Re}(ap)}^3\operatorname{Im}(ap)\) on \(V\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Here \(V=\{\xi_1=x_1=0\}\), \(b=1/3\) on \(V\), \(a=1+2i\), and \(H_{p_1}^3p_2=6h\). Thus \(|a|^2=5\), \(A-bB=1-2/3=1/3\). Theorem 5.2 gives \(5(1/3)^2\,6h=(10/3)h\). The derivatives of \(a\) and of the off-set coefficient \(b=1/3+x_1\) are already included in that theorem's filtration proof; replacing the multiplier by a constant before taking the three derivatives would need exactly that justification. The nonzero factor \(1/3\) also proves the transformed fixed-order hypothesis.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms/\allowbreak{}real-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}symplectic-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}740-\allowbreak{}740}\end{unitnotes}
+\begin{exercise}[Exercise 11 (negative contact and parity)\unittag{0IR1}]\label{ma:real-and-complex-symplectic-function-normal-forms-exercise-11}
+Normalize \(\xi_1-i x_1^k h\), \(h>0\), separately for \(k=2\) and \(k=3\), recording the mark.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} For \(k=2\), set \(y_1=-x_1\), \(\eta_1=-\xi_1\), retain the last pair, and multiply the symbol by \(-1\). It becomes \(\eta_1+i y_1^2h\) at the positive mark. For \(k=3\), retain the first pair and set \(y_3=-x_3\), \(\eta_3=-h\). It becomes \(\xi_1+i x_1^3\eta_3\) at the negative last-momentum mark. Both pair flips preserve the canonical two-form. A positive-mark cubic model has third derivative \(6\), while the original has \(-6\); equation (5.7) preserves that sign for every admissible nonzero multiplier, so the second mark is necessary.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms/\allowbreak{}real-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}symplectic-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}744-\allowbreak{}744}\end{unitnotes}
+\begin{exercise}[Exercise 12 (uniform smooth jets)\unittag{0IR2}]\label{ma:real-and-complex-symplectic-function-normal-forms-exercise-12}
+Let \(W_j(r,z)\) vanish to order \(j\) at \(r=0\), with \(z\) in a fixed compact parameter patch. Explain how to choose radii in (8.11), and identify which normal jets of the sum are prescribed.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} For each \(j\) and \(l\le j/2\), Taylor's formula and the cutoff product rule give a finite bound \(C_{j,l}\varepsilon^{j-l}\) for the \(C^l\) norm. Choose \(\varepsilon_j<\min(2^{-j},\varepsilon_{j-1}/2)\) and small enough that all those finitely many bounds are at most \(2^{-j}\). For any fixed \(l\), every term with \(j\ge2l\) is then summable in \(C^l\); the finitely many earlier terms are smooth. At \(r=0\), each cutoff is identically one near zero and terms with \(j>N\) have zero normal derivatives through order \(N\). Therefore the sum's normal jet through order \(N\) is that of \(W_0+\cdots+W_N\), with all parameter derivatives as well. No convergence of the uncut formal series is required.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms/\allowbreak{}real-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}symplectic-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}748-\allowbreak{}748}\end{unitnotes}
+\begin{exercise}[Exercise 13 (flat division)\unittag{0IR3}]\label{ma:real-and-complex-symplectic-function-normal-forms-exercise-13}
+Let \(N(s,t,z)\) be smooth and flat at \(s=t=0\). Prove that \(N/(s+it)\), defined as zero there, is smooth and flat. Explain the failure for \(N=s\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} On a compact parameter patch, Taylor's formula gives \(|D^\gamma N|\le C_{\gamma,M}(s^2+t^2)^{M/2}\) for every \(M\). Each derivative of order \(l\) of \((s+it)^{-1}\) is bounded by \(C_l(s^2+t^2)^{-(1+l)/2}\). Every Leibniz term consequently has any desired positive power bound by choosing \(M\) large. All candidate derivatives extend continuously as zero. Inductively, their difference quotients in a normal direction tend to zero at the set, because one can use a power bound greater than one; tangential derivatives there are derivatives of the identically zero restriction. They are the true derivatives, proving smoothness and flatness. For \(N=s\), the quotient is one along \(t=0,s\ne0\), and zero along \(s=0,t\ne0\), so it has no continuous extension.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms/\allowbreak{}real-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}symplectic-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}752-\allowbreak{}752}\end{unitnotes}
+\begin{exercise}[Exercise 14 (involutive without an identically zero bracket)\unittag{0IR4}]\label{ma:real-and-complex-symplectic-function-normal-forms-exercise-14}
+In dimension three let \(p=e^{x_1+i x_2}(\xi_1+i\xi_2)\), near \((0,e_3)\). Verify all hypotheses of Theorem 8.1 and give an exact multiplier.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The zero set is \(\xi_1=\xi_2=0\), and at the mark its two real Hamilton fields are \(\partial_{x_1},\partial_{x_2}\), independent of \(R=\partial_{\xi_3}\). More generally the coefficient matrix on \(V\) is the real matrix of multiplication by the nonzero complex number \(e^{x_1+i x_2}\), hence invertible. Direct differentiation in both coordinate pairs gives
+\[
+ \{p,\bar p\}=-4i e^{2x_1}\xi_2.
+\]
+It vanishes on \(V\), while it is nonzero at nearby points with \(\xi_2\ne0\). The nonzero homogeneous degree-zero multiplier \(e^{-x_1-i x_2}\) gives \(\xi_1+i\xi_2\) exactly, with identity coordinates and the positive third-momentum mark. This example satisfies the source's on-zero-set bracket condition in its full intended scope.
+
+Independent programme exposition: CC0-1.0 to the extent rights exist. The prerequisite proof index gives the earlier results used here. Linked components retain their terms.
+\end{proof}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms/\allowbreak{}real-\allowbreak{}and-\allowbreak{}complex-\allowbreak{}symplectic-\allowbreak{}function-\allowbreak{}normal-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}756-\allowbreak{}756}\end{unitnotes}

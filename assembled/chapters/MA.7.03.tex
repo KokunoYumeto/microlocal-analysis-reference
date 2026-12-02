@@ -1,0 +1,198 @@
+% MA MA.7.03: Hypoellipticity with loss, sums of squares. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Hypoellipticity with loss, sums of squares}
+\chaptermark{Hypoellipticity with loss}
+\label{ma:MA.7.03}
+\begin{chapterintro}
+Hypoellipticity with loss and sums of squares form the planned content. The chapter tracks both regularity and the size of the loss in estimates.
+\end{chapterintro}
+
+\section{The Kolmogorov operator and its Gaussian kernel}
+\begin{standing}On R³ with coordinates p=(v,x,t), K=∂\_t+v∂\_x−∂\_v². For source y=(v₀,x₀,s) put τ=t−s, w=v−v₀, z=x−x₀−τv₀. The retarded density is G=1\_\{τ>0\} √3/(2πτ²) exp(−w²/\allowbreak{}(4τ)−3(z−τw/\allowbreak{}2)²/\allowbreak{}τ³).\allowbreak{} The two-point kernel is g(p,y)=G(w,z,τ).\end{standing}
+\begin{proposition}[Kolmogorov’s variable drift is hypoelliptic though every frozen operator fails hypoellipticity and strength changes on every open set\unittag{0IR5}]\label{ma:kolmogorov-variable-drift-hypoelliptic-no-hypoelliptic-frozen-symbol}
+The operator \(\mathcal K\) is hypoelliptic. Its frozen operators are all nonhypoelliptic, and it fails constant strength on every nonempty open set.
+\end{proposition}
+\begin{proof}
+If \(\mathcal Ku\) is smooth near a point, choose \(\chi\) compact and one near it. The left identity gives \(\chi u=T\mathcal K(\chi u)\). Choose a second cutoff \(\phi\) one near that point, supported where \(\chi=1\). Split the compact datum into \(\phi\mathcal Ku\), which is smooth, and \((1-\phi)\mathcal K(\chi u)\), whose support avoids the point. The two smoothing properties just proved make both images smooth near it. Hence \(u\) is smooth there. A differential operator cannot introduce singular support, so the singular supports agree for every distribution on every coefficient open set.
+
+At a frozen velocity \(v_0\), the operator is \(\mathcal K_{v_0}=\partial_t+v_0\partial_x-\partial_v^2\). The nonsmooth distribution \(\delta(x-v_0t)\), independent of \(v\), solves its homogeneous equation. This can be checked in the linear coordinates \((v,x-v_0t,t)\): transport is differentiation in the last coordinate and the distribution is constant there and in \(v\). Thus no frozen operator is hypoelliptic. Its polynomial and derivative norm satisfy
+\begin{equation*}
+\begin{gathered}
+P_{v_0}(\xi_v,\xi_x,\tau)\\
+=\xi_v^2+i(\tau+v_0\xi_x),\\
+S_{P_{v_0}}^2\\
+=|P_{v_0}|^2+4\xi_v^2+v_0^2+5.
+\end{gathered}
+\tag{KG11}
+\end{equation*}
+For two distinct velocities \(v_0,v_1\), take frequencies \((0,R,-v_0R)\). The norm for \(v_0\) is the constant \(\sqrt{v_0^2+5}\), while that for \(v_1\) grows like \(|v_1-v_0||R|\). They are not equally strong. Every nonempty open set contains two distinct velocity values, proving the last assertion.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}constant-\allowbreak{}strength-\allowbreak{}regularity-\allowbreak{}and-\allowbreak{}singular-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}502-\allowbreak{}502}
+\unitcredit{Andrei Kolmogorov, \emph{Zufällige Bewegungen (Zur Theorie der Brownschen Bewegung)} (1934); Francesca Anceschi and Sergio Polidoro, \emph{A survey on the classical theory for Kolmogorov equation} (2019)}
+\unituses{\ref{ma:kolmogorov-group-tensor-pairing-two-sided-compact-distribution-inverse}, \ref{ma:kolmogorov-kernel-smooth-inputs-off-diagonal-smoothing}}\end{unitnotes}
+\begin{standing}On R³ with coordinates p=(v,x,t), K=∂\_t+v∂\_x−∂\_v². For source y=(v₀,x₀,s) put τ=t−s, w=v−v₀, z=x−x₀−τv₀. The retarded density is G=1\_\{τ>0\} √3/(2πτ²) exp(−w²/\allowbreak{}(4τ)−3(z−τw/\allowbreak{}2)²/\allowbreak{}τ³).\allowbreak{} The two-point kernel is g(p,y)=G(w,z,τ).\end{standing}
+\begin{proposition}[The retarded Kolmogorov Gaussian has covariance determinant τ⁴/3 and solves both forward and backward spatial equations with unit source\unittag{0IR6}]\label{ma:kolmogorov-retarded-gaussian-covariance-double-delta-equations}
+For \(\tau>0\), define the probability density
+\begin{equation*}
+\begin{gathered}
+H_\tau(w,z)\\
+=\frac{\sqrt3}{2\pi\tau^2}
+\exp\!\left(-\frac{w^2}{4\tau}
+-\frac{3(z-\tau w/2)^2}{\tau^3}\right),\\
+G(w,z,\tau)\\
+=\mathbf1_{\{\tau>0\}}H_\tau(w,z).
+\end{gathered}
+\tag{KG2}
+\end{equation*}
+\end{proposition}
+\begin{proof}
+The indicator is interpreted as a locally integrable distribution; its value at \(\tau=0\) is irrelevant. Integrate first in \(z\), then \(w\); the elementary one-dimensional Gaussian integral gives mass1. On bounded time intervals this mass also proves local integrability in all three variables. Its covariance and spatial Fourier transform are
+\begin{equation*}
+\begin{gathered}
+\Sigma_\tau=
+\begin{pmatrix}2\tau&\tau^2\\\tau^2&2\tau^3/3\end{pmatrix},
+\\
+\qquad \det\Sigma_\tau=\tau^4/3>0,
+\\
+\qquad
+\widehat H_\tau(\alpha,\beta)
+=e^{-\tau\alpha^2-\tau^2\alpha\beta-\tau^3\beta^2/3}.
+\end{gathered}
+\tag{KG3}
+\end{equation*}
+Here the Fourier transform acts only on \((w,z)\). These formulas follow by completing the square in(KG2), or by setting \(w=\sqrt\tau W\), \(z=\tau^{3/2}Z\) and doing the two one-dimensional Gaussian integrals. For the Fourier Gaussian integral itself, differentiating its transform in frequency and integrating by parts gives the first-order equation \(F'(a)=-2c aF(a)\); its value at zero fixes the constant. Thus no stochastic assertion is an input to this proof.
+
+Direct differentiation of the last expression in(KG3) gives both equations
+\begin{equation*}
+\begin{gathered}
+(\partial_\tau-\beta\partial_\alpha+\alpha^2)\widehat H_\tau=0,
+\\
+\qquad
+(\partial_\tau+(\alpha+\tau\beta)^2)\widehat H_\tau=0.
+\end{gathered}
+\tag{KG4}
+\end{equation*}
+Spatial Fourier inversion yields the forward and backward spatial equations. Also \(H_\tau\to\delta_{(0,0)}\) as \(\tau\downarrow0\): use the displayed scaling and dominated convergence against a compact test. Integrating by parts in time from \(\epsilon\) and passing to zero gives the boundary mass. Therefore, as distributions,
+\begin{equation*}
+\begin{gathered}
+(\partial_\tau+w\partial_z-\partial_w^2)G\\
+=\delta_0,\\
+\big(\partial_\tau-(\partial_w+\tau\partial_z)^2\big)G\\
+=\delta_0.
+\end{gathered}
+\tag{KG5}
+\end{equation*}
+The spatial terms have no time derivative and acquire no additional boundary term. Each time derivative has jump coefficient equal to the spatial delta just proved.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}constant-\allowbreak{}strength-\allowbreak{}regularity-\allowbreak{}and-\allowbreak{}singular-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}394-\allowbreak{}419; constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}constant-\allowbreak{}strength-\allowbreak{}regularity-\allowbreak{}and-\allowbreak{}singular-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}422-\allowbreak{}442}
+\unitcredit{Andrei Kolmogorov, \emph{Zufällige Bewegungen (Zur Theorie der Brownschen Bewegung)} (1934); Francesca Anceschi and Sergio Polidoro, \emph{A survey on the classical theory for Kolmogorov equation} (2019)}\end{unitnotes}
+\begin{standing}On R³ with coordinates p=(v,x,t), K=∂\_t+v∂\_x−∂\_v². For source y=(v₀,x₀,s) put τ=t−s, w=v−v₀, z=x−x₀−τv₀. The retarded density is G=1\_\{τ>0\} √3/(2πτ²) exp(−w²/\allowbreak{}(4τ)−3(z−τw/\allowbreak{}2)²/\allowbreak{}τ³).\allowbreak{} The two-point kernel is g(p,y)=G(w,z,τ).\end{standing}
+\begin{lemma}[Translating the Kolmogorov Gaussian gives both the output fundamental equation and its source adjoint equation\unittag{0IR7}]\label{ma:kolmogorov-translated-gaussian-source-output-fundamental-identities}
+For a source \(y=(v_0,x_0,s)\), put
+\begin{equation*}
+\begin{gathered}
+g(p,y)\\
+=G(v-v_0,\ x-x_0-(t-s)v_0,\ t-s).
+\end{gathered}
+\tag{KG6}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+This is defined as a distribution on pairs of points by the smooth change of variables \((p,y)\leftrightarrow(w,z,\tau,y)\), of Jacobian1. In the output variables, \(\partial_t+v\partial_x\) becomes \(\partial_\tau+w\partial_z\). In the source variables, \(\partial_s+v_0\partial_{x_0}\) becomes \(-\partial_\tau\), and \(\partial_{v_0}\) becomes \(-\partial_w-\tau\partial_z\). The bilinear formal transpose is \(\mathcal K_y^t=-\partial_s-v_0\partial_{x_0}-\partial_{v_0}^2\), since the drift has zero divergence. Thus(KG5) proves
+\begin{equation*}
+\begin{gathered}
+\mathcal K_p g(p,y)=\delta(p-y),\\
+\qquad
+\mathcal K_y^t g(p,y)=\delta(p-y).
+\end{gathered}
+\tag{KG7}
+\end{equation*}
+Both signs and the source-drift dependence matter: a right fundamental kernel alone would not give the localized left identity used below.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}constant-\allowbreak{}strength-\allowbreak{}regularity-\allowbreak{}and-\allowbreak{}singular-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}444-\allowbreak{}461}
+\unitcredit{Andrei Kolmogorov, \emph{Zufällige Bewegungen (Zur Theorie der Brownschen Bewegung)} (1934); Francesca Anceschi and Sergio Polidoro, \emph{A survey on the classical theory for Kolmogorov equation} (2019)}
+\unituses{\ref{ma:kolmogorov-retarded-gaussian-covariance-double-delta-equations}}\end{unitnotes}
+\begin{standing}On R³ with coordinates p=(v,x,t), K=∂\_t+v∂\_x−∂\_v². For source y=(v₀,x₀,s) put τ=t−s, w=v−v₀, z=x−x₀−τv₀. The retarded density is G=1\_\{τ>0\} √3/(2πτ²) exp(−w²/\allowbreak{}(4τ)−3(z−τw/\allowbreak{}2)²/\allowbreak{}τ³).\allowbreak{} The two-point kernel is g(p,y)=G(w,z,τ).\end{standing}
+\begin{proposition}[The Kolmogorov kernel gives a two-sided inverse on compact distribution inputs by an explicit group convolution\unittag{0IR8}]\label{ma:kolmogorov-group-tensor-pairing-two-sided-compact-distribution-inverse}
+We give a precise distributional meaning to its action on a compact datum. Define
+\begin{equation*}
+\begin{gathered}
+(v,x,t)\circ(w,z,\tau)
+\\
+=(v+w,\ x+z+\tau v,\ t+\tau),\\
+(v,x,t)^{-1}\\
+=(-v,-x+tv,-t).
+\end{gathered}
+\tag{KG8}
+\end{equation*}
+\end{proposition}
+\begin{proof}
+This associative smooth multiplication has identity0; direct expansion verifies associativity. Both left and right translation have Jacobian1. Equation(KG6) is \(g(p,y)=G(y^{-1}\circ p)\). For \(f\in\mathcal E'(\mathbb R^3)\), define
+\begin{equation*}
+\begin{gathered}
+\langle Tf,\psi\rangle
+\\
+=\langle f(y)\otimes G(q),\ \psi(y\circ q)\rangle,\\
+\mathcal K Tf\\
+=f,\\
+T\mathcal K f\\
+=f.
+\end{gathered}
+\tag{KG9}
+\end{equation*}
+The pairing includes a compact cutoff equal to one near the relevant supports. This is legitimate and independent of that cutoff: if \(y\) is in a fixed compact neighborhood of \(\operatorname{supp}f\) and \(y\circ q\) lies in \(\operatorname{supp}\psi\), then \(q=y^{-1}\circ p\) lies in a compact set. The written tensor-product theorem therefore supplies a continuous distribution pairing, without multiplying two singular distributions in a common variable. Here is a direct check of both identities on the moving test \(\psi(y\circ q)\). Applying \(\mathcal K_p^t\) to \(\psi\) and then substituting \(p=y\circ q\) is the same as applying \(-\partial_\tau-w\partial_z-\partial_w^2\) to that moving test, with \(y\) fixed. Integration by parts against \(G\) uses the first identity in(KG5) and gives \(\langle f,\psi\rangle\). For the left identity, moving \(\mathcal K f\) onto the test in the \(y\) variables, with \(q\) fixed, gives \(-\partial_\tau-(\partial_w+\tau\partial_z)^2\) acting in \(q\). Indeed \(\partial_s+v_0\partial_{x_0}\) on the moving test is \(\partial_\tau\) in \(q\), and \(\partial_{v_0}\) is \(\partial_w+\tau\partial_z\). Integrating this expression against \(G\) uses the second identity in(KG5) and gives the same pairing. Cutoffs are one on the full compact pairing region, so their derivatives contribute zero. This proves(KG9) for compact distributions directly. No claim that \(Tf\) is compact is needed.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}constant-\allowbreak{}strength-\allowbreak{}regularity-\allowbreak{}and-\allowbreak{}singular-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}463-\allowbreak{}485}
+\unituses{\ref{ma:kolmogorov-retarded-gaussian-covariance-double-delta-equations}, \ref{ma:kolmogorov-translated-gaussian-source-output-fundamental-identities}, \ref{ma:existence-iterated-evaluation-and-support-of-tensor-distributions}, \ref{ma:derivatives-separated-multipliers-and-associativity-of-tensors}}\end{unitnotes}
+\begin{standing}On R³ with coordinates p=(v,x,t), K=∂\_t+v∂\_x−∂\_v². For source y=(v₀,x₀,s) put τ=t−s, w=v−v₀, z=x−x₀−τv₀. The retarded density is G=1\_\{τ>0\} √3/(2πτ²) exp(−w²/\allowbreak{}(4τ)−3(z−τw/\allowbreak{}2)²/\allowbreak{}τ³).\allowbreak{} The two-point kernel is g(p,y)=G(w,z,τ).\end{standing}
+\begin{lemma}[The Kolmogorov kernel smooths compact smooth inputs and is jointly smooth off the full space-time diagonal\unittag{0IR9}]\label{ma:kolmogorov-kernel-smooth-inputs-off-diagonal-smoothing}
+Two smoothing properties of \(T\) now suffice. First, if \(f\) is compact and smooth, changing from \(y\) to \(q=y^{-1}\circ p\), again with Jacobian1, gives \(Tf(p)=\langle G(q),f(p\circ q^{-1})\rangle\). For \(p\) in a compact set these moving smooth tests have a common compact support in \(q\). The smooth-parameter pairing lemma makes \(Tf\) smooth.
+
+Second, \(g(p,y)\) is smooth off the diagonal. It is already smooth where \(\tau\ne0\). At \(\tau=0\), away from the diagonal, \((w,z)\ne(0,0)\). For \(0<\tau\le1\),
+\begin{equation*}
+\begin{gathered}
+\frac{w^2}{4\tau}+\frac{3(z-\tau w/2)^2}{\tau^3}
+\\
+\ge\frac{w^2+z^2}{12\tau}.
+\end{gathered}
+\tag{KG10}
+\end{equation*}
+Indeed \(z^2\le2(z-\tau w/2)^2+\tau^2w^2/2\), which bounds \(w^2+z^2\) by \(3w^2/2+2(z-\tau w/2)^2\); the displayed constant is smaller than the resulting valid constants for both terms. On a compact set with \(w^2+z^2\ge\epsilon^2\), every derivative of(KG2) is bounded by a finite negative power of \(\tau\) times \(e^{-\epsilon^2/(12\tau)}\). Derivatives in both source and output variables have the same property on compact sets, by(KG6). All such derivatives tend to zero as \(\tau\downarrow0\), so extending by zero for negative time is smooth there. For a compact distribution supported away from an output neighborhood, pairing this smooth off-diagonal kernel with the datum is smooth on that neighborhood, by the same smooth-parameter lemma.
+\end{lemma}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}constant-\allowbreak{}strength-\allowbreak{}regularity-\allowbreak{}and-\allowbreak{}singular-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}489-\allowbreak{}500}
+\unituses{\ref{ma:kolmogorov-retarded-gaussian-covariance-double-delta-equations}, \ref{ma:kolmogorov-translated-gaussian-source-output-fundamental-identities}, \ref{ma:kolmogorov-group-tensor-pairing-two-sided-compact-distribution-inverse}, \ref{ma:parameter-differentiation-with-locally-uniform-test-supports}}\end{unitnotes}
+\begin{exercise}[Exercise 5 (intermediate: exact covariance and contours)\unittag{0IRA}]\label{ma:constant-strength-regularity-and-singular-directions-exercise-5}
+Recover the covariance in(KG3) directly from(KG2), and describe its exponent-one contour at \(\tau=1\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Complete the square as already displayed. The marginal \(w\) has mean0 and variance \(2\tau\). Conditional on \(w\), \(z\) has mean \(\tau w/2\) and independent residual variance \(\tau^3/6\). Thus \(\operatorname{Cov}(w,z)=\tau^2\), and \(\operatorname{Var}z=\tau^2(2\tau)/4+\tau^3/6=2\tau^3/3\). At time1 the exponent-one contour has exact parametrization
+\begin{equation*}
+\begin{gathered}
+w=2\cos\theta,\\
+\qquad
+z=\cos\theta+\frac{\sin\theta}{\sqrt3},\\
+\quad0\le\theta\le2\pi.
+\end{gathered}
+\tag{KG12}
+\end{equation*}
+Substitution gives \(w^2/4+3(z-w/2)^2=1\). It is a density contour, with value \(\sqrt3e^{-1}/(2\pi)\), rather than a support boundary. The density is positive at every spatial point for every positive time.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}constant-\allowbreak{}strength-\allowbreak{}regularity-\allowbreak{}and-\allowbreak{}singular-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}522-\allowbreak{}522}\end{unitnotes}
+\begin{exercise}[Exercise 6 (advanced: a localization trap)\unittag{0IRB}]\label{ma:constant-strength-regularity-and-singular-directions-exercise-6}
+In the proof of Proposition 6, why can the commutator datum be smoothed by the off-diagonal kernel, while \(\mathcal K(\chi u)\) as a whole cannot be treated that way? Why does freezing at \(v_0\) not preserve the argument?
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The whole datum can contain a singularity at the output point, where the kernel is singular on the diagonal. After splitting by \(\phi\), the remainder has compact support separated from a smaller output neighborhood; every source-output pair is off the diagonal, and all kernel derivatives can be paired against that fixed compact distribution. The part \(\phi\mathcal Ku\) is handled by smooth-input pairing, which does not need a smooth kernel at the diagonal. For the frozen operator, the spatial motion is the deterministic drift \(v_0\tau\), so its retarded kernel has a delta factor on \(x-x_0=v_0\tau\) for positive time. It is singular off the full diagonal, and the second smoothing property fails. The explicit homogeneous distribution in Proposition 6 gives the resulting obstruction directly.
+\end{proof}
+\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}constant-\allowbreak{}strength-\allowbreak{}regularity-\allowbreak{}and-\allowbreak{}singular-\allowbreak{}directions.\allowbreak{}md:\allowbreak{}536-\allowbreak{}536}\end{unitnotes}
+
+\section{Units not yet placed in a section}
+\begin{exercise}[Exercise 2. A sum of squares is not a dominating norm\unittag{0IRC}]\label{ma:global-finite-order-families-and-residual-tests-exercise-2}
+\par\noindent\textbf{Exercise 2. A sum of squares is not a dominating norm}\par 
+\end{exercise}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261017-\allowbreak{}global-\allowbreak{}finite-\allowbreak{}family-\allowbreak{}reduction/\allowbreak{}global-\allowbreak{}finite-\allowbreak{}order-\allowbreak{}families-\allowbreak{}and-\allowbreak{}residual-\allowbreak{}tests.\allowbreak{}md:\allowbreak{}123-\allowbreak{}123}
+\unitalso{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261017-\allowbreak{}global-\allowbreak{}finite-\allowbreak{}family-\allowbreak{}reduction/\allowbreak{}global-\allowbreak{}finite-\allowbreak{}order-\allowbreak{}families-\allowbreak{}and-\allowbreak{}residual-\allowbreak{}tests.\allowbreak{}md:\allowbreak{}125-\allowbreak{}125}\end{unitnotes}
+\begin{exercise}[Exercise 3. Pointwise residual membership is insufficient\unittag{0IRD}]\label{ma:global-finite-order-families-and-residual-tests-exercise-3}
+\par\noindent\textbf{Exercise 3. Pointwise residual membership is insufficient}\par 
+\end{exercise}
+\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261017-\allowbreak{}global-\allowbreak{}finite-\allowbreak{}family-\allowbreak{}reduction/\allowbreak{}global-\allowbreak{}finite-\allowbreak{}order-\allowbreak{}families-\allowbreak{}and-\allowbreak{}residual-\allowbreak{}tests.\allowbreak{}md:\allowbreak{}129-\allowbreak{}129}
+\unitalso{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261017-\allowbreak{}global-\allowbreak{}finite-\allowbreak{}family-\allowbreak{}reduction/\allowbreak{}global-\allowbreak{}finite-\allowbreak{}order-\allowbreak{}families-\allowbreak{}and-\allowbreak{}residual-\allowbreak{}tests.\allowbreak{}md:\allowbreak{}131-\allowbreak{}131}\end{unitnotes}
