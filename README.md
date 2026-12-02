@@ -51,9 +51,11 @@ results it rests on, and the original authors credited. Free to use, under CC0 1
 
 
 
+
+
 ## The assembled chapters (working state)
 
-[`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) (15064 pages) is the reference as far as the review
+[`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) (15057 pages) is the reference as far as the review
 has reached: 64 chapters with 25865 units, 15394 of them with their proofs, and 2653
 restatements listed under the unit that is their home. It is the review's final return of 1 December 2026 with the reading pass over every lesson of the reference (364 lesson files) taken in
 (READING_REFERENCES, from its checkpoint ?, 2 December 2026): the pass decided every record the review had left, as 2,607 new units and 898
