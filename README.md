@@ -93,6 +93,10 @@ characters, as in the Stacks project (`Tag MA 00K1`, cited as [MA, Tag 00K1]), w
   list is in [`assembled/FITTED_DISPLAYS.txt`](assembled/FITTED_DISPLAYS.txt)). A figure in SVG is named, not drawn.
 - The lessons themselves are untouched; who wrote each lesson is recorded in the courses' own manifests.
 
+## The integration pass (in progress)
+
+A second pass decides every unit, restates it in the terms of the literature, completes its proof and credits it to the works that state it. State at checkpoint 32 (6 December 2026, 10:28 UTC): 5,609 of the 25,865 units decided (5,410 kept, 183 merged into the same result elsewhere, 16 dropped as not results); 20 of the 64 chapters complete; every kept unit is credited to the literature that states it (origin `known`); 970 gaps in the earlier proofs closed and none open; three hypotheses removed because a theorem proves them, and twelve corrected theorems kept beside the units they correct (`refinements/`). Records and rows: [`integration/`](integration/README.md).
+
 ## Why
 
 This mathematics matters, but much of it lives in dense research literature that few readers can reach or find their
