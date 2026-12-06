@@ -52,9 +52,9 @@ def main():
     units = {}
     for line in open(os.path.join(HERE, "units", "UNITS.jsonl"), encoding="utf-8"):
         u = json.loads(line)
-        units[u["id"]] = u
+        units[u["id"]] = u.get("stacks") is not None or bool(u.get("as_tag"))
     chapters = json.load(open(os.path.join(HERE, "units", "CHAPTERS.json"), encoding="utf-8"))
-    ag = any(u.get("stacks") is not None or u.get("as_tag") for u in units.values())
+    ag = any(units.values())
     lit = {}
     lp = os.path.join(HERE, "LITERATURE.tsv")
     if os.path.isfile(lp):
@@ -75,112 +75,128 @@ def main():
         if not os.path.isfile(p):
             left.append(ch["id"])
             continue
-        try:
-            rows = [json.loads(l) for l in open(p, encoding="utf-8").read().splitlines() if l.strip()]
-        except json.JSONDecodeError as ex:
-            errors.append("%s: not JSON (%s)" % (ch["id"], ex))
-            left.append(ch["id"])
-            continue
-        if not rows or rows[0].get("chapter") != ch["id"]:
+        # Check syntax before counting any rows in this chapter. The second
+        # pass streams valid records without retaining their statements/proofs.
+        with open(p, encoding="utf-8") as stream:
+            head = None
+            try:
+                for line in stream:
+                    if line.strip():
+                        record = json.loads(line)
+                        if head is None:
+                            head = record
+            except json.JSONDecodeError as ex:
+                errors.append("%s: not JSON (%s)" % (ch["id"], ex))
+                left.append(ch["id"])
+                continue
+        if not head or head.get("chapter") != ch["id"]:
             errors.append("%s: the first line must be the chapter line with this chapter's id" % ch["id"])
             continue
-        head = rows[0]
         for k in ("by", "date"):
             if not head.get(k):
                 errors.append("%s: chapter line without %s" % (ch["id"], k))
         seen = {}
-        for r in rows[1:]:
-            i = r.get("id")
-            where = "%s %s" % (ch["id"], i)
-            if i not in want:
-                errors.append("%s: a row for a unit that is not in this chapter" % where)
-                continue
-            if i in seen:
-                errors.append("%s: two rows" % where)
-            seen[i] = r
-            a = r.get("action")
-            if a not in ACTIONS:
-                errors.append("%s: action must be keep, merge or drop" % where)
-                continue
-            counts[a] += 1
-            ck = r.get("check")
-            if not (isinstance(ck, list) and len(ck) == 2 and ck[0] in TYPES and ck[1]):
-                errors.append("%s: check must be [type, outcome] with a type of plan/FORMAT.md" % where)
-            else:
-                events.append((i, head.get("date", ""), head.get("by", ""), ck[0], ck[1]))
-            if a in ("merge", "drop") and not r.get("why"):
-                errors.append("%s: %s without why" % (where, a))
-            if a == "merge":
-                if r.get("into") not in units and not str(r.get("into", "")).endswith("-refined"):
-                    errors.append("%s: merge into an unknown unit %r" % (where, r.get("into")))
-                continue
-            if a == "drop":
-                continue
-            kept.add(i)
-            for f in ("statement", "proof"):
-                v = r.get(f)
-                if v is None and f == "proof":
+        with open(p, encoding="utf-8") as source:
+            rows = (json.loads(line) for line in source if line.strip())
+            next(rows)
+            for r in rows:
+                i = r.get("id")
+                where = "%s %s" % (ch["id"], i)
+                if i not in want:
+                    errors.append("%s: a row for a unit that is not in this chapter" % where)
                     continue
-                if not v:
-                    errors.append("%s: %s missing (\"=\" keeps the text)" % (where, f))
+                if i in seen:
+                    errors.append("%s: two rows" % where)
+                seen[i] = r.get("action")
+                a = r.get("action")
+                if a not in ACTIONS:
+                    errors.append("%s: action must be keep, merge or drop" % where)
                     continue
-                if v != "=":
-                    for e in tex_errors(v):
-                        errors.append("%s %s: %s" % (where, f, e))
-            o = r.get("origin")
-            if o not in ORIGINS:
-                errors.append("%s: origin must be known, refines or ours" % where)
-            else:
-                counts[o] += 1
-            L = r.get("literature")
-            if not isinstance(L, list):
-                errors.append("%s: literature must be a list (empty only for origin ours)" % where)
-                L = []
-            rels = set()
-            for e in L:
-                if not isinstance(e, dict) or e.get("relation") not in RELATIONS or not e.get("ref") or not e.get("locator"):
-                    errors.append("%s: a literature entry needs ref, locator and a relation of plan/FORMAT.md" % where)
-                    continue
-                rels.add(e["relation"])
-                if e["ref"] not in lit:
-                    errors.append("%s: literature key %r is not in LITERATURE.tsv" % (where, e["ref"]))
-            # Telegram001: known includes stronger sources and standard derivations.
-            basis = r.get("origin_basis")
-            standard_known = (isinstance(basis, dict)
-                              and basis.get("kind") == "standard_derivation"
-                              and len(str(basis.get("reason", ""))) >= 30
-                              and isinstance(basis.get("sources"), list)
-                              and bool(basis["sources"])
-                              and set(basis["sources"]).issubset(
-                                  {e.get("ref") for e in L if isinstance(e, dict)}))
-            if o == "known" and not ({"same", "special_case"} & rels) and not standard_known:
-                errors.append("%s: origin known needs same/special_case or an explicit cited standard_derivation basis (telegram001)" % where)
-            if o == "refines" and "refines" not in rels:
-                errors.append("%s: origin refines needs a literature entry with relation refines" % where)
-            if o in ("ours", "refines") and len(str(r.get("searched", ""))) < 20:
-                errors.append("%s: origin %s needs searched: where you searched and for what" % (where, o))
-            if not r.get("human_review"):
-                errors.append("%s: human_review missing (\"none recorded\" when none is)" % where)
-            g = r.get("gap")
-            if g:
-                if g.get("kind") == "closed":
-                    counts["gap closed"] += 1
-                    if r.get("proof") in (None, "="):
-                        errors.append("%s: a closed gap needs the rewritten proof" % where)
-                elif g.get("kind") == "open":
-                    counts["gap open"] += 1
-                    if not g.get("what") or not g.get("where"):
-                        errors.append("%s: an open gap needs what and where" % where)
+                counts[a] += 1
+                ck = r.get("check")
+                if not (isinstance(ck, list) and len(ck) == 2 and ck[0] in TYPES and ck[1]):
+                    errors.append("%s: check must be [type, outcome] with a type of plan/FORMAT.md" % where)
                 else:
-                    errors.append("%s: gap kind must be closed or open" % where)
-            if r.get("hypotheses_removed"):
-                counts["hypotheses removed"] += 1
-            if ag:
-                s = r.get("stacks")
-                if not isinstance(s, dict) or s.get("relation") not in STACKS_REL:
-                    errors.append("%s: stacks must give a relation same, special_case, generalization or new" % where)
-                elif s["relation"] != "new" and not s.get("tags"):
-                    errors.append("%s: stacks relation %s needs the tags" % (where, s["relation"]))
+                    events.append((i, r.get("check_date", head.get("date", "")), r.get("check_by", head.get("by", "")), ck[0], ck[1]))
+                for event in r.get("additional_checks", []):
+                    extra = event.get("check", [])
+                    if len(extra) != 2 or extra[0] not in TYPES or not extra[1] or not event.get("date") or not event.get("by"):
+                        errors.append("%s: invalid additional check" % where)
+                    else:
+                        events.append((i, event["date"], event["by"], extra[0], extra[1]))
+                if a in ("merge", "drop") and not r.get("why"):
+                    errors.append("%s: %s without why" % (where, a))
+                if a == "merge":
+                    if r.get("into") not in units and not str(r.get("into", "")).endswith("-refined"):
+                        errors.append("%s: merge into an unknown unit %r" % (where, r.get("into")))
+                    continue
+                if a == "drop":
+                    continue
+                kept.add(i)
+                for f in ("statement", "proof"):
+                    v = r.get(f)
+                    if v is None and f == "proof":
+                        continue
+                    if not v:
+                        errors.append("%s: %s missing (\"=\" keeps the text)" % (where, f))
+                        continue
+                    if v != "=":
+                        for e in tex_errors(v):
+                            errors.append("%s %s: %s" % (where, f, e))
+                o = r.get("origin")
+                if o not in ORIGINS:
+                    errors.append("%s: origin must be known, refines or ours" % where)
+                else:
+                    counts[o] += 1
+                L = r.get("literature")
+                if not isinstance(L, list):
+                    errors.append("%s: literature must be a list (empty only for origin ours)" % where)
+                    L = []
+                rels = set()
+                for e in L:
+                    if not isinstance(e, dict) or e.get("relation") not in RELATIONS or not e.get("ref") or not e.get("locator"):
+                        errors.append("%s: a literature entry needs ref, locator and a relation of plan/FORMAT.md" % where)
+                        continue
+                    rels.add(e["relation"])
+                    if e["ref"] not in lit:
+                        errors.append("%s: literature key %r is not in LITERATURE.tsv" % (where, e["ref"]))
+                # Telegram001: known includes stronger sources and standard derivations.
+                basis = r.get("origin_basis")
+                standard_known = (isinstance(basis, dict)
+                                  and basis.get("kind") == "standard_derivation"
+                                  and len(str(basis.get("reason", ""))) >= 30
+                                  and isinstance(basis.get("sources"), list)
+                                  and bool(basis["sources"])
+                                  and set(basis["sources"]).issubset(
+                                      {e.get("ref") for e in L if isinstance(e, dict)}))
+                if o == "known" and not ({"same", "special_case"} & rels) and not standard_known:
+                    errors.append("%s: origin known needs same/special_case or an explicit cited standard_derivation basis (telegram001)" % where)
+                if o == "refines" and "refines" not in rels:
+                    errors.append("%s: origin refines needs a literature entry with relation refines" % where)
+                if o in ("ours", "refines") and len(str(r.get("searched", ""))) < 20:
+                    errors.append("%s: origin %s needs searched: where you searched and for what" % (where, o))
+                if not r.get("human_review"):
+                    errors.append("%s: human_review missing (\"none recorded\" when none is)" % where)
+                g = r.get("gap")
+                if g:
+                    if g.get("kind") == "closed":
+                        counts["gap closed"] += 1
+                        if r.get("proof") in (None, "="):
+                            errors.append("%s: a closed gap needs the rewritten proof" % where)
+                    elif g.get("kind") == "open":
+                        counts["gap open"] += 1
+                        if not g.get("what") or not g.get("where"):
+                            errors.append("%s: an open gap needs what and where" % where)
+                    else:
+                        errors.append("%s: gap kind must be closed or open" % where)
+                if r.get("hypotheses_removed"):
+                    counts["hypotheses removed"] += 1
+                if ag:
+                    s = r.get("stacks")
+                    if not isinstance(s, dict) or s.get("relation") not in STACKS_REL:
+                        errors.append("%s: stacks must give a relation same, special_case, generalization or new" % where)
+                    elif s["relation"] != "new" and not s.get("tags"):
+                        errors.append("%s: stacks relation %s needs the tags" % (where, s["relation"]))
         decided.update(seen)
         missing = [i for i in want if i not in seen]
         if missing:
@@ -203,18 +219,33 @@ def main():
                             if i in placed:
                                 errors.append("STRUCTURE: %s is placed twice (%s and %s)" % (i, placed[i], s.get("id")))
                             placed[i] = s.get("id")
-                            if i in decided and decided[i].get("action") != "keep":
-                                errors.append("STRUCTURE: %s is placed but its row %ss it" % (i, decided[i].get("action")))
+                            if i in decided and decided[i] != "keep":
+                                errors.append("STRUCTURE: %s is placed but its row %ss it" % (i, decided[i]))
         except (json.JSONDecodeError, AttributeError) as ex:
             errors.append("STRUCTURE.json: not readable (%s)" % ex)
     unplaced = sorted(kept - set(placed))
     total_u = sum(len([u for u in ch["units"] if u in units]) for ch in chapters)
+    # The nested schema check independently reads its own inventory and decisions.
+    total_chapters = len(chapters)
+    del units, chapters, placed
+    if "structure" in locals():
+        del structure
+    # Authoritative corrected theorems have their own IDs and their own check events.
+    # Their original parents are already counted above in the fixed source inventory.
+    if os.path.isdir(os.path.join(HERE, "refinements")):
+        from pathlib import Path
+        sys.path.insert(0, os.path.join(HERE, "scripts"))
+        from INTEGRATE_LINEAR_PDE_MICROLOCAL_validate_corrected_theorems import validate
+        corrections = validate(Path(HERE))
+        errors.extend("corrected theorem: %s" % e for e in corrections["errors"])
+        for event in corrections["check_events"]:
+            events.append(tuple(event[k] for k in ("statement_id", "date", "who", "type", "outcome")))
     with open(os.path.join(HERE, "CHECK_EVENTS.tsv"), "w", encoding="utf-8", newline="\n") as f:
         f.write("statement_id\tdate\twho\ttype\toutcome\n")
         for e in events:
             f.write("\t".join(str(x).replace("\t", " ").replace("\n", " ") for x in e) + "\n")
     led = ["# Ledger", "",
-           "- present chapters complete: %d of %d" % (done_ch, len(chapters)),
+           "- present chapters complete: %d of %d" % (done_ch, total_chapters),
            "- units decided: %d of %d (keep %d, merge %d, drop %d)" % (len(decided), total_u, counts["keep"], counts["merge"], counts["drop"]),
            "- origin of kept units: known %d, refines %d, ours %d" % (counts["known"], counts["refines"], counts["ours"]),
            "- gaps closed %d, open %d; units with hypotheses removed %d" % (counts["gap closed"], counts["gap open"], counts["hypotheses removed"]),

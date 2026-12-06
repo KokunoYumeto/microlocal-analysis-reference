@@ -1,8 +1,111 @@
 INCOMPLETE
 
-# INTEGRATE_LINEAR_PDE_MICROLOCAL — integration report
+# Integrated reference on linear PDE and microlocal analysis
 
-Status recorded 2026-12-06T11:27:11+01:00.
+Recorded 2026-12-06T22:03:29+00:00. Movement 2 is in progress. MA.1.04 has 615 separately preserved draft decisions; MA.10.04 has 757 separately preserved draft decisions; MA.10.05 has 195 separately preserved draft decisions.
+
+| Measure | Current value |
+|---|---:|
+| Present chapters consolidated | 57 / 64 |
+| Original units decided | 20,462 / 25,865 |
+| Original units outstanding | 5,403 |
+| Kept / merged / dropped | 19,741 / 604 / 117 |
+| Known / refines / ours among keeps | 19,738 / 3 / 0 |
+| Closed / open gaps among consolidated originals | 1056 / 0 |
+| Original units with hypotheses removed | 3 |
+| Kept originals placed exactly once | 19,741 |
+| Additional corrected theorems, separately checked and placed | 15 |
+| Bibliographic records | 832 |
+| Integrated chapters with exposition and closing discussion | 0 / 40 |
+| Chapters completed per hour in this continuation | 6.13 (37 chapter(s) in 6.033 h) |
+
+## Operator strength and solvability
+
+The 451 decisions in MA.4.02 give 439 kept results, nine exact merges and three exposition-only drops. The half-line inverse of the coordinate derivative illustrates a distinction worth preserving. Its singular wavefront has vertical normals along the positive ray. The localization carrier also includes those normals over the negative ray. Both sets have the full nonzero fiber at the origin. The earlier receiver in MA.4.01 holds both calculations. The scale-separation merge at ordinals 126 and 344 likewise retains both conclusions, including divergence of the window scale.
+
+The compact-support estimates and comparisons of polynomial strength already appear in Hörmander (1955), Chapter II, §2.7, pp. 186–189. Hörmander II, §§10.3–10.4, supplies the later polynomial-jet convention. The holomorphic contour construction uses Mantlik (1991), Theorem 1.2, and the subspace invariant has an earlier formulation in Hörmander's 1972 seminar, pp. XXV.1–4. The individual reading indices distinguish exact matches, special cases, steps of proofs and related passages. The elementary numerical thresholds in the units have their own calculations. The two original vector figures illustrate the comparisons recorded in the final units of MA.4.02.
+
+## Hypoellipticity and regularity
+
+MA.4.03 connects complex characteristic geometry with local Fourier regularity. Hörmander (1955), §3.4, Lemmas 3.9–3.11, pp. 225–227, gives a polynomial rate of escape of complex zeros and a root-product estimate for reciprocal derivatives. The proofs in the reference also cover directions in which the restriction drops degree or becomes constant. Gårding and Malgrange (1961), §3, pp. 9–10, supplies the partial-hypoelliptic criterion, with the regularity and auxiliary frequency blocks identified separately. In the planar harmonic example, equality of the real and imaginary lengths on the characteristic variety yields every nonnegative Sobolev order. Hörmander II, Corollary 15.3.2, states the general weighted transfer on arbitrary open sets.
+
+## Hyperbolic and Gevrey Cauchy problems
+
+MA.4.04 places 306 results. In odd spatial dimensions at least three the wave kernel may vanish throughout the interior of its future cone. The corrected proof of the compact spatial slice theorem uses the universal support inclusion and the exact sine-multiplier jet at the vertex. For the first-order Jordan system a localized Fourier packet tests every proposed Sobolev loss below one full derivative. The topology section identifies the integral two-torsion of the quadratic complement by an antipodal mapping torus and gives an explicit rational bounding chain.
+
+MA.4.05 places 22 results and merges the coordinatewise Gevrey factorial comparison. The common compact-set constant appears in both versions of the retained statement. At the limiting Gevrey order, decay at every exponential scale permits absorption of the propagator growth. The retarded construction gives a sufficient propagation cone and a single compact-stage seminorm bound. Gevrey’s 1913 source contains the sideways-heat series, §55 footnote, p. 446.
+
+## Hyperbolic boundary problems
+
+The squared wave with a tangential boundary operator has constant residue determinant −1. Projecting its principal frequency cone gives a half-space, whose polar is the positive time ray. That ray lies in the interior operator’s physical propagation cone, so the combined support bound survives the correction. For ordinal 56 a null polynomial can have zero constant term. Normalizing the sum of the absolute values of its coefficients works in that case. The chapter has 160 placed originals, two exact merges, and a separately placed correction.
+
+## Approximation, global solutions and representation
+
+The global solution classes are compared with the Fourier exercises in Hörmander I. Malgrange’s approximation theorem appears at the compact-carrier duality step and Mantlik’s propositions identify which contour Banach spaces admit a uniformly bounded lift for every member of a compact equally strong family. The squared-norm surface representation records an explicit degree-and-dimension bound alongside Hörmander II’s existence of a finite loss. On a characteristic boundary the sign tested by Malgrange’s necessity is the curvature in the principal-symbol gradient direction.
+
+## Convolution equations
+
+MA.4.08 places 219 results, with seven exact merges and one exposition-only drop. The causal delay budget at ordinal 186 admits a strict bound: a compact smooth test and every one of its jets vanish on its extreme supporting plane. The separate corrected statement proves the sharper count and the inverse identity. For the dyadic sinc product, Arias de Reyna’s explicit zero multiplicity reproduces the formula in ordinal 212 after changing the Fourier normalization. For a compact spherical pole the parametrix has the reflected singular sphere. The uncut tail can yield a divergent ordinary integral even with smooth input.
+
+## Symbols and operator calculus
+
+Hörmander III, Theorem 18.1.14 and Remark 2 on p. 79, already gives the sharp Gårding bound for arbitrary Hilbert fibers. The resulting proof keeps the matrix factors in order. Hörmander’s 1971 paper on Fourier integral operators, §1.1, separates the derivative hypotheses for a homogeneous coordinate change. For the shrinking cutoffs, the nested plateaus in normalized frequency have radii in the ratios 256, 16 and 1. Explicit overlap inequalities give strict nesting even at the endpoint of the allowed exponent. Taylor’s separated block method appears in Nirenberg’s 1975–76 Séminaire, §5, pp. 12–14. The full time-dependent intertwining retains the spatially smoothing coefficient multiplying the time derivative. In the two-branch example the exact eigenvalues confirm a correction of order minus one.
+
+The Airy-weight figure uses scaled Ai and Bi values. Along two elliptic frequencies separated by log λ, the raw ratio grows like a positive power of λ and the stable ratio tends to one. Other figures test the two spectral sign roots and the residuals of a paired collar inverse. Unit-level source locators, signed formulas and proof tests are in the MA.5.01 reading index and the section notes.
+
+## Operator bounds and positivity
+
+The MA.5.02 reading index records each completed comparison. For the Fourier-envelope setting, the originally printed domain in Deng’s Proposition 4.2 can be tested on the constant function. The distributional ambient space appears in the cited source, Lerner’s Proposition 2.5.6. The journal's norm formula uses the envelope. For positivity estimates the left, Weyl and positive packet quantizations are distinguished before estimating their differences.
+
+## Metrics, uncertainty and symbolic calculus
+
+MA.5.03 separates the initial finiteness needed in the scalar Lipschitz argument from the two cases in which it is proved. For the Jacobiator at ordinal 464, the companion calculation in MA.6.01 identifies the omitted bivector and supplies a direct three-coordinate test. The glancing comparison cites Vasy’s 2013 correction to the proof of Proposition 7.3, including the omitted term in (7.9). The Hadamard example includes calculated radial thresholds and metric sections. The source-reading index gives each statement's comparison and page locators.
+
+## Totally characteristic operators
+
+The residual kernels in Hörmander III, Theorem 18.3.6, can have a nonzero leading coefficient at the common corner. The dilation calculation in MA.5.04:876, incorporating the exact duplicate :1222, shows directly why ordinary Sobolev gain can fail. The composition argument in :1249 and the translation test in :1262 distinguish convergence on each Schwartz input from uniform convergence in the residual symbol topology over all tangential translates. The imaginary cutoff in :1258 also tests both signs of the adjoint pairing. The source-reading and in-progress registers identify the other completed cases, their domain assumptions and their actual proof checks.
+
+## Elliptic index and trace ideals
+
+The suspension argument in MA.5.07:169 proves block invertibility directly by the Clifford relations. This breaks the circular use of the later index identity. MA.5.08 distinguishes the sufficient weighted Hilbert–Schmidt estimate at \(M>n+1/2\) from the trace-class threshold at \(M>n\). Its localized finite-derivative argument keeps the quantitative hypotheses of the estimate.
+
+## Phase geometry, Lagrangian distributions and Maslov transitions
+
+MA.6.01:383 checks the ordinary and homogeneous glancing normal forms separately against the equations referred to in Melrose–Taylor's Theorem 3.6.10. In MA.6.02 the point-fiber tests distinguish annular control from control at the frequency-dependent scale required by the general symbol class. The matrix commutator proof requires vanishing of its leading symbol on the Lagrangian; it need not drop a full order globally. The 1971 Acta source supplies the target principal-symbol degree. MA.6.03 distinguishes crossing orientation from frame convention: replacing a local Maslov frame by its transition factor changes the scalar coefficient by the reciprocal factor. The rotating-line examples and source diagrams record the signs.
+
+## Elliptic boundary realizations and Fredholm theory
+
+In MA.5.05 the types of the boundary operator determine that the section in Hörmander III p. 266 takes values in the domain bundle E. Keeping the lifting sign in the Dirichlet equation corrects the force in the Vessella example. In MA.5.06 the compactness argument on the quotient gives a closed Fredholm range; the stabilized generalized null space separates the finite-dimensional defect from the invertible restricted operator.
+
+## Fold estimates and operator conjugation
+
+MA.6.04 identifies Taylor’s 1981 §3 Theorem 3.3 and Corollary 3.4 as an earlier source of the sharp one-sixth derivative loss and of the improvement when the principal symbol vanishes on the fold. The rotated Airy models distinguish normal differentiation from changes of tangential order. MA.6.05 compares the ordered symbol identity in Egorov’s 1969 Theorem 2 with the scalar full intertwining in Duistermaat–Hörmander (1972), Proposition 6.1.4. The parameter-uniform tube and matrix statements retain their additional geometric and transport arguments.
+
+## Directional wavefront support and energy estimates
+
+A forcing kernel can have a transverse singularity at the first point of its time support even when its time cutoff is smooth and flat there. MA.6.06:2109 tests this in the normal form P=D_t. A correcting primitive has to include that point, so :2114 uses the reflexive directional hull in the support bound of Hörmander IV, Lemma 26.1.16, pp. 72–73. The construction of the distinguished parametrices continues to apply. In the higher-order Cauchy argument, MA.6.06:2178 and :2180 use Hörmander III (23.4.8) for data vanishing at the initial time. The references to the terminal quadratic estimate (23.4.6) on pp. 409–410 do not give that bound.
+
+## Propagation and solvability for complex principal type
+
+MA.7.01:339–340 compare the two clocks t and t+t³/3 on the characteristic ray of p=τ−iκ(x²+t²y²+y⁴), κ>0. The Hessian on the transverse quotient changes from rank one at t=0 to rank two away from it. This tests the general proportionality inference on Hörmander IV p. 116 immediately before Proposition 26.5.8. Invertible transport preserves the rank of each form. The points meet the defining conditions for N₁₂, and the favorable one-sign regularity estimate applies with either increasing clock. The rank argument alone decides neither the existence of an alternative canonical construction nor the full propagation theorem. At :407 the dilation x=ρ^(−ν)y both freezes the coefficients at the base point and gives D_x=ρ^νD_y. In III p. 403 the direction printed for y in terms of x would instead sample points outside the chart. For prescribed singularities the chapter distinguishes the base set in Zerner (1963), §IV p. 220, from the full signed covector statement in Duistermaat–Hörmander (1972), Theorem 6.2.1.
+
+MA.7.02 credits Egorov's subelliptic results for systems and distinguishes the extra symbol-order assumptions of the completed estimates. Two worked model exercises already occurred in MA.5.03. Their full questions, answers and hypotheses were compared before merging. MA.7.03:8 extends the profile argument to arbitrary square-integrable functions by density. For its claim about smooth kernels it chooses a smooth profile.
+
+MA.7.04 compares Hörmander's 1960 bracket obstruction with the volume IV solvability equivalences. The divergence argument distinguishes a compact component's mean obstruction from solvability on an open component. The second-order weighted identity retains the full nonsymmetric conjugation and uses the stated two derivatives of the weight. MA.7.05 develops the distinct real and complex frequency constructions from Hörmander II §13.6. A common constant quotient handles possible cancellation of two real-branch modes. For complex modes, the lower modulus bound is proportional to the distance from the joining plane, and the residual vanishes there to arbitrarily high order.
+
+## Unique continuation, spectral asymptotics and scattering
+
+The fixed-weight cone argument retains a positive radial square at equality. For positive relative exterior energy, the annular weak equation recovers all weighted gradient tails from the corresponding weights on the solution. MA.8.01 separates the compact and unbounded functional calculi and checks von Neumann's dated manuscript against Stone's 1929 announcement. MA.8.02 gives an explicit flat two-torus test for a logarithm in a spectral primitive and a separate Dirichlet half-space test for the boundary term. MA.8.03 tests the sign of the outgoing resolvent equation against the convention H=H₀+V. MA.8.04–06 distinguish wave-operator existence from completeness, and pointwise resolvent limits from convergence in operator norm.
+
+## Continuation and earlier record
+
+Telegram 001 was already reflected in all 784 kept originals in the first three chapters. Telegram 002 governs readable proofs. Telegram 003 and the books attachment confirm the volume-first source procedure. The purchased copies used throughout this continuation have the same archive digest as the later upload. No unresolved classification is being counted as an original contribution. The current consolidated ledger, the in-progress chapter files, and the previously deferred chapters serve different purposes; only consolidated originals enter the counts above.
+
+## Checkpoint 32 report, historical record
+
+The following report gives the previous session's counts, source findings and organization at checkpoint 32. The current counts are above.
+
+ 2026-12-06T11:27:11+01:00.
 
 This is the current audit deliverable. The requested integration of all 25,865 units in all 64 present chapters is not complete. The counts below refer only to written, consolidated decisions; sampling, source preparation and unfinished agent fragments are not counted as decided units.
 
