@@ -95,7 +95,7 @@ characters, as in the Stacks project (`Tag MA 00K1`, cited as [MA, Tag 00K1]), w
 
 ## The integration pass (in progress)
 
-A second pass decides every unit, restates it in the terms of the literature, completes its proof and credits it to the works that state it. State at checkpoint 40 (6 December 2026, 22:03 UTC): 20,462 of the 25,865 units decided (19,741 kept, 604 merged into the same result elsewhere, 117 dropped as not results); 57 of the 64 chapters complete; of the kept units, 19,738 are credited to the literature that states them (origin `known`) and 3 refine a published statement; 1,056 gaps in the earlier proofs closed and none open; hypotheses removed from 3 units because a theorem proves them; corrected theorems kept beside the units they correct (`refinements/`). Records and rows: [`integration/`](integration/README.md).
+A second pass decides every unit, restates it in the terms of the literature, completes its proof and credits it to the works that state it. State at checkpoint 42 (6 December 2026, 23:31 UTC; assembled and verified 7 December, 00:11 UTC): every one of the 25,865 units decided (25,038 kept, 687 merged into the same result elsewhere, 140 dropped as not results); all 64 chapters complete, and each of the 40 chapters of the outline has its exposition and what was learned; of the kept units, 25,036 are credited to the literature that states them (origin `known`) and 2 refine a published statement; 1,168 gaps in the earlier proofs closed and none open; hypotheses removed from 5 units because a theorem proves them; corrected theorems kept beside the units they correct (`refinements/`); the run's checker reports no error. Records and rows: [`integration/`](integration/README.md).
 
 ## Why
 

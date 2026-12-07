@@ -132,3 +132,18 @@ The original ninth unit took the nonzero component of a constant determinant acr
 2026-12-06. In MA.7.01 duplicated extraction blocks sometimes contain the same several assertions under different titles. Compared the mathematical assertion designated by each title, the local hypotheses and the original textual blocks together. Retained component results separately when they have narrower quantification or conclusions. At :339 the admissibility test for two clocks is a separate result used in :340. The latter addresses rank preservation and propagation as well. The two model-exercise merges at :159 and :264 have the same full model and conclusion as their recipients.
 
 2026-12-06 21:56 UTC. To preserve every existing check when the runtime exhausted memory, the primary row checker now validates JSON syntax and individual decisions in two sequential streaming passes. Cross-chapter aliases are canonicalized from a compact dependency index after verifying all input file hashes. The independent dependency and corrected-theorem checks also stream the full decisions. Every new full chapter still has its own three validation results. The 57th completed chapter left no reported errors.
+
+MA.10.04 dependency review, 6 December 2026. The d’Alembert example MA.1.09:53 already derives its parameter equation by differentiating the normalized PDE. Its dependency on the later isolated derivative calculation MA.10.04:207 was circular and has been removed. The latter keeps the concrete family as its input. The integral comparison MA.10.04:649 now cites the proved fundamental theorem at :1133 directly.
+
+MA.10.05 duplicate review, 6 December 2026. The finite incidence-matrix construction MA.1.10:447 precedes rational elimination in :454. Removed both backward and self citations created when the alternate finite-rational-boundary statement becomes an alias of :454. The ordered two-pulse computation MA.10.04:1347 also proves its triangular product directly; the duplicate pulse exercise now points to that computation.
+
+MA.2.04:145 obtains the inverse-frequency power directly by compactly supported integration by parts and its factorial coefficient bound. Its use in the analytic-absence window argument MA.3.02:242 goes in that direction. Removed the converse dependency; the Gaussian-window conclusion is downstream.
+
+
+## Final comparison of statements and placements
+
+A shared source paragraph can contain two propositions. The comparison therefore uses the scoped assertion in each original, its quantified data and its proof, as well as the source paragraph. This restores separate decisions for the point-supported indicator and noncollapse, fixed-input proper pushforward, the individual frequency tails, several special boundary and Fourier integral examples, and four distribution and wavefront statements. The comparison register records the IDs and receiver amendments. The final placements remove three empty provisional sections and move 18 results to the sections treating their actual conclusions.
+
+MA.5.02:35 is known by standard derivation. Hörmander’s scalar criterion and localization, the earlier compact-valued local result, and rank-one compression give its general Hilbert coefficient formulation. MA.4.07:345 and :368 retain the two quantitative refinements. The status of the surface representation itself follows Hörmander. Five original rows remove hypotheses; the report names their separate arguments.
+
+Each subject section follows the restriction of one prerequisite-first order. The separate reading index supplies the path through sections when an argument needs an earlier result catalogued under a different subject.

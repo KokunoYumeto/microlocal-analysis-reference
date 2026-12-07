@@ -673,3 +673,16 @@ The 2,577 originals gave 2,506 keeps, 61 merges and 10 exposition-only drops. Th
 2026-12-06T22:02:15+00:00. Hourly progress check. Present chapters complete 57/64; original units decided 20462/25865; kept originals placed 19741/19741; integrated chapters with exposition and learned 0/40; row-checker errors 0. Continue the active chapter. At least one chapter completed in this interval.
 
 2026-12-06T22:03:29+00:00. Checkpoint 40. 57/64 complete chapters, 20462/25865 decided, 19741 placed keeps, 0/40 with exposition and learned. MA.1.04 has 615 separately preserved draft decisions; MA.10.04 has 757 separately preserved draft decisions; MA.10.05 has 195 separately preserved draft decisions. Incoming folder checked through 003.
+
+2026-12-06T22:05:57+00:00. Checkpoint 40 saved and verified, 83,807,072 bytes and 2,010 checksummed payloads, SHA-256 d2c745678c9d5e83e0a7e3f1ab4f5b7dd8e49b0a4a5c34baf687d98c88d26d36. Durable file libfile_de998ac5e200819181cc97cf22afbb06. The 45-minute capture retained original-level drafts in MA.1.04, MA.10.04 and MA.10.05. Incoming messages through 003.
+
+2026-12-06T22:46:30+00:00. Checkpoint 41. 63/64 complete chapters, 25120/25865 decided, 24291 placed keeps, 0/40 with exposition and learned. MA.2.05 has 729 separately preserved draft decisions. Incoming folder checked through 003.
+
+## Completion of the integrated reference
+
+At 2026-12-07T00:11:34+00:00, the project Python checker reported 64 of 64 source chapters, 25,865 of 25,865 originals, 40 of 40 subject chapters with both discussions, and zero errors. The dependency checker returned zero errors and zero pending items. The corrected-theorem validator accepted all 21 separately placed theorems and recorded their 21 check events, with zero errors and zero pending items. The complete event register has 26,015 entries. The reading-order test placed all 25,059 retained results and verified the direction of every internal dependency.
+
+Checkpoint 32 contained 20 complete source chapters. This continuation completed the other 44. From 2026-12-06T16:01:30+00:00 to 2026-12-07T00:11:34+00:00, elapsed wall time was 8.17 hours, or 5.39 newly completed source chapters per hour. The denominator includes the interruption of the execution host and the time spent on the final manuscript and checks.
+
+
+2026-12-06T23:31:30Z was the scheduled capture. Incoming telegrams had been checked through 003. The shell was offline at the 23:01:30 UTC hourly verification attempt and the 23:31:30 UTC archive deadline. At its deadline the manuscripts and all original decisions were assembled and their 66,399 proof edges checked independently. Python verified the recovered assembly at 00:11:34 UTC on December 7. The later eleven restored incoming citations belong to the next state. The archive was reconstructed and its dated records assembled at 2026-12-07T00:11:49+00:00. 829 new or changed statement and placement records, including 747 newly consolidated decisions, and 40 chapters with changed presentation or section assignments.
