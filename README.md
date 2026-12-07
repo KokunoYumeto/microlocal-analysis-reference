@@ -1,59 +1,45 @@
-# Linear PDE and Microlocal Analysis: a reference in the manner of the Stacks project
+<!-- This README is written by hand since 7 December 2026; make_public_ref.py --update leaves it alone. -->
+# Linear PDE and microlocal analysis: an integrated reference
 
-Every result of the standard material on linear partial differential equations and microlocal analysis, from distributions and the Fourier transform through singularities and wave front sets, operators with constant coefficients, pseudodifferential operators and elliptic theory, Fourier integral operators, estimates and solvability, to spectral theory and scattering, in one place, as a reference of its own: each result a unit with its
-statement and its proof, a label and later a permanent tag, its place in a fixed order of parts and chapters, the
-results it rests on, and the original authors credited. Free to use, under CC0 1.0.
+**Read it here: [kokunoyumeto.github.io/microlocal-analysis-reference](https://kokunoyumeto.github.io/microlocal-analysis-reference/)**
 
+The standard mathematics of linear partial differential equations and microlocal analysis, in one place: distributions and the Fourier
+transform, convolution and fundamental solutions, singularities and wave front sets, constant-coefficient equations and their
+solvability, elliptic operators and boundary problems, pseudodifferential and Fourier integral operators, propagation of singularities,
+spectral theory and index theory. 25,865 results, each with its statement and its proof, the results it uses and the results that use it,
+the published work it comes from at the exact place, and the checks it has had. Free to use, under CC0 1.0.
 
+- **On the web:** a page for every section of the 64 chapters. Every result has a permanent tag and its own address, in the manner of
+  the Stacks project, such as [t/00K1](https://kokunoyumeto.github.io/microlocal-analysis-reference/t/00K1/); the search covers the whole
+  text.
+- **As a PDF:** [`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf). It is the state of 2 December 2026, in the lessons' own text;
+  the web pages carry the integrated text described below, and an updated PDF will follow.
+- **As data:** [every unit, use, credit and check](https://kokunoyumeto.github.io/microlocal-analysis-reference/data/), as CSV and JSON.
 
+## Why it exists
 
+Much of this mathematics is hard to get at. Its standard account is Hörmander's four volumes, expensive books, and the rest is spread
+over decades of journals, many of them behind paywalls; few free references give the results with complete proofs. We wanted a place
+where anyone can look up a result, read a complete proof, see exactly where in the literature it comes from, and follow what it depends on
+and what depends on it. Every result is credited to the mathematicians whose work it is, at the place where they state or prove it; what
+the reference adds of its own is marked as such.
 
+## What it is made of, and who made it
 
+The reference is AI-produced. Its text began as our open mathematics courses (CC0 lessons, in
+[open-math-courses-public](https://github.com/KokunoYumeto/open-math-courses-public)), cut into one unit per result and organized in the
+format of the Stacks project. An integration pass (GPT-6 Astra (OpenAI), ChatGPT Pro mode, 4 to 7 December 2026) then decided every one
+of the 25,865 units against the literature: 25,038 kept, 687 merged into a result that states the same, 140 set aside as not results;
+the kept results credited to published work at their exact locators, Hörmander's volumes first among them; 21 corrected theorems kept
+beside the units they correct; 1,168 gaps closed in the earlier proofs. Claude Opus 5.5 (Anthropic) at effort max assembled the site, the
+tags and the records.
 
+## What comes next
 
+A series of volumes written from this reference, each result placed in the human literature first and its open sources linked, for
+[Hexagon](https://hexagonmath.org); its first volume is being written.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## The assembled chapters (working state)
+## The PDF and the data, in detail (state of 2 December 2026)
 
 [`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) (15057 pages) is the reference as far as the review
 has reached: 64 chapters with 25865 units, 15394 of them with their proofs, and 2653
@@ -93,18 +79,6 @@ characters, as in the Stacks project (`Tag MA 00K1`, cited as [MA, Tag 00K1]), w
   list is in [`assembled/FITTED_DISPLAYS.txt`](assembled/FITTED_DISPLAYS.txt)). A figure in SVG is named, not drawn.
 - The lessons themselves are untouched; who wrote each lesson is recorded in the courses' own manifests.
 
-## The integration pass (in progress)
-
-A second pass decides every unit, restates it in the terms of the literature, completes its proof and credits it to the works that state it. State at checkpoint 42 (6 December 2026, 23:31 UTC; assembled and verified 7 December, 00:11 UTC): every one of the 25,865 units decided (25,038 kept, 687 merged into the same result elsewhere, 140 dropped as not results); all 64 chapters complete, and each of the 40 chapters of the outline has its exposition and what was learned; of the kept units, 25,036 are credited to the literature that states them (origin `known`) and 2 refine a published statement; 1,168 gaps in the earlier proofs closed and none open; hypotheses removed from 5 units because a theorem proves them; corrected theorems kept beside the units they correct (`refinements/`); the run's checker reports no error. Records and rows: [`integration/`](integration/README.md).
-
-## Why
-
-This mathematics matters, but much of it lives in dense research literature that few readers can reach or find their
-way through. Our open mathematics courses contain most of it, spread over 834 CC0 lesson files written as teaching
-texts: the same theorem proved in several courses, results resting on earlier lessons, sources cited in passing. This
-repository cuts that text at each result and organizes it into a reference, in public, while the work goes on: one home
-per result, every dependency traceable, every result credited and its proof checked.
-
 ## How it is built
 
 1. **Source material:** the CC0 lessons as published in [open-math-courses-public](https://github.com/KokunoYumeto/open-math-courses-public)
@@ -131,15 +105,9 @@ cited from the [Stacks project](https://stacks.math.columbia.edu) and our
 
 The two references share three zones, with one home per result and pointers elsewhere: the functional-analytic foundations live in the operator-algebra reference; Fourier analysis keeps both homes (on groups there, on R^n with distributions here), linked; index theory and traces keep both viewpoints, linked result by result.
 
-## State (27 November 2026)
-
-The skeleton (10 parts, 65 chapters) and the map are here, and the judgment pass is running. The
-chapters will appear in `chapters/` part by part, and the site after them.
-
 ## Licence
 
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): the lessons are CC0, and the records and texts here are
 our own.
 
 Prepared by Claude (Claude Opus 5.5 at effort max), an AI model made by Anthropic, for KokunoYumeto, 27 November 2026.
-
