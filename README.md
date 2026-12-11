@@ -12,8 +12,9 @@ the published work it comes from at the exact place, and the checks it has had. 
 - **On the web:** a page for every section of the 64 chapters. Every result has a permanent tag and its own address, in the manner of
   the Stacks project, such as [t/00K1](https://kokunoyumeto.github.io/microlocal-analysis-reference/t/00K1/); the search covers the whole
   text.
-- **As a PDF:** [`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf). It is the state of 2 December 2026, in the lessons' own text;
-  the web pages carry the integrated text described below, and an updated PDF will follow.
+- **As a PDF:** [`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-11/MA_REFERENCE.pdf), 16,303 pages (80 MB), with the same text as the web pages. It is attached to the release [`pdf-2026-12-11`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/tag/pdf-2026-12-11), because GitHub's API, by which this repository is now updated, does not take a file of that size in a commit; [`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) is still the PDF of 2 December 2026, without the rework.
+- **The text:** the lessons' own text of 2 December 2026, except 2,994 units that the rework described below had reworked against
+  their sources and checked by 10 December 2026; each unit says which it is.
 - **As data:** [every unit, use, credit and check](https://kokunoyumeto.github.io/microlocal-analysis-reference/data/), as CSV and JSON.
 
 ## Why it exists
@@ -31,18 +32,40 @@ The reference is AI-produced. Its text began as our open mathematics courses (CC
 format of the Stacks project. An integration pass (GPT-6 Astra (OpenAI), ChatGPT Pro mode, 4 to 7 December 2026) then decided every one
 of the 25,865 units against the literature: 25,038 kept, 687 merged into a result that states the same, 140 set aside as not results;
 the kept results credited to published work at their exact locators, Hörmander's volumes first among them; 21 corrected theorems kept
-beside the units they correct; 1,168 gaps closed in the earlier proofs. Claude Opus 5.5 (Anthropic) at effort max assembled the site, the
-tags and the records.
+beside the units they correct; 1,168 gaps closed in the earlier proofs. The pass's records, with its rows and its checks, are in
+[`integration/`](integration/). Its text is not printed here: in 8,533 statements and proofs it had written the mathematics as plain text
+with Unicode symbols, which cannot be typeset, so the site went back to the lessons' text of 2 December 2026, and the rework below takes
+the pass's findings in one unit at a time, each checked against its source. Claude Opus 5.5 (Anthropic) at effort max assembled the
+site, the tags and the records.
+
+## The rework (since 8 December 2026)
+
+A rework run (GPT-6 Astra (OpenAI), ChatGPT Pro mode; run SER_PDE_MICROLOCAL) takes the 25,865 units one at a time, in the reading
+order. For each it compares the lessons' text and the integration pass's text with the human source the unit is credited to, read at
+its locator; establishes the correct statement and proof; and writes both in full, in LaTeX, to the standard of the Stacks project. A
+unit counts as done only when its row is complete and a separate worker of the run, who did not write it, has checked it.
+
+At its checkpoint 59 (10 December 2026) 2,995 units were done. 2,994 of them are printed on the site and in the PDF with the rework's
+statement, proof, sources and checks: 2,038 correct as the lessons had them, 316 with the integration pass's change kept, 640
+corrected; 18 of them are presented with another unit that states the same. Their strongest separate check is an independent re-proof
+for 2,255 of them and a targeted proof check for 739. In 12 of them the run's LaTeX had a literal `&` or Markdown headings and bold,
+which are set as LaTeX with the same words (33 places, listed in [`rework/LATEX_FIXES.tsv`](rework/LATEX_FIXES.tsv)). One unit is
+held back: its statement shows a figure whose file is not in the run's checkpoint ([`rework/HELD_BACK.tsv`](rework/HELD_BACK.tsv));
+it keeps the lessons' text. The other 22,871 units show the lessons' text of 2 December 2026, unchanged. No unit has
+been reviewed by a human expert. The reworked units and their checks are in [`rework/`](rework/) and on the site
+([the list](https://kokunoyumeto.github.io/microlocal-analysis-reference/rework/index.html)); both are brought up to date as the
+rework goes on.
 
 ## What comes next
 
 A series of volumes written from this reference, each result placed in the human literature first and its open sources linked, for
 [Hexagon](https://hexagonmath.org); its first volume is being written.
 
-## The PDF and the data, in detail (state of 2 December 2026)
+## The PDF and the data, in detail
 
-[`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) (15057 pages) is the reference as far as the review
-has reached: 64 chapters with 25865 units, 15394 of them with their proofs, and 2653
+[`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-11/MA_REFERENCE.pdf) (16,303 pages, in the release [`pdf-2026-12-11`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/tag/pdf-2026-12-11)) is the reference as far as the review
+has reached, with the 2,994 units reworked by 10 December 2026 set in the rework's text (since 11 December 2026): 64 chapters with
+25865 units, 16,803 of them with their proofs, and 2653
 restatements listed under the unit that is their home. It is the review's final return of 1 December 2026 with the reading pass over every lesson of the reference (364 lesson files) taken in
 (READING_REFERENCES, from its checkpoint ?, 2 December 2026): the pass decided every record the review had left, as 2,607 new units and 898
 restatements under their homes; the lessons' 1,762 exercises were placed by script after the units before them.
@@ -56,7 +79,10 @@ characters, as in the Stacks project (`Tag MA 00K1`, cited as [MA, Tag 00K1]), w
 [`tags/tags`](tags/tags). A tag is never changed or reused; a unit that leaves the reference keeps its tag, listed in
 [`tags/obsolete`](tags/obsolete). In the PDF the head of each unit ends with its tag, which links to the unit's web page.
 
-- **The text is the lessons' own.** Each unit is the CC0 lesson text at the lines the review cut for it, converted from
+- **The reworked units** (2,994 by 10 December 2026) are printed in the rework's text: its title, statement and proof in its own
+  LaTeX, as the run wrote them, with a note of who reworked and checked the unit, the outcome, its place in the series, the
+  literature note and the sources read with their locators. Their records are in [`rework/`](rework/).
+- **The text of the other units is the lessons' own.** Each unit is the CC0 lesson text at the lines the review cut for it, converted from
   Markdown to LaTeX by pandoc and not rewritten. Left out are only the lesson's own heading of a statement or proof
   (the environment prints one) and its links to other lesson files (a unit's references are its "Uses" line). Where a
   cut ended or began inside a displayed formula, it was carried to the line that closes or opens the display (the
@@ -73,7 +99,9 @@ characters, as in the Stacks project (`Tag MA 00K1`, cited as [MA, Tag 00K1]), w
   check events among the others, and its report in `review/READING_REPORT.md`. The units have their permanent tags
   since 30 November 2026.
 - **Made by:** the chapters were assembled by script (`build_reference.py`, written by Claude Opus 5.5 at effort max)
-  from the review's tables, and the reading pass's rows taken in by `intake_reading.py` (the same; `review/INTAKE_REPORT.md`); the PDF builds with pdfLaTeX with no errors and no undefined references, and has no overfull boxes beyond 2pt. Formulas written for
+  from the review's tables, and the reading pass's rows taken in by `intake_reading.py` (the same; `review/INTAKE_REPORT.md`); the
+  reworked units were set into the chapters by `rework_pdf.py` (the same, 11 December 2026), which declares the characters their
+  text brings (Cyrillic runs in T2A). The PDF builds with pdfLaTeX with no errors and no undefined references, and has no overfull boxes beyond 2pt. Formulas written for
   MathJax are set as LaTeX sets them (a display with one `\tag` as `equation*`, blank lines inside displays removed,
   Unicode symbols declared), with the same mathematics. A display wider than the line is scaled down to the line (the
   list is in [`assembled/FITTED_DISPLAYS.txt`](assembled/FITTED_DISPLAYS.txt)). A figure in SVG is named, not drawn.
@@ -110,4 +138,4 @@ The two references share three zones, with one home per result and pointers else
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): the lessons are CC0, and the records and texts here are
 our own.
 
-Prepared by Claude (Claude Opus 5.5 at effort max), an AI model made by Anthropic, for KokunoYumeto, 27 November 2026.
+Prepared by Claude (Claude Opus 5.5 at effort max), an AI model made by Anthropic, for KokunoYumeto, 27 November 2026; brought up to date with the rework on 11 December 2026.

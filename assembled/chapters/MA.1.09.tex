@@ -4024,17 +4024,26 @@ The two point-source terms have the same coefficient \(\nu!\) and cancel. The pr
 
 \section{Parameter dependent boundary coordinates}
 \begin{standing}The old normal variable is t>=0 and new one x=t; tangential dimension d>=0. P\_a is scalar order two with real symmetric principal coefficients and possibly complex lower terms, jointly smooth in a finite-dimensional parameter family. The original L2 density is the fixed positive w(X)dX. A fixed sign sigma and preliminary coordinate chart have normalized the reference highest normal coefficient to 1 and its cross terms to 0. Nearby highest normal coefficient is uniformly positive on a larger compact collar. \end{standing}
-\begin{lemma}[{The complex exponential gauge never vanishes and equals one at the boundary}\unittag{020J}]\label{ma:the-complex-exponential-gauge-never-vanishes-and-equals-one-at-the-boundary-parameter-coordinate-27-run3}
-Set
-\begin{equation*}
-S_a(x,z)=\exp\!\left(-\frac{i}{2}\int_0^x c_a(s,z)\,ds\right).
-\tag{PC10}
-\end{equation*}
+\begin{lemma}[{The normalized exponential gauge for a complex normal coefficient}\unittag{020J}]\label{ma:the-complex-exponential-gauge-never-vanishes-and-equals-one-at-the-boundary-parameter-coordinate-27-run3}
+Let \(c_a(x,z)\) be jointly smooth, possibly complex, on a parameterized collar that contains each segment \([0,x]\) in the normal variable. Set \(D_x=-i\partial_x\) and
+\[
+ S_a(x,z)=\exp\!\left(-\tfrac i2\int_0^x c_a(s,z)\,ds\right).
+\]
+Then \(S_a\ne0\), \(S_a(0,z)=1\), \(S_a^{-1}\partial_x S_a=-ic_a/2\), and \(S_a^{-1}D_xS_a=D_x-c_a/2\) as a conjugated differential operator. Both multipliers and all their fixed-order derivatives are uniformly bounded on compact parameter collars. If \(L_a=D_x^2+c_aD_x+B_a(x,z,D_z)\) with tangential \(B_a\), then \(S_a^{-1}L_aS_a=D_x^2-R_a\), where
+\[
+ R_a=-S_a^{-1}B_a S_a+c_a^2/4-(i/2)\partial_xc_a .
+\]
+An equation \(L_a u=g\) is thereby transformed to \((D_x^2-R_a)(S_a^{-1}u)=S_a^{-1}g\), and the gauge preserves its boundary values.
 \end{lemma}
 \begin{proof}
-Then \(S_a(0,z)=1\), \(S_a'/S_a=-ic_a/2\), and \(S_a\), \(S_a^{-1}\) and all their fixed-order derivatives are uniformly bounded on compact collars. The exponential never vanishes, even for complex \(c_a\). Since \(S^{-1}D_xS=D_x-c_a/2\), the ordered product gives
+The exponential and its reciprocal are exponentials of opposite complex primitives. They never vanish and both are one for \(x=0\). The fundamental theorem gives the logarithmic derivative even for complex coefficients. Joint smoothness of the primitive follows by writing it as \(x\int_0^1 c_a(tx,z)\,dt\); on every compact product subcollar the derivatives under this fixed integral are bounded. Composing with the exponential gives smoothness and boundedness of all derivatives of both multipliers there. Compactness in the parameter variables is essential to the stated uniformity.
+
+Acting on a test function with the product rule gives \(S_a^{-1}D_x(S_a v)=D_xv-c_av/2\). Thus the complete conjugate of the two normal terms is \((D_x-c_a/2)^2+c_a(D_x-c_a/2)\). In the square the first-order terms total \(-c_aD_x\) and the scalar terms are \((i/2)\partial_xc_a+c_a^2/4\). Adding the second term cancels the first-order derivative and changes the scalar square to \(-c_a^2/4\). The tangential operator contributes the full \(S_a^{-1}B_a S_a\), proving the formula for \(R_a\). Multiplying the equation by \(S_a^{-1}\) gives the stated forcing, and restriction to \(x=0\) leaves boundary values unchanged.
 \end{proof}
-\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261010-\allowbreak{}parameter-\allowbreak{}boundary-\allowbreak{}coordinates/\allowbreak{}parameter-\allowbreak{}dependent-\allowbreak{}boundary-\allowbreak{}coordinates-\allowbreak{}and-\allowbreak{}full-\allowbreak{}source-\allowbreak{}tests.\allowbreak{}md:\allowbreak{}99-\allowbreak{}104}\end{unitnotes}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 59, 10 December 2026}{corrected}
+\unitliterature{Hörmander’s Leibniz rule gives conjugation by smooth multiplication. The complex primitive, signed normal shift and complete ordered square are direct calculations for the boundary equation.}
+\unitread{Lars Hörmander (1990), The Analysis of Linear Partial Differential Operators I, §1.1, Leibniz formula (1.1.10), p. 13; §3.1, Leibniz formula (3.1.4), p. 56; Jiří Lebl (2026), Basic Analysis I, version 6.3, §5.3, Theorem 5.3.1, fundamental theorem of calculus}
+\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261010-\allowbreak{}parameter-\allowbreak{}boundary-\allowbreak{}coordinates/\allowbreak{}parameter-\allowbreak{}dependent-\allowbreak{}boundary-\allowbreak{}coordinates-\allowbreak{}and-\allowbreak{}full-\allowbreak{}source-\allowbreak{}tests.\allowbreak{}md:\allowbreak{}99-\allowbreak{}104}\end{unitnotes}
 
 \section{Plurisubharmonic envelopes}
 \begin{standing}n>=1; Euclidean norms and dot products, z=x+i*y. PSH means upper semicontinuous with values in[-\allowbreak{}infinity,infinity), with every nonconstant complex affine line pullback subharmonic or identically minus infinity. The latter case is allowed; constant line maps give finite constants or minus infinity. Planar annulus0<delta<R, center c; u subharmonic on a neighborhood of its closed annulus, bounded by alpha and C on the respective circles. Alpha and C are arbitrary finite reals.\end{standing}
@@ -5515,48 +5524,77 @@ For each output time the integral over the input interval has length at most \(b
 
 \section{Smooth local parameter flows}
 \begin{standing}A smooth finite-dimensional vector field is defined near a compact outer box, with bounds M and L for itself and its first derivative. No Lorentz metric, proper time function, global completeness or boundary tangency is required for this local component.\end{standing}
-\begin{lemma}[{Uniform Picard contraction gives local existence and uniqueness on a compact coordinate box}\unittag{0222}]\label{ma:uniform-picard-contraction-gives-local-existence-and-uniqueness-on-a-compact-coordinate-box-picard-12-run3}
-Here is the smooth flow argument needed for the compact collars. In a coordinate box, extend the smooth field across a boundary chart and take a smaller closed box. On it the field and its first derivative have bounds \(M,L\). For initial points in a still smaller box choose a common \(\delta>0\) with \(M\delta\) less than the distance to the outer box and \(L\delta<1\). On continuous paths with that initial point the map
-\[
- \mathcal T_y v(t)=y+\int_0^t W(v(\tau))\,d\tau,
- \qquad |t|\le\delta,
-\]
-preserves the outer box and contracts in the supremum norm with factor \(L\delta\). Its successive iterates are uniformly Cauchy: each successive difference is at most \(L\delta\) times the previous one, and the resulting geometric series converges. Their limit solves the integral equation; the same inequality makes two solutions equal. Differentiating the integral equation in \(t\) gives the differential equation.
+\begin{lemma}[{Uniform Picard iteration on a compact coordinate box}\unittag{0222}]\label{ma:uniform-picard-contraction-gives-local-existence-and-uniqueness-on-a-compact-coordinate-box-picard-12-run3}
+Let \(W\) be a smooth field on a neighborhood of a compact convex coordinate box \(Q\subset\mathbb R^d\). Suppose \(|W|\le M\), \(\|DW\|\le L\) on \(Q\), and let \(Q_0\) have distance \(\eta>0\) from the boundary inside \(Q\). Choose \(\delta>0\) with \(M\delta<\eta\), \(L\delta<1\). For each \(y\in Q_0\) there is a unique path in \(Q\) on \([-\delta,\delta]\) solving \(v'(t)=W(v(t))\), \(v(0)=y\). Picard iteration converges in the supremum norm with contraction factor \(L\delta\). In a boundary chart the field is first extended smoothly to the outer box.
 \end{lemma}
-\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261007-\allowbreak{}restored-\allowbreak{}mixed-\allowbreak{}dirichlet/\allowbreak{}mixed-\allowbreak{}dirichlet-\allowbreak{}cauchy-\allowbreak{}energy-\allowbreak{}preparation.\allowbreak{}md:\allowbreak{}43-\allowbreak{}48}
+\begin{proof}
+Take all continuous paths into the closed box with the given value at zero. This is a closed subspace in the metric sense of the complete supremum-norm path space, and contains the constant path at \(y\). The map \((Pv)(t)=y+\int_0^t W(v(s))\,ds\) moves at most \(M\delta\) from \(y\) in either time direction, hence preserves the box and the initial value. Convexity and the derivative bound on the box give \(|W(v)-W(w)|\le L|v-w|\). Integration gives \(\|Pv-Pw\|_\infty\le L\delta\|v-w\|_\infty\). Iterating from the constant path, successive displacements are dominated by a geometric series. The uniform limit remains in the closed path set and is a fixed point by the same estimate; that estimate also gives uniqueness. The fundamental theorem differentiates the integral identity, and every solution in the box satisfies that identity. All constants came from the common boxes and thus work for all stated initial points.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 59, 10 December 2026}{correct as the lessons have it}
+\unitliterature{Teschl’s Picard–Lindelöf proof takes a closed set of continuous paths into itself. A compact set of base points at positive distance from the outer boundary permits the same existence time for each of those points.}
+\unitread{Gerald Teschl (2012), Ordinary Differential Equations and Dynamical Systems, §2.2, Theorem 2.2 (Picard–Lindelöf), p. 38 and the preceding contraction construction}
+\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261007-\allowbreak{}restored-\allowbreak{}mixed-\allowbreak{}dirichlet/\allowbreak{}mixed-\allowbreak{}dirichlet-\allowbreak{}cauchy-\allowbreak{}energy-\allowbreak{}preparation.\allowbreak{}md:\allowbreak{}43-\allowbreak{}48}
 \unituses{\texttt{OA:\allowbreak{}NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions\textasciitilde{}DG-\allowbreak{}FND\textasciitilde{}src\textasciitilde{}local-\allowbreak{}tools-\allowbreak{}for-\allowbreak{}bundles-\allowbreak{}and-\allowbreak{}transport\#\allowbreak{}3}, \ref{ma:fundamental-theorem-integrable-derivative}}\end{unitnotes}
 \begin{standing}The original vector field is smooth on the fixed larger box. Each requested derivative uses only finitely many bounded derivatives there. The existence interval is chosen before derivative order.\end{standing}
-\begin{lemma}[{The local flow is smooth in initial points and all fixed derivatives satisfy uniform compact bounds}\unittag{0223}]\label{ma:the-local-flow-is-smooth-in-initial-points-and-all-fixed-derivatives-satisfy-uniform-compact-bounds-picard-13-run3}
-The initial-point difference is bounded by \(|y-\widetilde y|/(1-L\delta)\). Difference quotients of the integral equation therefore converge uniformly to the unique solution of
+\begin{lemma}[{Smooth dependence on the initial point on one common flow interval}\unittag{0223}]\label{ma:the-local-flow-is-smooth-in-initial-points-and-all-fixed-derivatives-satisfy-uniform-compact-bounds-picard-13-run3}
+Let \(W\) be a smooth vector field on a neighborhood of a compact convex coordinate box and start in a smaller box in its interior. In an extended boundary chart use the smooth extension on the larger box. Write \(M=\sup |W|\), \(L=\sup\|DW\|\) there, and take \(\delta>0\) with \(M\delta\) less than the box margin and \(L\delta<1\). The solution \(\Phi(t,y)\) of \(\dot v=W(v),\ v(0)=y\) on \(|t|\le\delta\) is jointly smooth in time and initial point. Its fixed-order derivatives have uniform bounds on smaller compact subsets in terms of finitely many larger-box derivatives of \(W\). Moreover
 \[
- V(t)=I+\int_0^t DW(v(\tau))V(\tau)\,d\tau.
+ \|\Phi(\cdot,y)-\Phi(\cdot,\widetilde y)\|_\infty
+ \le |y-\widetilde y|/(1-L\delta).
 \]
-Indeed the coefficients in their equations converge uniformly by continuity of \(DW\), and the same contraction bound controls the difference from \(V\). This proves the first parameter derivative and its continuity. Inductively, a derivative of order \(k\) satisfies an integral equation with the same linear coefficient \(DW(v)\); its other terms are finite products of already constructed lower derivatives and derivatives of \(W\). The contraction bound proves existence, convergence of difference quotients and continuity at every order. Time derivatives follow from \(v'=W(v)\). Thus the local solution map is smooth. Uniqueness gives the composition law and the opposite-time inverse, so each fixed-time map is a local diffeomorphism.
+The usual flow law and inverse at opposite time hold wherever the compared trajectories stay in the coordinate domain.
 \end{lemma}
-\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261007-\allowbreak{}restored-\allowbreak{}mixed-\allowbreak{}dirichlet/\allowbreak{}mixed-\allowbreak{}dirichlet-\allowbreak{}cauchy-\allowbreak{}energy-\allowbreak{}preparation.\allowbreak{}md:\allowbreak{}50-\allowbreak{}54}
+\begin{proof}
+The integral map \(v\mapsto y+\int_0^tW(v(u))\,du\) preserves the closed path box and contracts its supremum metric by \(L\delta\). Its fixed point exists, is unique, and gives a classical solution by the fundamental theorem. Subtracting the integral identities for two initial points and moving the contraction term to the left gives the displayed difference estimate.
+
+Put \(v=\Phi(\cdot,y)\). The linear integral equation \(V=I+\int_0^t DW(v(u))V(u)\,du\) has contraction constant \(L\delta\) in the continuous matrix path space, hence a unique \(V\). For an initial increment \(h\), set \(d=\Phi(\cdot,y+h)-v\). The segment formula gives a remainder in \(W(v+d)-W(v)-DW(v)d\) bounded by \(\|d\|_\infty\) times the modulus of continuity of \(DW\) at \(\|d\|_\infty\) on the compact box. Subtraction of the equation for \(Vh\) and division by \(1-L\delta\) show \(\|d-Vh\|_\infty=o(|h|)\). The same comparison for the coefficients of the linear equation at two initial points gives continuity of \(V\).
+
+At each order \(k\ge2\) differentiation of \(W(v)\) separates the sole highest term \(DW(v)D_y^kv\). All others are indexed by partitions of the \(k\) direction labels into at least two blocks and involve only smaller derivatives of \(v\) and \(D^jW\) with \(j\le k\). The integral equation for the next derivative thus has the same contraction constant and zero initial value, with its forcing bounded on compact subboxes by already established estimates. To identify its solution, take a difference quotient of the preceding derivative equation. The segment formula for each coefficient, the product rule and the preceding continuous derivatives show that its forcing converges uniformly to the differentiated forcing, and its linear coefficient converges uniformly to \(DW(v)\). Subtracting the two linear equations bounds the difference by the forcing and coefficient errors times \((1-L\delta)^{-1}\). This proves existence, continuity and the fixed-order uniform estimates inductively on the same interval. Mixed time derivatives follow by successively differentiating \(\partial_t\Phi=W(\Phi)\). Finally the shifted trajectory and the solution restarted at its shifted value have the same initial value and equation, hence coincide. Taking opposite times gives the smooth local inverse.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 59, 10 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitliterature{Teschl proves smooth dependence on initial data using the first variational equation and its higher differentiated equations. Here one compact-box contraction furnishes the same interval and explicit stability factor for all derivative orders.}
+\unitread{Gerald Teschl (2012), Ordinary Differential Equations and Dynamical Systems, §2.2, Theorem 2.2; §2.4, Theorem 2.10 and proof, pp. 46–47; §6.1, Theorem 6.1}
+\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261007-\allowbreak{}restored-\allowbreak{}mixed-\allowbreak{}dirichlet/\allowbreak{}mixed-\allowbreak{}dirichlet-\allowbreak{}cauchy-\allowbreak{}energy-\allowbreak{}preparation.\allowbreak{}md:\allowbreak{}50-\allowbreak{}54}
 \unituses{\ref{ma:uniform-picard-contraction-gives-local-existence-and-uniqueness-on-a-compact-coordinate-box-picard-12-run3}}\end{unitnotes}
 \begin{standing}The local trajectories and the compared concatenations stay in their common coordinate domain; no global flow completeness is asserted.\end{standing}
-\begin{lemma}[{Uniqueness gives the local composition law and smooth opposite-time inverses}\unittag{0224}]\label{ma:uniqueness-gives-the-local-composition-law-and-smooth-opposite-time-inverses-picard-14-run3}
-Indeed the coefficients in their equations converge uniformly by continuity of \(DW\), and the same contraction bound controls the difference from \(V\). This proves the first parameter derivative and its continuity. Inductively, a derivative of order \(k\) satisfies an integral equation with the same linear coefficient \(DW(v)\); its other terms are finite products of already constructed lower derivatives and derivatives of \(W\). The contraction bound proves existence, convergence of difference quotients and continuity at every order. Time derivatives follow from \(v'=W(v)\). Thus the local solution map is smooth. Uniqueness gives the composition law and the opposite-time inverse, so each fixed-time map is a local diffeomorphism.
+\begin{lemma}[{Local composition and opposite-time inverses of a smooth autonomous flow}\unittag{0224}]\label{ma:uniqueness-gives-the-local-composition-law-and-smooth-opposite-time-inverses-picard-14-run3}
+Let \(\Phi(t,y)\) be the smooth local solution map of \(\dot v=W(v)\) for a smooth autonomous vector field on a coordinate domain. On common domains of the compared trajectories,
+\[
+ \Phi(t+s,y)=\Phi(t,\Phi(s,y)),\qquad \Phi(-t,\Phi(t,y))=y.
+\]
+For each admissible time the flow at that time is a local diffeomorphism with inverse given by the opposite-time flow.
 \end{lemma}
-\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261007-\allowbreak{}restored-\allowbreak{}mixed-\allowbreak{}dirichlet/\allowbreak{}mixed-\allowbreak{}dirichlet-\allowbreak{}cauchy-\allowbreak{}energy-\allowbreak{}preparation.\allowbreak{}md:\allowbreak{}54-\allowbreak{}54}
+\begin{proof}
+For fixed \(s,y\), both \(u\mapsto\Phi(s+u,y)\) and \(u\mapsto\Phi(u,\Phi(s,y))\) solve \(\partial_u v=W(v)\) wherever they are defined near \(u=0\). There they take the same initial value \(\Phi(s,y)\). Local uniqueness gives equality, and repeating it along their common time interval gives the first identity. Choosing \(u=-s\) returns \(y\). Applying the same argument with the opposite time gives the inverse composition in the other order. The common flow domain is open locally about these trajectories, so the two identities restrict to mutually inverse smooth maps on neighborhoods of the corresponding initial and final points. This proves local diffeomorphism without extending any path beyond its interval of existence.
+
+The smoothness used here comes from the same variational construction as in MA 0223: the first initial-value differential satisfies \(V'=DW(\Phi)V,\ V(0)=I\), and each higher derivative solves the same linear equation with lower-order differentiated forcing. The given smooth-flow hypothesis supplies this regularity in either time direction.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 59, 10 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitliterature{Teschl’s autonomous flow theorem gives the local group law and the smoothness of the flow with the times restricted to the actual solution domain.}
+\unitread{Gerald Teschl (2012), Ordinary Differential Equations and Dynamical Systems, §6.1, Theorem 6.1 and (6.8)–(6.10); §2.4, Theorem 2.10}
+\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261007-\allowbreak{}restored-\allowbreak{}mixed-\allowbreak{}dirichlet/\allowbreak{}mixed-\allowbreak{}dirichlet-\allowbreak{}cauchy-\allowbreak{}energy-\allowbreak{}preparation.\allowbreak{}md:\allowbreak{}54-\allowbreak{}54}
 \unituses{\ref{ma:uniform-picard-contraction-gives-local-existence-and-uniqueness-on-a-compact-coordinate-box-picard-12-run3}, \ref{ma:the-local-flow-is-smooth-in-initial-points-and-all-fixed-derivatives-satisfy-uniform-compact-bounds-picard-13-run3}}\end{unitnotes}
 \begin{standing}The parameter a is finite dimensional and ranges in a fixed compact subset of an open domain; f is jointly smooth on a larger product box. The time and parameter coordinates are included in the augmented finite-dimensional state. In a zero-dimensional dependent Y variable the solution is the identity in that variable.\end{standing}
-\begin{lemma}[{Frozen parameters and a clock variable give a uniform nonautonomous parameter-flow adapter}\unittag{0225}]\label{ma:frozen-parameters-and-a-clock-variable-give-a-uniform-nonautonomous-parameter-flow-adapter-picard-15-run3}
-Here is the smooth flow argument needed for the compact collars. In a coordinate box, extend the smooth field across a boundary chart and take a smaller closed box. On it the field and its first derivative have bounds \(M,L\). For initial points in a still smaller box choose a common \(\delta>0\) with \(M\delta\) less than the distance to the outer box and \(L\delta<1\). On continuous paths with that initial point the map
+\begin{lemma}[{Uniform nonautonomous flow with a clock and frozen parameters}\unittag{0225}]\label{ma:frozen-parameters-and-a-clock-variable-give-a-uniform-nonautonomous-parameter-flow-adapter-picard-15-run3}
+Suppose \(f(t,a,Y)\) is smooth on a neighborhood of a compact finite-dimensional product box. Start \((t_0,a,Y_0)\) in a smaller compact box inside it, with \(a\) in a real parameter domain. For a common \(\delta>0\), the solution of
 \[
- \mathcal T_y v(t)=y+\int_0^t W(v(\tau))\,d\tau,
- \qquad |t|\le\delta,
+ \partial_tY=f(t,a,Y),\qquad Y(t_0)=Y_0
 \]
-preserves the outer box and contracts in the supremum norm with factor \(L\delta\). Its successive iterates are uniformly Cauchy: each successive difference is at most \(L\delta\) times the previous one, and the resulting geometric series converges. Their limit solves the integral equation; the same inequality makes two solutions equal. Differentiating the integral equation in \(t\) gives the differential equation.
-
-The initial-point difference is bounded by \(|y-\widetilde y|/(1-L\delta)\). Difference quotients of the integral equation therefore converge uniformly to the unique solution of
-\[
- V(t)=I+\int_0^t DW(v(\tau))V(\tau)\,d\tau.
-\]
-Indeed the coefficients in their equations converge uniformly by continuity of \(DW\), and the same contraction bound controls the difference from \(V\). This proves the first parameter derivative and its continuity. Inductively, a derivative of order \(k\) satisfies an integral equation with the same linear coefficient \(DW(v)\); its other terms are finite products of already constructed lower derivatives and derivatives of \(W\). The contraction bound proves existence, convergence of difference quotients and continuity at every order. Time derivatives follow from \(v'=W(v)\). Thus the local solution map is smooth. Uniqueness gives the composition law and the opposite-time inverse, so each fixed-time map is a local diffeomorphism.
+exists uniquely for \(|t-t_0|\le\delta\) and is jointly smooth in \(t,t_0,a,Y_0\). Each fixed derivative order is bounded uniformly on compact sets by finitely many larger-box derivatives. The same interval works for every order. At fixed \(a\) two-time evolution satisfies composition and has smooth reverse-time inverses wherever defined, including when the dependent space has dimension zero.
 \end{lemma}
-\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261007-\allowbreak{}restored-\allowbreak{}mixed-\allowbreak{}dirichlet/\allowbreak{}mixed-\allowbreak{}dirichlet-\allowbreak{}cauchy-\allowbreak{}energy-\allowbreak{}preparation.\allowbreak{}md:\allowbreak{}43-\allowbreak{}54}
+\begin{proof}
+On coordinates \((\tau,a,Y)\) form the autonomous field \(\widetilde W=(1,0,f(\tau,a,Y))\). Its bounds on the larger compact box and the margin of the initial box determine a single Picard interval \(|u|\le\delta\) for the extended field. Its first component is \(t_0+u\), its second is \(a\), and its last component is a smooth function of \(u,t_0,a,Y_0\) by the variational theorem of MA 0223. Put \(u=t-t_0\). Differentiating the last component in \(t\) gives the asserted equation and initial value. Conversely any solution gives an augmented autonomous trajectory with that clock and that constant parameter, so autonomous uniqueness proves the desired uniqueness.
+
+The affine substitution \(u=t-t_0\) only forms finite combinations of the fixed-order derivatives of the augmented flow. The higher derivatives of its constant components are zero and those of its last component depend on the corresponding finite derivatives of \(f\). The compact estimates and the original time interval therefore hold as claimed. Restart the augmented trajectory when its clock reads \(t_1\). Uniqueness gives
+\[
+ Y(t_2;t_0,a,Y_0)=Y(t_2;t_1,a,Y(t_1;t_0,a,Y_0))
+\]
+on the common domain. Reversing the initial and final clocks gives the smooth inverse on the dependent coordinates. When those coordinates are empty, they range over a singleton and this component is its identity map.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 59, 10 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitliterature{Teschl derives parameter-dependent flows by adjoining constant dependent coordinates. The autonomous time variable increases with unit speed, which gives the same result for a variable initial clock and the local two-time evolution law.}
+\unitread{Gerald Teschl (2012), Ordinary Differential Equations and Dynamical Systems, §2.4, Theorems 2.10–2.11 and proof of 2.11, pp. 46–48; §6.1, Theorem 6.1}
+\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261007-\allowbreak{}restored-\allowbreak{}mixed-\allowbreak{}dirichlet/\allowbreak{}mixed-\allowbreak{}dirichlet-\allowbreak{}cauchy-\allowbreak{}energy-\allowbreak{}preparation.\allowbreak{}md:\allowbreak{}43-\allowbreak{}54}
 \unituses{\ref{ma:uniform-picard-contraction-gives-local-existence-and-uniqueness-on-a-compact-coordinate-box-picard-12-run3}, \ref{ma:the-local-flow-is-smooth-in-initial-points-and-all-fixed-derivatives-satisfy-uniform-compact-bounds-picard-13-run3}, \ref{ma:uniqueness-gives-the-local-composition-law-and-smooth-opposite-time-inverses-picard-14-run3}}\end{unitnotes}
 
 \section{Spacelike cauchy and null geometry}

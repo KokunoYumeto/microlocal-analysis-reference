@@ -7135,14 +7135,19 @@ For large \(m\), Lemma 4 applies to this positive gap and gives \(M_m\ge c_0\ell
 \section{Smooth duality}
 \begin{standing}X and Y are open subsets of a finite-dimensional real Euclidean space. Smooth functions and distributions are complex valued and all pairings are bilinear. Compact sets lie inside the open domain; a seminorm on the empty compact is zero. Smooth topology means uniform convergence of every derivative on every compact. M is a linear subspace and is closed only when the separation assertion requires it. The seminorm quotient is merely normed.\end{standing}
 \begin{lemma}[{Every open Euclidean set has a compact exhaustion whose interiors contain every compact subset}\unittag{00J7}]\label{ma:open-euclidean-compact-exhaustion}
-We first supply the additional local constructions. For an open \(X\subset\mathbb R^n\), define
+For an open \(X\subseteq\mathbb R^n\) set, for \(j\ge1\),
 \[
- L_j=\{x\in X:|x|\le j,\ \operatorname{dist}(x,X^c)\ge1/j\},
- \qquad j\ge1,
+ L_j=\{x\in X:|x|\le j,\ \operatorname{dist}(x,\mathbb R^n\setminus X)\ge1/j\}.
 \]
-using distance \(+\infty\) when \(X^c=\varnothing\). Each \(L_j\) is compact, \(L_j\subset\operatorname{int}L_{j+1}\), and these interiors exhaust \(X\). The distance function is continuous because the triangle inequality gives \(|d(x)-d(y)|\le|x-y|\); when the complement is nonempty, the lower distance bound also keeps the closure inside \(X\).
+Assign distance \(+\infty\) to the empty complement. Each \(L_j\) is compact, \(L_j\subseteq\operatorname{int}L_{j+1}\), and every compact subset of \(X\) lies inside \(\operatorname{int}L_j\) for all sufficiently large \(j\). In particular the interiors exhaust \(X\).
 \end{lemma}
-\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}fundamental-\allowbreak{}solutions-\allowbreak{}continuation-\allowbreak{}and-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}11-\allowbreak{}16}
+\begin{proof}
+For a nonempty complement the distance function is finite and satisfies \(|d(x)-d(y)|\le|x-y|\) by applying the triangle inequality before taking each infimum. The positive distance condition excludes all points in the complement. The two weak inequalities therefore define an ambient closed bounded set, compact by Heine–Borel. A point of \(L_j\) satisfies \(|x|<j+1\) and \(d(x)>1/(j+1)\), which hold throughout an open neighborhood by continuity. This proves the strict interior nesting. Each \(x\in X\) has positive distance from the complement and finite norm, so it lies in one of these interiors. Their increasing open cover contains any compact subset in a single member by finite subcovering, and then in all later ones. For \(X=\mathbb R^n\) the sets are the closed balls of integer radii; the same claims follow from their strict nesting and exhaustion. For \(X=\varnothing\) all the sets are empty.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 59, 10 December 2026}{correct as the lessons have it}
+\unitliterature{MIT 18.101, Analysis II, Lecture 12, proof of Theorem 3.20, (3.119)–(3.120), p. 3, exhausts a Euclidean open set using simultaneous size and boundary-distance bounds. Here the compact sets are the full intersections of the indicated inequalities.}
+\unitread{Victor Guillemin, lecturer, MIT 18.101, Analysis II, Lecture 12, Theorem 3.20, proof, (3.119)–(3.120), p. 3}
+\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}fundamental-\allowbreak{}solutions-\allowbreak{}continuation-\allowbreak{}and-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}11-\allowbreak{}16}
 \unituses{\ref{ma:euclidean-compactness-equivalences}}\end{unitnotes}
 \begin{standing}X and Y are open subsets of a finite-dimensional real Euclidean space. Smooth functions and distributions are complex valued and all pairings are bilinear. Compact sets lie inside the open domain; a seminorm on the empty compact is zero. Smooth topology means uniform convergence of every derivative on every compact. M is a linear subspace and is closed only when the separation assertion requires it. The seminorm quotient is merely normed.\end{standing}
 \begin{lemma}[{A continuous smooth-function linear functional has one compact finite-order bound}\unittag{00J8}]\label{ma:smooth-functional-finite-seminorm-bound}

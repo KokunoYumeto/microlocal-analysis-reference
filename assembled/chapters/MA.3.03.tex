@@ -1683,62 +1683,167 @@ Indeed the complex diagonal sends \(z\) to \((z,z)\), and its inverse image of \
 
 \section{Holomorphic foundations}
 \begin{standing}Use Ff(xi)=integral exp(-i*x dot xi)f(x)dx, G=(2*pi)\textasciicircum{}(-n)*R*F, D=-i*partial, and bilinear distribution pairings. Lebesgue measure is the original real-coordinate measure. Compact spectral support is the actual distributional support, including band endpoints. All Lp statements include 1<=p<=infinity with the canonical smooth representative supplied by the compact-spectrum cutoff theorem. Bandwidth lambda is strictly positive. The actual support function is used only for a nonempty spectrum and may be negative; empty spectrum is handled by u=0. Atom sums are absolute in the stated norms; a signed measure means finite real weights unless an explicit modulation gives complex weights. Entire extensions are jointly entire on C\textasciicircum{}n. No finite-p membership is asserted for a nonzero plane wave.\end{standing}
-\begin{lemma}[{The spectral proof supplies connected identity and local maximum principles}\unittag{04W7}]\label{ma:spectral-lesson-identity-and-maximum-principles}
-On a connected open subset of \(\mathbb C\), a holomorphic function with a limit point of distinct zeros in that open set is identically zero. If its modulus has a local maximum at an interior point, it is constant.
+\begin{lemma}[{Connected identity and the maximum principle from Cauchy averages}\unittag{04W7}]\label{ma:spectral-lesson-identity-and-maximum-principles}
+Let \(\Omega\subset\mathbb C\) be connected and open,
+and let \(f,g\) be holomorphic on \(\Omega\). If their agreement set
+has a limit point in \(\Omega\), then \(f=g\) on \(\Omega\).
+A nonzero holomorphic function has isolated zeros: at each zero
+\(a\) it has the form
+\[
+ f(z)=(z-a)^m h(z),\qquad m\ge1,\quad h(a)\ne0,
+\]
+where \(h\) is holomorphic near \(a\). Furthermore, if \(|f|\)
+has a local maximum at an interior point of \(\Omega\), then
+\(f\) is constant on \(\Omega\).
 \end{lemma}
 \begin{proof}
-Use the full Taylor formula of Cauchy kernels and distributional boundary limits, Corollary2.2. If the first nonzero coefficient at a zero has index \(m\), factor the local series as \((z-a)^m(c_m+O(z-a))\). Continuity and \(c_m\ne0\) show that this zero is isolated. A limit point of zeros therefore forces every Taylor coefficient to vanish, so the function is zero on a neighborhood. The set of points near which it is zero is open. It is also relatively closed: at a limit point, all derivatives vanish by continuity, hence the Taylor series is zero nearby. Connectedness makes this nonempty set the entire domain.
+Use the complete identity and maximum-principle arguments
+of Jiří Lebl, \emph{Guide to Complex Analysis}, Theorem 2.4.7,
+pp. 49--50, and Theorem 3.3.6, p. 77. The Cauchy expansion gives
+all the derivatives used below.
 
-Now suppose \(|f(z)|\le |f(a)|\) near \(a\). If \(f(a)=0\), then \(f=0\) there and the preceding conclusion applies. Otherwise put \(h=f/f(a)\). On a sufficiently small closed disk around \(a\), \(|h|\le1\) and \(h(a)=1\). Cauchy's formula at the center gives
+For a germ not identically zero at a zero \(a\), let \(m\) be the
+least index of a nonzero Taylor coefficient. Factoring its convergent
+series gives
 \[
- 1=\frac1{2\pi}\int_0^{2\pi}h(a+re^{it})\,dt.
+ f(z)=(z-a)^m\left(c_m+
+                 \sum_{j>m}c_j(z-a)^{j-m}\right).
 \]
-The continuous function \(1-\operatorname{Re}h\) on this circle is nonnegative and has integral zero; if it were positive at one point, continuity would make its integral positive on a short interval. Thus \(\operatorname{Re}h=1\) everywhere on the circle. Together with \(|h|\le1\) this forces \(h=1\) there. Cauchy's formula inside that circle, applied to \(h-1\), makes \(h=1\) throughout the disk. Apply the identity conclusion to \(f-f(a)\).
+The parenthesis is holomorphic, tends to \(c_m\ne0\), and is
+nonzero on a sufficiently small disk. Thus the zero is isolated
+and has exactly multiplicity \(m\). If distinct zeros accumulate
+at a point inside \(\Omega\), this alternative is impossible,
+so the local series is identically zero.
+
+Let \(A\) be the set of points having a neighborhood on which
+\(f=0\). It is open. If \(a_k\in A\) tends to \(a\in\Omega\),
+then every derivative satisfies \(f^{(j)}(a_k)=0\), and continuity
+gives \(f^{(j)}(a)=0\). The Taylor series at \(a\) is therefore
+zero and \(a\in A\). This proves relative closedness, since the
+domain is metric. Whenever an accumulation point of zeros exists,
+\(A\) is nonempty; connectedness yields \(A=\Omega\).
+This proves identity for \(f\), and applying it to \(f-g\) gives
+the asserted agreement result. It also shows that a nonzero
+function on the connected domain has no identically zero germ.
+
+Now suppose the local maximum is at \(a\). If \(f(a)=0\),
+the maximum inequality makes \(f=0\) on a disk. Otherwise set
+\(h=f/f(a)\); on a sufficiently small closed disk about \(a\)
+we have \(h(a)=1\) and \(|h|\le1\). Cauchy's formula with its
+positive orientation gives, for its radius \(\rho>0\),
+\[
+ 1=\frac1{2\pi}\int_0^{2\pi}h(a+\rho e^{it})\,dt,\qquad
+ 0=\int_0^{2\pi}\left(1-\operatorname{Re}h(a+\rho e^{it})\right)dt .
+\]
+The last integrand is continuous and nonnegative, so it is zero
+everywhere. A complex number of modulus at most one with real
+part one equals one; hence \(h=1\) on this circle. Applying Cauchy's
+formula to \(h-1\) shows it is zero inside the circle. The identity
+result just proved now gives \(f=f(a)\) on \(\Omega\).
+This preserves the full circle-average equality argument as well
+as the preceding isolated-zero proof.
 \end{proof}
-\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}sharp-\allowbreak{}bounds-\allowbreak{}for-\allowbreak{}compact-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}11-\allowbreak{}11}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 59, 10 December 2026}{correct as the lessons have it}
+\unitliterature{Lebl Theorems 2.4.7 and 3.3.6 supply both complete human arguments. Hörmander I Lemma 7.3.3 is retained as a related Fourier–Laplace application, not a claimed proof of the maximum theorem.}
+\unitread{Jiří Lebl (2026, version 1.10, 5 November), Guide to Cultivating Complex Analysis, Theorem 2.4.7 and complete proof, pp. 49–50; Theorem 3.3.6 and complete proof, p. 77; Lars Hörmander (1990 second edition, supplied 2003 reprint), The Analysis of Linear Partial Differential Operators I, Section 7.3, Lemma 7.3.3 and complete proof, p. 183, physical PDF p. 198}
+\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}sharp-\allowbreak{}bounds-\allowbreak{}for-\allowbreak{}compact-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}11-\allowbreak{}11}
 \unituses{\ref{ma:holomorphic-isolated-zeros-and-identity-theorem}, \ref{ma:local-maximum-modulus-from-first-nonconstant-coefficient}}\end{unitnotes}
 \begin{standing}Use Ff(xi)=integral exp(-i*x dot xi)f(x)dx, G=(2*pi)\textasciicircum{}(-n)*R*F, D=-i*partial, and bilinear distribution pairings. Lebesgue measure is the original real-coordinate measure. Compact spectral support is the actual distributional support, including band endpoints. All Lp statements include 1<=p<=infinity with the canonical smooth representative supplied by the compact-spectrum cutoff theorem. Bandwidth lambda is strictly positive. The actual support function is used only for a nonempty spectrum and may be negative; empty spectrum is handled by u=0. Atom sums are absolute in the stated norms; a signed measure means finite real weights unless an explicit modulation gives complex weights. Entire extensions are jointly entire on C\textasciicircum{}n. No finite-p membership is asserted for a nonzero plane wave.\end{standing}
-\begin{lemma}[{The explicit right-half-plane logarithm gives positive fractional-power damping}\unittag{04W8}]\label{ma:right-half-plane-fractional-damping}
-To prove this, fix \(0<\beta<1\), \(a>0\), and set
+\begin{lemma}[{An explicit right-half-plane branch gives fractional-power damping}\unittag{04W8}]\label{ma:right-half-plane-fractional-damping}
+Let \(g\) be holomorphic on \(\{w\in\mathbb C:\operatorname{Im}w>0\}\) and continuous on its closure. Fix \(0<\beta<1\) and \(a>0\). On \(\operatorname{Re}v>0\), define
 \[
-g_a(w)=g(w)\exp\!\bigl(-a(1-iw)^\beta\bigr).
+ \operatorname{Log}v=\log|v|+
+ i\arctan\frac{\operatorname{Im}v}{\operatorname{Re}v},
+ \qquad v^\beta=\exp(\beta\operatorname{Log}v),
 \]
+and put
+\[
+ g_a(w)=g(w)\exp\bigl(-a(1-iw)^\beta\bigr).
+\]
+Then \(g_a\) is holomorphic above the real axis and continuous on the closed upper half-plane. With \(c_\beta=\cos(\beta\pi/2)>0\), one has throughout that closed half-plane
+\[
+ \operatorname{Re}(1-iw)^\beta\ge c_\beta|1-iw|^\beta>0,
+ \qquad
+ |g_a(w)|\le |g(w)|e^{-a c_\beta|1-iw|^\beta}\le|g(w)|.
+\]
+No growth condition on \(g\) is needed for these local holomorphy and pointwise damping conclusions.
 \end{lemma}
 \begin{proof}
-The power uses the logarithm on the right half-plane. Explicitly, there it is \(\log|v|+i\arctan(\operatorname{Im}v/\operatorname{Re}v)\); differentiating the real coordinates gives the Cauchy--Riemann equations and derivative \(1/v\), so this is a holomorphic branch. When \(\operatorname{Im}w\ge0\), the number \(v=1-iw\) has real part at least one, and
+This logarithm is the restriction of the principal branch described by Lebl (2026, §4.1.1, pp. 91–92). Its holomorphy can also be checked directly. If \(v=x+iy\), \(x>0\), write
 \[
-\operatorname{Re}v^\beta
-\ge\cos(\beta\pi/2)|v|^\beta>0.
+ u(x,y)=\tfrac12\log(x^2+y^2),\qquad
+ \theta(x,y)=\arctan(y/x).
 \]
+Then
+\[
+ u_x=\frac{x}{x^2+y^2},\quad u_y=\frac{y}{x^2+y^2},\quad
+ \theta_x=-\frac{y}{x^2+y^2},\quad
+ \theta_y=\frac{x}{x^2+y^2}.
+\]
+The Cauchy–Riemann equations hold, and
+\((u+i\theta)'=(x-iy)/(x^2+y^2)=1/v\). Since
+\(-\pi/2<\theta<\pi/2\), the specified power satisfies
+\[
+ \operatorname{Re}v^\beta
+ =|v|^\beta\cos(\beta\theta)
+ \ge |v|^\beta\cos(\beta\pi/2)>0.
+\]
+For \(\operatorname{Im}w\ge0\), one has \(\operatorname{Re}(1-iw)=1+\operatorname{Im}w\ge1\), so the argument always lies in the same open branch domain, including at the boundary. Composition proves holomorphy and continuity of the damping factor, and
+\[
+ |g_a(w)|=|g(w)|\exp\bigl(-a\operatorname{Re}(1-iw)^\beta\bigr)
+\]
+gives both stated inequalities. The strictly smaller exponent \(\beta<1\) is what makes \(c_\beta\) uniformly positive.
 \end{proof}
-\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}sharp-\allowbreak{}bounds-\allowbreak{}for-\allowbreak{}compact-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}204-\allowbreak{}211}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 59, 10 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitliterature{The logarithm branch is standard complex analysis, with an open proof in Lebl (2026, §4.1.1, pp. 91–92). The displayed cosine estimate is its direct fractional-power consequence on the shifted upper half-plane. Hörmander’s answer to Exercise 7.3.2 (1990, p. 414) is the original Phragmén–Lindelöf application context; it does not state this formula. The branch and damping calculation are proved here in full.}
+\unitread{Jiří Lebl (2026, version 1.10, 5 November), Guide to Cultivating Complex Analysis: Working the Complex Field, §4.1.1, the principal logarithm and its holomorphic inverse construction, pp. 91–92; Lars Hörmander (1990, second edition; 2003 reprint inspected), The Analysis of Linear Partial Differential Operators I, Answers to Exercises, answer to Exercise 7.3.2, p. 414; supplied PDF p. 429}
+\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}sharp-\allowbreak{}bounds-\allowbreak{}for-\allowbreak{}compact-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}204-\allowbreak{}211}
 \unituses{\ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:real-exponential-logarithm-powers}, \ref{ma:trigonometry-arctangent-circle-length}}\end{unitnotes}
 \begin{standing}Use Ff(xi)=integral exp(-i*x dot xi)f(x)dx, G=(2*pi)\textasciicircum{}(-n)*R*F, D=-i*partial, and bilinear distribution pairings. Lebesgue measure is the original real-coordinate measure. Compact spectral support is the actual distributional support, including band endpoints. All Lp statements include 1<=p<=infinity with the canonical smooth representative supplied by the compact-spectrum cutoff theorem. Bandwidth lambda is strictly positive. The actual support function is used only for a nonempty spectrum and may be negative; empty spectrum is handled by u=0. Atom sums are absolute in the stated norms; a signed measure means finite real weights unless an explicit modulation gives complex weights. Entire extensions are jointly entire on C\textasciicircum{}n. No finite-p membership is asserted for a nonzero plane wave.\end{standing}
-\begin{lemma}[{A polynomially growing holomorphic function obeys its bounded real boundary value}\unittag{04W9}]\label{ma:polynomial-growth-half-plane-maximum}
-We use the following consequence of Lemma0.1. Suppose \(g\) is holomorphic above the real axis, continuous on its closure, satisfies \(|g(s)|\le M\) for real \(s\), and
+\begin{lemma}[{A polynomially growing holomorphic function inherits its bounded real boundary values}\unittag{04W9}]\label{ma:polynomial-growth-half-plane-maximum}
+Let \(g\) be holomorphic on \(\mathbb H=\{w\in\mathbb C:\operatorname{Im}w>0\}\) and continuous on \(\overline{\mathbb H}\). Suppose that \(M\geq0\), \(C>0\) and \(N\geq0\) satisfy
 \[
-|g(w)|\le C(1+|w|)^N\qquad(\operatorname{Im}w\ge0).
+ |g(x)|\leq M\quad(x\in\mathbb R),\qquad
+ |g(w)|\leq C(1+|w|)^N\quad(w\in\overline{\mathbb H}).
 \]
-Then \(|g(w)|\le M\) throughout that half-plane.
+Then \(|g(w)|\leq M\) throughout the closed upper half-plane. The assertion includes \(M=0\), in which case \(g\) vanishes everywhere.
 \end{lemma}
 \begin{proof}
-To prove this, fix \(0<\beta<1\), \(a>0\), and set
+This is the polynomial-growth case of the half-plane Phragmén–Lindelöf theorem proved in Jaming, Harmonic analysis, operator theory and control, Theorem 1.9, p. 8. Its proof uses a harmonic barrier and an upper subexponential growth bound. We retain the original fractional damping argument, including the zero boundary bound, instead of dividing by that bound.
+
+Fix \(0<\beta<1\). On the right half-plane define the actual logarithm
 \[
-g_a(w)=g(w)\exp\!\bigl(-a(1-iw)^\beta\bigr).
+ \operatorname{Log}(u+iv)=\tfrac12\log(u^2+v^2)+i\arctan(v/u),\qquad u>0,
 \]
-The power uses the logarithm on the right half-plane. Explicitly, there it is \(\log|v|+i\arctan(\operatorname{Im}v/\operatorname{Re}v)\); differentiating the real coordinates gives the Cauchy--Riemann equations and derivative \(1/v\), so this is a holomorphic branch. When \(\operatorname{Im}w\ge0\), the number \(v=1-iw\) has real part at least one, and
+with the real inverse tangent in \((-\pi/2,\pi/2)\). Differentiating its two real components gives the Cauchy–Riemann equations and complex derivative \(1/(u+iv)\). Therefore \(\zeta^\beta=\exp(\beta\operatorname{Log}\zeta)\) is holomorphic there. Writing \(\theta=\arctan(v/u)\), one has
 \[
-\operatorname{Re}v^\beta
-\ge\cos(\beta\pi/2)|v|^\beta>0.
+ \operatorname{Re}\zeta^\beta=|\zeta|^\beta\cos(\beta\theta)
+ \geq c_\beta|\zeta|^\beta,\qquad
+ c_\beta=\cos(\beta\pi/2)>0.
 \]
-Thus \(|g_a|\le M\) on the real boundary. On the upper semicircle \(|w|=R\), its modulus is at most
+For every \(a>0\), put
 \[
-C(1+R)^N
-\exp\!\bigl(-a\cos(\beta\pi/2)(R-1)^\beta\bigr),
+ g_a(w)=g(w)\exp[-a(1-iw)^\beta].
 \]
-which tends to zero as \(R\to\infty\). On each closed half-disk the maximum occurs on the boundary: compactness produces a maximum, and if one occurs inside, the local maximum principle makes the function constant on the connected half-disk, in which case its boundary has the same maximum. This establishes the required boundary maximum bound on each finite half-disk. Letting \(R\to\infty\) gives \(|g_a(w)|\le M\) at every fixed upper point; then \(a\downarrow0\) gives the asserted bound. This argument includes \(M=0\).
+If \(\operatorname{Im}w\geq0\), then \(\operatorname{Re}(1-iw)=1+\operatorname{Im}w\geq1\). Thus the chosen branch is valid on a neighborhood of the entire closed half-plane; \(g_a\) is holomorphic inside and continuous up to the boundary. Its damping factor has modulus at most one, so \(|g_a(x)|\leq M\) on the real axis.
+
+On the upper semicircle \(|w|=R>1\), the reverse triangle inequality gives \(|1-iw|\geq R-1\). Consequently
+\[
+ |g_a(w)|\leq C(1+R)^N\exp[-a c_\beta(R-1)^\beta]=:B_a(R).
+\]
+For fixed \(a\), this bound tends to zero as \(R\to\infty\). Indeed, the logarithm of its right side is
+\(\log C+N\log(1+R)-a c_\beta(R-1)^\beta\), and the last power dominates the logarithm.
+
+Apply the ordinary maximum-modulus principle to the open upper half-disk of radius \(R\). The function is continuous on its compact closure, so its modulus attains a maximum. An interior maximum forces constancy on that connected half-disk, in which case continuity gives the same bound on its boundary. Hence in every case
+\[
+ |g_a(w)|\leq\max\{M,B_a(R)\}\qquad(|w|<R,\ \operatorname{Im}w>0).
+\]
+For a fixed point \(w\), first let \(R\to\infty\), obtaining \(|g_a(w)|\leq M\), and only then let \(a\downarrow0\). The damping factor tends to one at that point, so \(|g(w)|\leq M\). The real boundary already satisfies this inequality. No division by \(M\) occurred, which also proves the zero case. Hörmander I, answer to Exercise 7.3.2, p. 414, uses this Phragmén–Lindelöf mechanism in the compact-spectrum setting; Lemma 7.3.3, p. 183, supplies the related maximum-principle context.
 \end{proof}
-\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}sharp-\allowbreak{}bounds-\allowbreak{}for-\allowbreak{}compact-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}198-\allowbreak{}202}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 59, 10 December 2026}{correct as the lessons have it}
+\unitliterature{Jaming, Theorem 1.9, p. 8, gives the whole human half-plane Phragmén–Lindelöf result and proof. Its radial growth proof applies to the present polynomial upper bound, with a positive auxiliary boundary bound if the stated one is zero. The retained fractional-power proof is an alternative proof of that known result. Hörmander’s exercise answer and maximum-principle lemma remain historical context.}
+\unitread{Philippe Jaming (Undated M2 notes; author-hosted filename CoursHA2022.pdf), Harmonic analysis, operator theory and control, Theorem 1.9 and full half-plane proof, p. 8; preceding half-disk barrier, Example 1.8 on that page; maximum principle, Theorem 1.1 and proof, p. 5; Lars Hörmander (1990, second edition; supplied 2003 reprint), The Analysis of Linear Partial Differential Operators I: Distribution Theory and Fourier Analysis, Answer to Exercise 7.3.2, p. 414; Lemma 7.3.3 and proof, p. 183}
+\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}sharp-\allowbreak{}bounds-\allowbreak{}for-\allowbreak{}compact-\allowbreak{}spectra.\allowbreak{}md:\allowbreak{}198-\allowbreak{}202}
 \unituses{\ref{ma:right-half-plane-fractional-damping}, \ref{ma:local-maximum-modulus-from-first-nonconstant-coefficient}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:real-exponential-logarithm-powers}}\end{unitnotes}
 
 \section{Holomorphic side compatibility}

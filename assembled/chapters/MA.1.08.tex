@@ -5582,13 +5582,56 @@ The logarithmic majorant therefore has integral \(2T\). On compact sets away fro
 
 \section{Holomorphic square mean estimates}
 \begin{standing}Complex-linear distributions and functionals; Fourier transform uses exp(-it dot z), and D=-i partial. Convolution kernels are compact distributions, so convolution with arbitrary smooth entire restrictions exists without a global growth condition on those restrictions. The main example has n>=2 and six kernels. Auxiliary products use 0<alpha<beta<1, A,d>0; the graph requires 2/3<alpha<1. The algebra A is the union of entire-function weighted Banach spaces E\_m with its finest locally convex topology making every inclusion continuous; closures always refer to this entire union topology. Support claims are inclusions, not asserted exact carriers. \end{standing}
-\begin{lemma}[{Holomorphic polydisc square averages control center values and all derivatives on smaller polydiscs}\unittag{01PY}]\label{ma:holomorphic-polydisc-square-averages-control-center-values-and-all-derivatives-on-smaller-polydiscs-an01}
-A locally square-integrable function whose distributional \(\bar\partial\) derivatives all vanish agrees almost everywhere with a holomorphic function. For holomorphic functions, a local square norm bounds the value at the center of a smaller polydisc.
+\begin{lemma}[{Polydisc square averages, derivative bounds and weak holomorphic regularity}\unittag{01PY}]\label{ma:holomorphic-polydisc-square-averages-control-center-values-and-all-derivatives-on-smaller-polydiscs-an01}
+Let \(\Omega\subset\mathbb C^n\) be open, \(n\ge1\). If \(u\in L^2_{\mathrm{loc}}(\Omega)\) satisfies
+\[
+ \bar\partial_j u=0\quad\text{in distributions},\qquad 1\le j\le n,
+\]
+then there is a unique holomorphic function on \(\Omega\) equal to \(u\) almost everywhere.
+
+For \(a\in\mathbb C^n\) and positive radii \(R_1,\ldots,R_n\), write
+\[
+ P(a,R)=\{z:|z_j-a_j|<R_j\ (1\le j\le n)\}.
+\]
+If \(f\) is holomorphic on \(P(a,R)\), then, for ordinary \(2n\)-dimensional Lebesgue measure,
+\[
+ |f(a)|^2\le\frac{1}{\pi^n\prod_j R_j^2}
+             \int_{P(a,R)}|f(z)|^2\,dV(z).
+\]
+The right side may be infinite. If \(f\in L^2(P(a,R))\), \(0<r_j<R_j\), and \(\delta_j=(R_j-r_j)/2\), then for every multi-index \(\alpha\in\mathbb N_0^n\),
+\[
+ \sup_{z\in P(a,r)}|\partial_z^\alpha f(z)|
+ \le\alpha!\,\pi^{-n/2}
+       \left(\prod_{j=1}^n\delta_j^{-\alpha_j-1}\right)
+       \|f\|_{L^2(P(a,R))}.
+\]
+Here \(\partial_z^\alpha=\prod_j(\partial/\partial z_j)^{\alpha_j}\) and \(\alpha!=\prod_j\alpha_j!\).
 \end{lemma}
 \begin{proof}
-For a holomorphic power series on a polydisc, integration over each coordinate circle kills every mixed monomial of unequal multi-index. The resulting square average is a sum of nonnegative terms, including the square of the constant term. Integrate the circle radii to obtain the same bound with the polydisc volume average. On smaller polydiscs the Cauchy formula bounds every fixed derivative by the resulting local supremum.
+Use the polydisc power series and Cauchy formula (Demailly, 2012, §3B, formulas (3.8)–(3.11), p. 22). On any strictly smaller coordinate torus, the series converges uniformly. Integrating \(|f|^2\) over its independent angular variables removes all products of different multi-indices. Its normalized angular integral is therefore a sum of nonnegative terms containing \(|f(a)|^2\). Integrating the radii with the planar factors \(\rho_j\,d\rho_j\) and then increasing the radii to \(R_j\) proves the stated volume-average estimate. This is the mean-value method in Lebl (2026, Exercise 1.2.10, p. 26; Lemma 5.2.1, p. 161).
+
+Fix \(z\in P(a,r)\). Every point \(w\) on the Cauchy torus \(|w_j-z_j|=\delta_j\) has \(P(w,\delta)\subset P(a,R)\). The center-value bound gives
+\[
+ |f(w)|\le\pi^{-n/2}\left(\prod_j\delta_j^{-1}\right)
+                   \|f\|_{L^2(P(a,R))}.
+\]
+Cauchy’s derivative formula on that torus supplies the additional factor
+\(\alpha!\prod_j\delta_j^{-\alpha_j}\), proving the explicit derivative estimate.
+
+For weak regularity, choose any relatively compact open set \(V\Subset\Omega\), and a smooth compactly supported \(\chi\) in \(\Omega\) equal to one on a neighborhood of \(\overline V\). Extend \(v=\chi u\) by zero and put \(u_\varepsilon=\rho_\varepsilon*v\), where \(\rho_\varepsilon\) is a smooth, nonnegative approximate identity supported in a ball of radius \(\varepsilon\). Distributional differentiation commutes with convolution (Hörmander, 1990, §4.1, pp. 88–90). The derivatives \(\bar\partial_jv=(\bar\partial_j\chi)u\) vanish on a fixed neighborhood of \(\overline V\); hence all \(\bar\partial_j u_\varepsilon\) vanish on \(V\) for small \(\varepsilon\). These smooth functions are holomorphic there by the Cauchy–Riemann criterion and iterated Cauchy formula (Demailly, 2012, pp. 22–24).
+
+Since \(v\in L^2(\mathbb R^{2n})\), translation continuity and
+\[
+ \|\rho_\varepsilon*v-v\|_2
+ \le\int\rho_\varepsilon(h)\,
+                   \|v(\cdot-h)-v\|_2\,dh
+\]
+give \(u_\varepsilon\to u\) in \(L^2(V)\). On any compact subset of \(V\), uniformly sized polydiscs fit inside \(V\). The center-value estimate applied to \(u_\varepsilon-u_\eta\) makes this family uniformly Cauchy there; applying the derivative estimate on nested polydiscs does the same for every fixed derivative. The local uniform limit is holomorphic by the Cauchy formula, and its \(L^2\) limit identifies it with \(u\) almost everywhere. Such representatives agree on overlaps: a continuous function zero almost everywhere cannot be nonzero at a point, since a small neighborhood would then have positive measure. They therefore glue to a unique holomorphic representative on \(\Omega\).
 \end{proof}
-\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}multipliers-\allowbreak{}and-\allowbreak{}exponential-\allowbreak{}solutions-\allowbreak{}of-\allowbreak{}convolution-\allowbreak{}systems.\allowbreak{}md:\allowbreak{}606-\allowbreak{}606}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 59, 10 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitliterature{Lebl’s mean-value and Bergman-space argument (2026, pp. 26, 160–161) supplies the square-norm method; Demailly’s polydisc Cauchy formulas (2012, pp. 22–24) give the derivatives and holomorphic limit. Combining these with the distributional convolution identities in Hörmander (1990, pp. 88–90) proves the weak regularity assertion. The explicit two-polydisc constant and the complete mollification argument are assembled above; none of those individual passages is claimed to state the whole package.}
+\unitread{Jiří Lebl (2026, version 4.4, 31 May), Tasty Bits of Several Complex Variables: A Whirlwind Tour of the Subject, Exercise 1.2.10, p. 26; §5.2, Lemma 5.2.1 and ensuing Bergman-space completeness argument, pp. 160–161; Jean-Pierre Demailly (2012, 21 June), Complex Analytic and Differential Geometry, Chapter I, §3B, formulas (3.6)–(3.11), p. 22; local uniform closure, p. 23; differential identity (3.14) and following Cauchy–Riemann equivalence, p. 24; Lars Hörmander (1990, second edition; 2003 reprint inspected), The Analysis of Linear Partial Differential Operators I, §3.1, Cauchy formula (3.1.11), pp. 62–63; §4.1, pp. 88–90, especially (4.1.2), Theorems 4.1.4–4.1.5; §4.4, Theorems 4.4.1–4.4.2, pp. 110–111}
+\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}multipliers-\allowbreak{}and-\allowbreak{}exponential-\allowbreak{}solutions-\allowbreak{}of-\allowbreak{}convolution-\allowbreak{}systems.\allowbreak{}md:\allowbreak{}606-\allowbreak{}606}
 \unituses{\ref{ma:polydisk-cauchy-power-series}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
 
 \section{Integrated halfspace kernels}

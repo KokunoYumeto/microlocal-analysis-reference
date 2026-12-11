@@ -1,0 +1,45 @@
+# The units reworked against their sources and checked
+
+This folder holds the units of the reference that have been reworked against their sources and checked, as the site
+([the list](https://kokunoyumeto.github.io/microlocal-analysis-reference/rework/index.html)) and the PDF ([`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-11/MA_REFERENCE.pdf), attached to a release) print them.
+
+**The rework.** Since 8 December 2026 a rework run (GPT-6 Astra (OpenAI), ChatGPT Pro mode; run SER_PDE_MICROLOCAL, continued in later sessions) takes the 25,865 units of the
+reference one at a time, in the reading order. For each unit it compares the lessons' text and the text of the integration pass of
+4 to 7 December 2026 with the human source the unit is credited to, read at its locator; establishes the correct statement and
+proof; and writes both in full, in LaTeX, to the standard of the Stacks project.
+
+**When a unit counts as done.** The run's prompt: "A unit counts once it has its complete and checked row in `REWORK.jsonl` and
+the check event of a separate worker of this run who did not write it." The row holds the statement and the proof in full LaTeX;
+which text each comes from, or that it is new; the source and the exact locator read; the outcome (correct as the lessons have
+it; the pass's change kept; corrected, with the reason); and the check event of the separate worker, who checks "the statement
+against the source and the proof, the proof step by step, and the LaTeX". A check script of the run tests every row at every
+checkpoint for its form: the mathematics in LaTeX, a source with its locator, the separate check present.
+
+**What is here: checkpoint 59 of 10 December 2026.** The run had done 2,995 of the 25,865 units; 2,994 of them are here:
+
+- 2,038 correct as the lessons had them, 316 with the integration pass's change kept, 640 corrected;
+- 2,976 kept as units of their own, 18 presented with another unit that states the same;
+- their strongest check by a worker other than the writer: an independent re-proof for 2,255, a targeted proof check for 739;
+  143 of them were checked by two or more workers.
+
+1 accepted unit is held back until the run's row is corrected; `HELD_BACK.tsv` gives the reason for each, and it keeps the lessons' text meanwhile.
+In 11 units the run's LaTeX had a literal `&` or Markdown headings and bold, which are set as LaTeX with the same words (33 places, listed in `LATEX_FIXES.tsv`).
+Before publication a script (`rework_overlay.py`, written by Claude Opus 5.5 at effort max) tested each unit again: its row
+complete, its LaTeX free of Unicode stand-ins for mathematics, its source with a locator, the check event of a worker other than
+its writer, and nothing in its title, statement, proof or literature note that LaTeX reads otherwise than written
+(`rework_sweep.py`). No unit has been reviewed by a human expert, and none has a formal proof.
+
+The other 22,871 units still show the lessons' text of 2 December 2026, unchanged. The site, the PDF and this folder are brought up
+to date as the rework goes on.
+
+## Files
+
+- `rework.csv`, `rework.json`: every reworked unit: tag, label, title, outcome, statement and proof (LaTeX), the sources read with
+  their locators, the literature note, origin and source class, corrections with their reasons, its place in the series, run and
+  checkpoint.
+- `rework_checks.csv`, `rework_checks.json`: every check event of these units: date, who, the worker, type, outcome, finding.
+- `HELD_BACK.tsv`: accepted units not published, with the reason.
+- `LATEX_FIXES.tsv`: every mechanical fix of the run's LaTeX: unit, field, kind, the text before and after.
+- `REWORK.json`: the counts.
+
+The run's records keep the addresses of the copies it read; they are not reproduced here.
