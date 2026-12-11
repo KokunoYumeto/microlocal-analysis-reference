@@ -59,7 +59,11 @@ rework goes on.
 ## What comes next
 
 A series of volumes written from this reference, each result placed in the human literature first and its open sources linked, for
-[Hexagon](https://hexagonmath.org); its first volume is being written.
+[Hexagon](https://hexagonmath.org); its volumes are being written.
+
+Volume 19, *Spectral asymptotics and arithmetic*, is in [`volumes/19/`](volumes/19/) as the writing run (GPT-6 Astra (OpenAI), ChatGPT
+Pro mode; run SER_PDE_MICROLOCAL_6) left it at its checkpoint 66 (11 December 2026): the PDF (60 pages) and its LaTeX, with the 65
+rows of the run's arithmetic rework and their review files. It is a manuscript in preparation, and whole-volume refereeing is open.
 
 ## The PDF and the data, in detail
 
