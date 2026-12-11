@@ -12,7 +12,7 @@ the published work it comes from at the exact place, and the checks it has had. 
 - **On the web:** a page for every section of the 64 chapters. Every result has a permanent tag and its own address, in the manner of
   the Stacks project, such as [t/00K1](https://kokunoyumeto.github.io/microlocal-analysis-reference/t/00K1/); the search covers the whole
   text.
-- **As a PDF:** [`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-11/MA_REFERENCE.pdf), 16,303 pages (80 MB), with the same text as the web pages. It is attached to the release [`pdf-2026-12-11`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/tag/pdf-2026-12-11), because GitHub's API, by which this repository is now updated, does not take a file of that size in a commit; [`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) is still the PDF of 2 December 2026, without the rework.
+- **As a PDF:** [`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-11/MA_REFERENCE.pdf), 16,392 pages (97 MB), with the same text as the web pages. It is attached to the release [`pdf-2026-12-11`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/tag/pdf-2026-12-11), because GitHub's API, by which this repository is now updated, does not take a file of that size in a commit; [`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) is still the PDF of 2 December 2026, without the rework.
 - **The text:** the lessons' own text of 2 December 2026, except 2,994 units that the rework described below had reworked against
   their sources and checked by 10 December 2026; each unit says which it is.
 - **As data:** [every unit, use, credit and check](https://kokunoyumeto.github.io/microlocal-analysis-reference/data/), as CSV and JSON.
@@ -63,11 +63,11 @@ A series of volumes written from this reference, each result placed in the human
 
 ## The PDF and the data, in detail
 
-[`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-11/MA_REFERENCE.pdf) (16,303 pages, in the release [`pdf-2026-12-11`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/tag/pdf-2026-12-11)) is the reference as far as the review
+[`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-11/MA_REFERENCE.pdf) (16,392 pages, in the release [`pdf-2026-12-11`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/tag/pdf-2026-12-11)) is the reference as far as the review
 has reached, with the 2,994 units reworked by 10 December 2026 set in the rework's text (since 11 December 2026): 64 chapters with
 25865 units, 16,803 of them with their proofs, and 2653
 restatements listed under the unit that is their home. It is the review's final return of 1 December 2026 with the reading pass over every lesson of the reference (364 lesson files) taken in
-(READING_REFERENCES, from its checkpoint ?, 2 December 2026): the pass decided every record the review had left, as 2,607 new units and 898
+(READING_REFERENCES, its final return of 2 December 2026, 16:01 UTC): the pass decided every record the review had left, as 2,607 new units and 898
 restatements under their homes; the lessons' 1,762 exercises were placed by script after the units before them.
 
 **The same units as web pages:** [kokunoyumeto.github.io/microlocal-analysis-reference](https://kokunoyumeto.github.io/microlocal-analysis-reference/), a page
@@ -104,7 +104,7 @@ characters, as in the Stacks project (`Tag MA 00K1`, cited as [MA, Tag 00K1]), w
   text brings (Cyrillic runs in T2A). The PDF builds with pdfLaTeX with no errors and no undefined references, and has no overfull boxes beyond 2pt. Formulas written for
   MathJax are set as LaTeX sets them (a display with one `\tag` as `equation*`, blank lines inside displays removed,
   Unicode symbols declared), with the same mathematics. A display wider than the line is scaled down to the line (the
-  list is in [`assembled/FITTED_DISPLAYS.txt`](assembled/FITTED_DISPLAYS.txt)). A figure in SVG is named, not drawn.
+  list is in [`assembled/FITTED_DISPLAYS.txt`](assembled/FITTED_DISPLAYS.txt)). The lessons' figures are drawn from their files in the public lessons repository ([open-math-courses-public](https://github.com/KokunoYumeto/open-math-courses-public), commit `46b3d847`): 222 figures from 194 files, in [`assembled/figures/`](assembled/figures/), 69 of them PNG as they are and 125 SVG printed to PDF by headless Chrome; the web pages show the same files.
 - The lessons themselves are untouched; who wrote each lesson is recorded in the courses' own manifests.
 
 ## How it is built
