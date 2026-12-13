@@ -1,0 +1,499 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,longtable,array,calc,geometry,microtype}
+\geometry{left=25mm,right=25mm,top=23mm,bottom=20mm}
+\microtypesetup{expansion=false}
+\usepackage[hidelinks,unicode]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{5em}
+\providecommand{\tightlist}{}
+\providecommand{\pandocbounded}[1]{#1}
+\providecommand{\real}{\mathbb{R}}
+\usepackage{amsthm}
+\newtheorem{lemma}{Proposition}
+\begin{document}
+\noindent\textsc{Hexagon Mathematical Reference}\hfill\textsc{Volume 09}
+\section*{Time samples, algebraic frequencies and invariant tori}
+A constant matrix determines a continuous flow. Observing that flow at equally spaced times produces a matrix recurrence. Whether a zero test can be applied depends on which data are algebraic and on whether the observation concerns the sample times or the entire trajectory. For the free Schrödinger evolution on a rectangular torus, arithmetic separation of its quadratic frequencies also controls how long a quartic observation must be averaged. An effective algebraic divisor bound also gives an explicit analytic inverse for a two-frequency transport equation, with bounds for every mixed derivative. A quadratic twist Hamiltonian then supplies invariant Lagrangian tori with a prescribed algebraic frequency and a perturbation-linear displacement bound.
+
+AI-produced by GPT-6 Astra (OpenAI), ChatGPT Pro mode, 8--11 December 2026. The project material was prepared by Claude Opus 5.5 (Anthropic) at effort max, 7 December 2026. This volume is dedicated to the public domain under CC0 1.0. The authors of the cited works retain their rights in those works.
+
+\textbf{Calculations and corrections in this volume.} The reverse encoding for sampled recurrences appears on page \pageref{ALPOGE-ODE-REALIZATION}. The rectangular-torus observation interval appears on page \pageref{ALPOGE-DECOUPLE-RECTANGULAR}.
+
+\section{Sampled linear flows}\label{sampled-linear-flows}
+
+\subsection{Sampled affine-subspace reachability with an algebraic transition}\label{sampled-affine-subspace-reachability-with-an-algebraic-transition}
+
+\label{ALPOGE-ODE-SAMPLED-ZEROS}
+
+\textbf{Statement.} Let \(x'(t)=Ax(t)\), \(x(0)=x_0\), with samples at \(t_n=t_0+nh\), \(n\in\mathbb N_0\), \(h>0\) and \(t_0\ge0\). Suppose the transition \(M=e^{hA}\), the sampled initial vector \(v=e^{t_0A}x_0\), and the coefficients of an affine target \(Cx=b\) are supplied exactly as algebraic numbers, or can be computed in that representation. From the December Skolem premise one can compute the complete set of indices with \(Cx(t_n)=b\) as a finite set together with finitely many arithmetic progressions. It follows that first reachability, infinitely many visits and eventual avoidance of the target are decidable.
+
+\textbf{Proof.} The exponential semigroup law gives \(x(t_n)=M^nv\). Adjoin a constant coordinate, using \(T=\operatorname{diag}(M,1)\), \(w=(v,1)\), and take the rows of \((C,-b)\) as observation functionals on \(T^nw\). Choose a rational basis for a number field containing these finitely many data. In that basis multiplication by each scalar is a rational matrix, so every rational coordinate of each discrepancy is a rational linear functional of powers of one rational matrix applied to a rational vector. Denote these scalar sequences by \(a_{j,n}\). Simultaneous vanishing is equivalent to \(z_n=\sum_j a_{j,n}^2=0\) because all coordinates are rational. The tensor identity \((R^nw')\otimes(R^nw')=(R\otimes R)^n(w'\otimes w')\) writes \(z_n=dU^nu\) with rational \(d,U,u\). Choose positive integers \(D,B,E\) clearing denominators of \(U,d,u\), respectively. Then \(BE D^n z_n=(Bd)(DU)^n(Eu)\) is integer-valued and satisfies the monic integral characteristic recurrence of \(DU\) by Cayley--Hamilton. Its first terms and coefficients are effective. In the pack's zero-test representation the coefficient list is ordered from the most recent lag to the oldest. Apply its computable zero-set map and read off the least member or an unbounded progression. A recorded pair with zero step represents a singleton under the declaration's natural-number remainder convention. The empty collection of equations gives the full index set directly.
+
+\textbf{Human sources.} P. C. Bell, J.-C. Delvenne, R. M. Jungers and V. D. Blondel, \emph{The continuous Skolem-Pisot problem}, Theorem 6, relates scalar differential equations, exponential polynomials and hyperplane reachability. J. Ouaknine and J. Worrell, \emph{On the Positivity Problem for Simple Linear Recurrence Sequences}, §2, gives matrix and recurrence representations. \href{https://arxiv.org/pdf/0809.2189}{Bell and coauthors} · \href{https://arxiv.org/pdf/1309.1550}{Ouaknine--Worrell}
+
+\textbf{Arithmetic input and credit.} L. Alpöge and a collaborator, 7 December 2026, supplied statements at \url{https://alpo.ge/statements_only}. The project takes the zero decision and zero-set assertion from SkolemProblem.lean, lines 20--37 and 172--181. Its admitted statement fixes the arithmetic premise. The field-coordinate reduction, simultaneous equations and exact requirement on the offset are derived here. \href{https://alpo.ge/statements_only.tar.gz}{Statement archive}
+
+\subsection{Sampled polyhedral safety under the precise sign hypotheses}\label{sampled-polyhedral-safety-under-the-precise-sign-hypotheses}
+
+\label{ALPOGE-ODE-SAMPLED-SIGNS}
+
+\textbf{Statement.} For a given orbit \(x_n=M^nv\), let \(P=\{x:Cx\le b\}\) be a real polyhedron. Suppose each discrepancy \(s_{i,n}=b_i-c_i^TM^nv\) has an effectively given rational scalar recurrence with rational initial values. This holds, in particular, for rational \(M,v,C,b\). For each discrepancy, remove any finite zero-root transient and use a recurrence covered by the December sign premise. Sufficient conditions on the resulting recurrence are a squarefree characteristic polynomial, or order at most five. The premise also covers the specified dominant-class promises below. Then the questions \(\forall n,\ x_n\in P\) and \(\exists N\ \forall n\ge N,\ x_n\in P\) are decidable. Strict versions, with each defining inequality strict, are decidable under the same hypotheses together with the December zero-set premise.
+
+\textbf{Proof.} An effectively given rational recurrence can be realized by its rational companion matrix, initial window and output. Clearing denominators as in the preceding result multiplies each term by \(BD^n\) for positive integers \(B,D\). Equivalently, a monic annihilator \(p\) of degree \(k\) changes to \(D^kp(X/D)\), so order, root multiplicities, dominance by modulus and signs are preserved. If \(p(X)=X^e q(X)\) with \(q(0)\ne0\), the shift operator \(E\) gives \(q(E)s_{i,n+e}=0\). Check the initial \(e\) terms directly for universal safety. A zero tail is decided directly. A minimal rational annihilator may be computed by linear equations on successive rational observation windows, verified for the full sequence using its given annihilator. Thus unobserved or cancelled modes need not inflate the order. An affine offset adds a possible constant mode before minimization. Distinct continuous frequencies can also have identical sampled roots when \(h(\lambda-\mu)\in2\pi i\mathbb Z\).
+
+The sign premise takes integer coefficient and initial lists of the same length, with nonzero constant term. For \(s_{n+k}=\sum_{j=0}^{k-1}a_j s_{n+j}\) it takes \((a_0,\ldots,a_{k-1})\), ordered oldest to newest. The zero-set map uses \((a_{k-1},\ldots,a_0)\) with the same chronological initial window. Reverse the coefficient list when calling both maps for strict safety. Apart from the two elementary sufficient conditions stated above, it supplies the following promises, with the definitions in SkolemPositivity.lean, lines 67--173. Take the prescribed period \(L\) for the list length. On every residue class \(r\) write the nonzero subsequence in distinct-base form \(s_{Lm+r}=\sum_j Q_j(m)\beta_j^m\). The promise may be that all dominant polynomials are constant, that every class is stable or oscillating in the file's sense, or that every class is tame. With \(J\) the indices of maximal modulus, the count used in tameness is \(d=\sum_{j\in J}(1+\deg Q_j)\). Tameness permits a stable or oscillating class, \(d\le5\), \(d=7\), or \(d=6\) outside the file's critical class with parameter \(7\). Explicitly put \(R=\max_j|\beta_j|\), \(D=\max_{j\in J}\deg Q_j\), \(F(x,m)=\Re\sum_{j\in J}Q_j(x)\beta_j^m\) and \(G(m)=\Re\sum_{j\in J}[X^D]Q_j(X)\,\beta_j^m\). Stability means \(\exists X_0\in\mathbb R\ \forall x\ge X_0\ \forall m\in\mathbb N_0,\ F(x,m)\ge0\). Oscillation here means \(\exists m\in\mathbb N_0,\ G(m)<0\). The excluded critical form at count six requires \(|\lambda|=|z|=1\), \(a,b,c\in\mathbb R\), \(a>0\), \(0<|b|<7a\), and, for every \(x\in\mathbb R\), \(m\in\mathbb N_0\), \[
+ F(x,m)=R^m\big[(ax+c)(1-\Re(\lambda^m/z))+b\,\Im(\lambda^m/z)\big].
+\] Existence of such parameters is the file's critical predicate. The stable and oscillating alternatives still suffice if the critical predicate holds. The promise concerns every nonzero residue-class form. On any of these domains the announced decision functions test universal and eventual nonnegativity. Apply them to each row. The maximum of finitely many eventual thresholds suffices for the intersection. Strict safety requires in addition that each zero set be empty, or finite for eventual safety. A zero-set map applied to a sum of squares tests equalities; that construction discards the signs of individual algebraic observations. Arbitrary simultaneous existential inequalities impose a different quantifier and receive no decision procedure from this argument.
+
+\textbf{Human sources.} J. Ouaknine and J. Worrell, \emph{Positivity Problems for Low-Order Linear Recurrence Sequences}, §2, already prove both decisions through order five. Their \emph{Ultimate Positivity is Decidable for Simple Linear Recurrence Sequences}, Theorem 4.3, already covers eventual nonnegativity at every simple order. Their \emph{On the Positivity Problem for Simple Linear Recurrence Sequences}, §1, gives universal nonnegativity through simple order nine. \href{https://arxiv.org/pdf/1307.2779}{Low order} · \href{https://arxiv.org/pdf/1309.1914}{Ultimate positivity} · \href{https://arxiv.org/pdf/1309.1550}{Simple positivity}
+
+\textbf{Arithmetic input and credit.} L. Alpöge and a collaborator, 7 December 2026, supplied statements at \url{https://alpo.ge/statements_only}. The extension of universal positivity to every simple order and the additional class promises use SkolemPositivity.lean, lines 96--173 and 185--213. Its sign convention includes zero. The zero-set input for strict inequalities uses SkolemProblem.lean, lines 33--37. Both files give admitted declarations. \href{https://alpo.ge/statements_only.tar.gz}{Statement archive}
+
+\subsection{Algebraic generators and algebraic sampling times}\label{algebraic-generators-and-algebraic-sampling-times}
+
+\label{ALPOGE-ODE-ALGEBRAIC-TIMES}
+
+\textbf{Statement.} Let \(A,x_0,c,b\) have algebraic entries and let \(f(t)=c^Te^{tA}x_0-b\). One can compute all its nonzero real algebraic zero times, unless \(f\) vanishes identically, which can also be decided. In particular, on an arithmetic sampling grid with real algebraic \(t_0\ge0\) and \(h>0\) algebraic, the entire sampled zero set is computable independently of the December premise. Algebraicity of the generator and of the sampling step does not generally give an algebraic transition matrix.
+
+\textbf{Proof.} Compute the generalized eigenspaces over a splitting field. On the space associated with \(\lambda\), write \(A=\lambda I+N\), where \(N^k=0\) for some \(k\). The exponential on this space is \(e^{\lambda t}\sum_{j=0}^{k-1}t^jN^j/j!\). Group distinct eigenvalues, incorporate the constant threshold at exponent zero, and discard zero polynomials. This gives \(f(t)=\sum_\lambda P_\lambda(t)e^{\lambda t}\) with computable algebraic coefficients. If none remain, every time is a zero. Otherwise, at every nonzero algebraic \(t\) the exponents \(\lambda t\) are distinct algebraic numbers. Lindemann--Weierstrass gives linear independence of their exponentials over the algebraic numbers. Thus \(f(t)=0\) precisely when every \(P_\lambda(t)=0\). The nonzero real roots of their polynomial greatest common divisor are a finite computable set. At \(t=0\) directly evaluate \(c^T x_0-b\), since all exponentials then agree. For each candidate \(t\), test exactly whether \((t-t_0)/h\) is a nonnegative integer. Conversely, the one-dimensional algebraic input \(A=(1)\), \(h=1\) gives \(M=(e)\), with transcendental entry. Indeed the samples \(e^n\) admit no nonzero rational characteristic polynomial, since such a polynomial would vanish at \(e\).
+
+\textbf{Human sources.} Bell, Delvenne, Jungers and Blondel, \emph{The continuous Skolem-Pisot problem}, Theorems 6 and 8, give the exponential-polynomial representation and the common-root exception. J.-H. Evertse, \emph{Transcendence results}, §4.2, Theorem 4.9 and Corollary 4.10, gives the required Lindemann--Weierstrass theorem in Baker's formulation. \href{https://arxiv.org/pdf/0809.2189}{Bell and coauthors} · \href{https://pub.math.leidenuniv.nl/~evertsejh/dio14-4.pdf}{Evertse}
+
+\textbf{Arithmetic input and credit.} This algorithm uses classical transcendence and effective algebraic arithmetic. The exceptional sample at time zero and the exact test for membership in the offset grid are part of the derivation here.
+
+\subsection{Realizing a discrete recurrence by a sampled real flow}\label{realizing-a-discrete-recurrence-by-a-sampled-real-flow}
+
+\label{ALPOGE-ODE-REALIZATION}
+
+\textbf{Statement.} Given a rational linear recurrence and its initial window, one can separate a finite prefix and represent its remaining sequence as a real linear observation of \(e^{nG}w\), sampled at integer times, with a rational time-one map. The generator has an explicit expression in logarithms of nonzero algebraic numbers. Up to this finite prefix, sampled hyperplane reachability with an exact rational transition therefore includes the full rational discrete zero problem.
+
+\textbf{Proof.} Factor a monic rational annihilator as \(X^e q(X)\), \(q(0)\ne0\). The tail starting at index \(e\) satisfies the recurrence for \(q\) by the shift calculation. The constant-polynomial case gives a zero tail. For a positive-degree \(q\) its rational companion matrix \(T\) is invertible. If \(J=\lambda I+N\) is a Jordan block with \(N^k=0\), a complex logarithm of it is \[
+ L_J=(\log\lambda)I+\sum_{j=1}^{k-1}\frac{(-1)^{j+1}}{j}(N/\lambda)^j .
+\] Choose any specified logarithm of each eigenvalue, conjugate the block sum back to obtain \(L\), and write \(L=U+iV\) with real matrices. Since exponentiation respects realification, \[
+ G=\begin{pmatrix}U&-V\\ V&U\end{pmatrix},\qquad e^G=\operatorname{diag}(T,T).
+\] Use initial vector \((w,0)\) for the tail window \(w\) and observe its first coordinate. The first block at time \(n\) equals \(T^nw\). The extra real copy avoids an obstruction already present for \(T=(-1)\), which has no one-dimensional real logarithm. Invertibility of every exponential also explains why a genuine nilpotent transient must be split off. More precisely, any scalar observation of powers of an invertible matrix satisfies its characteristic recurrence with nonzero constant term. Such a sequence is determined backwards by a tail, so an arbitrary nonzero finite prefix followed by an identically zero tail cannot arise this way.
+
+\textbf{Human sources.} J. Gallier, \emph{Logarithms and Square Roots of Real Matrices}, §3, Theorems 3.3 and 3.4, gives existence over the complex numbers and Culver's precise parity criterion over the reals. Bell, Delvenne, Jungers and Blondel, \emph{The continuous Skolem-Pisot problem}, Theorem 6, relates continuous linear orbits to scalar observations. \href{https://www.cis.upenn.edu/~cis6100/matlog.pdf}{Gallier} · \href{https://arxiv.org/pdf/0809.2189}{Bell and coauthors}
+
+\textbf{Arithmetic input and credit.} Realification and the treatment of an initial zero-root transient use linear algebra alone. A decision for the resulting sampled orbit can then use the supplied December Skolem premise.
+
+\subsection{Intersample crossings and invariance of a whole polyhedron}\label{intersample-crossings-and-invariance-of-a-whole-polyhedron}
+
+\label{ALPOGE-ODE-INTERSAMPLE}
+
+\textbf{Statement.} A rational generator, rational initial state, rational halfspace and algebraic sampling grid can yield positive observations at every sample and two boundary crossings between consecutive samples. Universal safety for a single sampled orbit therefore cannot certify continuous safety along that orbit. For a whole closed polyhedron \(P=\{x:Cx\le b\}\), positive invariance of every initial state has separate finite tests. Under a time-step map \(M\) it is equivalent to \(CMx\le b\) for every \(x\in P\). Under the continuous generator \(A\) it is equivalent to \[
+ c_i^T Ax\le0\quad\text{for all }x\in P\text{ with }c_i^Tx=b_i,\quad\text{for each row }i .
+\] Each test is decidable when its matrix and polyhedron data are real algebraic.
+
+\textbf{Proof.} Take \(x(0)=(1,0,0)^T\) and \(x'(t)=(0,x_1(t),2x_2(t))^T\) with coordinates numbered from one. Then \(x(t)=(1,t,t^2)^T\). For \(c=(3/16,-1,1)^T\) the observation is \(c^T x(t)=(t-1/2)^2-1/16\). It is at least \(3/16\) at every nonnegative integer, vanishes at \(1/4\) and \(3/4\), and equals \(-1/16\) at \(1/2\). This generator is nilpotent and even its time-one map is rational.
+
+For the whole-set, discrete test, forward invariance implies the one-step inclusion by definition, and induction proves its sufficiency. For the continuous test, differentiating any active inequality on an orbit in \(P\) at the initial time yields necessity. The tangent cone at \(x\in P\) consists of vectors \(y\) satisfying \(c_i^Ty\le0\) for all active rows. Indeed the inactive inequalities have positive slack and a sufficiently short step along any such \(y\) preserves them, while tangent limits preserve each active constraint. Nagumo's theorem for a closed convex set and a Lipschitz vector field now yields sufficiency. For each row the failure of a criterion is feasibility of finitely many linear constraints including one strict inequality, decidable by linear elimination over real algebraic data. This also treats lower-dimensional and empty polyhedra. For bounded continuous-time reachability of a specified real-algebraic linear ODE, Chonev, Ouaknine and Worrell's Theorem 7 uses Schanuel's conjecture. The integer-time decisions above establish no corresponding all-real-times decision.
+
+\textbf{Human sources.} V. Chonev, J. Ouaknine and J. Worrell, \emph{On the Skolem Problem for Continuous Linear Dynamical Systems}, ICALP 2016, §1 and Theorem 7, specifies the real-algebraic differential equation, real-algebraic initial data, rational interval endpoints and Schanuel hypothesis. Z. Horváth, Y. Song and T. Terlaky, \emph{A Novel Unified Approach to Invariance Conditions for a Linear Dynamical System}, Theorem 2.7 and §3, supplies the tangent-cone criterion and polyhedral discussion. \href{https://doi.org/10.4230/LIPIcs.ICALP.2016.100}{Continuous Skolem} · \href{https://arxiv.org/pdf/1405.5167}{Polyhedral invariance}
+
+\textbf{Arithmetic input and credit.} The polynomial counterexample, finite discrete inclusion test and the application of Nagumo's theorem hold independently of the December assertions. The counterexample uses one fixed initial state and the two whole-set criteria quantify over every initial state in the prescribed set.
+
+\section{Frequency separation and time averages}\label{frequency-separation-and-time-averages}
+
+\subsection{An explicit near-Roth small-divisor constant}\label{an-explicit-near-roth-small-divisor-constant}
+
+\label{ALPOGE-DIOPHANTINE-ROTH}
+
+\textbf{Statement.} Let \(\alpha\) be a specified real algebraic number with primitive irreducible minimal polynomial \(f(X)=\sum_{j=0}^d a_jX^j\in\mathbb Z[X]\) of degree \(d\ge2\). For \(n\ge0\) integral set \(\epsilon=1/(n+1)\), \(A=\sum|a_j|\) and \[
+ U=2^{\,2^{64}(n+1)^6(\lfloor\log_2(d(n+1))\rfloor+2)^5},\quad
+ Q=(3A)^U,\quad
+ C_f=\sum_{j=1}^d j|a_j|(1+|\alpha|)^{j-1}.
+\] Under the December effective Roth premise the positive constant \[
+ \tau=\min\{1,C_f^{-1}Q^{-\max(0,d-2-\epsilon)}\}
+\] satisfies \(\|k\alpha\|_{\mathbb R/\mathbb Z}\ge\tau |k|^{-1-\epsilon}\) for every nonzero integer \(k\). For \(|k|\ge Q\) the inequality holds strictly with constant one.
+
+\textbf{Proof.} Set \(q=|k|\) and take \(p\) to be an integer nearest to \(q\alpha\). For \(q\ge Q\) one has \(\log q\ge U\log(3A)\ge U(1+\log A)\). This is exactly the logarithmic size condition of EffectiveRoth.lean with its natural-number base-two logarithm. It applies to every integer numerator without a coprimality condition. Multiplication of its strict inequality by \(q\) gives the large-denominator conclusion. For every \(q\), the nonzero integer \(q^df(p/q)\) has absolute value at least one, since the irrational minimal polynomial has no rational root. As \(|p/q-\alpha|\le1/(2q)\), the absolute derivative of \(f\) on the segment in question is at most \(C_f\). The mean value theorem yields \(\|q\alpha\|\ge C_f^{-1}q^{1-d}\). For \(q<Q\), divide this by \(q^{-1-\epsilon}\) and minimize the remaining power over \(1\le q<Q\). The definition of \(\tau\) follows. One may alternatively compute the finitely many values of \(q^{1+\epsilon}\|q\alpha\|\) below \(Q\) and take their minimum with one. This is exact algebraic arithmetic; the displayed bound avoids that enumeration.
+
+\textbf{Human sources.} J.-H. Evertse, \emph{Notes on Diophantine Approximation}, §8.1, Theorem 8.1.1 and its proof, gives the classical minimal-polynomial lower bound. S. Jitomirskaya and W. Liu, \emph{Universal reflective-hierarchical structure of quasiperiodic eigenfunctions and sharp spectral transition in phase}, §1, (4), uses the homogeneous distance-to-integers normalization. \href{https://pub.math.leidenuniv.nl/~evertsejh/Roth.pdf}{Evertse} · \href{https://doi.org/10.4171/JEMS/1325}{Jitomirskaya--Liu}
+
+\textbf{Arithmetic input and credit.} L. Alpöge and a collaborator, 7 December 2026, statements at \url{https://alpo.ge/statements_only}, EffectiveRoth.lean, lines 12--21. The admitted project premise supplies the threshold for near-Roth exponents. The integer majorant and its finite-denominator constant are derived here. \href{https://alpo.ge/statements_only.tar.gz}{December statement archive}
+
+\subsection{A quartic time-average estimate on an algebraic rectangular torus}\label{a-quartic-time-average-estimate-on-an-algebraic-rectangular-torus}
+
+\label{ALPOGE-DECOUPLE-RECTANGULAR}
+
+\textbf{Statement.} On \((\mathbb R/2\pi\mathbb Z)^2\) with normalized Haar measure let \(P=-\partial_{x_1}^2-\alpha\partial_{x_2}^2\), where \(\alpha>0\) is algebraic irrational. For a trigonometric polynomial \(g\) with Fourier support \(|k|_\infty\le N\), \(N\ge1\), put \(u(t)=e^{-itP}g\). With the preceding \(\epsilon,\tau\), define \(\Delta_N=\tau(2N^2)^{-1-\epsilon}\). If \(T\ge2\pi/\Delta_N\), then \[
+ \int_0^T\!\int_{\mathbb T^2}|u(t,x)|^4\,dx\,dt\le8T\|g\|_2^4 .
+\] More precisely, the normalized time integral differs from its infinite-time resonant mean \(\mathcal M(g)\) by at most \(2\pi\mathcal M(g)/(T\Delta_N)\), where \(0\le\mathcal M(g)\le4\|g\|_2^4\). For a physical rectangular torus of side lengths \(L_1,L_2\), use \(\alpha=(L_1/L_2)^2\) and multiply the displayed sufficient observation time by \(L_1^2/(4\pi^2)\) for the standard Laplacian.
+
+\textbf{Proof.} Write \(a_k=\widehat g(k)\), \(Q(k)=k_1^2+\alpha k_2^2\). The spatial Fourier coefficient of \(u^2\) at \(\ell\) is \(\sum_\omega b_{\ell,\omega}e^{-it\omega}\), where \[
+ b_{\ell,\omega}=\sum_{k+l=\ell,\ Q(k)+Q(l)=\omega}a_ka_l,\qquad
+ \mathcal M(g)=\sum_{\ell,\omega}|b_{\ell,\omega}|^2 .
+\] For equal energies, irrationality forces the two integer coordinate sums of squares to coincide separately. In each coordinate the sum and sum of squares fix the unordered pair, hence there are at most four ordered pairs at fixed \(\ell,\omega\). Cauchy--Schwarz and summation yield \(\mathcal M(g)\le4(\sum|a_k|^2)^2\). At fixed \(\ell\) two unequal energies differ by \(p+\alpha q\) for integers \(p,q\), with \(|q|\le 2N^2\). At \(q=0\) the difference has modulus at least one. Otherwise the small-divisor estimate gives a gap at least \(\Delta_N\). Integrate the squared exponential sum over \([0,T]\). Diagonal pairs contribute \(T\sum|b_{\ell,\omega}|^2\). The remaining terms are a difference of two bilinear sums with denominators \(i(\omega-\omega')\), one evaluated at the modulated coefficients \(b_{\ell,\omega}e^{-iT\omega}\) and one at the original coefficients. Montgomery--Vaughan's separated Hilbert inequality bounds each by \((\pi/\Delta_N)\sum|b_{\ell,\omega}|^2\). Parseval in space and summation in \(\ell\) give the claimed error and also prove that \(\mathcal M(g)\) is the limiting mean. At the stated threshold the error is at most that mean, giving the factor eight. On the physical torus the angular energies are \((2\pi/L_1)^2Q(k)\), proving the time conversion with normalized volume. This argument requires the polynomial lower bound for a single linear form. It does not invoke the stronger logarithmic metric conditions used for other exponents in the long-time Strichartz literature.
+
+\textbf{Human sources.} H. L. Montgomery and R. C. Vaughan, \emph{Hilbert's inequality}, Theorem 2, (1.6), and Corollary 2, give the separated-frequency bilinear estimate. Y. Deng, P. Germain and L. Guth, \emph{Strichartz estimates for the Schrödinger equation on irrational tori}, §§1.3--1.4, states the rectangular normalization and its generic Diophantine conditions (D1)--(D2). The elementary fourth-moment estimate here is obtained from momentum, energy and separated frequencies. \href{https://personal.science.psu.edu/rcv4/personal/Publications/s2-8-1-73.pdf}{Montgomery--Vaughan} · \href{https://arxiv.org/pdf/1702.05618}{Deng--Germain--Guth}
+
+\textbf{Arithmetic input and credit.} L. Alpöge and a collaborator, 7 December 2026, statements at \url{https://alpo.ge/statements_only}, EffectiveRoth.lean. Its admitted effective bound supplies \(\tau\) at exponent \(1+\epsilon\). The spectral time threshold, the multiplicity bound and the numerical fourth-moment constant are derived here. \href{https://alpo.ge/statements_only.tar.gz}{December statement archive}
+
+\section{Analytic transport with algebraic frequencies}\label{analytic-transport-with-algebraic-frequencies}
+
+\subsection{An explicit analytic inverse for a two-frequency algebraic transport equation}\label{an-explicit-analytic-inverse-for-a-two-frequency-algebraic-transport-equation}
+
+\label{ALPOGE-COHOMOLOGICAL-ALGEBRAIC}
+
+\textbf{Statement.} Let \(P(X)=\sum_{j=0}^d a_jX^j\in\mathbb Z[X]\) be primitive and irreducible over \(\mathbb Q\), of degree \(d\ge2\), and let \(\alpha\in\mathbb R\) satisfy \(P(\alpha)=0\). Fix an integer \(n\ge0\), and define \[
+ \varepsilon=\frac1{n+1},\qquad A=\sum_{j=0}^d|a_j|,\qquad
+ U=2^{\,2^{64}(n+1)^6(\lfloor\log_2(d(n+1))\rfloor+2)^5},
+ \qquad Q=(3A)^U,
+\] \[
+ C_P=\sum_{j=1}^d j|a_j|(1+|\alpha|)^{j-1},\qquad
+ \tau=\min\{1,C_P^{-1}Q^{-\max(0,d-2-\varepsilon)}\}.
+\] Use the effective Roth statement of L. Alpöge and a collaborator, 7 December 2026, admitted as a theorem in this project. Then \(A\ge1\), \(C_P>0\), \(0<\tau\le1\), and \[
+ \|q\alpha\|_{\mathbb R/\mathbb Z}\ge\tau |q|^{-1-\varepsilon}
+ \quad(0\ne q\in\mathbb Z),
+\] where \(\|x\|_{\mathbb R/\mathbb Z}=\min_{p\in\mathbb Z}|x-p|\). In particular all nonzero lattice vectors \(k=(m,\ell)\in\mathbb Z^2\) satisfy \[
+ |m+\ell\alpha|\ge\tau |k|_1^{-1-\varepsilon},
+ \qquad |k|_1=|m|+|\ell|.
+\] Let \(r>0\), put \[
+ S_r=\{\theta\in\mathbb C^2:\max_{j=1,2}|\operatorname{Im}\theta_j|<r\},
+\] and let \(F\) be holomorphic on \(S_r\), \(2\pi\)-periodic in each coordinate, with \[
+ M=\|F\|_r:=\sup_{\theta\in S_r}|F(\theta)|<\infty,
+ \qquad (2\pi)^{-2}\int_{[0,2\pi]^2}F(x)\,dx=0.
+\] There is a unique holomorphic function \(u\) on \(S_r\), \(2\pi\)-periodic in each coordinate and with zero mean on the real torus, such that \[
+ (\partial_{\theta_1}+\alpha\partial_{\theta_2})u=F.
+\] For every multi-index \(\beta\in\mathbb N_0^2\), with \(p=|\beta|\), and every \(0<\delta<r\), it obeys the explicit estimate \[
+ \|\partial^\beta u\|_{r-\delta}
+ \le \frac{4e^\delta\Gamma(p+3+\varepsilon)}
+ {\tau\,\delta^{p+3+\varepsilon}}\,M.
+\] Here \(\partial^\beta\) denotes holomorphic coordinate differentiation. No boundedness of \(u\) on the full strip is asserted; the displayed estimate bounds every derivative on every strictly smaller strip.
+
+\textbf{Proof.} First check the arithmetic constant against the precise admitted source. In \(\mathrm{EffectiveRoth.lean}\), the threshold function at lines 12--13, with degree argument \(d\) and parameter \(n\), is exactly \(U\); its natural-number base-two logarithm is the floor logarithm used above. Lines 15--20 give, for every integer \(p\) and positive integer \(q\), \[
+ \log q\ge U(1+\log A)
+ \quad\Longrightarrow\quad
+ |\alpha-p/q|>q^{-2-\varepsilon}.
+\] The polynomial support sum in that statement equals \(A\), and irreducibility over the rationals, the degree condition and the real-root hypothesis all hold here. There is no coprimality restriction. This is the one admitted arithmetic input, credited to L. Alpöge and a collaborator, 7 December 2026; the statement-only file is not being represented as a checked proof.
+
+The nonzero leading coefficient implies \(A\ge1\) and \(C_P>0\). Since \(\log3>1\), every integer \(q\ge Q\) satisfies \[
+ \log q\ge U\log(3A)\ge U(1+\log A).
+\] Choose a nearest integer \(p\) to \(q\alpha\). The admitted inequality, multiplied by \(q\), yields \[
+ \|q\alpha\|_{\mathbb R/\mathbb Z}>q^{-1-\varepsilon}
+ \qquad(q\ge Q).
+\] For the remaining denominators use the integer-polynomial method in J.-H. Evertse, \emph{Notes on Diophantine Approximation}, Section 8.1, Theorem 8.1.1 and its complete proof, printed p.~65. The following derivative constant is our explicit variant of his conjugate-factor estimate. For every integer \(q\ge1\), \[
+ q^dP(p/q)=\sum_{j=0}^d a_jp^jq^{d-j}
+\] is an integer and is nonzero: otherwise the irreducible rational polynomial \(P\), of degree at least two, would have a rational root. Thus \(|P(p/q)|\ge q^{-d}\). The nearest-integer choice gives \(|p/q-\alpha|\le(2q)^{-1}\), so the entire real segment between these points lies in \(\{|x|\le1+|\alpha|\}\). On that segment, \[
+ |P'(x)|\le\sum_{j=1}^d j|a_j|(1+|\alpha|)^{j-1}=C_P.
+\] The real mean value theorem, with \(P(\alpha)=0\), therefore proves \[
+ \|q\alpha\|_{\mathbb R/\mathbb Z}
+ =q|p/q-\alpha|\ge C_P^{-1}q^{1-d}.
+\] For \(1\le q<Q\), comparison with \(q^{-1-\varepsilon}\) amounts to the bound \[
+ q^{2+\varepsilon-d}\ge Q^{-\max(0,d-2-\varepsilon)}.
+\] If the exponent on the left is nonnegative, the left side is at least one. If it is negative, use \(q<Q\) and the decreasing power function. This proves the claimed lower bound for all positive integers; the distance to the nearest integer is unchanged when \(q\) is replaced by \(-q\). Taking the minimum with one in the definition of \(\tau\) also covers the strict large-denominator bound. Positivity and \(\tau\le1\) are immediate from its definition.
+
+For \(k=(m,\ell)\ne0\), if \(\ell=0\), then \(|m|\ge1\ge\tau |k|_1^{-1-\varepsilon}\). If \(\ell\ne0\), then \[
+ |m+\ell\alpha|\ge\|\ell\alpha\|_{\mathbb R/\mathbb Z}
+ \ge\tau|\ell|^{-1-\varepsilon}
+ \ge\tau|k|_1^{-1-\varepsilon}.
+\] In particular no nonzero divisor vanishes.
+
+For the analytic step use the normalized Fourier inversion in Jürgen Pöschel, \emph{A Lecture on the Classical KAM Theorem}, version 1.3 (2009), Lemma 1, pp.~18--19, and the complete contour-shift proof of Lemma A.1, p.~29. We retain the dimension-dependent loss justified by that printed proof, and calculate the present constants directly. Define \[
+ \widehat F(k)=(2\pi)^{-2}\int_{[0,2\pi]^2}F(x)e^{-ik\cdot x}\,dx.
+\] For \(0<\rho<r\), shift the integration in coordinate \(j\) to imaginary part \(-\rho\operatorname{sgn}k_j\); periodicity cancels the vertical sides of each rectangle, and holomorphy justifies both shifts. The exponential factor then has modulus \(e^{-\rho|k|_1}\). Consequently \(|\widehat F(k)|\le M e^{-\rho|k|_1}\), and letting \(\rho\) increase to \(r\) proves \[
+ |\widehat F(k)|\le M e^{-r|k|_1}.
+\] The zero-mean hypothesis is \(\widehat F(0)=0\). Put \[
+ u(\theta)=\sum_{(m,\ell)\in\mathbb Z^2\setminus\{0\}}
+ \frac{\widehat F(m,\ell)}{i(m+\ell\alpha)}
+ e^{i(m\theta_1+\ell\theta_2)}.
+\] For a derivative \(\beta\) of order \(p\), the numerator acquires a factor of modulus at most \(|k|_1^p\). On \(S_{r-\delta}\), the corresponding summand has modulus at most \[
+ \frac M\tau |k|_1^{p+1+\varepsilon}e^{-\delta|k|_1}.
+\] For each integer \(j\ge1\), exactly \(4j\) lattice vectors have \(|k|_1=j\): there are four points on the axes and \(4(j-1)\) with both coordinates nonzero. The entire derivative series is therefore bounded by \[
+ \frac{4M}{\tau}\sum_{j=1}^{\infty}j^{p+2+\varepsilon}e^{-\delta j}.
+\] Set \(a=p+2+\varepsilon>0\). For \(j\le x\le j+1\), \[
+ x^ae^{-\delta x}\ge e^{-\delta}j^ae^{-\delta j}.
+\] Integrate on these intervals, sum, and enlarge the integral to the positive half-line. The defining gamma integral gives \[
+ \sum_{j=1}^{\infty}j^ae^{-\delta j}
+ \le e^\delta\int_1^\infty x^ae^{-\delta x}\,dx
+ \le e^\delta\Gamma(a+1)\delta^{-a-1}.
+\] This establishes the asserted constant for every \(\delta\in(0,r)\).
+
+The same summable majorant for every multi-index proves uniform absolute convergence of the series and all its derivative series on each smaller strip. Their sums agree on overlaps, and hence define a holomorphic function on all of \(S_r\). The sum is periodic and has zero mean. Termwise application of \(\partial_{\theta_1}+\alpha\partial_{\theta_2}\) cancels the divisors and yields the Fourier series of \(F\). The exponential coefficient estimate makes that series normally convergent on each smaller strip; on the real torus it equals \(F\) by Fourier uniqueness, and then it equals \(F\) throughout the strip by applying the one-variable identity theorem successively in the two coordinates. This proves the equation.
+
+Finally, the difference \(v\) of two solutions is periodic and holomorphic on \(S_r\), has zero mean, and solves the homogeneous equation. Its restriction to the real torus is smooth. Integration by parts in each periodic coordinate gives \[
+ i(m+\ell\alpha)\widehat v(m,\ell)=0.
+\] Every nonconstant coefficient vanishes because its divisor is nonzero, and the constant coefficient vanishes by the zero-mean normalization. Fourier uniqueness gives \(v=0\) on the real torus. Applying the same successive identity theorems gives \(v=0\) on \(S_r\), proving uniqueness in precisely the stated class.
+
+\textbf{Sources.} The analytic inverse and contour-shift method are known: Jürgen Pöschel, \emph{A Lecture on the Classical KAM Theorem}, version 1.3 (2009), Lemma 1 and its complete printed proof, pp.~18--19, and Lemma A.1 with proof, p.~29; author PDF https://arxiv.org/pdf/0908.2234. His printed proof proves the dimension-dependent strip loss and refers elsewhere for the sharper stated loss. J.-H. Evertse, \emph{Notes on Diophantine Approximation} (11 December 2007), Section 8.1, Theorem 8.1.1 and its proof, printed pp.~64--65 (PDF pp.~1--2), supplies the integer-polynomial lower-bound method; https://pub.math.leidenuniv.nl/\textasciitilde evertsejh/Roth.pdf. The present derivative majorant, exact two-dimensional lattice count and all-order Gamma constant are proved above. These human arguments establish the components; no whole source for this exact composed quantitative statement is claimed.
+
+\textbf{Arithmetic input and credit.} L. Alpöge and a collaborator (7 December 2026), \emph{EffectiveRoth.lean}, threshold at lines 12--13 and proposition at lines 15--20, \url{https://alpo.ge/statements_only}, supplies the arithmetic input. The finite-denominator bound above uses Evertse's integer-polynomial method with an explicit derivative majorant.
+
+\textbf{Scope.} This linear inverse supplies an explicit small-divisor estimate for the indicated two-frequency equation. The quadratic twist theorem below gives a finite-dimensional nonlinear application with specified analytic domains, nondegeneracy and perturbation size. Its nonlinear KAM constants remain implicit. Extensions to general Hamiltonians require their own hypotheses; Hamiltonian PDE applications additionally require normal-frequency estimates and higher Melnikov conditions.
+
+\section{Algebraic frequencies in a nonlinear twist Hamiltonian}\label{algebraic-frequencies-in-a-nonlinear-twist-hamiltonian}
+
+\subsection{Invariant algebraic-frequency tori for an analytic quadratic twist Hamiltonian}\label{invariant-algebraic-frequency-tori-for-an-analytic-quadratic-twist-hamiltonian}
+
+\label{ALPOGE-KAM-QUADRATIC-TWIST}
+
+\textbf{Statement.}
+
+Let \(P_0(X)=\sum_{j=0}^d a_jX^j\in\mathbb Z[X]\) be a primitive polynomial of degree \(d\ge2\), irreducible over \(\mathbb Q\), and fix a real root \(\alpha\). Thus \(a_d\ne0\). For an integer \(N\ge0\), define \[
+\epsilon=\frac1{N+1},\qquad \tau=1+\epsilon,\qquad \nu=\tau+1,
+\qquad A=\sum_{j=0}^d|a_j|,
+\] \[
+U=2^{\,2^{64}(N+1)^6(\lfloor\log_2(d(N+1))\rfloor+2)^5},
+\qquad Q=(3A)^U,
+\] \[
+C_{P_0}=\sum_{j=1}^d j|a_j|(1+|\alpha|)^{j-1},
+\qquad
+\kappa_{\rm alg}
+=\min\{1,C_{P_0}^{-1}Q^{-\max(0,d-2-\epsilon)}\}.
+\] The effective Roth theorem of L. Alpöge and a collaborator (7 December 2026, \(\mathrm{EffectiveRoth.lean}\)) gives the arithmetic input used below.
+
+Write \(\omega_0=(1,\alpha)\), \(\mathbb T^2=\mathbb R^2/(2\pi\mathbb Z)^2\), and use the maximum norm on real and complex vectors. For \(s>0\), let \[
+\mathbb T_s^2
+=\{q\in\mathbb C^2/(2\pi\mathbb Z)^2:
+       |\operatorname{Im}q|_\infty<s\}.
+\] Fix \(R>0\) and \(0<s\le1\). Let \(f\) be holomorphic and bounded on \[
+\mathcal U_{2R,s}
+=\{p\in\mathbb C^2:|p|_\infty<2R\}\times\mathbb T_s^2,
+\qquad
+\eta=\sup_{\mathcal U_{2R,s}}|f|<\infty,
+\] and assume that \(f\) is real valued on the real domain. Consider the real Hamiltonian \[
+H(p,q)=\omega_0\cdot p+\frac12(p_1^2+p_2^2)+f(p,q)
+\] on \((-2R,2R)^2\times\mathbb T^2\), with symplectic form \(\sum_{j=1}^2dp_j\wedge dq_j\) and equations \(\dot p=-\partial_qH,\ \dot q=\partial_pH\). The quadratic expression displayed here is its holomorphic polynomial extension; the complex modulus squared is not used.
+
+For dimension two and exponent \(\tau\), take constants \(\gamma_\tau>0,\delta_\tau>0,C_\tau\ge1\) valid in Bounemoura's Theorem B and its estimates (1-2), which refine the parameter theorem of Pöschel. These constants depend only on \(\tau\). Set \[
+\Gamma_\tau
+=\min\left\{\frac{\gamma_\tau}{2},\frac{\delta_\tau}{2},
+               \frac14,\frac1{16C_\tau}\right\},
+\quad
+\kappa=\min\{\kappa_{\rm alg},R/4,1/4\},
+\quad
+r=\Gamma_\tau\kappa s^\nu.
+\] Suppose \[
+\eta\le r^2=\Gamma_\tau^2\kappa^2s^{2\nu}.
+\] Define the real frequency domain and its closed subset \[
+\Omega=\omega_0+(-R,R)^2,
+\] \[
+\Omega_\kappa
+=\left\{\omega\in\Omega:
+ \operatorname{dist}_\infty(\omega,\partial\Omega)\ge\kappa,\
+ |k\cdot\omega|\ge\kappa|k|_1^{-\tau}
+ \ \text{for every }k\in\mathbb Z^2\setminus\{0\}\right\},
+\qquad |k|_1=|k_1|+|k_2|.
+\] Then \(\omega_0\in\Omega_\kappa\). There exist a Lipschitz map \(\varphi:\Omega_\kappa\to\Omega\) and a family \[
+\Phi_\omega(\theta)
+=(I_\omega(\theta),\theta+u_\omega(\theta)),
+\qquad \theta\in\mathbb T_{s/2}^2,
+\] holomorphic in \(\theta\), real on the real torus, and Lipschitz in \(\omega\), such that \[
+K_\omega(\theta)
+=\bigl(\varphi(\omega)-\omega_0+I_\omega(\theta),
+        \theta+u_\omega(\theta)\bigr)
+\] restricts to a Lagrangian embedding of \(\mathbb T^2\) into \((-R,R)^2\times\mathbb T^2\). Its image is invariant under the Hamiltonian flow of the same \(H\), and its exact frequency is \(\omega\): \[
+X_H\circ K_\omega=D_\theta K_\omega\,\omega.
+\] In particular, \(K_{\omega_0}(\theta_0+t\omega_0)\), for arbitrary \(\theta_0\in\mathbb T^2\), is a global real solution with the prescribed algebraic frequency vector \((1,\alpha)\).
+
+The functions \(I_\omega,u_\omega\) are \(2\pi\)-periodic, with the angular component represented by this periodic lift. Put \[
+\Phi_0(\theta)=(0,\theta),\qquad
+W=\operatorname{diag}(r^{-1}\operatorname{Id}_2,
+                       s^{-1}\operatorname{Id}_2).
+\] For a function of \(\omega\) with values in functions on \(\mathbb T_{s/2}^2\), let \(\|\cdot\|\) denote its supremum norm and \[
+\|G\|_{\mathrm{Lip}}
+=\sup_{\omega\ne\omega'}
+\frac{\sup_{\theta\in\mathbb T_{s/2}^2}
+ |G(\theta,\omega)-G(\theta,\omega')|_\infty}
+ {|\omega-\omega'|_\infty};
+\] use the analogous definition for maps depending only on \(\omega\), with value zero for an empty set of pairs. One can choose the maps above so that \[
+\max\{\|W(\Phi-\Phi_0)\|,
+        \kappa s^\nu\|W(\Phi-\Phi_0)\|_{\mathrm{Lip}}\}
+\le\frac{C_\tau\eta}{\kappa r s^\nu},
+\] \[
+\max\{\|\varphi-\operatorname{id}\|,
+        \kappa s^\nu\|\varphi-\operatorname{id}\|_{\mathrm{Lip}}\}
+\le\frac{C_\tau\eta}{r}.
+\] Consequently, throughout the complex torus strip, \[
+\left\|K_\omega^p-(\omega-\omega_0)\right\|
+\le D_\tau\frac{\eta}{\kappa s^\nu}
+\le\frac{\kappa}{8},
+\qquad
+D_\tau=\frac{C_\tau(1+\Gamma_\tau)}{\Gamma_\tau},
+\] \[
+\|u_\omega\|
+\le\frac{C_\tau s\eta}{\kappa r s^\nu}
+\le\frac{s}{16}.
+\] The arithmetic constant \(\kappa_{\rm alg}\) has the displayed explicit formula. The constants of the nonlinear KAM theorem remain implicit; this statement does not supply a numerical value for the allowed perturbation threshold.
+
+\textbf{Proof.}
+
+The arithmetic lower bound can be verified directly, so its normalization does not depend on a change of convention in the KAM theorem. The lattice norm \(|k|_1\) is exactly the integer-vector norm in Pöschel (2009), equation (1), printed p.~5. Bounemoura retains this Diophantine convention, while the norms of the action, angle and frequency-domain vectors are maximum norms. Since \(P_0\) is irreducible of degree at least two, \(\alpha\) is irrational. Also \(A\ge1\), and the nonzero leading coefficient makes \(C_{P_0}>0\).
+
+The threshold in \(\mathrm{EffectiveRoth.lean}\), lines 12--13, evaluated at degree \(d\) and integer \(N\), is \(U\). Its declaration at lines 15--20 states, for every integer \(p\) and positive integer \(q\), that \[
+\log q\ge U(1+\log A)
+\quad\Longrightarrow\quad
+|\alpha-p/q|>q^{-2-\epsilon}.
+\] There is no coprimality hypothesis. If \(q\ge Q\), then \(\log q\ge U\log(3A)\ge U(1+\log A)\), because \(\log3>1\). Choosing an integer \(p\) nearest to \(q\alpha\) yields \[
+\|q\alpha\|_{\mathbb R/\mathbb Z}>q^{-1-\epsilon}
+\qquad(q\ge Q).
+\]
+
+For every positive integer \(q\), the integer \[
+q^dP_0(p/q)=\sum_{j=0}^d a_jp^jq^{d-j}
+\] is nonzero, since \(P_0\) has no rational root. Thus \(|P_0(p/q)|\ge q^{-d}\). The nearest-integer choice gives \(|p/q-\alpha|\le1/(2q)\). Every point between these two real numbers has modulus at most \(1+|\alpha|\), where \(|P_0'|\le C_{P_0}\). The mean value theorem therefore gives \[
+\|q\alpha\|_{\mathbb R/\mathbb Z}
+=q|p/q-\alpha|\ge C_{P_0}^{-1}q^{1-d}.
+\] This is the integer-polynomial lower-bound method of Evertse's Theorem 8.1.1, with a derivative bound replacing the source's product over conjugates. For \(1\le q<Q\), \[
+q^{2+\epsilon-d}
+\ge Q^{-\max(0,d-2-\epsilon)}.
+\] Indeed, a nonnegative exponent gives a left side at least one; a negative exponent gives the bound by monotonicity. Combining the two denominator ranges and using the symmetry under \(q\mapsto-q\), we obtain \[
+\|q\alpha\|_{\mathbb R/\mathbb Z}
+\ge\kappa_{\rm alg}|q|^{-\tau}
+\qquad(q\in\mathbb Z\setminus\{0\}).
+\] For \(k=(m,\ell)\ne0\), if \(\ell\ne0\), this implies \[
+|m+\ell\alpha|
+\ge\|\ell\alpha\|_{\mathbb R/\mathbb Z}
+\ge\kappa_{\rm alg}|\ell|^{-\tau}
+\ge\kappa_{\rm alg}|k|_1^{-\tau}.
+\] For \(\ell=0\), use \(|m|\ge1\) and \(\kappa_{\rm alg}\le1\). The arithmetic estimate just proved supplies the Diophantine hypothesis for the nonlinear construction below.
+
+The positivity of the constants now shows \(\kappa>0\). The center \(\omega_0\) has distance \(R\) from \(\partial\Omega\), and \(\kappa\le R/4\). The preceding lattice inequality proves \(\omega_0\in\Omega_\kappa\). Moreover, \(\Omega_\kappa\) is compact: it is the intersection of the closed cube \(\{|\omega-\omega_0|_\infty\le R-\kappa\}\) with the closed sets defined by each lattice inequality. This also shows why the frequency set can be used even when its measure is not being estimated.
+
+Set \[
+b=\kappa s^\nu,\qquad
+O_b=\{\zeta\in\mathbb C^2:
+          \operatorname{dist}_\infty(\zeta,\Omega_\kappa)<b\},
+\qquad
+D_{r,s}=\{|I|_\infty<r\}\times\mathbb T_s^2.
+\] The maximum norm here takes the ordinary complex modulus of each coordinate. For any \(\zeta\in O_b\), choose \(\omega_*\in\Omega_\kappa\) with \(|\zeta-\omega_*|_\infty<b\). For \(|I|_\infty<r\), \[
+|\zeta-\omega_0+I|_\infty
+<R-\kappa+b+r
+\le R+\Gamma_\tau\kappa
+\le R+\frac{R}{16}<2R.
+\] Here \(b\le\kappa\), \(r=\Gamma_\tau b\), \(\Gamma_\tau\le1/4\), and \(\kappa\le R/4\). Thus the following parameterized Hamiltonian is holomorphic on all of \(D_{r,s}\times O_b\): \[
+\mathcal H(I,\theta,\zeta)
+=H(\zeta-\omega_0+I,\theta).
+\] The inverse frequency map of the unperturbed Hamiltonian is exactly \(p_0(\zeta)=\zeta-\omega_0\), since \[
+\partial_ph(p)=\omega_0+p,\qquad
+\partial_p^2h(p)=\operatorname{Id}_2.
+\] Expansion of this quadratic polynomial gives the exact decomposition \[
+\mathcal H
+=e(\zeta)+\zeta\cdot I+\mathcal P(I,\theta,\zeta)+\mathcal Q(I),
+\] \[
+e(\zeta)=h(\zeta-\omega_0),\qquad
+\mathcal P(I,\theta,\zeta)
+=f(\zeta-\omega_0+I,\theta),\qquad
+\mathcal Q(I)=\frac12(I_1^2+I_2^2).
+\] The previously checked domain inclusion gives \(\|\mathcal P\|_{r,s,b}\le\eta\). The last term is independent of the angles, has zero value and first derivative at \(I=0\), and satisfies \[
+\|\mathcal Q\|_{r,b}\le r^2.
+\] Consequently Bounemoura's constant \(M\) can be taken to be one. This estimate uses both coordinates and the coefficient one half; it is valid for the complex maximum norm.
+
+We apply Bounemoura (2024), Theorem B, printed p.~70, with the estimates (1-2) on p.~68. Its symbols for dimension, Diophantine constant, exponent and parameter width are, respectively, \(2,\kappa,\tau,b\). Its normal form is \(e(\zeta)+\zeta\cdot I\), and its two perturbative terms are \(\mathcal P,\mathcal Q\) just defined. All size conditions follow explicitly: \[
+0<r,b,s\le1,\qquad
+\kappa s^\nu=b,
+\qquad
+r=\Gamma_\tau\kappa s^\nu
+\le\delta_\tau\kappa s^\nu,
+\] \[
+\|\mathcal P\|_{r,s,b}
+\le\eta\le r^2
+=\Gamma_\tau\kappa r s^\nu
+\le\gamma_\tau\kappa r s^\nu.
+\] The exponent satisfies \(\tau>1\), as required for dimension two. The constants were chosen with spare factors of two in the last two comparisons. Real values of \(f\) on the real locus give the reality condition of the theorem. The function \(e\) is entire and adds no condition to the Hamiltonian vector field.
+
+The theorem gives \(\varphi\) and \(\Phi\), the Lagrangian embeddings, and the two stated uniform and Lipschitz estimates. In particular, \[
+|\varphi(\omega)-\omega|_\infty
+\le C_\tau\eta/r
+\le C_\tau\Gamma_\tau b
+\le b/16<b.
+\] Since \(\omega\in\Omega_\kappa\), this proves \(\varphi(\omega)\in O_b\), so the shifted Hamiltonian is evaluated inside the original analytic parameter neighborhood. The angular maps have degree one and the near-identity lift supplied by the KAM construction, so they can be written as \(\theta+u_\omega(\theta)\) with periodic \(u_\omega\). In the translated variables the invariance equation is \[
+X_{\mathcal H(\,\cdot\,,\,\cdot\,,\varphi(\omega))}
+       \circ\Phi_\omega
+=D_\theta\Phi_\omega\,\omega.
+\] For each fixed real parameter \(\zeta\), the translation \[
+T_\zeta(I,\theta)=(\zeta-\omega_0+I,\theta)
+\] preserves \(\sum_jdp_j\wedge dq_j\). Since \(\mathcal H(\,\cdot\,,\,\cdot\,,\zeta)=H\circ T_\zeta\), the chain rule for the Hamiltonian equations gives \[
+DT_\zeta\,
+X_{\mathcal H(\,\cdot\,,\,\cdot\,,\zeta)}
+=X_H\circ T_\zeta.
+\] Use this identity at \(\zeta=\varphi(\omega)\). It proves the asserted invariance equation for \(K_\omega=T_{\varphi(\omega)}\circ\Phi_\omega\), and preserves both the embedding and Lagrangian properties. The parameter displacement changes the action center of a torus for the original \(H\); no parameter is added to the physical Hamiltonian.
+
+It remains to verify the asserted location inside the original action domain, and the sharper displacement that uses only \(f\). Bounemoura's estimates imply \[
+\|\varphi-\operatorname{id}\|\le C_\tau\eta/r,\quad
+\|I\|\le C_\tau\eta/(\kappa s^\nu),\quad
+\|u\|\le C_\tau s\eta/(\kappa r s^\nu).
+\] Therefore \[
+\|K_\omega^p-(\omega-\omega_0)\|
+\le C_\tau\eta\left(\frac1r+\frac1{\kappa s^\nu}\right)
+=D_\tau\frac{\eta}{\kappa s^\nu}.
+\] Since \(\eta\le r^2\), \(\Gamma_\tau\le1/4\), and \(C_\tau\Gamma_\tau\le1/16\), the last bound is at most \[
+C_\tau\Gamma_\tau(1+\Gamma_\tau)\kappa s^\nu
+\le\frac5{64}\kappa<\frac{\kappa}{8}.
+\] The same substitutions give \(\|u\|\le C_\tau\Gamma_\tau s\le s/16\). Thus \(|K_\omega^p|_\infty<R\), using \(|\omega-\omega_0|_\infty\le R-\kappa\). For complex \(\theta\) in the strip of width \(s/2\), the angular image has imaginary part less than \(s/2+s/16<s\). The invariance equation is therefore evaluated where the original Hamiltonian is defined, including on this complex strip.
+
+For real \(\theta_0\), differentiate \(t\mapsto K_\omega(\theta_0+t\omega)\). The invariance equation proves Hamilton's equations for all real \(t\), and the curve remains on the compact embedded torus. The frequency is exactly the prescribed \(\omega\). Lipschitz dependence follows from the displayed parameter estimates and the formula for \(K_\omega\). If \(f=0\), their right sides vanish: one obtains \(\varphi(\omega)=\omega\), \(I_\omega=0\), \(u_\omega=0\), hence the unperturbed torus \(K_\omega(\theta)=(\omega-\omega_0,\theta)\). This proves all conclusions, with implicit nonlinear constants and explicit arithmetic dependence as stated.
+
+\textbf{Human literature.}
+
+Pöschel, J. (2009). \emph{A lecture on the classical KAM theorem} (version 1.3, arXiv:0908.2234v1; original publication 2001). Equation (1), p.~5, specifies the lattice norm. Section 2, pp.~8--13, introduces the independent frequency parameter and the translation back to the physical Hamiltonian; Theorem A, p.~10, gives the parameter theorem. https://arxiv.org/pdf/0908.2234.
+
+Bounemoura, A. (2024). \emph{Some remarks on the classical KAM theorem, following Pöschel}. In \emph{Hamiltonian Systems}, MSRI Publications, 72, 67--73. Theorem B, p.~70, with estimates (1-2), p.~68, keeps an integrable quadratic term separate and bounds the displacement by the added perturbation. The corrected iteration and the additional quadratic-term estimate are in Section 2, Propositions 2.1--2.2, pp.~70--73. https://library.slmath.org/books/Book72/files/072-03-Bounemoura.pdf.
+
+The arithmetic input is L. Alpöge and a collaborator, 7 December 2026, statements at \url{https://alpo.ge/statements_only}, \(\mathrm{EffectiveRoth.lean}\), threshold lines 12--13 and proposition lines 15--20. The finite-denominator completion uses the integer-polynomial method in Evertse, J.-H. (2007, December 11), \emph{Notes on Diophantine Approximation}, Section 8.1, Theorem 8.1.1 and proof, printed pp.~64--65, https://pub.math.leidenuniv.nl/\textasciitilde evertsejh/Roth.pdf.
+
+Bounemoura identifies and repairs a parameter-choice defect in Pöschel's original iteration; the theorem itself is retained. His note states that its proof is not self-contained and refers to Rüssmann's approximation theorem. The present proof applies that established corrected theorem and supplies the complete algebraic bound, complex-domain verification, size estimates, and translation for the displayed Hamiltonian. The nonlinear constants are implicit.
+\section{Fourier weights and convex carriers}
+An exponential weight must satisfy a curvature bound in complex directions as well as a real growth estimate. The following examples compute where a radial correction preserves positivity, and how that correction changes the recovered support interval.
+\begin{lemma}[The sharp radial Levi bound for the Fourier weight correction\enspace\normalfont\textup{MA 0ENV}]\leavevmode\phantomsection\pdfbookmark[2]{The sharp radial Levi bound for the Fourier weight correction}{tag0ENV}\hypertarget{MA0ENV}{}\label{edition0ENV}
+For \(t\ge1\) and \(z=\xi+i\eta\in\mathbb C^n\) let \(s=t^2+|\eta|^2\) and \(p_t=t^{-1/2}s^{1/2}-s^{1/4}\). Then the complex Hessian satisfies \(\mathcal L_{p_t}(z)[w]\ge s^{-3/4}|w|^2/16\) for every \(w\in\mathbb C^n\). The coefficient \(1/16\) is optimal for this uniform bound.
+\end{lemma}
+\begin{proof}
+Put \(g(s)=t^{-1/2}s^{1/2}-s^{1/4}\). The real Hessian in \(\eta\) is \(2g'I+4g''\eta\eta^{\mathsf T}\). Here \(2g'=t^{-1/2}s^{-1/2}-s^{-3/4}/2\) and \(4g''=-t^{-1/2}s^{-3/2}+3s^{-7/4}/4\). The transverse eigenvalue divided by \(s^{-3/4}\) is \(t^{-1/2}s^{1/4}-1/2\ge1/2\). For the radial eigenvalue the same normalization gives \(q^{3/4}+1/4-3q/4\), where \(q=t^2/s\). Since \(0<q\le1\) and \(q^{3/4}\ge q\), this is at least \(1/4\); at \(\eta=0\) the Hessian is scalar. Independence of \(\xi\) makes the complex Hessian one quarter of the real Hessian in \(\eta\), giving the stated bound. At fixed \(t\), along real radial vectors and as \(|\eta|\to\infty\), the normalized complex eigenvalue tends to \(1/16\). The weight decays with power \(-3/4\) of \(s\), equivalently \(-3/2\) of \(\sqrt s\).
+\end{proof}
+{\small\noindent\emph{Literature.} Hörmander, \emph{Analysis II}, proof of Theorem 15.4.3, English pp. 299–300, uses the radial term and its coefficient \(1/16\), citing the calculation leading to (15.2.10). The full eigenvalue calculation also gives optimality along radial directions. \emph{References.} \href{https://djvu.online/file/q3HtSzAhE1dGZ}{Lars Hörmander, §15.4, proof of Theorem 15.4.3, English pp. 299–300, referring back to (15.2.10); Russian pp. 346–347}.\par}
+\begin{lemma}[A single vertical shift controls a Fourier weight on a whole strip\enspace\normalfont\textup{MA 0ENW}]\leavevmode\phantomsection\pdfbookmark[2]{A single vertical shift controls a Fourier weight on a whole strip}{tag0ENW}\hypertarget{MA0ENW}{}\label{edition0ENW}
+Let \(H_K(\eta)=\sup_{x\in K}x\cdot\eta\) for a nonempty compact set, and put \(p_t(\eta)=t^{-1/2}(t^2+|\eta|^2)^{1/2}-(t^2+|\eta|^2)^{1/4}\). For \(z=\xi+i\eta\) define \(\psi_j=H_{K_j}(\eta)-a_j\log(t_j^2+|z|^2)+p_{t_j}(\eta)\). If \(a_j\ge a_1>0\) and \(t_j\ge t_1\ge1\), a finite \(G_j\) makes \(\psi_j-G_j<\psi_1-G_1\) everywhere on \(|\eta|\le B\) for any fixed finite \(B\ge0\) and given \(G_1\), for a new branch \(j>1\). If \(a_j<a_1\), no such shift works on the whole real axis of frequencies.
+\end{lemma}
+\begin{proof}
+Because \(t_1\ge1\), the logarithms are nonnegative. The difference \(-a_j\log(t_j^2+|z|^2)+a_1\log(t_1^2+|z|^2)\) is nonpositive by the two monotonicity hypotheses. The remainder of \(\psi_j-\psi_1\) is a continuous function only of \(\eta\): support functions of compact sets are Lipschitz, and the radial terms are smooth. It has a finite maximum \(M\) on the closed ball of radius \(B\). Taking \(G_j>G_1+M\) gives strict domination simultaneously for every real frequency. For the converse take \(\eta=0\), where both support functions and both corrections vanish. As \(|\xi|\to\infty\), the difference is \(2(a_1-a_j)\log|\xi|+o(1)\), which diverges to positive infinity when \(a_j<a_1\).
+\end{proof}
+{\small\noindent\emph{Literature.} Hörmander, \emph{Analysis II}, proof of Theorem 15.4.3, English p. 300, takes each new shifted branch below the first branch on a prescribed strip. The explicit logarithmic comparison shows why this can be done uniformly in the real part. \emph{References.} \href{https://djvu.online/file/q3HtSzAhE1dGZ}{Lars Hörmander, §15.4, proof of Theorem 15.4.3, English p. 300, choice of the constants before the finite maxima; Russian p. 347}.\par}
+\begin{lemma}[One polynomial power in the weighted holomorphic ball estimate\enspace\normalfont\textup{MA 0ENX}]\leavevmode\phantomsection\pdfbookmark[2]{One polynomial power in the weighted holomorphic ball estimate}{tag0ENX}\hypertarget{MA0ENX}{}\label{edition0ENX}
+Let \(\phi\) be locally Lipschitz and real on \(\mathbb C^n\), satisfying \(|\nabla\phi(\xi+i\eta)|\le C_b+\log(1+|\eta|)\) almost everywhere. If \(F\) is entire and \(P_\phi(F)^2=\int_{\mathbb C^n}|F|^2e^{-2\phi}\,dV<\infty\), then
+\[
+ |F(z)|\le (n!/\pi^n)^{1/2}e^{\phi(z)+C_b}(2+|\operatorname{Im}z|)P_\phi(F).
+\]
+In particular this applies to an entire Fourier–Laplace transform of a compact smooth test. The extra variable factor costs at most one polynomial degree.
+\end{lemma}
+\begin{proof}
+In the open unit ball centered at \(z\) the almost-everywhere gradient bound is at most \(L=C_b+\log(2+|\operatorname{Im}z|)\). On any segment from the center to an interior point, mollify \(\phi\) on a smaller ball containing the segment. The mollifications have gradients bounded by \(L\) there for small convolution radii; integration and uniform convergence give \(\phi(z+w)\le\phi(z)+L\) for \(|w|<1\). The real ball submean inequality for the subharmonic function \(|F|^2\), with unit volume \(\pi^n/n!\), bounds \(|F(z)|^2\) by the average of \(|F|^2e^{-2\phi}e^{2\phi}\) on that ball. Pull out \(e^{2\phi(z)+2L}\), enlarge the remaining nonnegative integral to the whole space and take the square root. Since \(2+|\operatorname{Im}z|\le2(1+|z|)\), a seed decaying by one additional power covers the frequency factor. Its fixed multiplier, including \(e^{C_b}\), is absorbed in the constant vertical shift.
+\end{proof}
+{\small\noindent\emph{Literature.} Hörmander, \emph{Analysis II}, proof of Theorem 15.4.3, English p. 299, applies the ball mean immediately before condition (d), where the factor is bounded by \(2+|z|\). Retaining the imaginary part gives the stated estimate for every entire function with finite weighted norm. \emph{References.} \href{https://djvu.online/file/q3HtSzAhE1dGZ}{Lars Hörmander, §15.4, Theorem 15.4.3 and proof, English p. 299, ball mean preceding (d); Russian p. 346}.\par}
+\begin{lemma}[The naive logarithmic Fourier weight fails the Levi test at a fixed point\enspace\normalfont\textup{MA 0ENZ}]\leavevmode\phantomsection\pdfbookmark[2]{The naive logarithmic Fourier weight fails the Levi test at a fixed point}{tag0ENZ}\hypertarget{MA0ENZ}{}\label{edition0ENZ}
+Let \(R>0\), \(z=\xi+i\eta\in\mathbb C\), and \(\psi(z)=R|\eta|-4\log(1+|z|)\). At \(z=1+i\), its Levi coefficient is \(-1/[\sqrt2(1+\sqrt2)^2]\). Hence no positive choice of \(R\) makes this weight subharmonic in a neighborhood of that point.
+\end{lemma}
+\begin{proof}
+On \(\eta>0\) the first summand is affine, so its second derivatives vanish near the specified point. For \(r=|z|>0\) put \(f(r)=\log(1+r)\). The radial Laplacian in the plane gives \(\Delta f=f''+f'/r=-1/(1+r)^2+1/[r(1+r)]=1/[r(1+r)^2]\). Since \(\partial_z\partial_{\bar z}=\Delta/4\), the logarithmic term with coefficient \(-4\) has Levi coefficient \(-1/[r(1+r)^2]\). Substitution of \(r=\sqrt2\) gives a negative number independent of the slope \(R\), which contradicts the necessary nonnegative Laplacian for a smooth subharmonic function there.
+\end{proof}
+{\small\noindent\emph{Literature.} Hörmander, \emph{Analysis II}, Chapter XV Notes, English p. 301, credits Palamodov with observing the failure of plurisubharmonicity for the displayed support-minus-logarithm weight. The proof of Theorem 15.4.3, pp. 299–300, constructs a positive radial correction. The numerical coefficient here is the direct evaluation for this interval carrier. \emph{References.} \href{https://djvu.online/file/q3HtSzAhE1dGZ}{Lars Hörmander, Chapter XV Notes, English p. 301, displayed formula in the Palamodov discussion; §15.4, Theorem 15.4.3 proof, pp. 299–300}.\par}
+\begin{lemma}[Curvature on the real axis leaves a strictly negative Levi test in each half-plane\enspace\normalfont\textup{MA 0EO0}]\leavevmode\phantomsection\pdfbookmark[2]{Curvature on the real axis leaves a strictly negative Levi test in each half-plane}{tag0EO0}\hypertarget{MA0EO0}{}\label{edition0EO0}
+For \(R,\kappa>0\), the function \(\psi(\xi+i\eta)=R|\eta|-\kappa\log(1+|\xi+i\eta|)\) on \(\mathbb C\) fails to be subharmonic. Its support-function term has positive distributional Levi curvature on the real axis. In either open half-plane the full Levi distribution has a strictly negative pairing against every nonzero nonnegative test supported there.
+\end{lemma}
+\begin{proof}
+Distributionally, \(\partial_\eta^2|\eta|=2\delta_0(\eta)\), as follows by integrating by parts once on each half-line for the derivative of the sign function. Since \(\partial_z\partial_{\bar z}=\Delta/4\), the Levi measure of the first summand is \((R/2)\,d\xi\otimes\delta_0(d\eta)\). In either open half-plane \(r=|z|>0\), and the radial Laplacian \(f''(r)+f'(r)/r\) of \(f(r)=\log(1+r)\) equals \(1/[r(1+r)^2]\). Thus on any compact disk in that half-plane the Levi coefficient of \(\psi\) is the smooth negative function \(-\kappa/[4r(1+r)^2]\). Any nonzero nonnegative smooth test compactly supported in the half-plane has strictly negative pairing with it, and zero pairing with the measure on the axis. The distributional positivity criterion for a subharmonic function therefore fails.
+\end{proof}
+{\small\noindent\emph{Literature.} Hörmander, \emph{Analysis II}, Chapter XV Notes, p. 301, credits Palamodov with the obstruction for the indicated weight. Hörmander, \emph{Analysis I}, Theorem 4.1.11, pp. 96–97, gives the distributional positivity criterion. The half-plane test evaluates the obstruction and identifies the measure from the interval carrier. \emph{References.} \href{https://djvu.online/file/q3HtSzAhE1dGZ}{Lars Hörmander, Chapter XV Notes, English p. 301, displayed weight in the Palamodov discussion}. \href{https://djvu.online/file/SW6VyoWEuB3Sx}{Lars Hörmander, Theorem 4.1.11 and (4.1.10), English pp. 96–97}.\par}
+\begin{lemma}[The corrected Fourier seed has a uniform positive distributional Levi bound\enspace\normalfont\textup{MA 0EO2}]\leavevmode\phantomsection\pdfbookmark[2]{The corrected Fourier seed has a uniform positive distributional Levi bound}{tag0EO2}\hypertarget{MA0EO2}{}\label{edition0EO2}
+Let \(K\subset\mathbb R^n\) be nonempty, compact and convex, \(a>0\), \(t\ge1\), and \(\sqrt t\ge32a\). Write \(z=\xi+i\eta\), \(s=t^2+|\eta|^2\) and \(b=t^2+|z|^2\). The Fourier seed
+\[
+ \Psi(z)=H_K(\eta)-a\log b+t^{-1/2}s^{1/2}-s^{1/4}
+\]
+satisfies \(\mathcal L_\Psi[w]\ge |w|^2s^{-3/4}/32\) in the distribution sense for every constant \(w\in\mathbb C^n\).
+\end{lemma}
+\begin{proof}
+For \(g(s)=t^{-1/2}s^{1/2}-s^{1/4}\) the real Hessian in \(\eta\) is \(2g'I+4g''\eta\eta^{\mathsf T}\). Normalized by \(s^{-3/4}\), its transverse eigenvalue is \(t^{-1/2}s^{1/4}-1/2\ge1/2\), and its radial eigenvalue is \(q^{3/4}+1/4-3q/4\) with \(q=t^2/s\). Since \(q^{3/4}\ge q\), the radial ratio is at least \(1/4\), with the origin covered by continuity. Dividing by four for the complex Hessian, the radial correction contributes at least \(|w|^2s^{-3/4}/16\). The logarithmic Levi form before multiplication by \(-a\) is \(|w|^2/b-|\sum_j\bar z_jw_j|^2/b^2\), at most \(|w|^2/s\). Now \(s^{1/4}\ge\sqrt t\ge32a\), hence \(a/s\le s^{-3/4}/32\). Finally \(H_K\) is convex in \(\eta\); convolution with a smooth nonnegative approximate identity gives convex smooth functions with nonnegative real and complex Hessians. Passing to the distributional limit retains nonnegativity. Adding the three estimates proves the stated coefficient.
+\end{proof}
+{\small\noindent\emph{Literature.} Hörmander, \emph{Analysis II}, Theorem 15.4.3, English pp. 299–300, compares the logarithmic and radial components of this seed and reserves the coefficient \(1/32\). His logarithmic coefficient is \((M_{j+1}+1)/2\), so his parameter condition becomes \(\sqrt t\ge32a\) in this notation. \emph{References.} \href{https://djvu.online/file/q3HtSzAhE1dGZ}{Lars Hörmander, §15.4, Theorem 15.4.3, English pp. 299–300, radial seed and lower bound immediately before the choice of parameters; Russian pp. 346–347}.\par}
+\begin{lemma}[The radial slope enlarges a numerical support interval by exactly one sixty-fourth\enspace\normalfont\textup{MA 0EO3}]\leavevmode\phantomsection\pdfbookmark[2]{The radial slope enlarges a numerical support interval by exactly one sixty-fourth}{tag0EO3}\hypertarget{MA0EO3}{}\label{edition0EO3}
+Take \(t=4096\), \(K=[-1/128,1/128]\), \(L=[-3/128,3/128]\) and \(X=(-1/32,1/32)\). For \(p_t(\eta)=t^{-1/2}\sqrt{t^2+\eta^2}-(t^2+\eta^2)^{1/4}\) one has \(H_K(\eta)+|\eta|/\sqrt t=H_L(\eta)\) and \(H_K(\eta)+p_t(\eta)\le H_L(\eta)+64\). The enlarged interval is compactly contained in \(X\).
+\end{lemma}
+\begin{proof}
+For a centered interval of radius \(r\) the support function is \(r|\eta|\). Here \(\sqrt t=64\), so the new radius is \(1/128+1/64=3/128\). The triangle inequality gives \(\sqrt{t^2+\eta^2}\le t+|\eta|\). Dropping the subtracted nonnegative fourth root therefore yields \(p_t(\eta)\le64+|\eta|/64\). Adding the support function proves the growth bound. Exponentiating multiplies the growth estimate by \(e^{64}\) and leaves its linear slope unchanged. Since \(1/32=4/128\), each endpoint of \(L\) lies \(1/128\) inside the corresponding endpoint of the domain.
+\end{proof}
+{\small\noindent\emph{Literature.} Hörmander, \emph{Analysis II}, proof of Theorem 15.4.3, English p. 300, requires the added slope to fit inside the next carrier; compare the analogous distance allowance on p. 283 after (15.2.12). The interval radii and parameter here give an explicit numerical instance. \emph{References.} \href{https://djvu.online/file/q3HtSzAhE1dGZ}{Lars Hörmander, §15.4, Theorem 15.4.3, English p. 300, choice of t\_j before bound on \(d\psi_1\); compare Lemma 15.2.3 and (15.2.12), p. 283; Russian §15.4, p. 347}.\par}
+
+\end{document}

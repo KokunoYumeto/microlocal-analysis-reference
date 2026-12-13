@@ -13,6 +13,7 @@ the published work it comes from at the exact place, and the checks it has had. 
   the Stacks project, such as [t/00K1](https://kokunoyumeto.github.io/microlocal-analysis-reference/t/00K1/); the search covers the whole
   text.
 - **As a PDF:** [`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-11/MA_REFERENCE.pdf), 16,392 pages (97 MB), with the same text as the web pages. It is attached to the release [`pdf-2026-12-11`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/tag/pdf-2026-12-11), because GitHub's API, by which this repository is now updated, does not take a file of that size in a commit; [`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) is still the PDF of 2 December 2026, without the rework.
+- **The newest working volumes (13 December 2026):** eleven subject volumes in progress, with 4,461 reworked units, as PDFs in the release [readers-2026-12-13](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/tag/readers-2026-12-13) and in LaTeX under [`readers/`](readers/README.md).
 - **The text:** the lessons' own text of 2 December 2026, except 2,994 units that the rework described below had reworked against
   their sources and checked by 10 December 2026; each unit says which it is.
 - **As data:** [every unit, use, credit and check](https://kokunoyumeto.github.io/microlocal-analysis-reference/data/), as CSV and JSON.
