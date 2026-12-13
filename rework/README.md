@@ -1,7 +1,7 @@
 # The units reworked against their sources and checked
 
 This folder holds the units of the reference that have been reworked against their sources and checked, as the site
-([the list](https://kokunoyumeto.github.io/microlocal-analysis-reference/rework/index.html)) and the PDF ([`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-11/MA_REFERENCE.pdf), attached to a release) print them.
+([the list](https://kokunoyumeto.github.io/microlocal-analysis-reference/rework/index.html)) and the PDF ([`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-13/MA_REFERENCE.pdf), attached to a release) print them.
 
 **The rework.** Since 8 December 2026 a rework run (GPT-6 Astra (OpenAI), ChatGPT Pro mode; run SER_PDE_MICROLOCAL, continued in later sessions) takes the 25,865 units of the
 reference one at a time, in the reading order. For each unit it compares the lessons' text and the text of the integration pass of
@@ -15,21 +15,23 @@ it; the pass's change kept; corrected, with the reason); and the check event of 
 against the source and the proof, the proof step by step, and the LaTeX". A check script of the run tests every row at every
 checkpoint for its form: the mathematics in LaTeX, a source with its locator, the separate check present.
 
-**What is here: checkpoint 59 of 10 December 2026.** The run had done 2,995 of the 25,865 units; 2,994 of them are here:
+**What is here: checkpoint 14 of 13 December 2026.** The run had done 4,461 of the 25,865 units; 4,459 of them are here:
 
-- 2,038 correct as the lessons had them, 316 with the integration pass's change kept, 640 corrected;
-- 2,976 kept as units of their own, 18 presented with another unit that states the same;
-- their strongest check by a worker other than the writer: an independent re-proof for 2,255, a targeted proof check for 739;
-  143 of them were checked by two or more workers.
+- 3,035 correct as the lessons had them, 741 with the integration pass's change kept, 683 corrected;
+- 4,419 kept as units of their own, 40 presented with another unit that states the same;
+- their strongest check by a worker other than the writer: an independent re-proof for 3,119, a targeted proof check for 1,338, and for 2 the check that refuted the lessons' statement and checked the refined one;
+  196 of them were checked by two or more workers.
 
-1 accepted unit is held back until the run's row is corrected; `HELD_BACK.tsv` gives the reason for each, and it keeps the lessons' text meanwhile.
-In 11 units the run's LaTeX had a literal `&` or Markdown headings and bold, which are set as LaTeX with the same words (33 places, listed in `LATEX_FIXES.tsv`).
+2 accepted units are held back until the run's row is corrected; `HELD_BACK.tsv` gives the reason for each, and they keep the lessons' text meanwhile.
+In 1 unit the run's LaTeX had a literal `&` outside an alignment, set as LaTeX with the same words (1 place, listed in `LATEX_FIXES.tsv`).
+Where a unit's text gives the address of the copy the run read and that copy is a book put online by someone other than its author or publisher, the address is not printed (232 addresses in 191 units); the citation stays.
+4 figures that reworked units include were made by the run; the files come from its checkpoint and are in `assembled/figures/`.
 Before publication a script (`rework_overlay.py`, written by Claude Opus 5.5 at effort max) tested each unit again: its row
 complete, its LaTeX free of Unicode stand-ins for mathematics, its source with a locator, the check event of a worker other than
 its writer, and nothing in its title, statement, proof or literature note that LaTeX reads otherwise than written
 (`rework_sweep.py`). No unit has been reviewed by a human expert, and none has a formal proof.
 
-The other 22,871 units still show the lessons' text of 2 December 2026, unchanged. The site, the PDF and this folder are brought up
+The other 21,406 units still show the lessons' text of 2 December 2026, unchanged. The site, the PDF and this folder are brought up
 to date as the rework goes on.
 
 ## Files

@@ -3068,18 +3068,63 @@ For an integer \(m\geq0\) and \(\theta\in\mathbb R\), classify all real \(q\) fo
 
 \section{Harmonic comparison}
 \begin{standing}G is a nonzero entire function, v=log|G| with its upper-\allowbreak{}semicontinuous values, K is an arbitrary compact subset of the plane, and h is real-valued continuous on K and harmonic on its interior. Assume v<=h on the topological boundary of K. \end{standing}
-\begin{lemma}[{Log moduli satisfy the compact harmonic comparison principle}\unittag{03D5}]\label{ma:log-moduli-satisfy-the-compact-harmonic-comparison-principle-l137-selected-run3}
-We will also use a compact maximum principle for this particular \(v\). If \(K\) is compact, \(h\) is continuous on \(K\) and harmonic in its interior, and \(v\le h\) on \(\partial K\), then \(v\le h\) on \(K\). If a positive maximum existed, choose \(\eta>0\) small enough that a maximum of \(v-h+\eta|z|^2\) still occurs in the interior. That maximum is away from the zeros of \(G\); nearby \(v\) is harmonic, so \(\Delta(v-h+\eta|z|^2)=4\eta>0\). At a smooth local maximum the Hessian has nonpositive trace, a contradiction. Compactness and upper semicontinuity give the maximum; the logarithm cannot have a finite maximum at a zero. This argument applies, in particular, to closed rectangles.
+\begin{lemma}[{A logarithmic modulus satisfies harmonic comparison on every compact plane set}\unittag{03D5}]\label{ma:log-moduli-satisfy-the-compact-harmonic-comparison-principle-l137-selected-run3}
+Let \(G\) be an entire function that is not identically zero, let \(K\subset\mathbb C\) be compact, and let \(h:K\to\mathbb R\) be continuous and harmonic on \(K^\circ\). Set \(v(z)=\log|G(z)|\), with \(v(z)=-\infty\) at a zero. If \(v\le h\) on the topological boundary \(\partial K\), then \(v\le h\) on all of \(K\). The compact set need not have smooth boundary or nonempty interior.
 \end{lemma}
-\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}fourier-\allowbreak{}endpoints-\allowbreak{}and-\allowbreak{}asymptotic-\allowbreak{}zeros.\allowbreak{}md:\allowbreak{}122-\allowbreak{}122}
+\begin{proof}
+H\"ormander's open human proof first shows that \(\log|G|\) is subharmonic in the compact-comparison sense. Its polynomial test is immediate from the maximum modulus principle: if \(\log|G|\le\operatorname{Re}P\) on the boundary of a disk for an analytic polynomial \(P\), then \(|G e^{-P}|\le1\) there and hence throughout the disk. The complete comparison characterization in Theorem 1.6.3 therefore yields Definition 1.6.1(b), which is precisely the claimed compact comparison.
+
+The following direct proof spells out the original strict-maximum argument independently. Continuity of \(G\) makes \(v\) upper semicontinuous, including its negative-infinite zero values. At a nonzero value, a local analytic logarithm of \(G\) has real part \(v\), so \(v\) is harmonic there. Suppose \(v-h\) has a positive maximum \(M\) on \(K\). Upper semicontinuity and compactness give an attaining point. Choose \(\varepsilon>0\) with
+\[
+ \varepsilon\sup_{z\in K}|z|^2<M/2;
+\]
+if that supremum vanishes, any positive \(\varepsilon\) satisfies this inequality. On \(\partial K\), the function \(v-h+\varepsilon|z|^2\) is less than \(M/2\), whereas at the original maximizing point it is at least \(M\). Its maximum is consequently attained in \(K^\circ\). That point is not a zero of \(G\), since the value at a zero is \(-\infty\). Near it the function is smooth and
+\[
+ \Delta(v-h+\varepsilon|z|^2)=4\varepsilon>0.
+\]
+The Hessian at a smooth interior maximum has nonpositive trace, a contradiction. Thus there is no positive maximum. If \(K\) has empty interior, its boundary equals \(K\) and the assumption already proves the conclusion; the empty compact set is also immediate.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 14, 13 December 2026}{correct as the lessons have it}
+\unitliterature{H\"ormander (1990), \emph{An introduction to complex analysis in several variables} (3rd revised ed.), Definition 1.6.1, Theorem 1.6.3 with complete proof, and Corollary 1.6.6 with proof, pp.~16--18, give the whole compact harmonic-comparison assertion for logarithmic moduli. The exact book pages were openly accessible on the ENS institutional host and actually inspected, so this is class (a). The human polynomial-test proof leads; the original direct quadratic perturbation is then given in full. The inherited H\"ormander (2003, reprint of the 1990 second edition), Vol.~I, Theorem 4.1.8 with proof, pp.~92--94, and Example 4.1.10 with proof, p.~96, remain correct additional credits for the maximum principle and holomorphic logarithm.}
+\unitread{Hörmander, L. (1990), An introduction to complex analysis in several variables, Definition1.6.1(b), Theorem1.6.3 complete proof and Corollary1.6.6 with its short maximum-modulus proof, printedpp16–18 / physical25–27; Hörmander, L. (2003), The analysis of linear partial differential operators I: Distribution theory and Fourier analysis, Theorem4.1.8 with complete proof, printedpp92–94 / physical107–109; Example4.1.10 with complete proof, printedp96 / physical111}
+\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}fourier-\allowbreak{}endpoints-\allowbreak{}and-\allowbreak{}asymptotic-\allowbreak{}zeros.\allowbreak{}md:\allowbreak{}122-\allowbreak{}122}
 \unituses{\ref{ma:finite-holomorphic-zero-factors-make-the-log-modulus-locally-integrable-and-harmonic-away-from-its-zeros-l137-selected-run3}, \ref{ma:euclidean-compactness-equivalences}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:oriented-riemann-integral}, \ref{ma:continuous-partials-and-higher-derivatives}}\end{unitnotes}
 
 \section{Harmonic means}
 \begin{standing}A real- or complex-valued smooth harmonic function on a neighborhood of a closed planar disk, with strictly positive radius and the normalized angular mean. No entire-function hypothesis is needed. \end{standing}
-\begin{lemma}[{A smooth planar harmonic function equals its mean on every contained circle}\unittag{03D6}]\label{ma:a-smooth-planar-harmonic-function-equals-its-mean-on-every-contained-circle-l137-selected-run3}
-For completeness we prove the circle inequality defining subharmonicity, rather than inferring it from (Z5). On a neighborhood of a closed disk \(\overline{B(c,r)}\), divide out all zeros in that disk. Shrinking the neighborhood if necessary leaves a nonvanishing holomorphic factor: isolation and compactness give a collar with no additional zeros. Its log modulus is harmonic. A smooth harmonic function has its center value as its circle mean. Indeed its angular mean \(h_0(\rho)\) satisfies \((\rho h_0'(\rho))'=0\), and smoothness at the center makes the integration constant zero.
+\begin{lemma}[{Circle means of harmonic functions and a zero-free logarithmic factor}\unittag{03D6}]\label{ma:a-smooth-planar-harmonic-function-equals-its-mean-on-every-contained-circle-l137-selected-run3}
+Let \(R>0\), and let \(h\) be a smooth real- or complex-valued function, harmonic on an open neighborhood of \(\overline{D(z_0,R)}\subset\mathbb C\). Then, for every \(0\leq r\leq R\),
+\[
+h(z_0)=\frac1{2\pi}\int_0^{2\pi}h(z_0+re^{i\theta})\,d\theta.
+\]
+In particular, suppose \(G\) is holomorphic and not identically zero on a connected open neighborhood of this closed disc. Let \(Q\) be the polynomial formed from all zeros of \(G\) in the closed disc, counted with their multiplicities, taking \(Q=1\) if there are none. Then \(G/Q\), after removal of the removable singularities, is nonvanishing on some neighborhood of the closed disc. The displayed mean identity applies to \(\log|G/Q|\) there. No entire-function hypothesis is imposed.
 \end{lemma}
-\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}fourier-\allowbreak{}endpoints-\allowbreak{}and-\allowbreak{}asymptotic-\allowbreak{}zeros.\allowbreak{}md:\allowbreak{}102-\allowbreak{}102}
+\begin{proof}
+The circle mean is the planar spherical-mean theorem. The following radial-ODE proof preserves the original route and makes its center condition explicit. First suppose \(h\) is real and set
+\[
+F(r,\theta)=h(z_0+re^{i\theta}),\qquad
+A(r)=\frac1{2\pi}\int_0^{2\pi}F(r,\theta)\,d\theta.
+\]
+For \(r>0\), the polar-coordinate chain rule gives
+\[
+\Delta h(z_0+re^{i\theta})
+=\partial_r^2F+r^{-1}\partial_rF+r^{-2}\partial_\theta^2F.
+\]
+Smoothness justifies differentiation of the angular integral. Periodicity gives
+\(\int_0^{2\pi}\partial_\theta^2F\,d\theta
+=\partial_\theta F(r,2\pi)-\partial_\theta F(r,0)=0\).
+Thus \(A''+r^{-1}A'=0\), or \((rA')'=0\), on \((0,R]\). Moreover,
+\[
+|A'(r)|\leq\sup_{|z-z_0|\leq R}|\nabla h(z)|<\infty.
+\]
+It follows that \(\lim_{r\downarrow0}rA'(r)=0\), so the constant \(rA'(r)\) is zero and \(A\) is constant. Continuity at zero identifies that constant as \(h(z_0)\). The neighborhood hypothesis also justifies the endpoint \(r=R\). Applying the real argument to the real and imaginary parts proves the complex case.
+
+For the logarithmic application, isolated zeros and compactness imply that only finitely many zeros of \(G\) lie in the closed disc. Division by their full multiplicities makes \(G/Q\) holomorphic after removable singularities are filled in, and nonzero on the closed disc. By continuity and compactness it remains nonzero on a smaller open neighborhood of that compact set. Near each point it has a holomorphic logarithm, whose real part is \(\log|G/Q|\). This real function is therefore smooth and harmonic on the neighborhood, and the proved identity applies. A single global branch of the logarithm is not needed.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 14, 13 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitliterature{Axler, Bourdon, and Ramey (2001; author PDF revised July 17, 2020), \emph{Harmonic function theory}, Theorem 1.4 and its complete proof, p. 5, give the open spherical-mean theorem: \url{https://www.axler.net/HFT.pdf}. The original credit to H\"ormander (2003; reprint of the 1990 second edition), Vol. I, Theorem 4.1.8 and complete proof, pp. 92--94, and Example 4.1.10 with its local logarithm and zero-multiplicity argument, p. 96, is retained at that exact scope. Applying the spherical-mean assertion to a harmonic function and its negative gives equality. The displayed radial-ODE proof is a distinct direct verification, using the polar chain rule and periodic integration. Lebl (2026), \emph{Basic analysis II}, Theorem 8.3.7, Proposition 8.6.2, and Section 11.4.3, pp. 38, 60--62, and 167, supplies the corresponding calculus and unit-circle conventions, \url{https://www.jirka.org/ra/realanal2.pdf}. The complete current target combines the human mean theorem with the explicit zero-removal collar and logarithmic application, so its whole-statement classification is d.}
+\unitread{Axler, S., Bourdon, P., \& Ramey, W. (2001), Harmonic function theory, Theorem1.4 and complete proof, printed5 / physical13; Hörmander, L. (2003), The analysis of linear partial differential operators I: Distribution theory and Fourier analysis, Theorem4.1.8 and complete proof, printed92–94 / physical107–109; Hörmander, L. (2003), The analysis of linear partial differential operators I: Distribution theory and Fourier analysis, Example4.1.10 and full proof, printed96 / physical111; Lebl, J. (2026), Basic analysis II, Theorem8.3.7, Proposition8.4.6 and Proposition8.6.2 with full proofs, printed38,48–49,60–62; Lebl, J. (2026), Basic analysis II, Proposition11.4.2 and proof, printed164–167, and Section11.4.3,167}
+\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}fourier-\allowbreak{}endpoints-\allowbreak{}and-\allowbreak{}asymptotic-\allowbreak{}zeros.\allowbreak{}md:\allowbreak{}102-\allowbreak{}102}
 \unituses{\ref{ma:polar-integration-from-graph-surface-measure-and-flux}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:finite-coordinate-product-and-chain-rules}, \ref{ma:continuous-partials-and-higher-derivatives}, \ref{ma:trigonometry-arctangent-circle-length}}\end{unitnotes}
 
 \section{Hilbert fourier calculus03}

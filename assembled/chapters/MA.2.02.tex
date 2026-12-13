@@ -6864,10 +6864,47 @@ For every derivative order \(q\), the inverse integral \((2\pi)^{-n}\int e^{ix\c
 
 \section{Manifold boundary differential traces}
 \begin{standing}A Hausdorff second-countable smooth manifold with boundary has boundary charts and inverse transitions smooth up to the closed positive half-space, with local smooth extensions. E over X and F over its boundary are fixed finite-rank smooth bundles, with their original smooth invertible frame changes. Distributions are complex-linear, and pullback/test transposes retain the full Jacobian. The Sobolev spaces here are ordinary isotropic supported/\allowbreak{}restricted spaces, bar H\textasciicircum{}s=bar H\textasciicircum{}(s,0); arbitrary coordinate invariance of two separate mixed orders is not asserted. Boundary differential total order mu and transversal upper order k are nonnegative integers. For the trace bound s is real and strictly greater than k+1/2. No hyperbolic operator, root gap, compactness of X or global bounded coordinate family is assumed in this standalone section. \end{standing}
-\begin{lemma}[{Supported distributional chart transport is independent of the chosen smooth extension}\unittag{02RO}]\label{ma:supported-distributional-chart-transport-is-independent-of-the-chosen-smooth-extension-hc-boundary-79-run3}
-Pullback by this diffeomorphism transports supported distributions to supported distributions. It also transports the full backward-supported kernel of interior restriction to that kernel. Thus it acts on restricted distributions independently of their extension. The supported action is independent of the chosen smooth extension of the chart transition as well. Two such extensions have identical derivatives of every order on the closed positive side. Their transformed tests therefore differ by a function flat there. A compactly localized distribution has finite order \(N\). Cut a flat test off in a collar of width \(\varepsilon\); Taylor's formula to order greater than \(2N\) makes its derivatives through order \(N\) tend uniformly to zero. The support condition discards the rest of the test. The finite-order bound then annihilates that difference. This proves independence even for distributions supported at the boundary.
+\begin{lemma}[{Supported and extendible distribution transport is independent of the boundary-chart extension}\unittag{02RO}]\label{ma:supported-distributional-chart-transport-is-independent-of-the-chosen-smooth-extension-hc-boundary-79-run3}
+Let \(U,V\subset\mathbb R^{n-1}\times\mathbb R\) be sufficiently small Euclidean chart neighborhoods, with \(U_+=U\cap\{t>0\}\), \(\overline U_+=U\cap\{t\ge0\}\), and corresponding notation on \(V\). Let \(\Phi\) be a smooth boundary-chart diffeomorphism between the relative closed positive sides, and let \(\widetilde\Phi:U\to V\) be a smooth diffeomorphism extension preserving both sides. For scalar distributions use the full pullback
+\[
+ \langle\widetilde\Phi^*u,\phi\rangle
+ =\left\langle u,
+    (\phi\circ\widetilde\Phi^{-1})
+      |\det D\widetilde\Phi^{-1}|\right\rangle.
+\]
+It maps distributions supported in \(\overline V_+\) to distributions supported in \(\overline U_+\). It also maps the full restriction kernel
+\[
+ N(V)=\{u\in\mathcal D'(V):u|_{V_+}=0\}
+\]
+onto \(N(U)\), and therefore induces an isomorphism between the extendible distribution spaces \(\mathcal D'(V)/N(V)\) and \(\mathcal D'(U)/N(U)\).
+
+The map on supported distributions, as well as the induced map on restriction quotients, depends only on the boundary-chart transition on the relative positive side. It is independent of its smooth extension across the boundary. These statements hold locally after a common shrinking for two extensions, and extend to finite-rank bundles with the full transposed frame matrix on tests. In the quotient statement no representative supported in the positive side is required.
 \end{lemma}
-\begin{unitnotes}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}higher-\allowbreak{}order-\allowbreak{}cauchy/\allowbreak{}higher-\allowbreak{}order-\allowbreak{}cauchy-\allowbreak{}roots-\allowbreak{}jets-\allowbreak{}and-\allowbreak{}propagation.\allowbreak{}md:\allowbreak{}376-\allowbreak{}376}
+\begin{proof}
+The ordinary pullback is defined because its displayed test transformation maps compactly supported smooth tests to compactly supported smooth tests and is continuous in every fixed-support derivative seminorm. Its inverse is the pullback by \(\widetilde\Phi^{-1}\). A test supported in the negative side of \(U\) transforms to a test supported in the negative side of \(V\), so a distribution supported in \(\overline V_+\) annihilates it. Similarly, a test supported in \(U_+\) transforms to one supported in \(V_+\); thus \(N(V)\) maps into \(N(U)\). Applying the inverse proves equality and the quotient isomorphism. A distribution in the restriction kernel may have boundary-supported terms: the whole kernel, not just distributions supported strictly on the negative side, is being divided out.
+
+We verify the flat-test fact needed for independence on the supported space. Suppose \(u\) is supported in \(\{t\ge0\}\), and a compact smooth test \(h\) is flat on that closed half-space. On a fixed compact neighborhood of its support, \(u\) has some finite order \(N\). Choose \(\chi\in C_c^\infty(\mathbb R)\) equal to one near zero and put \(\chi_\varepsilon(t)=\chi(t/\varepsilon)\). Since \(h=0\) on the positive side and \((1-\chi_\varepsilon)h\) vanishes near the boundary, it vanishes on a neighborhood of the support of \(u\). Hence
+\[
+ \langle u,h\rangle=\langle u,\chi_\varepsilon h\rangle.
+\]
+Flatness and Taylor's formula imply that, for every integer \(L\) and all \(|\alpha|\le N\),
+\[
+ |\partial^\alpha h(x,t)|\le C_L|t|^L
+\]
+on the relevant compact tangential set near \(t=0\). The product rule and \(\partial_t^j\chi_\varepsilon=O(\varepsilon^{-j})\) now give
+\[
+ \|\chi_\varepsilon h\|_{C^N}\le C\varepsilon^{L-N}.
+\]
+Choose \(L>N\) and use the finite-order bound for \(u\); then \(\langle u,h\rangle=0\).
+
+Now take two extensions of the same relative positive transition. On a common shrunk chart, their inverses agree on the positive interior; by smoothness all their derivatives agree at its boundary. The same holds for the absolute inverse determinants. For every fixed test \(\phi\), the difference between the two displayed transformed tests is consequently compactly supported and flat on the closed positive side. The preceding argument shows that every positively supported \(u\) assigns the same pairing to both. On restriction quotients, agreement already follows by testing in the positive interior, so the induced restrictions are identical.
+
+For a bundle transition represented by a smooth matrix \(A(x)\), the transformed test additionally contains \(A(\widetilde\Phi^{-1}(y))^T\). Two smooth extensions of the same frame transition have all the same boundary jets, so the difference of the full test vectors is again flat, component by component. The finite-order argument proves independence with every matrix and determinant retained. Compact localization and the partition of unity then patch these local statements.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 14, 13 December 2026}{correct as the lessons have it}
+\unitliterature{H\"ormander, L. (2007), \textit{The analysis of linear partial differential operators III}, Appendix B.2, pp. 482--484, gives the whole boundary supported/extendible distribution construction and the independence of the ambient extension; Section 18.3, pp. 113 and 120, supplies the related half-space setting. The flat-test principle is H\"ormander, Volume I (2003), Theorem 2.3.3, p. 44, and the full inverse-density pullback is Theorem 6.1.2, pp. 134--135. The proof above expands the finite-order cutoff estimate and states the complete restriction kernel, so no supported-representative assumption is hidden. The human boundary construction, rather than a new extension principle, is being presented.}
+\unitread{Lars Hörmander (2007), The analysis of linear partial differential operators III: Pseudo-differential operators, Appendix B.2, printed 482--484 / physical 497--499, complete boundary distribution construction and independence of smooth chart extension; Section 18.3 printed 113 and 120 / physical 128 and 135, half-space context; Lars Hörmander (1990/2003), The analysis of linear partial differential operators I: Distribution theory and Fourier analysis, Theorem 2.3.3 and proof, printed 44 / physical 59, with full neighboring pp. 41--44; Theorem 6.1.2 and equation 6.1.1, printed 134--135 / physical 149--150, with surrounding pp. 136--137}
+\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}restored-\allowbreak{}higher-\allowbreak{}order-\allowbreak{}cauchy/\allowbreak{}higher-\allowbreak{}order-\allowbreak{}cauchy-\allowbreak{}roots-\allowbreak{}jets-\allowbreak{}and-\allowbreak{}propagation.\allowbreak{}md:\allowbreak{}376-\allowbreak{}376}
 \unituses{\ref{ma:a-boundary-chart-transition-has-a-positive-normal-factor-and-extends-as-a-diffeomorphism-preserving-both-sides-hc-boundary-78-run3}, \ref{ma:test-topology-and-local-finite-order-continuity}, \ref{ma:compact-integral-an04-13-the-order-n-integral-taylor-formula-has-the-exact-factorial-and-derivative-supremum-bound}}\end{unitnotes}
 
 \section{One sided trace integral03}

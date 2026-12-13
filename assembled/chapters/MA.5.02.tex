@@ -1488,67 +1488,95 @@ Both new symbols have frozen seminorm bounds with weight
 
 \section{Finite exponent multipliers}
 \begin{standing}n>=1,M=n+2,b is C\textasciicircum{}M away from the origin and B=max over |beta|<=M of sup |xi|\textasciicircum{}|beta| |partial\textasciicircum{}beta b(xi)| is finite, unless the pure-coordinate refinement is explicitly stated. Its value at the origin is irrelevant to Lebesgue frequency classes. F and G use exp(-ix dot xi) and(2pi)\textasciicircum{}(-\allowbreak{}n)exp(ix dot xi). T=G b F on L2, with linear-first inner products. The compact smooth chi fixes the annular cutoff and all constants; no positivity is assumed for it.\end{standing}
-\begin{lemma}[{Repeated one-coordinate integration by parts gives the complete annular L1 and gradient bounds}\unittag{06RG}]\label{ma:finite-coordinate-symbol-derivatives-bound-annular-kernels-and-gradients}
-Use the original compact smooth cutoff \(\chi\), equal to one for \(|\eta|\leq1/2\) and zero for \(|\eta|\geq1\), and put
-\begin{equation*}
-\psi(\eta)=\chi(\eta/2)-\chi(\eta),\qquad
- b_j(\xi)=\psi(2^{-j}\xi)b(\xi),\qquad j\in\mathbb Z .
-\tag{MP4}
-\end{equation*}
-The support of \(\psi\) is contained in \(1/2\leq|\eta|\leq2\). No positivity of this cutoff is required. For \(a_j(\eta)=\psi(\eta)b(2^j\eta)\), the inverse integral is
-\begin{equation*}
-K_j(x)=(2\pi)^{-n}2^{jn}
-                 \int e^{i2^jx\cdot\eta}a_j(\eta)\,d\eta .
-\tag{MP5}
-\end{equation*}
-These finite integrals define smooth output functions: every output derivative inserts its actual compact-frequency monomial, which is integrable. We require only \(M\) frequency derivatives, rather than incorrectly asserting that the finite-regularity frequency symbol is Schwartz.
+\begin{lemma}[{Annular kernels with explicit finite derivative constants}\unittag{06RG}]\label{ma:finite-coordinate-symbol-derivatives-bound-annular-kernels-and-gradients}
+Let \(n\geq1\), \(M=n+2\), and \(b\in C^M(\mathbb R^n\setminus\{0\})\) satisfy
+\[
+ B=\max_{|\beta|\leq M}\sup_{\xi\ne0}
+       |\xi|^{|\beta|}|\partial^\beta b(\xi)|<\infty.
+\]
+The value of \(b\) at zero is irrelevant. Fix \(\chi\in C_c^\infty(\mathbb R^n)\) with \(\chi=1\) on \(\{|\eta|\leq1/2\}\) and \(\chi=0\) on \(\{|\eta|\geq1\}\); positivity is not assumed. Put
+\[
+ \psi(\eta)=\chi(\eta/2)-\chi(\eta),\quad
+ a_j(\eta)=\psi(\eta)b(2^j\eta),\quad
+ b_j(\xi)=\psi(2^{-j}\xi)b(\xi)\quad(j\in\mathbb Z).
+\]
+Use the Fourier phase \(e^{-ix\cdot\xi}\) and inverse factor \((2\pi)^{-n}\), so that
+\[
+ K_j(x)=(2\pi)^{-n}\int e^{ix\cdot\xi}b_j(\xi)\,d\xi
+       =(2\pi)^{-n}2^{jn}\int e^{i2^jx\cdot\eta}a_j(\eta)\,d\eta.
+\]
+For \(1\leq i\leq n\) and \(0\leq r\leq M\), define
+\[
+ P_{i,r}=\sum_{t=0}^{r}\binom rt 2^t
+                    \|\partial_i^{r-t}\psi\|_{L^1},\qquad P_0=\|\psi\|_{L^1}.
+\]
+With \(\delta_{i\ell}\) the Kronecker symbol, set
+\[
+ \begin{split}
+ c_0&=(2\pi)^{-n}\max\{P_0,n^{M/2}\max_iP_{i,M}\},\\
+ c_\ell&=(2\pi)^{-n}\max\{2P_0,
+       n^{M/2}\max_i(2P_{i,M}+M\delta_{i\ell}P_{i,M-1})\},\\
+ G&=\Bigl(\sum_{\ell=1}^n c_\ell^2\Bigr)^{1/2},\qquad
+ D=2^n+\frac{2^{2n}}{1-2^{n-M}}.
+ \end{split}
+\]
 
-For each coordinate \(i\) and \(0\leq r\leq M\), define the actual cutoff constant
-\begin{equation*}
-P_{i,r}=\sum_{t=0}^r\binom rt2^t
-                    \|\partial_i^{r-t}\psi\|_1,\qquad
- P_0=\|\psi\|_1 .
-\tag{MP6}
-\end{equation*}
+Each \(K_j\) is smooth and satisfies
+\[
+ \begin{split}
+ |K_j(x)|&\leq c_0B2^{jn}\min\{1,(2^j|x|)^{-M}\},\\
+ |\partial_\ell K_j(x)|&\leq c_\ell B2^{j(n+1)}
+                              \min\{1,(2^j|x|)^{-M}\},\\
+ \|K_j\|_{L^1}&\leq c_0BD,\qquad
+ \|\partial_\ell K_j\|_{L^1}\leq c_\ell BD2^j.
+ \end{split}
+\]
+At \(x=0\) the minimum is interpreted as one. In particular,
+\(\|\nabla K_j\|_{L^1}\leq GBD2^j\), where the integrand uses the Euclidean norm of the gradient.
 \end{lemma}
 \begin{proof}
-The chain derivative of \(b(2^j\eta)\) is \(2^{jt}(\partial_i^tb)(2^j\eta)\). Its modulus is at most \(B|\eta|^{-t}\leq B2^t\) on the original support. The full Leibniz sum therefore gives
-\(\|\partial_i^ra_j\|_1\leq BP_{i,r}\).
-Choose a coordinate \(i\) with \(|x_i|\geq|x|/\sqrt n\). Integrating \(M\) times in that original coordinate retains the factor \((i2^jx_i)^{-M}\); compact support eliminates the boundary terms. The direct integral and this integrated integral prove
-\begin{equation*}
-\begin{split}
- c_0&=(2\pi)^{-n}
-            \max\{P_0,n^{M/2}\max_iP_{i,M}\},\\
- |K_j(x)|&\leq c_0B\,2^{jn}
-                     \min\{1,(2^j|x|)^{-M}\}.
- \end{split}
-\tag{MP7}
-\end{equation*}
-All constants are finite and depend only on the actual cutoff and dimension. On \(|x|\leq2^{-j}\), the original containing cube has volume \((2^{1-j})^n\). On \(2^{r-j}<|x|\leq2^{r-j+1}\), \(r\geq0\), use its containing cube of volume \((2^{r-j+2})^n\) and the second bound in (MP7). The full integral comparison gives
+The support of \(\psi\) is contained in \(\{1/2\leq|\eta|\leq2\}\). For \(0\leq t\leq M\), the chain rule gives on that annulus
 \[
- \|K_j\|_1\leq c_0B\,2^{jn}(2^{1-j})^n
-   +c_0B\sum_{r=0}^\infty
-       2^{jn}2^{-rM}(2^{r-j+2})^n
- =c_0B\left(2^n+\frac{2^{2n}}{1-2^{n-M}}\right)<\infty .
+ |2^{jt}(\partial_i^t b)(2^j\eta)|
+       \leq B|\eta|^{-t}\leq B2^t.
 \]
-No rescaled unit cube or suppressed Jacobian is needed for this estimate.
+Applying Leibniz's formula and integrating therefore yields
+\(\|\partial_i^r a_j\|_{L^1}\leq BP_{i,r}\); in particular
+\(\|a_j\|_{L^1}\leq BP_0\). All frequency moments of \(b_j\) are integrable, since it is bounded with compact frequency support. Differentiation under its inverse integral consequently proves that \(K_j\) is smooth. This does not require \(b_j\) to possess more than the stated finite number of frequency derivatives.
 
-For coordinate \(\ell\), differentiation of (MP5) gives the full factor \(i2^{j(n+1)}\) and the integrand \(\eta_\ell a_j(\eta)\). Its \(M\)-th derivative in coordinate \(i\) is
-\(\eta_\ell\partial_i^Ma_j+M\delta_{i\ell}\partial_i^{M-1}a_j\).
-Thus, with every product-rule term retained,
-\begin{equation*}
-\begin{split}
- c_\ell&=(2\pi)^{-n}
-   \max\{2P_0,\ n^{M/2}\max_i(2P_{i,M}
-                           +M\delta_{i\ell}P_{i,M-1})\},\\
- |\partial_\ell K_j(x)|&\leq c_\ell B\,2^{j(n+1)}
-                     \min\{1,(2^j|x|)^{-M}\}.
- \end{split}
-\tag{MP8}
-\end{equation*}
-This is the original gradient scale \(2^{j(n+1)}\); no \(2\pi\) is inserted into the gradient under the phase \(e^{ix\cdot\xi}\). The inverse factor \((2\pi)^{-n}\) remains in each actual integral and cutoff constant.
+For \(x\ne0\), choose \(i\) with \(|x_i|\geq|x|/\sqrt n\). Integrating the rescaled inverse integral by parts \(M\) times in \(\eta_i\) gives the bound
+\[
+ |K_j(x)|\leq(2\pi)^{-n}2^{jn}
+       (2^j|x_i|)^{-M}BP_{i,M}.
+\]
+Boundary terms vanish because \(a_j\in C_c^M\). The direct integral bound is
+\((2\pi)^{-n}2^{jn}BP_0\). Taking the better of these two estimates gives the asserted bound with \(c_0\).
+
+Differentiation in \(x_\ell\) inserts the factor \(i2^j\eta_\ell\), so the prefactor is \(i(2\pi)^{-n}2^{j(n+1)}\). Moreover,
+\[
+ \partial_i^M(\eta_\ell a_j)
+ =\eta_\ell\partial_i^Ma_j
+       +M\delta_{i\ell}\partial_i^{M-1}a_j.
+\]
+Its \(L^1\) norm is at most
+\(B(2P_{i,M}+M\delta_{i\ell}P_{i,M-1})\), while
+\(\|\eta_\ell a_j\|_{L^1}\leq2BP_0\).
+The same coordinate integration by parts proves the gradient component bound. In particular the factor \(2^j\) from the output derivative is retained.
+
+To integrate these estimates, write \(h_j(x)=\min\{1,(2^j|x|)^{-M}\}\).
+The ball \(|x|\leq2^{-j}\) is contained in a cube of volume \(2^n2^{-jn}\).
+For \(r\geq0\), the shell \(2^{r-j}<|x|\leq2^{r-j+1}\) is contained in a cube of volume \(2^{2n}2^{rn}2^{-jn}\), and \(h_j\leq2^{-rM}\) there. Thus
+\[
+ \int h_j(x)\,dx
+ \leq2^{-jn}\left(2^n+2^{2n}\sum_{r=0}^{\infty}2^{r(n-M)}\right)
+ =2^{-jn}D.
+\]
+This proves both componentwise integral bounds. The pointwise Euclidean gradient estimate has constant \(G\), so its integral has the stated bound too. This is the annular integration-by-parts method in Williams, Theorem 3.13, and Tao, Theorem 4.4, with all constants and the Fourier normalization written out.
 \end{proof}
-\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1006-\allowbreak{}1059}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 14, 13 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitliterature{Williams, M. (2022, January 11). \emph{Notes on harmonic analysis}, Theorem 3.13 and its proof, p. 13, gives the annular derivative estimates and geometric summation. Tao, T. (n.d.). \emph{Lecture notes 4 for 247A}, Theorem 4.4, pp. 19--20, gives the same finite-derivative kernel method and local \(C^1\) convergence, using the Fourier phase \(e^{2\pi i x\cdot\xi}\). The displayed proofs here fix the phase \(e^{ix\cdot\xi}\) and explicitly track every derivative factor. The historical references are H\"ormander, L. (1960), \emph{Estimates for translation invariant operators in \(L^p\) spaces}, Theorem 2.5 and formulas (2.2.4)--(2.2.14), pp. 120--122; and H\"ormander, L. (1990; 2003 reprint), \emph{The Analysis of Linear Partial Differential Operators I}, Theorem 7.9.5, pp. 243--245, and Theorems 7.1.5--7.1.6, pp. 161--164. The earlier theorem uses an annular square-integral condition; the explicit constants above belong to the stated finite supremum-derivative argument.}
+\unitread{Mark Williams (January 11, 2022), Notes on harmonic analysis, Theorem 3.13 proof, printed and physical 13, formulas (3.16)–(3.18); Terence Tao (Undated text; URL is the Fall 2006 course path; current PDF metadata records a 2015 compilation), Lecture Notes 4 for 247A, Theorem 4.4 proof, printed and physical 19–20; Lars Hörmander (1990 second edition; inspected 2003 reprint), The Analysis of Linear Partial Differential Operators I: Distribution Theory and Fourier Analysis, Theorem 7.9.5, printed 243–245; Theorems 7.1.5–7.1.6, printed 161–164; Lars Hörmander (1960), Estimates for Translation Invariant Operators in \textbackslash{}(L\textasciicircum{}p\textbackslash{}) Spaces, Theorem 2.5, Lemma 2.3 and formulas (2.2.4)–(2.2.14), printed 120–122}
+\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1006-\allowbreak{}1059}
 \unituses{\ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:euclidean-convergence-fubini-affine-change}}
 \unitalso{elliptic-\allowbreak{}boundary-\allowbreak{}reduction/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1006-\allowbreak{}1059}\end{unitnotes}
 \begin{standing}n>=1,M=n+2,b is C\textasciicircum{}M away from the origin and B=max over |beta|<=M of sup |xi|\textasciicircum{}|beta| |partial\textasciicircum{}beta b(xi)| is finite, unless the pure-coordinate refinement is explicitly stated. Its value at the origin is irrelevant to Lebesgue frequency classes. F and G use exp(-ix dot xi) and(2pi)\textasciicircum{}(-\allowbreak{}n)exp(ix dot xi). T=G b F on L2, with linear-first inner products. The compact smooth chi fixes the annular cutoff and all constants; no positivity is assumed for it.\end{standing}
@@ -1639,112 +1667,261 @@ almost everywhere outside the support, for the original operator rather than a n
 \unituses{\ref{ma:annular-multiplier-kernels-converge-in-the-strong-tempered-dual}, \ref{ma:original-multiplier-equals-its-kernel-convolution-and-off-support-integral}, \ref{ma:constant-multiplier-retains-its-diagonal-dirac-kernel}, \ref{ma:complete-l2-fourier-maps-and-multiplier-adjoint}, \ref{ma:cc-simultaneous-approximation-and-fourier-integral-agreement}, \ref{ma:schwartz-convolution-test-map-has-the-complete-original-monomial-estimate}, \ref{ma:schwartz-factor-convolution-has-the-exact-forward-fourier-identity}}
 \unitalso{elliptic-\allowbreak{}boundary-\allowbreak{}reduction/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1080-\allowbreak{}1130}\end{unitnotes}
 \begin{standing}n>=1,M=n+2,b is C\textasciicircum{}M away from the origin and B=max over |beta|<=M of sup |xi|\textasciicircum{}|beta| |partial\textasciicircum{}beta b(xi)| is finite, unless the pure-coordinate refinement is explicitly stated. Its value at the origin is irrelevant to Lebesgue frequency classes. F and G use exp(-ix dot xi) and(2pi)\textasciicircum{}(-\allowbreak{}n)exp(ix dot xi). T=G b F on L2, with linear-first inner products. The compact smooth chi fixes the annular cutoff and all constants; no positivity is assumed for it.\end{standing}
-\begin{lemma}[{The full annular series and its gradient converge locally uniformly off zero with exact power bounds}\unittag{06RK}]\label{ma:annular-symbol-kernels-sum-to-a-c1-function-away-from-zero}
-For \(x\ne0\), choose the integer \(J\) with \(1/2<\rho=2^J|x|\leq1\). The low and high sums in (MP7) give, respectively,
-\begin{equation*}
-\begin{split}
- |K(x)|&\leq c_0B|x|^{-n}
- \left(\frac{\rho^n}{1-2^{-n}}
-            +\frac{(2\rho)^{-2}}{1-2^{-2}}\right)
-       \leq A_0B|x|^{-n},\\
- |\nabla K(x)|&\leq
- B|x|^{-n-1}\left(\sum_{\ell=1}^nc_\ell^2\right)^{1/2}
- \left(\frac{\rho^{n+1}}{1-2^{-n-1}}
-            +\frac{(2\rho)^{-1}}{1-2^{-1}}\right)
-       \leq A_1B|x|^{-n-1},\\
- A_0&=c_0\left(\frac1{1-2^{-n}}+\frac1{1-2^{-2}}\right),\\
- A_1&=\left(\sum_{\ell=1}^nc_\ell^2\right)^{1/2}
-       \left(\frac1{1-2^{-n-1}}+\frac1{1-2^{-1}}\right).
+\begin{lemma}[{The annular kernel sum is continuously differentiable away from zero}\unittag{06RK}]\label{ma:annular-symbol-kernels-sum-to-a-c1-function-away-from-zero}
+Let \(n\geq1\), \(M=n+2\), and \(b\in C^M(\mathbb R^n\setminus\{0\})\) satisfy
+\[
+ B=\max_{|\beta|\leq M}\sup_{\xi\ne0}
+       |\xi|^{|\beta|}|\partial^\beta b(\xi)|<\infty.
+\]
+The value of \(b\) at zero is irrelevant. Fix \(\chi\in C_c^\infty(\mathbb R^n)\) with \(\chi=1\) on \(\{|\eta|\leq1/2\}\) and \(\chi=0\) on \(\{|\eta|\geq1\}\); positivity is not assumed. Put
+\[
+ \psi(\eta)=\chi(\eta/2)-\chi(\eta),\quad
+ a_j(\eta)=\psi(\eta)b(2^j\eta),\quad
+ b_j(\xi)=\psi(2^{-j}\xi)b(\xi)\quad(j\in\mathbb Z).
+\]
+Use the Fourier phase \(e^{-ix\cdot\xi}\) and inverse factor \((2\pi)^{-n}\), so that
+\[
+ K_j(x)=(2\pi)^{-n}\int e^{ix\cdot\xi}b_j(\xi)\,d\xi
+       =(2\pi)^{-n}2^{jn}\int e^{i2^jx\cdot\eta}a_j(\eta)\,d\eta.
+\]
+For \(1\leq i\leq n\) and \(0\leq r\leq M\), define
+\[
+ P_{i,r}=\sum_{t=0}^{r}\binom rt 2^t
+                    \|\partial_i^{r-t}\psi\|_{L^1},\qquad P_0=\|\psi\|_{L^1}.
+\]
+With \(\delta_{i\ell}\) the Kronecker symbol, set
+\[
+ \begin{split}
+ c_0&=(2\pi)^{-n}\max\{P_0,n^{M/2}\max_iP_{i,M}\},\\
+ c_\ell&=(2\pi)^{-n}\max\{2P_0,
+       n^{M/2}\max_i(2P_{i,M}+M\delta_{i\ell}P_{i,M-1})\},\\
+ G&=\Bigl(\sum_{\ell=1}^n c_\ell^2\Bigr)^{1/2},\qquad
+ D=2^n+\frac{2^{2n}}{1-2^{n-M}}.
  \end{split}
-\tag{MP9}
-\end{equation*}
-Here \(K=\sum_{j\in\mathbb Z}K_j\). Both series and the derivative series converge uniformly on every compact set avoiding zero, by the same positive geometric bounds; the finite fundamental theorem of calculus then proves that \(K\) is \(C^1\) there with the displayed derivative sum. The complete \(\rho\) contributions are retained before their uniform comparison.
+\]
+
+The series \(K=\sum_{j\in\mathbb Z}K_j\) and its first derivatives converge absolutely and locally uniformly on \(\mathbb R^n\setminus\{0\}\); hence \(K\in C^1(\mathbb R^n\setminus\{0\})\).
+For \(x\ne0\), choose the unique \(J\in\mathbb Z\) with \(1/2<\rho=2^J|x|\leq1\). Then
+\[
+ \begin{split}
+ \sum_j|K_j(x)|
+ &\leq c_0B|x|^{-n}
+   \left(\frac{\rho^n}{1-2^{-n}}+
+         \frac{(2\rho)^{-2}}{1-2^{-2}}\right),\\
+ \sum_j|\nabla K_j(x)|
+ &\leq GB|x|^{-n-1}
+   \left(\frac{\rho^{n+1}}{1-2^{-n-1}}+
+         \frac{(2\rho)^{-1}}{1-2^{-1}}\right).
+ \end{split}
+\]
+In particular \(|K(x)|\leq A_0B|x|^{-n}\) and
+\(|\nabla K(x)|\leq A_1B|x|^{-n-1}\), where
+\[
+ A_0=c_0\left(\frac1{1-2^{-n}}+\frac1{1-2^{-2}}\right),\qquad
+ A_1=G\left(\frac1{1-2^{-n-1}}+\frac1{1-2^{-1}}\right).
+\]
+These are assertions away from zero; they do not discard a possible distributional contribution supported at zero.
 \end{lemma}
-\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1061-\allowbreak{}1078}
+\begin{proof}
+We first establish the following annular bounds, with the constants defined in the statement. Each \(K_j\) is smooth and satisfies
+\[
+ \begin{split}
+ |K_j(x)|&\leq c_0B2^{jn}\min\{1,(2^j|x|)^{-M}\},\\
+ |\partial_\ell K_j(x)|&\leq c_\ell B2^{j(n+1)}
+                              \min\{1,(2^j|x|)^{-M}\},\\
+ \|K_j\|_{L^1}&\leq c_0BD,\qquad
+ \|\partial_\ell K_j\|_{L^1}\leq c_\ell BD2^j.
+ \end{split}
+\]
+At \(x=0\) the minimum is interpreted as one. In particular,
+\(\|\nabla K_j\|_{L^1}\leq GBD2^j\), where the integrand uses the Euclidean norm of the gradient.
+
+The support of \(\psi\) is contained in \(\{1/2\leq|\eta|\leq2\}\). For \(0\leq t\leq M\), the chain rule gives on that annulus
+\[
+ |2^{jt}(\partial_i^t b)(2^j\eta)|
+       \leq B|\eta|^{-t}\leq B2^t.
+\]
+Applying Leibniz's formula and integrating therefore yields
+\(\|\partial_i^r a_j\|_{L^1}\leq BP_{i,r}\); in particular
+\(\|a_j\|_{L^1}\leq BP_0\). All frequency moments of \(b_j\) are integrable, since it is bounded with compact frequency support. Differentiation under its inverse integral consequently proves that \(K_j\) is smooth. This does not require \(b_j\) to possess more than the stated finite number of frequency derivatives.
+
+For \(x\ne0\), choose \(i\) with \(|x_i|\geq|x|/\sqrt n\). Integrating the rescaled inverse integral by parts \(M\) times in \(\eta_i\) gives the bound
+\[
+ |K_j(x)|\leq(2\pi)^{-n}2^{jn}
+       (2^j|x_i|)^{-M}BP_{i,M}.
+\]
+Boundary terms vanish because \(a_j\in C_c^M\). The direct integral bound is
+\((2\pi)^{-n}2^{jn}BP_0\). Taking the better of these two estimates gives the asserted bound with \(c_0\).
+
+Differentiation in \(x_\ell\) inserts the factor \(i2^j\eta_\ell\), so the prefactor is \(i(2\pi)^{-n}2^{j(n+1)}\). Moreover,
+\[
+ \partial_i^M(\eta_\ell a_j)
+ =\eta_\ell\partial_i^Ma_j
+       +M\delta_{i\ell}\partial_i^{M-1}a_j.
+\]
+Its \(L^1\) norm is at most
+\(B(2P_{i,M}+M\delta_{i\ell}P_{i,M-1})\), while
+\(\|\eta_\ell a_j\|_{L^1}\leq2BP_0\).
+The same coordinate integration by parts proves the gradient component bound. In particular the factor \(2^j\) from the output derivative is retained.
+
+To integrate these estimates, write \(h_j(x)=\min\{1,(2^j|x|)^{-M}\}\).
+The ball \(|x|\leq2^{-j}\) is contained in a cube of volume \(2^n2^{-jn}\).
+For \(r\geq0\), the shell \(2^{r-j}<|x|\leq2^{r-j+1}\) is contained in a cube of volume \(2^{2n}2^{rn}2^{-jn}\), and \(h_j\leq2^{-rM}\) there. Thus
+\[
+ \int h_j(x)\,dx
+ \leq2^{-jn}\left(2^n+2^{2n}\sum_{r=0}^{\infty}2^{r(n-M)}\right)
+ =2^{-jn}D.
+\]
+This proves both componentwise integral bounds. The pointwise Euclidean gradient estimate has constant \(G\), so its integral has the stated bound too. This is the annular integration-by-parts method in Williams, Theorem 3.13, and Tao, Theorem 4.4, with all constants and the Fourier normalization written out.
+
+For \(j\leq J\), use the first term of each minimum in the annular estimates. The sums of these geometric series are
+\[
+ \sum_{j\leq J}2^{jn}=|x|^{-n}\frac{\rho^n}{1-2^{-n}},\qquad
+ \sum_{j\leq J}2^{j(n+1)}=|x|^{-n-1}
+                             \frac{\rho^{n+1}}{1-2^{-n-1}}.
+\]
+For \(j\geq J+1\), use the second term. Since \(M=n+2\), the remaining powers of \(2^j\) are \(2^{-2j}\) for the kernel and \(2^{-j}\) for its gradient. Summation gives, respectively,
+\[
+ |x|^{-n}\frac{(2\rho)^{-2}}{1-2^{-2}},\qquad
+ |x|^{-n-1}\frac{(2\rho)^{-1}}{1-2^{-1}}.
+\]
+This proves both absolute-sum bounds. Since \(\rho\leq1<2\rho\), each numerator in these bounds is at most one, giving \(A_0,A_1\).
+
+Let \(F\) be a compact subset of \(\mathbb R^n\setminus\{0\}\), and let \(a=\min_{x\in F}|x|>0\). For \(j\leq0\), the direct bounds are summable uniformly on \(F\). For \(j\geq1\), the decay bounds are dominated, respectively, by constants times \(a^{-M}2^{-2j}\) and \(a^{-M}2^{-j}\). The series of kernels and of each first derivative therefore converge uniformly on \(F\). To justify differentiating the sum, choose a closed ball around any nonzero point which does not meet zero. On every coordinate segment in this ball, apply the fundamental theorem of calculus to a finite partial sum. Uniform convergence of the functions and their derivatives permits passage to the limit in both the endpoint values and the segment integral. The limiting function is differentiable with the asserted continuous partial derivatives. This proves the claimed local \(C^1\) regularity and identifies the gradient series.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 14, 13 December 2026}{correct as the lessons have it}
+\unitliterature{Williams, M. (2022, January 11). \emph{Notes on harmonic analysis}, Theorem 3.13 and its proof, p. 13, gives the annular derivative estimates and geometric summation. Tao, T. (n.d.). \emph{Lecture notes 4 for 247A}, Theorem 4.4, pp. 19--20, gives the same finite-derivative kernel method and local \(C^1\) convergence, using the Fourier phase \(e^{2\pi i x\cdot\xi}\). The displayed proofs here fix the phase \(e^{ix\cdot\xi}\) and explicitly track every derivative factor. The historical references are H\"ormander, L. (1960), \emph{Estimates for translation invariant operators in \(L^p\) spaces}, Theorem 2.5 and formulas (2.2.4)--(2.2.14), pp. 120--122; and H\"ormander, L. (1990; 2003 reprint), \emph{The Analysis of Linear Partial Differential Operators I}, Theorem 7.9.5, pp. 243--245, and Theorems 7.1.5--7.1.6, pp. 161--164. The earlier theorem uses an annular square-integral condition; the explicit constants above belong to the stated finite supremum-derivative argument.}
+\unitread{Mark Williams (January 11, 2022), Notes on harmonic analysis, Theorem 3.13 proof, printed and physical 13; Terence Tao (Undated text; URL is the Fall 2006 course path; current PDF metadata records a 2015 compilation), Lecture Notes 4 for 247A, Theorem 4.4 proof, printed and physical 19–20; Lars Hörmander (1990 second edition; inspected 2003 reprint), The Analysis of Linear Partial Differential Operators I: Distribution Theory and Fourier Analysis, Theorem 7.9.5, printed 243–245; Fourier conventions, printed 161–164; Lars Hörmander (1960), Estimates for Translation Invariant Operators in \textbackslash{}(L\textasciicircum{}p\textbackslash{}) Spaces, Theorem 2.5 proof, printed 121–122}
+\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1061-\allowbreak{}1078}
 \unituses{\ref{ma:finite-coordinate-symbol-derivatives-bound-annular-kernels-and-gradients}, \ref{ma:uniform-differentiation-exponential-series}}
 \unitalso{elliptic-\allowbreak{}boundary-\allowbreak{}reduction/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1061-\allowbreak{}1078}\end{unitnotes}
 \begin{standing}n>=1,M=n+2,b is C\textasciicircum{}M away from the origin and B=max over |beta|<=M of sup |xi|\textasciicircum{}|beta| |partial\textasciicircum{}beta b(xi)| is finite, unless the pure-coordinate refinement is explicitly stated. Its value at the origin is irrelevant to Lebesgue frequency classes. F and G use exp(-ix dot xi) and(2pi)\textasciicircum{}(-\allowbreak{}n)exp(ix dot xi). T=G b F on L2, with linear-first inner products. The compact smooth chi fixes the annular cutoff and all constants; no positivity is assumed for it.\end{standing}
-\begin{lemma}[{Only finitely many original symbol derivatives give summable annular kernels and the exact off-diagonal gradient scale}\unittag{06RL}]\label{ma:finite-symbol-derivatives-give-full-annular-kernel-and-gradient-bounds}
-Use the original compact smooth cutoff \(\chi\), equal to one for \(|\eta|\leq1/2\) and zero for \(|\eta|\geq1\), and put
-\begin{equation*}
-\psi(\eta)=\chi(\eta/2)-\chi(\eta),\qquad
- b_j(\xi)=\psi(2^{-j}\xi)b(\xi),\qquad j\in\mathbb Z .
-\tag{MP4}
-\end{equation*}
-The support of \(\psi\) is contained in \(1/2\leq|\eta|\leq2\). No positivity of this cutoff is required. For \(a_j(\eta)=\psi(\eta)b(2^j\eta)\), the inverse integral is
-\begin{equation*}
-K_j(x)=(2\pi)^{-n}2^{jn}
-                 \int e^{i2^jx\cdot\eta}a_j(\eta)\,d\eta .
-\tag{MP5}
-\end{equation*}
-These finite integrals define smooth output functions: every output derivative inserts its actual compact-frequency monomial, which is integrable. We require only \(M\) frequency derivatives, rather than incorrectly asserting that the finite-regularity frequency symbol is Schwartz.
+\begin{lemma}[{Complete annular kernel and gradient estimates from finitely many symbol derivatives}\unittag{06RL}]\label{ma:finite-symbol-derivatives-give-full-annular-kernel-and-gradient-bounds}
+Let \(n\geq1\), \(M=n+2\), and \(b\in C^M(\mathbb R^n\setminus\{0\})\) satisfy
+\[
+ B=\max_{|\beta|\leq M}\sup_{\xi\ne0}
+       |\xi|^{|\beta|}|\partial^\beta b(\xi)|<\infty.
+\]
+The value of \(b\) at zero is irrelevant. Fix \(\chi\in C_c^\infty(\mathbb R^n)\) with \(\chi=1\) on \(\{|\eta|\leq1/2\}\) and \(\chi=0\) on \(\{|\eta|\geq1\}\); positivity is not assumed. Put
+\[
+ \psi(\eta)=\chi(\eta/2)-\chi(\eta),\quad
+ a_j(\eta)=\psi(\eta)b(2^j\eta),\quad
+ b_j(\xi)=\psi(2^{-j}\xi)b(\xi)\quad(j\in\mathbb Z).
+\]
+Use the Fourier phase \(e^{-ix\cdot\xi}\) and inverse factor \((2\pi)^{-n}\), so that
+\[
+ K_j(x)=(2\pi)^{-n}\int e^{ix\cdot\xi}b_j(\xi)\,d\xi
+       =(2\pi)^{-n}2^{jn}\int e^{i2^jx\cdot\eta}a_j(\eta)\,d\eta.
+\]
+For \(1\leq i\leq n\) and \(0\leq r\leq M\), define
+\[
+ P_{i,r}=\sum_{t=0}^{r}\binom rt 2^t
+                    \|\partial_i^{r-t}\psi\|_{L^1},\qquad P_0=\|\psi\|_{L^1}.
+\]
+With \(\delta_{i\ell}\) the Kronecker symbol, set
+\[
+ \begin{split}
+ c_0&=(2\pi)^{-n}\max\{P_0,n^{M/2}\max_iP_{i,M}\},\\
+ c_\ell&=(2\pi)^{-n}\max\{2P_0,
+       n^{M/2}\max_i(2P_{i,M}+M\delta_{i\ell}P_{i,M-1})\},\\
+ G&=\Bigl(\sum_{\ell=1}^n c_\ell^2\Bigr)^{1/2},\qquad
+ D=2^n+\frac{2^{2n}}{1-2^{n-M}}.
+ \end{split}
+\]
 
-For each coordinate \(i\) and \(0\leq r\leq M\), define the actual cutoff constant
-\begin{equation*}
-P_{i,r}=\sum_{t=0}^r\binom rt2^t
-                    \|\partial_i^{r-t}\psi\|_1,\qquad
- P_0=\|\psi\|_1 .
-\tag{MP6}
-\end{equation*}
+Each \(K_j\) is smooth and satisfies
+\[
+ \begin{split}
+ |K_j(x)|&\leq c_0B2^{jn}\min\{1,(2^j|x|)^{-M}\},\\
+ |\partial_\ell K_j(x)|&\leq c_\ell B2^{j(n+1)}
+                              \min\{1,(2^j|x|)^{-M}\},\\
+ \|K_j\|_{L^1}&\leq c_0BD,\qquad
+ \|\partial_\ell K_j\|_{L^1}\leq c_\ell BD2^j.
+ \end{split}
+\]
+At \(x=0\) the minimum is interpreted as one. In particular,
+\(\|\nabla K_j\|_{L^1}\leq GBD2^j\), where the integrand uses the Euclidean norm of the gradient.
+
+The series \(K=\sum_{j\in\mathbb Z}K_j\) and its first derivatives converge absolutely and locally uniformly on \(\mathbb R^n\setminus\{0\}\); hence \(K\in C^1(\mathbb R^n\setminus\{0\})\).
+For \(x\ne0\), choose the unique \(J\in\mathbb Z\) with \(1/2<\rho=2^J|x|\leq1\). Then
+\[
+ \begin{split}
+ \sum_j|K_j(x)|
+ &\leq c_0B|x|^{-n}
+   \left(\frac{\rho^n}{1-2^{-n}}+
+         \frac{(2\rho)^{-2}}{1-2^{-2}}\right),\\
+ \sum_j|\nabla K_j(x)|
+ &\leq GB|x|^{-n-1}
+   \left(\frac{\rho^{n+1}}{1-2^{-n-1}}+
+         \frac{(2\rho)^{-1}}{1-2^{-1}}\right).
+ \end{split}
+\]
+In particular \(|K(x)|\leq A_0B|x|^{-n}\) and
+\(|\nabla K(x)|\leq A_1B|x|^{-n-1}\), where
+\[
+ A_0=c_0\left(\frac1{1-2^{-n}}+\frac1{1-2^{-2}}\right),\qquad
+ A_1=G\left(\frac1{1-2^{-n-1}}+\frac1{1-2^{-1}}\right).
+\]
+These are assertions away from zero; they do not discard a possible distributional contribution supported at zero.
 \end{lemma}
 \begin{proof}
-The chain derivative of \(b(2^j\eta)\) is \(2^{jt}(\partial_i^tb)(2^j\eta)\). Its modulus is at most \(B|\eta|^{-t}\leq B2^t\) on the original support. The full Leibniz sum therefore gives
-\(\|\partial_i^ra_j\|_1\leq BP_{i,r}\).
-Choose a coordinate \(i\) with \(|x_i|\geq|x|/\sqrt n\). Integrating \(M\) times in that original coordinate retains the factor \((i2^jx_i)^{-M}\); compact support eliminates the boundary terms. The direct integral and this integrated integral prove
-\begin{equation*}
-\begin{split}
- c_0&=(2\pi)^{-n}
-            \max\{P_0,n^{M/2}\max_iP_{i,M}\},\\
- |K_j(x)|&\leq c_0B\,2^{jn}
-                     \min\{1,(2^j|x|)^{-M}\}.
- \end{split}
-\tag{MP7}
-\end{equation*}
-All constants are finite and depend only on the actual cutoff and dimension. On \(|x|\leq2^{-j}\), the original containing cube has volume \((2^{1-j})^n\). On \(2^{r-j}<|x|\leq2^{r-j+1}\), \(r\geq0\), use its containing cube of volume \((2^{r-j+2})^n\) and the second bound in (MP7). The full integral comparison gives
+The support of \(\psi\) is contained in \(\{1/2\leq|\eta|\leq2\}\). For \(0\leq t\leq M\), the chain rule gives on that annulus
 \[
- \|K_j\|_1\leq c_0B\,2^{jn}(2^{1-j})^n
-   +c_0B\sum_{r=0}^\infty
-       2^{jn}2^{-rM}(2^{r-j+2})^n
- =c_0B\left(2^n+\frac{2^{2n}}{1-2^{n-M}}\right)<\infty .
+ |2^{jt}(\partial_i^t b)(2^j\eta)|
+       \leq B|\eta|^{-t}\leq B2^t.
 \]
-No rescaled unit cube or suppressed Jacobian is needed for this estimate.
+Applying Leibniz's formula and integrating therefore yields
+\(\|\partial_i^r a_j\|_{L^1}\leq BP_{i,r}\); in particular
+\(\|a_j\|_{L^1}\leq BP_0\). All frequency moments of \(b_j\) are integrable, since it is bounded with compact frequency support. Differentiation under its inverse integral consequently proves that \(K_j\) is smooth. This does not require \(b_j\) to possess more than the stated finite number of frequency derivatives.
 
-For coordinate \(\ell\), differentiation of (MP5) gives the full factor \(i2^{j(n+1)}\) and the integrand \(\eta_\ell a_j(\eta)\). Its \(M\)-th derivative in coordinate \(i\) is
-\(\eta_\ell\partial_i^Ma_j+M\delta_{i\ell}\partial_i^{M-1}a_j\).
-Thus, with every product-rule term retained,
-\begin{equation*}
-\begin{split}
- c_\ell&=(2\pi)^{-n}
-   \max\{2P_0,\ n^{M/2}\max_i(2P_{i,M}
-                           +M\delta_{i\ell}P_{i,M-1})\},\\
- |\partial_\ell K_j(x)|&\leq c_\ell B\,2^{j(n+1)}
-                     \min\{1,(2^j|x|)^{-M}\}.
- \end{split}
-\tag{MP8}
-\end{equation*}
-This is the original gradient scale \(2^{j(n+1)}\); no \(2\pi\) is inserted into the gradient under the phase \(e^{ix\cdot\xi}\). The inverse factor \((2\pi)^{-n}\) remains in each actual integral and cutoff constant.
+For \(x\ne0\), choose \(i\) with \(|x_i|\geq|x|/\sqrt n\). Integrating the rescaled inverse integral by parts \(M\) times in \(\eta_i\) gives the bound
+\[
+ |K_j(x)|\leq(2\pi)^{-n}2^{jn}
+       (2^j|x_i|)^{-M}BP_{i,M}.
+\]
+Boundary terms vanish because \(a_j\in C_c^M\). The direct integral bound is
+\((2\pi)^{-n}2^{jn}BP_0\). Taking the better of these two estimates gives the asserted bound with \(c_0\).
 
-For \(x\ne0\), choose the integer \(J\) with \(1/2<\rho=2^J|x|\leq1\). The low and high sums in (MP7) give, respectively,
-\begin{equation*}
-\begin{split}
- |K(x)|&\leq c_0B|x|^{-n}
- \left(\frac{\rho^n}{1-2^{-n}}
-            +\frac{(2\rho)^{-2}}{1-2^{-2}}\right)
-       \leq A_0B|x|^{-n},\\
- |\nabla K(x)|&\leq
- B|x|^{-n-1}\left(\sum_{\ell=1}^nc_\ell^2\right)^{1/2}
- \left(\frac{\rho^{n+1}}{1-2^{-n-1}}
-            +\frac{(2\rho)^{-1}}{1-2^{-1}}\right)
-       \leq A_1B|x|^{-n-1},\\
- A_0&=c_0\left(\frac1{1-2^{-n}}+\frac1{1-2^{-2}}\right),\\
- A_1&=\left(\sum_{\ell=1}^nc_\ell^2\right)^{1/2}
-       \left(\frac1{1-2^{-n-1}}+\frac1{1-2^{-1}}\right).
- \end{split}
-\tag{MP9}
-\end{equation*}
-Here \(K=\sum_{j\in\mathbb Z}K_j\). Both series and the derivative series converge uniformly on every compact set avoiding zero, by the same positive geometric bounds; the finite fundamental theorem of calculus then proves that \(K\) is \(C^1\) there with the displayed derivative sum. The complete \(\rho\) contributions are retained before their uniform comparison.
+Differentiation in \(x_\ell\) inserts the factor \(i2^j\eta_\ell\), so the prefactor is \(i(2\pi)^{-n}2^{j(n+1)}\). Moreover,
+\[
+ \partial_i^M(\eta_\ell a_j)
+ =\eta_\ell\partial_i^Ma_j
+       +M\delta_{i\ell}\partial_i^{M-1}a_j.
+\]
+Its \(L^1\) norm is at most
+\(B(2P_{i,M}+M\delta_{i\ell}P_{i,M-1})\), while
+\(\|\eta_\ell a_j\|_{L^1}\leq2BP_0\).
+The same coordinate integration by parts proves the gradient component bound. In particular the factor \(2^j\) from the output derivative is retained.
+
+To integrate these estimates, write \(h_j(x)=\min\{1,(2^j|x|)^{-M}\}\).
+The ball \(|x|\leq2^{-j}\) is contained in a cube of volume \(2^n2^{-jn}\).
+For \(r\geq0\), the shell \(2^{r-j}<|x|\leq2^{r-j+1}\) is contained in a cube of volume \(2^{2n}2^{rn}2^{-jn}\), and \(h_j\leq2^{-rM}\) there. Thus
+\[
+ \int h_j(x)\,dx
+ \leq2^{-jn}\left(2^n+2^{2n}\sum_{r=0}^{\infty}2^{r(n-M)}\right)
+ =2^{-jn}D.
+\]
+This proves both componentwise integral bounds. The pointwise Euclidean gradient estimate has constant \(G\), so its integral has the stated bound too. This is the annular integration-by-parts method in Williams, Theorem 3.13, and Tao, Theorem 4.4, with all constants and the Fourier normalization written out.
+
+For \(j\leq J\), use the first term of each minimum in the annular estimates. The sums of these geometric series are
+\[
+ \sum_{j\leq J}2^{jn}=|x|^{-n}\frac{\rho^n}{1-2^{-n}},\qquad
+ \sum_{j\leq J}2^{j(n+1)}=|x|^{-n-1}
+                             \frac{\rho^{n+1}}{1-2^{-n-1}}.
+\]
+For \(j\geq J+1\), use the second term. Since \(M=n+2\), the remaining powers of \(2^j\) are \(2^{-2j}\) for the kernel and \(2^{-j}\) for its gradient. Summation gives, respectively,
+\[
+ |x|^{-n}\frac{(2\rho)^{-2}}{1-2^{-2}},\qquad
+ |x|^{-n-1}\frac{(2\rho)^{-1}}{1-2^{-1}}.
+\]
+This proves both absolute-sum bounds. Since \(\rho\leq1<2\rho\), each numerator in these bounds is at most one, giving \(A_0,A_1\).
+
+Let \(F\) be a compact subset of \(\mathbb R^n\setminus\{0\}\), and let \(a=\min_{x\in F}|x|>0\). For \(j\leq0\), the direct bounds are summable uniformly on \(F\). For \(j\geq1\), the decay bounds are dominated, respectively, by constants times \(a^{-M}2^{-2j}\) and \(a^{-M}2^{-j}\). The series of kernels and of each first derivative therefore converge uniformly on \(F\). To justify differentiating the sum, choose a closed ball around any nonzero point which does not meet zero. On every coordinate segment in this ball, apply the fundamental theorem of calculus to a finite partial sum. Uniform convergence of the functions and their derivatives permits passage to the limit in both the endpoint values and the segment integral. The limiting function is differentiable with the asserted continuous partial derivatives. This proves the claimed local \(C^1\) regularity and identifies the gradient series.
 \end{proof}
-\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1006-\allowbreak{}1078}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 14, 13 December 2026}{correct as the lessons have it}
+\unitliterature{Williams, M. (2022, January 11). \emph{Notes on harmonic analysis}, Theorem 3.13 and its proof, p. 13, gives the annular derivative estimates and geometric summation. Tao, T. (n.d.). \emph{Lecture notes 4 for 247A}, Theorem 4.4, pp. 19--20, gives the same finite-derivative kernel method and local \(C^1\) convergence, using the Fourier phase \(e^{2\pi i x\cdot\xi}\). The displayed proofs here fix the phase \(e^{ix\cdot\xi}\) and explicitly track every derivative factor. The historical references are H\"ormander, L. (1960), \emph{Estimates for translation invariant operators in \(L^p\) spaces}, Theorem 2.5 and formulas (2.2.4)--(2.2.14), pp. 120--122; and H\"ormander, L. (1990; 2003 reprint), \emph{The Analysis of Linear Partial Differential Operators I}, Theorem 7.9.5, pp. 243--245, and Theorems 7.1.5--7.1.6, pp. 161--164. The earlier theorem uses an annular square-integral condition; the explicit constants above belong to the stated finite supremum-derivative argument.}
+\unitread{Mark Williams (January 11, 2022), Notes on harmonic analysis, Theorem 3.13 and complete proof, printed and physical 13; Terence Tao (Undated text; URL is the Fall 2006 course path; current PDF metadata records a 2015 compilation), Lecture Notes 4 for 247A, Theorem 4.4 proof, printed and physical 19–20; Lars Hörmander (1990 second edition; inspected 2003 reprint), The Analysis of Linear Partial Differential Operators I: Distribution Theory and Fourier Analysis, Theorems 7.1.5–7.1.6, printed 161–164; Theorem 7.9.5, printed 243–245; Lars Hörmander (1960), Estimates for Translation Invariant Operators in \textbackslash{}(L\textasciicircum{}p\textbackslash{}) Spaces, Theorem 2.5 and proof, printed 120–122}
+\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1006-\allowbreak{}1078}
 \unituses{\ref{ma:finite-coordinate-symbol-derivatives-bound-annular-kernels-and-gradients}, \ref{ma:annular-symbol-kernels-sum-to-a-c1-function-away-from-zero}, \ref{ma:signed-substitution-and-integration-by-parts}, \ref{ma:euclidean-convergence-fubini-affine-change}}
 \unitalso{elliptic-\allowbreak{}boundary-\allowbreak{}reduction/\allowbreak{}src/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}1006-\allowbreak{}1078}\end{unitnotes}
 \begin{standing}n>=1,M=n+2,b is C\textasciicircum{}M away from the origin and B=max over |beta|<=M of sup |xi|\textasciicircum{}|beta| |partial\textasciicircum{}beta b(xi)| is finite, unless the pure-coordinate refinement is explicitly stated. Its value at the origin is irrelevant to Lebesgue frequency classes. F and G use exp(-ix dot xi) and(2pi)\textasciicircum{}(-\allowbreak{}n)exp(ix dot xi). T=G b F on L2, with linear-first inner products. The compact smooth chi fixes the annular cutoff and all constants; no positivity is assumed for it.\end{standing}

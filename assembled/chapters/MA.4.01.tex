@@ -4422,12 +4422,42 @@ For \(F(x)=x^d\), \(d\geq1\), find a scalar polynomial \(b(s)\) for which \(\par
 Suppose a meromorphic tempered family \(T(s)\) continues \(F^s\), for a nonzero nonnegative polynomial \(F\), and satisfies \(F T(s)=T(s+1)\). Prove \(T(0)=1\) and \(F A_\ell=0\) for every negative Laurent coefficient at \(-1\).
 \end{exercise}
 \begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}polynomial-\allowbreak{}reciprocals-\allowbreak{}and-\allowbreak{}tempered-\allowbreak{}fundamental-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}215-\allowbreak{}217}\end{unitnotes}
-\begin{exercise}[{Exercise 8: the residue at a complex linear zero — 20 points}\unittag{0FQZ}]\label{ma:polynomial-reciprocals-and-tempered-fundamental-solutions-exercise-8}
-\par\noindent\textbf{Exercise 8: the residue at a complex linear zero --- 20 points}\par 
-
-In two dimensions take \(F(\xi)=|\xi|^2\). Compute the residue of \(T(s)=F^s\) at \(s=-1\). Show that multiplication by \(\xi_1-i\xi_2\) removes the pole and gives (12).
+\begin{exercise}[{Exercise: the residue at a planar complex linear zero}\unittag{0FQZ}]\label{ma:polynomial-reciprocals-and-tempered-fundamental-solutions-exercise-8}
+In dimension two, let \(F(\xi)=|\xi|^2\) and let \(T(s)=F^s\) denote its meromorphic tempered continuation from \(\operatorname{Re}s>0\). Compute its residue at \(s=-1\). Show that multiplication by \(\xi_1-i\xi_2\) removes this pole and that the resulting value is the locally integrable reciprocal
+\[
+ U(\xi)=\frac{\xi_1-i\xi_2}{|\xi|^2},
+ \qquad
+ (\xi_1+i\xi_2)U=1 .
+\]
 \end{exercise}
-\begin{unitnotes}\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}polynomial-\allowbreak{}reciprocals-\allowbreak{}and-\allowbreak{}tempered-\allowbreak{}fundamental-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}223-\allowbreak{}225}\end{unitnotes}
+\begin{proof}
+For \(\phi\in\mathcal S(\mathbb R^2)\), set
+\[
+ h(r)=\int_0^{2\pi}\phi(r\cos\vartheta,r\sin\vartheta)\,d\vartheta .
+\]
+Taylor's formula and the zero angular averages of the two linear coordinates yield \(h(r)=2\pi\phi(0)+O(r^2)\), with a bound by the second test derivatives on the unit ball. Consequently,
+\[
+ T(s)(\phi)=\frac{\pi\phi(0)}{s+1}
+ +\int_0^1r^{2s+1}[h(r)-2\pi\phi(0)]\,dr
+ +\int_1^\infty r^{2s+1}h(r)\,dr .
+\]
+The latter two terms are holomorphic near \(-1\). At the lower endpoint this follows from the quadratic remainder, including the logarithms produced by parameter derivatives; at infinity it follows from Schwartz decay. Their locally uniform seminorm bounds make the continuation tempered. Hence the residue is \(\pi\delta_0\).
+
+Write \(L(\xi)=\xi_1-i\xi_2\). Since \(L(0)=0\), one has \(L\delta_0=0\), so the only pole in this neighborhood disappears on multiplication. The ordinary family \(L(\xi)|\xi|^{2s}\) is locally integrable for \(\operatorname{Re}s>-3/2\): its absolute radial integral is controlled by \(\int_0^1r^{2\operatorname{Re}s+2}\,dr\). The same strict inequality permits all logarithmic parameter derivatives. This shows directly that its holomorphic value at \(-1\) equals \(L(\xi)/|\xi|^2\).
+
+That function has absolute value \(1/|\xi|\), which is integrable at the origin in two dimensions and is controlled by a polynomial weight at infinity. It is therefore a tempered distribution. Multiplication by \(\xi_1+i\xi_2\) gives one almost everywhere and hence distributionally. If \(A_0\) is the constant Laurent coefficient of \(T\) at \(-1\), comparison of constant coefficients gives \(LA_0=U\), identifying the Laurent construction with the displayed ordinary reciprocal.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 14, 13 December 2026}{correct as the lessons have it}
+\unitseries{presented with \ref{ma:planar-radial-square-power-residue-pi-delta-at-minus-one}, which states it as well}
+\unitliterature{The radial residue calculation is the two-dimensional parameter specialization of Gel'fand, I. M., and Shilov, G. E. (1959), \emph{Obobshchennye funktsii, vypusk~1: Obobshchennye funktsii i deistviya nad nimi} (2nd ed., Fizmatgiz), Chapter~I, \S3.9, pp.~98--101, especially the first residue on p.~100. The normalized-average expressions on p.~101, formulas~(6)--(7), must omit their extra sphere-area factor, and the second line of~(7) must include \(r^{2k}\). The directly computed angular constant here is \(2\pi\phi(0)\).
+
+For the general continuation framework, see Bernshtein, I. N. (1972), \emph{The analytic continuation of generalized functions with respect to a parameter}, \emph{Functional Analysis and Its Applications, 6}, 273--285, Theorem~1 on p.~273 and its \S2 on pp.~275--276. These sources underlie the solved exercise, while the linear-factor cancellation and reciprocal identification are supplied in full. The full combined exercise was not found verbatim or as one whole result in the inspected passages; its ingredients and derivation are classical.
+
+Public copies:
+(the address of the copy read is not printed),
+\url{https://www.math.tau.ac.il/~bernstei/Publication_list/publication_texts/Bern-a-cont-FAN.pdf}.}
+\unitread{Gel'fand, I. M., \& Shilov, G. E. (1959), Obobshchennye funktsii, vypusk1: Obobshchennye funktsii i deistviya nad nimi, ChapterI section3.2--3, printed68--74, especially74(7),(8),(11); section3.9, printed98--101, radial averaging and residues; Bernshtein, I. N. [also transliterated Bernstein] (1972), The analytic continuation of generalized functions with respect to a parameter, Full physical1--4, printed273--276, Theorems1 and1-prime, definition of multiplicity, and section2 continuation setup. Additional full physical11/printed283 read for two bounded source corrections}
+\unitsource{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}polynomial-\allowbreak{}reciprocals-\allowbreak{}and-\allowbreak{}tempered-\allowbreak{}fundamental-\allowbreak{}solutions.\allowbreak{}md:\allowbreak{}223-\allowbreak{}225}\end{unitnotes}
 
 \section{Bernstein filtration and the functional equation}
 \begin{standing}The Weyl algebra Aₙ(K) over a field of characteristic zero has [∂ᵢ,xⱼ]=δᵢⱼ, with like generators commuting. The Bernstein filtration gives x and ∂ weight one. Good module filtrations are bounded below, exhaustive and generated by finitely many shifted filtered generators.\end{standing}

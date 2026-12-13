@@ -4227,100 +4227,131 @@ Since \(a=M+S^{-1}\), (GT4) shows that \(a\) is uniformly invertible at sufficie
 
 \section{Harmonic mean values}
 \begin{standing}n>=1, a in R\textasciicircum{}n, R>0, and h is C\textasciicircum{}2 and harmonic on a neighborhood of the closed ball B(a,R). The unit sphere has graph surface measure dS and b\_n denotes unit-ball volume. All radii satisfy 0<r<R.\end{standing}
-\begin{lemma}[{Spherical and ball means of harmonic functions}\unittag{0733}]\label{ma:harmonic-spherical-and-ball-means}
-Suppose \(h\) is \(C^2\) and harmonic on a neighborhood of \(\overline{B(a,R)}\). For \(0<r<R\), differentiate its unnormalized spherical mean:
-
-\begin{equation*}
-\begin{aligned}
- M'(r)
- &:=\frac d{dr}\int_S h(a+r\omega)\,dS(\omega)\\
- &=\int_S\nabla h(a+r\omega)\cdot\omega\,dS(\omega)\\
- &=r^{1-n}\int_{\partial B(a,r)}\partial_\nu h\,dS=0.
- \end{aligned}
-\tag{R3}
-\end{equation*}
-
-Differentiation is justified by uniform convergence of the difference quotients on the compact sphere. The last equality is the divergence theorem for \(\nabla h\), again localized by a compact cutoff. Since \(h(a+r\omega)\to h(a)\) uniformly as \(r\downarrow0\), we get \(M(r)=n b_n h(a)\).
-
-For the ball mean put \(H(r)=\int_B h(a+ry)\,dy\). Differentiation under this compact integral and the divergence theorem for \(y\mapsto y h(a+ry)\) give
-
+\begin{lemma}[{Spherical and ball means of a harmonic function in every dimension}\unittag{0733}]\label{ma:harmonic-spherical-and-ball-means}
+Let \(n\geq1\), let \(h\) be a complex-valued \(C^2\) harmonic function on an open neighborhood of \(\overline{B(a,R)}\subset\mathbb R^n\), and let \(0<r\leq R\). Write \(b_n=|B(0,1)|\), and let \(dS\) be ordinary Euclidean surface measure. Then
 \[
- nH(r)+rH'(r)=M(r)=n b_n h(a).
+ h(a)=\frac1{nb_n}\int_{S^{n-1}}h(a+r\omega)\,dS(\omega)
+     =\frac1{b_n}\int_{B(0,1)}h(a+ry)\,dy.
 \]
-
-Consequently \((r^nH(r))'=n b_n h(a)r^{n-1}\). Integrate from \(\delta\) to \(r\), and let \(\delta\downarrow0\). The term \(\delta^nH(\delta)\) tends to zero because \(H\) is bounded near zero. The affine volume change of variables now proves
-
-\begin{equation*}
-\int_{B(a,r)}h(x)\,dx=|B(a,r)|h(a).
-\tag{R4}
-\end{equation*}
-
-These computations apply to complex \(h\), since the divergence theorem is complex linear. They also apply in dimension one, with the two endpoint normals \(-1,1\); no higher-dimensional polar-coordinate formula has been assumed.
+Equivalently, these are the normalized surface and volume averages on \(\partial B(a,r)\) and \(B(a,r)\). In dimension one, surface measure is counting measure on the two endpoints and \(b_1=2\).
 \end{lemma}
-\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}cauchy-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}limits.\allowbreak{}md:\allowbreak{}162-\allowbreak{}189}
+\begin{proof}
+The real and imaginary parts may be treated separately. Define
+\[
+ M(r)=\int_{S^{n-1}}h(a+r\omega)\,dS(\omega).
+\]
+Differentiation under the compact sphere integral is justified by continuity of the first derivatives. Surface scaling, the outward normal and the divergence theorem give
+\[
+ M^{\prime}(r)=\int_{S^{n-1}}\nabla h(a+r\omega)\cdot\omega\,dS(\omega)
+ =r^{1-n}\int_{\partial B(a,r)}\partial_\nu h\,dS
+ =r^{1-n}\int_{B(a,r)}\Delta h\,dx=0.
+\]
+Continuity at the center gives \(M(r)\to nb_nh(a)\) as \(r\downarrow0\), using \(|S^{n-1}|=nb_n\). Thus \(M(r)=nb_nh(a)\). For \(n=1\), the same flux identity is precisely the one-dimensional fundamental theorem, with two endpoint masses, so it remains valid.
+
+For clarity, the ball conclusion can be derived without presupposing a polar integration formula. Put
+\[
+ H(r)=\int_{B(0,1)}h(a+ry)\,dy.
+\]
+Differentiate under this bounded integral. Applying the divergence theorem in the \(y\) variable to \(y\mapsto y h(a+ry)\) yields
+\[
+ nH(r)+rH^{\prime}(r)
+ =\int_{S^{n-1}}h(a+r\omega)\,dS(\omega)
+ =nb_nh(a).
+\]
+The field can first be multiplied by a smooth cutoff equal to one near the closed unit ball, if the compact-test form of divergence is used. Therefore
+\[
+ (r^nH(r))^{\prime}=nb_nh(a)r^{n-1}.
+\]
+Integrating from \(\delta\) to \(r\) and letting \(\delta\downarrow0\) is legitimate because \(H\) is bounded near zero. It gives \(r^nH(r)=b_nh(a)r^n\), which proves the ball average. Ordinary affine change of variables and the surface scaling identity give the equivalent averages on the radius-\(r\) sets. The endpoint \(r=R\) follows directly from the neighborhood assumption, or by continuity from smaller radii.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 14, 13 December 2026}{correct as the lessons have it}
+\unitliterature{Schmidt, T. (2026, January~15). \href{https://www.math.uni-hamburg.de/home/schmidt/lectures/PDE.pdf}{\emph{Partial differential equations I}}, \S2.4, mean-value theorem and complete proof, printed p.~18, proves the sphere and ball identities for \(C^2\) harmonic functions in \(\mathbb R^n\). His proof uses differentiated spherical means and flux, then radial integration for the ball. The displayed ball differential identity above gives an alternative that does not assume polar integration. H\"ormander (2003, reprint of the 1990 second edition), Vol.~I, Theorem~4.1.8, pp.~92--94, is the source of record for the spherical/radial mechanism. Axler, Bourdon, and Ramey (2001, author PDF revised July~17, 2020), \href{https://www.axler.net/HFT.pdf}{\emph{Harmonic function theory}} (2nd ed.), Theorems~1.4 and~1.6, pp.~5--6, supply further complete open proofs under their standing dimension at least two. The all-dimensional statement is credited to Schmidt, not inferred from that narrower standing convention.}
+\unitread{Schmidt, T. (2026), Partial differential equations I, Section2.4, printed18 / physical20, full sphere-and-ball mean-value theorem and proof; neighboring complete native physical21–23 also read; Hörmander, L. (2003), The analysis of linear partial differential operators I, Theorem4.1.8 and complete proof, printed92–94 / physical107–109; Axler, S., Bourdon, P., \& Ramey, W. (2001), Harmonic function theory, Theorems1.4 and1.6 with complete proofs, printed5–6 / physical13–14}
+\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}cauchy-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}limits.\allowbreak{}md:\allowbreak{}162-\allowbreak{}189}
 \unituses{\ref{ma:sphere-measure-scaling-and-ball-normalization}, \ref{ma:surface-measure-compatibility-and-indicator-gradient}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:compact-continuity-and-intermediate-values}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
 \begin{standing}h is C\textasciicircum{}2 harmonic on a neighborhood of a closed ball centered at a in R\textasciicircum{}n, n>=1. The smooth radial kernel kappa is supported in a smaller closed radius-r ball and has integral 1. It has profile q(s)=kappa(s e\_1), smooth on[0,infinity) and zero for s>=r.\end{standing}
-\begin{lemma}[{Radial kernels reproduce harmonic functions}\unittag{0734}]\label{ma:radial-kernel-reproduction-of-harmonic-functions}
-Let \(\kappa\) be any smooth radial kernel supported in \(\overline{B(0,r)}\) with integral one. Write \(\kappa(z)=q(|z|)\), where \(q\) is smooth on \([0,\infty)\) and zero at and beyond \(r\). The fundamental theorem gives
-
+\begin{lemma}[{Every smooth radial kernel of integral one reproduces harmonic values}\unittag{0734}]\label{ma:radial-kernel-reproduction-of-harmonic-functions}
+Let \(n\geq1\), let \(h\in C^2(U;\mathbb C)\) be harmonic on an open set \(U\subset\mathbb R^n\), and suppose \(\overline{B(a,r)}\subset U\), where \(r>0\). If \(\kappa\in C_c^\infty(\mathbb R^n;\mathbb R)\) is radial, supported in \(\overline{B(0,r)}\), and \(\int\kappa=1\), then
 \[
- q(s)=\int_s^r-q'(t)\,dt\quad(0\le s\le r).
+ \int_{\mathbb R^n}\kappa(z)h(a-z)\,dz=h(a).
 \]
-
-Hence \(\kappa(z)=\int_0^r-q'(t)1_{\{|z|<t\}}\,dt\), with endpoint values irrelevant to integration. On the compact ball, \(h\) is bounded and \(q'\) is bounded, so Fubini applies even if the kernel is signed. Using (R4) on each centered ball gives
-
-\begin{equation*}
-\begin{aligned}
- &\int\kappa(z)h(a-z)\,dz\\
- &\quad=\int_0^r-q'(t)\,|B(0,t)|h(a)\,dt\\
- &\quad=h(a)\int\kappa(z)\,dz=h(a).
- \end{aligned}
-\tag{R5}
-\end{equation*}
+The kernel may have both signs.
 \end{lemma}
-\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}cauchy-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}limits.\allowbreak{}md:\allowbreak{}191-\allowbreak{}206}
+\begin{proof}
+Let \(q(s)=\kappa(se_1)\) for \(s\geq0\). It is continuously differentiable, vanishes for \(s\geq r\), and
+\[
+ q(s)=-\int_s^r q^{\prime}(t)\,dt\quad(0\leq s\leq r).
+\]
+Consequently, up to immaterial endpoint spheres,
+\[
+ \kappa(z)=\int_0^r -q^{\prime}(t)\mathbf1_{\{|z|<t\}}\,dt.
+\]
+This representation requires neither nonnegativity nor monotonicity of \(q\). Absolute integrability for the ensuing interchange follows from
+\[
+ \int_0^r |q^{\prime}(t)|\int_{|z|<t}|h(a-z)|\,dz\,dt
+ \leq \sup_{\overline{B(a,r)}}|h|\,b_n
+             \int_0^r |q^{\prime}(t)|t^n\,dt<\infty.
+\]
+Fubini's theorem and the harmonic ball mean therefore give
+\[
+ \int\kappa(z)h(a-z)\,dz
+ =\int_0^r -q^{\prime}(t)\int_{|z|<t}h(a-z)\,dz\,dt
+ =h(a)b_n\int_0^r-q^{\prime}(t)t^n\,dt.
+\]
+Applying the same absolutely convergent calculation to the constant function one identifies the last scalar coefficient with \(\int\kappa=1\). This proves the assertion, including dimension one.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 14, 13 December 2026}{correct as the lessons have it}
+\unitliterature{Demailly, J.-P. (2012, June~21). \href{https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/agbook.pdf}{\emph{Complex analytic and differential geometry}}, Chapter~I, equations~(4.10)--(4.11), p.~32, gives harmonic spherical means and radial smoothing reproduction. H\"ormander (2003, reprint of the 1990 second edition), Vol.~I, Theorem~4.1.8 and proof, pp.~92--94, supplies the inherited smooth radial-mean argument. These printed smoothing kernels are nonnegative. The signed-kernel extension above is justified by an absolutely convergent ball-layer integral, using Schmidt's complete mean-value proof (2026, printed p.~18). The whole signed, all-dimensional formulation is class~(d); the individual open human foundations retain their access classification.}
+\unitread{Demailly, J.-P. (2012), Complex analytic and differential geometry, ChapterI, equations4.8–4.11, printed32, with complete Green/mean-value argument printed30–32 and surrounding subharmonic context33–34; Hörmander, L. (2003), The analysis of linear partial differential operators I, Theorem4.1.8 and complete proof, printed92–94 / physical107–109; Schmidt, T. (2026), Partial differential equations I, Section2.4, printed18 / physical20, full sphere-and-ball mean-value theorem and proof; neighboring complete native physical21–23 also read}
+\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}cauchy-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}limits.\allowbreak{}md:\allowbreak{}191-\allowbreak{}206}
 \unituses{\ref{ma:harmonic-spherical-and-ball-means}, \ref{ma:fundamental-theorem-integrable-derivative}, \ref{ma:euclidean-convergence-fubini-affine-change}}\end{unitnotes}
 
 \section{Harmonic regularity}
 \begin{standing}X is an arbitrary open subset of R\textasciicircum{}n, n>=1. Tests are complex-valued members of D(X)=C\_\allowbreak{}c\textasciicircum{}infinity(X), and distributions are complex-linear without conjugation. For each compact K contained in X, a distribution obeys |u(phi)|<=C max\_\allowbreak{}\{|alpha|<=m\}||partial\textasciicircum{}alpha phi||\_infinity for tests supported in K. Derivatives act by (partial\_j u)(phi)=-\allowbreak{}u(partial\_\allowbreak{}j phi); (a u)(phi)=u(a phi) for smooth a. A locally integrable function acts by integration. Finite-regularity test norms use the largest supremum of derivatives through the indicated order, on a common compact support.\end{standing}
-\begin{lemma}[{Harmonic distributions are smooth harmonic functions}\unittag{0735}]\label{ma:harmonic-distributions-are-smooth}
-If \(u\in\mathcal D'(X)\) on an arbitrary open \(X\subset\mathbb R^n\), \(n\ge1\), and \(\Delta u=0\), then \(u\) is represented by a smooth harmonic function on \(X\).
+\begin{lemma}[{Every harmonic distribution has a unique smooth harmonic representative}\unittag{0735}]\label{ma:harmonic-distributions-are-smooth}
+Let \(X\subset\mathbb R^n\) be open, \(n\geq1\), and let \(u\in\mathcal D'(X;\mathbb C)\). If \(\Delta u=0\), then there is a unique \(h\in C^\infty(X;\mathbb C)\) such that
+\[
+ u(\varphi)=\int_Xh(x)\varphi(x)\,dx
+ \qquad(\varphi\in C_c^\infty(X)),
+ \qquad\Delta h=0.
+\]
+The pairing is complex bilinear. The set \(X\) need not be connected.
 \end{lemma}
 \begin{proof}
-Choose a ball \(V\) and \(r>0\) such that its closed \(3r\)-neighborhood lies compactly in \(X\). For \(0<\epsilon<r\), the local kernel lemma gives a smooth harmonic \(u_\epsilon\) on a neighborhood of the closed \(r\)-neighborhood of \(V\). Fix one smooth radial unit-mass kernel \(\kappa\) supported in radius \(r\). By (R5),
-
-\begin{equation*}
-\begin{gathered}
- u_\epsilon(x)=\int\kappa(x-z)u_\epsilon(z)\,dz,\\
- x\in V.
- \end{gathered}
-\tag{R6}
-\end{equation*}
-
-All input supports stay in one compact subset of \(X\). The interchange (D4), followed by an ordinary substitution, writes the right side as
-
+Choose any point of \(X\), then a relatively compact open neighborhood \(V\) of that point and \(r>0\) so that \(\overline V+\overline{B(0,3r)}\subset X\). Fix nonnegative radial smooth kernels \(\rho,\kappa\), both of integral one, with \(\operatorname{supp}\rho\subset B(0,1)\) and \(\operatorname{supp}\kappa\subset B(0,r)\). For \(0<\varepsilon<r\), let
 \[
- u_y\bigl((\kappa*\rho_\epsilon)(x-y)\bigr).
+ u_\varepsilon(x)=u_y\bigl(\rho_\varepsilon(x-y)\bigr),
+ \qquad\rho_\varepsilon(z)=\varepsilon^{-n}\rho(z/\varepsilon).
 \]
-
-Here ordinary convolution means
-
+This is smooth on a neighborhood of \(\overline V+\overline{B(0,r)}\). To justify that assertion, on every compact set of such parameters the translated tests have a common compact support in \(X\). A local finite-order bound on \(u\) passes the smooth-kernel difference quotients through the bracket, and iteration proves all derivative formulas. Since \(\partial_{x_j}\rho_\varepsilon(x-y)=-\partial_{y_j}\rho_\varepsilon(x-y)\), the distributional transposition signs cancel and
 \[
- \begin{aligned}
- &(\kappa*\rho_\epsilon)(w)\\
- &\quad=\int\kappa(w-t)\rho_\epsilon(t)\,dt.
- \end{aligned}
+ \Delta u_\varepsilon(x)=(\Delta u)_y\bigl(\rho_\varepsilon(x-y)\bigr)=0.
 \]
-
-For every derivative order, \(\kappa*\rho_\epsilon\to\kappa\) uniformly, by the same compact-kernel test approximation proved after (D5). Applying (D1), including any additional output derivatives, shows that (R6) converges uniformly with every derivative on compact subsets of \(V\) to
-
+Radial reproduction applies to this smooth harmonic function, giving on \(V\)
 \[
- h(x)=u_y(\kappa(x-y)).
+ u_\varepsilon(x)=\int\kappa(x-w)u_\varepsilon(w)\,dw
+     =u_y\bigl((\kappa*\rho_\varepsilon)(x-y)\bigr).
 \]
+The second equality follows by moving the compact parameter integral through \(u\). One direct justification is to approximate it by Riemann sums: all derivatives in \(y\) through the controlling finite order converge uniformly, on one common compact support. The distribution estimate then permits the passage to the integral.
 
-The local kernel lemma makes this a smooth function. At the same time \(u_\epsilon\to u\) distributionally by (D5). Pairing the locally uniform limit with compact tests identifies \(u\) with \(h\) on \(V\). Since \(\Delta u=0\), the smooth function \(\Delta h\) has zero distribution and is therefore zero pointwise by the bump argument following (D1). Such balls cover \(X\), and their smooth representatives agree on overlaps by that same argument. They define the required smooth harmonic function on all of \(X\).
+For every multi-index \(\beta\), ordinary approximate-identity convergence gives \(\partial^\beta(\kappa*\rho_\varepsilon)\to\partial^\beta\kappa\) uniformly. In fact,
+\[
+ \partial^\beta(\kappa*\rho_\varepsilon)(z)-\partial^\beta\kappa(z)
+ =\int\rho(t)\bigl(\partial^\beta\kappa(z-\varepsilon t)
+                         -\partial^\beta\kappa(z)\bigr)\,dt,
+\]
+and uniform continuity of the compactly supported derivative proves the claim. Supports stay in \(\overline{B(0,2r)}\). Applying the finite-order bound also after any output derivative shows that \(u_\varepsilon\) converges locally in every smooth norm on \(V\) to
+\[
+ h_V(x)=u_y\bigl(\kappa(x-y)\bigr).
+\]
+At the same time \(u_\varepsilon\to u\) in distributions on \(V\): for a test \(\varphi\), compact-parameter interchange reduces the pairing to \(u\) applied to \(\int\rho(t)\varphi(\,\cdot+\varepsilon t)\,dt\), which tends to \(\varphi\) in every test seminorm with a fixed compact support. Therefore \(u=h_V\) on \(V\), and \(\Delta h_V=0\).
+
+On an overlap, two such smooth representatives have zero distributional difference. A nonzero value of that continuous difference would, after multiplication by a fixed unit complex number, have strictly positive real part on a small ball. Pairing with a nonnegative smooth test there contradicts the zero distribution. The local representatives consequently agree everywhere on overlaps and glue to a smooth harmonic \(h\) on \(X\). The same argument proves uniqueness on every component. All constructions apply unchanged when \(n=1\), where the conclusion also says that \(h\) is affine on each interval component.
 \end{proof}
-\begin{unitnotes}\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}cauchy-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}limits.\allowbreak{}md:\allowbreak{}210-\allowbreak{}210}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 14, 13 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitliterature{G\'erard, P. (2017, December~7). \href{https://www.imo.universite-paris-saclay.fr/~stephane.nonnenmacher/enseign/P.Gerard_distributions_2017.pdf}{\emph{Distributions and partial differential equations}}, Corollary~3.4.9, printed p.~104, gives exactly the arbitrary-open-set conclusion. Its full proof is Theorem~3.4.8, pp.~103--104, with the Laplace fundamental-solution proof in Proposition~3.4.5, pp.~100--103. Carlsson, H. (2025), \href{https://www.math.chalmers.se/~hasse/distributioner_eng.pdf}{\emph{Lecture notes on distributions}}, Theorem~8.10 and proof, p.~41, gives the radial-convolution proof on the whole space; Theorems~8.3 and~8.7, pp.~39--41, supply regularization. The displayed proof records its local support implementation and uniqueness. H\"ormander (2003, reprint of the 1990 second edition), Vol.~I, Theorem~4.1.8, pp.~92--94, and Theorem~7.1.22, pp.~169--170, supply the mean-value and elliptic-parametrix foundations. Whole-target class~(a) is supplied by G\'erard's complete open proof; the single mistaken remainder letter in its cutoff sentence is corrected by the immediately preceding definition of the remainder.}
+\unitread{Gérard, P. (2017), Distributions and partial differential equations, Corollary3.4.9 printed104; complete general-distribution hypoellipticity proof Theorem3.4.8 printed103–104; complete Laplace fundamental-solution proof Proposition3.4.5 printed100–103; local smoothing/interchange Propositions2.3.18–2.3.22 printed60–63; Carlsson, H. (2025), Lecture notes on Distributions, Theorems8.3,8.7 and8.10, complete smoothing and whole-space Weyl arguments printed39–41; full neighboring42 read; Hörmander, L. (2003), The analysis of linear partial differential operators I, Theorem4.1.8 and complete proof, printed92–94 / physical107–109; Hörmander, L. (2003), The analysis of linear partial differential operators I, Theorem7.1.22 and full elliptic reciprocal-parametrix argument printed169–170 / physical184–185}
+\unitsource{AN-\allowbreak{}01/\allowbreak{}src/\allowbreak{}cauchy-\allowbreak{}kernels-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}limits.\allowbreak{}md:\allowbreak{}210-\allowbreak{}210}
 \unituses{\ref{ma:local-smoothing-of-distributions-preserves-harmonicity}, \ref{ma:radial-kernel-reproduction-of-harmonic-functions}, \ref{ma:distribution-pairing-compact-parameter-integral}, \ref{ma:finite-test-mollifier-approximation-cauchy}, \ref{ma:regular-distributions-and-continuous-injectivity-cauchy}}
 \unitalso{constant-\allowbreak{}coefficient-\allowbreak{}equations-\allowbreak{}and-\allowbreak{}solvability/\allowbreak{}src/\allowbreak{}local-\allowbreak{}newtonian-\allowbreak{}potentials-\allowbreak{}and-\allowbreak{}subharmonic-\allowbreak{}regularity.\allowbreak{}md:\allowbreak{}394-\allowbreak{}394}\end{unitnotes}
 
@@ -12229,126 +12260,204 @@ Equality in this inequality still leaves the strict integrability margin require
 \end{proof}
 \begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}9-\allowbreak{}38}
 \unituses{\ref{ma:elliptic-hadamard-finite-flux}, \ref{ma:elliptic-hadamard-joint-identity}, \ref{ma:elliptic-hadamard-joint-amplitude-budget}}\end{unitnotes}
-\begin{unit}[{Negative-order Euclidean multipliers have integrable derivatives below order m and sharp power/logarithmic pointwise bounds}\unittag{0GQD}]\label{ma:elliptic-hadamard-dyadic-kernel}
-For a real number \(m>0\), suppose \(a\in C^\infty(\mathbb R^n)\) satisfies
-\begin{equation*}
-|\partial_\xi^\beta a(\xi)|\leq C_\beta\langle\xi\rangle^{-m-|\beta|}
- \quad\text{for every multi-index }\beta.
-\tag{RK1}
-\end{equation*}
-Use
-\begin{equation*}
-\widehat f(\xi)=\int e^{-ix\cdot\xi}f(x)\,dx,\qquad
- \mathcal F^{-1}a(x)=(2\pi)^{-n}\int e^{ix\cdot\xi}a(\xi)\,d\xi
-\tag{RK2}
-\end{equation*}
-when the integrals exist; elsewhere the second formula means the tempered inverse transform. Put \(K=\mathcal F^{-1}a\).
-
-Then \(K\) is smooth outside the origin. Whenever \(|\alpha|<m\), its distributional derivative \(\partial^\alpha K\) is represented by an \(L^1\) function. For \(0<r=|x|\leq1\), every derivative, evaluated outside the origin, satisfies
-\begin{equation*}
-|\partial^\alpha K(x)|\leq C_\alpha
+\begin{unit}[{Negative-order multiplier kernels: integrable derivatives and exact power or logarithmic bounds}\unittag{0GQD}]\label{ma:elliptic-hadamard-dyadic-kernel}
+Let \(m>0\) and \(a\in C^\infty(\mathbb R^n)\) satisfy
+\[
+ |\partial_\xi^\beta a(\xi)|\leq C_\beta\langle\xi\rangle^{-m-|\beta|}
+ \qquad(\beta\in\mathbb N_0^n),\qquad
+ \langle\xi\rangle=(1+|\xi|^2)^{1/2}.
+\]
+Use \(\widehat f(\xi)=\int e^{-ix\cdot\xi}f(x)\,dx\) and inverse
+factor \((2\pi)^{-n}\), and let \(K=\mathcal F^{-1}a\in\mathcal S'\).
+Then \(K\) is smooth off zero.  If \(|\alpha|<m\), its
+\emph{distributional} derivative \(\partial^\alpha K\) is an
+\(L^1(\mathbb R^n)\) function.  For every multi-index \(\alpha\)
+and \(0<r=|x|\leq1\),
+\[
+ |\partial^\alpha K(x)|\leq C_\alpha
  \begin{cases}
  r^{m-n-|\alpha|},&n+|\alpha|>m,\\
  1+|\log r|,&n+|\alpha|=m,\\
  1,&n+|\alpha|<m.
  \end{cases}
-\tag{RK3}
-\end{equation*}
-All these derivatives decrease faster than any fixed inverse power of \(|x|\) for \(|x|\geq1\). In addition,
-\begin{equation*}
-k\in\mathbb N_0,\quad k<m-n
- \quad\Longrightarrow\quad K\in C^k(\mathbb R^n).
-\tag{RK4}
-\end{equation*}
-The constants can be chosen uniformly for families having uniform bounds in (RK1).
+\]
+For every \(A\geq0\), these smooth off-origin derivatives also
+satisfy \(|\partial^\alpha K(x)|\leq C_{\alpha,A}|x|^{-A}\)
+when \(|x|\geq1\).  Moreover
+\[
+ k\in\mathbb N_0,\quad k<m-n\quad\Longrightarrow\quad
+ K\in C^k(\mathbb R^n).
+\]
+At each fixed derivative order the constants depend on finitely many
+of the displayed symbol bounds, so all conclusions hold uniformly
+for families with uniform symbol bounds.
 \end{unit}
 \begin{proof}
-Choose \(\eta\in C_c^\infty\) equal to one on the unit ball, supported in the ball of radius two, and set
+Use the annular rescaling argument of Taylor,
+\S0.2, Lemma 0.2.C and the proof of Proposition 0.2.B.
+Choose \(\eta\in C_c^\infty(\mathbb R^n)\) equal to one
+on \(|\xi|\leq1\), supported on \(|\xi|<2\), and set
 \[
  \theta(\xi)=\eta(\xi/2)-\eta(\xi),\qquad
  a_{\mathrm{low}}=\eta a,\qquad
- a_j(\xi)=\theta(2^{-j}\xi)a(\xi),\quad j\geq0.
+ a_j(\xi)=\theta(2^{-j}\xi)a(\xi)\quad(j\geq0).
 \]
-Telescoping gives \(a=a_{\mathrm{low}}+\sum_{j\geq0}a_j\) in tempered distributions. Indeed the partial sum equals \(\eta(2^{-J-1}\xi)a(\xi)\), whose pairing with any Schwartz function converges by dominated convergence. The functions
+The sum through index \(J\), including the low term, is
+\(\eta(2^{-J-1}\xi)a(\xi)\).  Boundedness of \(a\) and Schwartz
+integrability therefore show that the sum converges to \(a\) in
+\(\mathcal S'\).  The rescaled functions
+\(b_j(\zeta)=2^{jm}a_j(2^j\zeta)\) have support in one fixed
+annulus, and every derivative is uniformly bounded there by the
+symbol assumptions and the product rule.
+
+Let \(K_j=\mathcal F^{-1}a_j\).  Scaling the Fourier integral and
+applying \((1-\Delta_\zeta)^N\) to
+\((i\zeta)^\alpha b_j(\zeta)\) gives
 \[
- b_j(\zeta)=2^{jm}a_j(2^j\zeta)
+ |\partial^\alpha K_j(x)|
+ \leq C_{\alpha,A}2^{j(n-m+|\alpha|)}(1+2^j|x|)^{-A}
+ \quad(A\geq0).
 \]
-have support in one fixed annulus and all their derivatives are bounded independently of \(j\). Differentiating the inverse transform, scaling \(\xi=2^j\zeta\), and integrating by parts in \(\zeta\) give, for every integer \(A\geq0\),
-\begin{equation*}
-|\partial^\alpha K_j(x)|
- \leq C_{\alpha,A}2^{j(n-m+|\alpha|)}
-                   (1+2^j|x|)^{-A},\qquad K_j=\mathcal F^{-1}a_j.
-\tag{RK5}
-\end{equation*}
-For completeness, repeated application of \(1-\Delta_\zeta\) to
-\((i\zeta)^\alpha b_j(\zeta)\) has a uniformly bounded integral, while its action on the exponential multiplies that exponential by \(1+|2^jx|^2\). This proves (RK5) for even powers, and increasing that power gives every stated \(A\). The low-frequency kernel is Schwartz by the same integration by parts.
+Indeed the differentiated amplitude has uniformly bounded integral
+on its fixed support, and the same operator applied to the
+exponential produces \((1+|2^jx|^2)^N\).  Choosing \(2N\geq A\)
+proves the stated estimate.  The low-frequency inverse transform is
+Schwartz by this same integration-by-parts argument.
 
-Integration of (RK5), with \(A>n\), gives
-\begin{equation*}
-\|\partial^\alpha K_j\|_{L^1}
- \leq C_\alpha2^{-j(m-|\alpha|)}.
-\tag{RK6}
-\end{equation*}
-For \(|\alpha|<m\), the derivatives therefore sum in \(L^1\). Their distributional limit is \(\partial^\alpha K\), by the already established tempered convergence. Thus the assertion concerns the distributional derivative itself: no distribution supported at the origin has been discarded.
+Taking \(A>n\) and changing variables in its integral yields
+\[
+ \|\partial^\alpha K_j\|_{L^1}
+              \leq C_\alpha2^{-j(m-|\alpha|)}.
+\]
+For \(|\alpha|<m\) the series converges in \(L^1\).  The
+already established tempered convergence identifies its limit with
+the distributional derivative of \(K\).  This step excludes any
+unrecorded point-supported term.
 
-On a compact set not containing zero, choose \(A>n-m+|\alpha|\) in (RK5). The derivative series converges uniformly, for every \(\alpha\), which proves smoothness there. If \(|x|\geq1\), the same choice with arbitrarily large \(A\) proves the assertion at infinity. If \(0<r\leq1\), split the sum at the integer \(J\) satisfying \(2^J\leq r^{-1}<2^{J+1}\). For \(j\leq J\), sum \(2^{j(n-m+|\alpha|)}\). This is a geometric sum, a sum of \(J+1\) ones, or a bounded sum according as its exponent is positive, zero, or negative. For \(j>J\), take \(A>\max(0,n-m+|\alpha|)\); the sum is bounded by
-\(C r^{-A}2^{J(n-m+|\alpha|-A)}\).
-These estimates give (RK3). Finally, if \(n-m+k<0\), the bound (RK5) with \(A=0\) is summable uniformly in \(x\) for every \(|\alpha|\leq k\). Uniform convergence of these derivative series proves (RK4). This also proves the assertion about parameter-uniform constants.
+Away from zero, take \(A>n-m+|\alpha|\).  The derivative series
+converges uniformly on compact sets there, for every \(\alpha\),
+proving smoothness.  For \(|x|\geq1\), taking \(A\) arbitrarily
+large gives the asserted decay by the same summation.
+For \(0<r\leq1\), choose \(J\geq0\) with
+\(2^J\leq r^{-1}<2^{J+1}\), and put \(e=n-m+|\alpha|\).
+The low-index sum is bounded by
+\(C\sum_{j=0}^J2^{je}\).  This is bounded by
+\(Cr^{-e}\), \(C(1+|\log r|)\), or \(C\), according as
+\(e>0\), \(e=0\), or \(e<0\).  For the high-index sum choose
+\(A>\max(e,0)\); it is bounded by
+\[
+ Cr^{-A}\sum_{j>J}2^{j(e-A)}\leq Cr^{-e}.
+\]
+When \(e\leq0\), this last bound is at most a constant.
+Together with the smooth low term, these are exactly the three
+pointwise alternatives.
+
+Finally, when \(k<m-n\), the estimate with \(A=0\) is
+summable uniformly in \(x\) for every \(|\alpha|\leq k\).
+Uniform convergence of these smooth derivative series proves
+\(K\in C^k\).  Every bound above uses only the finite number of
+symbol derivatives required for the chosen integrations by parts;
+this also proves the claimed uniformity.
 \end{proof}
-\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}49-\allowbreak{}79}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 14, 13 December 2026}{correct as the lessons have it}
+\unitliterature{The open rescaled-symbol kernel argument is
+Taylor, \emph{Pseudodifferential operators and nonlinear PDE}
+(undated revised online text, \S0.2, Propositions 0.2.A--B,
+Lemma 0.2.C and equations (0.2.3)--(0.2.7), pp. 10--11).
+Its proof includes the logarithmic endpoint after (0.2.7).
+The source of record retained from the integration is H\"ormander
+(2003), Theorem 7.1.22 and estimate (7.1.21), pp. 170--171.
+H\"ormander (2007), \S17.4, pp. 31--32, applies this mechanism
+to the resolvent family.  These sources were actually inspected.
+
+The full present package is class (d): the open proof supplies the
+classical kernel estimates, while the explicit \(L^1\)-summation
+identifies the distributional derivatives and the remaining uniform
+and continuity claims are included in the argument.  The present
+exposition preserves the strict derivative threshold and all three
+endpoint regimes.  The open
+\href{https://mtaylor.web.unc.edu/wp-content/uploads/sites/16915/2018/04/NLIN.pdf}{author-hosted revised text}
+is undated.  In its displayed formula (0.2.3), the right side needs
+the factor \((2\pi)^{-n}(-1)^{|\alpha|}\) under the conventions
+of pp. 7 and 10; this transcription correction does not change any
+absolute-value kernel estimate.  The integration by parts above
+uses the conventions stated here.}
+\unitread{Taylor, M. E. (n.d.), Pseudodifferential operators and nonlinear PDE, §0.2, pp. 10–11, Propositions 0.2.A–B, Lemma 0.2.C and formulas (0.2.1)–(0.2.7), including the explicit logarithmic endpoint after (0.2.7); Fourier convention and adjacent proof lines on pp. 7–9 also read; Hörmander, L. (2003), The analysis of linear partial differential operators I: Distribution theory and Fourier analysis, §7.1, Theorem 7.1.22 and cutoff reciprocal estimate (7.1.21), printed pp. 170–171 / physical pp. 185–186; complete native proof read, actual p. 170 image read; Hörmander, L. (2007), The analysis of linear partial differential operators III: Pseudo-differential operators, §17.4, printed pp. 31–32 / physical pp. 46–47: (17.4.1)–(17.4.3) and their proofs, affine recursions (17.4.2)′–(17.4.3)′, and second-order coefficient vanishing around (17.4.4)}
+\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}49-\allowbreak{}79}
 \unituses{\texttt{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}prerequisite-\allowbreak{}bridges\#\allowbreak{}2}}\end{unitnotes}
 \begin{standing}Locally on an n-dimensional smooth manifold, n≥1, the operator is P=−∂ⱼ(gʲᵏ∂ₖ)I+bʲ∂ⱼ+c, with G=(gʲᵏ) real symmetric smooth positive definite and smooth left-acting finite complex matrices. H=G⁻¹, dμ=ρ dx, ρ=(det G)⁻¹ᐟ². Near the diagonal use the geodesic velocity v based at y, E=v·∂ᵥ, distance s and normalized matrix amplitudes mapping the center fiber to the output fiber. The fixed spectral parameter z lies outside [0,∞). Fν is the inverse Fourier transform with (2π)⁻ⁿ normalization of ν!(|ξ|²−z)⁻ν⁻¹, ν a nonnegative integer. Bounds are local, uniform on compact spectral sets where stated.\end{standing}
-\begin{unit}[{A constant positive metric pulls back the radial family with source mass √det G and metric-normalized kernel}\unittag{0GQE}]\label{ma:elliptic-hadamard-constant-metric}
-Let \(G=(g^{jk})\) be a real symmetric positive definite matrix, and set
+\begin{unit}[{Constant metrics, source mass, and radial resolvent kernels}\unittag{0GQE}]\label{ma:elliptic-hadamard-constant-metric}
+Let \(n\geq1\), \(\nu\in\mathbb N_0\), and \(z\in\mathbb C\setminus[0,\infty)\). With the inverse Fourier normalization \((2\pi)^{-n}\), put
 \[
- r_G(x)=\sqrt{x^{\mathsf T}G^{-1}x},\qquad
- L_G=-\sum_{j,k}g^{jk}\partial_j\partial_k.
+ F_\nu^{(n)}(x,z)=\mathcal F^{-1}
+       [\nu!(|\xi|^2-z)^{-\nu-1}](x).
 \]
+These are radial, locally integrable tempered distributions. Let \(G=(g^{jk})\) be a real symmetric positive definite matrix and set
+\[
+ r_G(x)=(x^{\mathsf T}G^{-1}x)^{1/2},\qquad
+ L_G=-\sum_{j,k=1}^n g^{jk}\partial_j\partial_k,\qquad
+ K_{\nu,G}(x,z)=F_\nu^{(n)}(r_G(x),z).
+\]
+The last expression denotes the locally integrable radial representative, equivalently its invertible linear pullback. In distributions,
+\[
+ \begin{aligned}
+ (L_G-z)K_{0,G}&=\sqrt{\det G}\,\delta_0,\\
+ (L_G-z)K_{\nu,G}&=\nu K_{\nu-1,G} &&(\nu\geq1),\\
+ -2\sum_k g^{jk}\partial_kK_{\nu,G}&=x_jK_{\nu-1,G}
+       &&(\nu\geq1,\ 1\leq j\leq n).
+ \end{aligned}
+\]
+The unit-source kernel for Lebesgue integration is
+\[
+ E_G(x,y;z)=(\det G)^{-1/2}F_0^{(n)}(r_G(x-y),z).
+\]
+Equivalently, the unscaled kernel \(F_0^{(n)}(r_G(x-y),z)\) is normalized for integration against \(d\mu_G(y)=(\det G)^{-1/2}\,dy\).
 
-The derivative relation becomes
-\begin{equation*}
--2\sum_k g^{jk}\partial_{x_k}K_{\nu,G}
- =x_jK_{\nu-1,G},\qquad \nu\geq1.
-\tag{RK34}
-\end{equation*}
+Invertible pullback preserves local integrability and differentiability. In particular, \(K_{\nu,G}\in C^k\) whenever \(k\in\mathbb N_0\) and \(k<2\nu+2-n\), and its first two weak derivatives are locally integrable when \(\nu\geq1\). If a Euclidean critical Hessian is decomposed into its homogeneous distribution of degree \(-n\) and a locally integrable remainder, the same is true after pullback. Multiplying its homogeneous part by a smooth function vanishing to second order at zero gives a locally integrable function. These conclusions and their local estimates are uniform on compact positive definite matrix families and compact subsets of the stated spectral domain.
 \end{unit}
 \begin{proof}
-Choose any real invertible \(T\) such that \(G=T^{-1}T^{-\mathsf T}\), for example \(T=G^{-1/2}\). Then \(r_G(x)=|Tx|\). For a distribution \(u\), define its invertible linear pullback by
-\begin{equation*}
-\langle T^*u,\phi\rangle
- =|\det T|^{-1}\langle u,\phi\circ T^{-1}\rangle.
-\tag{RK32}
-\end{equation*}
-This formula defines a continuous map on tempered distributions, since composition with an invertible linear map is continuous on the Schwartz space. For regular distributions it is exactly the function \(u(Tx)\), by change of variables. Distributional integration by parts proves the chain rule
-\(\partial_{x_j}T^*u=\sum_aT_{aj}T^*(\partial_{y_a}u)\).
-It follows that \(L_GT^*u=T^*(-\Delta u)\), because \(TGT^{\mathsf T}=I\).
+Choose an invertible real matrix \(T\) with \(TGT^{\mathsf T}=I\), for example \(T=G^{-1/2}\). For \(u\in\mathcal S'(\mathbb R^n)\), define
+\[
+ \langle T^*u,\phi\rangle
+   =|\det T|^{-1}\langle u,\phi\circ T^{-1}\rangle.
+\]
+Composition with \(T^{-1}\) is continuous on the Schwartz space. A change of variables identifies this pullback with \(u(Tx)\) for regular distributions. Integration by parts in its definition gives
+\[
+ \partial_jT^*u=\sum_aT_{aj}T^*(\partial_au),\qquad
+ L_GT^*u=T^*(-\Delta u).
+\]
+Since \(T^{\mathsf T}T=G^{-1}\), we have \(|Tx|=r_G(x)\). Two such matrices differ by a left orthogonal factor; rotation invariance makes \(T^*F_\nu^{(n)}\) independent of the choice.
 
-Define \(K_{\nu,G}=T^*F_\nu\). Radial invariance makes this independent of the choice of \(T\), and as a locally integrable function it is \(F_\nu(r_G(x),z)\). Pulling back (RK12) yields
-\begin{equation*}
-(L_G-z)K_{\nu,G}=\nu K_{\nu-1,G}\quad(\nu\geq1),\qquad
- (L_G-z)K_{0,G}=\sqrt{\det G}\,\delta_0.
-\tag{RK33}
-\end{equation*}
-The constant follows directly from (RK32):
-\(T^*\delta_0=|\det T|^{-1}\delta_0\), and
-\(|\det T|^{-1}=\sqrt{\det G}\).
+The multiplier identities are
+\[
+ (-\Delta-z)F_0=\delta_0,\qquad
+ (-\Delta-z)F_\nu=\nu F_{\nu-1},\qquad
+ -2\partial_jF_\nu=x_jF_{\nu-1}\quad(\nu\geq1).
+\]
+For the last identity, the Fourier transform of the right side is
+\(i\partial_{\xi_j}[(\nu-1)!(|\xi|^2-z)^{-\nu}]
+=-2i\xi_j\nu!(|\xi|^2-z)^{-\nu-1}\), the transform of the left side. Pullback yields the first two recursions because
+\[
+ T^*\delta_0=|\det T|^{-1}\delta_0=\sqrt{\det G}\,\delta_0.
+\]
+The gradient identity becomes \(-2\nabla K_{\nu,G}=T^{\mathsf T}Tx\,K_{\nu-1,G}=G^{-1}x\,K_{\nu-1,G}\). Multiplication by \(G\) proves its stated form. The two integration normalizations follow by multiplying the fundamental identity by \((\det G)^{-1/2}\).
 
-Indeed (RK13) and the chain rule give
-\(-2\nabla_xK_{\nu,G}=T^{\mathsf T}Tx\,K_{\nu-1,G}
-=G^{-1}x\,K_{\nu-1,G}\); multiplication by \(G\) proves (RK34).
+The Euclidean local integrability and derivative bounds can be seen with a smooth dyadic partition of the multiplier. On \(|\xi|\asymp2^j\), rescaling and integration by parts give, for every \(N\) and multi-index \(\alpha\),
+\[
+ |\partial^\alpha f_j(x)|
+ \leq C_{\alpha,N}2^{j(n+|\alpha|-2\nu-2)}
+                      (1+2^j|x|)^{-N}.
+\]
+Thus \(\|\partial^\alpha f_j\|_{L^1}\leq C_\alpha2^{j(|\alpha|-2\nu-2)}\). Summation proves local integrability for \(\alpha=0\), and integrability of the first two derivatives when \(\nu\geq1\). Uniform summation of the pointwise bounds proves \(C^k\) regularity for \(k<2\nu+2-n\). The low frequency part is smooth. These estimates are uniform on compact spectral sets because the rescaled denominators and their derivatives have uniform symbol bounds there.
 
-Thus the kernel for Lebesgue integration normalized to a unit Dirac mass is
-\begin{equation*}
-(\det G)^{-1/2}F_0(r_G(x-y),z).
-\tag{RK35}
-\end{equation*}
-Equivalently, the unscaled kernel \(F_0(r_G(x-y),z)\) is correctly normalized when integrated against the metric density
-\(d\mu_G(y)=(\det G)^{-1/2}dy\).
-This distinguishes the coefficient matrix \(G=(g^{jk})\) from its inverse metric matrix \(G^{-1}=(g_{jk})\).
+For the critical Hessian, subtract the Newton kernel for \(-\Delta\). The high frequency difference has order \(-4\), so its second derivatives are locally integrable by the same annular estimate; the remaining low frequency distribution has a smooth inverse transform. The Newton Hessian is homogeneous of degree \(-n\), with its distributional extension including the possible point mass. Its off-origin representative is bounded by \(C|x|^{-n}\); multiplication by \(q(x)=O(|x|^2)\) is integrable near zero. In the excised-ball Hessian formula, the point-mass term is multiplied by \(q(0)=0\), while boundary terms containing \(q\phi\) and its first derivatives tend to zero. Hence the product equals that ordinary integrable function. This includes \(n=1\), where the Newton Hessian is a point mass and its product with \(q\) is zero.
 
-Invertible pullback preserves local integrability and differentiability, so all the earlier regularity conclusions remain valid. The homogeneous Hessian distribution in (RK24) pulls back to a homogeneous distribution of degree \(-n\); multiplication by a smooth coefficient vanishing to second order still gives a locally integrable function. On compact families of positive definite matrices, these estimates are uniform by boundedness of \(T\), \(T^{-1}\), and their determinants.
+Finally the linear change of variables and the finite chain-rule sums transfer every estimate. On a compact positive definite family, \(T,T^{-1}\), their determinants and the requisite matrix entries are uniformly bounded. This proves the claimed uniformity, including the transformed homogeneous Hessian assertion.
 \end{proof}
-\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}356-\allowbreak{}375; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}382-\allowbreak{}387; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}392-\allowbreak{}401}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 14, 13 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitliterature{Hörmander, L. (2007). \emph{The analysis of linear partial differential operators III: Pseudo-differential operators} (Reprint of the 1994 ed.). Springer, §17.4, pp. 31--32, equations (17.4.1)--(17.4.3) and their primed affine versions, gives the resolvent family, both recursions and the determinant source factor with their proofs. Hörmander, L. (2003). \emph{The analysis of linear partial differential operators I: Distribution theory and Fourier analysis} (Reprint of the 2nd ed., 1990). Springer, Theorem 3.3.2, p. 80, gives the Newton kernel and its full flux proof, with the opposite Laplacian sign. These correct human credits are retained. The whole entry, including density normalization, the explicit dyadic regularity argument and uniform compact-metric transfer, is classified (d): an assembly from these inspected human results. The supplied volumes were actually read; no inspected open source is claimed to print this whole expanded theorem and proof.}
+\unitread{Hörmander, L. (2007), The analysis of linear partial differential operators III: Pseudo-differential operators, Printed31–32, physical46–47, Section17.4 equations17.4.1–17.4.3 and primed affine versions; actual title/imprint physical4–5; Hörmander, L. (2003), The analysis of linear partial differential operators I: Distribution theory and Fourier analysis, Printed60–61 Gauss–Green;80–81 Newton/heat normalization;92–94 complete Theorem4.1.8 mean proof. Exact unit use is specified in its literature note}
+\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}356-\allowbreak{}375; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}382-\allowbreak{}387; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}392-\allowbreak{}401}
 \unituses{\ref{ma:elliptic-hadamard-radial-family}, \ref{ma:elliptic-hadamard-critical-hessian}}\end{unitnotes}
 \begin{standing}Locally on an n-dimensional smooth manifold, n≥1, the operator is P=−∂ⱼ(gʲᵏ∂ₖ)I+bʲ∂ⱼ+c, with G=(gʲᵏ) real symmetric smooth positive definite and smooth left-acting finite complex matrices. H=G⁻¹, dμ=ρ dx, ρ=(det G)⁻¹ᐟ². Near the diagonal use the geodesic velocity v based at y, E=v·∂ᵥ, distance s and normalized matrix amplitudes mapping the center fiber to the output fiber.\end{standing}
 \begin{unit}[{Unnormalized normal coordinates give the radial metric identity, zero first metric jets, the minimizing radius and the Jacobian drift}\unittag{0GQF}]\label{ma:elliptic-hadamard-normal-geodesic-tuple}
@@ -13326,199 +13435,513 @@ For n=7,d=3,q=2 this is N≥6 and k=6, recovering the original solution, includi
 \begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1311-\allowbreak{}1319; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1321-\allowbreak{}1327}
 \unituses{\ref{ma:elliptic-hadamard-joint-amplitude-budget}, \ref{ma:elliptic-hadamard-wavefront-noncreation}, \ref{ma:elliptic-hadamard-exact-left-symbol}, \ref{ma:euclidean-sobolev-and-complete-besov-scales}}\end{unitnotes}
 \begin{standing}The fixed spectral parameter z lies outside [0,∞). Fν is the inverse Fourier transform with (2π)⁻ⁿ normalization of ν!(|ξ|²−z)⁻ν⁻¹, ν a nonnegative integer. Bounds are local, uniform on compact spectral sets where stated.\end{standing}
-\begin{unit}[{Notation for comparing the same slit-domain resolvent distributions in different dimensions}\unittag{0GQW}]\label{ma:elliptic-hadamard-dimensional-convention}
-\par\noindent\textbf{16. Complete dimensional and resonant radial receiving maps}\par 
-
-Throughout this section \(F_\nu^{(n)}\) denotes exactly the original Fourier distribution (RK7)--(RK8) in dimension n, with its original \(\nu!\), parameter z and \((2\pi)^{-n}\). The new superscript records the dimension, without replacing the original object. We calculate exact comparisons, retaining their entire regular contributions as well as every singular term.
+\begin{unit}[{Dimension and Fourier normalization of the radial resolvent distribution}\unittag{0GQW}]\label{ma:elliptic-hadamard-dimensional-convention}
+For \(n\geq1\), \(\nu\in\mathbb N_0\) and
+\(z\in\mathbb C\setminus[0,\infty)\), the notation
+\(F_\nu^{(n)}(\,\cdot\,,z)\) means the tempered distribution on
+\(\mathbb R^n\) defined by
+\[
+ \big\langle F_\nu^{(n)}(\,\cdot\,,z),\phi\big\rangle
+ =\frac{\nu!}{(2\pi)^n}
+   \int_{\mathbb R^n}(|\xi|^2-z)^{-\nu-1}
+                          \widehat\phi(-\xi)\,d\xi,
+ \qquad\phi\in\mathcal S(\mathbb R^n),
+\]
+where \(\widehat\phi(\xi)=\int_{\mathbb R^n}
+e^{-ix\cdot\xi}\phi(x)\,dx\) and both integrals use the
+\(n\)-dimensional Lebesgue measure.  Equivalently, it is the
+inverse transform of \(\nu!(|\xi|^2-z)^{-\nu-1}\) with inverse
+factor \((2\pi)^{-n}\).  The superscript records the dimension
+without changing the original family or discarding any regular
+part.  Distributions with different superscripts are defined on
+different Euclidean spaces; any relation between them requires its
+own explicitly stated comparison map.
 \end{unit}
-\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1329-\allowbreak{}1331}
+\begin{proof}
+This is H\"ormander's definition (17.4.1), with the ambient
+dimension made visible.  For each fixed admissible \(z\), the
+function \((|\xi|^2-z)^{-\nu-1}\) is smooth and bounded.
+Consequently the integral is bounded by a constant times
+\(\|\widehat\phi\|_{L^1}\), which is controlled by a Schwartz
+seminorm.  It defines a continuous linear functional.  The
+Schwartz inversion theorem and its extension by duality to
+\(\mathcal S'\), H\"ormander (2003), Theorems 7.1.5 and 7.1.10,
+identify this functional with the unique inverse Fourier transform
+of the displayed multiplier.  These theorems apply separately in
+each dimension and include its actual measure and inverse factor;
+therefore adding the superscript makes precisely the declared
+notational change.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 14, 13 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitliterature{The exact definition, including \(\nu!\) and
+\((2\pi)^{-n}\), is H\"ormander (2007), volume III, \S17.4,
+(17.4.1), p. 31.  Its well-definedness is the distributional Fourier
+duality of H\"ormander (2003), volume I, \S7.1, Theorems 7.1.5
+and 7.1.10--7.1.11, pp. 161--165; the relevant statements and
+proofs were inspected in the held books.  This is class-(b) human
+definition and Fourier-duality credit, with the dimension supplied
+as a notational index.  The source editions are
+\href{https://doi.org/10.1007/978-3-540-49938-1}{volume III}
+and \href{https://doi.org/10.1007/978-3-642-61497-2}{volume I}.
+No dimension-changing theorem is asserted by this convention alone.}
+\unitread{Hörmander, L. (2007), The analysis of linear partial differential operators III: Pseudo-differential operators, §17.4, equation (17.4.1), printed p. 31 / physical p. 46, exact inverse Fourier definition with factorial; the surrounding recursions and their proofs were also read; Hörmander, L. (2003), The analysis of linear partial differential operators I: Distribution theory and Fourier analysis, §7.1, Theorems 7.1.5, 7.1.10–7.1.11, printed pp. 161–165 / physical pp. 176–180; complete statements and proofs read, with definition and conventions on pp. 160 and 163–164}
+\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1329-\allowbreak{}1331}
 \unituses{\ref{ma:elliptic-hadamard-radial-family}}\end{unitnotes}
 \begin{standing}The fixed spectral parameter z lies outside [0,∞). Fν is the inverse Fourier transform with (2π)⁻ⁿ normalization of ν!(|ξ|²−z)⁻ν⁻¹, ν a nonnegative integer. Bounds are local, uniform on compact spectral sets where stated.\end{standing}
-\begin{unit}[{The two-dimensional slit resolvent is given by its complete convergent harmonic-number and logarithmic expansion}\unittag{0GQX}]\label{ma:elliptic-hadamard-planar-full-kernel}
-On the original slit domain put \(\kappa=\sqrt{-z}\) with Re κ\textgreater0. If \(-z=ae^{i\theta}\), a\textgreater0 and −π\textless θ\textless π, the actual choice is \(\sqrt a e^{i\theta/2}\); these conditions prove both uniqueness and positive real part. Its square identity and the finite implicit-function proof give \(\partial_z\kappa=-1/(2\kappa)\). The logarithm of κ uses −π/2\textless arg κ\textless π/2 and has derivative 1/κ, by differentiating its actual polar expression. Compact parameter sets have a positive lower bound for Re κ and for \textbar κ\textbar. Define
-\begin{equation*}
-J(r,z)=\frac1{2\pi}\int_0^\infty
-                              e^{-\kappa r\cosh t}\,dt,
-\qquad r>0.
-\tag{HD8}
-\end{equation*}
-
-Retain every regular term as follows. Put H\_0=0 and \(H_j=\sum_{l=1}^j1/l\), and define
-\begin{equation*}
-g_2(z,r)=\sum_{j=0}^\infty
-                 \frac{(-z)^jr^{2j}}{4^j(j!)^2},\qquad
-F_0^{(2)}(r,z)
-=-\frac{g_2(z,r)\log r}{2\pi}+C_2(z)g_2(z,r)
+\begin{unit}[{The complete planar resolvent kernel and its logarithmic constant}\unittag{0GQX}]\label{ma:elliptic-hadamard-planar-full-kernel}
+Let \(z\in\mathbb C\setminus[0,\infty)\), and let
+\(F_0^{(2)}=\mathcal F^{-1}(|\xi|^2-z)^{-1}\) on \(\mathbb R^2\),
+with forward exponential \(e^{-ix\cdot\xi}\) and inverse factor
+\((2\pi)^{-2}\).  Choose \(\kappa=\sqrt{-z}\) with
+\(\operatorname{Re}\kappa>0\), and choose
+\(-\pi/2<\arg\kappa<\pi/2\) for its logarithm.  Then
+\(\partial_z\kappa=-1/(2\kappa)\), and, for \(r>0\),
+\[
+ F_0^{(2)}(r,z)=J(r,z)
+ =\frac1{2\pi}\int_0^\infty e^{-\kappa r\cosh t}\,dt
+ =\frac{K_0(\kappa r)}{2\pi}.
+\]
+Here \(K_0\) is the modified Bessel function on that branch.
+Let \(H_0=0\), \(H_j=\sum_{\ell=1}^j\ell^{-1}\) for \(j\geq1\),
+and let \(\gamma\) be Euler's constant.  Put
+\[
+ g_2(z,r)=\sum_{j=0}^\infty
+             \frac{(-z)^jr^{2j}}{4^j(j!)^2},\qquad
+ C_2(z)=-\frac{\log(\kappa/2)+\gamma}{2\pi}.
+\]
+The exact, complete formula is
+\[
+ F_0^{(2)}(r,z)=
+ -\frac{g_2(z,r)\log r}{2\pi}+C_2(z)g_2(z,r)
  +\frac1{2\pi}\sum_{j=1}^\infty
-                 \frac{H_j(-z)^jr^{2j}}{4^j(j!)^2}.
-\tag{HD11}
-\end{equation*}
+                  \frac{H_j(-z)^jr^{2j}}{4^j(j!)^2}.
+\]
+All fixed spatial and parameter derivatives of these expressions
+converge locally uniformly for \(r>0\) and parameters in the slit
+plane.  In particular,
+\[
+ J(r,z)=-\frac{\log r}{2\pi}+C_2(z)+o(1),\qquad
+ -2\pi r\partial_rJ(r,z)\longrightarrow1
+ \quad(r\downarrow0).
+\]
+The locally integrable radial function defines a tempered
+distribution with \((-\Delta-z)J=\delta_0\); the formula includes
+every regular contribution, not only its singular part.
 \end{unit}
 \begin{proof}
-Every fixed r derivative and z derivative is dominated on compact positive r intervals and compact parameter sets by a polynomial in cosh t times a decaying exponential. Thus they can be taken under the integral and are continuous. Since
-\(\partial_t[\sinh t\,e^{-a\cosh t}]
-=(\cosh t-a\sinh^2t)e^{-a\cosh t}\),
-its endpoint values are zero at t=0 and t=∞ when Re a\textgreater0. Integration gives \(\int\cosh t\,e^{-a\cosh t}dt=a\int\sinh^2t\,e^{-a\cosh t}dt\). Substitution a=κr in the two full derivatives of (HD8) proves
-\(J''+r^{-1}J'+zJ=0\).
+Write \(-z=ae^{i\theta}\), where \(a>0\) and
+\(-\pi<\theta<\pi\).  Then
+\(\kappa=\sqrt a\,e^{i\theta/2}\) is the unique square root
+with positive real part, and differentiation of \(\kappa^2=-z\)
+gives its derivative.  On compact slit-parameter sets, both
+\(\operatorname{Re}\kappa\) and \(|\kappa|\) have positive
+lower bounds.  Differentiation under the integral for \(J\) is
+therefore justified on compact positive radial intervals by a
+polynomial in \(\cosh t\) times a decaying exponential.
+The identity
+\[
+ \partial_t\big(\sinh t\,e^{-a\cosh t}\big)
+       =(\cosh t-a\sinh^2t)e^{-a\cosh t}
+\]
+has zero endpoint terms when \(\operatorname{Re}a>0\).
+Integrating it, and differentiating \(J\) twice, gives
+\(J''+r^{-1}J'+zJ=0\).  The identification with \(K_0\) is the
+classical cosh integral, DLMF (10.32.9).
 
-Here are its exact constant and flux, including the complex parameter. Set
-\begin{equation*}
-c_*=\int_0^1\frac{e^{-s}-1}{s}\,ds+
-                       \int_1^\infty\frac{e^{-s}}s\,ds,
-\qquad
-C_2(z)=\frac{\log2-\log\kappa+c_*}{2\pi}.
-\tag{HD9}
-\end{equation*}
-Both integrals defining c\_* converge absolutely. On making u=cosh t in (HD8), compare its integral with \(E_\kappa(r)=\int_1^\infty e^{-\kappa r u}du/u=\int_r^\infty e^{-\kappa s}ds/s\). Their difference tends to
-\(\int_1^\infty[(u^2-1)^{-1/2}-u^{-1}]du=\log2\),
-because the integrand is integrable at one and is O(u\^{}(−3)) at infinity; its antiderivative is arcosh u−log u. Dominated convergence works uniformly on compact right-half-plane κ sets. For κ=1, the full split at s=1 gives \(E_1(r)+\log r\to c_*\). In the difference from this κ=1 expression one may differentiate in κ under its absolutely convergent integrals: its derivative is \(-\int_0^\infty e^{-\kappa s}ds=-1/\kappa\). Integrating that derivative along segments in the right half-plane gives \(E_\kappa(r)+\log r\to c_*-\log\kappa\). All limits are locally uniform with their κ derivatives. Hence
-\begin{equation*}
-J(r,z)=-\frac{\log r}{2\pi}+C_2(z)+o(1),
-\qquad -2\pi rJ'(r,z)\longrightarrow1.
-\tag{HD10}
-\end{equation*}
-For the flux use its exact expression \(-2\pi rJ'=a\int_1^\infty u e^{-au}(u^2-1)^{-1/2}du\). The difference from \(a\int_1^\infty e^{-au}du=e^{-a}\) is bounded by \textbar a\textbar{} times the integral of \(u(u^2-1)^{-1/2}-1\), an integrable function, and tends to zero.
+The small-argument Bessel formulas of Aronszajn and Smith, \S3,
+identify the classical ingredients.  We compute the constant and
+source directly.  With \(u=\cosh t\),
+compare the integral \(2\pi J\) with
+\[
+ E_\kappa(r)=\int_1^\infty\frac{e^{-\kappa r u}}u\,du
+             =\int_r^\infty\frac{e^{-\kappa s}}s\,ds.
+\]
+Their difference tends to \(\log2\), since
+\[
+ \int_1^\infty\left((u^2-1)^{-1/2}-u^{-1}\right)du
+ =\left[\operatorname{arcosh}u-\log u\right]_1^\infty=\log2,
+\]
+and the difference is integrable at one and infinity.  Dominated
+convergence is locally uniform in the right half-plane of \(\kappa\).
+Splitting \(E_1\) at one gives
+\[
+ E_1(r)+\log r\longrightarrow
+ \int_0^1\frac{e^{-s}-1}s\,ds+
+ \int_1^\infty\frac{e^{-s}}s\,ds=-\gamma,
+\]
+where the last equality is the exact Euler-constant integral,
+DLMF (5.9.18).  The absolutely convergent function
+\[
+ \int_0^\infty\frac{e^{-\kappa s}-e^{-s}}s\,ds
+\]
+has derivative \(-1/\kappa\) and vanishes at \(\kappa=1\),
+so it equals \(-\log\kappa\) on the right half-plane.
+This proves the stated constant.  For the flux, set \(a=\kappa r\)
+and use
+\[
+ -2\pi rJ'=a\int_1^\infty
+                    \frac{u e^{-au}}{\sqrt{u^2-1}}\,du
+ =e^{-a}+a\int_1^\infty
+            \left(\frac u{\sqrt{u^2-1}}-1\right)e^{-au}\,du.
+\]
+The last parenthesis is integrable; the last term tends to zero.
+Thus the flux tends to one, locally uniformly in the parameter.
 
-The logarithmic bound makes J locally integrable on ℝ², and its derivative is locally integrable by the flux expression. At infinity, cosh t≥1+t²/2 bounds it by a constant times \(r^{-1/2}e^{-r\operatorname{Re}\kappa}\); each fixed differentiated integral has an exponential bound as well by allocating half the exponential to its polynomial cosh factor. It is therefore tempered. Integrating by parts outside a small disk, the boundary term with a test derivative is O(r\textbar log r\textbar) and tends to zero, while the flux term tends to its test value at zero. The locally integrable zeroth-order term has no point contribution. Thus \((-\Delta-z)J=\delta_0\) in the actual two-dimensional distributions. Multiplication by the nowhere-zero \(|\xi|^2-z\) is invertible on tempered distributions through its polynomially bounded smooth inverse, exactly as in (RK26). Therefore J is precisely \(F_0^{(2)}\), not merely another punctured solution.
+The logarithmic bound and the flux expression give local
+integrability of \(J\) and its first derivatives in two dimensions.
+At infinity, \(\cosh t\geq1+t^2/2\) gives
+\(J=O(r^{-1/2}e^{-r\operatorname{Re}\kappa})\); every fixed
+differentiated integral also has an exponential bound by reserving
+half the exponential for its polynomial factor.  Thus \(J\) is
+tempered.  The excised-disk Green formula, the flux argument of
+H\"ormander's Theorem 3.3.2, now gives the source: the boundary
+term involving a test derivative is \(O(r|\log r|)\), and the
+other boundary term tends to the test value at zero.  The
+zeroth-order term is locally integrable.  Hence
+\((-\Delta-z)J=\delta_0\).  The reciprocal multiplier
+\((|\xi|^2-z)^{-1}\) and its derivatives have polynomial bounds,
+so multiplication by it preserves Schwartz functions and tempered
+distributions.  Fourier transformation therefore gives uniqueness
+of a tempered solution to this equation, proving \(J=F_0^{(2)}\).
 
-The series and every fixed derivative converge locally uniformly by their factorial denominators; H\_j≤1+log j for j≥1, by comparison with its integral. To prove the equality, the coefficient recursion \(a_{j+1}=-za_j/[4(j+1)^2]\) shows g\_2 solves the radial equation. The logarithmic derivative contributes \(-2g_2'/r\) when \(-\Delta-z\) is applied to g\_2 log r. The j-th harmonic correction contributes the difference H\_(j+1)−H\_j=1/(j+1); its full coefficient cancels that logarithmic derivative coefficient. Thus the right side solves the same punctured equation and has exactly (HD10)`s constant and flux. Its difference h from J is continuous with h(0)=0 and r h'(r)→0. The equation gives \(r h'(r)=-z\int_0^r s h(s)ds\); integration from zero bounds \(\sup_{0\leq s\leq r}|h(s)|\) by \(|z|r^2/4\) times itself. It vanishes for sufficiently small r. Ordinary finite-coordinate ODE uniqueness at a positive radius, already proved in (NF1)--(NF5), extends equality over all r\textgreater0. This proves the complete formula, not an expansion with an omitted regular function.
+For completeness, derive the full convergent series, which is the
+normalized form of DLMF (10.31.2).  Put
+\(c_j=(-z)^j/[4^j(j!)^2]\) and
+\(L=\partial_r^2+r^{-1}\partial_r+z\).  Factorial denominators,
+together with \(H_j\leq1+\log j\), give local uniform convergence
+of every fixed derivative.  The recursion
+\(4(j+1)^2c_{j+1}=-zc_j\) proves \(Lg_2=0\).  Also
+\[
+ L(-g_2\log r)=-\frac{2g_2'}r,
+\]
+while the coefficient of \(r^{2j}\) in
+\(L\sum_{\ell\geq1}H_\ell c_\ell r^{2\ell}\) is
+\[
+ -zc_j(H_{j+1}-H_j)=-\frac{zc_j}{j+1}
+                     =4(j+1)c_{j+1},
+\]
+the coefficient of \(2g_2'/r\).  Thus the displayed series
+expression solves the same radial equation and has the same
+constant and flux as \(J\).
+Their difference \(h\) extends continuously with \(h(0)=0\)
+and \(rh'(r)\to0\).  Integrating \((rh')'=-zrh\) gives
+\[
+ rh'(r)=-z\int_0^r s h(s)\,ds,
+ \qquad
+ \sup_{0\leq s\leq r}|h(s)|
+ \leq\frac{|z|r^2}{4}\sup_{0\leq s\leq r}|h(s)|.
+\]
+It follows that \(h\) vanishes near zero; uniqueness for the
+ordinary linear equation at a positive radius extends the equality
+to all \(r>0\).  The dominated integral and factorial series
+estimates already given prove the asserted parameter and spatial
+differentiation statements.
 \end{proof}
-\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1335-\allowbreak{}1341; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1348-\allowbreak{}1354; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1359-\allowbreak{}1363; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1368-\allowbreak{}1377}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 14, 13 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitliterature{The open human formulas are the
+\href{https://dlmf.nist.gov/10.31}{NIST Digital Library of Mathematical Functions}
+(2026, version 1.2.8), (10.31.1)--(10.31.2), the complete
+integer-order and \(K_0\) expansions;
+\href{https://dlmf.nist.gov/10.32.E9}{(10.32.9)}, the cosh integral;
+\href{https://dlmf.nist.gov/10.29}{\S10.29}, derivative recurrences;
+and \href{https://dlmf.nist.gov/5.9.E18}{(5.9.18)}, Euler's constant.
+Aronszajn and Smith (1961), \S\S3--4, pp. 415--417,
+(3,4)--(3,8) and (4,1)--(4,6), provide the open
+\href{https://doi.org/10.5802/aif.116}{Bessel-potential argument},
+with a unitary forward Fourier convention and real argument.
+H\"ormander (2007), \S17.4, (17.4.1), p. 31, is the held
+source of record for the resolvent family; H\"ormander (2003),
+Theorem 3.3.2, p. 80, supplies the normalized flux method.
+
+This is class (d): the complete complex slit-parameter kernel,
+exact regular constant, distributional source and uniqueness are
+assembled here from those inspected sources.  Neither a displayed
+DLMF formula nor the real-argument Bessel-potential result is
+presented as a printed proof of that whole package.  No regular
+series term is suppressed.}
+\unitread{National Institute of Standards and Technology (2026), NIST Digital Library of Mathematical Functions, §10.31, (10.31.1)–(10.31.2), complete integer-order and zero-order Bessel series; §10.32, (10.32.9), cosh integral and right-half-plane argument domain; §10.29 derivative recurrences; §5.9, (5.9.18), split-integral formula for Euler’s constant; Aronszajn, N., \& Smith, K. T. (1961), Theory of Bessel potentials. I, §§3–4, printed pp. 414–417 / physical pp. 31–34, especially (3,4)–(3,8) and (4,1)–(4,6); complete relevant native pages and actual pp. 415–417 images read; Hörmander, L. (2007), The analysis of linear partial differential operators III: Pseudo-differential operators, §17.4, printed pp. 31–32 / physical pp. 46–47: (17.4.1)–(17.4.3) and their proofs, affine recursions (17.4.2)′–(17.4.3)′, and second-order coefficient vanishing around (17.4.4); Hörmander, L. (2003), The analysis of linear partial differential operators I: Distribution theory and Fourier analysis, §3.3, Theorem 3.3.2 and equation (3.3.1), printed p. 80 / physical p. 95; complete flux proof read natively and as an actual image}
+\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1335-\allowbreak{}1341; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1348-\allowbreak{}1354; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1359-\allowbreak{}1363; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1368-\allowbreak{}1377}
 \unituses{\ref{ma:elliptic-hadamard-radial-family}}\end{unitnotes}
 \begin{standing}The fixed spectral parameter z lies outside [0,∞). Fν is the inverse Fourier transform with (2π)⁻ⁿ normalization of ν!(|ξ|²−z)⁻ν⁻¹, ν a nonnegative integer. Bounds are local, uniform on compact spectral sets where stated.\end{standing}
-\begin{unit}[{The operator −(2πr)⁻¹∂ᵣ raises the dimension of each full resolvent coefficient by two}\unittag{0GQY}]\label{ma:elliptic-hadamard-dimension-raising}
-Define on positive radial representatives
-\begin{equation*}
-\mathcal T f(r)=-\frac1{2\pi r}\frac{df}{dr}(r).
-\tag{HD12}
-\end{equation*}
+\begin{unit}[{The radial derivative raises the resolvent dimension by two}\unittag{0GQY}]\label{ma:elliptic-hadamard-dimension-raising}
+For \(n\geq1\), \(\nu\in\mathbb N_0\) and \(z\in\mathbb C\setminus[0,\infty)\), define
+\[
+ F_\nu^{(n)}=\mathcal F^{-1}[\nu!(|\xi|^2-z)^{-\nu-1}],
+ \qquad \kappa=\sqrt{-z},\quad\operatorname{Re}\kappa>0,
+\]
+with inverse Fourier factor \((2\pi)^{-n}\). On positive radial representatives let
+\[
+ \mathcal T=-\frac1{2\pi r}\partial_r.
+\]
+The exact dimension relation is
+\[
+ F_\nu^{(n+2)}(r,z)=\mathcal T F_\nu^{(n)}(r,z),\qquad r>0.
+\]
+The positive-radius expression has a locally integrable extension in the target dimension, exactly equal to the defined target distribution; there is no additional distribution supported at zero.
 
-\begin{equation*}
-F_\nu^{(2q+1)}(r,z)=\partial_z^\nu\mathcal T^q
-                     \left[\frac{e^{-\kappa r}}{2\kappa}\right],
-\qquad
-F_\nu^{(2d)}(r,z)=\partial_z^\nu\mathcal T^{d-1}
-                     [\text{the full right side of (HD11)}].
-\tag{HD14}
-\end{equation*}
+Here are complete starting expressions, including their regular parts. Put
+\[
+ \begin{aligned}
+ g_2(z,r)&=\sum_{j=0}^\infty\frac{(-z)^jr^{2j}}{4^j(j!)^2},
+       &H_0&=0,\quad H_j=\sum_{k=1}^j\frac1k,\\
+ \mathcal B_2(z,r)&=-\frac{g_2(z,r)}{2\pi}\log r
+       +\frac{\log2-\log\kappa-\gamma}{2\pi}g_2(z,r)\\
+ &\hspace{12mm}+\frac1{2\pi}\sum_{j=1}^\infty
+             \frac{H_j(-z)^jr^{2j}}{4^j(j!)^2}.
+ \end{aligned}
+\]
+Here \(\gamma\) is Euler's constant and \(\log\kappa\) uses the right half-plane branch. For \(q\in\mathbb N_0\) and \(d\geq1\), the full formulas are
+\[
+ \begin{aligned}
+ F_\nu^{(2q+1)}(r,z)
+   &=\partial_z^\nu\mathcal T^q
+                    \left[\frac{e^{-\kappa r}}{2\kappa}\right],\\
+ F_\nu^{(2d)}(r,z)
+   &=\partial_z^\nu\mathcal T^{d-1}\mathcal B_2(z,r).
+ \end{aligned}
+\]
+All parameter derivatives are actual derivatives of the entire expressions, including the \(\kappa\) factors, harmonic numbers and every regular term.
 \end{unit}
 \begin{proof}
-If \(f''+(n-1)r^{-1}f'+zf=0\), differentiate that whole equation and insert the derivative of f/r. The two resulting terms give \((\mathcal Tf)''+(n+1)r^{-1}(\mathcal Tf)'+z\mathcal Tf=0\). This retains the same z. The sphere areas obey \(\sigma_{n+1}=2\pi\sigma_{n-1}/n\): apply Fubini to the full Gaussian integral in n and n+2 dimensions and use polar coordinates; integration by parts gives \(\int_0^\infty e^{-r^2}r^{n+1}dr=(n/2)\int_0^\infty e^{-r^2}r^{n-1}dr\). Here σ\_0=2, so the relation includes the passage from dimension one to three.
+First suppose \(\operatorname{Re}z<0\). The Laplace integral gives
+\[
+ \nu!(|\xi|^2-z)^{-\nu-1}
+ =\int_0^\infty t^\nu e^{-t|\xi|^2+tz}\,dt.
+\]
+The Gaussian Fourier formula in this convention is
+\[
+ \mathcal F^{-1}(e^{-t|\xi|^2})(x)
+ =(4\pi t)^{-n/2}e^{-|x|^2/(4t)}.
+\]
+For example, the one-dimensional Gaussian integral as a function of \(x\) satisfies \(J'(x)=-xJ(x)/(2t)\) by integration by parts, with \(J(0)=\sqrt{\pi/t}\); products give the formula in every dimension. Pairing against a Schwartz function justifies the Laplace interchange: as \(t\downarrow0\), Gaussian averages are bounded and \(t^\nu\) is integrable; as \(t\to\infty\), \(e^{t\operatorname{Re}z}\) ensures convergence. Consequently
+\[
+ F_\nu^{(n)}(r,z)
+ =(4\pi)^{-n/2}\int_0^\infty
+       t^{\nu-n/2}e^{tz-r^2/(4t)}\,dt,\qquad r>0.
+\]
+On compact positive-radius intervals this converges with every required derivative. Applying \(-\partial_r/(2\pi r)\) multiplies the integrand by \(1/(4\pi t)\), giving exactly the formula in dimension \(n+2\).
 
-Start with the exact original n=1 expression (RK26), or the exact n=2 expression (HD11). Their leading coefficient, derivative flux, local integrability and exponential infinity bounds have been proved. Under \(\mathcal T\), the leading \(r^{2-n}/[(n-2)\sigma_{n-1}]\) becomes \(r^{-n}/[2\pi\sigma_{n-1}]=r^{-n}/[n\sigma_{n+1}]\). For n=1 the leading cusp −r/2 becomes 1/(4πr), and for n=2 the leading −log r/(2π) becomes 1/(4π²r²). These are the exact same target coefficients. Every remaining term follows by differentiating the full convergent formulas; it has a weaker singularity, with locally integrable first derivative, and retains exponential decay at infinity. The same excised-sphere calculation used for (HD10) gives a unit delta in the target dimension. Tempered Fourier uniqueness in that target dimension identifies it with the original target kernel. Induction therefore proves the exact maps
-\begin{equation*}
-F_0^{(n+2)}(r,z)=\mathcal T F_0^{(n)}(r,z),\qquad
-F_\nu^{(n+2)}(r,z)=\mathcal T F_\nu^{(n)}(r,z),\quad r>0,
-\tag{HD13}
-\end{equation*}
-where the second equality follows by all ν actual z derivatives, justified on every compact positive radial interval. The target \(F_0\) has the unit fundamental mass just proved. For every ν the original target \(F_\nu\) is locally integrable by (RK6); the positive-radius parameter derivative has the integrable local powers in the complete differentiated formulas. The two locally integrable distributions coincide off zero, and their difference, an integrable function supported at a singleton of measure zero, is zero. Thus every target is its actual locally integrable extension, with no unspecified point-supported correction. In particular the complete formulas are
+For real \(z<0\), the same integral, with \(\alpha=\nu+1-n/2\), is
+\[
+ F_\nu^{(n)}(r,z)
+ =\frac{2}{(4\pi)^{n/2}}
+      \left(\frac r{2\kappa}\right)^\alpha K_\alpha(\kappa r).
+\]
+The principal modified Bessel function is holomorphic for \(\operatorname{Re}w>0\); its integral
+\[
+ K_\alpha(w)=\int_0^\infty e^{-w\cosh t}\cosh(\alpha t)\,dt
+\]
+shows this directly by locally uniform differentiation. For fixed real \(\alpha\), this integral bounds it near zero by \(C|w|^{-|\alpha|}\) if \(\alpha\ne0\), and by \(C(1+|\log|w||)\) if \(\alpha=0\), uniformly for \(w=\kappa r\) on compact right-half-plane \(\kappa\) sets. It also gives exponential decay at infinity. Therefore the displayed kernels are locally integrable uniformly on compact spectral sets: in the singular case the radial power is \(2\alpha=2\nu+2-n>-n\). They define holomorphic tempered distributions. The Fourier definition is holomorphic on the same connected cut plane because the multiplier and its parameter derivatives have locally uniform symbol bounds. The identity theorem, after pairing with each Schwartz test, extends the Bessel formula to this entire plane. It also extends the dimension identity on compact positive-radius intervals.
 
-They retain every κ derivative, harmonic number, regular contribution and original factorial through (RK14); they are exact comparisons with (RK7), not reduced working replacements.
+In dimension one the normalized decaying kernel is \(e^{-\kappa r}/(2\kappa)\), since the derivative jump of its even extension is \(-1\). In dimension two the Bessel formula is \(K_0(\kappa r)/(2\pi)\), whose complete convergent series is precisely \(\mathcal B_2\). Iteration proves the formulas for \(\nu=0\). Finally,
+\[
+ \partial_z^\nu(|\xi|^2-z)^{-1}
+      =\nu!(|\xi|^2-z)^{-\nu-1}
+\]
+proves \(F_\nu^{(n)}=\partial_z^\nu F_0^{(n)}\). These derivatives commute with the finite radial operators on compact positive-radius intervals. The Bessel bounds above give a locally integrable target representative. Both this representative and the Fourier kernel are locally integrable and agree off the origin. Their difference is an integrable function supported at a singleton, hence is the zero distribution. This proves the exact extension without a point-supported correction.
 \end{proof}
-\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1382-\allowbreak{}1386; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1390-\allowbreak{}1403}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 14, 13 December 2026}{correct as the lessons have it}
+\unitliterature{Hörmander, L. (2007). \emph{The analysis of linear partial differential operators III} (Reprint of the 1994 ed.). Springer, §17.4, pp. 31--32, fixes the factorial and Fourier normalization. Aronszajn, N., and Smith, K. T. (1961). Theory of Bessel potentials. I. \emph{Annales de l'Institut Fourier, 11}, 385--475, pp. 414--417, equations (2.7), (2.10), (3.7), and (4.1)--(4.6), \href{https://doi.org/10.5802/aif.116}{doi:10.5802/aif.116}, supplies the normalized real Bessel kernel, its complete Fourier proof and the explicit \(K\)-derivative identity. National Institute of Standards and Technology (2026). \emph{Digital Library of Mathematical Functions} (Version 1.2.8), \href{https://dlmf.nist.gov/10.31}{§10.31.1--2} and \href{https://dlmf.nist.gov/10.32}{§10.32.9--10}, supplies the full series and integral formulas; §10.29 was also inspected. The whole cut-plane dimension theorem, full parameter derivatives and no-point-correction conclusion are classified (d), assembled explicitly above from these human ingredients. Public source access is not represented as an inspected open proof of this whole compound target.}
+\unitread{Hörmander, L. (2007), The analysis of linear partial differential operators III: Pseudo-differential operators, Printed31–32, physical46–47, Section17.4 equations17.4.1–17.4.3 and primed affine versions; actual title/imprint physical4–5; Aronszajn, N., \& Smith, K. T. (1961), Theory of Bessel potentials. I, Printed414–417, physical31–34:2.7,2.10,3.7,4.1–4.6; normalized Bessel kernels, K recurrences and complete Fourier proof at the real Bessel parameter; National Institute of Standards and Technology (2026), Digital Library of Mathematical Functions, Complete10.31.1–2 integer-order and K0 series;10.29 main recurrence/derivative passages;10.32.9–10 integral formulas. These are inspected formulas, not claimed full proofs}
+\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1382-\allowbreak{}1386; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1390-\allowbreak{}1403}
 \unituses{\ref{ma:elliptic-hadamard-planar-full-kernel}, \ref{ma:elliptic-hadamard-radial-family}, \ref{ma:elliptic-hadamard-low-dimensional-expansions}}\end{unitnotes}
 \begin{standing}The fixed spectral parameter z lies outside [0,∞). Fν is the inverse Fourier transform with (2π)⁻ⁿ normalization of ν!(|ξ|²−z)⁻ν⁻¹, ν a nonnegative integer. Bounds are local, uniform on compact spectral sets where stated.\end{standing}
-\begin{unit}[{The first nonsmooth term in every dimension is an explicit power or power-log term, with sharp differentiability}\unittag{0GQZ}]\label{ma:elliptic-hadamard-dimensional-resonances}
-For any n let
-\(g_n(z,r)=\sum_{j\geq0}(-z)^jr^{2j}/\prod_{l=1}^j[2l(2l+n-2)]\), with empty product one. This is an everywhere-convergent even series, since its denominator has quadratic growth in each successive index. For odd n=2q+1, no factor in the following second series is zero. The complete expression is
-\begin{equation*}
-\begin{split}
-F_0^{(n)}(r,z)
-&=\frac{r^{2-n}}{(n-2)\sigma_{n-1}}
-       \sum_{j=0}^\infty
-       \frac{(-z)^jr^{2j}}{\prod_{l=1}^j[2l(2l+2-n)]}
-       +C_n(z)g_n(z,r),\\
-C_{2q+1}(z)
-&=\frac{z^q}{2\kappa(2\pi)^q
-                      \prod_{l=0}^{q-1}(2l+1)}.
-\end{split}
-\tag{HD15}
-\end{equation*}
+\begin{unit}[{Complete resolvent expansions and sharp dimensional resonances}\unittag{0GQZ}]\label{ma:elliptic-hadamard-dimensional-resonances}
+Let \(n\geq1\), \(\nu\in\mathbb N_0\), \(z\in\mathbb C\setminus[0,\infty)\), and let \(F_\nu^{(n)}\) be the inverse Fourier transform, with factor \((2\pi)^{-n}\), of \(\nu!(|\xi|^2-z)^{-\nu-1}\). Put
+\[
+ \kappa=\sqrt{-z},\quad\operatorname{Re}\kappa>0,\qquad
+ \sigma_{n-1}=\frac{2\pi^{n/2}}{\Gamma(n/2)},\qquad
+ g_n(z,r)=\sum_{j=0}^\infty
+       \frac{(-z)^jr^{2j}}{\prod_{l=1}^j2l(2l+n-2)}.
+\]
+Empty products equal one. All formulas concern \(r>0\), with their actual locally integrable extensions at zero.
 
-Differentiate (HD15) ν times in z. Its singular j-th coefficient is exactly
-\begin{equation*}
-\frac1{(n-2)\sigma_{n-1}}
-\frac{(-1)^j j!\,z^{j-\nu}}
-     {(j-\nu)!\prod_{l=1}^j[2l(2l+2-n)]}
-       r^{2-n+2j},\qquad j\geq\nu.
-\tag{HD16}
-\end{equation*}
+For odd \(n=2q+1\), the exact full expression is
+\[
+ \begin{aligned}
+ F_0^{(n)}(r,z)
+ &=\frac{r^{2-n}}{(n-2)\sigma_{n-1}}
+   \sum_{j=0}^\infty
+     \frac{(-z)^jr^{2j}}{\prod_{l=1}^j2l(2l+2-n)}
+      +C_n(z)g_n(z,r),\\
+ C_{2q+1}(z)&=\frac{z^q}
+ {2\kappa(2\pi)^q\prod_{l=0}^{q-1}(2l+1)},\qquad
+ F_\nu^{(n)}=\partial_z^\nu F_0^{(n)}.
+ \end{aligned}
+\]
+The differentiated singular-series coefficient of \(r^{2-n+2j}\), for \(j\geq\nu\), is
+\[
+ \frac{(-1)^j j!z^{j-\nu}}
+ {(n-2)\sigma_{n-1}(j-\nu)!
+             \prod_{l=1}^j2l(2l+2-n)}.
+\]
+The regular contribution is the entire derivative
+\(\partial_z^\nu[C_n(z)g_n(z,r)]\).
 
-For even n=2d the complete expression is still (HD14), with the full regular series (HD11). Its finite negative powers and its logarithmic coefficient are explicitly
-\begin{equation*}
-\adjustbox{max width=\displaywidth}{$\displaystyle \begin{split}
-F_0^{(2d)}(r,z)
-&=\sum_{j=0}^{d-2}
- \frac{z^j(d-j-2)!}{4^{j+1}\pi^d j!}\,r^{2j+2-2d}
- -\frac{z^{d-1}}{2\pi(4\pi)^{d-1}(d-1)!}
-                                      g_{2d}(z,r)\log r
- +B_{2d}(z,r),\\
-B_{2d}(z,r)
-&=\mathcal T^{d-1}[\text{the full right side of (HD11)}]
-  -\sum_{j=0}^{d-2}
-       \frac{z^j(d-j-2)!}{4^{j+1}\pi^d j!}r^{2j+2-2d}
-  +\frac{z^{d-1}}{2\pi(4\pi)^{d-1}(d-1)!}
-                                      g_{2d}(z,r)\log r.
-\end{split}$} \tag{HD18}
-\end{equation*}
+For even \(n=2d\), define \(H_j=\sum_{k=1}^j1/k\) and
+\[
+ \begin{aligned}
+ \mathcal T&=-\frac1{2\pi r}\partial_r,\\
+ \mathcal B_2(z,r)&=-\frac{g_2(z,r)}{2\pi}\log r
+       +\frac{\log2-\log\kappa-\gamma}{2\pi}g_2(z,r)\\
+ &\hspace{10mm}+\frac1{2\pi}\sum_{j=1}^\infty
+                 \frac{H_j(-z)^jr^{2j}}{4^j(j!)^2},\\
+ S_{2d}(z,r)&=\sum_{j=0}^{d-2}
+       \frac{z^j(d-j-2)!}{4^{j+1}\pi^d j!}r^{2j+2-2d},\\
+ L_{2d}(z)&=\frac{z^{d-1}}
+                  {2\pi(4\pi)^{d-1}(d-1)!},\\
+ B_{2d}(z,r)&=\mathcal T^{d-1}\mathcal B_2(z,r)
+                       -S_{2d}(z,r)+L_{2d}(z)g_{2d}(z,r)\log r.
+ \end{aligned}
+\]
+Here \(\gamma\) is Euler's constant and \(\log\kappa\) uses the right half-plane branch. The finite sum is empty if \(d=1\). The exact full expression is
+\[
+ F_0^{(2d)}=S_{2d}-L_{2d}g_{2d}\log r+B_{2d},\qquad
+ F_\nu^{(2d)}=\partial_z^\nu F_0^{(2d)}.
+\]
+The function \(B_{2d}\) is analytic in \(r^2\) and holomorphic in \(z\); its displayed definition retains every regular coefficient and all parameter derivatives.
 
-\begin{equation*}
-A^{\log}_{2d,\nu}
- =\frac{(-1)^{\nu-d+2}\nu!}
-           {2\pi^d4^\nu(\nu-d+1)!\,\nu!},
-\qquad
-F_\nu^{(2d)}(r,z)=\partial_z^\nu F_0^{(2d)}(r,z).
-\tag{HD19}
-\end{equation*}
+Write \(p=2\nu+2-n\). For odd \(n\), the first nonsmooth coefficient is
+\[
+ A_{n,\nu}=\frac{(-1)^\nu\nu!}
+ {(n-2)\sigma_{n-1}\prod_{l=1}^\nu2l(2l+2-n)},
+\]
+and the term is \(A_{n,\nu}r^p\). For \(n=2d\) and \(\nu<d-1\), the leading term is
+\[
+ \frac{(d-\nu-2)!}{4^{\nu+1}\pi^d}r^p.
+\]
+For \(n=2d\) and \(\nu\geq d-1\), put \(j_0=\nu-d+1\). The first nonsmooth term is
+\[
+ A^{\log}_{2d,\nu}r^p\log r,\qquad
+ A^{\log}_{2d,\nu}=\frac{(-1)^{j_0+1}}{2\pi^d4^\nu j_0!},
+ \quad p=2j_0.
+\]
+All leading coefficients are nonzero. When \(p<0\), the leading power is unbounded; when \(p=0\), the logarithm is unbounded. When \(p>0\), the kernel belongs to \(C^{p-1}\) near zero and not to \(C^p\).
+
+More precisely, for odd positive \(p\), subtracting the complete even Taylor polynomial through degree \(p-1\) leaves \(A_{n,\nu}r^p+R(r,z)\), with
+\[
+ |\partial_r^\ell R(r,z)|\leq C_\ell r^{p+1-\ell}.
+\]
+For even \(p\geq0\), subtracting the complete even Taylor polynomial through degree \(p\) leaves \(A^{\log}_{n,\nu}r^p\log r+R(r,z)\), with
+\[
+ |\partial_r^\ell R(r,z)|
+      \leq C_\ell r^{p+2-\ell}(1+|\log r|).
+\]
+These bounds hold for each fixed \(\ell\in\mathbb N_0\), locally uniformly in \(z\).
 \end{unit}
 \begin{proof}
-The full singular-series recursion follows by substituting each power in the radial equation; its leading coefficient is the original E\_n coefficient, including n=1 with σ\_0=2 and n−2=−1. At n=1, the two series are respectively \(-\sinh(\kappa r)/(2\kappa)\) and \(\cosh(\kappa r)/(2\kappa)\), whose full sum is the original exponential. The dimension receiver proves the formula at higher odd n: the singular series maps to the target singular series by its actual power derivative, and
-\(\mathcal T g_n=z g_{n+2}/(2\pi n)\), by its full coefficient products. Thus C\_(n+2)=z C\_n/(2πn), yielding exactly the displayed finite product. Every regular term has been retained.
+Every series used here converges locally uniformly with each fixed finite collection of radial and parameter derivatives. Each successive denominator factor is quadratic in its index, whereas a fixed number of derivatives introduces only polynomial factors. Logarithms are separated explicitly and are smooth for \(r>0\). Thus the following computations are justified term by term.
 
-All j\textless ν terms vanish by that actual derivative. The regular contribution is the complete \(\partial_z^\nu[C_n(z)g_n(z,r)]\), including every derivative of C\_n and g\_n.~The leading power p=2ν+2−n has nonzero coefficient
-\begin{equation*}
-A_{n,\nu}=\frac{(-1)^\nu\nu!}
- {(n-2)\sigma_{n-1}\prod_{l=1}^\nu[2l(2l+2-n)]}.
-\tag{HD17}
-\end{equation*}
-This keeps the original ν! before any comparison. At n=1 the full product is \((2\nu+1)!\), and (HD17) is exactly \((-1)^{\nu+1}\nu!/[2(2\nu+1)!]\) from (RK28). At n=3,ν=1 it is −1/(8π), exactly the original cusp in Problem 2.
+Substitution in
+\[
+ f''+\frac{n-1}{r}f'+zf=0
+\]
+gives the two odd-dimensional coefficient recursions, with denominators \(2l(2l+n-2)\) and \(2l(2l+2-n)\). No denominator in the second product vanishes for odd \(n\). In dimension one the singular series is \(-\sinh(\kappa r)/(2\kappa)\), and the regular series is \(\cosh(\kappa r)/(2\kappa)\); their sum is the exact normalized \(e^{-\kappa r}/(2\kappa)\).
 
-For d=1 the finite sum is empty. The last line is an exact receiving formula for the entire regular contribution, not its removal: apply the indicated finite derivatives to each original power and logarithmic power in (HD11). After subtracting the displayed negative powers and logarithmic series, every remaining term is an even nonnegative power with a locally uniformly convergent factorial coefficient series. This proves that B\_(2d) is jointly analytic in r² and holomorphic in z. Its full coefficients, including C\_2 and all its parameter derivatives, remain defined by the displayed exact formula.
+The dimension identity \(F_0^{(n+2)}=\mathcal T F_0^{(n)}\) maps the singular series to the stated one in dimension \(n+2\), including its leading normalization, using \(\sigma_{n+1}=2\pi\sigma_{n-1}/n\). Directly from the coefficient products,
+\[
+ \mathcal T g_n=\frac{z}{2\pi n}g_{n+2}.
+\]
+Thus \(C_{n+2}=zC_n/(2\pi n)\), starting with \(C_1=1/(2\kappa)\), gives the displayed \(C_{2q+1}\). This proves the whole odd-dimensional formula. Applying \(\partial_z^\nu\) kills precisely the terms with \(j<\nu\), and gives the displayed coefficient for every \(j\geq\nu\). The first surviving index is \(j=\nu\), producing \(A_{n,\nu}\). The derivative of the entire regular contribution remains in the formula.
 
-The coefficient calculation can be checked without an omitted term. A negative-power term differentiates by \(\mathcal T r^a=-a r^{a-2}/(2\pi)\); the derivative of the logarithmic term includes both \(-g'\log r/(2\pi r)\) and \(-g/(2\pi r^2)\). The latter gives the final new negative power and a regular series, both retained in B. The former maps the logarithmic coefficient by multiplication with z/(2πn), because \(\mathcal T g_n=z g_{n+2}/(2\pi n)\). Starting at the full n=2 expression proves both the finite coefficients and the complete logarithmic coefficient in (HD18) by induction. In particular the apparently exceptional zero denominator at j=d−1 is resolved by this actual logarithmic receiver, rather than by dividing by zero.
+In dimension two, \(\mathcal B_2\) is the complete \(K_0(\kappa r)/(2\pi)\) expansion. Apply \(\mathcal T\) to each power and logarithmic power. For a power, \(\mathcal T r^a=-a r^{a-2}/(2\pi)\). For a logarithmic product,
+\[
+ \mathcal T(g_n\log r)
+  =\frac{z}{2\pi n}g_{n+2}\log r-\frac{g_n}{2\pi r^2}.
+\]
+The latter second term supplies the next negative-power term and a convergent regular even series. Induction gives exactly the finite coefficients in \(S_{2d}\) and the coefficient \(L_{2d}\). After their subtraction, all remaining terms have nonnegative even powers with locally uniformly convergent factorial series. This proves analyticity of the exactly defined \(B_{2d}\), including every constant involving \(\log\kappa\). No division by the resonant zero \(2l(2l+2-n)\) has been made.
 
-For ν\textless d−1 the leading F\_ν power has p=2ν+2−2d\textless0, and its full coefficient is \(\nu!(d-\nu-2)!/[4^{\nu+1}\pi^d\nu!]\), obtained by differentiating the j=ν term of (HD18); the displayed numerator and denominator identify its original derivative factors. For ν≥d−1 put p=2(ν−d+1)≥0. Differentiate the entire (HD18), including B. The first surviving logarithmic power has coefficient
+If \(\nu<d-1\), the index \(j=\nu\) in the finite sum is the first surviving one, and its \(\nu\)-th parameter derivative is \((d-\nu-2)!/(4^{\nu+1}\pi^d)\). If \(\nu\geq d-1\), the finite sum is annihilated. Before differentiation, the coefficient of \(r^{2j}\log r\) is
+\[
+ \frac{(-1)^{j+1}z^{d-1+j}}
+               {2\pi^d4^{d-1+j}j!(d+j-1)!}.
+\]
+The first surviving index is \(j_0=\nu-d+1\). Differentiating \(z^\nu\) contributes \(\nu!\), canceling \((d+j_0-1)!=\nu!\), and gives exactly \(A^{\log}_{2d,\nu}\). Every higher logarithmic power and the full derivative of \(B_{2d}\) remain.
 
-Indeed the j-th coefficient of the logarithmic product before differentiation is
-\((-1)^{j+1}z^{d-1+j}/[2\pi^d4^{d-1+j}j!(d+j-1)!]\).
-For j=ν−d+1 the ν-th derivative contributes its full ν!, yielding (HD19). At d=1 this is the exact coefficient in (RK30), including its original ν! after that comparison. No z-dependent regular or lower logarithmic contribution was discarded.
+The remainder assertions follow from the complete convergent series. In the odd case, after removing even Taylor terms through degree \(p-1\), the next regular degree is \(p+1\) and the next singular-series degree is \(p+2\). In the even case, after removing regular terms through degree \(p\), both the next regular and logarithmic degrees are at least \(p+2\). Uniformly convergent differentiated tails on compact spectral sets give the asserted bounds, also when a high derivative makes the upper-bound exponent negative.
 
-These convergent full formulas give the sharp original regularity thresholds and their precise remainders. On a compact z set, every finite derivative of their coefficient series converges uniformly on compact r sets, by the factorial denominators; finitely many low coefficients and the uniformly convergent tail retain bounds. For odd p\textgreater0, retain the complete even Taylor polynomial through degree p−1. Its remainder is
-\(A_{n,\nu}r^p+O(r^{p+1})\), with each fixed radial derivative ℓ of the error bounded by a constant times r\^{}(p+1−ℓ). For even p≥0, retain the complete even Taylor polynomial through degree p.~Its remainder is
-\(A^{\log}_{n,\nu}r^p\log r+O(r^{p+2}(1+|\log r|))\), with every fixed radial derivative ℓ bounded by the corresponding r\^{}(p+2−ℓ)(1+\textbar log r\textbar). These estimates follow termwise by keeping the first omitted regular and logarithmic powers and bounding the remaining convergent differentiated series. Cartesian derivatives of a radial term are finite sums of radial derivatives divided by the corresponding powers of r; induction in \(\partial_{x_i}r=x_i/r\) proves the same total-degree bounds.
+Induction in \(\partial_{x_i}r=x_i/r\) expresses a Cartesian derivative of total order \(k\) of a radial function as a finite sum of its radial derivatives times bounded angular factors and powers \(r^{\ell-k}\). Derivatives through order \(p-1\) of \(r^p\), for odd \(p>0\), or \(r^p\log r\), for even \(p>0\), tend to zero after removal of the regular polynomial. The stronger remainders have the same continuous extension property. Repeated difference quotients identify these extensions with the actual derivatives through order \(p-1\).
 
-Thus when p\textgreater0 the original kernel is C\^{}(p−1) but is not C\^{}p: an odd positive p cusp has unequal p-th one-sided derivatives on a coordinate axis, and an even positive p logarithmic term has an unbounded p-th derivative there. The nonzero coefficients (HD17) and (HD19), and the stronger remainder estimates, prevent cancellation of these failures. At even p=0 the logarithm prevents continuity. For p\textless0 the leading power is unbounded; the exact regular series does not create a positive vanishing estimate. These statements explain both strict inequalities in (RK4)/(RK11), including all dimensional resonances and the original n=1, n=2 and n=3 examples.
+On a coordinate axis, an odd power \(|t|^p\) has unequal \(p\)-th one-sided derivatives; an even power \(t^p\log|t|\) has an unbounded \(p\)-th derivative. The respective remainder derivatives tend to zero, and no regular polynomial cancels these defects. For \(p<0\), the nonzero leading power dominates every less singular term and is unbounded. At \(p=0\), the nonzero logarithm is unbounded. This proves every sharp regularity assertion.
 \end{proof}
-\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1408-\allowbreak{}1422; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1426-\allowbreak{}1439; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1442-\allowbreak{}1459; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1464-\allowbreak{}1472; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1477-\allowbreak{}1481}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 14, 13 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitliterature{Hörmander, L. (2007). \emph{The analysis of linear partial differential operators III} (Reprint of the 1994 ed.). Springer, §17.4, pp. 31--32, supplies the normalized family and exact recursions. Hörmander, L. (2003). \emph{The analysis of linear partial differential operators I} (Reprint of the 2nd ed., 1990). Springer, Theorem 3.3.2, p. 80, supplies the Newton normalization. Aronszajn, N., and Smith, K. T. (1961). Theory of Bessel potentials. I. \emph{Annales de l'Institut Fourier, 11}, 385--475, pp. 415--417, \href{https://doi.org/10.5802/aif.116}{doi:10.5802/aif.116}, gives the normalized kernels and explicit \(K\)-recurrences. National Institute of Standards and Technology (2026). \emph{Digital Library of Mathematical Functions} (Version 1.2.8), \href{https://dlmf.nist.gov/10.31}{§10.31.1--2}, gives the complete integer-order and \(K_0\) series; §§10.29 and 10.32.9--10 were also inspected. All correct earlier human credits are retained. Classification (d) applies to the whole result: the complete complex-parameter coefficient arrays, all regular contributions, differentiated remainders and sharp thresholds are assembled and proved here from these human ingredients.}
+\unitread{Hörmander, L. (2007), The analysis of linear partial differential operators III: Pseudo-differential operators, Printed31–32, physical46–47, Section17.4 equations17.4.1–17.4.3 and primed affine versions; actual title/imprint physical4–5; Hörmander, L. (2003), The analysis of linear partial differential operators I: Distribution theory and Fourier analysis, Printed60–61 Gauss–Green;80–81 Newton/heat normalization;92–94 complete Theorem4.1.8 mean proof. Exact unit use is specified in its literature note; Aronszajn, N., \& Smith, K. T. (1961), Theory of Bessel potentials. I, Printed414–417, physical31–34:2.7,2.10,3.7,4.1–4.6; normalized Bessel kernels, K recurrences and complete Fourier proof at the real Bessel parameter; National Institute of Standards and Technology (2026), Digital Library of Mathematical Functions, Complete10.31.1–2 integer-order and K0 series;10.29 main recurrence/derivative passages;10.32.9–10 integral formulas. These are inspected formulas, not claimed full proofs}
+\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1408-\allowbreak{}1422; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1426-\allowbreak{}1439; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1442-\allowbreak{}1459; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1464-\allowbreak{}1472; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1477-\allowbreak{}1481}
 \unituses{\ref{ma:elliptic-hadamard-planar-full-kernel}, \ref{ma:elliptic-hadamard-dimension-raising}, \ref{ma:elliptic-hadamard-radial-family}}\end{unitnotes}
 \begin{standing}The fixed spectral parameter z lies outside [0,∞). Fν is the inverse Fourier transform with (2π)⁻ⁿ normalization of ν!(|ξ|²−z)⁻ν⁻¹, ν a nonnegative integer. Bounds are local, uniform on compact spectral sets where stated.\end{standing}
-\begin{unit}[{The contracted critical derivative of Fν has point mass ν!δ and the L¹ derivative threshold is sharp}\unittag{0GR0}]\label{ma:elliptic-hadamard-critical-point-mass}
-The original multiplier proves, for every integer ν≥0, the full distributional identities
-\begin{equation*}
-\begin{split}
-(-\Delta-z)^{\nu+1}F_\nu&=\nu!\delta_0,\\
-(-\Delta)^{\nu+1}F_\nu
+\begin{unit}[{The critical contracted derivative carries the exact point mass}\unittag{0GR0}]\label{ma:elliptic-hadamard-critical-point-mass}
+For \(n\geq1\), \(z\in\mathbb C\setminus[0,\infty)\)
+and \(\nu\in\mathbb N_0\), let
+\[
+ F_\nu=\mathcal F^{-1}\big(\nu!(|\xi|^2-z)^{-\nu-1}\big)
+\]
+with forward exponential \(e^{-ix\cdot\xi}\) and inverse factor
+\((2\pi)^{-n}\).  The exact distributional identities are
+\[
+ \begin{split}
+ (-\Delta-z)^{\nu+1}F_\nu&=\nu!\delta_0,\\
+ (-\Delta)^{\nu+1}F_\nu
  &=\nu!\delta_0+
-   \sum_{j=0}^{\nu}\binom{\nu+1}{j}
-        z^{\nu+1-j}\frac{\nu!}{(\nu-j)!}F_{\nu-j}.
-\end{split}
-\tag{HD20}
-\end{equation*}
+ \sum_{j=0}^{\nu}\binom{\nu+1}{j}
+ z^{\nu+1-j}\frac{\nu!}{(\nu-j)!}F_{\nu-j}.
+ \end{split}
+\]
+Every lower radial term in the sum belongs to \(L^1(\mathbb R^n)\).
+At least one partial derivative of total order \(2\nu+2\) fails
+to be locally integrable near zero.  Thus the assertion
+\(\partial^\alpha F_\nu\in L^1\) for \(|\alpha|<2\nu+2\)
+cannot be extended to all derivatives at the critical order.
+The contracted identity does not specify the separate point-mass
+coefficients of every higher tensor component.
 \end{unit}
 \begin{proof}
-The first multiplies \(\nu!(|\xi|^2-z)^{-\nu-1}\) by its actual denominator. For the second write \(-\Delta=(-\Delta-z)+z\) and expand the full binomial; j≤ν applications of (RK12) contribute \(\nu!/(\nu-j)!\), and the j=ν+1 term is the point mass. Every parameter power and lower radial term remains. The lower terms are L¹ by (RK6). A Dirac mass cannot be L¹: testing a putative L¹ representative against compact bumps equal to one at zero with support shrinking to zero would give a limit zero by absolute integrability, whereas δ gives one. If all partial derivatives of total order 2ν+2 were L¹, their full Laplacian combination would be L¹, contradicting (HD20). Hence the strict distributional L¹ threshold \textbar α\textbar\textless2ν+2 cannot be extended to all derivatives at the critical order. The particular individual Hessian coefficients for ν=0 remain exactly (RK19)/(RK24); no uncomputed claim about each separate higher tensor coefficient is inferred from their full contracted equation.
+Use the multiplier definition and recursion of
+H\"ormander (2007), \S17.4, (17.4.1)--(17.4.2).
+Multiplication of the Fourier transform by
+\((|\xi|^2-z)^{\nu+1}\) gives the constant \(\nu!\), whose
+inverse transform is \(\nu!\delta_0\).  For the second identity,
+write \(-\Delta=(-\Delta-z)+z\) and expand its full binomial
+power.  For \(0\leq j\leq\nu\), the exact recursion gives
+\[
+ (-\Delta-z)^jF_\nu=\frac{\nu!}{(\nu-j)!}F_{\nu-j};
+\]
+the remaining term \(j=\nu+1\) is the point mass already
+computed.  This proves every parameter power and coefficient.
+
+Each multiplier defining a lower \(F_{\nu-j}\) has negative
+order \(-2(\nu-j)-2\), so the integrability conclusion of the
+dyadic kernel lemma makes that term an \(L^1\) function.  If
+all partial derivatives of order \(2\nu+2\) were locally
+integrable on a neighborhood of zero, their finite linear
+combination \((-\Delta)^{\nu+1}F_\nu\) would be locally
+integrable there.  Subtracting the lower terms would make
+\(\nu!\delta_0\) locally integrable.  This is impossible:
+compactly supported test bumps, uniformly bounded, equal to one
+at zero and shrinking to zero have pairings tending to zero
+against any locally integrable function by absolute continuity
+of its integral, but their pairing with \(\nu!\delta_0\) is
+always \(\nu!\).  This establishes precisely the claimed
+failure at the critical order, without inferring an uncomputed
+individual coefficient from the trace.
 \end{proof}
-\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1485-\allowbreak{}1495}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 14, 13 December 2026}{correct as the lessons have it}
+\unitliterature{The family and its exact recursion are
+H\"ormander (2007), volume III, \S17.4, pp. 31--32,
+(17.4.1)--(17.4.3).  The lower-term integrability follows by
+the open annular kernel proof in
+\href{https://mtaylor.web.unc.edu/wp-content/uploads/sites/16915/2018/04/NLIN.pdf}{Taylor's revised text},
+\S0.2, pp. 10--11, with H\"ormander (2003), Theorem 7.1.22,
+pp. 170--171, retained as the held source of record.
+The normalization \(-\Delta E_n=\delta_0\) is the sign-adjusted
+Newtonian formula in H\"ormander (2003), Theorem 3.3.2,
+p. 80.  All these passages were inspected.
+The full critical-order identity and its sharpness conclusion
+form a class-(d) consequence of these human results; the argument
+retains all lower radial terms and asserts only the failure that
+the contracted equation proves.}
+\unitread{Taylor, M. E. (n.d.), Pseudodifferential operators and nonlinear PDE, §0.2, pp. 10–11, Propositions 0.2.A–B, Lemma 0.2.C and formulas (0.2.1)–(0.2.7), including the explicit logarithmic endpoint after (0.2.7); Fourier convention and adjacent proof lines on pp. 7–9 also read; Hörmander, L. (2007), The analysis of linear partial differential operators III: Pseudo-differential operators, §17.4, printed pp. 31–32 / physical pp. 46–47: (17.4.1)–(17.4.3) and their proofs, affine recursions (17.4.2)′–(17.4.3)′, and second-order coefficient vanishing around (17.4.4); Hörmander, L. (2003), The analysis of linear partial differential operators I: Distribution theory and Fourier analysis, §3.3, Theorem 3.3.2 and equation (3.3.1), printed p. 80 / physical p. 95; complete flux proof read natively and as an actual image; Hörmander, L. (2003), The analysis of linear partial differential operators I: Distribution theory and Fourier analysis, §7.1, Theorem 7.1.22 and cutoff reciprocal estimate (7.1.21), printed pp. 170–171 / physical pp. 185–186; complete native proof read, actual p. 170 image read}
+\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1485-\allowbreak{}1495}
 \unituses{\ref{ma:elliptic-hadamard-radial-family}, \ref{ma:elliptic-hadamard-dyadic-kernel}}\end{unitnotes}
 \begin{standing}On a star-shaped velocity set h is a smooth matrix with h(0)=0, E=v·∂ᵥ, and Lν=2νI−h+2E acts on matrix amplitudes on the left. Its normalized homogeneous solution S has S(0)=I.\end{standing}
 \begin{unit}[{Complex Euler transport has a meromorphic inverse with resonant kernel and cokernel prescribed by the homogeneous jet}\unittag{0GR1}]\label{ma:elliptic-hadamard-meromorphic-transport}
@@ -13634,261 +14057,379 @@ These are the actual sections of the radius-one metric sphere from the first ori
 \begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}1582-\allowbreak{}1590}
 \unituses{\ref{ma:elliptic-hadamard-three-models}, \ref{ma:elliptic-hadamard-dimensional-resonances}, \ref{ma:elliptic-hadamard-critical-point-mass}}\end{unitnotes}
 \begin{standing}The fixed spectral parameter z lies outside [0,∞). Fν is the inverse Fourier transform with (2π)⁻ⁿ normalization of ν!(|ξ|²−z)⁻ν⁻¹, ν a nonnegative integer. Bounds are local, uniform on compact spectral sets where stated.\end{standing}
-\begin{lemma}[{The radial resolvent family has holomorphic parameter derivatives, exact Laplacian and gradient recursions and uniform local bounds}\unittag{0GR4}]\label{ma:elliptic-hadamard-radial-family}
-Fix \(n\geq1\) and \(z\in\mathbb C\setminus[0,\infty)\). For every integer \(\nu\geq0\), define
-\begin{equation*}
-a_\nu(\xi,z)=\nu!(|\xi|^2-z)^{-\nu-1},\qquad
- F_\nu(\,\cdot\,,z)=\mathcal F^{-1}a_\nu(\,\cdot\,,z).
-\tag{RK7}
-\end{equation*}
-More explicitly, for \(\phi\in\mathcal S\),
-\begin{equation*}
-\langle F_\nu,\phi\rangle
- =(2\pi)^{-n}\int a_\nu(\xi,z)\widehat\phi(-\xi)\,d\xi.
-\tag{RK8}
-\end{equation*}
-
-The following identities hold in \(\mathcal S'\):
-\begin{equation*}
-(-\Delta-z)F_0=\delta_0,\qquad
- (-\Delta-z)F_\nu=\nu F_{\nu-1}\quad(\nu\geq1),
-\tag{RK12}
-\end{equation*}
-\begin{equation*}
--2\partial_{x_j}F_\nu=x_jF_{\nu-1}\quad(\nu\geq1).
-\tag{RK13}
-\end{equation*}
+\begin{lemma}[{The radial resolvent family: holomorphy, exact recursions and uniform kernel bounds}\unittag{0GR4}]\label{ma:elliptic-hadamard-radial-family}
+Fix \(n\geq1\).  For \(z\in\mathbb C\setminus[0,\infty)\)
+and \(\nu\in\mathbb N_0\), define
+\[
+ a_\nu(\xi,z)=\nu!(|\xi|^2-z)^{-\nu-1},\qquad
+ F_\nu(\,\cdot\,,z)=\mathcal F^{-1}a_\nu(\,\cdot\,,z),
+\]
+where \(\widehat\phi(\xi)=\int e^{-ix\cdot\xi}\phi(x)\,dx\) and
+\[
+ \langle F_\nu,\phi\rangle
+ =(2\pi)^{-n}\int_{\mathbb R^n}
+                a_\nu(\xi,z)\widehat\phi(-\xi)\,d\xi.
+\]
+The family is radial, smooth away from zero, and holomorphic with
+values in \(\mathcal S'(\mathbb R^n)\).  In that space,
+\[
+ \partial_z^kF_\nu=F_{\nu+k},\qquad F_\nu=\partial_z^\nu F_0,
+ \qquad k\in\mathbb N_0,
+\]
+\[
+ (-\Delta-z)F_0=\delta_0,\qquad
+ (-\Delta-z)F_\nu=\nu F_{\nu-1},\qquad
+ -2\partial_{x_j}F_\nu=x_jF_{\nu-1}\quad(\nu\geq1).
+\]
+There is no negative-index member in these assertions.  For every
+multi-index \(\alpha\),
+\[
+ |\alpha|<2\nu+2\quad\Longrightarrow\quad
+ \partial^\alpha F_\nu\in L^1(\mathbb R^n).
+\]
+For \(r=|x|\in(0,1]\), its smooth off-origin derivatives satisfy
+\[
+ |\partial^\alpha F_\nu(x,z)|\leq C
+ \begin{cases}
+ r^{2\nu+2-n-|\alpha|},&n+|\alpha|>2\nu+2,\\
+ 1+|\log r|,&n+|\alpha|=2\nu+2,\\
+ 1,&n+|\alpha|<2\nu+2.
+ \end{cases}
+\]
+They decay faster than every power at infinity.  Moreover
+\[
+ k\in\mathbb N_0,\quad k<2\nu+2-n
+       \quad\Longrightarrow\quad F_\nu\in C^k(\mathbb R^n).
+\]
+In particular, \(F_N\in C^{2N+1-n}\) whenever \(2N+1-n\geq0\).
+Every fixed derivative bound is uniform on compact subsets of the
+slit parameter plane, and the same conclusions apply after any fixed
+number of parameter derivatives with \(\nu\) replaced by \(\nu+k\).
+Writing \(F_\nu(r,z)\) denotes its punctured radial representative;
+it does not define a one-dimensional pullback at \(r=0\).
 \end{lemma}
 \begin{proof}
-This integral is absolutely convergent. It defines a continuous functional on the Schwartz space, since \(a_\nu\) is bounded and a Schwartz seminorm controls the integral of \(|\widehat\phi|\).
-
-For each compact \(Q\subset\mathbb C\setminus[0,\infty)\), there is \(c_Q>0\) such that
-\begin{equation*}
-|t-z|\geq c_Q(1+t)\qquad(t\geq0,\ z\in Q).
-\tag{RK9}
-\end{equation*}
-To see this, first take \(t\) larger than twice the maximum of \(|z|\) on \(Q\), and then minimize the positive continuous quotient \(|t-z|/(1+t)\) on the remaining compact set. Repeated differentiation in \(\xi\), using (RK9), proves (RK1) for \(a_\nu\) with \(m=2\nu+2\). Consequently \(F_\nu\) is smooth outside zero and
-\begin{equation*}
-|\alpha|<2\nu+2\quad\Longrightarrow\quad
- \partial^\alpha F_\nu\in L^1(\mathbb R^n).
-\tag{RK10}
-\end{equation*}
-In particular, all derivatives through order two are locally integrable when \(\nu\geq1\), and the derivatives through order one are locally integrable when \(\nu=0\). Also
-\begin{equation*}
-0\leq k<2\nu+2-n\quad\Longrightarrow\quad F_\nu\in C^k.
-\tag{RK11}
-\end{equation*}
-For an integer \(N\) with \(2N+1-n\geq0\), this gives the precise useful endpoint \(F_N\in C^{2N+1-n}\). It does not assert differentiability of the next order.
-
-Orthogonal changes of variable leave \(a_\nu\) invariant. Applying such changes in (RK8) proves that \(F_\nu\) is rotationally invariant as a distribution; its smooth representative on the punctured space therefore depends only on \(|x|\). We write that representative as \(f_\nu(r,z)\), and occasionally abbreviate \(F_\nu(x,z)\) by \(F_\nu(r,z)\). These are radial distributions on \(\mathbb R^n\); no one-dimensional pullback at \(r=0\) is implicit in the notation.
-
-Indeed multiplication by \(|\xi|^2-z\) sends \(a_0\) to \(1\) and \(a_\nu\) to \(\nu a_{\nu-1}\). With (RK2), the inverse transform of \(1\) is exactly \(\delta_0\). For the derivative identity, the Fourier transforms of its two sides are respectively
+The construction and the two recursions are the Fourier
+multiplier method of H\"ormander (2007), \S17.4, equations
+(17.4.1)--(17.4.3).  We include the parameter and regularity details.
+For a compact set \(Q\subset\mathbb C\setminus[0,\infty)\),
 \[
- -2i\xi_j\nu!(|\xi|^2-z)^{-\nu-1},\qquad
+ |t-z|\geq c_Q(1+t)\qquad(t\geq0,\ z\in Q)
+\]
+with \(c_Q>0\).  For large \(t\) this follows from
+\(|t-z|\geq t-\max_Q|z|\); on the remaining compact set the
+positive quotient \(|t-z|/(1+t)\) has a positive minimum.
+Repeated differentiation therefore gives
+\[
+ |\partial_\xi^\beta a_\nu(\xi,z)|
+ \leq C_{Q,\nu,\beta}\langle\xi\rangle^{-2\nu-2-|\beta|}.
+\]
+The defining Schwartz pairing converges absolutely and continuously.
+The negative-order multiplier lemma, with \(m=2\nu+2\), gives
+every stated integrability, power, logarithmic, continuity and
+off-origin decay estimate.  Its finite-seminorm dependence gives
+uniformity on \(Q\).  Invariance of the pairing under orthogonal
+changes of variables proves radiality as a distribution and hence
+of the punctured smooth representative.
+
+Multiplication by \(|\xi|^2-z\) sends \(a_0\) to one and
+\(a_\nu\) to \(\nu a_{\nu-1}\) for \(\nu\geq1\).
+Since \(\mathcal F^{-1}1=\delta_0\), this proves the Laplacian
+recursion with its exact normalization.  For the gradient recursion,
+the Fourier transforms of the two sides are
+\[
+ -2i\xi_j\nu!(|\xi|^2-z)^{-\nu-1}
+ \quad\hbox{and}\quad
  i\partial_{\xi_j}\big((\nu-1)!(|\xi|^2-z)^{-\nu}\big),
 \]
-and these coincide. The index restriction \(\nu\geq1\) is part of the assertion. There is no \(F_{-1}\) in this family.
+which are equal.  The second expression explains the index
+restriction.
 
-Differentiating (RK8) in \(z\), justified locally by (RK9) and the Schwartz decay, also gives
-\begin{equation*}
-\partial_zF_\nu=F_{\nu+1},\qquad F_\nu=\partial_z^\nu F_0.
-\tag{RK14}
-\end{equation*}
-The same domination proves holomorphic dependence as a tempered distribution; on the punctured space the differentiated dyadic estimates give locally uniform dependence with all \(x\)-derivatives. These facts do not extend the asserted spectral domain to the excluded ray.
+The scalar derivative is
+\(\partial_z a_\nu=(\nu+1)!(|\xi|^2-z)^{-\nu-2}=a_{\nu+1}\).
+On a closed parameter disk contained in the slit plane, the same
+bounds hold for its first two parameter derivatives, and for all
+Schwartz tests in any bounded subset.  Taylor's integral remainder
+then shows that the difference quotient converges in the strong
+dual topology of \(\mathcal S'\): its error on such a bounded set
+is at most a constant times the parameter increment.  Thus the
+family is holomorphic as a tempered distribution, not just pointwise
+in the Fourier variable.  Iteration proves
+\(\partial_z^kF_\nu=F_{\nu+k}\).  The dyadic derivative series
+and their parameter derivatives converge uniformly on compact
+punctured spatial sets, so they also identify all the differentiated
+smooth representatives.  This proves the remaining uniformity
+and parameter assertions.
 \end{proof}
-\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}115-\allowbreak{}129; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}131-\allowbreak{}149; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}151-\allowbreak{}160; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}168-\allowbreak{}173}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 14, 13 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitliterature{H\"ormander (2007), \emph{The analysis of linear
+partial differential operators III}, \S17.4, pp. 31--32,
+(17.4.1)--(17.4.3) and their proofs, is the source of the family
+and its exact recursions.  The held text was inspected.  For the
+open kernel argument, see Taylor's
+\href{https://mtaylor.web.unc.edu/wp-content/uploads/sites/16915/2018/04/NLIN.pdf}{undated revised online text},
+\S0.2, Propositions 0.2.A--B and Lemma 0.2.C, pp. 10--11.
+H\"ormander (2003), Theorem 7.1.22, pp. 170--171, is retained
+as the held source of record for the cutoff-reciprocal estimates.
+Aronszajn and Smith (1961), \S\S3--4, pp. 415--417,
+(3,4)--(3,8) and (4,1)--(4,6), give the Bessel-potential
+normalization and the corresponding real-parameter kernel; their
+\href{https://doi.org/10.5802/aif.116}{open paper} uses a unitary
+forward Fourier transform.  The full slit-parameter holomorphy,
+strict derivative thresholds and uniform estimates form the present
+class-(d) assembly; the real-parameter source is not cited as a proof
+of that whole complex-parameter package.}
+\unitread{Taylor, M. E. (n.d.), Pseudodifferential operators and nonlinear PDE, §0.2, pp. 10–11, Propositions 0.2.A–B, Lemma 0.2.C and formulas (0.2.1)–(0.2.7), including the explicit logarithmic endpoint after (0.2.7); Fourier convention and adjacent proof lines on pp. 7–9 also read; Aronszajn, N., \& Smith, K. T. (1961), Theory of Bessel potentials. I, §§3–4, printed pp. 414–417 / physical pp. 31–34, especially (3,4)–(3,8) and (4,1)–(4,6); complete relevant native pages and actual pp. 415–417 images read; Hörmander, L. (2007), The analysis of linear partial differential operators III: Pseudo-differential operators, §17.4, printed pp. 31–32 / physical pp. 46–47: (17.4.1)–(17.4.3) and their proofs, affine recursions (17.4.2)′–(17.4.3)′, and second-order coefficient vanishing around (17.4.4); Hörmander, L. (2003), The analysis of linear partial differential operators I: Distribution theory and Fourier analysis, §7.1, Theorem 7.1.22 and cutoff reciprocal estimate (7.1.21), printed pp. 170–171 / physical pp. 185–186; complete native proof read, actual p. 170 image read}
+\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}115-\allowbreak{}129; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}131-\allowbreak{}149; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}151-\allowbreak{}160; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}168-\allowbreak{}173}
 \unituses{\ref{ma:elliptic-hadamard-dyadic-kernel}, \texttt{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}prerequisite-\allowbreak{}bridges\#\allowbreak{}2}}\end{unitnotes}
 \begin{standing}The fixed spectral parameter z lies outside [0,∞). Fν is the inverse Fourier transform with (2π)⁻ⁿ normalization of ν!(|ξ|²−z)⁻ν⁻¹, ν a nonnegative integer. Bounds are local, uniform on compact spectral sets where stated.\end{standing}
-\begin{lemma}[{The critical resolvent Hessian is a principal value, the exact diagonal Dirac measure, and a locally integrable remainder}\unittag{0GR5}]\label{ma:elliptic-hadamard-critical-hessian}
-Let \(\sigma_{n-1}\) denote the area of the unit sphere in \(\mathbb R^n\). Define the tempered, locally integrable distribution
-\begin{equation*}
-E_n(x)=
- \begin{cases}
- \displaystyle\frac{|x|^{2-n}}{(n-2)\sigma_{n-1}},& n\geq3,\\[4pt]
- \displaystyle-\frac{\log|x|}{2\pi},& n=2,\\[4pt]
- \displaystyle-\frac{|x|}{2},& n=1.
+\begin{lemma}[{The resolvent Hessian: principal value, diagonal point mass and integrable remainder}\unittag{0GR5}]\label{ma:elliptic-hadamard-critical-hessian}
+Let \(n\geq1\), \(z\in\mathbb C\setminus[0,\infty)\),
+and \(F_0=\mathcal F^{-1}(|\xi|^2-z)^{-1}\), with inverse
+Fourier factor \((2\pi)^{-n}\).  Write \(\sigma_{n-1}\) for
+the area of the unit sphere and set
+\[
+ E_n(x)=\begin{cases}
+ \displaystyle\frac{|x|^{2-n}}{(n-2)\sigma_{n-1}},&n\geq3,\\[4pt]
+ \displaystyle-\frac{\log|x|}{2\pi},&n=2,\\[4pt]
+ \displaystyle-\frac{|x|}{2},&n=1.
  \end{cases}
-\tag{RK15}
-\end{equation*}
-Then \(-\Delta E_n=\delta_0\). Here and below the additive constant in the logarithmic kernel has been fixed by (RK15); another constant would change only a smooth term.
-
-For \(n\geq2\) and \(x\ne0\),
-\begin{equation*}
-\partial_jE_n(x)=-\frac{x_j}{\sigma_{n-1}|x|^n},\qquad
- H_{jk}(x)=\partial_k\partial_jE_n(x)
- =\frac{n x_jx_k-\delta_{jk}|x|^2}
-        {\sigma_{n-1}|x|^{n+2}}.
-\tag{RK16}
-\end{equation*}
-
-We now prove that these are exactly the exceptional terms needed for \(F_0\):
-\begin{equation*}
-F_0=E_n+R_z,\qquad R_z\in W_{\mathrm{loc}}^{2,1}(\mathbb R^n).
-\tag{RK21}
-\end{equation*}
-
-A useful consequence for later variable coefficients is the following. If \(q\) is smooth and \(q(x)=O(|x|^2)\) near zero, then
-\begin{equation*}
-q\,\partial_j\partial_kE_n=qH_{jk}
- \quad(n\geq2)
-\tag{RK25}
-\end{equation*}
+\]
+Then \(-\Delta E_n=\delta_0\) and
+\[
+ F_0=E_n+R_z,\qquad R_z\in W^{2,1}_{\mathrm{loc}}(\mathbb R^n).
+\]
+For \(n\geq2\), define, off zero,
+\[
+ H_{jk}(x)=\frac{n x_jx_k-\delta_{jk}|x|^2}
+                  {\sigma_{n-1}|x|^{n+2}}.
+\]
+The spherical principal value exists, and the full Hessian is
+\[
+ \partial_j\partial_kF_0
+ =\operatorname{pv}H_{jk}-\frac{\delta_{jk}}n\delta_0
+      +\partial_j\partial_kR_z,
+ \qquad\partial_j\partial_kR_z\in L^1_{\mathrm{loc}}.
+\]
+For \(n=1\), the corresponding formula is
+\(F_0''=-\delta_0+R_z''\).  The displayed singular homogeneous
+part has degree \(-n\) and is independent of \(z\).
+If \(q\) is smooth with \(q(x)=O(|x|^2)\) near zero, then
+\[
+ q\,\partial_j\partial_kE_n=qH_{jk}\quad(n\geq2),
+\]
+where the right side is a locally integrable function bounded
+near zero by \(C|x|^{2-n}\).  In dimension one, \(qE_1''=0\).
+A first derivative of \(q\) times a first derivative of \(E_n\)
+is likewise locally integrable.
 \end{lemma}
 \begin{proof}
-Both \(E_n\) and its displayed first derivatives are locally integrable. For the derivative identity itself, excise a ball of radius \(\epsilon\), integrate by parts, and let \(\epsilon\) decrease to zero. The possible first-derivative boundary integral is bounded by
-\(C\epsilon\) for \(n\geq3\), and by \(C\epsilon|\log\epsilon|\) for \(n=2\), hence vanishes.
-
-The angular mean of \(H_{jk}\) is zero:
-\begin{equation*}
-\int_{S^{n-1}}(n\omega_j\omega_k-\delta_{jk})\,d\omega=0.
-\tag{RK17}
-\end{equation*}
-Reflection gives zero for the off-diagonal integrals; coordinate symmetry and
-\(\sum_j\omega_j^2=1\) give
-\(\int\omega_j^2=\sigma_{n-1}/n\).
-It follows that
-\begin{equation*}
-\langle\operatorname{pv}H_{jk},\phi\rangle
- =\lim_{\epsilon\downarrow0}
-   \int_{|x|>\epsilon}H_{jk}(x)\phi(x)\,dx
-\tag{RK18}
-\end{equation*}
-exists. In a fixed small ball subtract \(\phi(0)\); the remaining integrand has absolute radial bound \(C\,dr\), because \(\phi(x)-\phi(0)=O(|x|)\). The subtracted constant integrates to zero by (RK17).
-
-A second integration by parts gives the full distributional formula
-\begin{equation*}
-\partial_j\partial_kE_n
- =\operatorname{pv}H_{jk}-\frac{\delta_{jk}}{n}\delta_0,
- \qquad n\geq2.
-\tag{RK19}
-\end{equation*}
-Here is the boundary sign. Put \(v_j=-x_j/(\sigma_{n-1}|x|^n)\) and integrate
-\(-v_j\partial_k\phi\) over the punctured domain. Its inward spherical boundary has outward normal \(-\omega\). The boundary term to subtract is
+The starting point is the normalized Newtonian kernel,
+H\"ormander (2003), Theorem 3.3.2, with the sign chosen for
+\(-\Delta\).  For \(n\geq2\), both \(E_n\) and
 \[
- \int_{|x|=\epsilon}v_j(-\omega_k)\phi\,dS
- =\frac{1}{\sigma_{n-1}}
-   \int_{S^{n-1}}\omega_j\omega_k\phi(\epsilon\omega)\,d\omega
- \longrightarrow \frac{\delta_{jk}}n\phi(0).
+ v_j(x)=-\frac{x_j}{\sigma_{n-1}|x|^n}
 \]
-The interior term is the truncated integral of \(H_{jk}\phi\), proving (RK19). Summing in \(j=k\), its principal-value terms cancel pointwise and its Dirac terms sum to \(-\delta_0\). This proves the stated fundamental-solution normalization as well. In dimension one, direct integration on the two half-lines gives
-\begin{equation*}
-E_1'=-\tfrac12\operatorname{sgn}x,\qquad E_1''=-\delta_0.
-\tag{RK20}
-\end{equation*}
-
-Both terms on the right of (RK19) are homogeneous distributions of degree \(-n\). More explicitly, they satisfy \(T(\lambda\,\cdot)=\lambda^{-n}T\) for every \(\lambda>0\). For the principal value this follows by the substitution \(y=\lambda x\) in its excised integrals; (RK17) prevents a logarithmic defect. The logarithmic function \(E_2\) itself is not homogeneous, but its additive scaling constant disappears after differentiation. In dimension one, (RK20) is homogeneous of degree \(-1\).
-
-This comparison must not treat \(|\xi|^{-2}\) as a locally integrable multiplier near zero in dimensions one or two. Instead, Fourier transformation of the already proved equation for \(E_n\) gives
-\(|\xi|^2\widehat E_n=1\). Hence on \(\mathbb R^n\setminus\{0\}\) its Fourier transform equals the smooth function \(|\xi|^{-2}\). With the cutoff \(\eta\) from RK01, put
-\begin{equation*}
-r_z(\xi)=\frac1{|\xi|^2-z}-\frac{1-\eta(\xi)}{|\xi|^2}.
-\tag{RK22}
-\end{equation*}
-This is smooth everywhere. Outside a compact set it equals
+are locally integrable.  Excision and integration by parts show
+\(\partial_jE_n=v_j\): the first-derivative boundary term is
+\(O(\varepsilon)\) for \(n\geq3\), and
+\(O(\varepsilon|\log\varepsilon|)\) for \(n=2\), hence vanishes.
+Classically \(\partial_kv_j=H_{jk}\) off zero.  Its spherical
+mean is zero because
 \[
- \frac{z}{|\xi|^2(|\xi|^2-z)},
+ \int_{S^{n-1}}\omega_j\omega_k\,d\omega
+        =\frac{\sigma_{n-1}}n\delta_{jk}.
 \]
-so it satisfies (RK1) with \(m=4\). Moreover
-\begin{equation*}
-R_z=\mathcal F^{-1}r_z-\mathcal F^{-1}(\eta\widehat E_n).
-\tag{RK23}
-\end{equation*}
-The first term has its derivatives through order two in \(L^1\) by (RK10)'s dyadic argument. The second term is smooth: the inverse transform of any compactly supported distribution \(T\) is the function
-\((2\pi)^{-n}\langle T(\xi),\chi(\xi)e^{ix\cdot\xi}\rangle\),
-where \(\chi=1\) near its support. Every \(x\)-derivative may be taken inside this pairing, using the finite-order estimate defining a compactly supported distribution. Pairing with a Schwartz test function and interchanging its absolutely convergent seminorm-bounded integral verifies the inverse-transform assertion. Thus (RK23) proves (RK21) without a low-frequency division at zero.
+Reflection proves the off-diagonal equality; coordinate symmetry
+and \(\sum_j\omega_j^2=1\) prove the diagonal equality.
+Thus for a compact test \(\phi\) the limit
+\[
+ \langle\operatorname{pv}H_{jk},\phi\rangle
+  =\lim_{\varepsilon\downarrow0}
+                      \int_{|x|>\varepsilon}H_{jk}(x)\phi(x)\,dx
+\]
+exists.  In a fixed small ball, subtract \(\phi(0)\): the
+remaining numerator is \(O(|x|)\) and yields an integrable
+radial bound, while the removed constant integrates to zero.
 
-Combining (RK19)--(RK23), for \(n\geq2\),
-\begin{equation*}
-\partial_j\partial_kF_0
- =\operatorname{pv}H_{jk}-\frac{\delta_{jk}}n\delta_0
-  +\partial_j\partial_kR_z,\qquad
- \partial_j\partial_kR_z\in L^1_{\mathrm{loc}}.
-\tag{RK24}
-\end{equation*}
-For \(n=1\), \(F_0''=-\delta_0+R_z''\).
-The singular homogeneous term is independent of \(z\). It cannot in general be absorbed into an ordinary locally integrable function.
+For the second derivative, the outward normal of the punctured
+domain at its inner sphere is \(-\omega\).  In integrating
+\(-v_j\partial_k\phi\), the boundary integral to subtract is
+\[
+ \int_{|x|=\varepsilon}v_j(-\omega_k)\phi\,dS
+ =\frac1{\sigma_{n-1}}\int_{S^{n-1}}
+                \omega_j\omega_k\phi(\varepsilon\omega)\,d\omega
+ \longrightarrow\frac{\delta_{jk}}n\phi(0).
+\]
+Therefore
+\[
+ \partial_j\partial_kE_n
+       =\operatorname{pv}H_{jk}-\frac{\delta_{jk}}n\delta_0.
+\]
+The trace of \(H\) vanishes pointwise, and the diagonal masses
+sum to \(-\delta_0\), proving the normalization as well.
+For \(n=1\), half-line integration gives
+\(E_1'=-\tfrac12\operatorname{sgn}x\) and \(E_1''=-\delta_0\).
+The spherical cancellation also shows that dilation of the
+principal value produces no logarithmic defect, so the Hessian's
+singular terms have degree \(-n\).  The additive scaling
+constant of \(E_2\) disappears on differentiation.
 
-as distributions, and the right side is locally integrable, with bound
-\(C|x|^{2-n}\). Indeed \(q\delta_0=0\), and the integral in (RK18) becomes absolutely convergent after multiplication by \(q\). In dimension one \(qE_1''=0\). A derivative of \(q\) times a first derivative of \(E_n\) is likewise locally integrable. Together with (RK21), this gives the precise elementary interface for removing an apparent singular defect when metric coefficients differ by \(O(|x|^2)\).
+It remains to compare with the full resolvent, as required in
+H\"ormander (2007), \S17.4, pp. 31--32.  The kernel \(E_n\)
+is tempered, and its proved equation gives
+\(|\xi|^2\widehat E_n=1\).  Thus its Fourier transform equals
+the ordinary function \(|\xi|^{-2}\) away from zero.  Choose
+\(\eta\in C_c^\infty\), equal to one near zero, and define
+\[
+ r_z(\xi)=\frac1{|\xi|^2-z}
+                     -\frac{1-\eta(\xi)}{|\xi|^2}.
+\]
+The second quotient is smooth by the cutoff.  Outside a compact
+set the difference is
+\(z/[|\xi|^2(|\xi|^2-z)]\), so \(r_z\) has symbol order
+\(-4\).  The Fourier decomposition is exactly
+\[
+ R_z=F_0-E_n
+     =\mathcal F^{-1}r_z-\mathcal F^{-1}(\eta\widehat E_n).
+\]
+The first inverse transform and its derivatives through order two
+are in \(L^1\) by the negative-order dyadic kernel lemma.
+The second inverse transform is smooth: for a compactly supported
+distribution \(T\) and \(\chi=1\) near its support it is
+\[
+ (2\pi)^{-n}\langle T(\xi),\chi(\xi)e^{ix\cdot\xi}\rangle.
+\]
+Every derivative can be taken inside this pairing by the finite-order
+estimate for compact distributions, the Fourier method of
+H\"ormander's Theorem 7.1.14.  Integration against a Schwartz
+test verifies the inverse-transform identity.  Hence
+\(R_z\in W^{2,1}_{\mathrm{loc}}\).  This cutoff argument never
+divides by \(|\xi|^2\) at zero, where its reciprocal is not
+locally integrable in dimensions one and two.  Combining the two
+proved formulas gives the complete resolvent Hessian.
+
+Finally, \(q(0)=0\) kills the Dirac term.  Multiplication of the
+principal-value integral by \(q=O(|x|^2)\) makes it absolutely
+integrable, with bound \(C|x|^{2-n}\); this proves the stated
+identity.  Smoothness and second-order vanishing give
+\(\partial q=O(|x|)\), so its product with
+\(\partial E_n=O(|x|^{1-n})\) has the same integrable bound.
+In one dimension the first derivative of \(E_1\) is bounded
+and \(q\delta_0=0\), which proves the two remaining assertions.
 \end{proof}
-\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}175-\allowbreak{}195; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}217-\allowbreak{}222; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}240-\allowbreak{}244; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}264-\allowbreak{}282}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 14, 13 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitliterature{H\"ormander (2003), volume I, \S3.3,
+Theorem 3.3.2, p. 80, gives the Newtonian flux normalization;
+Theorem 7.1.14, pp. 165--166, gives the smooth inverse transform
+of a compactly supported distribution; Theorem 7.1.22,
+pp. 170--171, supplies the held cutoff-reciprocal estimate.
+The open annular kernel proof is
+\href{https://mtaylor.web.unc.edu/wp-content/uploads/sites/16915/2018/04/NLIN.pdf}{Taylor's revised text},
+\S0.2, pp. 10--11.  H\"ormander (2007), volume III, \S17.4,
+(17.4.1)--(17.4.4), pp. 31--32, identifies the exceptional
+homogeneous second derivative and the second-order coefficient
+vanishing used in the Hadamard construction.
+
+The full componentwise spherical principal value, its exact
+diagonal point mass, the cutoff treatment in every dimension and
+the locally integrable remainder form a class-(d) assembly from
+these inspected human results.  The inner-sphere boundary calculation
+fixes the sign and each tensor coefficient directly; a trace alone
+would not determine them.  The logarithmic kernel's additive
+constant is fixed as stated and affects only the smooth remainder.}
+\unitread{Taylor, M. E. (n.d.), Pseudodifferential operators and nonlinear PDE, §0.2, pp. 10–11, Propositions 0.2.A–B, Lemma 0.2.C and formulas (0.2.1)–(0.2.7), including the explicit logarithmic endpoint after (0.2.7); Fourier convention and adjacent proof lines on pp. 7–9 also read; Hörmander, L. (2003), The analysis of linear partial differential operators I: Distribution theory and Fourier analysis, §3.3, Theorem 3.3.2 and equation (3.3.1), printed p. 80 / physical p. 95; complete flux proof read natively and as an actual image; Hörmander, L. (2003), The analysis of linear partial differential operators I: Distribution theory and Fourier analysis, §7.1, Theorem 7.1.14, printed pp. 165–166 / physical pp. 180–181; complete statement and proof of the Fourier transform of a compactly supported distribution; Hörmander, L. (2003), The analysis of linear partial differential operators I: Distribution theory and Fourier analysis, §7.1, Theorem 7.1.22 and cutoff reciprocal estimate (7.1.21), printed pp. 170–171 / physical pp. 185–186; complete native proof read, actual p. 170 image read; Hörmander, L. (2007), The analysis of linear partial differential operators III: Pseudo-differential operators, §17.4, printed pp. 31–32 / physical pp. 46–47: (17.4.1)–(17.4.3) and their proofs, affine recursions (17.4.2)′–(17.4.3)′, and second-order coefficient vanishing around (17.4.4)}
+\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}175-\allowbreak{}195; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}217-\allowbreak{}222; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}240-\allowbreak{}244; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}264-\allowbreak{}282}
 \unituses{\ref{ma:elliptic-hadamard-dyadic-kernel}, \ref{ma:elliptic-hadamard-radial-family}}\end{unitnotes}
 \begin{standing}The fixed spectral parameter z lies outside [0,∞). Fν is the inverse Fourier transform with (2π)⁻ⁿ normalization of ν!(|ξ|²−z)⁻ν⁻¹, ν a nonnegative integer. Bounds are local, uniform on compact spectral sets where stated.\end{standing}
-\begin{lemma}[{In dimensions one and two the original radial coefficients have explicit odd cusps and logarithmic endpoint expansions}\unittag{0GR6}]\label{ma:elliptic-hadamard-low-dimensional-expansions}
-In dimension one choose the square root \(\kappa=\sqrt{-z}\) with
-\(\operatorname{Re}\kappa>0\), which exists uniquely on the stated spectral domain. Then
-\begin{equation*}
-F_0(x,z)=\frac{e^{-\kappa|x|}}{2\kappa},\qquad
- F_0''=\frac{\kappa}{2}e^{-\kappa|x|}-\delta_0.
-\tag{RK26}
-\end{equation*}
+\begin{lemma}[{Odd cusps and logarithmic endpoints in the first two dimensions}\unittag{0GR6}]\label{ma:elliptic-hadamard-low-dimensional-expansions}
+Let \(z\in\mathbb C\setminus[0,\infty)\), let \(\kappa=\sqrt{-z}\) have \(\operatorname{Re}\kappa>0\), and define
+\[
+ F_\nu^{(n)}=\mathcal F^{-1}[\nu!(|\xi|^2-z)^{-\nu-1}],
+ \qquad \nu\in\mathbb N_0,
+\]
+using the inverse Fourier factor \((2\pi)^{-n}\). Write \(F_\nu^{(n)}(x,z)=f_\nu^{(n)}(|x|,z)\) away from zero. In dimension one,
+\[
+ F_0^{(1)}(x,z)=\frac{e^{-\kappa|x|}}{2\kappa},\qquad
+ \partial_x^2F_0^{(1)}=\frac\kappa2e^{-\kappa|x|}-\delta_0.
+\]
+For every \(\nu\geq0\), there is a polynomial \(p_\nu^{(1)}(s;z)\) of degree at most \(\nu\) such that, for small \(r>0\),
+\[
+ f_\nu^{(1)}(r,z)=p_\nu^{(1)}(r^2;z)
+  +\frac{(-1)^{\nu+1}\nu!}{2(2\nu+1)!}r^{2\nu+1}
+  +\rho_\nu^{(1)}(r,z),
+\]
+where \(|\partial_r^\ell\rho_\nu^{(1)}|\leq C r^{2\nu+2-\ell}\) for \(0\leq\ell\leq2\).
 
-Writing \(r=|x|\), (RK13) becomes
-\begin{equation*}
-f_\nu'(r)=-\tfrac r2 f_{\nu-1}(r),\qquad r>0,\quad \nu\geq1.
-\tag{RK27}
-\end{equation*}
+In dimension two there is a polynomial \(p_\nu^{(2)}(s;z)\) of degree at most \(\nu\) such that
+\[
+ f_\nu^{(2)}(r,z)=p_\nu^{(2)}(r^2;z)
+ +\frac{(-1)^{\nu+1}}{2\pi4^\nu\nu!}r^{2\nu}\log r
+ +\rho_\nu^{(2)}(r,z),
+\]
+with
+\[
+ |\partial_r^\ell\rho_\nu^{(2)}(r,z)|
+  \leq C r^{2\nu+2-\ell}(1+|\log r|),\qquad 0\leq\ell\leq2.
+\]
+For \(\nu=0\), its constant polynomial is
+\[
+ p_0^{(2)}=C_z=\frac{\log2-\log\kappa-\gamma}{2\pi},
+\]
+where \(\gamma\) is Euler's constant and \(\log\kappa\) is the branch on the right half-plane. All bounds are locally uniform in \(z\).
 
-In dimension two the comparison (RK23), (RK3), and (RK4) give
-\begin{equation*}
-f_0(r)=-\frac{\log r}{2\pi}+C_z+\rho_0(r),
- \quad
- |\rho_0^{(\ell)}(r)|
- \leq C r^{2-\ell}(1+|\log r|),\quad 0\leq\ell\leq2,
-\tag{RK29}
-\end{equation*}
-
-For every \(\nu\geq1\), integrate (RK27), using (RK29) as the initial case. One obtains
-\begin{equation*}
-f_\nu(r)=p_\nu(r^2)
- +\frac{(-1)^{\nu+1}}{2\pi\,4^\nu\nu!}r^{2\nu}\log r
- +\rho_\nu(r),
-\tag{RK30}
-\end{equation*}
-where \(p_\nu\) has degree at most \(\nu\), and
-\begin{equation*}
-|\rho_\nu^{(\ell)}(r)|
- \leq C r^{2\nu+2-\ell}(1+|\log r|),
- \qquad 0\leq\ell\leq2.
-\tag{RK31}
-\end{equation*}
+For \(\nu\geq1\), both first and second weak derivatives in these dimensions are ordinary locally integrable functions. In dimension two, \(F_1^{(2)}\) has the term \(r^2\log r/(8\pi)\); its Hessian is locally integrable but it is not \(C^2\) at zero. In contrast, the Hessian of \(F_0^{(2)}\) has point-mass coefficient \(-\delta_{jk}/2\).
 \end{lemma}
 \begin{proof}
-To verify this, differentiate separately on the half-lines and use the jump
-\(F_0'(0+)-F_0'(0-)=-1\). Thus
-\((-\partial_x^2+\kappa^2)F_0=\delta_0\).
-The function is integrable and hence tempered. Uniqueness of a tempered solution follows by Fourier transformation: multiplication by the nowhere-vanishing smooth function \(\xi^2-z\) is injective on \(\mathcal S'\), because its smooth inverse and all its derivatives have polynomial bounds and therefore multiply the Schwartz space continuously. This identifies the formula with (RK7), not merely with some fundamental solution.
+The derivative of the proposed one-dimensional kernel jumps by \(-1\) at zero. Integration by parts on the two half-lines gives its displayed second derivative and hence \((-\partial_x^2-z)F_0^{(1)}=\delta_0\). Exponential decay makes it tempered. Multiplication by \((\xi^2-z)^{-1}\) is a continuous Schwartz multiplier, so the Fourier-transformed equation has exactly one tempered solution. This identifies the formula with the defined resolvent.
 
-In dimension one each \(f_\nu\) is continuous at zero, so integration from zero is legitimate. Formula (RK26) and repeated use of (RK27) show
-\begin{equation*}
-f_\nu(r)=p_\nu(r^2)
- +\frac{(-1)^{\nu+1}\nu!}{2(2\nu+1)!}r^{2\nu+1}
- +O(r^{2\nu+2}),
-\tag{RK28}
-\end{equation*}
-where \(p_\nu\) is a polynomial of degree at most \(\nu\); its coefficients depend on \(z\). The remainder estimate can also be differentiated twice on \(r>0\). Indeed the starting exponential has a convergent power series in \(r\), and integration in (RK27) divides its coefficients by positive integers. The odd leading coefficient follows from the initial value \(-1/2\) and the recursion
-\(A_\nu=-A_{\nu-1}/(2(2\nu+1))\).
-The cusp produces the Dirac mass in (RK26) only at \(\nu=0\); for \(\nu\geq1\) the first two distributional derivatives are ordinary locally integrable functions, in agreement with RK02.
-
-for small positive \(r\). To justify the improved zeroth- and first-order bounds in this formula, initially (RK23) gives \(R_z\in C^1\) and \(D^2R_z=O(1+|\log r|)\) outside zero. Radial \(C^1\) regularity implies \(R_z'(0)=0\). The radial equation \((-\Delta-z)F_0=0\) away from zero implies
+In every dimension, differentiating the multiplier in \(\xi\) gives
 \[
- (rR_z'(r))'=-z r f_0(r).
+ (f_\nu^{(n)})'(r)=-\frac r2f_{\nu-1}^{(n)}(r),\qquad \nu\geq1.
 \]
-Since \(rR_z'(r)\to0\), integration gives
-\(R_z'(r)=-z r^{-1}\int_0^r s f_0(s)\,ds
-=O(r(1+|\log r|))\).
-A further integration gives
-\(R_z(r)-R_z(0)=O(r^2(1+|\log r|))\).
-The equation then supplies the second derivative bound. Taking
-\(C_z=R_z(0)\) proves (RK29).
+In dimension one each \(F_\nu^{(1)}\) is continuous at zero because its multiplier is integrable. The exponential series starts with an even polynomial of degree zero, the term \(-r/2\), and an error with the asserted two derivative bounds. Integration of the recurrence from zero successively gives a polynomial in \(r^2\) and an odd leading term. Its coefficient obeys
+\[
+ A_0=-\frac12,\qquad A_\nu=-\frac{A_{\nu-1}}{2(2\nu+1)},
+\]
+which gives the stated factorial. The integral of an error \(O(r^{2\nu})\) after multiplication by \(r\) is \(O(r^{2\nu+2})\); differentiating the integral once and twice gives exactly the two derivative bounds. This proves the first expansion by induction.
 
-In this induction the constant \(f_\nu(0)\) exists by (RK11), and contributes to \(p_\nu\). Integrating \(s^{2\nu-1}\log s\) creates both the next logarithmic term and a polynomial term. Its logarithmic coefficient satisfies
-\(A_\nu=-A_{\nu-1}/(4\nu)\), starting with \(A_0=-1/(2\pi)\), which proves the constant in (RK30). Integrating the previous remainder proves (RK31); its first two derivatives follow by differentiating that integral. Cartesian second derivatives of a radial remainder are combinations of \(\rho_\nu''\) and \(\rho_\nu'/r\), so the same bounds control them.
+The normalized two-dimensional kernel is \(K_0(\kappa r)/(2\pi)\). It follows from the Gaussian Laplace integral for real \(z<0\), and then by holomorphic continuation in the cut plane. The complete principal-branch series is
+\[
+ \begin{aligned}
+ I_0(w)&=\sum_{j=0}^\infty\frac{(w^2/4)^j}{(j!)^2},\\
+ K_0(w)&=-(\log(w/2)+\gamma)I_0(w)
+       +\sum_{j=1}^\infty H_j\frac{(w^2/4)^j}{(j!)^2},
+ \qquad H_j=\sum_{k=1}^j\frac1k.
+ \end{aligned}
+\]
+The factorial series and their differentiated series converge locally uniformly. Substitution of \(w=\kappa r\) gives
+\(f_0^{(2)}=-\log r/(2\pi)+C_z+\rho_0^{(2)}\), with all three asserted estimates and local uniformity in \(z\).
 
-For example, \(F_1\) in dimension two has the term
-\(r^2\log r/(8\pi)\). Its Hessian has a logarithmic singularity and is locally integrable, although \(F_1\) need not be \(C^2\). Meanwhile the logarithmic leading term of \(F_0\) has the Hessian (RK19), including the Dirac coefficient \(-\delta_{jk}/2\). These are distinct endpoints.
+For \(\nu\geq1\), the two-dimensional multiplier is integrable, so \(f_\nu^{(2)}(0,z)\) exists. Integrating the same recurrence from zero and using
+\[
+ \int_0^r s^{2\nu-1}\log s\,ds
+ =\frac{r^{2\nu}}{2\nu}\log r-\frac{r^{2\nu}}{(2\nu)^2}
+\]
+shows that the logarithmic coefficient obeys \(A_\nu=-A_{\nu-1}/(4\nu)\), starting from \(A_0=-1/(2\pi)\). The nonlogarithmic contribution joins the polynomial of degree at most \(\nu\). Integrating the previous remainder after multiplication by \(r\) gives the next remainder, and its first two derivatives give the claimed powers.
+
+In one dimension the odd exponent is at least three for \(\nu\geq1\); neither the function nor its first derivative jumps at zero. In two dimensions the least nonsmooth term for these indices is \(r^2\log r\). Its gradient is \(O(r(1+|\log r|))\) and its Hessian is \(O(1+|\log r|)\). The remainders have at least the same integrability, since a radial Hessian involves \(\rho''\) and \(\rho'/r\). Punctured-disk integration by parts has first-derivative boundary bound \(C\varepsilon\sup_{r=\varepsilon}|f_\nu|\), and second-derivative bound \(C\varepsilon\sup_{r=\varepsilon}|\nabla f_\nu|\); both tend to zero. Thus the classical off-origin derivatives are the weak derivatives. On an axis the nonzero \(r^2\log r/(8\pi)\) term has an unbounded second derivative, and the stronger remainder cannot cancel it.
+
+Finally put \(q(x)=-\log|x|/(2\pi)\). Its first derivative is the locally integrable function \(-x_j/(2\pi|x|^2)\). A second punctured-disk integration by parts gives
+\[
+ \partial_k\partial_jq
+ =\operatorname{pv}\left[-\frac1{2\pi}
+    \left(\frac{\delta_{jk}}{|x|^2}
+        -\frac{2x_jx_k}{|x|^4}\right)\right]
+   -\frac{\delta_{jk}}2\delta_0.
+\]
+The inner-boundary term is
+\(-\frac1{2\pi}\int_{S^1}\omega_j\omega_k\phi(\varepsilon\omega)\,dS\),
+tending to \(-\delta_{jk}\phi(0)/2\). The angular mean of the off-origin kernel is zero, so its spherical principal value exists after subtracting the constant test value. The remainder in \(f_0^{(2)}-q-C_z\) has gradient \(O(r(1+|\log r|))\), an integrable Hessian and vanishing boundary terms, so it contributes no point mass. This establishes the distinction between the two endpoints.
 \end{proof}
-\begin{unitnotes}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}284-\allowbreak{}292; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}298-\allowbreak{}312; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}314-\allowbreak{}321; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}334-\allowbreak{}347}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_PDE\_MICROLOCAL, checkpoint 14, 13 December 2026}{correct as the lessons have it}
+\unitliterature{The retained human sources are Hörmander, L. (2007), \emph{The analysis of linear partial differential operators III} (Reprint of the 1994 ed.), Springer, §17.4, pp. 31--32; Hörmander, L. (2003), \emph{The analysis of linear partial differential operators I} (Reprint of the 2nd ed., 1990), Springer, Theorem 3.3.2, p. 80; and Aronszajn, N., and Smith, K. T. (1961), Theory of Bessel potentials. I, \emph{Annales de l'Institut Fourier, 11}, 385--475, §§3--4, pp. 415--417, \href{https://doi.org/10.5802/aif.116}{doi:10.5802/aif.116}. The latter's complete publicly read proof fixes the real Bessel-potential normalization. National Institute of Standards and Technology (2026), \emph{Digital Library of Mathematical Functions} (Version 1.2.8), \href{https://dlmf.nist.gov/10.31}{§10.31, equations 10.31.1--2}, supplies the full integer-order and \(K_0\) series; the inspected \href{https://dlmf.nist.gov/10.29}{§10.29} and \href{https://dlmf.nist.gov/10.32}{§10.32.9--10} give related recurrences and integrals. Public formulas are distinguished from a printed whole proof. The full compound target, including differentiated remainders and both distributional Hessian endpoints, is classified (d): the explicit derivation above from inspected human ingredients.}
+\unitread{Hörmander, L. (2007), The analysis of linear partial differential operators III: Pseudo-differential operators, Printed31–32, physical46–47, Section17.4 equations17.4.1–17.4.3 and primed affine versions; actual title/imprint physical4–5; Hörmander, L. (2003), The analysis of linear partial differential operators I: Distribution theory and Fourier analysis, Printed60–61 Gauss–Green;80–81 Newton/heat normalization;92–94 complete Theorem4.1.8 mean proof. Exact unit use is specified in its literature note; Aronszajn, N., \& Smith, K. T. (1961), Theory of Bessel potentials. I, Printed414–417, physical31–34:2.7,2.10,3.7,4.1–4.6; normalized Bessel kernels, K recurrences and complete Fourier proof at the real Bessel parameter; National Institute of Standards and Technology (2026), Digital Library of Mathematical Functions, Complete10.31.1–2 integer-order and K0 series;10.29 main recurrence/derivative passages;10.32.9–10 integral formulas. These are inspected formulas, not claimed full proofs}
+\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}284-\allowbreak{}292; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}298-\allowbreak{}312; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}314-\allowbreak{}321; elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}elliptic-\allowbreak{}hadamard-\allowbreak{}parametrices.\allowbreak{}md:\allowbreak{}334-\allowbreak{}347}
 \unituses{\ref{ma:elliptic-hadamard-radial-family}, \ref{ma:elliptic-hadamard-critical-hessian}}\end{unitnotes}
 \begin{lemma}[{A compact-base matrix amplitude has an exact left symbol of the same order with uniform seminorm estimates}\unittag{0GR7}]\label{ma:elliptic-hadamard-exact-left-symbol}
 Here is a useful exact reduction, with its estimate. The operator has a left symbol
