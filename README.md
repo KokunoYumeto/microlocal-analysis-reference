@@ -6,8 +6,10 @@
 The standard mathematics of linear partial differential equations and microlocal analysis, in one place: distributions and the Fourier
 transform, convolution and fundamental solutions, singularities and wave front sets, constant-coefficient equations and their
 solvability, elliptic operators and boundary problems, pseudodifferential and Fourier integral operators, propagation of singularities,
-spectral theory and index theory. 25,865 results, each with its statement and its proof, the results it uses and the results that use it,
-the published work it comes from at the exact place, and the checks it has had. Free to use, under CC0 1.0.
+spectral theory and index theory. 25,865 units: 17,705 theorems, propositions, lemmas and corollaries, with statements, definitions,
+constructions, examples, exercises and remarks; 17,330 of the units are printed with a proof. Each unit comes with the results it uses
+and the results that use it, the checks it has had, and credits to published work where the review or the rework has made them. Free to
+use, under CC0 1.0.
 
 - **On the web:** a page for every section of the 64 chapters. Every result has a permanent tag and its own address, in the manner of
   the Stacks project, such as [t/00K1](https://kokunoyumeto.github.io/microlocal-analysis-reference/t/00K1/); the search covers the whole
@@ -23,8 +25,9 @@ the published work it comes from at the exact place, and the checks it has had. 
 Much of this mathematics is hard to get at. Its standard account is Hörmander's four volumes, expensive books, and the rest is spread
 over decades of journals, many of them behind paywalls; few free references give the results with complete proofs. We wanted a place
 where anyone can look up a result, read a complete proof, see exactly where in the literature it comes from, and follow what it depends on
-and what depends on it. Every result is credited to the mathematicians whose work it is, at the place where they state or prove it; what
-the reference adds of its own is marked as such.
+and what depends on it. Where the review or the rework has placed a result in the literature, it is credited to the mathematicians whose
+work it is; the rework gives the place where they state or prove it, for every unit it reaches, and marks what the reference adds of its
+own.
 
 ## What it is made of, and who made it
 
@@ -90,8 +93,8 @@ restatements listed under the unit that is their home. It is the review's final 
 restatements under their homes; the lessons' 1,762 exercises were placed by script after the units before them.
 
 **The same units as web pages:** [kokunoyumeto.github.io/microlocal-analysis-reference](https://kokunoyumeto.github.io/microlocal-analysis-reference/), a page
-per section, each result with its proof, the results it uses and those that use it, the lesson lines it comes from, its
-check events, and search (built by `build_site.py` from the same cut; numbers as in the PDF). The same content for machines:
+per section, each unit with its proof where it has one, the results it uses and those that use it, the lesson lines it comes from,
+its check events, and search (built by `build_site.py` from the same cut; numbers as in the PDF). The same content for machines:
 [data](https://kokunoyumeto.github.io/microlocal-analysis-reference/data/) (every unit, use, restatement, credit and check by tag, as CSV and JSON). Every unit has a permanent tag of four
 characters, as in the Stacks project (`Tag MA 00K1`, cited as [MA, Tag 00K1]), with its own address, such as
 [t/00K1/](https://kokunoyumeto.github.io/microlocal-analysis-reference/t/00K1/). All 25,877 tags with their labels are in
@@ -139,8 +142,8 @@ characters, as in the Stacks project (`Tag MA 00K1`, cited as [MA, Tag 00K1]), w
    standard results still missing; then every proof checked. AI runs do this and record it unit by unit.
 4. **The text:** the chapters are assembled from the lessons' own text, cut at each unit and put in the skeleton's
    order: the statement and the proof as the lesson has them, with the assumptions the unit takes from its context
-   recorded beside it, references to other results pointing to their units, and the original authors credited. The
-   text is copied into the reference, not linked; each unit records the lesson it came from as its provenance.
+   recorded beside it, references to other results pointing to their units, and the original authors credited where the
+   review names them. The text is copied into the reference, not linked; each unit records the lesson it came from as its provenance.
 5. **Tags** are minted after merging, in the namespace `MA`, in the form of the Stacks project's tags: four
    characters, permanent, never reused.
 6. **The site:** part and chapter pages, a page per tag with the statement, the proof, what it uses, what uses it, the
