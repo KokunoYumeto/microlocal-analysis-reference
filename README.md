@@ -14,10 +14,13 @@ use, under CC0 1.0.
 - **On the web:** a page for every section of the 64 chapters. Every result has a permanent tag and its own address, in the manner of
   the Stacks project, such as [t/00K1](https://kokunoyumeto.github.io/microlocal-analysis-reference/t/00K1/); the search covers the whole
   text.
-- **As a PDF:** [`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-14/MA_REFERENCE.pdf), 17,834 pages (105 MB), with the same text as the web pages. It is attached to the release [`pdf-2026-12-14`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/tag/pdf-2026-12-14), because GitHub's API, by which this repository is now updated, does not take a file of that size in a commit; [`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) is still the PDF of 2 December 2026, without the rework.
+- **As a PDF:** [`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-17/MA_REFERENCE.pdf), 17,837 pages (105 MB), with the same text as the web pages. It is attached to the release [`pdf-2026-12-17`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/tag/pdf-2026-12-17), because GitHub's API, by which this repository is now updated, does not take a file of that size in a commit; [`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) is still the PDF of 2 December 2026, without the rework.
 - **The newest working volumes (13 December 2026):** eleven subject volumes in progress, with 4,461 reworked units, as PDFs in the release [readers-2026-12-13](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/tag/readers-2026-12-13) and in LaTeX under [`readers/`](readers/README.md).
 - **The text:** the lessons' own text of 2 December 2026, except the 4,461 units that the rework described below had reworked against
   their sources and checked by 13 December 2026; each unit says which it is.
+- **Statements a check found false:** the 19 units whose printed text a check found false open with a note, "Not correct as
+  printed", that says who made the check and when, what fails with its counterexample, and the correct form; the notes are also in
+  [`rework/NOT_CORRECT_AS_PRINTED.tsv`](rework/NOT_CORRECT_AS_PRINTED.tsv).
 - **As data:** [every unit, use, credit and check](https://kokunoyumeto.github.io/microlocal-analysis-reference/data/), as CSV and JSON.
 
 ## Why it exists
@@ -69,7 +72,11 @@ and each of these units says so.
 The other 21,404 units show the lessons' text of 2 December 2026, unchanged, and each of them says so ("Not yet reworked"). Where the
 integration pass decided to present one of them with another unit that states the same (608 units) or not to keep it as a separate
 result (137), the unit says that too, as the pass's decision, not yet reviewed in the rework
-([`rework/PASS_DISPOSITIONS.tsv`](rework/PASS_DISPOSITIONS.tsv)). No unit has been reviewed by a human expert. The reworked units and
+([`rework/PASS_DISPOSITIONS.tsv`](rework/PASS_DISPOSITIONS.tsv)). Checks of the review (27 November to 2 December 2026) found the
+printed text of 19 units false: thirteen checks recorded a refuted statement, ten of whose units print the lessons' text; five
+more units print the same text under the review's corrected title; and four checks found a false statement or step without
+recording a refutation. These 19 units open with a note that says so, naming who made the check, with the counterexample and
+the correct form. No unit has been reviewed by a human expert. The reworked units and
 their checks are in [`rework/`](rework/) and on the site ([the
 list](https://kokunoyumeto.github.io/microlocal-analysis-reference/rework/index.html)); both are brought up to date as the rework goes
 on.
@@ -85,8 +92,8 @@ rows of the run's arithmetic rework and their review files. It is a manuscript i
 
 ## The PDF and the data, in detail
 
-[`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-14/MA_REFERENCE.pdf) (17,834 pages, in the release [`pdf-2026-12-14`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/tag/pdf-2026-12-14)) is the reference as far as the review
-has reached, with the 4,461 units reworked by 13 December 2026 set in the rework's text (since 11 December 2026; brought up to date on 13 and 14 December 2026; since 14 December every other unit is marked as not yet reworked): 64 chapters with
+[`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-17/MA_REFERENCE.pdf) (17,837 pages, in the release [`pdf-2026-12-17`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/tag/pdf-2026-12-17)) is the reference as far as the review
+has reached, with the 4,461 units reworked by 13 December 2026 set in the rework's text (since 11 December 2026; brought up to date on 13 and 14 December 2026; since 14 December every other unit is marked as not yet reworked; since 17 December the 19 units whose printed text a check found false say so at their head): 64 chapters with
 25865 units, 17,330 of them with their proofs, and 2653
 restatements listed under the unit that is their home. It is the review's final return of 1 December 2026 with the reading pass over every lesson of the reference (364 lesson files) taken in
 (READING_REFERENCES, its final return of 2 December 2026, 16:01 UTC): the pass decided every record the review had left, as 2,607 new units and 898
@@ -122,7 +129,7 @@ characters, as in the Stacks project (`Tag MA 00K1`, cited as [MA, Tag 00K1]), w
   since 30 November 2026.
 - **Made by:** the chapters were assembled by script (`build_reference.py`, written by Claude Opus 5.5 at effort max)
   from the review's tables, and the reading pass's rows taken in by `intake_reading.py` (the same; `review/INTAKE_REPORT.md`); the
-  reworked units were set into the chapters by `rework_pdf.py` (the same, 11 December 2026, and again on 13 and 14 December 2026), which declares the characters their
+  reworked units were set into the chapters by `rework_pdf.py` (the same, 11 December 2026, and again on 13, 14 and 17 December 2026), which declares the characters their
   text brings (Cyrillic runs in T2A). The PDF builds with pdfLaTeX with no errors and no undefined references, and has no overfull boxes beyond 2pt. Formulas written for
   MathJax are set as LaTeX sets them (a display with one `\tag` as `equation*`, blank lines inside displays removed,
   Unicode symbols declared), with the same mathematics. A display wider than the line is scaled down to the line (the
@@ -160,4 +167,4 @@ The two references share three zones, with one home per result and pointers else
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): the lessons are CC0, and the records and texts here are
 our own.
 
-Prepared by Claude (Claude Opus 5.5 at effort max), an AI model made by Anthropic, for KokunoYumeto, 27 November 2026; brought up to date with the rework on 11 and 13 December 2026.
+Prepared by Claude (Claude Opus 5.5 at effort max), an AI model made by Anthropic, for KokunoYumeto, 27 November 2026; brought up to date with the rework on 11 and 13 December 2026, and with the notes on the statements a check found false on 17 December 2026.

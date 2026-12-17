@@ -1,7 +1,7 @@
 # The units reworked against their sources and checked
 
 This folder holds the units of the reference that have been reworked against their sources and checked, as the site
-([the list](https://kokunoyumeto.github.io/microlocal-analysis-reference/rework/index.html)) and the PDF ([`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-14/MA_REFERENCE.pdf), attached to a release) print them.
+([the list](https://kokunoyumeto.github.io/microlocal-analysis-reference/rework/index.html)) and the PDF ([`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-17/MA_REFERENCE.pdf), attached to a release) print them.
 
 **The rework.** Since 8 December 2026 a rework run (GPT-6 Astra (OpenAI), ChatGPT Pro mode; run SER_PDE_MICROLOCAL, continued in later sessions) takes the 25,865 units of the
 reference one at a time, in the reading order. For each unit it compares the lessons' text and the text of the integration pass of
@@ -46,6 +46,7 @@ Session 10 of the run began from checkpoint 12 of session 9, which went on to it
 - `HELD_BACK.tsv`: accepted units not published, with the reason.
 - `LATEX_FIXES.tsv`: every mechanical fix of the run's LaTeX: unit, field, kind, the text before and after.
 - `REWORK.json`: the counts.
+- `NOT_CORRECT_AS_PRINTED.tsv`: the 19 units whose printed text a check found false, with the note each prints at its head: the date of the check and who made it, what fails, with the counterexample, and the correct form; `\unitref{TAG}` in a note stands for the unit with that tag.
 - `PASS_DISPOSITIONS.tsv`: the integration pass's decisions on units not yet reworked: unit, tag, merge or set aside, the unit it is presented with, the reason.
 - `REWORK_DISPOSITIONS_FROM_LEDGER.tsv`: the reworked units whose place in the series is taken from the run's ledger, with the pass's decision and what the unit's row said.
 - `RUN9_ALTERNATIVES.jsonl`, `RUN9_ALTERNATIVES.tsv`: session 9's rows of the units both sessions accepted, and how far the two versions differ.
