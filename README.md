@@ -14,17 +14,20 @@ use, under CC0 1.0.
 - **On the web:** a page for every section of the 64 chapters. Every result has a permanent tag and its own address, in the manner of
   the Stacks project, such as [t/00K1](https://kokunoyumeto.github.io/microlocal-analysis-reference/t/00K1/); the search covers the whole
   text.
-- **As a PDF:** [`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-17b/MA_REFERENCE.pdf), 17,857 pages (105 MB), with the same text as the web pages. It is attached to the release [`pdf-2026-12-17b`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/tag/pdf-2026-12-17b), because GitHub's API, by which this repository is now updated, does not take a file of that size in a commit; [`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) is still the PDF of 2 December 2026, without the rework.
+- **As a PDF:** [`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-17c/MA_REFERENCE.pdf), 17,882 pages (105 MB), with the same text as the web pages. It is attached to the release [`pdf-2026-12-17c`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/tag/pdf-2026-12-17c), because GitHub's API, by which this repository is now updated, does not take a file of that size in a commit; [`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) is still the PDF of 2 December 2026, without the rework.
 - **The newest working volumes (13 December 2026):** eleven subject volumes in progress, with 4,461 reworked units, as PDFs in the release [readers-2026-12-13](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/tag/readers-2026-12-13) and in LaTeX under [`readers/`](readers/README.md).
 - **The text:** the lessons' own text of 2 December 2026, except the 4,461 units that the rework described below had reworked against
   their sources and checked by 13 December 2026; each unit says which it is.
 - **Statements a check found false:** the 19 units whose printed text a check found false open with a note, "Not correct as
   printed", that says who made the check and when, what fails with its counterexample, and the correct form; the notes are also in
   [`rework/NOT_CORRECT_AS_PRINTED.tsv`](rework/NOT_CORRECT_AS_PRINTED.tsv).
-- **Proofs completed:** 340 printed proofs stopped in the middle of a sentence, because the review's cut ended one line before the
-  display or line that finishes it; since 17 December 2026 they end that sentence, with the lesson's own lines
-  ([`assembled/PROOFS_COMPLETED.tsv`](assembled/PROOFS_COMPLETED.tsv)). Some other printed proofs, which end on a comma or a
-  colon, and some printed statements stop in the middle of a sentence in the same way; they are to be completed in the next version.
+- **Proofs and statements completed:** 591 printed proofs and 125 printed statements stopped in the middle of a sentence; since
+  17 December 2026 they end it, with the lesson's own lines. In 391 of the proofs and in the statements the review's cut had
+  ended a line or more before the display or line that finishes the sentence; in the other 200 proofs the sentence went on
+  into the unit's own statement, printed above the proof, and the lines that close it are now repeated in the proof
+  ([`assembled/PROOFS_COMPLETED.tsv`](assembled/PROOFS_COMPLETED.tsv),
+  [`assembled/STATEMENTS_COMPLETED.tsv`](assembled/STATEMENTS_COMPLETED.tsv)). Others still stop in the middle of a sentence,
+  most of them statements whose sentence goes on into the unit's proof; they are to be completed in a later version.
 - **As data:** [every unit, use, credit and check](https://kokunoyumeto.github.io/microlocal-analysis-reference/data/), as CSV and JSON.
 
 ## Why it exists
@@ -96,7 +99,7 @@ rows of the run's arithmetic rework and their review files. It is a manuscript i
 
 ## The PDF and the data, in detail
 
-[`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-17b/MA_REFERENCE.pdf) (17,857 pages, in the release [`pdf-2026-12-17b`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/tag/pdf-2026-12-17b)) is the reference as far as the review
+[`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-17c/MA_REFERENCE.pdf) (17,882 pages, in the release [`pdf-2026-12-17c`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/tag/pdf-2026-12-17c)) is the reference as far as the review
 has reached, with the 4,461 units reworked by 13 December 2026 set in the rework's text (since 11 December 2026; brought up to date on 13 and 14 December 2026; since 14 December every other unit is marked as not yet reworked; since 17 December the 19 units whose printed text a check found false say so at their head): 64 chapters with
 25865 units, 17,330 of them with their proofs, and 2653
 restatements listed under the unit that is their home. It is the review's final return of 1 December 2026 with the reading pass over every lesson of the reference (364 lesson files) taken in
@@ -119,11 +122,13 @@ characters, as in the Stacks project (`Tag MA 00K1`, cited as [MA, Tag 00K1]), w
   Markdown to LaTeX by pandoc and not rewritten. Left out are only the lesson's own heading of a statement or proof
   (the environment prints one) and its links to other lesson files (a unit's references are its "Uses" line). Where a
   cut ended or began inside a displayed formula, it was carried to the line that closes or opens the display (the
-  list is in [`assembled/CUTS_EXTENDED.txt`](assembled/CUTS_EXTENDED.txt)). Where a proof's cut stopped one line before the display or line that finishes its
-  sentence, it is carried on to the end of that sentence and no further (since 17 December 2026: 340 proofs, listed in
-  [`assembled/PROOFS_COMPLETED.tsv`](assembled/PROOFS_COMPLETED.tsv)); in 174 other proofs that end on a word such as "Hence",
-  the sentence goes on into the unit's own statement, printed above the proof, and in 19 more the cuts of statement and proof
-  interleave, so they are left for the next version. Each lesson line appears once in its unit:
+  list is in [`assembled/CUTS_EXTENDED.txt`](assembled/CUTS_EXTENDED.txt)). Where the cut of a proof or a statement stopped a line or more before the display or line that
+  finishes its sentence, it is carried on to the end of that sentence and no further (since 17 December 2026: 391 proofs and 125
+  statements); where a proof's last sentence goes on into the unit's own statement, printed above the proof, the lines that
+  close it are repeated in the proof (200 proofs). Both are listed in [`assembled/PROOFS_COMPLETED.tsv`](assembled/PROOFS_COMPLETED.tsv)
+  and [`assembled/STATEMENTS_COMPLETED.tsv`](assembled/STATEMENTS_COMPLETED.tsv). Left for a later version: 321 statements whose
+  sentence goes on into the unit's proof, printed below, and the units whose statement and proof come from one passage of the
+  lesson or whose cuts interleave. Apart from those repeated lines, each lesson line appears once in its unit:
   where the review's statement and proof cuts overlap, the statement keeps its own lines and the proof the rest, and a
   single passage that states and justifies together is printed once, split at the lesson's own proof head where it
   has one (builds before 28 November 2026 printed the overlapping lines twice).
@@ -175,4 +180,4 @@ The two references share three zones, with one home per result and pointers else
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): the lessons are CC0, and the records and texts here are
 our own.
 
-Prepared by Claude (Claude Opus 5.5 at effort max), an AI model made by Anthropic, for KokunoYumeto, 27 November 2026; brought up to date with the rework on 11 and 13 December 2026, and with the notes on the statements a check found false and the completed proofs on 17 December 2026.
+Prepared by Claude (Claude Opus 5.5 at effort max), an AI model made by Anthropic, for KokunoYumeto, 27 November 2026; brought up to date with the rework on 11 and 13 December 2026, and with the notes on the statements a check found false and the completed proofs and statements on 17 December 2026.

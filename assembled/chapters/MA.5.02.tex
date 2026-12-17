@@ -176,6 +176,13 @@ Both coordinate substitutions have Jacobian one. Thus the complete packet kernel
 \tag{P17b}
 \end{equation*}
 The double integral converges in operator norm under the displayed uniform zeroth symbol bound because both scalar windows are Schwartz. Applying the original quantization to \(g_{q',p'}h\), pairing with \(g_{q,p}k\), and using absolute Fubini proves this equality for every \(h\in H_1\), \(k\in H_2\); separation by these Hilbert pairings identifies the operator-valued kernel. This is precisely the full scalar phase of EC12--EC14 in the Euclidean lesson, with its Schwartz window renamed to the original \(g\). The factor \(e^{iq\cdot(p'-p)}\) has absolute value one for the real packet parameters and is independent of \(z,\zeta\); it remains present through all integrations by parts, while the original inverse Fourier multiplier stays \((2\pi)^{-n}\). Integration by parts with \((1-\Delta_z)^N(1-\Delta_\zeta)^N\) bounds the kernel norm by
+\begin{equation*}
+C M\langle q-q'\rangle^{-2N}\langle p-p'\rangle^{-2N},
+ \qquad
+ M=\max_{|\alpha|+|\beta|\leq4N}
+ \|\partial_\xi^\alpha\partial_x^\beta a\|_\infty.
+\tag{P18}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitnotyet{}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}positive-\allowbreak{}quantization.\allowbreak{}md:\allowbreak{}298-\allowbreak{}305}
 \unituses{\ref{ma:positive-hilbert-endpoint-strong-action-bochner-kernel}, \ref{ma:positive-hilbert-endpoint-packet-strong-measurability}, \ref{ma:positive-hilbert-endpoint-packet-hilbert-isometry}, \ref{ma:positive-hilbert-endpoint-full-phase-packet-kernel}, \ref{ma:positive-hilbert-endpoint-complete-packet-majorant}, \ref{ma:positive-hilbert-endpoint-norm-schwartz-left-action}}\end{unitnotes}
@@ -3117,6 +3124,7 @@ Here is a proof of the exact interpolation implication needed for the calculus. 
 \begin{proof}
 For example insert \(2^{-k(s_--m)}\|T\Pi_ju\|_{H^{s_--m}}\), then use \(\|\Pi_ju\|_{H^{s_-}}\leq C2^{js_-}\|\Pi_ju\|_2\); the other endpoint is identical. The sequence
 \(c_l=\min(2^{l(s-s_-)},2^{l(s-s_+)})\) is summable over \(l\in\mathbb Z\). For a nonnegative sequence \(v\),
+\(\|c*v\|_{\ell^p}\leq\|c\|_{\ell^1}\|v\|_{\ell^p}\): for finite sums this is the triangle inequality for translations; monotone passage to the sum proves the assertion, also for \(p=1,\infty\). Equation (E39) thus bounds the output norm (E38).
 \end{proof}
 \begin{unitnotes}\unitnotyet{}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}euclidean-\allowbreak{}symbol-\allowbreak{}calculus.\allowbreak{}md:\allowbreak{}631-\allowbreak{}638}
 \unituses{\ref{ma:euclidean-fourier-sobolev-isometry}}
@@ -5438,6 +5446,11 @@ The sum in the second identity is interpreted weakly on Schwartz functions. The 
 \end{lemma}
 \begin{proof}
 The first estimate applies Section 7 of When a moving symbol scale controls an operator to the column in (F21). For a finite index set, apply the operator-norm Weyl product to that column, the diagonal matrix with entries \(a_\nu\), and its real row. Finite overlap gives uniform symbol bounds for the diagonal as well. The zeroth term is \(\sum\phi_\nu^2a_\nu\). For each scalar entry the first terms cancel:
+\begin{equation*}
+\{\phi_\nu,a_\nu\}\phi_\nu+
+                  \{\phi_\nu a_\nu,\phi_\nu\}=0.
+\tag{F23}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitnotyet{}\unitsource{elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}src/\allowbreak{}scalar-\allowbreak{}metric-\allowbreak{}positivity.\allowbreak{}md:\allowbreak{}207-\allowbreak{}215}
 \unituses{\ref{ma:scalar-gluing-squared-metric-partition-column}, \ref{ma:metric-operator-infinite-hilbert-column-l2-bound}}\end{unitnotes}
@@ -6175,11 +6188,17 @@ This is integrable in either variable, since repeated integration by parts makes
 \begin{standing}The tangential dimension is d>=2, with frequency coordinates eta=(mu,eta-\allowbreak{}prime,lambda).\allowbreak{} The exact smooth positive stable weight and its global auxiliary frequency coordinates are those of stable-airy1/21. The full real-power derivative estimate5 and polynomial bounds 2 hold. All vector fibers are finite dimensional. Spatial cutoffs are compactly supported and smooth. Ordinary symbols have compact base support and all usual S\_(1,0)\textasciicircum{}m bounds; norms retain(2pi)\textasciicircum{}(-d). No assertion concerns direct spatial multiplication in the raw exponential coefficient norm.\end{standing}
 \begin{corollary}[{Every compact smooth spatial multiplier acts boundedly on every stable weighted order}\unittag{06X4}]\label{ma:stable-airy-compact-spatial-cutoffs}
 If \(\chi\in C_c^\infty(\mathbb R^d)\), multiplication by \(\chi\) is bounded on every \(\mathcal H_w^s\). More generally, a symbol \(p(x,\eta)\) with compact \(x\)-support and the ordinary \(S^m\) bounds gives
+\begin{equation*}
+\operatorname{Op}(p):\mathcal H_w^s
+                      \longrightarrow\mathcal H_w^{s-m}
+ \quad\hbox{bounded, for every real }s,m.
+\tag{SL12}
+\end{equation*}
 \end{corollary}
 \begin{proof}
 Choose \(N>d+2+|s-m|\). Both absolute kernel integrals are uniformly finite; the proved Schur inequality P1:B3 yields SL12. Density from H1 identifies its extension with the distributional operator. Taking \(p(x,\eta)=\chi(x)\) proves the cutoff statement. The constants use finitely many symbol seminorms on the fixed compact set.
 \end{proof}
-\begin{unitnotes}\unitnotyet{}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261010-\allowbreak{}stable-\allowbreak{}airy-\allowbreak{}localization/\allowbreak{}stable-\allowbreak{}airy-\allowbreak{}coefficients-\allowbreak{}and-\allowbreak{}spatial-\allowbreak{}localization.\allowbreak{}md:\allowbreak{}113-\allowbreak{}113}
+\begin{unitnotes}\unitnotyet{}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261010-\allowbreak{}stable-\allowbreak{}airy-\allowbreak{}localization/\allowbreak{}stable-\allowbreak{}airy-\allowbreak{}coefficients-\allowbreak{}and-\allowbreak{}spatial-\allowbreak{}localization.\allowbreak{}md:\allowbreak{}113-\allowbreak{}118}
 \unituses{\ref{ma:stable-airy-ordinary-operator-mapping}}\end{unitnotes}
 
 \section{Symbol calculus exercises}
@@ -7333,6 +7352,15 @@ conjugates its symbol to \(a_t(\tau^cz,\tau^{-c}\eta)\). Divide this symbol by \
 Choose one integer \(N>n/2\). The finite-derivative \(L^2\) theorem requires only \(|\alpha|\le2N\), \(|\beta|\le2N\) for each conjugated symbol. For both symbols in (21), (17) therefore uses at most \(2N+1\) frequency and \(2N\) position derivatives of \(G\).
 
 The segment formula uses at most \(4N+2\) derivatives of \(f\) and \(2N+2\) derivatives of \(W\), all supplied by (3)--(4). Thus the theorem applies with constants independent of \(\tau\), and
+
+\begin{equation*}
+\begin{gathered}
+ \|G_{j,t}(x,D)\|_{2\to2}\\
+ +\|\partial_{\xi_j}G_{j,t}(x,D)\|_{2\to2}\\
+       \le C\tau^{-1-\delta}.
+\end{gathered}
+\tag{22}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitnotyet{}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}modified-\allowbreak{}waves-\allowbreak{}and-\allowbreak{}the-\allowbreak{}direction-\allowbreak{}of-\allowbreak{}escape.\allowbreak{}md:\allowbreak{}298-\allowbreak{}307; AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}modified-\allowbreak{}waves-\allowbreak{}and-\allowbreak{}the-\allowbreak{}direction-\allowbreak{}of-\allowbreak{}escape.\allowbreak{}md:\allowbreak{}318-\allowbreak{}328}
 \unituses{\ref{ma:all-mixed-jet-bounds-for-the-long-range-phase-segment-difference}, \ref{ma:an06-finite-derivative-left-quantization-has-the-exact-rectangular-finite-derivative-L2-bound}, \ref{ma:an06-finite-derivative-dilation-uses-the-actual-conjugated-symbol-and-its-derivative-factors}}\end{unitnotes}
@@ -7420,6 +7448,12 @@ This is precisely (32a). All pairings are first on Schwartz functions, which the
 \end{unit}
 \begin{proof}
 Indeed, right multiplication by \(J^{1/2}\) multiplies the left symbol exactly by \(\langle\xi\rangle^{1/2}\). In the remaining left composition the zeroth term is \(c\); its remainder gains one frequency derivative and one position derivative, lowering its weight from \(\langle\xi\rangle\) to \(X^{-1}\). Thus \(E_c\) is bounded on \(L^2\), uniformly when finitely many seminorms of \(c\) are bounded. For Schwartz \(w\), Theorem 5 applied to \(J^{1/2}w\) yields
+\[
+ \operatorname{Re}(\operatorname{Op}(c)w,w)
+ \geq-C\|J^{1/2}w\|_{H^{-1/2}}^2
+                  -\|E_c\|\|w\|_2^2
+ \geq-C'\|w\|_2^2.
+\]
 \end{proof}
 \begin{unitnotes}\unitnotyet{}\unitsource{AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}the-\allowbreak{}sobolev-\allowbreak{}domain-\allowbreak{}of-\allowbreak{}an-\allowbreak{}elliptic-\allowbreak{}operator.\allowbreak{}md:\allowbreak{}415-\allowbreak{}420; AN-\allowbreak{}06/\allowbreak{}src/\allowbreak{}the-\allowbreak{}sobolev-\allowbreak{}domain-\allowbreak{}of-\allowbreak{}an-\allowbreak{}elliptic-\allowbreak{}operator.\allowbreak{}md:\allowbreak{}422-\allowbreak{}438}
 \unitcredit{Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators III: Pseudo-Differential Operators, reprint of the 1994 edition, Theorems 18.1.14–18.1.15} (2007); Nicolas Lerner, \emph{Metrics on the Phase Space and Non-Selfadjoint Pseudo-Differential Operators, Theorem 2.5.4} (2010)}
@@ -8241,6 +8275,12 @@ For a general complex matrix symbol \(a\in S^{2m+1}\), suppose its Hermitian par
 \tag{MG7}
 \end{equation*}
 The right side is real and is bounded in absolute value by MG3. Both matrix parts have seminorms controlled by those of \(a\). We conclude that for every real \(m\), with a fixed finite \(J\),
+\begin{equation*}
+\operatorname{Re}(\operatorname{Op}(a)u,u)
+\ge-C_{m,n,N}p_{2m+1,J}^{(N)}(a)\|u\|_{m,N}^2,
+\qquad u\in\mathcal S(\mathbb R^n;\mathbb C^N).
+\tag{MG8}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitnotyet{}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}positivity-\allowbreak{}foundations/\allowbreak{}finite-\allowbreak{}matrix-\allowbreak{}sharp-\allowbreak{}lower-\allowbreak{}bound.\allowbreak{}md:\allowbreak{}56-\allowbreak{}61; AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}positivity-\allowbreak{}foundations/\allowbreak{}finite-\allowbreak{}matrix-\allowbreak{}sharp-\allowbreak{}lower-\allowbreak{}bound.\allowbreak{}md:\allowbreak{}68-\allowbreak{}75}
 \unitcredit{Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators III, Springer eBook 2007, Theorem 18.1.14 (scalar probe antecedent)} (2007)}
@@ -8304,6 +8344,12 @@ The scalar seminorm and norm are those in the complete scalar companion, G1. Tha
 \tag{MG2}
 \end{equation*}
 Indeed each row is bounded by \(C p\sum_k\|u_k\|_s\le C p\sqrt N\|u\|_{s,N}\), and summing the \(N\) squared row bounds gives MG2. The Fourier dual pairing therefore gives
+\begin{equation*}
+|(\operatorname{Op}(d)u,u)|
+\le NC_{m,n}p_{2m,J}^{(N)}(d)\|u\|_{m,N}^2
+\quad(d\in S^{2m}).
+\tag{MG3}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitnotyet{}\unitsource{AN-\allowbreak{}04/\allowbreak{}reconstructions/\allowbreak{}20261005-\allowbreak{}positivity-\allowbreak{}foundations/\allowbreak{}finite-\allowbreak{}matrix-\allowbreak{}sharp-\allowbreak{}lower-\allowbreak{}bound.\allowbreak{}md:\allowbreak{}21-\allowbreak{}27}
 \unituses{\ref{ma:finite-matrix-sharp-finite-row-sobolev-norm}}\end{unitnotes}
