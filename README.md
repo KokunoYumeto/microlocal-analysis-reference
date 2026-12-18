@@ -14,7 +14,7 @@ use, under CC0 1.0.
 - **On the web:** a page for every section of the 64 chapters. Every result has a permanent tag and its own address, in the manner of
   the Stacks project, such as [t/00K1](https://kokunoyumeto.github.io/microlocal-analysis-reference/t/00K1/); the search covers the whole
   text.
-- **As a PDF:** [`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-17c/MA_REFERENCE.pdf), 17,882 pages (105 MB), with the same text as the web pages. It is attached to the release [`pdf-2026-12-17c`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/tag/pdf-2026-12-17c), because GitHub's API, by which this repository is now updated, does not take a file of that size in a commit; [`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) is still the PDF of 2 December 2026, without the rework.
+- **As a PDF:** [`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-18/MA_REFERENCE.pdf), 17,854 pages (104 MB), with the same text as the web pages. It is attached to the release [`pdf-2026-12-18`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/tag/pdf-2026-12-18), because GitHub's API, by which this repository is now updated, does not take a file of that size in a commit; [`assembled/MA_REFERENCE.pdf`](assembled/MA_REFERENCE.pdf) is still the PDF of 2 December 2026, without the rework.
 - **The newest working volumes (13 December 2026):** eleven subject volumes in progress, with 4,461 reworked units, as PDFs in the release [readers-2026-12-13](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/tag/readers-2026-12-13) and in LaTeX under [`readers/`](readers/README.md).
 - **The text:** the lessons' own text of 2 December 2026, except the 4,461 units that the rework described below had reworked against
   their sources and checked by 13 December 2026; each unit says which it is.
@@ -26,8 +26,16 @@ use, under CC0 1.0.
   ended a line or more before the display or line that finishes the sentence; in the other 200 proofs the sentence went on
   into the unit's own statement, printed above the proof, and the lines that close it are now repeated in the proof
   ([`assembled/PROOFS_COMPLETED.tsv`](assembled/PROOFS_COMPLETED.tsv),
-  [`assembled/STATEMENTS_COMPLETED.tsv`](assembled/STATEMENTS_COMPLETED.tsv)). Others still stop in the middle of a sentence,
-  most of them statements whose sentence goes on into the unit's proof; they are to be completed in a later version.
+  [`assembled/STATEMENTS_COMPLETED.tsv`](assembled/STATEMENTS_COMPLETED.tsv)). Since 18 December 2026, 912 more units whose
+  statement or proof stopped in the middle of a sentence, most of them statements whose sentence went on into the unit's proof,
+  are cut anew: each statement and proof begins and ends where the lesson's own sentence does. Where to cut was marked by
+  Gemini 4 Neon (Google) at extra high effort, as a line of the lesson and the words there; our script cut the text at those
+  words, so every word is the lesson's. In 666 of these units the claim and its justification are one passage of the lesson,
+  printed together as the statement, with no separate proof ([`assembled/BOUNDARIES.tsv`](assembled/BOUNDARIES.tsv): every
+  cut, with Gemini's reason; [`assembled/UNITS_RECUT.tsv`](assembled/UNITS_RECUT.tsv): every unit). 50 units are printed as
+  before and listed there with the reason: a new cut failed one of our checks (the build's
+  functions must give back the unit's present LaTeX exactly, and the new cut must keep the words of the unit's title about as
+  well as the present one); they are to be completed in a later version.
 - **As data:** [every unit, use, credit and check](https://kokunoyumeto.github.io/microlocal-analysis-reference/data/), as CSV and JSON.
 
 ## Why it exists
@@ -99,7 +107,7 @@ rows of the run's arithmetic rework and their review files. It is a manuscript i
 
 ## The PDF and the data, in detail
 
-[`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-17c/MA_REFERENCE.pdf) (17,882 pages, in the release [`pdf-2026-12-17c`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/tag/pdf-2026-12-17c)) is the reference as far as the review
+[`MA_REFERENCE.pdf`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-18/MA_REFERENCE.pdf) (17,854 pages, in the release [`pdf-2026-12-18`](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/tag/pdf-2026-12-18)) is the reference as far as the review
 has reached, with the 4,461 units reworked by 13 December 2026 set in the rework's text (since 11 December 2026; brought up to date on 13 and 14 December 2026; since 14 December every other unit is marked as not yet reworked; since 17 December the 19 units whose printed text a check found false say so at their head): 64 chapters with
 25865 units, 17,330 of them with their proofs, and 2653
 restatements listed under the unit that is their home. It is the review's final return of 1 December 2026 with the reading pass over every lesson of the reference (364 lesson files) taken in
@@ -126,9 +134,9 @@ characters, as in the Stacks project (`Tag MA 00K1`, cited as [MA, Tag 00K1]), w
   finishes its sentence, it is carried on to the end of that sentence and no further (since 17 December 2026: 391 proofs and 125
   statements); where a proof's last sentence goes on into the unit's own statement, printed above the proof, the lines that
   close it are repeated in the proof (200 proofs). Both are listed in [`assembled/PROOFS_COMPLETED.tsv`](assembled/PROOFS_COMPLETED.tsv)
-  and [`assembled/STATEMENTS_COMPLETED.tsv`](assembled/STATEMENTS_COMPLETED.tsv). Left for a later version: 321 statements whose
-  sentence goes on into the unit's proof, printed below, and the units whose statement and proof come from one passage of the
-  lesson or whose cuts interleave. Apart from those repeated lines, each lesson line appears once in its unit:
+  and [`assembled/STATEMENTS_COMPLETED.tsv`](assembled/STATEMENTS_COMPLETED.tsv). Since 18 December 2026 the units printed from the lessons whose
+  statement or proof still stopped in the middle of a sentence are cut at the lesson's own sentence boundaries (912 units; 50 are
+  printed as before and listed in [`assembled/UNITS_RECUT.tsv`](assembled/UNITS_RECUT.tsv)). Apart from those repeated lines, each lesson line appears once in its unit:
   where the review's statement and proof cuts overlap, the statement keeps its own lines and the proof the rest, and a
   single passage that states and justifies together is printed once, split at the lesson's own proof head where it
   has one (builds before 28 November 2026 printed the overlapping lines twice).
@@ -180,4 +188,5 @@ The two references share three zones, with one home per result and pointers else
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): the lessons are CC0, and the records and texts here are
 our own.
 
-Prepared by Claude (Claude Opus 5.5 at effort max), an AI model made by Anthropic, for KokunoYumeto, 27 November 2026; brought up to date with the rework on 11 and 13 December 2026, and with the notes on the statements a check found false and the completed proofs and statements on 17 December 2026.
+Prepared by Claude (Claude Opus 5.5 at effort max), an AI model made by Anthropic, for KokunoYumeto, 27 November 2026; brought up to date with the rework on 11 and 13 December 2026, and with the notes on the statements a check found false and the completed proofs and statements on 17 December 2026, and with the units cut anew at the lessons' sentence
+boundaries on 18 December 2026.
