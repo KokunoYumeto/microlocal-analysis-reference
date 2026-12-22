@@ -1,5 +1,9 @@
 # Linear Partial Differential Equations and Microlocal Analysis: a free reference
 
+**Draft.** This is working material, not a finished book. In 6,623 of its 17,702 theorems, propositions, lemmas and corollaries the statement and
+its argument still run together, or the proof is missing. Remarks left over from the lessons stand in some of the texts. It is being
+rewritten into books in which every result has a clear statement and its proof.
+
 **Read it here: [kokunoyumeto.github.io/microlocal-analysis-reference](https://kokunoyumeto.github.io/microlocal-analysis-reference/)**
 
 The standard mathematics of linear partial differential equations and microlocal analysis in one place, with proofs and references: distributions and kernels, Fourier analysis, wavefront sets and propagation of singularities, equations with constant coefficients, pseudodifferential operators and elliptic theory, Fourier integral operators, estimates, solvability and uniqueness, spectral theory and scattering, and the analysis they rest on. 25,827 entries (theorems,
