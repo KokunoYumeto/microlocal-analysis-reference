@@ -5,7 +5,19 @@
 This short chapter treats maximal functions for cubes, their bounds of weak type, the decomposition of a function into a good and a bad part, and multipliers on Sobolev spaces.
 \end{chapterintro}
 
-\section{Dyadic decomposition}\label{ma:MA.2.08:s1}
+\begin{mainresults}
+\item \unitlink{ma:finite-greedy-cube-selection-keeps-the-exact-threefold-volume}{Vitali-type covering lemma for finitely many cubes} \mainref{ma:finite-greedy-cube-selection-keeps-the-exact-threefold-volume}
+\item \unitlink{ma:centered-cube-maximal-averages-satisfy-weak-and-strong-bounds-an01}{Hardy–Littlewood maximal inequalities for cubes} \mainref{ma:centered-cube-maximal-averages-satisfy-weak-and-strong-bounds-an01}
+\item \unitlink{ma:balancing-near-and-far-fractional-integrals-gives-the-pointwise-maximal-bound-an01}{Hedberg's pointwise bound for fractional integrals} \mainref{ma:balancing-near-and-far-fractional-integrals-gives-the-pointwise-maximal-bound-an01}
+\item \unitlink{ma:the-dyadic-maximal-average-has-a-weak-l1-bound-with-constant-one-an01}{Weak type bound for the dyadic maximal function} \mainref{ma:the-dyadic-maximal-average-has-a-weak-l1-bound-with-constant-one-an01}
+\item \unitlink{ma:dyadic-differentiation-and-calderon-zygmund-decomposition}{Dyadic differentiation and the Calderón–Zygmund decomposition} \mainref{ma:dyadic-differentiation-and-calderon-zygmund-decomposition}
+\item \unitlink{ma:dyadic-annular-sobolev-multiplier-weak-endpoint-and-strong-lp}{Weak type (1,1) and \(L^p\) bounds for annular Sobolev multipliers} \mainref{ma:dyadic-annular-sobolev-multiplier-weak-endpoint-and-strong-lp}
+\item \unitlink{ma:annular-sobolev-multiplier-preserves-full-holder-seminorm}{Hölder bounds for annular Sobolev multipliers} \mainref{ma:annular-sobolev-multiplier-preserves-full-holder-seminorm}
+\end{mainresults}
+
+\section{Maximal functions over cubes}\label{ma:MA.2.08:g1}
+
+\subsection{Maximal functions}\label{ma:MA.2.08:s5}
 \begin{setting}{ma:MA.2.08:e1}
 \item Functions and distributions are complex valued.
 \item Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on \(\mathbb R^n\), \(n\ge 1\), \(1/\infty=0\), and all \(L^p\) norms are essential norms.
@@ -14,246 +26,6 @@ This short chapter treats maximal functions for cubes, their bounds of weak type
 \item Fractional kernels are unnormalized \(k_a(x)=|x|^{-n/a}\), \(1<a<\infty\), \(\alpha=n(1-1/a)\), and \(a\) prime is the conjugate exponent.
 \item An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli.
 \end{setting}
-\begin{lemma}[{Dyadic good and zero-mean bad parts decompose every \(L^1\) input}\unittag{04B5}]\label{ma:dyadic-good-and-zero-mean-bad-parts-decompose-every-l1-input-an01}
-\insetting{ma:MA.2.08:e1}
-For \(f\in L^1\) and \(s>0\), there exist disjoint half-open dyadic cubes \(Q_i\) and
-\[
- f=v+\sum_iw_i\quad\hbox{in }L^1,\qquad
- |v|\le2^ns,\qquad
- \|v\|_1+\sum_i\|w_i\|_1\le3\|f\|_1.
-\]
-Each \(w_i\) is supported in \(\overline Q_i\), has integral zero, and
-\(s\sum_i|Q_i|\le\|f\|_1\).
-For compactly supported \(f\), all these functions have one common compact support.
-\end{lemma}
-\begin{proof}
-Use cubes \(2^j(\nu+[0,1)^n)\), \(j\in\mathbb Z\), \(\nu\in\mathbb Z^n\). At each scale they partition the space, and any two cubes from the lattice are disjoint or nested, by the one-dimensional dyadic interval property in each coordinate. Define
-\[
-                M_df(x)=\sup_{Q\ni x}|Q|^{-1}\int_Q|f|.
-\]
-The lattice is countable, making \(M_df\) measurable. Any cube of average greater than \(\lambda>0\) has a maximal such ancestor, because sufficiently large ancestors have average at most \(\|f\|_1/|Q|\le\lambda\). The maximal high cubes are disjoint and cover the level set, so
-\[
-                       |\{M_df>\lambda\}|
-                              \le\lambda^{-1}\|f\|_1.
-\]
-
-Here is the needed differentiation theorem on this exact lattice. Let \(Q_j(x)\) be the unique cube containing \(x\) with side \(2^{-j}\). For a continuous compactly supported \(g\), its averages on \(Q_j(x)\) tend to \(g(x)\), by continuity and the diameter tending to zero. For \(f\in L^1\), define the measurable function
-\[
- L_f(x)=\limsup_{j\to\infty}
-       \left||Q_j(x)|^{-1}\int_{Q_j(x)}f-f(x)\right|.
-\]
-For any such \(g\), the triangle inequality gives
-\(L_f\le M_d(f-g)+|f-g|\).
-Consequently
-\[
-             |\{L_f>2\eta\}|\le2\eta^{-1}\|f-g\|_1.
-\]
-The first term uses the dyadic weak bound; the second uses
-\(\eta|\{|f-g|>\eta\}|\le\|f-g\|_1\).
-Compact smooth density makes the right side arbitrarily small for every \(\eta>0\). Taking the union over positive reciprocal integers proves \(L_f=0\) almost everywhere. Applying this to \(|f|\) proves its average differentiation as well.
-
-Now choose all maximal cubes whose average of \(|f|\) exceeds \(s\). Their parents have average at most \(s\), so
-\[
-            s<|Q_i|^{-1}\int_{Q_i}|f|\le2^ns,\qquad
-                          s\sum_i|Q_i|\le\|f\|_1.
-\]
-Outside their union every dyadic average is at most \(s\); the proved differentiation gives \(|f|\le s\) almost everywhere there. Put
-\[
- m_i=|Q_i|^{-1}\int_{Q_i}f,\quad
- v=m_i\text{ on }Q_i,\quad v=f\text{ elsewhere},\quad
- w_i=(f-m_i)1_{Q_i}.
-\]
-Then \(|m_i||Q_i|\le\int_{Q_i}|f|\), also for complex \(f\). Hence \(|v|\le2^ns\), \(\|v\|_1\le\|f\|_1\), and
-\(\sum_i\|w_i\|_1\le2\sum_i\int_{Q_i}|f|\le2\|f\|_1\).
-Each integral of \(w_i\) is zero. Absolute convergence in \(L^1\) follows from completeness or directly from the summable integrals; the pointwise decomposition off cube faces proves the stated \(L^1\) identity.
-
-If \(f\) is supported in a compact set \(K\), a selected cube has side at most
-\((\|f\|_1/s)^{1/n}\), and its positive input integral forces its closure to meet \(K\). All selected cubes lie in one bounded enlargement of \(K\), giving a common compact support with \(v\). For \(f=0\), take \(v=0\) and no cubes.
-\end{proof}
-
-\begin{setting}{ma:MA.2.08:e2}
-\item \(n\ge 1\), Lebesgue measure on Rn, complex locally integrable inputs and the coordinate cubes.
-\item Centered cubes use volume \((2r)^n\); dyadic cubes, where stated, are \(2^{-j}(k+[0,1)^n)\).
-\item Weak estimates require \(L^1\); the strong maximal bound has \(1<p<\infty\); the good/bad decomposition is for \(L^1\cap L^2\).
-\end{setting}
-\begin{lemma}[{The half-open dyadic grid gives a weak-L1 maximal bound with constant one}\unittag{04B6}]\label{ma:dyadic-maximal-function-weak-l1-constant-one}
-\insetting{ma:MA.2.08:e2}
-Keep the half-open dyadic cubes
-\(2^{-j}(k+[0,1)^n)\), \(j\in\mathbb Z\), \(k\in\mathbb Z^n\).
-Two such cubes are disjoint or one contains the other; this follows coordinatewise from the integer dyadic grid. For \(f\in L^1\), define its dyadic maximal function as the supremum of the absolute averages on all cubes containing the point. For each positive height \(a\), cubes whose average of \(|f|\) exceeds \(a\) have maximal members: their ancestors' volumes tend to infinity while their input integrals are at most \(\|f\|_1\), so sufficiently coarse ancestors have average at most \(a\). The maximal cubes are disjoint, form a countable family, and cover every high cube. Their exact original volumes give
-\begin{equation*}
-|\{\mathcal M_df>a\}|\leq a^{-1}\|f\|_1 .
-\tag{MP12}
-\end{equation*}
-\end{lemma}
-
-\begin{lemma}[{Dyadic averages converge almost everywhere to every \(L^1\) input}\unittag{04B7}]\label{ma:dyadic-averages-differentiate-l1-by-smooth-approximation}
-\insetting{ma:MA.2.08:e2}
-Let \(A_jf(x)\) be the average over its unique dyadic cube of side \(2^{-j}\). For compact continuous \(v\),
-\(|A_jv(x)-v(x)|\leq\omega_v(\sqrt n\,2^{-j})\to0\).
-The modulus tends to zero by uniform continuity on a large compact containing its support; outside that compact the same continuity follows from zero extension. For \(f\in L^1\), choose compact smooth \(v\) with arbitrarily small \(\|f-v\|_1\), by its density proof. The exact difference estimate is
-\begin{equation*}
-\limsup_{j\to\infty}|A_jf(x)-f(x)|
-       \leq\mathcal M_d(f-v)(x)+|f(x)-v(x)|.
-\tag{MP13}
-\end{equation*}
-For \(\delta>0\), \unitlink{ma:dyadic-maximal-function-weak-l1-constant-one}{(MP12)} and the integral bound for \(|f-v|\) show that the set where the left side exceeds \(2\delta\) has measure at most \(2\|f-v\|_1/\delta\). Taking the infimum over these approximations gives zero. A countable union over positive rational \(\delta\) proves \(A_jf\to f\) almost everywhere. Apply the same proof to \(|f|\). This establishes the needed differentiation theorem without importing one.
-\end{lemma}
-
-\begin{lemma}[{The selected dyadic cubes give the full complex good/bad decomposition with \(L^1\) and \(L^2\) convergence}\unittag{04B8}]\label{ma:complex-dyadic-calderon-zygmund-decomposition-with-both-norm-limits}
-\insetting{ma:MA.2.08:e2}
-For \(f\in L^1\cap L^2\) and a height \(a>0\), select its maximal high cubes \(Q\). Each satisfies
-\begin{equation*}
-a<|Q|^{-1}\int_Q|f|\leq2^na,
- \qquad \sum_Q|Q|\leq a^{-1}\|f\|_1 .
-\tag{MP14}
-\end{equation*}
-The upper bound follows from its parent, whose original volume is \(2^n|Q|\) and whose average is at most \(a\). Write \(m_Q=|Q|^{-1}\int_Qf\), set \(g=f\) outside the union and \(g=m_Q\) on each cube, and put \(d_Q=(f-m_Q)1_Q\). Dyadic differentiation gives \(|f|\leq a\) almost everywhere outside the union. The original complex averages and disjoint cubes then give
-\begin{equation*}
-\begin{split}
- f&=g+\sum_Qd_Q,\qquad \int d_Q=0,\qquad
- \|g\|_\infty\leq2^na,\qquad \|g\|_1\leq\|f\|_1,\\
- \|g\|_2^2&\leq2^na\|f\|_1,\qquad
- \sum_Q\|d_Q\|_1\leq2\|f\|_1 .
- \end{split}
-\tag{MP15}
-\end{equation*}
-The sums converge in \(L^1\); they also converge in \(L^2\), because \(f-g\in L^2\) and its pieces have disjoint supports. In particular every \(d_Q\) is a compactly supported \(L^1\cap L^2\) function, with its original mean exactly zero.
-\end{lemma}
-
-\begin{setting}{ma:MA.2.08:e3}
-\item \(n\ge 1\), \(M=n+2,b\) is \(C^M\) away from the origin and \(B=\max_{|\beta|\le M}\sup|\xi|^{|\beta|}|\partial^\beta b(\xi)|\) is finite, unless the pure-coordinate refinement is explicitly stated.
-\item Its value at the origin is irrelevant to Lebesgue frequency classes.
-\item \(F\) and \(G\) use \(\exp(-ix\cdot \xi)\) and \((2\pi)^{-n}\exp(ix\cdot \xi)\).
-\item \(T=GbF\) on \(L^2\), with linear-first inner products.
-\item The compact smooth \(\chi\) fixes the annular cutoff and all constants; no positivity is assumed for it.
-\end{setting}
-\begin{lemma}[{The exact dyadic grid gives differentiation and the full complex Calderón–Zygmund decomposition}\unittag{04B9}]\label{ma:dyadic-differentiation-and-calderon-zygmund-decomposition}
-\insetting{ma:MA.2.08:e3}
-Keep the half-open dyadic cubes
-\(2^{-j}(k+[0,1)^n)\), \(j\in\mathbb Z\), \(k\in\mathbb Z^n\).
-Two such cubes are disjoint or one contains the other; this follows coordinatewise from the integer dyadic grid. For \(f\in L^1\), define its dyadic maximal function as the supremum of the absolute averages on all cubes containing the point. For each positive height \(a\), cubes whose average of \(|f|\) exceeds \(a\) have maximal members: their ancestors' volumes tend to infinity while their input integrals are at most \(\|f\|_1\), so sufficiently coarse ancestors have average at most \(a\). The maximal cubes are disjoint, form a countable family, and cover every high cube. Their exact original volumes give
-\begin{equation*}
-|\{\mathcal M_df>a\}|\leq a^{-1}\|f\|_1 .
-\tag{MP12}
-\end{equation*}
-
-Let \(A_jf(x)\) be the average over its unique dyadic cube of side \(2^{-j}\). For compact continuous \(v\),
-\(|A_jv(x)-v(x)|\leq\omega_v(\sqrt n\,2^{-j})\to0\).
-The modulus tends to zero by uniform continuity on a large compact containing its support; outside that compact the same continuity follows from zero extension. For \(f\in L^1\), choose compact smooth \(v\) with arbitrarily small \(\|f-v\|_1\), by its density proof. The exact difference estimate is
-\begin{equation*}
-\limsup_{j\to\infty}|A_jf(x)-f(x)|
-       \leq\mathcal M_d(f-v)(x)+|f(x)-v(x)|.
-\tag{MP13}
-\end{equation*}
-For \(\delta>0\), \unitlink{ma:dyadic-maximal-function-weak-l1-constant-one}{(MP12)} and the integral bound for \(|f-v|\) show that the set where the left side exceeds \(2\delta\) has measure at most \(2\|f-v\|_1/\delta\). Taking the infimum over these approximations gives zero. A countable union over positive rational \(\delta\) proves \(A_jf\to f\) almost everywhere. Apply the same proof to \(|f|\). This establishes the needed differentiation theorem without importing one.
-
-For \(f\in L^1\cap L^2\) and a height \(a>0\), select its maximal high cubes \(Q\). Each satisfies
-\begin{equation*}
-a<|Q|^{-1}\int_Q|f|\leq2^na,
- \qquad \sum_Q|Q|\leq a^{-1}\|f\|_1 .
-\tag{MP14}
-\end{equation*}
-The upper bound follows from its parent, whose original volume is \(2^n|Q|\) and whose average is at most \(a\). Write \(m_Q=|Q|^{-1}\int_Qf\), set \(g=f\) outside the union and \(g=m_Q\) on each cube, and put \(d_Q=(f-m_Q)1_Q\). Dyadic differentiation gives \(|f|\leq a\) almost everywhere outside the union. The original complex averages and disjoint cubes then give
-\begin{equation*}
-\begin{split}
- f&=g+\sum_Qd_Q,\qquad \int d_Q=0,\qquad
- \|g\|_\infty\leq2^na,\qquad \|g\|_1\leq\|f\|_1,\\
- \|g\|_2^2&\leq2^na\|f\|_1,\qquad
- \sum_Q\|d_Q\|_1\leq2\|f\|_1 .
- \end{split}
-\tag{MP15}
-\end{equation*}
-The sums converge in \(L^1\); they also converge in \(L^2\), because \(f-g\in L^2\) and its pieces have disjoint supports. In particular every \(d_Q\) is a compactly supported \(L^1\cap L^2\) function, with its original mean exactly zero.
-\end{lemma}
-
-
-\section{Dyadic maximal functions}\label{ma:MA.2.08:s2}
-\begin{lemma}[{The dyadic maximal average has a weak \(L^1\) bound with constant one}\unittag{04BA}]\label{ma:the-dyadic-maximal-average-has-a-weak-l1-bound-with-constant-one-an01}
-\insetting{ma:MA.2.08:e1}
-
-\end{lemma}
-\begin{proof}
-Use cubes \(2^j(\nu+[0,1)^n)\), \(j\in\mathbb Z\), \(\nu\in\mathbb Z^n\). At each scale they partition the space, and any two cubes from the lattice are disjoint or nested, by the one-dimensional dyadic interval property in each coordinate. Define
-\[
-                M_df(x)=\sup_{Q\ni x}|Q|^{-1}\int_Q|f|.
-\]
-The lattice is countable, making \(M_df\) measurable. Any cube of average greater than \(\lambda>0\) has a maximal such ancestor, because sufficiently large ancestors have average at most \(\|f\|_1/|Q|\le\lambda\). The maximal high cubes are disjoint and cover the level set, so
-\[
-                       |\{M_df>\lambda\}|
-                              \le\lambda^{-1}\|f\|_1.
-\]
-\end{proof}
-
-
-\section{Maximal fractional bound}\label{ma:MA.2.08:s3}
-\begin{setting}{ma:MA.2.08:e4}
-\item Functions and distributions are complex valued.
-\item Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on \(\mathbb R^n\), \(n\ge 1\), \(1/\infty=0\), and all \(L^p\) norms are essential norms.
-\item The Holder seminorm uses point values only after a representative is proved continuous.
-\item Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input.
-\item Fractional kernels are unnormalized \(k_a(x)=|x|^{-n/a}\), \(1<a<\infty\), \(\alpha=n(1-1/a)\), and \(a\) prime is the conjugate exponent.
-\item An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. \(1\le p<n/\alpha\), \(F=\|f\|_p\), and the estimate is at every point with \(0<Mf(x)<\infty\); zero input is handled separately.
-\end{setting}
-\begin{lemma}[{Balancing near and far fractional integrals gives the pointwise maximal bound}\unittag{04BB}]\label{ma:balancing-near-and-far-fractional-integrals-gives-the-pointwise-maximal-bound-an01}
-\insetting{ma:MA.2.08:e4}
-If \(F=0\), the potential is zero. Otherwise \(m>0\) at every point, since some large cube about any point contains positive input mass; \unitnumber{ma:centered-cube-maximal-averages-satisfy-weak-and-strong-bounds-an01}{Lemma} makes \(m\) finite almost everywhere. At such a point choose \(R=(F/m)^{p/n}\). With \(\theta=\alpha p/n\), the two bounds become
-\[
-        (k_a*|f|)(x)\le C F^\theta m^{1-\theta},
-                           \qquad0<\theta<1.
-\]
-\end{lemma}
-\begin{proof}
-Work with \(|f|\), so every preliminary integral is nonnegative and Tonelli applies before finiteness is established. Let \(F=\|f\|_p\), \(1\le p<n/\alpha=a'\), and put \(m=Mf(x)\). On the inner shells \(2^{-j-1}R<|z|\le2^{-j}R\), the kernel and the centred-cube bound give
-\[
- \int_{|z|\le R}|z|^{\alpha-n}|f(x-z)|\,dz
- \le A_{n,\alpha}mR^\alpha,\qquad
- A_{n,\alpha}=\frac{2^{2n-\alpha}}{1-2^{-\alpha}}.
-\]
-Indeed the \(j\)-th bound is
-\(2^{2n-\alpha}m(2^{-j}R)^\alpha\). If \(p>1\), Hölder and outward shells give
-\[
- \int_{|z|>R}|z|^{\alpha-n}|f(x-z)|\,dz
-                     \le B_{n,\alpha,p}FR^{\alpha-n/p}.
-\]
-Here the kernel power has exponent
-\((\alpha-n)p'+n<0\); summing its shell integrals proves the bound. At \(p=1\), the far kernel is at most \(R^{\alpha-n}\), giving the same estimate with \(B=1\).
-\end{proof}
-
-\unitrefs{\cite{MA.2.08:Hed72}}
-
-
-\section{Maximal function foundations}\label{ma:MA.2.08:s4}
-\begin{setting}{ma:MA.2.08:e5}
-\item Euclidean dimensions \(d,n,m\) are positive integers except for the explicitly defined one-point \(R^0\) graph base when \(n=1\).
-\item Lebesgue measure is completed, and weak derivatives use complex-linear test pairings with the usual negative derivative sign.
-\item Lipschitz constants use Euclidean distances; a locally Lipschitz function is represented by its continuous version, not an arbitrary almost-everywhere modification.
-\item \(Q_r(x)=x+[-r,r]^d\) and \(\mathrm{average}_Q f=|Q|^{-1} \int_Q f\).
-\item For boundary statements \(Y\) is open in an ambient Euclidean open \(X\), and every relative boundary point has a rigid-motion chart in which \(Y\) lies on one side of a locally Lipschitz graph.
-\item In a below-graph chart \(q(x')=(x',\gamma(x'))\), \(J=\sqrt{1+|\operatorname{grad} \gamma|^2}\), \(dS=q_*(J dx')\), and the outward normal is \((-\operatorname{grad} \gamma,1)/J\).
-\item The surface measure is locally finite and normal values on its null exceptional set do not affect integrals.
-\item Vector total variation uses the Euclidean norm; all partitions in its definition are finite measurable partitions before taking the supremum.
-\item Compact supports are compact subsets of the stated open set. \(a\) belongs to \(L^1(\mathbb R^d)\), the maximal operator uses every positive centered axis-parallel cube radius, and \(\lambda>0\).
-\item The constant is \(3^d\); no strong \(L^1\) bound is asserted.
-\end{setting}
-\begin{lemma}[{Centered cube maximal averages obey a weak one one bound}\unittag{04BC}]\label{ma:centered-cube-maximal-averages-obey-a-weak-one-one-bound}
-\insetting{ma:MA.2.08:e5}
-First suppose \(f\in L^1(\mathbb R^d)\). For integrable \(a\), define the centered cube maximal average
-\(Ma(x)=\sup_{r>0}|Q_r(x)|^{-1}\int_{Q_r(x)}|a|\).
-For every \(\lambda>0\),
-
-\begin{equation*}
-|\{Ma>\lambda\}|
-\leq\frac{3^d}{\lambda}\|a\|_1.
-\tag{1.5}
-\end{equation*}
-\end{lemma}
-\begin{proof}
-Here is the covering argument. Each cube average is continuous in its center by \(L^1\) translation continuity, so the displayed set is open. For a compact subset choose at each of its points a centered cube whose average exceeds \(\lambda\); the interiors of these cubes give a finite cover. Sort this finite list by decreasing side length and retain a cube only if its interior is disjoint from all previously retained cubes. Any discarded cube meets a retained cube of at least its size and is contained in its threefold concentric dilation. Thus the compact subset has measure at most \(3^d\) times the sum of the retained volumes. Their interiors are disjoint and \(\lambda|Q|<\int_Q|a|\), so that sum is at most \(\|a\|_1/\lambda\). Inner approximation of an open set by compact sets proves (1.5).
-\end{proof}
-
-
-\section{Maximal functions}\label{ma:MA.2.08:s5}
 \begin{lemma}[{Centered cube maximal averages are lower semicontinuous}\unittag{04BD}]\label{ma:centered-cube-maximal-averages-are-lower-semicontinuous-an01}
 \insetting{ma:MA.2.08:e1}
 We first prove the maximal estimate needed for fractional integration. Using cubes makes their measure and every dilation factor explicit. Set
@@ -262,10 +34,16 @@ We first prove the maximal estimate needed for fractional integration. Using cub
  Mh(x)=\sup_{r>0}\frac1{(2r)^n}\int_{Q(x,r)}|h(y)|\,dy.
 \]
 \end{lemma}
+\unitbackground{\cite[{Chapter I §§1.1–1.3, definition and Theorem 1, pp. 4–5; regular-family maximal functions §1.8, pp. 10–11}]{MA.2.08:Ste70}}
 \begin{proof}
 For locally integrable \(h\), the average at fixed \(r\) is continuous in \(x\): on any bounded region localize \(h\) to an \(L^1\) function, and bound the change by its \(L^1\) translation difference, proved in the integration foundations. A supremum of continuous functions is lower semicontinuous, so \(Mh\) is measurable.
 \end{proof}
 
+\begin{setting}{ma:MA.2.08:e2}
+\item \(n\ge 1\), Lebesgue measure on Rn, complex locally integrable inputs and the coordinate cubes.
+\item Centered cubes use volume \((2r)^n\); dyadic cubes, where stated, are \(2^{-j}(k+[0,1)^n)\).
+\item Weak estimates require \(L^1\); the strong maximal bound has \(1<p<\infty\); the good/bad decomposition is for \(L^1\cap L^2\).
+\end{setting}
 \begin{lemma}[{The centered cube maximal function is measurable and has open strict superlevel sets}\unittag{04BE}]\label{ma:centered-cube-maximal-averages-are-continuous-in-center-and-radius}
 \insetting{ma:MA.2.08:e2}
 For \(r>0\), let \(Q(x,r)=x+(-r,r)^n\), with its original volume \((2r)^n\). For a locally integrable measurable \(f\), define
@@ -275,6 +53,7 @@ For \(r>0\), let \(Q(x,r)=x+(-r,r)^n\), with its original volume \((2r)^n\). For
 \tag{FI1}
 \end{equation*}
 \end{lemma}
+\unitbackground{\cite[{Chapter I §§1.1–1.3, definition and Theorem 1, pp. 4–5; regular-family maximal functions §1.8, pp. 10–11}]{MA.2.08:Ste70}}
 \begin{proof}
 Changing the open faces to closed faces does not alter the integral. The average at a fixed \(r\) is continuous in \(x\). To prove this locally, truncate \(f\) to a sufficiently large bounded coordinate cube containing all relevant \(Q(x,r)\), obtaining a global \(L^1\) function \(g\). Write the average as its convolution with the bounded cube indicator. Translation by \(h\) changes its numerator by at most \(\|\tau_hg-g\|_1\), which tends to zero by (LP12). The same argument applies in every bounded neighborhood of \(x\).
 
@@ -285,6 +64,7 @@ For a fixed \(x\), the numerator is continuous in \(r>0\): on a compact radius i
 \insetting{ma:MA.2.08:e2}
 Suppose \(f\in L^1(\mathbb R^n)\) and \(\lambda>0\). Every \(x\) in \(E_\lambda=\{\mathcal Mf>\lambda\}\) is the center of an open cube with average greater than \(\lambda\). Fix a compact \(K\subset E_\lambda\) and take a finite subcover from these cubes. The finite-cover property follows from the nested-box proof in Section 15.0: enclose \(K\) in a closed coordinate cube, add its open complement relative to \(K\) to the cover, and apply that proved finite-cover result.
 \end{lemma}
+\unitbackground{\cite[{Chapter I §1.3, Theorem 1, p. 5; complete maximal weak and strong proof §1.5, pp. 6–7; covering lemma §§1.6–1.7, pp. 9–10; regular families §1.8, pp. 10–11}]{MA.2.08:Ste70}; \cite[{Chapter IV §4.5, Lemma 4.5.5 and complete dyadic covering proof, pp. 118–119; historical notes, p. 125}]{MA.2.08:Hor90a}}
 \begin{proof}
 Choose among the finite family a cube of largest radius, retain it, and discard every cube meeting it. Repeat on the undiscarded family. The retained cubes \(Q_j=Q(x_j,r_j)\) are disjoint. Every discarded cube has radius at most that of the retained cube it met. If \(Q(x,r)\) meets \(Q(x_j,r_j)\) and \(r\leq r_j\), then
 \(|x-x_j|_\infty<r+r_j\);
@@ -313,6 +93,7 @@ For \(1<p<\infty\),
 \]
 and \(M\) is a contraction on \(L^\infty\).
 \end{lemma}
+\unitbackground{\cite[{Chapter I §1.3, Theorem 1, p. 5; complete maximal weak and strong proof §1.5, pp. 6–7; covering lemma §§1.6–1.7, pp. 9–10; regular families §1.8, pp. 10–11}]{MA.2.08:Ste70}; \cite[{Chapter IV §4.5, Lemma 4.5.5 and complete dyadic covering proof, pp. 118–119; historical notes, p. 125}]{MA.2.08:Hor90a}}
 \begin{proof}
 Take any compact subset \(K\) of \(\{Mh>\lambda\}\). For every \(x\in K\), choose a witnessing cube centred at \(x\) with integral greater than \(\lambda\) times its volume. A finite subfamily covers \(K\). Sort it by decreasing side length, retaining a cube exactly when it is disjoint from all retained cubes. Every discarded cube intersects a retained cube of at least its side length and is contained in that retained cube dilated by three about its centre, by the coordinate triangle inequality. Thus
 \[
@@ -355,6 +136,7 @@ If the complement is empty, take \(K_k=[-k,k]^n\). The distance to a nonempty cl
 In particular \(\mathcal Mf<\infty\) almost everywhere for \(f\in L^1\), by sending \(\lambda\) to infinity in this bound. The operator is subadditive, is unchanged when an input is changed on a null set, and satisfies
 \(\mathcal Mf\leq\|f\|_\infty\) for essentially bounded input. These statements follow from the corresponding numerator inequalities in each original cube.
 \end{lemma}
+\unitbackground{\cite[{Chapter I §1.3, Theorem 1, p. 5; complete maximal weak and strong proof §1.5, pp. 6–7; covering lemma §§1.6–1.7, pp. 9–10; regular families §1.8, pp. 10–11}]{MA.2.08:Ste70}; \cite[{Chapter IV §4.5, Lemma 4.5.5 and complete dyadic covering proof, pp. 118–119; historical notes, p. 125}]{MA.2.08:Hor90a}}
 
 \begin{lemma}[{Centered cube averages define a measurable maximal function with weak-L1 constant three to the dimension}\unittag{04BI}]\label{ma:centered-cube-maximal-function-weak-one-bound}
 \insetting{ma:MA.2.08:e2}
@@ -365,6 +147,7 @@ For \(r>0\), let \(Q(x,r)=x+(-r,r)^n\), with its original volume \((2r)^n\). For
 \tag{FI1}
 \end{equation*}
 \end{lemma}
+\unitbackground{\cite[{Chapter I §1.3, Theorem 1, p. 5; complete maximal weak and strong proof §1.5, pp. 6–7; covering lemma §§1.6–1.7, pp. 9–10; regular families §1.8, pp. 10–11}]{MA.2.08:Ste70}; \cite[{Chapter IV §4.5, Lemma 4.5.5 and complete dyadic covering proof, pp. 118–119; historical notes, p. 125}]{MA.2.08:Hor90a}}
 \begin{proof}
 Changing the open faces to closed faces does not alter the integral. The average at a fixed \(r\) is continuous in \(x\). To prove this locally, truncate \(f\) to a sufficiently large bounded coordinate cube containing all relevant \(Q(x,r)\), obtaining a global \(L^1\) function \(g\). Write the average as its convolution with the bounded cube indicator. Translation by \(h\) changes its numerator by at most \(\|\tau_hg-g\|_1\), which tends to zero by (LP12). The same argument applies in every bounded neighborhood of \(x\).
 
@@ -436,14 +219,44 @@ C^{\mathcal M}_{n,p}=\left(\frac{2^p3^n p}{p-1}\right)^{1/p};
 \end{equation*}
 This proof establishes the estimate directly on the complete original \(L^p\) space, with no interpolation assumption. It also makes \(\mathcal Mf\) finite almost everywhere for these inputs.
 \end{lemma}
+\unitbackground{\cite[{Chapter I §1.3, Theorem 1, p. 5; complete maximal weak and strong proof §1.5, pp. 6–7; covering lemma §§1.6–1.7, pp. 9–10; regular families §1.8, pp. 10–11}]{MA.2.08:Ste70}}
 
+\subsection{Maximal function foundations}\label{ma:MA.2.08:s4}
+\begin{setting}{ma:MA.2.08:e3}
+\item Euclidean dimensions \(d,n,m\) are positive integers except for the explicitly defined one-point \(R^0\) graph base when \(n=1\).
+\item Lebesgue measure is completed, and weak derivatives use complex-linear test pairings with the usual negative derivative sign.
+\item Lipschitz constants use Euclidean distances; a locally Lipschitz function is represented by its continuous version, not an arbitrary almost-everywhere modification.
+\item \(Q_r(x)=x+[-r,r]^d\) and \(\mathrm{average}_Q f=|Q|^{-1} \int_Q f\).
+\item For boundary statements \(Y\) is open in an ambient Euclidean open \(X\), and every relative boundary point has a rigid-motion chart in which \(Y\) lies on one side of a locally Lipschitz graph.
+\item In a below-graph chart \(q(x')=(x',\gamma(x'))\), \(J=\sqrt{1+|\operatorname{grad} \gamma|^2}\), \(dS=q_*(J dx')\), and the outward normal is \((-\operatorname{grad} \gamma,1)/J\).
+\item The surface measure is locally finite and normal values on its null exceptional set do not affect integrals.
+\item Vector total variation uses the Euclidean norm; all partitions in its definition are finite measurable partitions before taking the supremum.
+\item Compact supports are compact subsets of the stated open set. \(a\) belongs to \(L^1(\mathbb R^d)\), the maximal operator uses every positive centered axis-parallel cube radius, and \(\lambda>0\).
+\item The constant is \(3^d\); no strong \(L^1\) bound is asserted.
+\end{setting}
+\begin{lemma}[{Centered cube maximal averages obey a weak one one bound}\unittag{04BC}]\label{ma:centered-cube-maximal-averages-obey-a-weak-one-one-bound}
+\insetting{ma:MA.2.08:e3}
+First suppose \(f\in L^1(\mathbb R^d)\). For integrable \(a\), define the centered cube maximal average
+\(Ma(x)=\sup_{r>0}|Q_r(x)|^{-1}\int_{Q_r(x)}|a|\).
+For every \(\lambda>0\),
 
-\section{Norm primitives and ordered bounded evolution}\label{ma:MA.2.08:s6}
-\begin{setting}{ma:MA.2.08:e6}
+\begin{equation*}
+|\{Ma>\lambda\}|
+\leq\frac{3^d}{\lambda}\|a\|_1.
+\tag{1.5}
+\end{equation*}
+\end{lemma}
+\unitbackground{\cite[{Chapter I §1.3, Theorem 1, p. 5; complete maximal weak and strong proof §1.5, pp. 6–7; covering lemma §§1.6–1.7, pp. 9–10; regular families §1.8, pp. 10–11}]{MA.2.08:Ste70}; \cite[{Chapter IV §4.5, Lemma 4.5.5 and complete dyadic covering proof, pp. 118–119; historical notes, p. 125}]{MA.2.08:Hor90a}}
+\begin{proof}
+Here is the covering argument. Each cube average is continuous in its center by \(L^1\) translation continuity, so the displayed set is open. For a compact subset choose at each of its points a centered cube whose average exceeds \(\lambda\); the interiors of these cubes give a finite cover. Sort this finite list by decreasing side length and retain a cube only if its interior is disjoint from all previously retained cubes. Any discarded cube meets a retained cube of at least its size and is contained in its threefold concentric dilation. Thus the compact subset has measure at most \(3^d\) times the sum of the retained volumes. Their interiors are disjoint and \(\lambda|Q|<\int_Q|a|\), so that sum is at most \(\|a\|_1/\lambda\). Inner approximation of an open set by compact sets proves (1.5).
+\end{proof}
+
+\subsection{Norm primitives and ordered bounded evolution}\label{ma:MA.2.08:s6}
+\begin{setting}{ma:MA.2.08:e4}
 \item \(a\) belongs to scalar \(L^1(\mathbb R)\), \(\lambda>0\), and \(Ma(x)\) is the supremum of averages of \(|a|\) over open bounded intervals containing \(x\).
 \end{setting}
 \begin{lemma}[{The one dimensional uncentered maximal function has weak type constant three}\unittag{04BK}]\label{ma:an06-norm-primitive-the-one-dimensional-uncentered-maximal-function-has-weak-type-constant-three}
-\insetting{ma:MA.2.08:e6}
+\insetting{ma:MA.2.08:e4}
 For \(a\in L^1(\mathbb R)\) let \(Ma(x)\) be the supremum of averages of \(|a|\) over all open bounded intervals containing \(x\). The set \(\{Ma>\lambda\}\) is the union of intervals whose average exceeds \(\lambda\), so it is open. For a compact subset select a finite such cover. Choose successively an interval of greatest remaining length and discard those meeting it. The selected intervals are disjoint, and each discarded interval lies in the interval with the same center and three times the length of the selected interval that discarded it. Therefore
 
 \begin{equation*}
@@ -453,9 +266,218 @@ For \(a\in L^1(\mathbb R)\) let \(Ma(x)\) be the supremum of averages of \(|a|\)
 
 Indeed the compact-set measure is at most three times the sum of selected lengths, each length is less than its \(|a|\) integral divided by \(\lambda\), and those integrals sum to at most \(\|a\|_1\). An open set \(G\) is exhausted by the compact sets \([-n,n]\cap\{\operatorname{dist}(x,\mathbb R\setminus G)\geq1/n\}\); if \(G=\mathbb R\), use \([-n,n]\). Scalar monotone convergence therefore proves (7).
 \end{lemma}
+\unitbackground{\cite[{Chapter I, Theorem 1(b), p. 5; proof §1.5, pp. 6–7; covering lemma and proof §1.6–1.7, pp. 9–10}]{MA.2.08:Ste70}}
 
+\subsection{Maximal fractional bound}\label{ma:MA.2.08:s3}
+\begin{setting}{ma:MA.2.08:e5}
+\item Functions and distributions are complex valued.
+\item Unless a unit explicitly says otherwise, the measure is completed Lebesgue measure on \(\mathbb R^n\), \(n\ge 1\), \(1/\infty=0\), and all \(L^p\) norms are essential norms.
+\item The Holder seminorm uses point values only after a representative is proved continuous.
+\item Constants in estimates may depend on displayed dimensions, exponents and fixed kernels, never on the input.
+\item Fractional kernels are unnormalized \(k_a(x)=|x|^{-n/a}\), \(1<a<\infty\), \(\alpha=n(1-1/a)\), and \(a\) prime is the conjugate exponent.
+\item An almost-everywhere convolution means the absolutely defined integral at almost every output point; infinite preliminary nonnegative integrals are handled by Tonelli. \(1\le p<n/\alpha\), \(F=\|f\|_p\), and the estimate is at every point with \(0<Mf(x)<\infty\); zero input is handled separately.
+\end{setting}
+\begin{lemma}[{Balancing near and far fractional integrals gives the pointwise maximal bound}\unittag{04BB}]\label{ma:balancing-near-and-far-fractional-integrals-gives-the-pointwise-maximal-bound-an01}
+\insetting{ma:MA.2.08:e5}
+If \(F=0\), the potential is zero. Otherwise \(m>0\) at every point, since some large cube about any point contains positive input mass; \unitnumber{ma:centered-cube-maximal-averages-satisfy-weak-and-strong-bounds-an01}{Lemma} makes \(m\) finite almost everywhere. At such a point choose \(R=(F/m)^{p/n}\). With \(\theta=\alpha p/n\), the two bounds become
+\[
+        (k_a*|f|)(x)\le C F^\theta m^{1-\theta},
+                           \qquad0<\theta<1.
+\]
+\end{lemma}
+\begin{proof}
+Work with \(|f|\), so every preliminary integral is nonnegative and Tonelli applies before finiteness is established. Let \(F=\|f\|_p\), \(1\le p<n/\alpha=a'\), and put \(m=Mf(x)\). On the inner shells \(2^{-j-1}R<|z|\le2^{-j}R\), the kernel and the centred-cube bound give
+\[
+ \int_{|z|\le R}|z|^{\alpha-n}|f(x-z)|\,dz
+ \le A_{n,\alpha}mR^\alpha,\qquad
+ A_{n,\alpha}=\frac{2^{2n-\alpha}}{1-2^{-\alpha}}.
+\]
+Indeed the \(j\)-th bound is
+\(2^{2n-\alpha}m(2^{-j}R)^\alpha\). If \(p>1\), Hölder and outward shells give
+\[
+ \int_{|z|>R}|z|^{\alpha-n}|f(x-z)|\,dz
+                     \le B_{n,\alpha,p}FR^{\alpha-n/p}.
+\]
+Here the kernel power has exponent
+\((\alpha-n)p'+n<0\); summing its shell integrals proves the bound. At \(p=1\), the far kernel is at most \(R^{\alpha-n}\), giving the same estimate with \(B=1\).
+\end{proof}
 
-\section{Worked analytic examples}\label{ma:MA.2.08:s7}
+\unitrefs{\cite{MA.2.08:Hed72}}
+
+\section{Dyadic maximal function and the Calderón–Zygmund decomposition}\label{ma:MA.2.08:g2}
+
+\subsection{Dyadic maximal functions}\label{ma:MA.2.08:s2}
+\begin{lemma}[{The dyadic maximal average has a weak \(L^1\) bound with constant one}\unittag{04BA}]\label{ma:the-dyadic-maximal-average-has-a-weak-l1-bound-with-constant-one-an01}
+\insetting{ma:MA.2.08:e1}
+
+\end{lemma}
+\begin{proof}
+Use cubes \(2^j(\nu+[0,1)^n)\), \(j\in\mathbb Z\), \(\nu\in\mathbb Z^n\). At each scale they partition the space, and any two cubes from the lattice are disjoint or nested, by the one-dimensional dyadic interval property in each coordinate. Define
+\[
+                M_df(x)=\sup_{Q\ni x}|Q|^{-1}\int_Q|f|.
+\]
+The lattice is countable, making \(M_df\) measurable. Any cube of average greater than \(\lambda>0\) has a maximal such ancestor, because sufficiently large ancestors have average at most \(\|f\|_1/|Q|\le\lambda\). The maximal high cubes are disjoint and cover the level set, so
+\[
+                       |\{M_df>\lambda\}|
+                              \le\lambda^{-1}\|f\|_1.
+\]
+\end{proof}
+
+\subsection{Dyadic decomposition}\label{ma:MA.2.08:s1}
+\begin{lemma}[{Dyadic good and zero-mean bad parts decompose every \(L^1\) input}\unittag{04B5}]\label{ma:dyadic-good-and-zero-mean-bad-parts-decompose-every-l1-input-an01}
+\insetting{ma:MA.2.08:e1}
+For \(f\in L^1\) and \(s>0\), there exist disjoint half-open dyadic cubes \(Q_i\) and
+\[
+ f=v+\sum_iw_i\quad\hbox{in }L^1,\qquad
+ |v|\le2^ns,\qquad
+ \|v\|_1+\sum_i\|w_i\|_1\le3\|f\|_1.
+\]
+Each \(w_i\) is supported in \(\overline Q_i\), has integral zero, and
+\(s\sum_i|Q_i|\le\|f\|_1\).
+For compactly supported \(f\), all these functions have one common compact support.
+\end{lemma}
+\unitbackground{\cite[{Chapter IV §4.5, Lemma 4.5.5 and proof, pp. 118–119; equations (4.5.9)–(4.5.15)}]{MA.2.08:Hor90a}}
+\begin{proof}
+Use cubes \(2^j(\nu+[0,1)^n)\), \(j\in\mathbb Z\), \(\nu\in\mathbb Z^n\). At each scale they partition the space, and any two cubes from the lattice are disjoint or nested, by the one-dimensional dyadic interval property in each coordinate. Define
+\[
+                M_df(x)=\sup_{Q\ni x}|Q|^{-1}\int_Q|f|.
+\]
+The lattice is countable, making \(M_df\) measurable. Any cube of average greater than \(\lambda>0\) has a maximal such ancestor, because sufficiently large ancestors have average at most \(\|f\|_1/|Q|\le\lambda\). The maximal high cubes are disjoint and cover the level set, so
+\[
+                       |\{M_df>\lambda\}|
+                              \le\lambda^{-1}\|f\|_1.
+\]
+
+Here is the needed differentiation theorem on this exact lattice. Let \(Q_j(x)\) be the unique cube containing \(x\) with side \(2^{-j}\). For a continuous compactly supported \(g\), its averages on \(Q_j(x)\) tend to \(g(x)\), by continuity and the diameter tending to zero. For \(f\in L^1\), define the measurable function
+\[
+ L_f(x)=\limsup_{j\to\infty}
+       \left||Q_j(x)|^{-1}\int_{Q_j(x)}f-f(x)\right|.
+\]
+For any such \(g\), the triangle inequality gives
+\(L_f\le M_d(f-g)+|f-g|\).
+Consequently
+\[
+             |\{L_f>2\eta\}|\le2\eta^{-1}\|f-g\|_1.
+\]
+The first term uses the dyadic weak bound; the second uses
+\(\eta|\{|f-g|>\eta\}|\le\|f-g\|_1\).
+Compact smooth density makes the right side arbitrarily small for every \(\eta>0\). Taking the union over positive reciprocal integers proves \(L_f=0\) almost everywhere. Applying this to \(|f|\) proves its average differentiation as well.
+
+Now choose all maximal cubes whose average of \(|f|\) exceeds \(s\). Their parents have average at most \(s\), so
+\[
+            s<|Q_i|^{-1}\int_{Q_i}|f|\le2^ns,\qquad
+                          s\sum_i|Q_i|\le\|f\|_1.
+\]
+Outside their union every dyadic average is at most \(s\); the proved differentiation gives \(|f|\le s\) almost everywhere there. Put
+\[
+ m_i=|Q_i|^{-1}\int_{Q_i}f,\quad
+ v=m_i\text{ on }Q_i,\quad v=f\text{ elsewhere},\quad
+ w_i=(f-m_i)1_{Q_i}.
+\]
+Then \(|m_i||Q_i|\le\int_{Q_i}|f|\), also for complex \(f\). Hence \(|v|\le2^ns\), \(\|v\|_1\le\|f\|_1\), and
+\(\sum_i\|w_i\|_1\le2\sum_i\int_{Q_i}|f|\le2\|f\|_1\).
+Each integral of \(w_i\) is zero. Absolute convergence in \(L^1\) follows from completeness or directly from the summable integrals; the pointwise decomposition off cube faces proves the stated \(L^1\) identity.
+
+If \(f\) is supported in a compact set \(K\), a selected cube has side at most
+\((\|f\|_1/s)^{1/n}\), and its positive input integral forces its closure to meet \(K\). All selected cubes lie in one bounded enlargement of \(K\), giving a common compact support with \(v\). For \(f=0\), take \(v=0\) and no cubes.
+\end{proof}
+
+\begin{lemma}[{The half-open dyadic grid gives a weak-L1 maximal bound with constant one}\unittag{04B6}]\label{ma:dyadic-maximal-function-weak-l1-constant-one}
+\insetting{ma:MA.2.08:e2}
+Keep the half-open dyadic cubes
+\(2^{-j}(k+[0,1)^n)\), \(j\in\mathbb Z\), \(k\in\mathbb Z^n\).
+Two such cubes are disjoint or one contains the other; this follows coordinatewise from the integer dyadic grid. For \(f\in L^1\), define its dyadic maximal function as the supremum of the absolute averages on all cubes containing the point. For each positive height \(a\), cubes whose average of \(|f|\) exceeds \(a\) have maximal members: their ancestors' volumes tend to infinity while their input integrals are at most \(\|f\|_1\), so sufficiently coarse ancestors have average at most \(a\). The maximal cubes are disjoint, form a countable family, and cover every high cube. Their exact original volumes give
+\begin{equation*}
+|\{\mathcal M_df>a\}|\leq a^{-1}\|f\|_1 .
+\tag{MP12}
+\end{equation*}
+\end{lemma}
+\unitbackground{\cite[{Chapter IV §4.5, Lemma 4.5.5 and proof, pp. 118–119; equations (4.5.9)–(4.5.15)}]{MA.2.08:Hor90a}}
+
+\begin{lemma}[{Dyadic averages converge almost everywhere to every \(L^1\) input}\unittag{04B7}]\label{ma:dyadic-averages-differentiate-l1-by-smooth-approximation}
+\insetting{ma:MA.2.08:e2}
+Let \(A_jf(x)\) be the average over its unique dyadic cube of side \(2^{-j}\). For compact continuous \(v\),
+\(|A_jv(x)-v(x)|\leq\omega_v(\sqrt n\,2^{-j})\to0\).
+The modulus tends to zero by uniform continuity on a large compact containing its support; outside that compact the same continuity follows from zero extension. For \(f\in L^1\), choose compact smooth \(v\) with arbitrarily small \(\|f-v\|_1\), by its density proof. The exact difference estimate is
+\begin{equation*}
+\limsup_{j\to\infty}|A_jf(x)-f(x)|
+       \leq\mathcal M_d(f-v)(x)+|f(x)-v(x)|.
+\tag{MP13}
+\end{equation*}
+For \(\delta>0\), \unitlink{ma:dyadic-maximal-function-weak-l1-constant-one}{(MP12)} and the integral bound for \(|f-v|\) show that the set where the left side exceeds \(2\delta\) has measure at most \(2\|f-v\|_1/\delta\). Taking the infimum over these approximations gives zero. A countable union over positive rational \(\delta\) proves \(A_jf\to f\) almost everywhere. Apply the same proof to \(|f|\). This establishes the needed differentiation theorem without importing one.
+\end{lemma}
+\unitbackground{\cite[{Chapter IV §4.5, Lemma 4.5.5 and proof, pp. 118–119; equations (4.5.9)–(4.5.15)}]{MA.2.08:Hor90a}}
+
+\begin{lemma}[{The selected dyadic cubes give the full complex good/bad decomposition with \(L^1\) and \(L^2\) convergence}\unittag{04B8}]\label{ma:complex-dyadic-calderon-zygmund-decomposition-with-both-norm-limits}
+\insetting{ma:MA.2.08:e2}
+For \(f\in L^1\cap L^2\) and a height \(a>0\), select its maximal high cubes \(Q\). Each satisfies
+\begin{equation*}
+a<|Q|^{-1}\int_Q|f|\leq2^na,
+ \qquad \sum_Q|Q|\leq a^{-1}\|f\|_1 .
+\tag{MP14}
+\end{equation*}
+The upper bound follows from its parent, whose original volume is \(2^n|Q|\) and whose average is at most \(a\). Write \(m_Q=|Q|^{-1}\int_Qf\), set \(g=f\) outside the union and \(g=m_Q\) on each cube, and put \(d_Q=(f-m_Q)1_Q\). Dyadic differentiation gives \(|f|\leq a\) almost everywhere outside the union. The original complex averages and disjoint cubes then give
+\begin{equation*}
+\begin{split}
+ f&=g+\sum_Qd_Q,\qquad \int d_Q=0,\qquad
+ \|g\|_\infty\leq2^na,\qquad \|g\|_1\leq\|f\|_1,\\
+ \|g\|_2^2&\leq2^na\|f\|_1,\qquad
+ \sum_Q\|d_Q\|_1\leq2\|f\|_1 .
+ \end{split}
+\tag{MP15}
+\end{equation*}
+The sums converge in \(L^1\); they also converge in \(L^2\), because \(f-g\in L^2\) and its pieces have disjoint supports. In particular every \(d_Q\) is a compactly supported \(L^1\cap L^2\) function, with its original mean exactly zero.
+\end{lemma}
+\unitbackground{\cite[{Chapter IV §4.5, Lemma 4.5.5 and proof, pp. 118–119; equations (4.5.9)–(4.5.15)}]{MA.2.08:Hor90a}}
+
+\begin{setting}{ma:MA.2.08:e6}
+\item \(n\ge 1\), \(M=n+2,b\) is \(C^M\) away from the origin and \(B=\max_{|\beta|\le M}\sup|\xi|^{|\beta|}|\partial^\beta b(\xi)|\) is finite, unless the pure-coordinate refinement is explicitly stated.
+\item Its value at the origin is irrelevant to Lebesgue frequency classes.
+\item \(F\) and \(G\) use \(\exp(-ix\cdot \xi)\) and \((2\pi)^{-n}\exp(ix\cdot \xi)\).
+\item \(T=GbF\) on \(L^2\), with linear-first inner products.
+\item The compact smooth \(\chi\) fixes the annular cutoff and all constants; no positivity is assumed for it.
+\end{setting}
+\begin{lemma}[{The exact dyadic grid gives differentiation and the full complex Calderón–Zygmund decomposition}\unittag{04B9}]\label{ma:dyadic-differentiation-and-calderon-zygmund-decomposition}
+\insetting{ma:MA.2.08:e6}
+Keep the half-open dyadic cubes
+\(2^{-j}(k+[0,1)^n)\), \(j\in\mathbb Z\), \(k\in\mathbb Z^n\).
+Two such cubes are disjoint or one contains the other; this follows coordinatewise from the integer dyadic grid. For \(f\in L^1\), define its dyadic maximal function as the supremum of the absolute averages on all cubes containing the point. For each positive height \(a\), cubes whose average of \(|f|\) exceeds \(a\) have maximal members: their ancestors' volumes tend to infinity while their input integrals are at most \(\|f\|_1\), so sufficiently coarse ancestors have average at most \(a\). The maximal cubes are disjoint, form a countable family, and cover every high cube. Their exact original volumes give
+\begin{equation*}
+|\{\mathcal M_df>a\}|\leq a^{-1}\|f\|_1 .
+\tag{MP12}
+\end{equation*}
+
+Let \(A_jf(x)\) be the average over its unique dyadic cube of side \(2^{-j}\). For compact continuous \(v\),
+\(|A_jv(x)-v(x)|\leq\omega_v(\sqrt n\,2^{-j})\to0\).
+The modulus tends to zero by uniform continuity on a large compact containing its support; outside that compact the same continuity follows from zero extension. For \(f\in L^1\), choose compact smooth \(v\) with arbitrarily small \(\|f-v\|_1\), by its density proof. The exact difference estimate is
+\begin{equation*}
+\limsup_{j\to\infty}|A_jf(x)-f(x)|
+       \leq\mathcal M_d(f-v)(x)+|f(x)-v(x)|.
+\tag{MP13}
+\end{equation*}
+For \(\delta>0\), \unitlink{ma:dyadic-maximal-function-weak-l1-constant-one}{(MP12)} and the integral bound for \(|f-v|\) show that the set where the left side exceeds \(2\delta\) has measure at most \(2\|f-v\|_1/\delta\). Taking the infimum over these approximations gives zero. A countable union over positive rational \(\delta\) proves \(A_jf\to f\) almost everywhere. Apply the same proof to \(|f|\). This establishes the needed differentiation theorem without importing one.
+
+For \(f\in L^1\cap L^2\) and a height \(a>0\), select its maximal high cubes \(Q\). Each satisfies
+\begin{equation*}
+a<|Q|^{-1}\int_Q|f|\leq2^na,
+ \qquad \sum_Q|Q|\leq a^{-1}\|f\|_1 .
+\tag{MP14}
+\end{equation*}
+The upper bound follows from its parent, whose original volume is \(2^n|Q|\) and whose average is at most \(a\). Write \(m_Q=|Q|^{-1}\int_Qf\), set \(g=f\) outside the union and \(g=m_Q\) on each cube, and put \(d_Q=(f-m_Q)1_Q\). Dyadic differentiation gives \(|f|\leq a\) almost everywhere outside the union. The original complex averages and disjoint cubes then give
+\begin{equation*}
+\begin{split}
+ f&=g+\sum_Qd_Q,\qquad \int d_Q=0,\qquad
+ \|g\|_\infty\leq2^na,\qquad \|g\|_1\leq\|f\|_1,\\
+ \|g\|_2^2&\leq2^na\|f\|_1,\qquad
+ \sum_Q\|d_Q\|_1\leq2\|f\|_1 .
+ \end{split}
+\tag{MP15}
+\end{equation*}
+The sums converge in \(L^1\); they also converge in \(L^2\), because \(f-g\in L^2\) and its pieces have disjoint supports. In particular every \(d_Q\) is a compactly supported \(L^1\cap L^2\) function, with its original mean exactly zero.
+\end{lemma}
+\unitbackground{\cite[{Chapter IV §4.5, Lemma 4.5.5 and proof, pp. 118–119; equations (4.5.9)–(4.5.15)}]{MA.2.08:Hor90a}}
+
+\subsection{Worked analytic examples}\label{ma:MA.2.08:s7}
 \begin{exercise}[{A complex two-step input has an explicit dyadic good and bad decomposition}\unittag{04BL}]\label{ma:a-complex-two-step-input-has-an-explicit-dyadic-good-and-bad-decomposition-an01}
 \insetting{ma:MA.2.08:e1}
 At level \(s=1\), perform the full dyadic decomposition of
@@ -464,6 +486,7 @@ At level \(s=1\), perform the full dyadic decomposition of
 \]
 Find the maximal selected cubes, the good and zero-mean functions, and all \(L^1\) norms. Check every decomposition bound.
 \end{exercise}
+\unitbackground{\cite[{Lemma 4.5.5 and its proof, pp. 118–119; direct complex numerical instance}]{MA.2.08:Hor90a}}
 \begin{proof}
 \textbf{Solution 4.} The absolute input integral is
 \(4/4+2/4=3/2\). The cube \([0,1)\) has average \(3/2>1\), whereas its parent \([0,2)\) has average \(3/4\), and all further ancestors have smaller averages. Every high-average smaller dyadic interval lies in \([0,1)\); every disjoint interval has zero input integral. Thus there is exactly one maximal selected cube, \(Q=[0,1)\). Its complex mean is
@@ -489,8 +512,9 @@ Moreover,
 These follow by multiplying each displayed modulus by its interval length. The measure bound is \(s|Q|=1\le3/2\), and the selected average satisfies \(1<3/2\le2\). Since \(\sqrt5/2\le3/2\), one has \(\|v\|_1\le\|f\|_1\) and \(\|v\|_\infty<2s\). Pointwise \(|w|\le|f|+|m|1_Q\), so the exact norm also satisfies \(\|w\|_1\le3/2+\sqrt5/2\le3=2\|f\|_1\). Hence \(\|v\|_1+\|w\|_1\le9/2\), the stated combined bound. Both functions have support in the compact set \([0,1]\), and \(f=v+w\) almost everywhere.
 \end{proof}
 
+\section{Fourier multipliers with annular Sobolev bounds}\label{ma:MA.2.08:g3}
 
-\section{Annular Sobolev multipliers and endpoints}\label{ma:MA.2.08:s8}
+\label{ma:MA.2.08:s8}
 \begin{setting}{ma:MA.2.08:e7}
 \item On \(\mathbb R^{n}\), \(n\ge 1\), \(F\) has kernel \(\exp(-ix\cdot\xi)\), \(G=F^{-1}\) has factor \((2\pi)^{-n}\), \(D_j=-i\partial_j\), and \(\langle x\rangle=(1+|x|^2)^{1/2}\).
 \item Fix integer \(s>n/2\) and \(b\in L^2_{loc}\) with weak derivatives through order \(s\) away from 0.
@@ -514,6 +538,7 @@ The symbol has a bounded representative away from zero, with \(\|b\|_\infty\le C
 \end{equation*}
 The same estimates hold for \(G(\zeta(\eta)b(R\eta))\), where \(\zeta\) is any fixed smooth function compactly supported away from zero, with a constant also depending on \(\zeta\).
 \end{lemma}
+\unitbackground{\cite[{Corollary 7.9.4, p. 243; Theorem 7.9.5 proof, formulas (7.9.12)–(7.9.16), pp. 243–244; Theorem 7.1.11, p. 164}]{MA.2.08:Hor90a}}
 \begin{proof}
 The weak product and dilation rules follow directly by substitution and integration by parts against compact smooth tests. Leibniz's rule gives
 \begin{equation*}
@@ -583,6 +608,7 @@ Let \(Q\) be a cube of side \(\ell>0\), let \(2Q\) be its concentric double, and
 \tag{M10}
 \end{equation*}
 \end{lemma}
+\unitbackground{\cite[{Theorem 7.9.5 proof, cancellation estimate (7.9.17), pp. 244–245, printed for smooth compactly supported mean-zero inputs}]{MA.2.08:Hor90a}}
 \begin{proof}
 Write \(c\) for the center. If \(x\notin2Q\) and \(y\in Q\), then \(|x-y|\ge\ell/2\). Scaling the tail bound in \unitlink{ma:annular-sobolev-kernel-and-translation-estimates}{(M3)} gives, when \(2^j\ell\ge1\),
 \begin{equation*}
@@ -780,8 +806,10 @@ The last two geometric sums include all integer scales. Their denominators are p
 \begingroup
 \let\chapter\section
 \renewcommand{\bibname}{References}
-\begin{thebibliography}{Hor03a}
+\begin{thebibliography}{Hor90a}
 \bibitem[Hed72]{MA.2.08:Hed72} Lars Inge Hedberg, \emph{On certain convolution inequalities}, 1972.
 \bibitem[Hor03a]{MA.2.08:Hor03a} Hörmander, L., \emph{The analysis of linear partial differential operators I: Distribution theory and Fourier analysis}, 2003.
+\bibitem[Hor90a]{MA.2.08:Hor90a} Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators I}, 1990.
+\bibitem[Ste70]{MA.2.08:Ste70} Elias M. Stein, \emph{Singular Integrals and Differentiability Properties of Functions}, Princeton University Press, Princeton Mathematical Series 30, 1970.
 \end{thebibliography}
 \endgroup

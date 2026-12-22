@@ -5,7 +5,16 @@
 This short chapter treats the Kolmogorov operator, which is hypoelliptic although second derivatives occur in some of the variables only, through its explicit Gaussian kernel. It also contains exercises on sums of squares.
 \end{chapterintro}
 
-\section{The Kolmogorov operator and its Gaussian kernel}\label{ma:MA.7.03:s1}
+\begin{mainresults}
+\item \unitlink{ma:kolmogorov-retarded-gaussian-covariance-double-delta-equations}{The retarded Gaussian kernel of the Kolmogorov operator} \mainref{ma:kolmogorov-retarded-gaussian-covariance-double-delta-equations}
+\item \unitlink{ma:kolmogorov-group-tensor-pairing-two-sided-compact-distribution-inverse}{Two-sided inverse of the Kolmogorov operator on compactly supported data} \mainref{ma:kolmogorov-group-tensor-pairing-two-sided-compact-distribution-inverse}
+\item \unitlink{ma:kolmogorov-variable-drift-hypoelliptic-no-hypoelliptic-frozen-symbol}{Hypoellipticity of the Kolmogorov operator despite its frozen operators} \mainref{ma:kolmogorov-variable-drift-hypoelliptic-no-hypoelliptic-frozen-symbol}
+\item \unitlink{ma:kolmogorov-kernel-smooth-inputs-off-diagonal-smoothing}{Smoothing properties of the Kolmogorov kernel} \mainref{ma:kolmogorov-kernel-smooth-inputs-off-diagonal-smoothing}
+\end{mainresults}
+
+\section{The Kolmogorov operator and its Gaussian kernel}\label{ma:MA.7.03:g1}
+
+\label{ma:MA.7.03:s1}
 \begin{setting}{ma:MA.7.03:e1}
 \item On \(\mathbb R^{3}\) with coordinates \(p=(v,x,t)\), \(\mathcal K=\partial_t+v\partial_x-\partial_v^{2}\).
 \item For source \(y=(v_{0},x_{0},s)\) put \(\tau=t-s\), \(w=v-v_{0}\), \(z=x-x_{0}-\tau v_{0}\).
@@ -16,6 +25,7 @@ This short chapter treats the Kolmogorov operator, which is hypoelliptic althoug
 \insetting{ma:MA.7.03:e1}
 The operator \(\mathcal K\) is hypoelliptic. Its frozen operators are all nonhypoelliptic, and it fails constant strength on every nonempty open set.
 \end{proposition}
+\unitbackground{\cite[{§7.6, Gaussian computation (7.6.13) and following two-sided fundamental solution, pp. 210–211}]{MA.7.03:Hor90a}; \cite[{§22.2, generalized Kolmogorov equations, p. 353, derivation of hypoellipticity from a two-sided kernel smooth off the diagonal}]{MA.7.03:Hor07}; \cite[{Original 1934 article, pp. 116–117, equations (9)–(10) and following density; consulted in the author’s Selected Works translation pp. 176–178}]{MA.7.03:Kol34}}
 \begin{proof}
 If \(\mathcal Ku\) is smooth near a point, choose \(\chi\) compact and one near it. The left identity gives \(\chi u=T\mathcal K(\chi u)\). Choose a second cutoff \(\phi\) one near that point, supported where \(\chi=1\). Split the compact datum into \(\phi\mathcal Ku\), which is smooth, and \((1-\phi)\mathcal K(\chi u)\), whose support avoids the point. The two smoothing properties just proved make both images smooth near it. Hence \(u\) is smooth there. A differential operator cannot introduce singular support, so the singular supports agree for every distribution on every coefficient open set.
 
@@ -163,10 +173,12 @@ Second, \(g(p,y)\) is smooth off the diagonal. It is already smooth where \(\tau
 \end{equation*}
 Indeed \(z^2\le2(z-\tau w/2)^2+\tau^2w^2/2\), which bounds \(w^2+z^2\) by \(3w^2/2+2(z-\tau w/2)^2\); the displayed constant is smaller than the resulting valid constants for both terms. On a compact set with \(w^2+z^2\ge\epsilon^2\), every derivative of (KG2) is bounded by a finite negative power of \(\tau\) times \(e^{-\epsilon^2/(12\tau)}\). Derivatives in both source and output variables have the same property on compact sets, by (KG6). All such derivatives tend to zero as \(\tau\downarrow0\), so extending by zero for negative time is smooth there. For a compact distribution supported away from an output neighborhood, pairing this smooth off-diagonal kernel with the datum is smooth on that neighborhood, by the same smooth-parameter lemma.
 \end{lemma}
+\unitbackground{\cite[{§7.6, Gaussian computation (7.6.13) and following two-sided fundamental solution, pp. 210–211}]{MA.7.03:Hor90a}; \cite[{§22.2, generalized Kolmogorov equations, p. 353, derivation of hypoellipticity from a two-sided kernel smooth off the diagonal}]{MA.7.03:Hor07}; \cite[{Original 1934 article, pp. 116–117, equations (9)–(10) and following density; consulted in the author’s Selected Works translation pp. 176–178}]{MA.7.03:Kol34}}
 
 \begin{exercise}[{Exercise 5 (intermediate: exact covariance and contours)}\unittag{0IRA}]\label{ma:constant-strength-regularity-and-singular-directions-exercise-5}
 Recover the covariance in (KG3) directly from (KG2), and describe its exponent-one contour at \(\tau=1\).
 \end{exercise}
+\unitbackground{\cite[{§7.6, Gaussian computation (7.6.13) and following two-sided fundamental solution, pp. 210–211}]{MA.7.03:Hor90a}; \cite[{Original 1934 article, pp. 116–117, equations (9)–(10) and following density; consulted in the author’s Selected Works translation pp. 176–178}]{MA.7.03:Kol34}; \cite[{Anceschi–Polidoro, §§1 and 2, equations (1)–(5), pp. 222–224, explicit Kolmogorov Gaussian, normalization discussion, and operator hypoellipticity}]{MA.7.03:AP19}}
 \begin{proof}
 \textbf{Solution.} Complete the square as already displayed. The marginal \(w\) has mean0 and variance \(2\tau\). Conditional on \(w\), \(z\) has mean \(\tau w/2\) and independent residual variance \(\tau^3/6\). Thus \(\operatorname{Cov}(w,z)=\tau^2\), and \(\operatorname{Var}z=\tau^2(2\tau)/4+\tau^3/6=2\tau^3/3\). At time1 the exponent-one contour has exact parametrization
 \begin{equation*}
@@ -184,25 +196,31 @@ Substitution gives \(w^2/4+3(z-w/2)^2=1\). It is a density contour, with value \
 \begin{exercise}[{Exercise 6 (advanced: a localization trap)}\unittag{0IRB}]\label{ma:constant-strength-regularity-and-singular-directions-exercise-6}
 In the proof of \unitnumber{ma:kolmogorov-variable-drift-hypoelliptic-no-hypoelliptic-frozen-symbol}{Proposition}, why can the commutator datum be smoothed by the off-diagonal kernel, while \(\mathcal K(\chi u)\) as a whole cannot be treated that way? Why does freezing at \(v_0\) not preserve the argument?
 \end{exercise}
+\unitbackground{\cite[{§7.6, Gaussian computation (7.6.13) and following two-sided fundamental solution, pp. 210–211}]{MA.7.03:Hor90a}; \cite[{§22.2, generalized Kolmogorov equations, p. 353, derivation of hypoellipticity from a two-sided kernel smooth off the diagonal}]{MA.7.03:Hor07}}
 \begin{proof}
 \textbf{Solution.} The whole datum can contain a singularity at the output point, where the kernel is singular on the diagonal. After splitting by \(\phi\), the remainder has compact support separated from a smaller output neighborhood; every source-output pair is off the diagonal, and all kernel derivatives can be paired against that fixed compact distribution. The part \(\phi\mathcal Ku\) is handled by smooth-input pairing, which does not need a smooth kernel at the diagonal. For the frozen operator, the spatial motion is the deterministic drift \(v_0\tau\), so its retarded kernel has a delta factor on \(x-x_0=v_0\tau\) for positive time. It is singular off the full diagonal, and the second smoothing property fails. The explicit homogeneous distribution in \unitnumber{ma:kolmogorov-variable-drift-hypoelliptic-no-hypoelliptic-frozen-symbol}{Proposition} gives the resulting obstruction directly.
 \end{proof}
 
+\section{Exercises on sums of squares}\label{ma:MA.7.03:g2}
 
-\section{Exercises and further results}\label{ma:MA.7.03:s2}
+\label{ma:MA.7.03:s2}
 \begin{exercise}[{Exercise 2. A sum of squares is not a dominating norm}\unittag{0IRC}]\label{ma:global-finite-order-families-and-residual-tests-exercise-2}
 \par\noindent\textbf{Exercise 2. A sum of squares is not a dominating norm}\par 
 \end{exercise}
+\unitbackground{\cite[{§18.1, Theorems 18.1.11 and 18.1.15–18.1.16, pp. 47–51, L² continuity and properly supported kernels away from the diagonal}]{MA.7.03:Hor07}}
 
 \begin{exercise}[{Exercise 3. Pointwise residual membership is insufficient}\unittag{0IRD}]\label{ma:global-finite-order-families-and-residual-tests-exercise-3}
 \par\noindent\textbf{Exercise 3. Pointwise residual membership is insufficient}\par 
 \end{exercise}
+\unitbackground{\cite[{§18.1, Theorems 18.1.11 and 18.1.15–18.1.16, pp. 47–51, L² continuity and properly supported kernels away from the diagonal}]{MA.7.03:Hor07}}
 
 \begingroup
 \let\chapter\section
 \renewcommand{\bibname}{References}
-\begin{thebibliography}{Kol34}
+\begin{thebibliography}{Hor90a}
 \bibitem[AP19]{MA.7.03:AP19} Francesca Anceschi and Sergio Polidoro, \emph{A survey on the classical theory for Kolmogorov equation}, 2019.
+\bibitem[Hor07]{MA.7.03:Hor07} Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators III}, 2007.
+\bibitem[Hor90a]{MA.7.03:Hor90a} Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators I}, 1990.
 \bibitem[Kol34]{MA.7.03:Kol34} Andrei Kolmogorov, \emph{Zufällige Bewegungen (Zur Theorie der Brownschen Bewegung)}, 1934.
 \end{thebibliography}
 \endgroup
