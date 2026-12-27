@@ -1,0 +1,534 @@
+\chapter{The reconstruction theorem, and the subject in December 2026}
+\chaptermark{The subject in December 2026}
+\label{ma:MA.1.11}
+\begin{chapterintro}
+Hairer's reconstruction theorem builds a distribution from approximations near every point, and with it functions and distributions of low regularity can be multiplied. The second section tells what was proved about distributions and Fourier transforms in 2026, and collects open questions.
+\end{chapterintro}
+\begin{finished}All sections of this chapter are finished.\end{finished}
+
+\begin{mainresults}
+\item \unitlink{ma:the-reconstruction-theorem}{Hairer's reconstruction theorem} \mainref{ma:the-reconstruction-theorem}
+\item \unitlink{ma:young-s-product-of-a-function-and-a-distribution}{Young's product} \mainref{ma:young-s-product-of-a-function-and-a-distribution}
+\item \unitlink{ma:young-s-integral}{Young's integral} \mainref{ma:young-s-integral}
+\item \unitlink{ma:the-zeros-of-the-zeta-function-and-the-prime-numbers-the-explicit-formula}{Explicit formula (Riemann, Guinand, Weil)} \mainref{ma:the-zeros-of-the-zeta-function-and-the-prime-numbers-the-explicit-formula}
+\item \unitlink{ma:four-statements-that-are-equivalent-to-the-riemann-hypothesis}{Weil's criterion} \mainref{ma:four-statements-that-are-equivalent-to-the-riemann-hypothesis}
+\end{mainresults}
+\section[{The reconstruction theorem\finmark}]{The reconstruction theorem}\label{ma:MA.1.11:n-reconstruction}
+
+Near every point a smooth function is described by a Taylor polynomial, and Whitney's theorem says which families of polynomials belong to a function. In this section we replace the polynomials by distributions. For every point \(x\) a distribution \(F_x\) is given, and we ask for one distribution \(f\) that is close to \(F_x\) near \(x\), for every \(x\). Hairer answered this question in 2014, when he solved differential equations with random terms. The theorem itself belongs to the theory of distributions. We give a short proof with partitions of unity. Then we use the theorem in order to multiply distributions by functions that are not smooth.
+
+Let \(X\subseteq\mathbb R^n\) be open, and let \(B\) be the open unit ball in \(\mathbb R^n\). For a function \(\psi\) on \(\mathbb R^n\), \(x\in\mathbb R^n\) and \(\varepsilon>0\) let
+\[
+\psi_x^\varepsilon(y)=\varepsilon^{-n}\,\psi\Bigl(\frac{y-x}\varepsilon\Bigr) .
+\]
+The integral of \(\psi_x^\varepsilon\) does not depend on \(x\) and \(\varepsilon\). If \(\psi\in C_c^\infty(B)\), then \(\psi_x^\varepsilon(y)=0\) for \(|y-x|\ge\varepsilon\). In the estimates of this section \(K\) is a compact subset of \(X\), and \(\varepsilon_0\in(0,1]\) is a number that is smaller than the distance between \(K\) and \(\mathbb R^n\setminus X\).
+
+\subsection*{The theorem}
+
+For every \(x\in X\) let a distribution \(F_x\) on \(X\) be given.
+
+\begin{theorem}[{The reconstruction theorem}\unittag{0K66}]\label{ma:the-reconstruction-theorem}
+Let \(\gamma\in\mathbb R\), and let \(r\ge0\) be an integer with \(r>-\gamma\).
+\begin{enumerate}
+\item[(a)] \textup{(Hairer)} Suppose that for every \(K\) there are numbers \(C\) and \(\varepsilon_0\) with
+\[
+|(F_y-F_x)(\psi_x^\varepsilon)|\le C\,\varepsilon^\gamma\,\|\psi\|_r\tag{1}
+\]
+for all \(x,y\in K\) with \(|x-y|\le\varepsilon\le\varepsilon_0\) and all \(\psi\in C_c^\infty(B)\). Then there is a distribution \(f\) on \(X\) such that for every \(K\) there are numbers \(C\) and \(\varepsilon_0\) with
+\[
+|(f-F_x)(\psi_x^\varepsilon)|\le C\,\varepsilon^\gamma\,\|\psi\|_r\tag{2}
+\]
+for all \(x\in K\), \(0<\varepsilon\le\varepsilon_0\) and \(\psi\in C_c^\infty(B)\). Here for \(\gamma=0\) the factor \(\varepsilon^\gamma\) is replaced by \(1+\log\frac1\varepsilon\). We can choose \(f\) as a linear function of the family \((F_x)\).
+\item[(b)] If \(\gamma>0\), then \(f\) is unique. It is even the only distribution for which \((f-F_x)(\psi_x^\varepsilon)\) converges to \(0\) for \(\varepsilon\to0\), uniformly on every \(K\), for one function \(\psi\in C_c^\infty(B)\) with \(\int\psi\,dx\ne0\).
+\item[(c)] Conversely, let \(f\) be a distribution with (2), where \(\gamma\in\mathbb R\) and \(r\ge0\) are arbitrary and the factor is \(\varepsilon^\gamma\) for \(\gamma=0\) too. Then (1) is true.
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{MA.1.11:Hai14}; \cite{MA.1.11:CaZa20}}
+
+So for \(\gamma\ne0\) the condition (1) is necessary and sufficient. It says that \(F_x\) and \(F_y\) agree up to \(O(\varepsilon^\gamma)\) if we look at them on the scale \(\varepsilon\) near two points with a distance of at most \(\varepsilon\).
+
+\begin{proof}
+(a) Let \(\chi\in C_c^\infty(\mathbb R^n)\) be a function with \(\chi(y)=0\) for \(|y|\ge\sqrt n\) and \(\sum_{p\in\mathbb Z^n}\chi(y-p)=1\) for all \(y\). For \(k\ge0\) let \(\Lambda_k=2^{-k}\mathbb Z^n\) and \(\chi_{k,p}(y)=\chi(2^k(y-p))\). We set \(F_p=0\) for \(p\notin X\), and
+\[
+S_k=\sum_{p\in\Lambda_k}\chi_{k,p}F_p .
+\]
+These are distributions on \(X\). Since the sum of all \(\chi_{k,p}\) and the sum of all \(\chi_{k+1,q}\) are \(1\), we have
+\[
+D_k=S_{k+1}-S_k=\sum_{p\in\Lambda_k}\sum_{q\in\Lambda_{k+1}}u_{pq},\qquad u_{pq}=\chi_{k,p}\,\chi_{k+1,q}\,(F_q-F_p) .
+\]
+
+Let \(x\in K\), \(\psi\in C_c^\infty(B)\) and \(0<\varepsilon\le\varepsilon_0\), and let \(m\) be the integer with \(2^{-m}\le\varepsilon<2^{1-m}\). We choose \(\varepsilon_0\) so small that all points \(p\) and \(q\) that we need belong to a compact neighbourhood \(K'\) of \(K\), and that we can apply (1) to them. In the estimates \(C\) is a number that does not depend on \(x\), \(\psi\), \(\varepsilon\), \(k\), \(p\) and \(q\).
+
+First we have
+\[
+|(S_m-F_x)(\psi_x^\varepsilon)|\le C\,\varepsilon^\gamma\,\|\psi\|_r .\tag{3}
+\]
+For \(S_m-F_x\) is the sum of the distributions \(\chi_{m,p}(F_p-F_x)\), and \(\chi_{m,p}\,\psi_x^\varepsilon\) can be different from \(0\) only if \(|p-x|<\delta\) with \(\delta=2\sqrt n\,\varepsilon\). This function is \(\omega_x^\delta\) with \(\omega(w)=(2\sqrt n)^n\chi(2^m(x+\delta w-p))\,\psi(2\sqrt n\,w)\), and \(\|\omega\|_r\le C\|\psi\|_r\). So (1) gives the estimate for every term, and at most \(C\) terms are different from \(0\).
+
+Now let \(k\ge m\), and let \(\omega\) be a smooth function near the ball \(|w|\le\sqrt n\). We write \(\|\omega\|_r\) for its norm in \(C^r\) of this ball. Then
+\[
+\bigl|u_{pq}\bigl(\omega(2^k(\,\cdot\,-p))\bigr)\bigr|\le C\,2^{-k(n+\gamma)}\,\|\omega\|_r .\tag{4}
+\]
+For if \(u_{pq}\ne0\), then \(|p-q|<\delta\) with \(\delta=2\sqrt n\,2^{-k}\). The product of \(\chi_{k,p}\,\chi_{k+1,q}\) and the function \(y\mapsto\omega(2^k(y-p))\) is \(\delta^n\sigma_p^\delta\) with
+\[
+\sigma(w)=\chi(2\sqrt n\,w)\,\chi\bigl(4\sqrt n\,w+2^{k+1}(p-q)\bigr)\,\omega(2\sqrt n\,w) ,
+\]
+and \(\|\sigma\|_r\le C\|\omega\|_r\). So (4) follows from (1).
+
+\emph{The case \(\gamma>0\).} We apply (4) to \(\omega(w)=\psi_x^\varepsilon(p+2^{-k}w)\). Since \(2^{-k}\le\varepsilon\), we have \(\|\omega\|_r\le C\varepsilon^{-n}\|\psi\|_r\). At most \(C(2^k\varepsilon)^n\) of the numbers \(u_{pq}(\psi_x^\varepsilon)\) are different from \(0\). So
+\[
+|D_k(\psi_x^\varepsilon)|\le C\,2^{-k\gamma}\,\|\psi\|_r\qquad(k\ge m) .
+\]
+Every test function on \(X\) is a finite sum of functions \(\psi_x^\varepsilon\). So the distributions \(S_k\) converge to a distribution \(f\), and \(f-F_x=(S_m-F_x)+\sum_{k\ge m}D_k\). With (3) we get (2).
+
+\emph{The case \(\gamma\le0\).} Now \(r\ge1\), and the sequence \(S_k\) need not converge. Therefore we subtract smooth functions \(M_k\) from the distributions \(D_k\). We choose functions \(\vartheta_\beta\in C_c^\infty(B)\), \(|\beta|<r\), such that the integral of \(w^\kappa\vartheta_\beta(w)\) is \(1\) for \(\kappa=\beta\) and \(0\) for all other \(\kappa\) with \(|\kappa|<r\). This is possible, because the functions \(w^\kappa\) are linearly independent on \(B\). If the ball \(|y-p|\le\sqrt n\,2^{-k}\) is contained in \(X\), let
+\[
+M_{pq}(y)=2^{kn}\sum_{|\beta|<r}u_{pq}\bigl((2^k(\,\cdot\,-p))^\beta\bigr)\,\vartheta_\beta(2^k(y-p)) .
+\]
+For the other \(p\) let \(M_{pq}=0\). Let \(M_k\) be the sum of all \(M_{pq}\). The distributions \(u_{pq}\) and \(M_{pq}\) have the same values at all polynomials of degree less than \(r\), and by (4) \(|M_{pq}|\le C2^{-k\gamma}\). Let \(k\ge m\), and let \(P\) be the Taylor polynomial of \(\psi_x^\varepsilon\) at \(p\) of degree \(r-1\). By Taylor's formula the function \(\omega(w)=(\psi_x^\varepsilon-P)(p+2^{-k}w)\) satisfies \(\|\omega\|_r\le C\varepsilon^{-n}(2^{-k}/\varepsilon)^r\|\psi\|_r\). So
+\[
+|(u_{pq}-M_{pq})(\psi_x^\varepsilon)|=|(u_{pq}-M_{pq})(\psi_x^\varepsilon-P)|\le C\,2^{-k(n+\gamma)}\,\varepsilon^{-n}\,(2^{-k}/\varepsilon)^r\,\|\psi\|_r ,
+\]
+and the sum over \(p\) and \(q\) is
+\[
+|(D_k-M_k)(\psi_x^\varepsilon)|\le C\,2^{-k\gamma}\,(2^{-k}/\varepsilon)^r\,\|\psi\|_r\qquad(k\ge m) .
+\]
+Since \(r+\gamma>0\), the series \(f=S_0+\sum_{k\ge0}(D_k-M_k)\) converges in \(\mathcal D'(X)\). We have
+\[
+f-F_x=(S_m-F_x)-\sum_{k<m}M_k+\sum_{k\ge m}(D_k-M_k) .
+\]
+The value of the last sum at \(\psi_x^\varepsilon\) is at most \(C\varepsilon^\gamma\|\psi\|_r\). Near \(K\) we have \(|M_k|\le C2^{-k\gamma}\) for all \(k\). So the functions \(\sum_{k<m}M_k\) are bounded there by \(C\varepsilon^\gamma\) if \(\gamma<0\), and by \(C(1+\log\frac1\varepsilon)\) if \(\gamma=0\). With (3) we get (2). In both cases \(f\) is a linear function of the family \((F_x)\).
+
+(b) Let \(u\) be the difference of two such distributions. Then \(u(\psi_x^\varepsilon)\to0\) for \(\varepsilon\to0\), uniformly for \(x\) in compact sets. But by \unitnumber{ma:finite-test-mollifier-approximation-cauchy}{Theorem}(a) these functions of \(x\) converge to \((\int\psi\,dx)\,u\) in the sense of distributions. So \(u=0\).
+
+(c) Let \(|x-y|\le\varepsilon\). Then \(\psi_x^\varepsilon=\omega_y^{2\varepsilon}\) with \(\omega(w)=2^n\psi\bigl(2w+\frac{y-x}\varepsilon\bigr)\). This function belongs to \(C_c^\infty(B)\), and \(\|\omega\|_r\le2^{n+r}\|\psi\|_r\). So for small \(\varepsilon\)
+\[
+|(F_y-F_x)(\psi_x^\varepsilon)|\le|(f-F_x)(\psi_x^\varepsilon)|+|(f-F_y)(\omega_y^{2\varepsilon})|\le C\,\varepsilon^\gamma\,\|\psi\|_r .
+\]
+\end{proof}
+
+If \(\gamma>0\), then the proof also gives a bound for the constant in (2): it is at most \(C'C_1\), where \(C_1\) is the constant in (1) for the neighbourhood \(K'\), and \(C'\) and the new \(\varepsilon_0\) do not depend on the family \((F_x)\). If \(\gamma\le0\), then \(f\) is not unique, because we can add every distribution \(g\) with \(|g(\psi_x^\varepsilon)|\le C\varepsilon^\gamma\|\psi\|_r\). If we change the coordinates, then \(\psi_x^\varepsilon\) becomes a function \(\omega_x^{c\varepsilon}\) with \(\|\omega\|_r\le C\|\psi\|_r\). So the condition (1) does not depend on the coordinates. Therefore the theorem is true on manifolds: we apply it in coordinate patches and put the results together with a partition of unity.
+
+\begin{example}[{The reconstruction theorem for polynomials, and a family without a distribution}\unittag{0K67}]\label{ma:the-reconstruction-theorem-for-polynomials-and-a-family-without-a-distribution}
+(1) Let \(\gamma>0\), and let \(F_x\) be a polynomial of degree less than \(\gamma\) for every \(x\in X\). We set \(f_\kappa(x)=\partial^\kappa F_x(x)\). Then
+\[
+F_y(x+\varepsilon w)-F_x(x+\varepsilon w)=\sum_{|\kappa|<\gamma}\bigl(\partial^\kappa F_y(x)-f_\kappa(x)\bigr)\,\varepsilon^{|\kappa|}\,\frac{w^\kappa}{\kappa!} .
+\]
+On a space of polynomials in \(w\) of bounded degree all norms are equivalent. So (1) says that \(|f_\kappa(x)-\partial^\kappa F_y(x)|\le C|x-y|^{\gamma-|\kappa|}\) for \(|\kappa|<\gamma\) and \(x,y\in K\), \(|x-y|\le\varepsilon_0\). It follows that \(f_0\) has the continuous derivatives \(\partial^\kappa f_0=f_\kappa\), and that \(|f_0(z)-F_x(z)|\le C|z-x|^\gamma\). Hence \(f=f_0\), and \(F_x\) is the Taylor polynomial of \(f\) at \(x\). This is the converse of Taylor's formula.
+
+(2) For \(\gamma=0\) the logarithm in (2) is necessary. Let \(F_x(y)=\log\frac1{|x-y|}\) on \(\mathbb R^n\). For \(|x-y|\le\varepsilon\) and \(a=(y-x)/\varepsilon\) we have
+\[
+(F_y-F_x)(\psi_x^\varepsilon)=\int\bigl(\log|w|-\log|w-a|\bigr)\,\psi(w)\,dw ,
+\]
+and this is bounded by \(C\|\psi\|_0\). So (1) is true with \(\gamma=0\) and \(r=1\). Let \(\psi\ge0\) and \(\int\psi\,dx=1\). Then \(F_x(\psi_x^\varepsilon)\ge\log\frac1\varepsilon\). If \((f-F_x)(\psi_x^\varepsilon)\) were bounded for \(x\in K\) and \(\varepsilon\to0\), then \(f(\psi_x^\varepsilon)\) would converge to \(\infty\) uniformly on \(K\). But these functions of \(x\) converge to \(f\) in the sense of distributions.
+\end{example}
+\unitrefs{\cite{MA.1.11:CaZa20}}
+
+\subsection*{One test function is enough}
+
+In applications one would like to test only one function \(\varphi\) in place of all functions \(\psi\). This is possible by the following lemma.
+
+\begin{lemma}[{All test functions from one test function}\unittag{0K68}]\label{ma:all-test-functions-from-one-test-function}
+Let \(\varphi\in C_c^\infty(B)\) with \(\int\varphi\,dx\ne0\), and let \(r\ge1\) be an integer. There are numbers \(\lambda_1,\dots,\lambda_r\in(0,\frac14]\) and \(C\) such that for every distribution \(u\) on the ball \(|x|<3\)
+\[
+|u(\psi)|\le C\,\|\psi\|_r\,\sum_{k=0}^\infty2^{-kr}\,\max_i\,\sup_{|z|\le2}\bigl|u\bigl(\varphi_z^{2^{-k}\lambda_i}\bigr)\bigr|\qquad(\psi\in C_c^\infty(B)) .
+\]
+\end{lemma}
+\unitrefs{\cite{MA.1.11:CaZa20}}
+\begin{proof}
+We may assume that \(\int\varphi\,dx=1\). Let \(\lambda_1,\dots,\lambda_r\in(0,\frac14]\) be different numbers. There are numbers \(a_1,\dots,a_r\) with \(\sum a_i=1\) and \(\sum a_i\lambda_i^j=0\) for \(1\le j<r\). The function \(\eta=\sum a_i\varphi_0^{\lambda_i}\) vanishes for \(|x|\ge\frac14\). We have \(\int\eta\,dx=1\) and \(\int x^\beta\eta\,dx=0\) for \(0<|\beta|<r\). Let \(h_k(z)=u(\eta_z^{2^{-k}})\) and
+\[
+a_k(x)=\int h_k(z)\,\eta_x^{2^{1-k}}(z)\,dz\qquad(k\ge0,\ |x|\le1) .
+\]
+Then \(a_k(x)=u(\varrho_x^{2^{-k}})\), where \(\varrho\) is the convolution of \(\eta\) and \(\eta_0^2\). By \unitnumber{ma:finite-test-mollifier-approximation-cauchy}{Theorem} \(\int a_k\psi\,dx\to u(\psi)\) for \(k\to\infty\). Since the convolution is commutative, we can exchange the two scales in \(a_{k+1}\), and we get
+\[
+a_{k+1}(x)-a_k(x)=\int h_k(z)\,\theta_k(z-x)\,dz,\qquad\theta_k=\eta_0^{2^{-k-1}}-\eta_0^{2^{1-k}} .
+\]
+The integrals of \(w^\beta\theta_k(w)\) are \(0\) for all \(\beta\) with \(|\beta|<r\). So by Taylor's formula the function \(g_k(z)=\int\theta_k(z-x)\psi(x)\,dx\) is bounded by \(C2^{-kr}\|\psi\|_r\), and it vanishes for \(|z|\ge\frac32\). The sum of \(\int a_0\psi\,dx\) and of the integrals \(\int h_kg_k\,dz\) for all \(k\ge0\) is \(u(\psi)\). This proves the lemma, because \(|h_k(z)|\le\sum|a_i|\,|u(\varphi_z^{2^{-k}\lambda_i})|\).
+\end{proof}
+
+If we move the origin to \(x\) and change the scale, we get the estimate of \(u(\psi_x^\varepsilon)\) by the numbers \(u(\varphi_z^{2^{-k}\lambda_i\varepsilon})\) with \(|z-x|\le2\varepsilon\).
+
+\begin{theorem}[{It is enough to test with one function}\unittag{0K69}]\label{ma:it-is-enough-to-test-with-one-function}
+Let \(\varphi\in C_c^\infty(B)\) with \(\int\varphi\,dx\ne0\).
+\begin{enumerate}
+\item[(a)] Let \(\alpha\le0\) and \(\gamma\ge\alpha\). Suppose that for every \(K\) there are \(C\) and \(\varepsilon_0\) with
+\[
+|(F_y-F_x)(\varphi_x^\varepsilon)|\le C\,\varepsilon^\alpha\,(|x-y|+\varepsilon)^{\gamma-\alpha}\tag{5}
+\]
+for all \(x,y\in K\) with \(|x-y|\le\varepsilon_0\) and \(0<\varepsilon\le\varepsilon_0\). Then (1) is true for every integer \(r>-\alpha\). Conversely, (1) with \(r>-\gamma\) implies (5) with \(\alpha=-n-r\).
+\item[(b)] Let \(\alpha<0\), let \(u\) be a distribution on \(X\), and suppose that for every \(K\) there are \(C\) and \(\varepsilon_0\) with \(|u(\varphi_x^\varepsilon)|\le C\varepsilon^\alpha\) for \(x\in K\) and \(0<\varepsilon\le\varepsilon_0\). Let \(r\) be an integer with \(r>-\alpha\). Then for every \(K\) there are \(C\) and \(\varepsilon_0\) with
+\[
+|u(\psi_x^\varepsilon)|\le C\,\varepsilon^\alpha\,\|\psi\|_r\qquad(x\in K,\ 0<\varepsilon\le\varepsilon_0,\ \psi\in C_c^\infty(B)) .\tag{6}
+\]
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{MA.1.11:CaZa20}}
+\begin{proof}
+(b) follows from \unitnumber{ma:all-test-functions-from-one-test-function}{Lemma}, because \(\sum_k2^{-kr}(2^{-k}\varepsilon)^\alpha\le C\varepsilon^\alpha\) for \(r>-\alpha\). (a) Let \(|x-y|\le\varepsilon\) and \(u=F_y-F_x\). For \(|z-x|\le2\varepsilon\) and \(\delta\le\varepsilon\) we have
+\[
+|u(\varphi_z^\delta)|\le|(F_y-F_z)(\varphi_z^\delta)|+|(F_x-F_z)(\varphi_z^\delta)|\le C\,\delta^\alpha\,\varepsilon^{\gamma-\alpha} .
+\]
+\unitnumber{ma:all-test-functions-from-one-test-function}{Lemma} gives \(|u(\psi_x^\varepsilon)|\le C\|\psi\|_r\sum_k2^{-kr}2^{-k\alpha}\varepsilon^\gamma\le C\varepsilon^\gamma\|\psi\|_r\). For the converse let \(\delta=|x-y|+\varepsilon\). Then \(\varphi_x^\varepsilon=\omega_x^\delta\) with \(\omega(w)=(\delta/\varepsilon)^n\varphi(\delta w/\varepsilon)\) and \(\|\omega\|_r\le(\delta/\varepsilon)^{n+r}\|\varphi\|_r\). So the left side of (5) is at most \(C(\delta/\varepsilon)^{n+r}\delta^\gamma\) for small \(\delta\).
+\end{proof}
+
+\subsection*{Hölder spaces with negative exponents}
+
+For \(\alpha<0\) let \(C^\alpha(X)\) be the space of all distributions \(u\) on \(X\) for which (6) is true, where \(r\) is the smallest integer with \(r>-\alpha\). For \(\alpha>0\), \(\alpha\notin\mathbb N\), let \(C^\alpha(X)\) be the space of all functions \(f\) on \(X\) that have continuous derivatives of order \(j\) for all \(j<\alpha\), such that the derivatives of the largest order \(j<\alpha\) are H\"older continuous with the exponent \(\alpha-j\) on every compact set. For every \(K\) the best constant in (6) is a seminorm on \(C^\alpha(X)\), if we fix \(\varepsilon_0\). For \(\alpha>0\) we use the maximum of the derivatives and the best constant in the condition of H\"older on \(K\). Convergence in \(C^\alpha(X)\) means convergence in all these seminorms.
+
+For example, \(\delta\in C^{-n}(\mathbb R^n)\). For \(\alpha<0\) and \(a\in C^\infty(X)\) the maps \(u\mapsto au\) and \(u\mapsto\partial_ju\) are continuous from \(C^\alpha(X)\) to \(C^\alpha(X)\) and to \(C^{\alpha-1}(X)\), since \((au)(\psi_x^\varepsilon)=u\bigl((a(x+\varepsilon\,\cdot\,)\psi)_x^\varepsilon\bigr)\) and \((\partial_ju)(\psi_x^\varepsilon)=-\varepsilon^{-1}u((\partial_j\psi)_x^\varepsilon)\).
+
+\begin{proposition}[{Hölder continuity and Hölder spaces of negative order}\unittag{0K6A}]\label{ma:holder-continuity-and-holder-spaces-of-negative-order}
+Let \(0<\beta<1\). A distribution \(v\) on \(X\) is a function in \(C^\beta(X)\) if and only if \(\partial_jv\in C^{\beta-1}(X)\) for \(j=1,\dots,n\). If \(v\in C^\beta(X)\) and \(|\partial_jv(\psi_x^\varepsilon)|\le A\,\varepsilon^{\beta-1}\|\psi\|_1\) for all \(j\), all \(\psi\in C_c^\infty(B)\), all \(x\) on the segment from \(s\) to \(t\) and \(0<\varepsilon\le|s-t|\), then \(|v(s)-v(t)|\le CA\,|s-t|^\beta\) with a number \(C\) that depends only on \(n\) and \(\beta\).
+\end{proposition}
+\begin{proof}
+If \(v\in C^\beta(X)\), then \(\partial_jv(\psi_x^\varepsilon)=-\varepsilon^{-1}\int(v(y)-v(x))(\partial_j\psi)_x^\varepsilon(y)\,dy=O(\varepsilon^{\beta-1})\|\psi\|_1\). Conversely, let \(\partial_jv\in C^{\beta-1}(X)\) for all \(j\). We choose \(\psi\in C_c^\infty(B)\) with \(\int\psi\,dx=1\). Let \(\psi_{(j)}(w)=w_j\psi(w)\). The derivative of \(\psi_x^\varepsilon(y)\) with respect to \(\varepsilon\) is \(-\sum_j\partial_{y_j}(\psi_{(j)})_x^\varepsilon(y)\). So
+\[
+\frac d{d\varepsilon}\,v(\psi_x^\varepsilon)=\sum_j\partial_jv\bigl((\psi_{(j)})_x^\varepsilon\bigr),\qquad\frac\partial{\partial x_j}\,v(\psi_x^\varepsilon)=\partial_jv(\psi_x^\varepsilon) .
+\]
+The first derivative is \(O(\varepsilon^{\beta-1})\). So the functions \(x\mapsto v(\psi_x^\varepsilon)\) converge uniformly on compact sets, their limit is \(v\), and \(|v(x)-v(\psi_x^\varepsilon)|\le CA\varepsilon^\beta\) if \(A\) is the constant in the estimate of the \(\partial_jv\). The second derivative gives \(|v(\psi_s^\varepsilon)-v(\psi_t^\varepsilon)|\le CA\,|s-t|\,\varepsilon^{\beta-1}\). For \(\varepsilon=|s-t|\) we get the last statement, and it shows that \(v\in C^\beta(X)\).
+\end{proof}
+
+\subsection*{Products}
+
+By \unitnumber{ma:the-product-of-a-distribution-of-order-k-with-a-function-of-class-c-k}{Theorem} a distribution of order at most \(k\) can be multiplied by functions in \(C^k(X)\). If we measure the singularity by the spaces \(C^\beta(X)\), then we need fewer derivatives.
+
+\begin{theorem}[{Young's product of a function and a distribution}\unittag{0K6B}]\label{ma:young-s-product-of-a-function-and-a-distribution}
+Let \(\alpha>0\), \(\alpha\notin\mathbb N\), and \(\beta<0\). Let \(r\) be the smallest integer with \(r>-\beta\). For \(f\in C^\alpha(X)\) let \(T_xf(y)=\sum_{|\kappa|<\alpha}\partial^\kappa f(x)\,(y-x)^\kappa/\kappa!\).
+\begin{enumerate}
+\item[(a)] Let \(\alpha+\beta>0\). For \(f\in C^\alpha(X)\) and \(g\in C^\beta(X)\) there is exactly one distribution \(fg\) on \(X\) such that for every \(K\) there are \(C\) and \(\varepsilon_0\) with
+\[
+\bigl|\bigl(fg-(T_xf)g\bigr)(\psi_x^\varepsilon)\bigr|\le C\,\varepsilon^{\alpha+\beta}\,\|\psi\|_r\tag{7}
+\]
+for all \(x\in K\), \(0<\varepsilon\le\varepsilon_0\) and \(\psi\in C_c^\infty(B)\). The map \((f,g)\mapsto fg\) is bilinear and continuous from \(C^\alpha(X)\times C^\beta(X)\) to \(C^\beta(X)\). For \(f\in C^\infty(X)\) it is the usual product.
+\item[(b)] Let \(\alpha+\beta>0\). With the regularizations of Theorem~\textup{\unitlink{ma:finite-test-mollifier-approximation-cauchy}{\ref*{ma:finite-test-mollifier-approximation-cauchy}}} we have \((f*\rho_\varepsilon)(g*\rho_\varepsilon)\to fg\) in the sense of distributions. If \(f\in C^k(X)\) and the order of \(g\) is at most \(k\), then \(fg\) is the product of Theorem~\textup{\unitlink{ma:the-product-of-a-distribution-of-order-k-with-a-function-of-class-c-k}{\ref*{ma:the-product-of-a-distribution-of-order-k-with-a-function-of-class-c-k}}}. If \(\alpha+\beta>1\), then \(\partial_j(fg)=(\partial_jf)g+f\,\partial_jg\).
+\item[(c)] Let \(\alpha+\beta\le0\). There are trigonometric polynomials \(f_N\) and \(g_N\) on \(\mathbb R\) with \(f_N\to0\) in \(C^\alpha(\mathbb R)\), \(g_N\to0\) in \(C^\beta(\mathbb R)\) and \(f_Ng_N\to1\) in \(\mathcal D'(\mathbb R)\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Let \(|x-y|\le\varepsilon\) and \(Q(w)=(T_yf-T_xf)(x+\varepsilon w)\). By Taylor's formula for \(\partial^\kappa f\) the numbers \(\partial^\kappa(T_yf)(x)-\partial^\kappa f(x)\) are \(O(|x-y|^{\alpha-|\kappa|})\). So the coefficients of the polynomial \(Q\) are \(O(\varepsilon^\alpha)\), and with \(F_x=(T_xf)g\) we get
+\[
+|(F_y-F_x)(\psi_x^\varepsilon)|=|g((Q\psi)_x^\varepsilon)|\le C\,\varepsilon^\beta\,\|Q\psi\|_r\le C\,\varepsilon^{\alpha+\beta}\,\|\psi\|_r .
+\]
+Therefore \unitnumber{ma:the-reconstruction-theorem}{Theorem} gives the distribution \(fg\) and its uniqueness. The constants are products of a seminorm of \(f\) and a seminorm of \(g\). The same is true for the constant in the estimate \(|((T_xf)g)(\psi_x^\varepsilon)|\le C\varepsilon^\beta\|\psi\|_r\). So \(fg\in C^\beta(X)\), and the bilinear map is continuous. If \(f\) is smooth, then the functions \(w\mapsto(f-T_xf)(x+\varepsilon w)\) are \(O(\varepsilon^\alpha)\) in \(C^r(\overline B)\), and so the usual product satisfies (7).
+
+(b) Let \(\alpha'<\alpha\) and \(\beta'<\beta\) be close to \(\alpha\) and \(\beta\). It is enough to consider these distributions on an open set \(Z\) whose closure is a compact subset of \(X\). We show that \(f*\rho_\delta\to f\) in \(C^{\alpha'}(Z)\) and \(g*\rho_\delta\to g\) in \(C^{\beta'}(Z)\) for \(\delta\to0\). The derivatives of \(f*\rho_\delta-f\) of the largest order are \(O(\delta^a)\) with \(a=\alpha-j\), and their H\"older constants for the exponent \(a\) are bounded. So the H\"older constants for a smaller exponent \(a'\) are \(O(\delta^{a-a'})\). For \(g\) we use \unitnumber{ma:it-is-enough-to-test-with-one-function}{Theorem}(b) and one function \(\varphi\). We have
+\[
+|(g*\rho_\delta-g)(\varphi_x^\varepsilon)|\le\int|\rho_\delta(h)|\,|g(\varphi_{x-h}^\varepsilon-\varphi_x^\varepsilon)|\,dh\le C\min(1,\delta/\varepsilon)\,\varepsilon^\beta ,
+\]
+because \(\varphi_{x-h}^\varepsilon-\varphi_x^\varepsilon\) is \((\varphi(\,\cdot\,+h/\varepsilon)-\varphi)_x^\varepsilon\). The right side is at most \(C\delta^{\beta-\beta'}\varepsilon^{\beta'}\) if \(\beta-\beta'\le1\).
+
+The product of \(f\) and \(g\) for the exponents \(\alpha'\) and \(\beta'\) is the same as for \(\alpha\) and \(\beta\), because \(fg\) satisfies the condition (7) for \(\alpha'\) and \(\beta'\) too. So the first statement of (b) follows from the continuity in (a). If \(f\in C^k(X)\) and the order of \(g\) is at most \(k\), then \((f*\rho_\delta)g\) converges to the product of \unitnumber{ma:the-product-of-a-distribution-of-order-k-with-a-function-of-class-c-k}{Theorem}. The product rule is true for smooth functions, and we can take the limit in it, because \(\partial_jf\in C^{\alpha-1}(X)\) and \(\partial_jg\in C^{\beta-1}(X)\).
+
+(c) Let
+\[
+f_N(x)=N^{-1/2}\sum_{j=1}^N2^{-\alpha j}\cos(2^jx),\qquad g_N(x)=2N^{-1/2}\sum_{j=1}^N2^{\alpha j}\cos(2^jx) .
+\]
+Let \(i\) be the largest integer with \(i<\alpha\). The derivative of order \(i\) of \(f_N\) satisfies
+\[
+|f_N^{(i)}(x)-f_N^{(i)}(y)|\le N^{-1/2}\sum_j2^{(i-\alpha)j}\min(2,2^j|x-y|)\le CN^{-1/2}|x-y|^{\alpha-i} .
+\]
+So \(f_N\to0\) in \(C^\alpha(\mathbb R)\). If we integrate by parts, then we get for every integer \(r>\alpha\)
+\[
+|g_N(\psi_x^\varepsilon)|\le CN^{-1/2}\sum_j2^{\alpha j}\min\bigl(1,(2^j\varepsilon)^{-r}\bigr)\|\psi\|_r\le CN^{-1/2}\varepsilon^{-\alpha}\|\psi\|_r .
+\]
+Since \(\beta\le-\alpha\), the functions \(g_N\) converge to \(0\) in \(C^\beta(\mathbb R)\). The product is
+\[
+f_Ng_N=1+\frac1N\sum_{j=1}^N\cos(2^{j+1}x)+\frac1N\sum_{j\ne l}2^{\alpha(l-j)}\bigl(\cos((2^j+2^l)x)+\cos((2^j-2^l)x)\bigr) .
+\]
+We multiply by a test function and integrate. For every \(M\) the terms with \(\max(j,l)=i\) in the last sum are \(O(2^{\alpha i-Mi})\) then. So the last two terms converge to \(0\) in \(\mathcal D'(\mathbb R)\).
+\end{proof}
+
+By (c) there is no continuous product for the exponents with \(\alpha+\beta\le0\). The proof of (a) shows that (1) is true for the family \((T_xf)g\) also in this case. So \unitnumber{ma:the-reconstruction-theorem}{Theorem} still gives distributions that look like \((T_xf)g\) near every point \(x\). But they are not unique, and none of them can be called the product.
+
+\subsection*{Young's integral}
+
+\begin{corollary}[{Young's integral}\unittag{0K6C}]\label{ma:young-s-integral}
+Let \(I\subseteq\mathbb R\) be an open interval, \(0<\alpha,\beta<1\) and \(\alpha+\beta>1\). Let \(f\in C^\alpha(I)\), \(g\in C^\beta(I)\), and let \(J\) be a primitive of the distribution \(fg'\) in Theorem~\textup{\unitlink{ma:young-s-product-of-a-function-and-a-distribution}{\ref*{ma:young-s-product-of-a-function-and-a-distribution}}}. Then \(J\in C^\beta(I)\), and for every compact interval \(K\subset I\) there is a number \(C\) with
+\[
+|J(t)-J(s)-f(s)(g(t)-g(s))|\le C\,|t-s|^{\alpha+\beta}\qquad(s,t\in K) .\tag{8}
+\]
+Up to a constant \(J\) is the only function with this property. For \(a<b\) in \(I\) the sums \(\sum_if(s_i)(g(t_i)-g(t_{i-1}))\) with \(a=t_0<\dots<t_N=b\) and \(t_{i-1}\le s_i\le t_i\) converge to \(J(b)-J(a)\) if the largest of the numbers \(t_i-t_{i-1}\) converges to \(0\).
+\end{corollary}
+\begin{proof}
+We have \(g'\in C^{\beta-1}(I)\) and \(\alpha+\beta-1>0\). So \(fg'\in C^{\beta-1}(I)\) is defined, and \(J\in C^\beta(I)\) by \unitnumber{ma:holder-continuity-and-holder-spaces-of-negative-order}{Proposition}. For \(s\in K\) let \(v=J-f(s)g\). If \(|x-s|\le|t-s|\) and \(\varepsilon\le|t-s|\), then
+\[
+v'(\psi_x^\varepsilon)=\bigl(fg'-f(x)g'\bigr)(\psi_x^\varepsilon)+(f(x)-f(s))\,g'(\psi_x^\varepsilon)
+\]
+is \(O(\varepsilon^{\alpha+\beta-1}+|t-s|^\alpha\varepsilon^{\beta-1})\|\psi\|_1\). This is \(O(|t-s|^\alpha\,\varepsilon^{\beta-1})\|\psi\|_1\), and \unitnumber{ma:holder-continuity-and-holder-spaces-of-negative-order}{Proposition} gives \(|v(t)-v(s)|\le C|t-s|^{\alpha+\beta}\), first for small \(|t-s|\) and then for all \(s,t\in K\). If \(J\) and \(\tilde J\) have the property (8), then the derivative of \(J-\tilde J\) is \(0\) everywhere. In (8) we can replace \(f(s)\) by \(f(s')\) with \(s'\) between \(s\) and \(t\), because \((f(s')-f(s))(g(t)-g(s))=O(|t-s|^{\alpha+\beta})\). So the difference between the sum and \(J(b)-J(a)\) is at most \(C\sum_i(t_i-t_{i-1})^{\alpha+\beta}\le C(b-a)\max_i(t_i-t_{i-1})^{\alpha+\beta-1}\).
+\end{proof}
+
+We write \(\int_a^bf\,dg\) for \(J(b)-J(a)\). This is \emph{Young's integral}. For \(f=g\) we need \(\alpha>\frac12\). Almost all paths of the Brownian motion are H\"older continuous only with exponents \(\alpha<\frac12\). For such functions the integral is not determined by \(f\) and \(g\) alone. In Lyons' theory of rough paths one prescribes the integrals of some functions, and then the other ones are determined.
+
+Hairer's theory does the same in several variables. For example, let \(\xi\) be white noise on \(\mathbb R\times\mathbb R^3\), periodic in the last three variables. This is a random distribution (compare \unitnumber{ma:white-noise-as-a-random-distribution}{Example}). In the equation \(\partial_tu=\Delta u-u^3+\xi\) the solution \(u\) is not a function, and the term \(u^3\) has no meaning. One prescribes a finite number of products that are built from \(\xi\); here constants have to be subtracted that become infinite if a regularization is removed. Near every point \(x\) one looks for an expansion of \(u\) in which these distributions take the place of the monomials. By multiplication one gets a family \((F_x)\) for \(u^3\). It satisfies the condition (1) with \(\gamma>0\) if we use the scale \(\varepsilon^2\) for \(t\) and the scale \(\varepsilon\) for the other variables, as the operator \(\partial_t-\Delta\) demands. \unitnumber{ma:the-reconstruction-theorem}{Theorem} is true for these scales too, with the same proof, and it makes a distribution out of the family \cite[{Sections~1 and~9.4}]{MA.1.11:Hai14}.
+
+\subsection*{Notes}
+\unitnumber{ma:the-reconstruction-theorem}{Theorem}(a) is Hairer's reconstruction theorem \cite[{Theorem~3.10}]{MA.1.11:Hai14}. He states it for the families of his theory and proves it with wavelets; the logarithm for \(\gamma=0\) is missing there, see \cite[{Remark~5.6}]{MA.1.11:CaZa20}. Caravenna and Zambotti \cite{MA.1.11:CaZa20} found the form without this theory, with the condition (5). From their paper we have part (c), \unitnumber{ma:all-test-functions-from-one-test-function}{Lemma} with its proof and \unitnumber{ma:it-is-enough-to-test-with-one-function}{Theorem} \cite[{Theorems~6.1 and~12.4, Proposition~13.1}]{MA.1.11:CaZa20}, and \unitnumber{ma:the-reconstruction-theorem-for-polynomials-and-a-family-without-a-distribution}{Example}(2). They prove (a) with the functions \(a_k\) of the lemma, and they assume that \(F_x(\varphi)\) is a measurable function of \(x\). Zorin-Kranich \cite{MA.1.11:Zor23} has an estimate at one point \(x\) that gives the theorem in other function spaces. A proof with the heat kernel is in \cite{MA.1.11:Hos25}. We do not know a source for the condition in the form (1) and for the proof with the sums \(S_k\); Singh and Teichmann use partitions of unity for families of smooth functions \cite[{Section~4}]{MA.1.11:SiTe18}. For manifolds see also \cite{MA.1.11:RiSc21}.
+
+The product in \unitnumber{ma:young-s-product-of-a-function-and-a-distribution}{Theorem} is classical. It can be constructed with Bony's paraproducts \cite{MA.1.11:Bon81}. The proof with the family \((T_xf)g\) is the one in \cite[{Proposition~4.14}]{MA.1.11:Hai14} and \cite[{Theorem~14.1}]{MA.1.11:CaZa20}. \unitnumber{ma:young-s-integral}{Corollary} is due to L.~C. Young \cite{MA.1.11:You36}, for functions of finite \(p\)-variation. The existence of \(J\) also follows from the sewing lemma of Gubinelli \cite{MA.1.11:Gub04} and of Feyel and de La Pradelle \cite{MA.1.11:FeLP06}, which is the reconstruction theorem for \(n=1\) and \(\gamma>0\) in another form.
+
+\section[{Recent results and open questions\finmark}]{Recent results and open questions}\label{ma:MA.1.11:n-dist_outlook}
+
+In this section we describe how distributions occur in some results of the year 2026, and we collect questions that this book leaves open. The state is that of December 2026. Two theorems are proved in full: the formula that connects the zeros of the zeta function with the prime numbers, and a theorem that turns a question of Pompeiu about integrals into a boundary problem. Many of the new results were found by computer programs. Some of their proofs have been checked by the proof assistant Lean, and only a few have been accepted by a journal. In every case we say what we know about this. No proof in the other sections depends on these results.
+
+\subsection*{The zeros of the zeta function}
+
+Let \(\xi(s)=\frac12s(s-1)\,\pi^{-s/2}\,\Gamma(\frac s2)\,\zeta(s)\). By \unitnumber{ma:the-functional-equation-of-riemann-s-zeta-function}{Example} this is an entire function with \(\xi(1-s)=\xi(s)\). For \(\operatorname{Re}s>1\) the product \(\zeta(s)=\prod_p(1-p^{-s})^{-1}\) over all prime numbers \(p\) is not \(0\). So all zeros of \(\xi\) lie in the strip \(0\le\operatorname{Re}s\le1\). We write them in the form \(\frac12+i\gamma\). Then \(\gamma\) runs through a sequence of complex numbers with \(|\operatorname{Im}\gamma|\le\frac12\), in which every number occurs as often as the multiplicity of the zero says. The numbers \(\gamma\) and \(-\gamma\) occur equally often. The \emph{Riemann hypothesis} says that all \(\gamma\) are real.
+
+Let \(\Lambda(n)=\log p\) if \(n\) is a power \(p^k\), \(k\ge1\), of a prime number \(p\), and \(\Lambda(n)=0\) for all other integers \(n\ge1\). Let \(C_0\) be Euler's constant.
+
+\begin{theorem}[{The zeros of the zeta function and the prime numbers: the explicit formula (Riemann, von Mangoldt, Guinand, Weil)}\unittag{0K6D}]\label{ma:the-zeros-of-the-zeta-function-and-the-prime-numbers-the-explicit-formula}
+The series \(W=\sum_\gamma e^{i\gamma x}\) converges in \(\mathcal D'(\mathbb R)\), and
+\[
+W=e^{x/2}+e^{-x/2}-\sum_{n=2}^\infty\frac{\Lambda(n)}{\sqrt n}\,(\delta_{\log n}+\delta_{-\log n})-(C_0+\log4\pi)\,\delta-T ,\tag{1}
+\]
+where
+\[
+T(\varphi)=\int_0^\infty\frac{e^{x/2}\bigl(\varphi(x)+\varphi(-x)\bigr)-2\varphi(0)}{e^x-e^{-x}}\,dx .
+\]
+\end{theorem}
+\unitrefs{\cite{MA.1.11:Weil52}; \cite{MA.1.11:Guin48}}
+
+On \(\mathbb R\setminus\{0\}\) the distribution \(T\) is the function \(e^{|x|/2}/(e^{|x|}-e^{-|x|})\). So \(W\) is a smooth function outside \(0\) and the points \(\pm\log n\), where \(n\) is a power of a prime number.
+
+\begin{proof}
+From \(\zeta(s)=\frac s{s-1}-s\int_1^\infty(x-\lfloor x\rfloor)\,x^{-s-1}dx\) we see that \((s-1)\zeta(s)\) is bounded by a multiple of \(1+|s|^2\) for \(\operatorname{Re}s\ge\frac12\). With Stirling's formula and \(\xi(s)=\xi(1-s)\) it follows that the order of the entire function \(\xi\) is at most \(1\). The function \(\Xi(z)=\xi(\frac12+z)\) is even. So \(\Xi(z)=G(z^2)\), and the order of the entire function \(G\) is at most \(\frac12\). We have \(G(0)\ne0\), because \((1-2^{1-s})\zeta(s)=1-2^{-s}+3^{-s}-\cdots>0\) for \(0<s<1\). The zeros of \(G\) are the numbers \(-\gamma^2\), one for every pair \(\{\gamma,-\gamma\}\). By Hadamard's theorem \(\sum_\gamma|\gamma|^{-b}<\infty\) for all \(b>1\), and \(G(w)\) is \(G(0)\) times the product of the factors \(1+w/\gamma^2\). The logarithmic derivative is
+\[
+\frac{\Xi'(z)}{\Xi(z)}=\sum_\gamma\frac z{z^2+\gamma^2} .\tag{2}
+\]
+
+Let \(\varphi\in C_c^\infty(\mathbb R)\). We integrate by parts twice and get
+\[
+\int_0^\infty\cos(\gamma x)\,\varphi(x)\,dx=-\frac1{\gamma^2}\Bigl(\varphi'(0)+\int_0^\infty\cos(\gamma x)\,\varphi''(x)\,dx\Bigr) .
+\]
+Since the numbers \(\operatorname{Im}\gamma\) are bounded, the sum \(W_+(\varphi)\) of these integrals over all \(\gamma\) converges absolutely, and it defines a distribution \(W_+\) with support in \([0,\infty)\). In the same way the series \(W\) converges. Since the sequence of the \(\gamma\) is symmetric, we have \(W(\varphi)=W_+(\varphi)+W_+(\check\varphi)\) with \(\check\varphi(x)=\varphi(-x)\). If \(\eta>\frac12\), then the calculation is also possible with \(e^{-\eta x}\varphi\), \(\varphi\in\mathcal S(\mathbb R)\), in place of \(\varphi\). So \(e^{-\eta x}W_+\) is tempered, and for \(\operatorname{Re}z>\frac12\) the Laplace transform \(W_+(e^{-zx})\) is the sum of the integrals of \(\cos(\gamma x)\,e^{-zx}\) over \((0,\infty)\). This is (2).
+
+On the other hand, the definition of \(\xi\) gives for \(\operatorname{Re}z>\frac12\) and \(s=\frac12+z\)
+\[
+\frac{\Xi'(z)}{\Xi(z)}=\frac1{z+\frac12}+\frac1{z-\frac12}-\sum_{n=2}^\infty\frac{\Lambda(n)}{\sqrt n}\,e^{-z\log n}+\frac12\Bigl(\frac{\Gamma'(s/2)}{\Gamma(s/2)}-\log\pi\Bigr) .
+\]
+We insert Gauss's formula \(\Gamma'(w)/\Gamma(w)=-C_0+\int_0^\infty(e^{-t}-e^{-wt})(1-e^{-t})^{-1}dt\) with \(w=s/2\) and \(t=2x\). Since the integral of \((1-e^{-x})/(e^x-e^{-x})=1/(e^x+1)\) over \((0,\infty)\) is \(\log2\), the last term is
+\[
+-\frac12\,(C_0+\log4\pi)-\int_0^\infty\frac{e^{x/2}e^{-zx}-1}{e^x-e^{-x}}\,dx .
+\]
+Let \(H=1\) on \((0,\infty)\) and \(H=0\) on \((-\infty,0)\). We see that \(\Xi'/\Xi\) is also the Laplace transform of
+\[
+H(x)\,(e^{x/2}+e^{-x/2})-\sum_{n=2}^\infty\frac{\Lambda(n)}{\sqrt n}\,\delta_{\log n}-\frac12\,(C_0+\log4\pi)\,\delta-T_+
+\]
+with \(T_+(\varphi)=\int_0^\infty(e^{x/2}\varphi(x)-\varphi(0))(e^x-e^{-x})^{-1}dx\). By the uniqueness in \unitnumber{ma:laplace-transforms-of-distributions}{Theorem}(b) this distribution is \(W_+\). The formula \(W(\varphi)=W_+(\varphi)+W_+(\check\varphi)\) gives (1).
+\end{proof}
+
+Let \(M\) be the measure \(\sum_{n\ge2}\Lambda(n)\,n^{-1/2}\,\delta_{\log n}-H(x)\,e^{x/2}\,dx\) on \(\mathbb R\).
+
+\begin{theorem}[{Four statements that are equivalent to the Riemann hypothesis}\unittag{0K6E}]\label{ma:four-statements-that-are-equivalent-to-the-riemann-hypothesis}
+The following statements are equivalent.
+\begin{enumerate}
+\item[(a)] The Riemann hypothesis is true.
+\item[(b)] \textup{(Weil)} The distribution \(W\) is positive definite.
+\item[(c)] \(W\) is tempered.
+\item[(d)] \textup{(Arias de Reyna)} \(M\) is a tempered distribution.
+\end{enumerate}
+In this case \(\hat W=2\pi\sum_\gamma\delta_\gamma\).
+\end{theorem}
+\unitrefs{\cite{MA.1.11:Weil52}; \cite{MA.1.11:Yos92}; \cite{MA.1.11:ArR24}}
+\begin{proof}
+If all \(\gamma\) are real, then \(W\) is a limit of positive definite functions. So it is positive definite. The series also converges in \(\mathcal S'(\mathbb R)\), and this gives the formula for \(\hat W\). By \unitnumber{ma:positive-distributional-kernels-are-automatically-tempered-and-have-a-unique-positive-spectrum}{Theorem} (b) implies (c).
+
+Let \(\check M\) be the image of \(M\) under \(x\mapsto-x\). Then \(W+M+\check M=e^{-|x|/2}-(C_0+\log4\pi)\,\delta-T\) is tempered, because \(T\) is a bounded function for \(|x|\ge1\). So (c) is true if and only if \(M+\check M\) is tempered. Let \(\chi\in C^\infty(\mathbb R)\) with \(\chi(x)=0\) for \(x<\frac14\) and \(\chi(x)=1\) for \(x>\frac12\). Then \(M-\chi\,(M+\check M)\) has compact support. So \(M+\check M\) is tempered if and only if \(M\) is tempered. Hence (c) and (d) are equivalent.
+
+Let \(W\) be tempered. On \((0,\infty)\) we have \(W_+=W\), and so \(W_+\) is tempered too. By \unitnumber{ma:flat-tube-polynomial-bound-has-unique-polar-inverse}{Theorem} its Laplace transform is holomorphic for \(\operatorname{Re}z>0\). For \(\operatorname{Re}z>\frac12\) it is \(\Xi'/\Xi\). So \(\Xi'/\Xi\) has no poles with \(\operatorname{Re}z>0\), that is, \(\Xi\) has no zeros there. Since \(\Xi\) is even, all its zeros are purely imaginary. This is (a).
+\end{proof}
+
+The Riemann hypothesis was proved in November 2026 by Alp\"oge, with the help of the program Claude \cite{MA.1.11:Alp26}. The proof is written in the language of Lean. The organizations that develop Lean and its mathematical library checked it and declared that the statement and the proof are correct \cite{MA.1.11:LeanRH26}. An outline in ordinary language is in \cite{MA.1.11:Rub26}. In December OpenAI published another proof, which also treats the zeta functions of number fields \cite{MA.1.11:OAERH26}. So the statements (a) to (d) are true. By \unitnumber{ma:positive-distributional-kernels-are-automatically-tempered-and-have-a-unique-positive-spectrum}{Theorem} we have for all \(\varphi\in C_c^\infty(\mathbb R)\) and \(\tilde\varphi(x)=\overline{\varphi(-x)}\)
+\[
+W(\varphi*\tilde\varphi)=\sum_\gamma|\hat\varphi(\gamma)|^2\ge0 .
+\]
+With (1) this becomes an inequality between a finite sum over powers of prime numbers and a few integrals. If \(\varphi\) vanishes outside an interval whose length is at most \(\log2\), then no prime number occurs in it. For these \(\varphi\) Yoshida proved the inequality in 1992, partly by computation \cite[{Theorem~1}]{MA.1.11:Yos92}. For those of them with \(\hat\varphi(0)=\hat\varphi(\frac i2)=0\) Connes and Consani gave a proof that explains it by the positivity of a trace \cite{MA.1.11:CoCo21}. The proofs of 2026 prove (a). We do not know a proof that begins with the inequality for all \(\varphi\).
+
+The measure \(\sum_\gamma\delta_\gamma\) is not one of the measures of \sectionnumber{ma:MA.2.02:n-sampling}, because its Fourier transform is not a sum of point masses. But this Fourier transform has point masses at the points \(\pm\log n\), and between them it is a smooth function. Dyson pointed to this similarity \cite{MA.1.11:Dys09}.
+
+\subsection*{The problem of Pompeiu}
+
+Let \(n\ge2\), and let \(K\subset\mathbb R^n\) be a compact set of positive measure. Is a continuous function \(f\) on \(\mathbb R^n\) determined by its integrals over all sets \(\sigma(K)\), where \(\sigma\) is a rigid motion of \(\mathbb R^n\)? Pompeiu asked this in 1929. The answer is no if and only if there is a continuous function \(f\ne0\) with
+\[
+\int_{\sigma(K)}f\,dx=0\qquad\text{for all rigid motions }\sigma .\tag{3}
+\]
+Let \(1_K\) be the function that is \(1\) on \(K\) and \(0\) on \(\mathbb R^n\setminus K\).
+
+\begin{theorem}[{Pompeiu's problem and a boundary problem for the Laplace operator}\unittag{0K6F}]\label{ma:pompeiu-s-problem-and-a-boundary-problem-for-the-laplace-operator}
+Suppose that \(\mathbb R^n\setminus K\) is connected. Let \(\lambda\in\mathbb C\), \(\lambda\ne0\). The following conditions are equivalent.
+\begin{enumerate}
+\item[(a)] For all \(\zeta\in\mathbb C^n\) with \(\zeta_1^2+\dots+\zeta_n^2=\lambda\) we have \(\int_Ke^{-i\langle x,\zeta\rangle}dx=0\).
+\item[(b)] For these \(\zeta\) the function \(f(x)=e^{-i\langle x,\zeta\rangle}\) satisfies (3).
+\item[(c)] There is a function \(w\in C^1(\mathbb R^n)\) with \(w=1\) on \(\mathbb R^n\setminus K\) and \(\Delta w+\lambda w=\lambda\,(1-1_K)\) in the sense of distributions.
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{MA.1.11:BST73}; \cite{MA.1.11:CoSt26b}}
+\begin{proof}
+Let \(\sigma(x)=Ax+b\) with an orthogonal matrix \(A\). The integral of \(e^{-i\langle x,\zeta\rangle}\) over \(\sigma(K)\) is \(e^{-i\langle b,\zeta\rangle}\int_Ke^{-i\langle x,{}^tA\zeta\rangle}dx\), and the vector \({}^tA\zeta\) satisfies the same equation as \(\zeta\). So (a) and (b) are equivalent.
+
+Let \(P(\zeta)=\lambda-\zeta_1^2-\dots-\zeta_n^2\). Then \(P(D)=\Delta+\lambda\). Since \(\lambda\ne0\), the derivative of \(P\) is not \(0\) at the zeros of \(P\), and near such a point we can use \(P\) as a coordinate. So (a) says that the function \(\hat1_K/P\) is entire. By \unitnumber{ma:when-p-d-u-f-has-a-solution-with-compact-support}{Theorem} this is true if and only if there is a distribution \(u\) with compact support and \(\Delta u+\lambda u=1_K\). Let \(u\) be such a distribution, and let \(E\) be a fundamental solution of \(\Delta+\lambda\) as in \unitnumber{ma:the-fundamental-solutions-of-delta-kappa-2}{Theorem}. Then \(u=E*1_K\). Since \(E\) and its first derivatives are locally integrable, we have \(u\in C^1(\mathbb R^n)\). Outside \(K\) the function \(u\) is real analytic by \unitnumber{ma:elliptic-operators-with-constant-coefficients-equivalent-conditions}{Theorem}, and it is \(0\) near infinity. So it is \(0\) on the connected set \(\mathbb R^n\setminus K\), and \(w=1-\lambda u\) has the properties in (c). Conversely, if \(w\) is as in (c), then \(u=(1-w)/\lambda\) has compact support, and \(\Delta u+\lambda u=1_K\).
+\end{proof}
+
+If \(\lambda>0\), then it is enough to know (a) for real \(\zeta\), because a holomorphic function on the connected complex manifold \(\zeta_1^2+\dots+\zeta_n^2=\lambda\) that vanishes on the real sphere is \(0\). Let \(K\) be the closure of a bounded open set \(\Omega\) with smooth boundary. Then (c) says that there is a function \(w\) on \(\Omega\) with
+\[
+\Delta w+\lambda w=0\ \text{ in }\Omega,\qquad w=1\ \text{ and }\ \frac{\partial w}{\partial\nu}=0\ \text{ on }\partial\Omega ,
+\]
+because by Green's formula we can extend such a function by \(1\). So \(\lambda\) is a positive eigenvalue of Neumann's problem, and it has an eigenfunction that is constant on the boundary.
+
+For the ball \(|x|\le R\) the condition (a) is \(J_{n/2}(R\sqrt\lambda)=0\). So balls satisfy it for infinitely many \(\lambda\), and for them Pompeiu's question has the answer no. Brown, Schreiber and Taylor proved that conversely the existence of a continuous function \(f\ne0\) with (3) implies (a) for some \(\lambda\ne0\) \cite[{Theorem~4.1}]{MA.1.11:BST73}. They write out the case \(n=2\) and remark that the same is true for all \(n\) \cite[{p.~132}]{MA.1.11:BST73}. They derive this from Schwartz's theorem on mean periodic functions on the line. If \(\partial\Omega\) is smooth and connected and (a) is true for infinitely many \(\lambda\), then \(\Omega\) is a ball \cite{MA.1.11:Ber80,MA.1.11:BeYa87}. For a long time it was conjectured that one \(\lambda\) is enough. This is Schiffer's conjecture.
+
+It is false. In August 2026 Colbrook and Stepaniants found a simply connected domain in the plane with real analytic boundary that is not a disc and satisfies (a) for some \(\lambda>0\) \cite{MA.1.11:CoSt26}, and Cao-Labora and de Dios Pont found infinitely many such domains \cite{MA.1.11:CLP26}. The first paper has been accepted by the journal Inventiones mathematicae. Since September Guo has found convex examples for \(2\le n\le18\), \(n=20\) and \(n=21\) \cite{MA.1.11:Guo26}. In December Colbrook and Stepaniants published strictly convex ones for all \(n\ge2\) \cite{MA.1.11:CoSt26b}. The proofs in \cite{MA.1.11:CoSt26,MA.1.11:Guo26,MA.1.11:CoSt26b} use computations with intervals. The proof in \cite{MA.1.11:CLP26} does not need a computer; according to the authors it has also been written in Lean.
+
+\subsection*{Fourier transforms and waves}
+
+The following results are from manuscripts that OpenAI published in the autumn of 2026. According to OpenAI they were written by a computer program. The notes that belong to them say that (1) to (5) have proofs in Lean. We have read the theorems, but not the proofs.
+
+(1) Let \(S\) be the unit sphere in \(\mathbb R^n\), \(n\ge2\), and let \(\sigma\) be the measure of area on \(S\). For \(g\in L^1(S)\) let \(Eg(x)=\int_Se^{i\langle x,\omega\rangle}g(\omega)\,d\sigma(\omega)\). This is the Fourier transform of the measure \(g\sigma\), reflected at \(0\). Stein asked for the exponents with \(\|Eg\|_{L^q(\mathbb R^n)}\le C\,\|g\|_{L^p(S)}\) for all \(g\). For \(g=1\) the function \(Eg\) has the size \(|x|^{-(n-1)/2}\) at infinity, see \sectionnumber{ma:MA.2.02:n-fouriertable}. So \(q>\frac{2n}{n-1}\) is necessary. If \(g\) is \(1\) on a cap of \(S\) with the radius \(\varepsilon\) and \(0\) elsewhere, then \(|Eg|\ge c\,\varepsilon^{n-1}\) on a set with the measure \(c\,\varepsilon^{-(n+1)}\). So \(q\ge\frac{n+1}{n-1}\,p'\) with \(\frac1p+\frac1{p'}=1\) is also necessary. By \cite[{Section~9}]{MA.1.11:OASm26} the estimate is true for all \(p>1\) and \(q<\infty\) with
+\[
+q>\frac{2n}{n-1}\qquad\text{and}\qquad q>\frac{n+1}{n-1}\,p' .
+\]
+
+(2) Let \(\alpha>0\). The inverse Fourier transform of \((1-|\xi|^2)_+^\alpha\) is a constant times \(K_\alpha(x)=|x|^{-n/2-\alpha}J_{n/2+\alpha}(|x|)\). If \(\varphi\in\mathcal S(\mathbb R^n)\) and \(\hat\varphi=1\) on the unit ball, then \(K_\alpha*\varphi=K_\alpha\). So if the operator \(\varphi\mapsto K_\alpha*\varphi\) is bounded on \(L^p(\mathbb R^n)\), then \(K_\alpha\in L^p(\mathbb R^n)\). Since \(|K_\alpha|\) has the size \(|x|^{-(n+1)/2-\alpha}\), and since the operator is then also bounded on \(L^{p'}(\mathbb R^n)\), it follows that \(\alpha>n|\frac1p-\frac12|-\frac12\). Bochner and Riesz studied these operators. By \cite[{Theorem~10.1}]{MA.1.11:OASm26} this necessary condition is sufficient.
+
+(3) Let \(u\) be the solution of \(\partial_t^2u=\Delta u\) with \(u(0)=f\) and \(\partial_tu(0)=0\). For a fixed \(t\ne0\) and \(2\le p<\infty\) the norm of \(u(t)\) in \(L^p(\mathbb R^n)\) can be estimated by the norm of \((1-\Delta)^{s/2}f\) in \(L^p(\mathbb R^n)\) if \(s\ge(n-1)(\frac12-\frac1p)\), and for no smaller \(s\), because waves can be concentrated at a point. Sogge conjectured that in the mean over an interval of time fewer derivatives are necessary, for large \(p\) almost \(\frac1p\) less. This is now proved: if \(n\ge2\) and \(s>\max(0,\frac{n-1}2-\frac np)\), then
+\[
+\Bigl(\int_1^2\|u(t)\|_{L^p}^p\,dt\Bigr)^{1/p}\le C\,\|(1-\Delta)^{s/2}f\|_{L^p}
+\]
+\cite[{Theorem~1.1}]{MA.1.11:OASm26}. The results (1), (2) and (4) are derived from this estimate.
+
+(4) Besicovitch found compact sets of measure \(0\) in \(\mathbb R^n\), \(n\ge2\), that contain a segment of length \(1\) in every direction. Every set with this property has the Hausdorff dimension \(n\) \cite[{Corollary~9.1}]{MA.1.11:OASm26}. For \(n=3\) this was proved before by Wang and Zahl \cite{MA.1.11:WaZa25}.
+
+(5) Let \(n\ge2\), and let \(E\subset\mathbb R^n\) be a compact set whose Hausdorff dimension is greater than \(\frac n2\). Then the set of all distances \(|x-y|\) with \(x,y\in E\) has positive measure \cite{MA.1.11:OAFa26}. This was conjectured by Falconer.
+
+(6) In \sectionnumber{ma:MA.2.02:n-poisson} we mentioned that the Fourier series of a periodic function \(f\) converges almost everywhere if \(|f|\log(1+|f|)\) is integrable \cite{MA.1.11:OAIF26}; the proof was also checked by Lean. For \(n\ge2\) and \(f\in H^s(\mathbb R^n)\) with \(s\ge\frac n{2(n+1)}\) the solution \(e^{it\Delta}f\) of Schr\"odinger's equation converges to \(f\) almost everywhere for \(t\to0\) \cite{MA.1.11:OASc26,MA.1.11:OASd26}. Bourgain had shown that this is false for smaller \(s\) \cite{MA.1.11:Bou16}.
+
+\subsection*{Flows}
+
+In \sectionnumber{ma:MA.1.04:n-transport} we considered bounded solutions of transport equations. For unbounded solutions the exponents matter. Let \(b\) be a vector field that is periodic in \(x\in\mathbb R^n\), \(n\ge2\), and let \(u\) be a periodic solution of \(\partial_tu+\operatorname{div}(bu)=0\) for \(0<t<1\). We suppose that \(\operatorname{div}b\) is bounded, that \(\int_0^1\|b(t)\|_{W^{1,p}}dt<\infty\), and that \(\|u(t)\|_{L^q}\) is bounded, where the norms are taken over a cube of periods. DiPerna and Lions proved that \(u\) is determined by \(u(0)\) if \(\frac1p+\frac1q\le1\). In December 2026 Colombo and Sorella replaced this condition by
+\[
+\frac1p+\Bigl(1-\frac1n\Bigr)\frac1q\le1,\qquad(p,q)\ne(n,1)
+\]
+\cite[{Theorem~1.1}]{MA.1.11:CoSo26}. At the same time Huysmans proved a similar theorem for \(\operatorname{div}b=0\), where the exponents in \(t\) may vary too \cite{MA.1.11:Huy26}. This is best possible: if \(p,q<\infty\) and the sum on the left is greater than \(1\), then there is a field \(b\) with two different solutions \(u\ge0\) that agree for \(t=0\) \cite{MA.1.11:BCK26}.
+
+\subsection*{Open questions}
+
+The following questions occur in this book. We found no answer in the literature up to December 2026. \unitnumber{ma:oscillating-integrals-at-critical-points-of-real-analytic-functions-do-not-decrease-faster}{Proposition} answers the second one for analytic functions.
+
+(1) (\sectionnumber{ma:MA.1.05:n-kernels}) Let \(X\subseteq\mathbb R^m\) and \(Y\subseteq\mathbb R^n\) be open, and let \(B\) be a bilinear form on \(C_c^\infty(X)\times C_c^\infty(Y)\) that can be estimated by \(\|\varphi\|_k\,\|\psi\|_l\) on compact sets. Can its kernel be estimated by derivatives of order at most \(k\) in \(x\) and at most \(l+\lfloor\frac n2\rfloor+1\) in \(y\)? For \(k=0\), for \(m=1\) and for \(n\le2\) the answer is yes. For given \(k\ge1\) and \(m\ge2\) it is yes for all \(n\) if and only if the dual space of \(C^k([0,1]^m)\) has cotype \(q\) for every \(q>2\). For \(k=1\) and \(m=2\) it is not even known whether this space has finite cotype; this is a question of Bourgain, see \cite[{Section~1.5}]{MA.1.11:ANN18}.
+
+(2) (\sectionnumber{ma:MA.1.06:n-pullback}) Let \(g\) be real and smooth with \(\nabla g(x_0)=0\), and let \(N>\frac n2\). Is there in every neighbourhood of \(x_0\) a test function \(\varphi\) such that \(\tau^N\int e^{i\tau g}\varphi\,dx\) is not bounded for \(\tau\to\infty\)? For \(N>n\) the answer is yes by \unitnumber{ma:oscillating-integrals-at-an-arbitrary-critical-point-do-not-decrease-faster-than-tau-n}{Theorem}. For \(N>\frac n2\) it is yes if \(n\le2\) and in the other cases of \unitnumber{ma:critical-points-at-which-oscillating-integrals-do-not-decrease-faster-than-tau-n-2}{Proposition}. Arnold, Gusein-Zade and Varchenko expected that it is yes for all real analytic functions \(g\) \cite[{p.~195}]{MA.1.11:AGV88}. The following proposition proves this. So the question is open only for \(n\ge3\) and for functions \(g\) that are not analytic and do not satisfy the inequality in the proposition.
+
+\begin{proposition}[{Oscillating integrals at critical points of real analytic functions do not decrease faster than \(\tau^{-n/2}\)}\unittag{0K6G}]\label{ma:oscillating-integrals-at-critical-points-of-real-analytic-functions-do-not-decrease-faster}
+Let \(g\) be a real smooth function near \(x_0\in\mathbb R^n\) with \(\nabla g(x_0)=0\). Suppose that \(g\) is real analytic, or that there are \(c>0\) and \(L\) with \(|\nabla g(x)|\ge c\,|x-x_0|^L\) near \(x_0\). Let \(N>\frac n2\). In every neighbourhood of \(x_0\) there is a test function \(\varphi\) such that \(\tau^N\int e^{i\tau g}\varphi\,dx\) is not bounded for \(\tau\to\infty\).
+\end{proposition}
+\unitrefs{\cite{MA.1.11:AGV88}}
+\begin{proof}
+Suppose that there is a neighbourhood of \(x_0\) without such a test function. As in the proof of \unitnumber{ma:oscillating-integrals-at-an-arbitrary-critical-point-do-not-decrease-faster-than-tau-n}{Theorem} there are \(r>0\), \(s\) and \(C\) with
+\[
+\Bigl|\int e^{i\tau g}\varphi\,dx\Bigr|\le C\,\tau^{-N}\|\varphi\|_s\tag{4}
+\]
+for all \(\tau\ge1\) and all \(\varphi\in C_c^\infty(\mathbb R^n)\) that vanish for \(|x-x_0|\ge r\). We derive a contradiction.
+
+\emph{Coordinates.} Let \(Z\) be the set of all points \(x\) with \(|x-x_0|<r\) and \(\nabla g(x)=0\). We look for a point \(x_1\in Z\), for smooth coordinates \((y,z)\in\mathbb R^m\times\mathbb R^{n-m}\) near \(x_1\) that are \(0\) at \(x_1\), and for numbers \(c>0\) and \(L\ge1\) such that near \(x_1\)
+\[
+g=g(x_1)\ \text{ and }\ \nabla g=0\ \text{ if }y=0,\qquad|\nabla g|\ge c\,|y|^L .\tag{5}
+\]
+If \(|\nabla g(x)|\ge c\,|x-x_0|^L\), then we take \(x_1=x_0\), \(m=n\) and \(y=x-x_0\). Now let \(g\) be real analytic. Let \(m\) be the largest number such that there are a point \(x_1\in Z\) and real analytic functions \(f_1,\dots,f_m\) near \(x_1\) that vanish on \(Z\) and whose differentials at \(x_1\) are linearly independent. The equations \(f_1=\dots=f_m=0\) define a manifold \(S\) near \(x_1\) that contains \(Z\). Let \(f\) be real analytic near \(x_1\) with \(f=0\) on \(Z\). At every point of \(Z\) near \(x_1\) the differential of \(f\) is a linear combination of the differentials of \(f_1,\dots,f_m\), because \(m\) is the largest number. So the first derivatives of \(f\) along \(S\) vanish on \(Z\) too, and by induction this is true for all derivatives along \(S\). For \(f=|\nabla g|^2\) it follows that \(\nabla g=0\) on \(S\) near \(x_1\), that is, \(Z=S\) near \(x_1\). We take coordinates with \(y=(f_1,\dots,f_m)\). Then \(\nabla g=0\) for \(y=0\), so \(g\) is constant there, and the inequality in (5) is \L ojasiewicz's inequality for the function \(|\nabla g|^2\) \cite{MA.1.11:Loj59}.
+
+We may assume that \(x_1=0\) and \(g(x_1)=0\). We may also assume that \(m\ge2\), because we can add squares of new variables to \(g\). For if \(f\in C_c^\infty((-1,1))\), then the integral of \(e^{i\tau v^2}f(v)\) is at most \(C\tau^{-1/2}\sup(|f|+|f''|)\). So (4) is true for the function \(g+v^2\) with \(n+1\), \(N+\frac12\) and \(s+2\) in the place of \(n\), \(N\) and \(s\), and (5) is true with \((y,v)\) in the place of \(y\).
+
+\emph{A polynomial.} We choose \(\theta>0\) with \(2\theta(L+1)<1\) and \(\theta s<N-\frac n2\), and an integer \(l>L\) with \(\theta(l+1)\ge n+1\). Let \(P_z(y)\) be the sum of the Taylor polynomial of degree \(l\) of the function \(y\mapsto g(y,z)\) at \(0\) and of \(\sum b_jy_j^{l+1}\) with real numbers \(b_j\). For almost all \(b\) the gradient \(\nabla P_0\) has only finitely many zeros in \(\mathbb C^m\). For let \(w\) be a zero, and let \(J\) be the set of all \(j\) with \(w_j=0\). For \(j\notin J\) the number \(b_j\) is determined by \(w\). So for every \(J\) the set of these pairs \((w,b)\) has at most the dimension \((m-|J|)+|J|=m\), and for almost all \(b\) it contains only finitely many pairs with this \(b\). We fix such a \(b\). Let \(P(y,z)=P_z(y)\). Then \(|g-P|\le C|y|^{l+1}\) and \(|\nabla P|\ge\frac c2|y|^L\) near \(0\), where the gradient is taken in all variables.
+
+Let \(\chi\in C_c^\infty(\mathbb R^m)\) and \(\psi\in C_c^\infty(\mathbb R^{n-m})\) have their supports in a small neighbourhood of \(0\), let \(\chi=1\) near \(0\), let \(h\) be a polynomial in \(y\), and let \(\chi_\tau(y)=\chi(\tau^\theta y)\). On the support of \((\chi-\chi_\tau)\psi\) we have \(|y|\ge c\,\tau^{-\theta}\). If we integrate by parts there \(k\) times, we gain the factor \(\tau^{-k(1-2\theta(L+1))}\) at least. On the support of \(\chi_\tau\psi\) we have \(|e^{i\tau P}-e^{i\tau g}|\le C\tau^{1-\theta(l+1)}\le C\tau^{-n}\). So by (4)
+\[
+\begin{aligned}
+\iint e^{i\tau P_z(y)}\,h(y)\,\chi(y)\,\psi(z)\,dy\,dz&=O(\tau^{-n})+O(\tau^{-N}\|h\chi_\tau\psi\|_s)\\
+&=O(\tau^{-\beta})
+\end{aligned}\tag{6}
+\]
+with a number \(\beta>\frac n2\) that does not depend on \(h\), \(\chi\) and \(\psi\), because \(\|h\chi_\tau\psi\|_s\le C\tau^{\theta s}\).
+
+\emph{The other zeros of \(\nabla P_z\).} By (5) we have \(\nabla P_z(0)=0\). Let \(\nu(z)\) be the multiplicity of this zero in \(\mathbb C^m\). We have \(\nu(0)<\infty\), and \(\nu(z)\le\nu(z')\) for all \(z\) near a point \(z'\) with \(\nu(z')<\infty\). We choose \(z'\) in a small ball with the centre \(0\) such that \(\nu(z')\) is the smallest value of \(\nu\) in this ball. Then \(\nu\) is constant near \(z'\). We can take the point \((0,z')\) in the place of \(x_1\). So we may assume that \(\nu\) is constant near \(0\). Let \(D\subset\mathbb C^m\) be a small ball with the centre \(0\) such that \(0\) is the only zero of \(\nabla P_0\) in the closure of \(D\). For small \(z\) the number of the zeros of \(\nabla P_z\) in \(D\), counted with their multiplicities, is \(\nu(0)=\nu(z)\). Therefore \(0\) is the only zero of \(\nabla P_z\) in \(D\).
+
+\emph{Vanishing cohomology.} We choose \(D\) so small that the sets \(X_{t,z}=\{w\in D:P_z(w)=t\}\) for small \(z\) and small \(t\ne0\) are the fibres of a locally trivial fibration. We move the points of \(\mathbb R^m\cap D\) outside a neighbourhood of \(0\) a little in the direction \(i\nabla P_z\). Let \(\Phi_z(y)=y+i\sigma\omega(y)\nabla P_z(y)\) with a small \(\sigma>0\) and a smooth function \(\omega\ge0\) that is \(0\) near \(0\) and \(1\) at all points with \(\chi(y)\ne1\). We take \(\chi\) with so small a support that it lies in the interior of a ball \(|y|\le\rho\) whose image under \(\Phi_z\) is contained in \(D\), and that the values of \(P_z\) on this image are so small that the fibration exists for them. The image is a chain \(\Gamma_z\). We have \(\operatorname{Im}P_z\ge0\) on \(\Gamma_z\), and \(\operatorname{Im}P_z\ge c>0\) at the points \(\Phi_z(y)\) with \(\chi(y)\ne1\), in particular on \(\partial\Gamma_z\). So
+\[
+\int_{\Gamma_z}e^{i\tau P_z}h\,dw_1\cdots dw_m=\int e^{i\tau P_z\circ\Phi_z}\,(h\circ\Phi_z)\,\det(\Phi_z')\,\chi\,dy+O(e^{-c\tau}) .
+\]
+The functions \(P_z\) and \(P_z\circ\Phi_z\) agree near \(0\), their imaginary parts are not negative, and on the support of \(\chi\) they have no critical point except \(0\). If we integrate by parts outside a neighbourhood of \(0\), we see that the integral on the right side differs from the integral of \(e^{i\tau P_z}h\chi\) by a rapidly decreasing function, uniformly in \(z\); compare \cite[{Theorem~11.3}]{MA.1.11:AGV88}. By the theory of oscillating integrals \cite[{Chapter~11}]{MA.1.11:AGV88}
+\[
+\int_{\Gamma_z}e^{i\tau P_z}h\,dw_1\cdots dw_m=\int_0^{ic}e^{i\tau t}\Bigl(\int_{\gamma_z(t)}\frac{h\,dw_1\cdots dw_m}{dP_z}\Bigr)dt+O(e^{-c\tau/2}) .
+\]
+Here \(\gamma_z(t)\in H_{m-1}(X_{t,z},\mathbb Z)\) is a family of classes that is locally constant in \(t\) and \(z\). The inner integral has an expansion in terms \(a_{\alpha,j}(z)\,t^\alpha(\log t)^j\) with rational numbers \(\alpha>-1\) that do not depend on \(z\), because the monodromy determines them modulo \(1\). By Cauchy's formula the coefficients \(a_{\alpha,j}\) are continuous, and the remainders can be estimated uniformly in \(z\). The integral of \(e^{i\tau t}t^\alpha(\log t)^j\) consists of a nonzero multiple of \(\tau^{-\alpha-1}(\log\tau)^j\) and of terms with lower powers of \(\log\tau\). We multiply by \(\psi(z)\) and integrate with respect to \(z\). By (6) the integral of \(a_{\alpha,j}\psi\) is \(0\) for all \(\psi\) if \(\alpha\le\frac n2-1\). So \(a_{\alpha,j}(0)=0\) for these \(\alpha\).
+
+From now on let \(z=0\). We omit this index and write \(P\), \(X_t\), \(\Gamma\) and \(\gamma\). For all polynomials \(h\) there are no terms with \(\alpha\le\frac m2-1\). This is also true for all functions \(h\) that are holomorphic near \(0\), because these terms depend only on finitely many derivatives of \(h\) at \(0\). For if \(h\) vanishes at \(0\) of high order, then \(h\,dw_1\cdots dw_m=dP\wedge\eta\), where the coefficients of \(\eta\) vanish of high order. The inner integral is the integral of \(\eta\) over \(\gamma(t)\), it converges to \(0\) for \(t\to0\), and its derivative is the integral of \(d\eta/dP\). By induction only large numbers \(\alpha\) occur. We show that then \(\gamma=0\).
+
+Let \(V=H^{m-1}(X_t,\mathbb C)\), let \(M\) be the monodromy operator on \(V\), and let \(V_\mu\) be its generalized eigenspaces. Let \(Q\) be the set of all \(A\in V\) with \(\langle M^jA,\gamma\rangle=0\) for all \(j\in\mathbb Z\). It is invariant under \(M\), and it is invariant under complex conjugation, because \(\gamma\) and \(M\) are defined over \(\mathbb Z\). By a theorem of Varchenko \cite{MA.1.11:Var82}, in the form of Scherk and Steenbrink \cite{MA.1.11:ScSt85}, \(V\) has a mixed Hodge structure with the following properties. The weight filtration is that of the nilpotent operator \(\log M_u\), where \(M_u\) is the unipotent part of \(M\), with the centre \(m-1\) on the sum of all \(V_\mu\) with \(\mu\ne1\) and with the centre \(m\) on \(V_1\) \cite[{Section~6}]{MA.1.11:ScSt85}. The space \(F^pV_\mu\) of the Hodge filtration is, up to an invertible polynomial in \(\log M_u\), the space of the coefficients in \(V_\mu\) with which the expansions of the forms \(h\,dw_1\cdots dw_m/dP\) can begin at the exponent \(\alpha=\alpha(p,\mu)\); see also \cite[{(2.6.3)}]{MA.1.11:SaM89}. This is the number with \(e^{-2\pi i\alpha}=\mu\) and \(m-2-p<\alpha\le m-1-p\). So \(F^pV_\mu\subseteq Q\) if \(\alpha(p,\mu)\le\frac m2-1\). Now consider a part of the graded space of type \((p,q)\) in \(V_\mu\), whose weight \(p+q\) is at least the centre. If \(\mu\ne1\), then \(\alpha(p,\mu)+\alpha(q,\bar\mu)\) is an integer less than \(2m-2-(p+q)\le m-1\). If \(\mu=1\), then it is \(2m-2-(p+q)\le m-2\). In both cases one of the two exponents is at most \(\frac m2-1\). So \(F^pV_\mu\subseteq Q\) or \(F^qV_{\bar\mu}\subseteq Q\), and since \(Q\) is invariant under conjugation, this part is contained in the image of \(Q\). The parts of smaller weight are images of these under powers of \(\log M_u\). Hence \(Q=V\) and \(\gamma=0\).
+
+But \(\gamma\ne0\). For otherwise \(\Gamma\) is homologous to a chain \(\Gamma'\) in the set \(\operatorname{Im}P\ge c\) with the same boundary. Let \(\lambda>0\) be small and \(p(w)=P(w)+i\lambda\,(w_1^2+\dots+w_m^2)\). Then the integral of \(e^{i\tau p}dw_1\cdots dw_m\) over \(\Gamma\) is equal to the one over \(\Gamma'\), and this is \(O(e^{-c\tau/2})\). On \(\Gamma\) we have \(\operatorname{Im}p>0\) except at \(0\). So the integral over \(\Gamma\) multiplied by \(\tau^{m/2}\) converges to the integral of \(e^{i\langle p''(0)y,y\rangle/2}\) over \(\mathbb R^m\), which is not \(0\) by \unitnumber{ma:semidefinite-matrix-gaussian-transform}{Theorem}. This is a contradiction.
+\end{proof}
+
+The proof gives a little more. If \(g\) is real analytic and there are points as near to \(x_0\) as we want near which the critical points of \(g\) form a manifold of dimension \(d\), then the statement is true for all \(N>\frac{n-d}2\).
+
+(3) (\sectionnumber{ma:MA.1.04:n-transport}) Let \(b\) be a bounded vector field on \(\mathbb R^n\) with \(\operatorname{div}b=0\), and suppose that the distributions \(\partial_ib_j+\partial_jb_i\) are measures. Is there a flow as in \unitnumber{ma:the-regular-lagrangian-flow-of-a-vector-field-of-bounded-variation}{Theorem}? This is called an open problem in \cite[{p.~2}]{MA.1.11:ABRV26}.
+
+(4) (\sectionnumber{ma:MA.2.02:n-sampling}) Alon, Kummer, Kurasov and Vinzant ask five questions about measures on \(\mathbb R^n\) with positive integer masses and a discrete Fourier transform \cite[{Section~2.4}]{MA.1.11:AKKV24}. Three of them are answered in \cite{MA.1.11:Wei26}. The last one is: if a system of trigonometric equations in \(n\) variables has only real solutions, can the set of its solutions always be obtained by their construction, that is, from a variety that takes the place of the polynomials of Lee and Yang?
+
+\subsection*{Notes}
+\unitnumber{ma:the-zeros-of-the-zeta-function-and-the-prime-numbers-the-explicit-formula}{Theorem} is usually proved with contour integrals \cite{MA.1.11:Weil52}. Guinand had proved a similar summation formula before, under the assumption that the Riemann hypothesis is true \cite{MA.1.11:Guin48}. The proof given here compares Laplace transforms and needs only Hadamard's product. The equivalence of (a) and (b) in \unitnumber{ma:four-statements-that-are-equivalent-to-the-riemann-hypothesis}{Theorem} goes back to Weil \cite{MA.1.11:Weil52}; he used a larger class of functions \(\varphi\), and he treated all \(L\)-functions of a number field together. Yoshida gave a proof for test functions and a single zeta function, and he showed that the odd functions \(\varphi\) are enough \cite[{Proposition~1}]{MA.1.11:Yos92}. Arias de Reyna \cite[{Theorem~3}]{MA.1.11:ArR24} proved that (a) and (d) are equivalent, with the even measure \(e^{-|x|/2}dx-M-\check M\) in the place of \(M\).
+
+The equivalence of (a) and (c) in \unitnumber{ma:pompeiu-s-problem-and-a-boundary-problem-for-the-laplace-operator}{Theorem} is due to Williams for domains with a Lipschitz boundary; see \cite[{Section~1.1}]{MA.1.11:CoSt26b}, from which we also have the history of the problem. The history of the questions on Fourier transforms is described in \cite{MA.1.11:OASm26,MA.1.11:OAFa26}. The largest exponent of \(\tau\) in the expansions of the integrals in \unitnumber{ma:oscillating-integrals-at-critical-points-of-real-analytic-functions-do-not-decrease-faster}{Proposition}, increased by \(\frac n2\), is called the singular index of a real analytic function \(g\) at \(x_0\) \cite[{p.~184}]{MA.1.11:AGV88}. So the proposition says that this number is never negative. Arnold, Gusein-Zade and Varchenko write that this is true for \(n\le2\), that it can be proved for \(n=3\), and that it seems to be always true \cite[{p.~195}]{MA.1.11:AGV88}. For complex integrals over arbitrary cycles it follows from the symmetry of the exponents \cite[{p.~384}]{MA.1.11:AGV88}. We do not know an earlier proof for the real integrals.
+
+
+\begingroup
+\let\chapter\section
+\renewcommand{\bibname}{References}
+\begin{thebibliography}{LeanRH26}
+\bibitem[ANN18]{MA.1.11:ANN18} A.~Andoni, A.~Naor, O.~Neiman, \emph{Snowflake universality of Wasserstein spaces}, Ann. Sci. \'Ec. Norm. Sup\'er. (4) 51 (2018), 657--700, arXiv 1509.08677.
+\bibitem[CoCo21]{MA.1.11:CoCo21} A.~Connes and C.~Consani, \emph{Weil positivity and trace formula, the archimedean place}, Selecta Math. (N.S.) 27 (2021), no.~77.
+\bibitem[Weil52]{MA.1.11:Weil52} A.~Weil, \emph{Sur les ``formules explicites'' de la th\'eorie des nombres premiers}, Comm. S\'em. Math. Univ. Lund, Tome Suppl\'ementaire (1952), 252--265.
+\bibitem[AGV88]{MA.1.11:AGV88} V.~I. Arnold, S.~M. Gusein-Zade and A.~N. Varchenko, \emph{Singularities of differentiable maps, Volume 2}, Birkh\"auser, 1988; reprinted 2012.
+\bibitem[BeYa87]{MA.1.11:BeYa87} C.~A. Berenstein and P.~C. Yang, \emph{An inverse Neumann problem}, J. Reine Angew. Math. 382 (1987), 1--21.
+\bibitem[Ber80]{MA.1.11:Ber80} C.~A. Berenstein, \emph{An inverse spectral theorem and its relation to the Pompeiu problem}, J. Analyse Math. 37 (1980), 128--144.
+\bibitem[Bon81]{MA.1.11:Bon81} J.-M. Bony, \emph{Calcul symbolique et propagation des singularit\'es pour les \'equations aux d\'eriv\'ees partielles non lin\'eaires}, Ann. Sci. \'Ecole Norm. Sup. (4) 14 (1981), 209--246.
+\bibitem[CoSt26]{MA.1.11:CoSt26} M.~J. Colbrook and G.~Stepaniants, \emph{A computer-assisted counterexample to the planar Pompeiu and Schiffer conjectures}, arXiv 2608.01579 (2026), to appear in Invent. Math.
+\bibitem[CoSt26b]{MA.1.11:CoSt26b} M.~J. Colbrook and G.~Stepaniants, \emph{Strictly convex counterexamples to the Schiffer and Berenstein conjectures in every dimension}, arXiv 2612.38035 (2026).
+\bibitem[FeLP06]{MA.1.11:FeLP06} D.~Feyel and A.~de La Pradelle, \emph{Curvilinear integrals along enriched paths}, Electron. J. Probab. 11 (2006), 860--892.
+\bibitem[Wei26]{MA.1.11:Wei26} D.~Wei, \emph{Fourier quasicrystals with positive integer masses are sections of Lee--Yang cycles}, arXiv 2610.10652 (2026).
+\bibitem[BCK26]{MA.1.11:BCK26} E.~Bru\`e, M.~Colombo and A.~Kumar, \emph{Sharp nonuniqueness in the transport equation with Sobolev velocity field}, J. Eur. Math. Soc. (2026), published online.
+\bibitem[CaZa20]{MA.1.11:CaZa20} F.~Caravenna and L.~Zambotti, \emph{Hairer's reconstruction theorem without regularity structures}, EMS Surv. Math. Sci. 7 (2020), 207--251.
+\bibitem[Dys09]{MA.1.11:Dys09} F.~Dyson, \emph{Birds and frogs}, Notices Amer. Math. Soc. 56 (2009), 212--223.
+\bibitem[LeanRH26]{MA.1.11:LeanRH26} Lean FRO and Mathlib Initiative, \emph{Lean verification of the Riemann Hypothesis}, 21 November 2026, \url{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}.
+\bibitem[CLP26]{MA.1.11:CLP26} G.~Cao-Labora and J.~de Dios Pont, \emph{Counterexamples to Schiffer's conjecture}, arXiv 2608.05114 (2026).
+\bibitem[Guin48]{MA.1.11:Guin48} A.~P. Guinand, \emph{A summation formula in the theory of prime numbers}, Proc. London Math. Soc. (2) 50 (1948), 107--119.
+\bibitem[SiTe18]{MA.1.11:SiTe18} H.~Singh and J.~Teichmann, \emph{An elementary proof of the reconstruction theorem}, arXiv:1812.03082 (2018).
+\bibitem[WaZa25]{MA.1.11:WaZa25} H.~Wang and J.~Zahl, \emph{Volume estimates for unions of convex sets, and the Kakeya set conjecture in three dimensions}, arXiv 2502.17655 (2025).
+\bibitem[Yos92]{MA.1.11:Yos92} H.~Yoshida, \emph{On Hermitian forms attached to zeta functions}, in: Zeta functions in geometry, Adv. Stud. Pure Math. 21, Kinokuniya, Tokyo, 1992, 281--325.
+\bibitem[Bou16]{MA.1.11:Bou16} J.~Bourgain, \emph{A note on the Schr\"odinger maximal function}, J. Anal. Math. 130 (2016), 393--396.
+\bibitem[Guo26]{MA.1.11:Guo26} J.~Guo, \emph{Convex counterexamples to the Schiffer and Pompeiu conjectures in dimensions 2--18, 20, and 21}, arXiv 2609.35419 (2026).
+\bibitem[ScSt85]{MA.1.11:ScSt85} J.~Scherk and J.~H.~M. Steenbrink, \emph{On the mixed Hodge structure on the cohomology of the Milnor fibre}, Math. Ann. 271 (1985), 641--665.
+\bibitem[AKKV24]{MA.1.11:AKKV24} L.~Alon, M.~Kummer, P.~Kurasov and C.~Vinzant, \emph{Higher dimensional Fourier quasicrystals from Lee--Yang varieties}, Invent. Math. 239 (2025), 321--376.
+\bibitem[Alp26]{MA.1.11:Alp26} L.~Alp\"oge, note of 20 November 2026 on a proof of the Riemann hypothesis in the language of Lean, \url{https://alpo.ge/remark.pdf}.
+\bibitem[ABRV26]{MA.1.11:ABRV26} L.~Ambrosio, S.~Bianchini, F.~Renzi, F.~Vitillaro, \emph{Non-branching properties of regular Lagrangian flows and well posedness of the continuity equation in the class of nonnegative solutions}, arXiv 2610.17129 (2026).
+\bibitem[BST73]{MA.1.11:BST73} L.~Brown, B.~M. Schreiber and B.~A. Taylor, \emph{Spectral synthesis and the Pompeiu problem}, Ann. Inst. Fourier 23 (1973), no.~3, 125--154.
+\bibitem[Huy26]{MA.1.11:Huy26} L.~Huysmans, \emph{The sharp well-posedness threshold for transport and applications to fluid equations}, arXiv 2612.05928 (2026).
+\bibitem[Gub04]{MA.1.11:Gub04} M.~Gubinelli, \emph{Controlling rough paths}, J. Funct. Anal. 216 (2004), 86--140.
+\bibitem[Hai14]{MA.1.11:Hai14} M.~Hairer, \emph{A theory of regularity structures}, Invent. Math. 198 (2014), 269--504.
+\bibitem[Hos25]{MA.1.11:Hos25} M.~Hoshino, \emph{A semigroup approach to the reconstruction theorem and the multilevel Schauder estimate}, Ann. Henri Lebesgue 8 (2025), 151--180.
+\bibitem[Rub26]{MA.1.11:Rub26} M.~Rubinstein, \emph{An outline of the shortened proof of the Riemann Hypothesis}, Hexagon 2611.01258 (2026).
+\bibitem[SaM89]{MA.1.11:SaM89} M.~Saito, \emph{On the structure of Brieskorn lattice}, Ann. Inst. Fourier 39 (1989), no.~1, 27--72.
+\bibitem[Loj59]{MA.1.11:Loj59} S.~\L ojasiewicz, \emph{Sur le probl\`eme de la division}, Studia Math. 18 (1959), 87--136.
+\bibitem[OAERH26]{MA.1.11:OAERH26} OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta functions}, manuscript, 11 December 2026, \url{https://github.com/openai/math}.
+\bibitem[OAFa26]{MA.1.11:OAFa26} OpenAI, \emph{The Falconer distance conjecture in all dimensions}, manuscript, 23 September 2026, \url{https://github.com/openai/math}.
+\bibitem[OAIF26]{MA.1.11:OAIF26} OpenAI, \emph{Almost-everywhere Fourier convergence in \(L\log L\)}, manuscript, 23 September 2026, \url{https://github.com/openai/math}.
+\bibitem[OASc26]{MA.1.11:OASc26} OpenAI, \emph{Endpoint convergence for the planar Schr\"odinger equation}, manuscript, 24 September 2026, \url{https://github.com/openai/math}.
+\bibitem[OASd26]{MA.1.11:OASd26} OpenAI, \emph{Endpoint pointwise convergence for the Schr\"odinger equation in higher dimensions}, manuscript, 24 September 2026, \url{https://github.com/openai/math}.
+\bibitem[OASm26]{MA.1.11:OASm26} OpenAI, \emph{Local smoothing for the Euclidean wave equation}, manuscript, 25 October 2026, \url{https://github.com/openai/math}.
+\bibitem[RiSc21]{MA.1.11:RiSc21} P.~Rinaldi and F.~Sclavi, \emph{Reconstruction theorem for germs of distributions on smooth manifolds}, J. Math. Anal. Appl. 501 (2021), 125215.
+\bibitem[Zor23]{MA.1.11:Zor23} P.~Zorin-Kranich, \emph{The reconstruction theorem in quasinormed spaces}, Rev. Mat. Iberoam. 39 (2023), 1233--1246.
+\bibitem[CoSo26]{MA.1.11:CoSo26} R.~Colombo and M.~Sorella, \emph{On the optimal uniqueness of signed solutions for the continuity equation with Sobolev velocity fields}, arXiv 2612.02149 (2026).
+\bibitem[ArR24]{MA.1.11:ArR24} J.~Arias de Reyna, \emph{Explicit formula and quasicrystal definition}, arXiv 2402.10604 (2024).
+\bibitem[Var82]{MA.1.11:Var82} A.~N. Varchenko, \emph{Asymptotic Hodge structure in the vanishing cohomology}, Math. USSR Izv. 18 (1982), 469--512.
+\bibitem[You36]{MA.1.11:You36} L.~C. Young, \emph{An inequality of the H\"older type, connected with Stieltjes integration}, Acta Math. 67 (1936), 251--282.
+\end{thebibliography}
+\endgroup
