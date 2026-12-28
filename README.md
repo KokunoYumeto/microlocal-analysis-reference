@@ -2,7 +2,7 @@
 
 **Read it here: [kokunoyumeto.github.io/microlocal-analysis-reference](https://kokunoyumeto.github.io/microlocal-analysis-reference/)**
 
-**The first finished book (PDF): [*Distributions*](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28b/DISTRIBUTIONS.pdf), 532 pages**
+**The first finished book (PDF): [*Distributions*](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28c/DISTRIBUTIONS.pdf), 532 pages**
 
 ## What this is
 
@@ -28,7 +28,7 @@ system for the proof of a standard theorem. This costs money too, the answer is 
 - **Finished: the book *Distributions*.** 497 definitions, theorems and examples in 57 sections: test functions and distributions, derivatives and products, convolution, kernels
   and nuclear spaces, the Fourier transform, homogeneous distributions and complex powers, fundamental solutions, distributions on manifolds and at a boundary, currents, and
   Hairer's reconstruction theorem. Every result stands once, with a full proof, and many of the main theorems have a second or a third one. There are tables of Fourier transforms
-  and of fundamental solutions. [PDF](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28b/DISTRIBUTIONS.pdf), [LaTeX](book/).
+  and of fundamental solutions. [PDF](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28c/DISTRIBUTIONS.pdf), [LaTeX](book/).
 - **Draft: the rest**, 22,653 entries. The mathematics is there, with proofs and references, but many results are proved in more than one place, and the
   order is not yet that of a book. The draft is being rewritten book by book. The next one is *Operators with constant coefficients*.
 
@@ -53,22 +53,22 @@ The two are kept apart.
 - **On the web:** [https://kokunoyumeto.github.io/microlocal-analysis-reference/](https://kokunoyumeto.github.io/microlocal-analysis-reference/). Every chapter opens with its main results. There is an
   [index of all main results](https://kokunoyumeto.github.io/microlocal-analysis-reference/names/), a search, and a [bibliography](https://kokunoyumeto.github.io/microlocal-analysis-reference/bib/) that shows for each book and paper where its
   theorems stand here.
-- **The finished book:** [DISTRIBUTIONS.pdf](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28b/DISTRIBUTIONS.pdf) (532 pages).
-- **Everything, drafts included, as one PDF:** [MA_REFERENCE.pdf](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28b/MA_REFERENCE.pdf) (14,619 pages).
+- **The finished book:** [DISTRIBUTIONS.pdf](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28c/DISTRIBUTIONS.pdf) (532 pages).
+- **Everything, drafts included, as one PDF:** [MA_REFERENCE.pdf](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28c/MA_REFERENCE.pdf) (14,619 pages).
 - **As one PDF for each part.** Chapters and results have the same numbers in all of them:
 
 | Part | Volume | Chapters | Pages |
 |---|---|---|---|
-| I | [Distributions and kernels](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28b/MA-part-01.pdf) | 11 | 1,092 |
-| II | [Fourier analysis](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28b/MA-part-02.pdf) | 8 | 1,306 |
-| III | [Singularities](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28b/MA-part-03.pdf) | 6 | 992 |
-| IV | [Operators with constant coefficients](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28b/MA-part-04.pdf) | 8 | 1,162 |
-| V | [Pseudodifferential operators and elliptic theory](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28b/MA-part-05.pdf) | 8 | 2,726 |
-| VI | [Fourier integral operators](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28b/MA-part-06.pdf) | 6 | 2,584 |
-| VII | [Estimates, solvability and uniqueness](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28b/MA-part-07.pdf) | 5 | 798 |
-| VIII | [Spectral theory and scattering](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28b/MA-part-08.pdf) | 6 | 824 |
-| IX | [Power series and comparison of cohomology](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28b/MA-part-09.pdf) | 2 | 13 |
-| X | [Analytic preliminaries](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28b/MA-part-10.pdf) | 5 | 3,155 |
+| I | [Distributions and kernels](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28c/MA-part-01.pdf) | 11 | 1,092 |
+| II | [Fourier analysis](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28c/MA-part-02.pdf) | 8 | 1,306 |
+| III | [Singularities](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28c/MA-part-03.pdf) | 6 | 992 |
+| IV | [Operators with constant coefficients](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28c/MA-part-04.pdf) | 8 | 1,162 |
+| V | [Pseudodifferential operators and elliptic theory](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28c/MA-part-05.pdf) | 8 | 2,726 |
+| VI | [Fourier integral operators](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28c/MA-part-06.pdf) | 6 | 2,584 |
+| VII | [Estimates, solvability and uniqueness](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28c/MA-part-07.pdf) | 5 | 798 |
+| VIII | [Spectral theory and scattering](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28c/MA-part-08.pdf) | 6 | 824 |
+| IX | [Power series and comparison of cohomology](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28c/MA-part-09.pdf) | 2 | 13 |
+| X | [Analytic preliminaries](https://github.com/KokunoYumeto/microlocal-analysis-reference/releases/download/pdf-2026-12-28c/MA-part-10.pdf) | 5 | 3,155 |
 
 - **As data:** [every entry, reference, use and check](https://kokunoyumeto.github.io/microlocal-analysis-reference/data/), as CSV and JSON.
 
@@ -86,8 +86,8 @@ mode) cut the lessons into single results, removed repetitions, put them in orde
 22,653 entries of the present draft after comparing them with their sources. Claude Opus 5.5 at effort max built the reference and its site, and Gemini 4 Neon at effort extra high
 marked where entries that had been cut short begin and end. In December 2026 Claude Opus 5.6 at effort max and Claude Sonnet 5.6 at effort medium
 repaired formulas, assumptions, titles and layout throughout; Claude Sonnet 5.6 at effort high grouped the sections of each chapter by topic and
-picked its main results. The finished sections were written in December 2026 by Claude Opus 5.6 at effort max, from the lessons and from the
-literature. They take the place of 3,174 older entries, whose text can still be read at their old addresses.
+picked its main results. The finished sections were written in December 2026 by Claude Opus 5.6 at effort max, from the lessons, most of them by GPT-6 Astra, and from the
+literature, and both are named as authors of the book. They take the place of 3,174 older entries, whose text can still be read at their old addresses.
 
 A second run of Claude Opus 5.6 at effort max has derived the proofs in the finished sections again, and the gaps and mistakes that it found have been
 corrected. Of the 22,653 entries of the draft AI systems have checked 20,576 at least once and
