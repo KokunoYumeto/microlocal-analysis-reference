@@ -1,0 +1,1154 @@
+\chapter{Systems of equations and real analytic solutions}
+\chaptermark{Systems of equations}
+\label{ma:MA.4.10}
+\begin{chapterintro}
+For a system with more equations than unknown functions the right-hand side has to satisfy conditions. The chapter proves that in convex sets the obvious conditions are sufficient, and that every solution of the homogeneous system is an integral of exponential solutions. It treats overdetermined systems, and asks when an equation with a real analytic right-hand side has a real analytic solution.
+\end{chapterintro}
+\begin{finished}All sections of this chapter are finished.\end{finished}
+
+\begin{mainresults}
+\item \unitlink{ma:division-of-entire-vectors-by-a-polynomial-matrix-with-bounds-by-a-plurisubharmonic-weight}{Division with bounds by a matrix of polynomials} \mainref{ma:division-of-entire-vectors-by-a-polynomial-matrix-with-bounds-by-a-plurisubharmonic-weight}
+\item \unitlink{ma:systems-with-constant-coefficients-and-solutions-with-compact-support}{Solutions with compact support of systems} \mainref{ma:systems-with-constant-coefficients-and-solutions-with-compact-support}
+\item \unitlink{ma:smooth-solutions-of-systems-with-constant-coefficients-on-convex-open-sets}{Theorem of Ehrenpreis, Malgrange and Palamodov on systems} \mainref{ma:smooth-solutions-of-systems-with-constant-coefficients-on-convex-open-sets}
+\item \unitlink{ma:solutions-of-a-system-on-a-convex-set-are-limits-of-exponential-solutions}{Approximation by exponential solutions for systems} \mainref{ma:solutions-of-a-system-on-a-convex-set-are-limits-of-exponential-solutions}
+\item \unitlink{ma:distributional-solutions-of-systems-with-constant-coefficients-on-convex-open-sets}{Systems in convex sets for distributions} \mainref{ma:distributional-solutions-of-systems-with-constant-coefficients-on-convex-open-sets}
+\item \unitlink{ma:differential-operators-that-decide-membership-in-a-primary-submodule}{Palamodov's theorem on Noetherian operators} \mainref{ma:differential-operators-that-decide-membership-in-a-primary-submodule}
+\item \unitlink{ma:all-solutions-of-a-system-on-a-convex-set-are-integrals-of-exponential-solutions}{The fundamental principle} \mainref{ma:all-solutions-of-a-system-on-a-convex-set-are-integrals-of-exponential-solutions}
+\item \unitlink{ma:systems-whose-solutions-are-given-by-potentials}{Potentials for systems} \mainref{ma:systems-whose-solutions-are-given-by-potentials}
+\item \unitlink{ma:systems-for-which-all-solutions-are-smooth}{Hypoelliptic systems} \mainref{ma:systems-for-which-all-solutions-are-smooth}
+\item \unitlink{ma:an-ideal-contains-a-polynomial-whose-zeros-are-not-closer-to-real-points-than-the-common-z}{Lech's theorem} \mainref{ma:an-ideal-contains-a-polynomial-whose-zeros-are-not-closer-to-real-points-than-the-common-z}
+\item \unitlink{ma:hartogs-s-theorem-for-several-equations-for-one-function}{Hartogs's theorem for systems} \mainref{ma:hartogs-s-theorem-for-several-equations-for-one-function}
+\item \unitlink{ma:comparison-of-the-l-2-norms-of-p-d-u-and-q-d-u-for-systems}{Fuglede's comparison theorem for systems} \mainref{ma:comparison-of-the-l-2-norms-of-p-d-u-and-q-d-u-for-systems}
+\item \unitlink{ma:real-analytic-solutions-exist-for-all-right-hand-sides-exactly-under-a-condition-on-the-pr}{Hörmander's theorem on real analytic solutions} \mainref{ma:real-analytic-solutions-exist-for-all-right-hand-sides-exactly-under-a-condition-on-the-pr}
+\item \unitlink{ma:locally-hyperbolic-principal-parts-give-real-analytic-solutions}{Real analytic solutions for locally hyperbolic operators} \mainref{ma:locally-hyperbolic-principal-parts-give-real-analytic-solutions}
+\end{mainresults}
+\section[{Division with bounds\finmark}]{Division with bounds}\label{ma:MA.4.10:n-divisionbounds}
+
+In this chapter we study systems of equations \(P(D)u=f\), where \(P(D)\) is a matrix of differential operators with constant coefficients. The Fourier--Laplace transformation turns questions about their solutions into questions about the division of vectors of entire functions by matrices of polynomials. If \(h\ne0\) is one polynomial, then an entire function \(F\) determines the quotient \(F/h\), and it is easy to estimate it. For a matrix \(A\) the equation \(AG=F\) usually has many solutions \(G\) if it has one, and we have to find one that is not much greater than \(F\). In this section we prove the following theorem. If the equation \(AG=F\) can be solved near every point of \(\mathbb C^n\), then it has an entire solution, and if \(|F|\) is bounded by \(e^\varphi\) with a plurisubharmonic function \(\varphi\) that varies slowly, then we can choose \(G\) with the same bound up to a power of \(1+|\zeta|\). The proof has two parts. First we solve the equation with bounds in small polydiscs. Here we use induction on the number of variables. We extend functions by \(0\) from some sheets of an algebraic hypersurface to the other sheets, and in this way we return to polynomial matrices in \(n-1\) variables. Then we put the local solutions together with a partition of unity and correct the errors with the equation \(\bar\partial v=g\).
+
+Let \(R=\mathbb C[\zeta_1,\dots,\zeta_n]\). For \(z\in\mathbb C^n\) let \(\mathcal O_z\) be the ring of the germs of holomorphic functions at \(z\), and let \(\langle z\rangle=1+|z|\). For \(r>0\) let \(\Delta(z,r)\) be the polydisc of all \(\zeta\in\mathbb C^n\) with \(|\zeta_j-z_j|<r\) for \(j=1,\dots,n\).
+
+\subsection*{The local problem}
+
+Let \(A\) be a \(k\times l\) matrix with elements in \(R\), that is, with \(k\) rows and \(l\) columns. Let \(U\subseteq\mathbb C^n\) be open and \(F\in\mathcal O(U)^k\). We say that \(F\) is \emph{locally divisible} by \(A\) if for every \(z\in U\) there is a \(G\in\mathcal O_z^l\) with \(AG=F\) near \(z\). The first lemma describes the vectors \(G\) with \(AG=0\).
+
+\begin{lemma}[{Polynomial relations of the columns of a matrix generate all holomorphic relations}\unittag{0KLF}]\label{ma:polynomial-relations-of-the-columns-of-a-matrix-generate-all-holomorphic-relations}
+Let \(B\) be an \(l\times m\) matrix over \(R\) whose columns generate the \(R\)-module of all \(G\in R^l\) with \(AG=0\). If \(G\in\mathcal O_z^l\) and \(AG=0\), then there is an \(H\in\mathcal O_z^m\) with \(G=BH\).
+\end{lemma}
+\begin{proof}
+The ring of the formal power series in \(\zeta-z\) is a flat \(R\)-module \cite[{Proposition~10.14}]{MA.4.10:AtMa69}. So there is a vector \(\hat H\) of formal power series with \(G=B\hat H\). If we omit all terms of order at least \(N\) in \(\hat H\), we see that \(G\) belongs to \(B\mathcal O_z^m+\mathfrak m^N\mathcal O_z^l\), where \(\mathfrak m\) is the maximal ideal of \(\mathcal O_z\). This is true for all \(N\). By Krull's intersection theorem for the module \(\mathcal O_z^l/B\mathcal O_z^m\) it follows that \(G\in B\mathcal O_z^m\).
+\end{proof}
+
+For \(N\ge1\), \(0<\delta\le1\) and \(z\in\mathbb C^n\) let
+\[
+\varepsilon_N(z,\delta)=\Bigl(\frac\delta{N\langle z\rangle}\Bigr)^N .
+\]
+This is a decreasing function of \(N\). For given \(M\), \(N\) and \(c>0\) there is an \(L\) such that \(\varepsilon_L(z,\delta)\) is at most \(\varepsilon_M(z,\varepsilon_N(z,\delta))\) and at most \(c\,\varepsilon_N(z,\delta)\) for all \(z\) and \(\delta\).
+
+\begin{lemma}[{Division of holomorphic vectors by a polynomial matrix with bounds in small polydiscs}\unittag{0KLG}]\label{ma:division-of-holomorphic-vectors-by-a-polynomial-matrix-with-bounds-in-small-polydiscs}
+Let \(A\) be a \(k\times l\) matrix over \(R\). There is an \(N\ge1\) with the following property. Let \(z\in\mathbb C^n\) and \(0<\delta\le1\), and let \(F\in\mathcal O(\Delta(z,\delta))^k\) be locally divisible by \(A\) with \(|F|\le1\). Then there is a \(G\in\mathcal O(\Delta(z,\varepsilon))^l\) with
+\[
+AG=F,\qquad|G|\le\frac1\varepsilon,\qquad\varepsilon=\varepsilon_N(z,\delta) .
+\]
+\end{lemma}
+\begin{proof}
+We use induction on \(n\). For \(n=0\) the functions are vectors, and the statement is clear. Let \(n\ge1\) and \(A\ne0\). In the following \(C\) and \(c>0\) are numbers that depend only on \(A\).
+
+\emph{Step 1: the rank.} Let \(k'\) be the rank of \(A\) over the field of the rational functions. We may assume that the first \(k'\) rows of \(A\) are linearly independent over this field. Let \(A_1\) be the matrix of these rows and \(A_2\) the matrix of the others. There are a polynomial \(d\ne0\) and a matrix \(C_1\) over \(R\) with \(dA_2=C_1A_1\). So if a vector \(G\) of holomorphic functions satisfies \(A_1G=0\), then \(A_2G=0\). If we can find \(G\) such that the first \(k'\) components of \(AG\) and \(F\) are equal, then we compare \(G\) with the local solutions and see that \(AG=F\). So we may assume that \(k\) is the rank of \(A\).
+
+\emph{Step 2: a polynomial \(h\).} Now \(A\) has a \(k\times k\) minor \(h\ne0\), and there is an \(l\times k\) matrix \(B\) over \(R\) such that \(AB\) is \(h\) times the unit matrix. By a linear change of the coordinates and a constant factor we can achieve that
+\[
+h(\zeta)=w^\mu+\sum_{i<\mu}h_i(\zeta')\,w^i,\qquad\zeta=(\zeta',w),\ \zeta'\in\mathbb C^{n-1},\ w\in\mathbb C ,
+\]
+with polynomials \(h_i\). The change of the coordinates changes the radii of the polydiscs only by constant factors. If \(\mu=0\), then we can take \(G=BF\). Let \(\mu\ge1\) and \(z=(z',w_0)\). There is an \(r\) with \(\frac\delta4<r<\frac\delta2\) such that the circle \(|w-w_0|=r\) has a distance of at least \(\frac\delta{8\mu+8}\) from all zeros of \(h(z',\,\cdot\,)\). So \(|h(z',w)|\ge2b\) on this circle with \(b=\frac12(\frac\delta{8\mu+8})^\mu\). Hence there is a number \(\delta_1=c\,(\delta/\langle z\rangle)^\mu\le\frac\delta2\) with
+\[
+|h(\zeta',w)|\ge b\qquad(\zeta'\in\Delta',\ |w-w_0|=r),\qquad\Delta'=\Delta(z',\delta_1)\subset\mathbb C^{n-1} .
+\]
+Let \(D\) be the disc \(|w-w_0|<r\).
+
+\emph{Step 3: extension by zero.} Let \(U'\subseteq\Delta'\) be open, and let \(D_1\subset\mathbb C\) be a disc such that \(h\) has no zeros on \(U'\times\partial D_1\). For a function \(g\) that is holomorphic in a neighbourhood of \(U'\times\overline{D_1}\) let
+\[
+E_{D_1}g(\zeta',w)=\frac1{2\pi i}\int_{\partial D_1}\frac{g(\zeta',s)}{h(\zeta',s)}\cdot\frac{h(\zeta',s)-h(\zeta',w)}{s-w}\,ds .\tag{1}
+\]
+This is a polynomial in \(w\) of degree less than \(\mu\) whose coefficients belong to \(\mathcal O(U')\). For \(w\notin\partial D_1\) we can write it as the difference of two integrals. The first one is \(g(\zeta',w)\) for \(w\in D_1\) and \(0\) for \(w\notin\overline{D_1}\), and the second one is \(h(\zeta',w)\) times a holomorphic function. So
+\[
+\begin{split}
+&(E_{D_1}g-g)/h\ \text{ is holomorphic on }U'\times D_1,\\
+&(E_{D_1}g)/h\ \text{ is holomorphic on }U'\times(\mathbb C\setminus\overline{D_1}) .
+\end{split}\tag{2}
+\]
+
+We show: every point \(a'\in\Delta'\) has a neighbourhood \(U'\) such that there are vectors \(\tilde G\) and \(Q\) of polynomials in \(w\) with coefficients in \(\mathcal O(U')\) with
+\[
+E_DF=A\tilde G+hQ,\qquad\deg_w\tilde G<\mu .\tag{3}
+\]
+Let \(\alpha_1,\dots,\alpha_m\) be the zeros of \(h(a',\,\cdot\,)\) in \(D\). We choose disjoint closed discs \(\overline{D_j}\subset D\) with the centres \(\alpha_j\) such that there are holomorphic vectors \(G_j\) with \(AG_j=F\) near \(\{a'\}\times\overline{D_j}\), and then a small neighbourhood \(U'\) of \(a'\). By Cauchy's theorem \(E_DF=\sum_jE_{D_j}F\). By (2) the quotient of
+\[
+E_{D_j}F-A\,E_{D_j}G_j
+\]
+and \(h\) is holomorphic on \(U'\times D_j\), because \(F-AG_j=0\) there, and on \(U'\times(\mathbb C\setminus\overline{D_j})\). Near \(U'\times\partial D_j\) we have \(h\ne0\). So this quotient is holomorphic on \(U'\times\mathbb C\). Its growth for \(w\to\infty\) is at most that of a power of \(|w|\). Hence it is a polynomial in \(w\) with coefficients in \(\mathcal O(U')\). We take \(\tilde G=\sum_jE_{D_j}G_j\).
+
+\emph{Step 4: induction.} The ring \(R/hR\) is a free module over \(R'=\mathbb C[\zeta_1,\dots,\zeta_{n-1}]\) with the basis \(1,w,\dots,w^{\mu-1}\). The multiplication with \(A\) is an \(R'\)-linear map of \((R/hR)^l\) to \((R/hR)^k\). Let \(A'\) be its matrix. This is a \(\mu k\times\mu l\) matrix over \(R'\). Let \(F'\in\mathcal O(\Delta')^{\mu k}\) be the vector of the coefficients of \(E_DF\). By (3) \(F'\) is locally divisible by \(A'\). By (1) \(|F'|\le C\langle z\rangle^\mu/b\). So we can use the lemma for \(n-1\) variables. It gives a vector \(G'\) with \(A'G'=F'\) in a polydisc \(\Delta''=\Delta(z',\delta_2)\subseteq\Delta'\). Here \(\delta_2\) is bounded below by a function \(\varepsilon_M(z,\delta)\) and \(|G'|\) is bounded above by \(\varepsilon_M(z,\delta)^{-1}\), where \(M\) depends only on \(A\). The components of \(G'\) are the coefficients of a vector \(G_0\) of polynomials in \(w\), and \(E_DF-AG_0\) is divisible by \(h\) on \(\Delta''\times\mathbb C\). With (2) we see that
+\[
+F-AG_0=h\,q
+\]
+on \(\Delta''\times D\) with a vector \(q\) of holomorphic functions. For \(|w-w_0|=r\) we have \(|q|\le\frac1b(1+C\langle z\rangle^C|G_0|)\). By the maximum principle this is true for \(w\in D\) too. Let \(G=G_0+Bq\). Then \(AG=AG_0+hq=F\) on \(\Delta''\times D\), and we have the bounds in the lemma, if \(N\) is large.
+\end{proof}
+
+\subsection*{The global theorem}
+
+\begin{theorem}[{Division of entire vectors by a polynomial matrix with bounds by a plurisubharmonic weight}\unittag{0KLH}]\label{ma:division-of-entire-vectors-by-a-polynomial-matrix-with-bounds-by-a-plurisubharmonic-weight}
+Let \(A\) be a \(k\times l\) matrix over \(R\), and let \(\kappa,C_0\ge0\). There are numbers \(N\) and \(C\), where \(N\) depends only on \(A\) and \(\kappa\), with the following property. Let \(\varphi\) be a plurisubharmonic function on \(\mathbb C^n\) with
+\[
+|\varphi(\zeta)-\varphi(z)|\le C_0\qquad\text{for all }z,\zeta\in\mathbb C^n\text{ with }|\zeta-z|\le\langle z\rangle^{-\kappa} .\tag{4}
+\]
+If \(F\in\mathcal O(\mathbb C^n)^k\) is locally divisible by \(A\) and the right side is finite, then there is a \(G\in\mathcal O(\mathbb C^n)^l\) with \(AG=F\) and
+\[
+\int|G(\zeta)|^2e^{-\varphi(\zeta)}\langle\zeta\rangle^{-N}\,d\lambda\le C\int|F(\zeta)|^2e^{-\varphi(\zeta)}\,d\lambda .
+\]
+\end{theorem}
+\begin{proof}
+\emph{Relations.} Since \(R\) is a Noetherian ring, there are matrices \(A_1=A,A_2,\dots,A_{n+1}\) over \(R\) such that \(A_{q+1}\) has as many rows as \(A_q\) has columns, and such that the columns of \(A_{q+1}\) generate the module of all vectors \(G\) over \(R\) with \(A_qG=0\). By \unitnumber{ma:polynomial-relations-of-the-columns-of-a-matrix-generate-all-holomorphic-relations}{Lemma} a vector \(G\) of holomorphic functions with \(A_qG=0\) is locally divisible by \(A_{q+1}\).
+
+\emph{Local solutions.} For \(M\ge3\) let \(\varrho_M(z)=(M\langle z\rangle)^{-M}\). By \unitnumber{ma:division-of-holomorphic-vectors-by-a-polynomial-matrix-with-bounds-in-small-polydiscs}{Lemma} there are numbers \(M_0<M_1<\dots<M_{n+1}\) with \(M_0\ge\kappa+3n\) and the following property for \(q=0,\dots,n\): if \(g\) is bounded and holomorphic on \(\Delta(y,\varrho_{2M_q}(y))\) and locally divisible by \(A_{q+1}\) there, then there is a holomorphic \(G\) on \(\Delta(y,\varrho_{M_{q+1}}(y))\) with
+\[
+A_{q+1}G=g,\qquad\sup|G|\le\varrho_{M_{q+1}}(y)^{-1}\sup|g| .\tag{5}
+\]
+Let \(\varrho=\varrho_{3M_{n+1}}\). Since \(\sqrt n\,|\nabla\varrho|\le\frac14\), the norms \(\max_j|w_j|/\varrho(y)\) on \(\mathbb C^n\) vary slowly, and \unitnumber{ma:moving-norm-4}{Theorem} gives points \(y_1,y_2,\dots\) and functions \(\chi_i\in C_c^\infty(\Delta(y_i,\varrho(y_i)))\) with \(\chi_i\ge0\), \(\sum\chi_i=1\) and \(|\bar\partial\chi_i|\le C\varrho(y_i)^{-1}\) such that every point has a neighbourhood that meets at most \(C\) of the sets \(\operatorname{supp}\chi_i\), with a number \(C\) that depends only on \(n\). If \(\operatorname{supp}\chi_i\) and \(\operatorname{supp}\chi_j\) meet, then \(\Delta(y_i,\varrho_{2M_q}(y_i))\subset\Delta(y_j,\varrho_{M_q}(y_j))\) for \(q=1,\dots,n+1\).
+
+For \(q=0,\dots,n\) and all \(i_0,\dots,i_q\) for which the supports of \(\chi_{i_0},\dots,\chi_{i_q}\) have a common point we choose a holomorphic vector \(G_{i_0\dots i_q}\) on \(\Delta(y_{i_0},\varrho_{M_{q+1}}(y_{i_0}))\) with
+\[
+A_1G_i=F,\qquad A_{q+1}G_{i_0\dots i_q}=\sum_{j=0}^q(-1)^jG_{i_0\dots\hat{i_j}\dots i_q}\quad(q\ge1) ,\tag{6}
+\]
+where the index \(i_j\) is omitted in the \(j\)-th term. This is possible with the bounds in (5). For \(q=0\) we use the hypothesis on \(F\). Let \(q\ge1\). The right side \(g\) of (6) is holomorphic on \(\Delta(y_{i_0},\varrho_{2M_q}(y_{i_0}))\). If \(q=1\), then \(A_1g=F-F=0\). If \(q\ge2\), then we insert (6) for the terms of \(A_qg\), and every term \(G_{\dots}\) with two omitted indices occurs twice, with opposite signs. So \(A_qg=0\), and \(g\) is locally divisible by \(A_{q+1}\).
+
+\emph{Forms.} For \(q=0,\dots,n\) let
+\[
+g_q=\sum_{i_0,\dots,i_q}G_{i_0\dots i_q}\,\chi_{i_0}\,\bar\partial\chi_{i_1}\wedge\dots\wedge\bar\partial\chi_{i_q} .
+\]
+This is a smooth \((0,q)\)-form on \(\mathbb C^n\) with values in a space \(\mathbb C^m\). Since \(\sum\chi_i=1\) and \(\sum\bar\partial\chi_i=0\), it follows from (6) that
+\[
+A_1g_0=F,\qquad A_{q+1}g_q=\bar\partial g_{q-1}\quad(1\le q\le n) .\tag{7}
+\]
+For in \(A_{q+1}g_q\) the sum over \(i_j\) gives \(0\) for the terms with \(j\ge1\). The coefficients of \(g_q\) at a point \(z\) are at most a power of \(\langle z\rangle\) times the maximum of \(|F|\) on the ball \(|\zeta-z|\le\frac12\langle z\rangle^{-\kappa}\), and the square of this maximum is at most a power of \(\langle z\rangle\) times the integral of \(|F|^2\) over the ball with the radius \(\langle z\rangle^{-\kappa}\). By (4) there is a number \(N_1\) that depends only on \(A\) and \(\kappa\) such that
+\[
+\int|g_q|^2e^{-\varphi}\langle\zeta\rangle^{-N_1}\,d\lambda\le C\int|F|^2e^{-\varphi}\,d\lambda\qquad(0\le q\le n) .
+\]
+
+\emph{Correction.} We look for \((0,q-1)\)-forms \(v_q\), \(1\le q\le n\), with
+\[
+\bar\partial v_n=g_n,\qquad\bar\partial v_q=g_q-A_{q+2}v_{q+1}\quad(1\le q<n) .\tag{8}
+\]
+We find them for \(q=n,n-1,\dots,1\) one after another. The right sides are closed: this is clear for \(q=n\), and for \(q<n\) we have
+\[
+\bar\partial(g_q-A_{q+2}v_{q+1})=A_{q+2}\,g_{q+1}-A_{q+2}\,\bar\partial v_{q+1}=0 ,
+\]
+because \(A_{q+2}A_{q+3}=0\). By \unitnumber{ma:every-global-psh-weight-admits-a-closed-data-dbar-solution-with-the-exact-factor-two-polynomial-bound-an01}{Corollary}(c) for the plurisubharmonic weights \(\varphi+a\log(1+|\zeta|^2)\) there are solutions \(v_q\) for which the integrals of \(|v_q|^2e^{-\varphi}\langle\zeta\rangle^{-N}\) with a sufficiently large \(N\) are bounded by a multiple of the integral of \(|F|^2e^{-\varphi}\). Let
+\[
+G=g_0-A_2v_1 .
+\]
+In the same way as before we get \(\bar\partial G=0\). So \(G\) is an entire function, \(AG=A_1g_0=F\), and \(G\) satisfies the estimate in the theorem.
+\end{proof}
+
+The vectors \(G\) with \(AG=0\) for which the left side is finite form a closed subspace of a Hilbert space. So the solution \(G\) for which the left side is as small as possible is a linear function of \(F\).
+
+The theorem contains Hilbert's Nullstellensatz. Let \(p_1,\dots,p_l\) be polynomials without common zeros. Then \(F=1\) is locally divisible by \(A=(p_1,\dots,p_l)\). With \(\varphi(\zeta)=(n+1)\log(1+|\zeta|^2)\) we get entire functions \(G_1,\dots,G_l\) with \(\sum p_jG_j=1\) whose growth is at most polynomial, and these are polynomials. More generally, let \(F\in R^k\) be a vector of polynomials of degree at most \(d\) that is locally divisible by \(A\). With \(\varphi(\zeta)=(d+n+1)\log(1+|\zeta|^2)\) we see that \(F=AG\) with a vector \(G\in R^l\) of degree at most \(d+N'\), where \(N'\) depends only on \(A\). With explicit numbers \(N'\) this is a theorem of Hermann \cite{MA.4.10:HermG26}.
+
+In the theorem \(F\) cannot grow arbitrarily fast. Without bounds we get the following result, which is a special case of a theorem of Cartan on coherent sheaves.
+
+\begin{corollary}[{Local divisibility by a polynomial matrix implies divisibility on pseudoconvex sets}\unittag{0KLI}]\label{ma:local-divisibility-by-a-polynomial-matrix-implies-divisibility-on-pseudoconvex-sets}
+Let \(X\subseteq\mathbb C^n\) be pseudoconvex, and let \(F\in\mathcal O(X)^k\) be locally divisible by \(A\). Then there is a \(G\in\mathcal O(X)^l\) with \(AG=F\).
+\end{corollary}
+\begin{proof}
+Let \(d(z)\) be the minimum of \(1\) and the distance of \(z\) from \(\mathbb C^n\setminus X\). In the proof of \unitnumber{ma:division-of-entire-vectors-by-a-polynomial-matrix-with-bounds-by-a-plurisubharmonic-weight}{Theorem} we take the functions \(\varrho_M(z)=\bigl(\frac{d(z)}{M\langle z\rangle}\bigr)^M\) on \(X\). For \(M\ge3n\) the closure of \(\Delta(z,\varrho_M(z))\) is contained in \(X\), and for given \(M\) and \(N\) we have \(\varrho_L(z)\le\varepsilon_N(z,\varrho_M(z))\) if \(L\) is large. Since \(|d(z)-d(\zeta)|\le|z-\zeta|\), the functions \(\varrho_M\) vary slowly as before. So we get points \(y_i\in X\), functions \(\chi_i\) with \(\sum\chi_i=1\) on \(X\), holomorphic vectors \(G_{i_0\dots i_q}\) with (6) and smooth forms \(g_q\) on \(X\) with (7). By \unitnumber{ma:regularity-of-the-minimal-l-2-solution-and-solvability-of-bar-u-f-for-smooth-forms-and-dis}{Theorem}(b) the equations (8) have solutions \(v_q\) with coefficients in \(C^\infty(X)\), and \(G=g_0-A_2v_1\) is holomorphic with \(AG=F\).
+\end{proof}
+
+\subsection*{Distributions with compact support}
+
+Let \(K\subset\mathbb R^n\) be compact and convex, and let \(H_K\) be its supporting function.
+
+\begin{corollary}[{Division of vectors of exponential type by a polynomial matrix with the same supporting function}\unittag{0KLJ}]\label{ma:division-of-vectors-of-exponential-type-by-a-polynomial-matrix-with-the-same-supporting-fu}
+Let \(A\) be a \(k\times l\) matrix over \(R\). There is a number \(N\) that depends only on \(A\) with the following property. If \(F\in\mathcal O(\mathbb C^n)^k\) is locally divisible by \(A\) and \(|F(\zeta)|\le\langle\zeta\rangle^Me^{H_K(\operatorname{Im}\zeta)}\) with \(M\ge0\), then there is a \(G\in\mathcal O(\mathbb C^n)^l\) with \(AG=F\) and \(|G(\zeta)|\le C\langle\zeta\rangle^{M+N}e^{H_K(\operatorname{Im}\zeta)}\), where \(C\) depends only on \(A\), \(K\) and \(M\).
+\end{corollary}
+\begin{proof}
+We use the theorem with \(\varphi(\zeta)=2H_K(\operatorname{Im}\zeta)+(M+n+1)\log(1+|\zeta|^2)\) and \(\kappa=0\). The bound for \(G\) follows from the mean value property on the balls with the radius \(1\).
+\end{proof}
+
+\begin{theorem}[{Systems with constant coefficients and solutions with compact support}\unittag{0KLK}]\label{ma:systems-with-constant-coefficients-and-solutions-with-compact-support}
+Let \(A(D)\) be a \(k\times l\) matrix of differential operators with constant coefficients, and let \(f\in\mathcal E'(\mathbb R^n)^k\). The following conditions are equivalent.
+\begin{enumerate}
+\item[(a)] There is a \(u\in\mathcal E'(\mathbb R^n)^l\) with \(A(D)u=f\).
+\item[(b)] \(\hat f\) is locally divisible by \(A\).
+\item[(c)] There is a \(u\in\mathcal E'(\mathbb R^n)^l\) with \(A(D)u=f\) whose support is contained in the convex hull of \(\operatorname{supp}f\) and whose order is at most \(M+N\), where \(M\) is the order of \(f\) and \(N\) depends only on \(A\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+It is clear that (c) implies (a) and that (a) implies (b). By \unitnumber{ma:exact-compact-convex-paley-wiener-growth-characterizes-a-unique-compact-distribution-an01}{Theorem} it follows from the corollary that (b) implies (c). Here we use that a distribution \(u\) with compact support has at most the order \(M+n+1\) if \(|\hat u(\xi)|\le C\langle\xi\rangle^M\) for \(\xi\in\mathbb R^n\).
+\end{proof}
+
+If \(k=l=1\) and \(A\ne0\), then \(u\) is unique, and apart from the bound for the order the theorem is \unitnumber{ma:when-p-d-u-f-has-a-solution-with-compact-support}{Theorem}.
+
+\begin{example}[{Divergence, curl and two polynomials without a common factor for distributions with compact support}\unittag{0KLL}]\label{ma:divergence-curl-and-two-polynomials-without-a-common-factor-for-distributions-with-compact}
+(1) Let \(A=(\zeta_1,\dots,\zeta_n)\). Here \(F\) is locally divisible by \(A\) if and only if \(F(0)=0\). So a distribution \(f\) with compact support is the divergence of a vector \(u\) of distributions with compact support if and only if \(f(1)=0\), and then there is such a \(u\) with support in the convex hull of \(\operatorname{supp}f\).
+
+(2) Let \(n=3\), and let \(A(D)\) be the curl. The columns of \(A\) generate the module of all \(G\in R^3\) with \(\sum\zeta_jG_j=0\). So by \unitnumber{ma:polynomial-relations-of-the-columns-of-a-matrix-generate-all-holomorphic-relations}{Lemma} \(F\) is locally divisible by \(A\) if and only if \(\sum\zeta_jF_j=0\). Hence every vector field \(f\) on \(\mathbb R^3\) with coefficients in \(\mathcal E'(\mathbb R^3)\) and \(\operatorname{div}f=0\) is the curl of a vector field \(u\) of this kind, and the support of \(u\) can be chosen in the convex hull of \(\operatorname{supp}f\). In the same way a vector \(f\in\mathcal E'(\mathbb R^n)^n\) with \(\partial_if_j=\partial_jf_i\) for all \(i\) and \(j\) is the gradient of a distribution with compact support if \(n\ge2\). For \(n=1\) we also need \(f(1)=0\).
+
+(3) For \(n=2\) let \(A=(\zeta_1^2,\zeta_1\zeta_2)\). An entire function \(F\) is locally divisible by \(A\) if and only if \(F=0\) for \(\zeta_1=0\) and \(\partial F/\partial\zeta_1=0\) at the point \(0\). So a distribution \(f\in\mathcal E'(\mathbb R^2)\) is of the form \(D_1^2u_1+D_1D_2u_2\) with \(u_1,u_2\in\mathcal E'(\mathbb R^2)\) if and only if \(f(x_1)=0\) and \(f(e^{i\xi_2x_2})=0\) for all \(\xi_2\). The condition at the point \(0\) comes from an embedded component of the ideal that \(\zeta_1^2\) and \(\zeta_1\zeta_2\) generate.
+\end{example}
+
+\section[{Systems in convex sets\finmark}]{Systems in convex sets}\label{ma:MA.4.10:n-convexsystems}
+
+Let \(P(D)\) be a \(k\times l\) matrix of differential operators with constant coefficients. We study the equation \(P(D)u=f\) for vectors \(u\) with \(l\) and \(f\) with \(k\) components in an open set \(X\). If there are more equations than unknown functions, then \(f\) has to satisfy conditions. For example, if \(u\) is a function with \(\partial_iu=f_i\) for all \(i\), then \(\partial_if_j=\partial_jf_i\). In general every relation \(qP=0\) with a row \(q\) of polynomials gives the condition \(q(D)f=0\). We show that for convex \(X\) these conditions are also sufficient, for smooth functions and for distributions. This is a theorem of Ehrenpreis, Malgrange and Palamodov. We also show that all solutions of \(P(D)u=0\) in \(X\) are limits of linear combinations of exponential solutions. With the theorem on division with bounds in the last section the proofs for smooth functions are short. For distributions of arbitrary order we have to choose the bounds with more care.
+
+Let \(R=\mathbb C[\zeta_1,\dots,\zeta_n]\) as before. The rows \(q\in R^k\) with \(qP=0\) form a submodule of \(R^k\). Since \(R\) is Noetherian, it is generated by finitely many rows. We fix a matrix \(Q\) over \(R\) whose rows generate this module, and we call
+\[
+Q(D)f=0
+\]
+the \emph{compatibility conditions} for \(f\). They do not depend on the choice of \(Q\). The transposed matrix of \(P(D)\) is \({}^t\!P(-D)\). If \(v\) is a vector of \(k\) distributions with compact support, then the Fourier--Laplace transform of \({}^t\!P(-D)v\) is \(A\hat v\) with
+\[
+A(\zeta)={}^t\!P(-\zeta),\qquad B(\zeta)={}^t\!Q(-\zeta) .
+\]
+The columns of \(B\) generate the module of all \(G\in R^k\) with \(AG=0\).
+
+\subsection*{Smooth functions}
+
+\begin{theorem}[{Smooth solutions of systems with constant coefficients on convex open sets (Ehrenpreis, Malgrange, Palamodov)}\unittag{0KLM}]\label{ma:smooth-solutions-of-systems-with-constant-coefficients-on-convex-open-sets}
+Let \(X\subseteq\mathbb R^n\) be open and convex, and let \(f\in C^\infty(X)^k\). There is a \(u\in C^\infty(X)^l\) with \(P(D)u=f\) if and only if \(Q(D)f=0\).
+\end{theorem}
+\unitrefs{\cite{MA.4.10:Mal64B}; \cite{MA.4.10:Lom13}}
+\begin{proof}
+The condition is necessary because \(QP=0\). Let \(\mathcal N\) be the space of all \(f\in C^\infty(X)^k\) with \(Q(D)f=0\). This is a closed subspace, and so \(P(D)\) is a continuous linear map of the Fr\'echet space \(C^\infty(X)^l\) to the Fr\'echet space \(\mathcal N\). By the theorems of Hahn and Banach and of Banach on open maps it is onto if the following is true. For every continuous seminorm \(p\) on \(C^\infty(X)^l\) there is a continuous seminorm \(q\) on \(\mathcal N\) such that every continuous linear form \(v\) on \(\mathcal N\) with \(|v(P(D)u)|\le p(u)\) for all \(u\) satisfies \(|v(f)|\le q(f)\) for all \(f\in\mathcal N\). For then the closure of the image of the set \(p(u)<1\) contains the set \(q(f)<1\).
+
+We can assume that \(p(u)=C\sum_{|\alpha|\le M}\sup_K|\partial^\alpha u|\) with a compact convex set \(K\subset X\). By the theorem of Hahn and Banach \(v\) is the restriction of an element of \(\mathcal E'(X)^k\), which we also denote by \(v\). Let \(w={}^t\!P(-D)v\). Then \(|w(u)|\le p(u)\) for all \(u\in C^\infty(X)^l\). So the support of \(w\) is contained in \(K\), and \(|\hat w(\zeta)|\le C'\langle\zeta\rangle^Me^{H_K(\operatorname{Im}\zeta)}\), where \(C'\) depends only on \(p\). Since \(\hat w=A\hat v\), \unitnumber{ma:division-of-vectors-of-exponential-type-by-a-polynomial-matrix-with-the-same-supporting-fu}{Corollary} gives a \(v'\in\mathcal E'(\mathbb R^n)^k\) with support in \(K\) and
+\[
+{}^t\!P(-D)v'=w,\qquad|\hat v'(\zeta)|\le C''\langle\zeta\rangle^{M+N}e^{H_K(\operatorname{Im}\zeta)} .
+\]
+Here \(N\) depends only on \(P\), and \(C''\) depends only on \(p\). So there is a continuous seminorm \(q\) on \(C^\infty(X)^k\) that depends only on \(p\) with \(|v'(f)|\le q(f)\) for all \(f\). Now \(A(\hat v-\hat v')=0\). By \unitnumber{ma:polynomial-relations-of-the-columns-of-a-matrix-generate-all-holomorphic-relations}{Lemma} \(\hat v-\hat v'\) is locally divisible by \(B\). By \unitnumber{ma:systems-with-constant-coefficients-and-solutions-with-compact-support}{Theorem} we have \(v-v'={}^t\!Q(-D)v_1\) for a vector \(v_1\) of distributions with compact support, and we can choose \(v_1\) such that \(\operatorname{supp}v_1\) is contained in the convex hull of \(\operatorname{supp}v\cup K\), which is a subset of \(X\). So for \(f\in\mathcal N\) we have \(v(f)-v'(f)=v_1(Q(D)f)=0\), and \(|v(f)|=|v'(f)|\le q(f)\).
+\end{proof}
+
+\begin{corollary}[{Systems that can be solved for all smooth right-hand sides on a convex set}\unittag{0KLN}]\label{ma:systems-that-can-be-solved-for-all-smooth-right-hand-sides-on-a-convex-set}
+Let \(X\ne\varnothing\) be open and convex. The equation \(P(D)u=f\) has a solution \(u\in C^\infty(X)^l\) for every \(f\in C^\infty(X)^k\) if and only if the rows of \(P\) are linearly independent over \(R\).
+\end{corollary}
+\begin{proof}
+If they are linearly independent, then \(Q=0\). If \(q\ne0\) is a row with \(qP=0\), then there is a vector \(f\) with \(q(D)f\ne0\) in \(X\).
+\end{proof}
+
+The theorem contains a statement on parameters. Let \(Y\subseteq\mathbb R^m\) be open and convex, and let \(f\in C^\infty(X\times Y)^k\) with \(Q(D_x)f=0\). Then there is a \(u\in C^\infty(X\times Y)^l\) with \(P(D_x)u=f\). For if \(q(\zeta,\eta)P(\zeta)=0\), then this is true for the coefficients of all powers of \(\eta\). So the rows of \(Q\) also generate the relations over \(\mathbb C[\zeta,\eta]\).
+
+The set \(X\) need not be open. Let \(X\) be a closed convex set with interior points, and let \(C^\infty(X)\) be the space of the restrictions to \(X\) of the functions in \(C^\infty(\mathbb R^n)\). If a smooth function is \(0\) on \(X\), then all its derivatives are \(0\) on \(X\). By Taylor's formula and \unitnumber{ma:whitney-s-extension-theorem-for-derivatives-of-all-orders}{Theorem} \(C^\infty(X)\) is a Fr\'echet space with the seminorms \(\sum_{|\alpha|\le M}\sup_K|\partial^\alpha u|\), where \(K\) is a compact convex subset of \(X\). By Banach's theorem on open maps it has the topology of a quotient of \(C^\infty(\mathbb R^n)\). So its dual space consists of the distributions with compact support in \(X\). With this change the proof of the theorem remains true. In this way we get, for example, solutions in a closed half-space that are smooth up to the boundary. This was observed by Lomadze \cite{MA.4.10:Lom13}.
+
+\begin{example}[{Compatibility conditions for two equations, the gradient, the Cauchy–Riemann equations and Maxwell's equations}\unittag{0KLO}]\label{ma:compatibility-conditions-for-two-equations-the-gradient-the-cauchy-riemann-equations-and-m}
+(1) \emph{Two equations for one function.} Let \(P_1\) and \(P_2\) be polynomials without common factors. The rows \((q_1,q_2)\) with \(q_1P_1+q_2P_2=0\) are the multiples of \((P_2,-P_1)\). So the equations \(P_1(D)u=f_1\), \(P_2(D)u=f_2\) have a solution \(u\in C^\infty(X)\) if and only if \(P_2(D)f_1=P_1(D)f_2\). For example, there is a function \(u\) on \(\mathbb R^{1+n}\) with \(\Box u=f\) and \(\partial_tu=g\) if and only if \(\Box g=\partial_tf\).
+
+(2) \emph{Differential forms.} Let \(P(D)\) be the exterior derivative of \(q\)-forms on \(\mathbb R^n\). Here \(Q(D)\) is the exterior derivative of \((q+1)\)-forms, and the theorem is Poincar\'e's lemma. Let \(n=2m\) and let \(P(D)\) be the operator \(\bar\partial\) on \((0,q)\)-forms on \(\mathbb C^m\). Then the theorem says that the equation \(\bar\partial u=f\) has a solution in a convex set if \(\bar\partial f=0\). This is true for all pseudoconvex sets by \unitnumber{ma:regularity-of-the-minimal-l-2-solution-and-solvability-of-bar-u-f-for-smooth-forms-and-dis}{Theorem}(b). So for special systems the theorem is true for more sets \(X\).
+
+(3) \emph{A condition of higher order.} For \(u=(u_1,u_2)\) on \(\mathbb R^2\) let \(f_1=\partial_1u_1\), \(f_2=\partial_2u_2\) and \(f_3=\partial_2u_1+\partial_1u_2\). The only relation is \(\partial_2^2f_1+\partial_1^2f_2=\partial_1\partial_2f_3\). This is the condition of Saint-Venant for the strain tensor with the elements \(\varepsilon_{11}=f_1\), \(\varepsilon_{22}=f_2\) and \(\varepsilon_{12}=\frac12f_3\) of a displacement \(u\) in the plane.
+\par
+(4) \emph{Elimination.} Let \(S(D)\) be a matrix of differential operators with \(k\) rows, and let the rows of \(Q'\) generate the relations of the rows of \(S\). By the theorem there is for \(u\in C^\infty(X)^l\) a vector \(v\) of smooth functions with \(P(D)u=S(D)v\) if and only if \(Q'(D)P(D)u=0\). So if we omit some of the unknown functions of a system, then the others are exactly the solutions of another system. For example, vector fields \(E\) and \(B\) in a convex set in \(\mathbb R^{1+3}\) have potentials \(\varphi\) and \(A\) with \(E=-\nabla\varphi-\partial_tA\) and \(B=\operatorname{curl}A\) if and only if \(\operatorname{div}B=0\) and \(\partial_tB+\operatorname{curl}E=0\).
+
+(5) \emph{Holomorphic functions.} Let \(\Omega\subseteq\mathbb C^n\) be open and convex and \(f\in\mathcal O(\Omega)^k\). There is a \(u\in\mathcal O(\Omega)^l\) with \(P(\partial/\partial z)u=f\) if and only if \(Q(\partial/\partial z)f=0\). For the proof we use the theorem in \(\mathbb R^{2n}\) for the system \(P(\partial/\partial z)u=f\), \(\partial u/\partial\bar z_1=\dots=\partial u/\partial\bar z_n=0\). The symbols \(a_j\) of \(\partial/\partial z_j\) and \(b_j\) of \(\partial/\partial\bar z_j\) are linear coordinates in \(\mathbb C^{2n}\). If \(q(a,b)P(a)+\sum_jb_jr_j(a,b)=0\) is a relation of the rows, then \(q(a,0)P(a)=0\), and so \(q(a,b)=h(a)Q(a)+\sum_jb_jq_j(a,b)\). Since \(\partial f/\partial\bar z_j=0\), all compatibility conditions follow from \(Q(\partial/\partial z)f=0\). In the same way \unitnumber{ma:solutions-of-a-system-on-a-convex-set-are-limits-of-exponential-solutions}{Theorem} shows that the solutions \(u\in\mathcal O(\Omega)^l\) of \(P(\partial/\partial z)u=0\) are limits of linear combinations of solutions \(p(z)e^{\langle z,\lambda\rangle}\) with \(\lambda\in\mathbb C^n\) and polynomials \(p\).
+\end{example}
+
+\subsection*{Exponential solutions}
+
+By an exponential solution of \(P(D)w=0\) we mean a solution \(w(x)=p(x)e^{i\langle x,\zeta\rangle}\) with \(\zeta\in\mathbb C^n\) and a vector \(p\) of polynomials. We need a version of \unitnumber{ma:local-holomorphy-of-a-quotient-from-differential-conditions-at-one-point}{Lemma} for modules.
+
+\begin{lemma}[{A matrix version of the condition for local division at one point}\unittag{0KLP}]\label{ma:a-matrix-version-of-the-condition-for-local-division-at-one-point}
+Let \(T\) be an \(l\times k\) matrix over \(R\), let \(\zeta_0\in\mathbb C^n\) and \(F\in\mathcal O_{\zeta_0}^l\). Suppose that \(\sum_jp_j(\partial)F_j(\zeta_0)=0\) for all vectors \(p\) of \(l\) polynomials with \(\sum_jp_j(\partial)(TG)_j(\zeta_0)=0\) for all \(G\in R^k\). Then \(F\in T\mathcal O_{\zeta_0}^k\).
+\end{lemma}
+\begin{proof}
+Let \(\mathfrak m\) be the maximal ideal of \(\mathcal O_{\zeta_0}\). The linear forms on \(\mathcal O_{\zeta_0}^l/\mathfrak m^N\mathcal O_{\zeta_0}^l\) are the maps \(F\mapsto\sum_jp_j(\partial)F_j(\zeta_0)\) with polynomials \(p_j\) of degree less than \(N\). So the hypothesis implies that \(F\in T\mathcal O_{\zeta_0}^k+\mathfrak m^N\mathcal O_{\zeta_0}^l\) for all \(N\), and the assertion follows from Krull's intersection theorem for the module \(\mathcal O_{\zeta_0}^l/T\mathcal O_{\zeta_0}^k\).
+\end{proof}
+
+\begin{theorem}[{Solutions of a system on a convex set are limits of exponential solutions (Ehrenpreis, Malgrange, Palamodov)}\unittag{0KLQ}]\label{ma:solutions-of-a-system-on-a-convex-set-are-limits-of-exponential-solutions}
+Let \(X\subseteq\mathbb R^n\) be open and convex, and let \(u\) belong to \(C^\infty(X)^l\) or \(\mathcal D'(X)^l\) and satisfy \(P(D)u=0\). Then \(u\) is the limit in the same space of a sequence of linear combinations of exponential solutions.
+\end{theorem}
+\unitrefs{\cite{MA.4.10:Mal64B}}
+\begin{proof}
+Let \(u\) be smooth. By the theorem of Hahn and Banach it is enough to show that \(\nu(u)=0\) for every \(\nu\in\mathcal E'(X)^l\) that vanishes on all exponential solutions. Let \(N(\zeta)=\nu(e^{i\langle\,\cdot\,,\zeta\rangle})=\hat\nu(-\zeta)\). For a vector \(p\) of polynomials let \(w(x)=p(x)e^{i\langle x,\zeta\rangle}\). Then
+\[
+\nu(w)=\sum_jp_j(-i\partial_\zeta)N_j(\zeta),\qquad(P(D)w)_i(x)=\sum_jp_j(-i\partial_\zeta)\bigl(P_{ij}(\zeta)e^{i\langle x,\zeta\rangle}\bigr) .
+\]
+The second expression is \(0\) for all \(x\) and \(i\) if and only if \(\sum_jp_j(-i\partial)({}^t\!PG)_j=0\) at \(\zeta\) for all \(G\in R^k\). So by \unitnumber{ma:a-matrix-version-of-the-condition-for-local-division-at-one-point}{Lemma} \(N\) is locally divisible by \({}^t\!P\), that is, \(\hat\nu\) is locally divisible by \(A\). By \unitnumber{ma:systems-with-constant-coefficients-and-solutions-with-compact-support}{Theorem} there is a \(v\in\mathcal E'(X)^k\) with \({}^t\!P(-D)v=\nu\). Hence \(\nu(u)=v(P(D)u)=0\). For distributions \(u\) we use convolutions with test functions as in the proof of \unitnumber{ma:approximation-of-homogeneous-convolution-solutions-on-convex-sets-by-exponential-solutions}{Theorem}.
+\end{proof}
+
+In particular, every solution in \(X\) is a limit of solutions in \(\mathbb R^n\). The exponential solutions also determine the system.
+
+\begin{corollary}[{When every solution of one system is a solution of another system}\unittag{0KLR}]\label{ma:when-every-solution-of-one-system-is-a-solution-of-another-system}
+Let \(X\subseteq\mathbb R^n\) be open, \(X\ne\varnothing\), and let \(P'(D)\) be a matrix of differential operators with constant coefficients and \(l\) columns. The following conditions are equivalent.
+\begin{enumerate}
+\item[(a)] Every \(u\in C^\infty(X)^l\) with \(P(D)u=0\) satisfies \(P'(D)u=0\).
+\item[(b)] Every exponential solution of \(P(D)w=0\) satisfies \(P'(D)w=0\).
+\item[(c)] \(P'=TP\) with a matrix \(T\) over \(R\).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+It is clear that (c) implies (a), and (a) implies (b) because the components of \(P'(D)w\) are analytic functions. Let (b) be true, and let \(F\in R^l\) be a transposed row of \(P'\). If \(w=p(x)e^{i\langle x,\zeta\rangle}\) is an exponential solution of \(P(D)w=0\), then \(\sum_jp_j(-i\partial)F_j(\zeta)=0\), because this is the value at \(x=0\) of a component of \(P'(D)w\). As in the proof of \unitnumber{ma:solutions-of-a-system-on-a-convex-set-are-limits-of-exponential-solutions}{Theorem} it follows from \unitnumber{ma:a-matrix-version-of-the-condition-for-local-division-at-one-point}{Lemma} that \(F\) is locally divisible by \({}^t\!P\). By the remark after \unitnumber{ma:division-of-entire-vectors-by-a-polynomial-matrix-with-bounds-by-a-plurisubharmonic-weight}{Theorem} we have \(F={}^t\!PG\) with \(G\in R^k\). The rows \({}^t\!G\) form the matrix \(T\).
+\end{proof}
+
+So two systems for \(l\) unknown functions have the same solutions if and only if their rows generate the same submodule of \(R^l\). If the system \(P(D)w=0\) has no exponential solution \(w\ne0\), then (b) is true for \(P'=1\), and there is a matrix \(T\) over \(R\) with \(TP=1\). In this case \(u=0\) is the only solution in every open set, and we get back \(u\) from \(P(D)u\) by a differential operator.
+
+\subsection*{Distributions}
+
+\begin{theorem}[{Distributional solutions of systems with constant coefficients on convex open sets}\unittag{0KLS}]\label{ma:distributional-solutions-of-systems-with-constant-coefficients-on-convex-open-sets}
+Let \(X\subseteq\mathbb R^n\) be open and convex, and let \(f\in\mathcal D'(X)^k\). There is a \(u\in\mathcal D'(X)^l\) with \(P(D)u=f\) if and only if \(Q(D)f=0\).
+\end{theorem}
+\unitrefs{\cite{MA.4.10:Mal64B}}
+
+The orders of \(f\) on compact subsets of \(X\) can be unbounded. Therefore we need weight functions that allow bounds of different orders for different compact sets. Let \(K_1,K_2,\dots\) be compact convex sets such that \(K_i\) is contained in the interior of \(K_{i+1}\) and \(X\) is their union. Let \(L_1=K_2\), and for \(i\ge2\) let \(L_i\) be a compact subset of \(K_{i+1}\setminus K_{i-1}\).
+
+\begin{lemma}[{Weights that allow a different order for each compact set}\unittag{0KLT}]\label{ma:weights-that-allow-a-different-order-for-each-compact-set}
+Let \(\nu\ge0\), let \(m_1,m_2,\dots\) be integers and \(B_1,B_2,\dots\) positive numbers. There are plurisubharmonic functions \(\varphi_1\le\varphi_2\le\cdots\) on \(\mathbb C^n\), a number \(C\) and a continuous seminorm \(q\) on \(C_c^\infty(X)\) with the following properties.
+\begin{enumerate}
+\item[(a)] \(|\varphi_J(\zeta)-\varphi_J(z)|\le C\) if \(|\zeta-z|\le\langle z\rangle^{-1}\), for all \(J\). If \(|\zeta|<J\le J'\), then \(\varphi_J(\zeta)=\varphi_{J'}(\zeta)\).
+\item[(b)] For all \(w\in C_c^\infty(X)\) and all sufficiently large \(J\) the integral of \(|\hat w|^2e^{-\varphi_J}\) over \(\mathbb C^n\) is at most \(q(w)^2\).
+\item[(c)] Let \(J\ge1\), and let \(G\) be an entire function for which the integral of \(|G|^2e^{-\varphi_J}\langle\zeta\rangle^{-\nu}\) is at most \(1\). Then \(G=\hat v\) with a distribution \(v\) whose support is a compact subset of \(X\). For all \(i\ge1\) \(v\) is a \(C^{m_i}\) function near \(L_i\), and there \(B_i|\partial^\alpha v|\le2^{-i}C\) for \(|\alpha|\le m_i\).
+\end{enumerate}
+\end{lemma}
+\unitrefs{\cite{MA.4.10:Hor83}}
+\begin{proof}
+For \(a>0\) let \(s_a(z)=\frac{\sin az}{az}\) on \(\mathbb C\). The function
+\[
+\tau_a(\zeta)=\frac12\sum_{j=1}^n\log\bigl(|s_a(\zeta_j)|^2+a^{-2}|s_a'(\zeta_j)|^2\bigr)
+\]
+is smooth and plurisubharmonic on \(\mathbb C^n\), because \(s_a\) and \(s_a'\) have no common zeros. Since \(|\sin z|^2+|\cos z|^2=\cosh(2\operatorname{Im}z)\), there is a number \(C(a)\) with
+\[
+\Bigl|\tau_a(\zeta)-\sum_{j=1}^n\bigl(a|\operatorname{Im}\zeta_j|-\log(1+|\zeta_j|)\bigr)\Bigr|\le C(a) .\tag{1}
+\]
+From \(s_a''+\frac2zs_a'+a^2s_a=0\) we see that the gradient of \(\tau_a\) is bounded. Let \(|\eta|_1=\sum|\eta_j|\) for \(\eta\in\mathbb R^n\). We choose numbers \(\varepsilon_i>0\) such that \(K_i+[-\varepsilon_i,\varepsilon_i]^n\) is contained in the interior of \(K_{i+1}\) and does not meet \(L_{i+1}\). We shall choose integers \(1\le M_1\le M_2\le\cdots\) and numbers \(0=c_1\le c_2\le\cdots\) and set
+\[
+\psi_i(\zeta)=2H_{K_i}(\operatorname{Im}\zeta)+2M_i\,\tau_{\varepsilon_i/M_i}(\zeta)-c_i,\qquad\varphi_J=\max(\psi_1,\dots,\psi_J) .
+\]
+By (1) there are numbers \(A_i\) that depend only on \(\varepsilon_i\) and \(M_i\) with
+\[
+\tfrac12\psi_i(\zeta)\le H_{K_i}(\operatorname{Im}\zeta)+\varepsilon_i|\operatorname{Im}\zeta|_1-M_i\log\langle\zeta\rangle-\tfrac12c_i+A_i .\tag{2}
+\]
+
+(a) Let \(\Lambda_i\ge i\) be a Lipschitz constant for \(\psi_i\) that does not depend on \(c_i\). Since \(\psi_i+c_i-\psi_1\) is bounded for \(|\zeta|\le\Lambda_i\), we can choose \(c_i\) for \(i\ge2\) so large that \(|\zeta|\ge\Lambda_i\) for all \(\zeta\) with \(\psi_i(\zeta)\ge\psi_1(\zeta)\). In particular, \(\psi_i(\zeta)<\psi_1(\zeta)\) for \(|\zeta|<i\), and this gives the second statement. Let \(|\zeta-z|\le\langle z\rangle^{-1}\) and \(\varphi_J(\zeta)=\psi_i(\zeta)\). Then \(\varphi_J(\zeta)-\varphi_J(z)\le\psi_i(\zeta)-\psi_i(z)\le\Lambda_i\langle z\rangle^{-1}\). This is at most \(\Lambda_1\) for \(i=1\) and at most \(|\zeta|\langle z\rangle^{-1}\le1\) for \(i\ge2\). The other inequality follows in the same way.
+
+(b) Let \(\chi_1,\chi_2,\dots\) be a locally finite partition of unity on \(X\) with \(\chi_i\in C_c^\infty(X)\) and \(\operatorname{supp}\chi_i\subseteq K_i\). If \(J\) is large, then \(w=\sum_{i\le J}\chi_iw\). Since \(\varphi_J\ge\psi_i\), the integral of \(|\widehat{\chi_iw}|^2e^{-\varphi_J}\) is at most that of \(|\widehat{\chi_iw}|^2e^{-\psi_i}\). By \unitnumber{ma:exact-compact-convex-paley-wiener-growth-characterizes-a-unique-compact-distribution-an01}{Theorem}(a) and (1) the latter is at most \(q_i(\chi_iw)^2\) with a continuous seminorm \(q_i\) on \(C_c^\infty(X)\). We can take \(q(w)=\sum_iq_i(\chi_iw)\).
+
+(c) Let \(\nu'=n+\frac\nu2\). By (a) and the mean value property on balls with the radius \(\langle\zeta\rangle^{-1}\) we have \(|G(\zeta)|\le C\langle\zeta\rangle^{\nu'}e^{\varphi_J(\zeta)/2}\). In the following \(C\) depends neither on \(J\) and \(G\) nor on the numbers \(M_i\) and \(c_i\) with \(i\ge2\). By (2) and \unitnumber{ma:exact-compact-convex-paley-wiener-growth-characterizes-a-unique-compact-distribution-an01}{Theorem} \(G=\hat v\), and \(\operatorname{supp}v\) is contained in \(K_{J+1}\).
+
+Let \(i\ge2\). There is a number \(\varrho_i>0\) such that for every \(x_0\in L_i\) there is a unit vector \(\omega\) with
+\[
+\langle x,\omega\rangle\ge H_{K_{i-1}}(\omega)+\varepsilon_{i-1}|\omega|_1+2\varrho_i\tag{3}
+\]
+for all \(x\) near \(x_0\). The same is true for \(j<i-1\) in place of \(i-1\), because \(K_j+[-\varepsilon_j,\varepsilon_j]^n\subseteq K_{i-1}\). Let \(\ell(\xi)=\frac12\log(4+|\xi|^2)\) and \(\zeta=\xi+i\eta\) with \(\eta=t_i\ell(\xi)\omega\), where \(t_i>0\). We want to use the formula
+\[
+v(x)=(2\pi)^{-n}\int G(\zeta)\,e^{i\langle x,\zeta\rangle}\,(1+it_i\,\partial_\omega\ell(\xi))\,d\xi .\tag{4}
+\]
+By (2) and (3) the absolute value of \(G(\zeta)e^{i\langle x,\zeta\rangle}\) is at most \(C\langle\zeta\rangle^{\nu'}\) times the sum of the numbers
+\[
+\begin{gathered}
+\exp\bigl(-2\varrho_i|\eta|-M_j\log\langle\zeta\rangle+A_j\bigr)\quad\text{for }j<i ,\\
+\exp\bigl(T_j|\eta|-M_j\log\langle\zeta\rangle-\tfrac12c_j+A_j\bigr)\quad\text{for }j\ge i ,
+\end{gathered}
+\]
+where \(T_j\) depends only on the sets \(K_1,\dots,K_{j+1}\). We have \(\ell(\xi)-\log2\le\log\langle\zeta\rangle\le\ell(\xi)+C\log(2+t_i)\). If \(M_1\ge\nu'+n+1\) and \(M_j\ge T_jt_i+\nu'+n+1\) for all \(j\ge i\), then we can replace the integral over \(\mathbb R^n\) in Fourier's inversion formula by that in (4). We choose the numbers \(t_i\), \(M_i\) and \(c_i\) in this order for \(i=2,3,\dots\). First we choose \(t_i\) so large that the terms with \(j<i\) contribute at most \(2^{-i-1}/B_i\) to all derivatives of \(v\) of order at most \(m_i\) near \(x_0\). This is possible because \(\ell(\xi)\ge\log2\). Then we choose \(M_i\) so large that \(M_i\ge T_it_{i'}+m_{i'}+\nu'+n+1\) for all \(i'\le i\) with \(t_1=0\), and at last \(c_i\) so large that the term with \(j=i\) contributes at most \(2^{-i-i'-1}/B_{i'}\) to the derivatives of order at most \(m_{i'}\) near the points of \(L_{i'}\) for all \(i'\le i\). For \(i'=1\) we use the formula on \(\mathbb R^n\) without a shift. If also \(M_1\ge m_1+\nu'+n+1\), then we get (c).
+\end{proof}
+
+\begin{proof}[{Proof of Theorem~\textup{\unitlink{ma:distributional-solutions-of-systems-with-constant-coefficients-on-convex-open-sets}{\ref*{ma:distributional-solutions-of-systems-with-constant-coefficients-on-convex-open-sets}}}}]
+Let \(Q(D)f=0\). Let \(\sum f_i\) be a decomposition of \(f\) with a partition of unity such that \(\operatorname{supp}f_1\) is contained in the interior of \(K_2\) and \(\operatorname{supp}f_i\) in the interior of \(K_{i+1}\setminus K_{i-1}\) for \(i\ge2\). For \(i\ge2\) let \(L_i\subset K_{i+1}\setminus K_{i-1}\) be a compact neighbourhood of \(\operatorname{supp}f_i\). Let \(f_i\) be of order at most \(m_i\), \(m_i\ge0\). Then \(f_i(v)\) is defined for functions \(v\) that are of class \(C^{m_i}\) near \(L_i\), and there is a number \(B_i\) such that \(|f_i(v)|\le B_i\) if \(|\partial^\alpha v|\le1\) on \(L_i\) for \(|\alpha|\le m_i\). Let \(N\) and \(N'\) be the numbers in \unitnumber{ma:division-of-entire-vectors-by-a-polynomial-matrix-with-bounds-by-a-plurisubharmonic-weight}{Theorem} for the matrices \(A\) and \(B\) and \(\kappa=1\). We use the lemma with \(\nu=N+N'\) and \(m_i+d\) in place of \(m_i\), where \(d\) is the order of \(Q(D)\).
+
+Let \(v\in C_c^\infty(X)^k\) and \(w={}^t\!P(-D)v\). We show that \(|f(v)|\le Cq(w)\) with a number \(C\) that does not depend on \(v\). We have \(\hat w=A\hat v\). For large \(J\) the integral of \(|\hat w|^2e^{-\varphi_J}\) is at most \(q(w)^2\). By \unitnumber{ma:division-of-entire-vectors-by-a-polynomial-matrix-with-bounds-by-a-plurisubharmonic-weight}{Theorem} there is a vector \(G\) of entire functions with \(AG=\hat w\) for which the integral of \(|G|^2e^{-\varphi_J}\langle\zeta\rangle^{-N}\) is at most \(Cq(w)^2\). By (c) \(G=\hat v'\), and
+\[
+|f(v')|\le\sum_i|f_i(v')|\le C\,q(w) .
+\]
+Moreover, \(A(\hat v-G)=0\). By \unitnumber{ma:polynomial-relations-of-the-columns-of-a-matrix-generate-all-holomorphic-relations}{Lemma} and \unitnumber{ma:division-of-entire-vectors-by-a-polynomial-matrix-with-bounds-by-a-plurisubharmonic-weight}{Theorem} with the weight \(\varphi_J+\frac N2\log(1+|\zeta|^2)\) there is a vector \(G_1\) of entire functions with \(\hat v-G=BG_1\) for which the integral of \(|G_1|^2e^{-\varphi_J}\langle\zeta\rangle^{-N-N'}\) is finite. So \(G_1=\hat v_1\), where \(v_1\) has compact support in \(X\) and is a \(C^{m_i+d}\) function near \(L_i\), and \(v-v'={}^t\!Q(-D)v_1\). Let \(\varrho_\delta\ge0\) be a test function with \(\int\varrho_\delta\,dx=1\) and support in the ball \(|x|\le\delta\). For small \(\delta\) we have \(f\bigl({}^t\!Q(-D)(v_1*\varrho_\delta)\bigr)=(Q(D)f)(v_1*\varrho_\delta)=0\). For \(\delta\to0\) we get \(f(v)-f(v')=0\). So \(|f(v)|=|f(v')|\le Cq(w)\).
+
+By the theorem of Hahn and Banach there is a continuous linear form \(u\) on \(C_c^\infty(X)^l\) with \(u({}^t\!P(-D)v)=f(v)\) for all \(v\in C_c^\infty(X)^k\). This means that \(u\in\mathcal D'(X)^l\) and \(P(D)u=f\).
+\end{proof}
+
+So \unitnumber{ma:systems-that-can-be-solved-for-all-smooth-right-hand-sides-on-a-convex-set}{Corollary} is also true for \(\mathcal D'(X)\) in place of \(C^\infty(X)\).
+
+If \(f\) has finite order, then there is a solution of finite order, and only a fixed number of derivatives is lost. Let \(H^s_{\rm loc}(X)\) be the space of all \(u\in\mathcal D'(X)\) with \(\chi u\in H^s(\mathbb R^n)\) for all \(\chi\in C_c^\infty(X)\). Every distribution of finite order in \(X\) belongs to one of these spaces.
+
+\begin{proposition}[{Systems in convex sets lose only a fixed number of derivatives}\unittag{0KLU}]\label{ma:systems-in-convex-sets-lose-only-a-fixed-number-of-derivatives}
+There is a number \(N_0\) that depends only on \(P\) with the following property. Let \(X\subseteq\mathbb R^n\) be open and convex and \(s\in\mathbb R\), and let \(f\in H^s_{\rm loc}(X)^k\) with \(Q(D)f=0\). Then there is a \(u\in H^{s-N_0}_{\rm loc}(X)^l\) with \(P(D)u=f\).
+\end{proposition}
+\begin{proof}
+Let \(N\) be the number in \unitnumber{ma:division-of-vectors-of-exponential-type-by-a-polynomial-matrix-with-the-same-supporting-fu}{Corollary} for the matrix \(A\), and let \(N_0=N+\frac n2+1\).
+
+\emph{Step 1: compact sets.} Let \(s\ge N_0\) and \(t=N_0-s\), and let \(K\subset X\) be compact and convex. Let \(v\in C_c^\infty(\mathbb R^n)^k\) with support in \(K\) and \(w={}^t\!P(-D)v\) with \(\|w\|_{H^t}\le1\). We apply \(w\) to the products of \(e^{-i\langle x,\zeta\rangle}\) with cutoff functions that are \(1\) near \(K\) and \(0\) outside of the \(\langle\zeta\rangle^{-1}\)-neighbourhood of \(K\). Since \(t\le0\), this gives \(|\hat w(\zeta)|\le C\langle\zeta\rangle^{-t}e^{H_K(\operatorname{Im}\zeta)}\). By \unitnumber{ma:division-of-vectors-of-exponential-type-by-a-polynomial-matrix-with-the-same-supporting-fu}{Corollary} there is a \(v'\in\mathcal E'(\mathbb R^n)^k\) with support in \(K\), \({}^t\!P(-D)v'=w\) and \(|\hat v'(\zeta)|\le C\langle\zeta\rangle^{-t+N}e^{H_K(\operatorname{Im}\zeta)}\). Since \(-t+N-s=-\frac n2-1\), the norm of \(v'\) in \(H^{-s}\) is bounded. As in the proof of \unitnumber{ma:distributional-solutions-of-systems-with-constant-coefficients-on-convex-open-sets}{Theorem} we have \(v-v'={}^t\!Q(-D)v_1\) with a distribution \(v_1\) with support in \(K\), and \(f(v)=f(v')\). So \(|f(v)|\le C\). By the theorem of Hahn and Banach there is a \(u\in H^{-t}(\mathbb R^n)^l=H^{s-N_0}(\mathbb R^n)^l\) with \(u({}^t\!P(-D)v)=f(v)\) for all these \(v\). So \(P(D)u=f\) in the interior of \(K\).
+
+\emph{Step 2: the set \(X\).} Let \(s\ge N_0\), let \(K_1,K_2,\dots\) be compact convex sets as in \unitnumber{ma:weights-that-allow-a-different-order-for-each-compact-set}{Lemma}, and let \(u_i\in H^{s-N_0}(\mathbb R^n)^l\) with \(P(D)u_i=f\) in the interior of \(K_{i+1}\). The convolutions of \(u_{i+1}-u_i\) with test functions are smooth solutions of \(P(D)w=0\) in a neighbourhood of \(K_i\), and they are as close to \(u_{i+1}-u_i\) in \(H^{s-N_0}(\mathbb R^n)\) as we want. So by \unitnumber{ma:solutions-of-a-system-on-a-convex-set-are-limits-of-exponential-solutions}{Theorem} there is a linear combination \(e_i\) of exponential solutions such that \(u_{i+1}-u_i-e_i\) is equal to an element of \(H^{s-N_0}(\mathbb R^n)^l\) with norm at most \(2^{-i}\) in the interior of \(K_i\). Hence \(u=\lim(u_i-e_1-\dots-e_{i-1})\) exists in \(H^{s-N_0}_{\rm loc}(X)^l\), and \(P(D)u=f\).
+
+\emph{Step 3: small \(s\).} Let \(s<N_0\). We choose an integer \(j\) with \(s+2j\ge N_0\). Let \(p\) be the polynomial of the elliptic operator \(p(D)=(1-\Delta)^j\). By \unitnumber{ma:support-p-convexity-equivalent-to-smooth-data-solvability}{Theorem}(e) there is a \(g_0\in H^{s+2j}_{\rm loc}(X)^k\) with \(p(D)g_0=f\). Then \(h=Q(D)g_0\) is smooth, because \(p(D)h=Q(D)f=0\). We look for a \(g_1\in C^\infty(X)^k\) with \(p(D)g_1=0\) and \(Q(D)g_1=h\). Let \(ap+bQ=0\) be a relation of the rows of this system. Then \(p\,aP=-bQP=0\). So \(aP=0\) and \(a=cQ\) with a row \(c\), and \(bQ=-pcQ\). Hence \(b(D)h=-c(D)Q(D)p(D)g_0=-c(D)Q(D)f=0\). By \unitnumber{ma:smooth-solutions-of-systems-with-constant-coefficients-on-convex-open-sets}{Theorem} \(g_1\) exists. For \(g=g_0-g_1\) we have \(p(D)g=f\) and \(Q(D)g=0\). By Step 2 there is a \(v\in H^{s+2j-N_0}_{\rm loc}(X)^l\) with \(P(D)v=g\), and \(u=p(D)v\) is the solution.
+\end{proof}
+
+\subsection*{Notes}
+The theorems of this section belong to the theory of Ehrenpreis, Malgrange and Palamodov, which was found in the years after 1960; see \cite{MA.4.10:Pal70}, and \cite{MA.4.10:RS21} for a recent introduction with many examples. In 1962 Malgrange had \unitnumber{ma:smooth-solutions-of-systems-with-constant-coefficients-on-convex-open-sets}{Theorem}, and \unitnumber{ma:solutions-of-a-system-on-a-convex-set-are-limits-of-exponential-solutions}{Theorem} for smooth solutions, and wrote that \unitnumber{ma:distributional-solutions-of-systems-with-constant-coefficients-on-convex-open-sets}{Theorem} is probably true too, but that his method does not give it \cite[{Theorems~3.1, 3.2 and~4.1}]{MA.4.10:Mal64B}. \unitnumber{ma:smooth-solutions-of-systems-with-constant-coefficients-on-convex-open-sets}{Theorem} says that \(C^\infty(X)\) is an injective module over \(R\), and \unitnumber{ma:when-every-solution-of-one-system-is-a-solution-of-another-system}{Corollary} says that it is a cogenerator. In this language the theorems are used in the theory of linear systems; see the references in \cite{MA.4.10:RS21,MA.4.10:Lom13}. Lomadze \cite{MA.4.10:Lom13} proves \unitnumber{ma:smooth-solutions-of-systems-with-constant-coefficients-on-convex-open-sets}{Theorem} without bounds: the range of \(P(D)\) is closed, because \({}^t\!P(-D)\mathcal E'(X)^k\) consists of all \(\nu\) that vanish on the exponential solutions. So by \unitnumber{ma:solutions-of-a-system-on-a-convex-set-are-limits-of-exponential-solutions}{Theorem} for the system \(Q(D)f=0\) it is enough to solve \(P(D)u=f\) for exponential functions \(f\), and this is algebra. The proofs in H\"ormander's book on several complex variables, which we have not seen, use weights and the \(\bar\partial\)-equation as we do. We do not know a source for the induction in the proof of \unitnumber{ma:division-of-holomorphic-vectors-by-a-polynomial-matrix-with-bounds-in-small-polydiscs}{Lemma}, in which functions are extended by \(0\) to the other sheets of the hypersurface \(h=0\). If \(K\) is strictly convex with a smooth boundary and the columns of \(P\) are linearly independent, then integral formulas with residue currents give explicit solutions \(G\) of \(AG=F\) with the bounds of \unitnumber{ma:division-of-vectors-of-exponential-type-by-a-polynomial-matrix-with-the-same-supporting-fu}{Corollary} and an explicit projection onto the solutions of \(P(D)u=0\) \cite[{Section~8}]{MA.4.10:AnWu07}. For one equation \unitnumber{ma:distributional-solutions-of-systems-with-constant-coefficients-on-convex-open-sets}{Theorem} is a special case of \unitnumber{ma:support-p-convexity-equivalent-to-smooth-data-solvability}{Theorem} and \unitnumber{ma:singular-support-convexity-is-exactly-surjectivity-on-distributions-modulo-smooth-functions-an01}{Theorem}. \unitnumber{ma:weights-that-allow-a-different-order-for-each-compact-set}{Lemma} is a version of \cite[{Theorems~15.4.2 and~15.4.3}]{MA.4.10:Hor83}, where H\"ormander describes the topology of \(C_c^\infty(X)\) with weights of this kind and changes the contour of integration in the same way.
+
+\section[{The fundamental principle\finmark}]{The fundamental principle}\label{ma:MA.4.10:n-fundprinciple}
+
+The solutions of an ordinary differential equation \(p(D)u=0\) are the sums of the functions \(q(x)e^{i\lambda x}\), where \(\lambda\) is a zero of \(p\) and \(q\) is a polynomial whose degree is smaller than the order of this zero. For systems of partial differential equations the zeros form algebraic varieties, and the sums become integrals: every solution in a convex set is an integral over finitely many algebraic varieties of exponential solutions \(B(x,\zeta)e^{i\langle x,\zeta\rangle}\) with finitely many polynomials \(B\). This is the fundamental principle of Ehrenpreis and Palamodov. For the proof we need an algebraic tool: differential operators that decide whether a vector of polynomials belongs to a given submodule. Then we show that we can change a holomorphic vector by an element of the submodule such that it becomes as small as the values of these operators on the varieties allow. The rest is duality.
+
+\subsection*{Noetherian operators}
+
+Let \(\mathcal L\subsetneq R^l\) be a submodule. It is called \emph{primary} if the following is true for all \(g\in R\): if \(gF\in\mathcal L\) for some \(F\in R^l\) with \(F\notin\mathcal L\), then \(g^mR^l\subseteq\mathcal L\) for some \(m\). Then the set \(\mathfrak p\) of all \(g\) with this property is a prime ideal, and \(\mathfrak p^mR^l\subseteq\mathcal L\) for some \(m\). By the theorem of Lasker and Noether every submodule \(\mathcal L\ne R^l\) is the intersection of finitely many primary submodules \cite[{Chapters~4 and~7}]{MA.4.10:AtMa69}. We consider differential operators
+\[
+\mathcal DF=\sum_\alpha\sum_{m=1}^la_{\alpha,m}\,\partial^\alpha F_m,\qquad a_{\alpha,m}\in R .
+\]
+They map vectors \(F\) of \(l\) holomorphic functions to functions.
+
+\begin{theorem}[{Differential operators that decide membership in a primary submodule (Palamodov)}\unittag{0KLV}]\label{ma:differential-operators-that-decide-membership-in-a-primary-submodule}
+Let \(\mathcal L\subset R^l\) be a primary submodule that belongs to the prime ideal \(\mathfrak p\), and let \(V\subseteq\mathbb C^n\) be the set of the common zeros of \(\mathfrak p\). There are finitely many differential operators \(\mathcal D_1,\dots,\mathcal D_e\) of this form such that a vector \(F\in R^l\) belongs to \(\mathcal L\) if and only if \(\mathcal D_1F=\dots=\mathcal D_eF=0\) on \(V\).
+\end{theorem}
+
+The operators \(\mathcal D_1,\dots,\mathcal D_e\) are called \emph{Noetherian operators} of \(\mathcal L\).
+
+\begin{proof}
+Let \(d=\dim V\). By Noether's normalization theorem there are linear coordinates \(\zeta=(t,s)\) with \(t\in\mathbb C^d\) and \(s\in\mathbb C^{n-d}\) such that \(\mathfrak p\cap\mathbb C[t]=0\) and \(R/\mathfrak p\) is a finite module over \(\mathbb C[t]\). Then \(R/\mathfrak p^m\) is a finite \(\mathbb C[t]\)-module for every \(m\), and so is \(M=R^l/\mathcal L\). No element \(a\ne0\) of \(\mathbb C[t]\) belongs to \(\mathfrak p\), and so \(aF\in\mathcal L\) implies \(F\in\mathcal L\). Hence \(M\) has no torsion over \(\mathbb C[t]\). Let \(\mathbb K=\mathbb C(t)\), and let \(\mathbb L\) be the quotient field of \(R/\mathfrak p\). This is a finite extension of \(\mathbb K\). Let \(\Omega\) be an algebraic closure of \(\mathbb K\). The homomorphisms \(\mathbb L\to\Omega\) over \(\mathbb K\) correspond to the common zeros \(\sigma_1,\dots,\sigma_g\in\Omega^{n-d}\) of \(\mathfrak p\).
+
+We use only derivatives with respect to \(s\). For a large number \(m\) let \(W\) be the space of all families \(c=(c_\alpha)\), \(|\alpha|<m\), of vectors \(c_\alpha\in\mathbb L^l\) such that
+\[
+\sum_{|\alpha|<m}\langle c_\alpha,\partial_s^\alpha F\rangle=0\quad\text{in }\mathbb L\text{ for all }F\in\mathcal L ,\tag{1}
+\]
+where \(\langle\ ,\ \rangle\) is the bilinear product and the elements of \(R\) are mapped to \(R/\mathfrak p\subset\mathbb L\). This is a vector space of finite dimension over \(\mathbb L\). We choose a basis and multiply it with a common denominator. So its elements are given by polynomials, and we get operators \(\mathcal D_1,\dots,\mathcal D_e\) with \(\mathcal D_jF\in\mathfrak p\) for all \(F\in\mathcal L\).
+
+Conversely let \(F\in R^l\) and \(\mathcal D_jF\in\mathfrak p\) for all \(j\). The \(\Omega[s]\)-module \(\Omega^l[s]/\Omega\mathcal L\) is annihilated by \(\mathfrak p^{m'}\) for some \(m'\), and so it has a finite dimension over \(\Omega\). By the Chinese remainder theorem every linear form on \(\Omega^l[s]\) that vanishes on \(\mathcal L\) is a sum of forms \(\sum_{|\alpha|<m}\langle c_\alpha,\partial_s^\alpha F(\sigma_\nu)\rangle\) with \(c_\alpha\in\Omega^l\) that vanish on \(\mathcal L\) too, if \(m\) is large. For fixed \(\nu\) the vectors \(c\) are the solutions of the linear equations that we get from (1) with the homomorphism \(\mathbb L\to\Omega\) that belongs to \(\sigma_\nu\). So they are linear combinations over \(\Omega\) of the images of the elements of \(W\). Hence all these forms vanish at \(F\). So the image of \(F\) in \(\Omega\otimes_{\mathbb C[t]}M\) is \(0\), and since \(M\) has no torsion, \(F\in\mathcal L\). Since \(V\) is the set of the zeros of \(\mathfrak p\), a polynomial belongs to \(\mathfrak p\) if and only if it vanishes on \(V\).
+\end{proof}
+
+If \(F\) is a holomorphic vector near a point \(z\in V\) and \(F\in\mathcal L\mathcal O_z\), then \(\mathcal D_jF=0\) on \(V\) near \(z\). For \(\mathcal D_j(gT)\) vanishes on \(V\) for all \(T\in\mathcal L\) and all polynomials \(g\), and its values at a point depend only on finitely many derivatives of \(g\) at this point. So this is also true for holomorphic functions \(g\).
+
+The number of the operators in the proof is the smallest possible one. This is a theorem of Cid-Ruiz and Sturmfels \cite{MA.4.10:CiSt23}.
+
+\begin{proposition}[{The number of Noetherian operators cannot be smaller than the multiplicity}\unittag{0KLW}]\label{ma:the-number-of-noetherian-operators-cannot-be-smaller-than-the-multiplicity}
+Let \(e\) be the dimension of \(\mathbb K\otimes M\) over \(\mathbb K\) divided by the degree of \(\mathbb L\) over \(\mathbb K\). The proof of \unitnumber{ma:differential-operators-that-decide-membership-in-a-primary-submodule}{Theorem} gives \(e\) operators. Let \(\mathcal D_1',\dots,\mathcal D_r'\) be any differential operators with coefficients in \(R\) such that a vector \(F\in R^l\) belongs to \(\mathcal L\) if and only if \(\mathcal D_1'F=\dots=\mathcal D_r'F=0\) on \(V\). Then \(r\ge e\).
+\end{proposition}
+\unitrefs{\cite{MA.4.10:CiSt23}}
+
+The number \(e\) is the length of the localization of \(R^l/\mathcal L\) at \(\mathfrak p\). It is called the multiplicity of \(\mathcal L\).
+
+\begin{proof}
+Let \(g\) be the degree of \(\mathbb L\) over \(\mathbb K\), that is, the number of the points \(\sigma_\nu\). If \(m\) is large, then the space of all linear forms on \(\Omega\otimes M\) is the direct sum of the spaces of the forms that belong to one point \(\sigma_\nu\), and by the proof of \unitnumber{ma:differential-operators-that-decide-membership-in-a-primary-submodule}{Theorem} each of them has the dimension \(\dim_{\mathbb L}W\). So \(\dim_{\mathbb L}W=e\).
+
+Let \(F_1,\dots,F_{eg}\in R^l\) be vectors whose classes form a basis of \(\mathbb K\otimes M\). For \(\delta\ge0\) let \(E_\delta\) be the space of all \(\sum a_i(t)F_i\) with polynomials \(a_i\) of degree at most \(\delta\). Its dimension is \(eg\binom{\delta+d}d\), and \(E_\delta\cap\mathcal L=0\). So the map \(F\mapsto(\mathcal D_1'F,\dots,\mathcal D_r'F)\) of \(E_\delta\) to \((R/\mathfrak p)^r\) is one-to-one. By the product rule there are finitely many elements \(h_\kappa\) of \(R/\mathfrak p\) that do not depend on \(\delta\) such that every \(\mathcal D_j'F\) with \(F\in E_\delta\) is a sum \(\sum_\kappa b_\kappa(t)h_\kappa\) with polynomials \(b_\kappa\) of degree at most \(\delta\). Let \(\theta_1,\dots,\theta_g\in R/\mathfrak p\) be a basis of \(\mathbb L\) over \(\mathbb K\). There are a polynomial \(q\ne0\) in \(\mathbb C[t]\) and a number \(c\) such that all \(qh_\kappa\) are linear combinations of \(\theta_1,\dots,\theta_g\) whose coefficients are polynomials in \(t\) of degree at most \(c\). So \(eg\binom{\delta+d}d\le rg\binom{\delta+c+d}d\). For \(\delta\to\infty\) we get \(e\le r\).
+\end{proof}
+
+\subsection*{Extension with bounds}
+
+Now let \(\mathcal L\subsetneq R^l\) be an arbitrary submodule and \(\mathcal L=\mathcal L_1\cap\dots\cap\mathcal L_\varrho\) with primary submodules \(\mathcal L_i\). Let \(V_i\) be the variety and \(\mathcal D_{i1},\dots,\mathcal D_{ie_i}\) Noetherian operators of \(\mathcal L_i\) as in the proof of \unitnumber{ma:differential-operators-that-decide-membership-in-a-primary-submodule}{Theorem}. We say that a holomorphic vector \(F\) on an open set belongs locally to \(\mathcal L\) if \(F\in\mathcal L\mathcal O_z\) for all points \(z\) of this set. We use the numbers \(\varepsilon_N(z,\delta)\) of \sectionnumber{ma:MA.4.10:n-divisionbounds}.
+
+\begin{lemma}[{A small correction by a submodule when the Noetherian operators are bounded}\unittag{0KLX}]\label{ma:a-small-correction-by-a-submodule-when-the-noetherian-operators-are-bounded}
+There is an \(N\ge1\) with the following property. Let \(z\in\mathbb C^n\) and \(0<\delta\le1\), and let \(F\in\mathcal O(\Delta(z,\delta))^l\) with \(|\mathcal D_{ij}F|\le1\) on \(V_i\cap\Delta(z,\delta)\) for all \(i\) and \(j\). Then there is an \(F'\in\mathcal O(\Delta(z,\varepsilon))^l\) with \(\varepsilon=\varepsilon_N(z,\delta)\) and \(|F'|\le\frac1\varepsilon\) such that \(F-F'\) belongs locally to \(\mathcal L\).
+\end{lemma}
+\begin{proof}
+\emph{Step 1.} Let \(\mathcal L\) be primary. We use the notation of the proof of \unitnumber{ma:differential-operators-that-decide-membership-in-a-primary-submodule}{Theorem}, and \(C\) and \(c>0\) are numbers that depend only on \(\mathcal L\). Since \(M\) is a finite \(\mathbb C[t]\)-module, there are polynomials \(p_i(t,s_i)\) for \(i=1,\dots,n-d\) that are monic in \(s_i\) with \(p_iR^l\subseteq\mathcal L\). Let \(z=(t_0,s_0)\). As in the proof of \unitnumber{ma:division-of-holomorphic-vectors-by-a-polynomial-matrix-with-bounds-in-small-polydiscs}{Lemma} there are \(r_i\in(\frac\delta4,\frac\delta2)\) and a \(\delta_1=c\,(\delta/\langle z\rangle)^C\) such that \(|p_i(t,s_i)|\ge c\,\delta^C\) for \(t\in\Delta'=\Delta(t_0,\delta_1)\) and \(|s_i-s_{0,i}|=r_i\). Let \(D\) be the product of the discs \(|s_i-s_{0,i}|<r_i\). We use the operators (1) in \sectionnumber{ma:MA.4.10:n-divisionbounds} of \sectionnumber{ma:MA.4.10:n-divisionbounds} for \(p_1,\dots,p_{n-d}\) one after another in the variables \(s_1,\dots,s_{n-d}\) and get a vector \(\tilde F\) of polynomials in \(s\) with coefficients in \(\mathcal O(\Delta')\) such that
+\[
+\tilde F-F\in\sum_ip_i\mathcal O_\zeta^l\ \ (\zeta\in\Delta'\times D),\qquad\tilde F\in\sum_ip_i\mathcal O_\zeta^l\ \ (\zeta\in\Delta'\times(\mathbb C^{n-d}\setminus\overline D)) .
+\]
+So \(\mathcal D_j\tilde F=\mathcal D_jF\) on \(V\cap(\Delta'\times D)\), and \(\mathcal D_j\tilde F=0\) on \(V\) over \(\Delta'\) outside of \(D\).
+
+Since \(M\) is a finite \(\mathbb C[t]\)-module without torsion, there are \(\mathbb C[t]\)-linear maps \(\phi_1,\dots,\phi_r\) of \(R^l\) to \(\mathbb C[t]\) whose common kernel is \(\mathcal L\). By the proof of \unitnumber{ma:differential-operators-that-decide-membership-in-a-primary-submodule}{Theorem} the \(\mathbb K\)-linear map \(F\mapsto(\mathcal D_1F,\dots,\mathcal D_eF)\) of \(\mathbb K\otimes M\) to \(\mathbb L^e\) is injective. Since the trace form of \(\mathbb L\) over \(\mathbb K\) is not degenerate, there are \(b_{ij}\in\mathbb L\) such that \(\phi_i(F)\) is the trace of \(\sum_jb_{ij}\mathcal D_jF\). We multiply by a common denominator. So there are a polynomial \(q\ne0\) in \(\mathbb C[t]\) and \(\beta_{ij}\in R\) with
+\[
+q(t)\,\phi_i(F)(t)=\sum_{\sigma:\,(t,\sigma)\in V}\ \sum_j\beta_{ij}(t,\sigma)\,(\mathcal D_jF)(t,\sigma)\tag{2}
+\]
+for all \(t\) outside of an algebraic set \(Z\ne\mathbb C^d\). Both sides are linear over \(\mathcal O(\Delta')\). So the formula is also true for vectors \(F\) of polynomials in \(s\) with coefficients in \(\mathcal O(\Delta')\). For \(\tilde F\) we get \(|q\,\phi_i(\tilde F)|\le C\langle z\rangle^C\) on \(\Delta'\setminus Z\), and so on \(\Delta'\). Let \(f\) be the vector with the components \(\phi_i(\tilde F)\). With \unitnumber{ma:division-of-holomorphic-vectors-by-a-polynomial-matrix-with-bounds-in-small-polydiscs}{Lemma} for the \(1\times1\) matrix \(q\) we get a bound for \(f\) in a smaller polydisc.
+
+The module \(M\) is generated over \(\mathbb C[t]\) by the classes of finitely many vectors \(s^\alpha e_m\). Let \(\Phi\) be the matrix over \(\mathbb C[t]\) whose columns are the vectors \((\phi_1(s^\alpha e_m),\dots,\phi_r(s^\alpha e_m))\). We can choose these vectors such that \(\tilde F\) is a linear combination of them with coefficients in \(\mathcal O(\Delta')\). So \(f\) is locally divisible by \(\Phi\). By \unitnumber{ma:division-of-holomorphic-vectors-by-a-polynomial-matrix-with-bounds-in-small-polydiscs}{Lemma} there is a vector \(g=(g_{\alpha,m})\) with \(\Phi g=f\) and a bound in a polydisc \(\Delta''\subset\Delta'\). Let \(F'=\sum g_{\alpha,m}(t)\,s^\alpha e_m\). Then \(\phi_i(\tilde F-F')=0\) for all \(i\). Since the ring \(\mathcal O_t\) is flat over \(\mathbb C[t]\), it follows that \(\tilde F-F'\) belongs locally to \(\mathcal L\). So \(F-F'\) belongs locally to \(\mathcal L\) in \(\Delta''\times D\), and we have the bounds for \(F'\).
+
+\emph{Step 2.} In general we get for \(i=1,\dots,\varrho\) vectors \(F_i'\) in a common polydisc with bounds such that \(F-F_i'\) belongs locally to \(\mathcal L_i\). Let \(T_i\) be a matrix whose columns generate \(\mathcal L_i\). We look for \(F'\) and \(G_1,\dots,G_\varrho\) with
+\[
+F'+T_iG_i=F_i'\qquad(i=1,\dots,\varrho) .
+\]
+This is one equation with a matrix over \(R\), and its right side is locally divisible by this matrix, because \(F'=F\) gives local solutions. So by \unitnumber{ma:division-of-holomorphic-vectors-by-a-polynomial-matrix-with-bounds-in-small-polydiscs}{Lemma} there is a solution with bounds in a smaller polydisc. Then \(F-F'\) belongs locally to all \(\mathcal L_i\). Since \(\mathcal O_\zeta\) is flat over \(R\), the intersection of the modules \(\mathcal L_i\mathcal O_\zeta\) is \(\mathcal L\mathcal O_\zeta\).
+\end{proof}
+
+If all \(\mathcal D_{ij}F\) are \(0\), then we can use the lemma for all multiples of \(F\). So \(F\) is a uniform limit of vectors that belong locally to \(\mathcal L\) in a fixed polydisc. As in \unitnumber{ma:uniform-closure-and-local-linear-bound-for-bounded-holomorphic-functions-in-a-germ-ideal}{Lemma}(a) it follows that \(F\) belongs locally to \(\mathcal L\). So the operators \(\mathcal D_{ij}\) also decide whether a holomorphic vector belongs locally to \(\mathcal L\). Here we need that they contain only derivatives with respect to \(s\). For \(n=2\) and \(\mathcal L=\zeta_2R\) the operator \(\mathcal D=1+i\partial_1\) has the property in \unitnumber{ma:differential-operators-that-decide-membership-in-a-primary-submodule}{Theorem}, because a polynomial \(f(\zeta_1)\) with \(f+if'=0\) is \(0\). But for \(F=e^{i\zeta_1}\) we have \(\mathcal DF=0\), and \(F\) does not belong locally to \(\mathcal L\).
+
+\begin{theorem}[{Entire vectors with bounds that agree modulo a submodule with given data on varieties}\unittag{0KLY}]\label{ma:entire-vectors-with-bounds-that-agree-modulo-a-submodule-with-given-data-on-varieties}
+Let \(\kappa,C_0\ge0\). There are numbers \(N\) and \(C\), where \(N\) depends only on \(\kappa\), \(\mathcal L\) and the operators \(\mathcal D_{ij}\), with the following property. Let \(\varphi\) be a plurisubharmonic function on \(\mathbb C^n\) that satisfies (4) in \sectionnumber{ma:MA.4.10:n-divisionbounds}, and let \(F\in\mathcal O(\mathbb C^n)^l\) with \(|\mathcal D_{ij}F|\le e^{\varphi/2}\) on \(V_i\) for all \(i\) and \(j\). Then there is an \(F'\in\mathcal O(\mathbb C^n)^l\) such that \(F-F'\) belongs locally to \(\mathcal L\) and \(|F'(\zeta)|\le C\langle\zeta\rangle^Ne^{\varphi(\zeta)/2}\) for all \(\zeta\in\mathbb C^n\).
+\end{theorem}
+\begin{proof}
+We use the method of \unitnumber{ma:division-of-entire-vectors-by-a-polynomial-matrix-with-bounds-by-a-plurisubharmonic-weight}{Theorem}. Let \(A_1\) be a matrix whose columns generate \(\mathcal L\), and let \(A_2,\dots,A_{n+1}\) be matrices such that the columns of \(A_{q+1}\) generate the relations of \(A_q\). By \unitnumber{ma:a-small-correction-by-a-submodule-when-the-noetherian-operators-are-bounded}{Lemma} there are points \(y_i\), functions \(\chi_i\) as in the proof of \unitnumber{ma:division-of-entire-vectors-by-a-polynomial-matrix-with-bounds-by-a-plurisubharmonic-weight}{Theorem} and vectors \(F_i'\) with bounds near \(\operatorname{supp}\chi_i\) such that \(F-F_i'\) belongs locally to \(\mathcal L\). So we can choose holomorphic vectors \(G_{i_0\dots i_q}\) for \(q=1,\dots,n+1\) with bounds and
+\[
+A_1G_{i_0i_1}=F_{i_1}'-F_{i_0}',\qquad A_qG_{i_0\dots i_q}=\sum_{j=0}^q(-1)^jG_{i_0\dots\hat{i_j}\dots i_q}\quad(q\ge2) .
+\]
+Let \(g_0=\sum\chi_iF_i'\), and for \(1\le q\le n\) let \(g_q\) be the sum of the forms \(G_{i_0\dots i_q}\chi_{i_0}\bar\partial\chi_{i_1}\wedge\dots\wedge\bar\partial\chi_{i_q}\). Then \(A_qg_q=\bar\partial g_{q-1}\) for \(1\le q\le n\). As before we find \((0,q-1)\)-forms \(v_q\) with bounds and \(\bar\partial v_n=g_n\), \(\bar\partial v_q=g_q-A_{q+1}v_{q+1}\) for \(1\le q<n\). The vector
+\[
+F'=g_0-A_1v_1
+\]
+is holomorphic, and it satisfies the estimate, because integrals over balls bound the values of \(|F'|\).
+
+It remains to show that \(F'-F_{i_0}'\) belongs locally to \(\mathcal L\) near a point of \(\operatorname{supp}\chi_{i_0}\). In a small ball \(B\) around this point let \(h_q\) be the sum of the forms \(G_{i_0j_0\dots j_q}\chi_{j_0}\bar\partial\chi_{j_1}\wedge\dots\wedge\bar\partial\chi_{j_q}\) over \(j_0,\dots,j_q\), for \(0\le q\le n\). The equations for the \(G\) give
+\[
+A_1h_0=g_0-F_{i_0}',\qquad A_{q+1}h_q=g_q-\bar\partial h_{q-1}\quad(1\le q\le n) .
+\]
+So \(A_1(h_0-v_1)=F'-F_{i_0}'\), and \(\bar\partial(h_{q-1}-v_q)=-A_{q+1}(h_q-v_{q+1})\) for \(1\le q\le n\) with \(v_{n+1}=0\). We solve the equations
+\[
+\bar\partial b_n=h_n,\qquad\bar\partial b_q=h_q-v_{q+1}+A_{q+2}b_{q+1}\quad(1\le q<n)
+\]
+in \(B\) for \(q=n,\dots,1\). The right sides are closed. Then \(w=h_0-v_1+A_2b_1\) is holomorphic, and \(A_1w=F'-F_{i_0}'\).
+\end{proof}
+
+\subsection*{The representation of the solutions}
+
+Let \(P(D)\) be a \(k\times l\) matrix of differential operators, and let \(\mathcal L={}^t\!PR^k\) be the submodule of \(R^l\) that is generated by the rows of \(P\). If \(\mathcal L=R^l\), then \(u=0\) is the only solution of \(P(D)u=0\). Let \(\mathcal L\ne R^l\), and let \(V_i\) and \(\mathcal D_{ij}\) be as before. For \(x\in\mathbb R^n\) and \(\zeta\in\mathbb C^n\) let \(B_{ij}(x,\zeta)\in\mathbb C^l\) be the vector with
+\[
+\mathcal D_{ij}\bigl(e^{i\langle x,\,\cdot\,\rangle}a\bigr)(\zeta)=\langle B_{ij}(x,\zeta),a\rangle\,e^{i\langle x,\zeta\rangle}\qquad(a\in\mathbb C^l) .\tag{3}
+\]
+Its components are polynomials in \(x\) and \(\zeta\). If \(\mathcal D_{ij}F=\sum_\alpha\langle a_\alpha,\partial^\alpha F\rangle\), then \(B_{ij}(x,\zeta)=\sum_\alpha(ix)^\alpha a_\alpha(\zeta)\).
+
+\begin{theorem}[{All solutions of a system on a convex set are integrals of exponential solutions (Ehrenpreis, Palamodov)}\unittag{0KLZ}]\label{ma:all-solutions-of-a-system-on-a-convex-set-are-integrals-of-exponential-solutions}
+Let \(X\subseteq\mathbb R^n\) be open and convex.
+\begin{enumerate}
+\item[(a)] The functions \(x\mapsto B_{ij}(x,\zeta)\,e^{i\langle x,\zeta\rangle}\) with \(\zeta\in V_i\) are solutions of \(P(D)w=0\).
+\item[(b)] Let \(u\in C^\infty(X)^l\) and \(P(D)u=0\). There are measures \(\mu_{ij}\) on \(V_i\) with
+\[
+u(x)=\sum_{i,j}\int_{V_i}B_{ij}(x,\zeta)\,e^{i\langle x,\zeta\rangle}\,d\mu_{ij}(\zeta)\qquad(x\in X)\tag{4}
+\]
+such that for all compact convex sets \(K\subset X\) and all \(M\ge0\)
+\[
+\int_{V_i}\langle\zeta\rangle^M\,e^{H_K(-\operatorname{Im}\zeta)}\,d|\mu_{ij}|(\zeta)<\infty\quad\text{for all }i\text{ and }j .\tag{5}
+\]
+\item[(c)] Let \(u\in\mathcal D'(X)^l\) and \(P(D)u=0\). There are measures \(\mu_{ij}\) on \(V_i\) for which (4) is true in the sense of distributions, such that for every compact convex set \(K\subset X\) there is an \(M<0\) with (5).
+\end{enumerate}
+\end{theorem}
+
+We have \(|e^{i\langle x,\zeta\rangle}|=e^{\langle x,-\operatorname{Im}\zeta\rangle}\le e^{H_K(-\operatorname{Im}\zeta)}\) for \(x\in K\). So the integrals in (b) and all their derivatives converge absolutely and uniformly on compact subsets of \(X\). In (c) we have to multiply by a test function and to integrate over \(x\) first. By (a) all such integrals are solutions. The measures do not depend on \(K\).
+
+For the proof we need weights as in \unitnumber{ma:weights-that-allow-a-different-order-for-each-compact-set}{Lemma} also for smooth functions. As there let \(K_1,K_2,\dots\) be compact convex sets such that \(K_i\) is contained in the interior of \(K_{i+1}\) and \(X\) is their union.
+
+\begin{lemma}[{Weights for the fundamental principle for smooth solutions}\unittag{0KM0}]\label{ma:weights-for-the-fundamental-principle-for-smooth-solutions}
+Let \(u\in C^\infty(X)^l\) and \(\nu_0\ge0\). There are numbers \(0=c_1\le c_2\le\cdots\) and \(C\) such that the functions
+\[
+\psi_i(\zeta)=2H_{K_i}(\operatorname{Im}\zeta)+i\log(1+|\zeta|^2)-c_i,\qquad\varphi_J=\max(\psi_1,\dots,\psi_J)
+\]
+satisfy {\rm(a)} in \unitnumber{ma:weights-that-allow-a-different-order-for-each-compact-set}{Lemma} and have the following property. Let \(J\ge1\) and \(G\in\mathcal O(\mathbb C^n)^l\) with \(|G(\zeta)|\le\langle\zeta\rangle^{\nu_0}e^{\varphi_J(\zeta)/2}\). Then \(G=\hat v\) with \(v\in\mathcal E'(X)^l\) and \(|v(u)|\le C\).
+\end{lemma}
+\begin{proof}
+If the numbers \(c_i\) are large enough, then (a) follows as before. With a partition of unity we write \(u=\sum u_i\) with vectors \(u_i\) of test functions such that \(\operatorname{supp}u_1\subset K_2\) and \(\operatorname{supp}u_i\subset K_{i+1}\setminus K_{i-1}\) for \(i\ge2\). Let \(i\ge2\). Since \(K_{i-1}\) is convex and does not meet the compact set \(\operatorname{supp}u_i\), we can write \(u_i\) as a finite sum of vectors \(g\) of test functions with the following property: there are a unit vector \(\omega\) and a \(\varrho_i>0\) with \(\langle x,\omega\rangle\ge H_{K_{i-1}}(\omega)+2\varrho_i\) for \(x\in\operatorname{supp}g\). Let \(G\) be as in the lemma. By \unitnumber{ma:exact-compact-convex-paley-wiener-growth-characterizes-a-unique-compact-distribution-an01}{Theorem} \(G=\hat v\) with \(\operatorname{supp}v\subseteq K_J\). As in (4) in \sectionnumber{ma:MA.4.10:n-convexsystems} let \(\ell(\xi)=\frac12\log(4+|\xi|^2)\) and \(\zeta=\xi+it_i\ell(\xi)\omega\) with \(t_i>0\). We use the formula
+\[
+v(g)=(2\pi)^{-n}\int\langle G(\zeta),\hat g(-\zeta)\rangle\,(1+it_i\,\partial_\omega\ell(\xi))\,d\xi .\tag{6}
+\]
+For every \(b\ge0\) there is a \(C_b\) such that \(|\hat g(-\zeta)|\) is at most \(C_b\langle\zeta\rangle^{-b}\) times the maximum of \(e^{-\langle x,\operatorname{Im}\zeta\rangle}\) for \(x\in\operatorname{supp}g\). So \(|G(\zeta)|\,|\hat g(-\zeta)|\) is at most the sum of the numbers
+\[
+C_b\,\langle\zeta\rangle^{\nu_0+j-b}\,e^{-2\varrho_it_i\ell(\xi)}\ \ (j<i),\qquad C_b\,\langle\zeta\rangle^{\nu_0+j-b}\,e^{T_jt_i\ell(\xi)-c_j/2}\ \ (i\le j\le J),
+\]
+where \(T_j\) depends only on \(K_1,\dots,K_{j+1}\), and we can choose another \(b\) for every \(j\). This also shows that we may replace the integral over \(\mathbb R^n\) by that in (6). For \(j<i\) we take \(b=\nu_0+i+n+1\) and choose \(t_i\) so large that the contribution of these terms to \(v(u_i)\) is at most \(2^{-i}\). This is possible because \(\ell(\xi)\ge\log2\). For \(j\ge i\) we take \(b=\nu_0+j+T_jt_i+n+1\). Since \(\langle\zeta\rangle\ge\frac12e^{\ell(\xi)}\), the integral is finite, and we choose \(c_j\) for \(j\ge2\) so large that the contribution to \(v(u_i)\) is at most \(2^{-i-j}\) for all \(i\le j\). For \(i=1\) we use (6) with \(t_1=0\) for \(g=u_1\). Since \(v(u)=\sum v(u_i)\), the assertion follows.
+\end{proof}
+
+\begin{proof}[{Proof of Theorem~\textup{\unitlink{ma:all-solutions-of-a-system-on-a-convex-set-are-integrals-of-exponential-solutions}{\ref*{ma:all-solutions-of-a-system-on-a-convex-set-are-integrals-of-exponential-solutions}}}}]
+(a) Let \(P_m\) be the transposed \(m\)-th row of \(P\). The \(m\)-th component of \(P(D)w\) for the function \(w\) in (a) is \(\mathcal D_{ij}(e^{i\langle x,\,\cdot\,\rangle}P_m)(\zeta)\). This is \(0\), because \(e^{i\langle x,\,\cdot\,\rangle}P_m\) belongs locally to \(\mathcal L\).
+
+(b), (c) For a vector \(\nu\) of \(l\) distributions with compact support in \(X\) let \(N_\nu(\zeta)=\nu(e^{i\langle\,\cdot\,,\zeta\rangle})=\hat\nu(-\zeta)\). Let \(E=\mathcal E'(X)^l\) in (b) and \(E=C_c^\infty(X)^l\) in (c). Let \(N\) be the number in \unitnumber{ma:entire-vectors-with-bounds-that-agree-modulo-a-submodule-with-given-data-on-varieties}{Theorem} for \(\kappa=1\). In (b) we use the functions \(\varphi_J\) of \unitnumber{ma:weights-for-the-fundamental-principle-for-smooth-solutions}{Lemma} with \(\nu_0=N\). In (c) we use those of \unitnumber{ma:weights-that-allow-a-different-order-for-each-compact-set}{Lemma} with the number \(2N+2n+1\) in place of \(\nu\), where \(L_i\), \(m_i\) and \(B_i\) are chosen for \(u\) as for \(f\) in the proof of \unitnumber{ma:distributional-solutions-of-systems-with-constant-coefficients-on-convex-open-sets}{Theorem}. In both cases there is a number \(C\) that does not depend on \(J\) with the following property. If \(F'\in\mathcal O(\mathbb C^n)^l\) and \(|F'(\zeta)|\le\langle\zeta\rangle^Ne^{\varphi_J(-\zeta)/2}\), then \(F'=N_{\nu'}\), where \(\nu'\) has compact support in \(X\), \(\nu'(u)\) is defined and \(|\nu'(u)|\le C\). By (a) in the lemmas the limit \(\varphi(\zeta)\) of \(\varphi_J(-\zeta)\) for \(J\to\infty\) exists. We claim that there is a number \(C'\) with
+\[
+|\nu(u)|\le C'\,\sup_{i,j}\,\sup_{\zeta\in V_i}\,|\mathcal D_{ij}N_\nu(\zeta)|\,e^{-\varphi(\zeta)/2}\qquad(\nu\in E) .\tag{7}
+\]
+We may assume that the supremum is at most \(1\). Let \(\operatorname{supp}\nu\subseteq K_r\). In (b) \(\mathcal D_{ij}N_\nu(\zeta)\) is at most a power of \(\langle\zeta\rangle\) times \(e^{H_{K_r}(-\operatorname{Im}\zeta)}\), and in (c) this is true for every negative power. So by the definition of the functions \(\psi_i\) and by (1) in \sectionnumber{ma:MA.4.10:n-convexsystems} there is a \(J_0\) with
+\[
+\mathcal D_{ij}N_\nu(\zeta)\,e^{-\varphi_{J_0}(-\zeta)/2}\to0\qquad(\zeta\in V_i,\ |\zeta|\to\infty) .\tag{8}
+\]
+Hence for large \(J\) we have \(|\mathcal D_{ij}N_\nu(\zeta)|\le e^{\varphi_J(-\zeta)/2}\) on \(V_i\) for all \(i\) and \(j\). For \(|\zeta|<J\) this is our assumption, because then \(\varphi(\zeta)=\varphi_J(-\zeta)\). By \unitnumber{ma:entire-vectors-with-bounds-that-agree-modulo-a-submodule-with-given-data-on-varieties}{Theorem} there is an \(F'=N_{\nu'}\) such that \(N_\nu-F'\) belongs locally to \(\mathcal L\) and \(|\nu'(u)|\le C'\). By \unitnumber{ma:systems-with-constant-coefficients-and-solutions-with-compact-support}{Theorem} \(\nu-\nu'={}^t\!P(-D)v\) with \(v\in\mathcal E'(X)^k\). In (b) we get \(\nu(u)-\nu'(u)=v(P(D)u)=0\). In (c) we get the same result, if we first take the convolutions of both sides with test functions as in the proof of \unitnumber{ma:distributional-solutions-of-systems-with-constant-coefficients-on-convex-open-sets}{Theorem}. This proves (7).
+
+By (8) the functions \(\mathcal D_{ij}N_\nu\,e^{-\varphi/2}\) on \(V_i\) are continuous and tend to \(0\) at infinity. So by (7) and the theorems of Hahn and Banach and of F.~Riesz there are measures \(\mu_{ij}\) on \(V_i\) with
+\[
+\int_{V_i}e^{\varphi/2}\,d|\mu_{ij}|<\infty,\qquad\nu(u)=\sum_{i,j}\int_{V_i}\mathcal D_{ij}N_\nu\,d\mu_{ij}\qquad(\nu\in E) .
+\]
+For every \(r\) we have \(\varphi(\zeta)\ge\psi_r(-\zeta)\). So there is a \(c>0\) such that \(e^{\varphi(\zeta)/2}\) is at least \(c\,\langle\zeta\rangle^re^{H_{K_r}(-\operatorname{Im}\zeta)}\) in (b) and at least \(c\,\langle\zeta\rangle^{-nM_r}e^{H_{K_r}(-\operatorname{Im}\zeta)}\) in (c), by (1) in \sectionnumber{ma:MA.4.10:n-convexsystems}. This gives (5). In (b) we take \(\nu=a\,\delta_x\) with \(a\in\mathbb C^l\) and \(x\in X\) and get (4). In (c) the formula for \(\nu(u)\) is (4) in the sense of distributions, because \(\mathcal D_{ij}N_\nu(\zeta)\) is the integral of \(\langle B_{ij}(x,\zeta),\nu(x)\rangle\,e^{i\langle x,\zeta\rangle}\) over \(x\).
+\end{proof}
+
+In (b) and (c) we can also take \(\mu_{ij}=U_{ij}\,dS_i\), where \(dS_i\) is the surface measure on \(V_i\) and the \(U_{ij}\) are measurable functions on \(V_i\). For let \(z\in V_i\), and let \(\Delta'\times D\) be the set in Step 1 of the proof of \unitnumber{ma:a-small-correction-by-a-submodule-when-the-noetherian-operators-are-bounded}{Lemma} for the module \(\mathcal L_i\) and \(\delta=\frac1{n\langle z\rangle}\). For a holomorphic function \(g\) the sum of \(|g(t,\sigma)|^2\) over the points \((t,\sigma)\in V_i\) with \(\sigma\in D\), counted with multiplicities, is a plurisubharmonic function of \(t\in\Delta'\). Since the projection \((t,s)\mapsto t\) increases areas at most by a constant factor, it follows that \(|g(z)|^2\le C\langle z\rangle^C\int|g|^2\,dS_i\) with the integral over \(V_i\cap(\Delta'\times D)\). So in (7) we can replace the suprema over \(V_i\) by the square roots of the integrals of \(|\mathcal D_{ij}N_\nu|^2e^{-\varphi}\langle\zeta\rangle^C\) over \(V_i\) with a larger \(C\). Then the theorem of F.~Riesz for Hilbert spaces gives the functions \(U_{ij}\), and (5) follows from the inequality of Cauchy and Schwarz.
+
+Integrals with densities also give solutions in the spaces \(B_{2,k}^{\mathrm{loc}}\). \emph{Let \(X\) be open and convex, \(k\in\mathcal K\), let \(\nu\ge0\) be a measure on \(\mathbb C^n\) for which all balls of radius \(1\) have at most the measure \(1\), and let \(V\) be a measurable function with
+\[
+\int|V(\zeta)|^2\,k(\operatorname{Re}\zeta)^2\,e^{2H_K(-\operatorname{Im}\zeta)}\,d\nu(\zeta)<\infty
+\]
+for all compact convex sets \(K\subset X\). Then \(v(\varphi)=\int V(\zeta)\,\hat\varphi(-\zeta)\,d\nu(\zeta)\) is absolutely convergent for \(\varphi\in C_c^\infty(X)\) and defines a \(v\in B_{2,k}^{\mathrm{loc}}(X)\).} So \(v\) is the integral of the functions \(V(\zeta)e^{i\langle x,\zeta\rangle}\) with respect to \(\nu\). For the proof let \(\operatorname{supp}\varphi\subseteq K\), let \(K'\subset X\) be a compact convex neighbourhood of \(K\), and let \(\check k(\xi)=k(-\xi)\). The norm of \(e^{\langle x,\eta\rangle}\varphi\) in \(B_{2,1/\check k}\) is at most \(C(1+|\eta|)^{-n-1}e^{H_{K'}(\eta)}\|\varphi\|_{2,1/\check k}\) for all \(\eta\in\mathbb R^n\). We take the square and integrate over \(\eta\). By the mean value property \(|\hat\varphi(-\zeta)|^2\) is at most \(C\) times the integral of \(|\hat\varphi|^2\) over the ball of radius \(1\) with the centre \(-\zeta\). So the integral of \(|\hat\varphi(-\zeta)|^2k(\operatorname{Re}\zeta)^{-2}e^{-2H_{K'}(-\operatorname{Im}\zeta)}\) with respect to \(\nu\) is at most \(C\|\varphi\|_{2,1/\check k}^2\), and by the inequality of Cauchy and Schwarz \(|v(\varphi)|\le C\|\varphi\|_{2,1/\check k}\). The statement follows by duality (\unitnumber{ma:completeness-products-derivatives-duality-and-approximation-in-b-p-k}{Theorem}).
+
+\begin{example}[{The fundamental principle for one equation, for embedded components and for an example of Palamodov}\unittag{0KM1}]\label{ma:the-fundamental-principle-for-one-equation-for-embedded-components-and-for-an-example-of-p}
+(1) \emph{One equation for one function.} Let \(P\ne0\) be a polynomial of degree \(m\) and \(P=p_1^{m_1}\cdots p_\varrho^{m_\varrho}\) with irreducible polynomials \(p_i\) that are not proportional to each other. Then \(\mathcal L=PR\) is the intersection of the ideals \(p_i^{m_i}R\). Let \(e\in\mathbb R^n\) be a vector with \(P_m(e)\ne0\). We can take \(e\) as the direction of the variable \(s\). A polynomial \(F\) is divisible by \(p_i^{m_i}\) if and only if \(\langle e,\partial\rangle^jF=0\) for \(j<m_i\) on the zeros of \(p_i\). So every solution of \(P(D)u=0\) in a convex set is a sum of integrals
+\[
+\sum_{i=1}^\varrho\ \sum_{j<m_i}\ \langle x,e\rangle^j\int_{p_i(\zeta)=0}e^{i\langle x,\zeta\rangle}\,d\mu_{ij}(\zeta) .
+\]
+
+(2) \emph{An embedded component.} The solutions of \(\partial_1^2u=\partial_1\partial_2u=0\) in \(\mathbb R^2\) are the functions \(u(x)=h(x_2)+cx_1\). Here \(\mathcal L\) is the intersection of the primary ideals \(\zeta_1R\) and \(\zeta_1^2R+\zeta_2R\). The variety of the first one is the line \(\zeta_1=0\) with the operator \(\mathcal D=1\), and it gives \(h(x_2)=\int e^{ix_2\zeta_2}\,d\mu(\zeta_2)\). The variety of the second one is the point \(0\) with the operators \(1\) and \(\partial_1\), and they give the functions \(1\) and \(x_1\). Here the operator \(1\) is not necessary, because \(F=0\) on the line already implies \(F(0)=0\).
+
+(3) \emph{Coefficients that are not constant.} Let \(n=3\), and let \(\mathcal L\) be the ideal that is generated by \(\zeta_1^2\), \(\zeta_2^2\) and \(\zeta_1-\zeta_2\zeta_3\). It is primary, and \(V\) is the line \(\zeta_1=\zeta_2=0\). Modulo \(\mathcal L\) every polynomial is of the form \(f(\zeta_3)+\zeta_2g(\zeta_3)\). So the operators \(\mathcal D_1=1\) and \(\mathcal D_2=\zeta_3\partial_1+\partial_2\) are Noetherian operators of \(\mathcal L\). Operators with constant coefficients are not enough. For let \(\mathcal D=\sum c_{abk}\,\partial_1^a\partial_2^b\partial_3^k\) with \(c_{abk}\in\mathbb C\), and let \(\mathcal DF=0\) on \(V\) for all \(F\in\mathcal L\). If \(a+b\ge2\), then \(\zeta_1^a\zeta_2^bh(\zeta_3)\in\mathcal L\) for all polynomials \(h\), and so \(c_{abk}=0\) for all \(k\). For \(F=(\zeta_1-\zeta_2\zeta_3)h(\zeta_3)\) we have \(\mathcal DF=\sum_k\bigl(c_{10k}h^{(k)}-c_{01k}(\zeta_3h)^{(k)}\bigr)\) on \(V\). This is \(0\) for all \(h\) only if \(c_{10k}=c_{01k}=0\) for all \(k\). So \(\mathcal D\) contains only \(\partial_3\), and \(\mathcal D\zeta_2=0\) on \(V\), although \(\zeta_2\notin\mathcal L\). The solutions of
+\[
+D_1^2u=D_2^2u=0,\qquad D_1u=D_2D_3u
+\]
+are the functions \(u(x)=h(x_3)+x_2g(x_3)+x_1D_3g(x_3)\). This example is due to Palamodov.
+\end{example}
+\unitrefs{\cite{MA.4.10:Pal70}; \cite{MA.4.10:CHS21}; \cite{MA.4.10:CiSt23}}
+
+\subsection*{Notes}
+Ehrenpreis stated the fundamental principle in 1960. In its first form the operators had constant coefficients. Palamodov showed with \unitnumber{ma:the-fundamental-principle-for-one-equation-for-embedded-components-and-for-an-example-of-p}{Example}(3) that this is not enough, introduced Noetherian operators with polynomial coefficients and gave a complete proof \cite{MA.4.10:Pal70}; for the history see the introduction of \cite{MA.4.10:CHS21}. Other proofs are in the books of Ehrenpreis, H\"ormander and Bj\"ork, which we have not seen. For one equation the theorem is \cite[{Theorem~15.3.3}]{MA.4.10:Hor83}, and the notes on p.~301 there describe how weights as in \unitnumber{ma:weights-that-allow-a-different-order-for-each-compact-set}{Lemma} lead to the theorem for systems and arbitrary distributions. In \cite{MA.4.10:CHS21,MA.4.10:RS21} it is shown how one computes Noetherian operators and the polynomials \(B_{ij}\) for a given system. The smallest number of operators for modules that are not primary is determined in \cite{MA.4.10:CiSt23}; there fewer operators can be enough for an embedded component than \unitnumber{ma:the-number-of-noetherian-operators-cannot-be-smaller-than-the-multiplicity}{Proposition} gives, as \unitnumber{ma:the-fundamental-principle-for-one-equation-for-embedded-components-and-for-an-example-of-p}{Example}(2) shows. In \cite{MA.4.10:AnWu07} the solutions are represented with a residue current in place of Noetherian operators. We proved \unitnumber{ma:a-small-correction-by-a-submodule-when-the-noetherian-operators-are-bounded}{Lemma} with the trace (2) and with \unitnumber{ma:division-of-holomorphic-vectors-by-a-polynomial-matrix-with-bounds-in-small-polydiscs}{Lemma}. For one equation H\"ormander uses interpolation and the discriminant instead \cite[{Lemma~15.3.5}]{MA.4.10:Hor83}. We do not know whether our way has been used before.
+
+\section[{Overdetermined systems\finmark}]{Overdetermined systems}\label{ma:MA.4.10:n-overdetermined}
+
+The fundamental principle shows that the solutions of a system \(P(D)u=0\) are governed by the set \(V(P)\) of all frequencies \(\zeta\in\mathbb C^n\) for which there is a solution \(a\,e^{i\langle x,\zeta\rangle}\) with \(a\ne0\). We use this in four situations. If \(V(P)\) is finite, then the solutions form a space of finite dimension, and we compute the dimension. If \(|\operatorname{Im}\zeta|\to\infty\) on \(V(P)\), then all solutions are smooth, as for one equation. If the dimension of \(V(P)\) is at most \(n-2\), then solutions of a system for one function have no isolated singularities: every solution outside of a compact convex set can be extended to a solution everywhere. For the Cauchy--Riemann equations this is a theorem of Hartogs. At last we look at tempered solutions, where only the real points of \(V(P)\) matter. We also show for which systems the polynomial solutions are dense, for which systems all solutions are given by potentials, and when a norm of \(P(D)u\) bounds that of \(Q(D)u\).
+
+Let \(P(D)\) be a \(k\times l\) matrix of differential operators with constant coefficients, and let \(\mathcal L={}^t\!PR^k\subseteq R^l\) be the module that is generated by the rows of \(P\). We define
+\[
+V(P)=\{\zeta\in\mathbb C^n:\ P(\zeta)a=0\text{ for some }a\in\mathbb C^l,\ a\ne0\} .
+\]
+This is the algebraic set where the rank of \(P(\zeta)\) is less than \(l\). It is the union of the varieties \(V_i\) of the primary components of \(\mathcal L\). For \(\zeta\notin V(P)\) we have \(\mathcal L\mathcal O_\zeta=\mathcal O_\zeta^l\).
+
+\subsection*{Spaces of finite dimension}
+
+\begin{theorem}[{Systems whose solutions form a space of finite dimension}\unittag{0KM2}]\label{ma:systems-whose-solutions-form-a-space-of-finite-dimension}
+Let \(X\subseteq\mathbb R^n\) be open and convex, \(X\ne\varnothing\), and let \(\mathcal N(X)\) be the space of all \(u\in\mathcal D'(X)^l\) with \(P(D)u=0\). The following conditions are equivalent.
+\begin{enumerate}
+\item[(a)] \(\mathcal N(X)\) has a finite dimension.
+\item[(b)] \(V(P)\) is finite.
+\item[(c)] \(R^l/\mathcal L\) has a finite dimension.
+\end{enumerate}
+In this case \(\dim\mathcal N(X)=\dim R^l/\mathcal L\), and all solutions are sums of exponential solutions.
+\end{theorem}
+\unitrefs{\cite{MA.4.10:RS21}}
+\begin{proof}
+If \(V(P)\) is infinite, then there are infinitely many solutions \(a_\zeta e^{i\langle x,\zeta\rangle}\) with \(a_\zeta\ne0\) and different \(\zeta\). They are linearly independent. So (a) implies (b).
+
+Let \(V(P)\) be finite. Then the variety of every primary component \(\mathcal L_i\) is a point \(\zeta_i\). So \(R^l/\mathcal L_i\) is annihilated by a power of the ideal of \(\zeta_i\), and it has a finite dimension. Since \(R^l/\mathcal L\) is mapped one-to-one to the direct sum of these spaces, we get (c). By the Chinese remainder theorem \(R^l/\mathcal L\) is the direct sum of the spaces \(\mathcal O_\zeta^l/\mathcal L\mathcal O_\zeta^l\) with \(\zeta\in V(P)\). In the proof of \unitnumber{ma:solutions-of-a-system-on-a-convex-set-are-limits-of-exponential-solutions}{Theorem} we saw that the exponential solutions \(p(x)e^{i\langle x,\zeta\rangle}\) with the frequency \(\zeta\) correspond to the linear forms \(F\mapsto\sum p_j(-i\partial)F_j(\zeta)\) on this space. All linear forms are of this kind. So the space of all sums of exponential solutions has the dimension \(\dim R^l/\mathcal L\). By \unitnumber{ma:solutions-of-a-system-on-a-convex-set-are-limits-of-exponential-solutions}{Theorem} it is dense in \(\mathcal N(X)\), and since its dimension is finite, it is closed. If (c) is true, then \(V(P)\) is finite. For if \(\zeta\in V(P)\) and \(P(\zeta)a=0\) with \(a\ne0\), then the linear form \(F\mapsto\langle a,F(\zeta)\rangle\) on \(R^l\) vanishes on \(\mathcal L\), and such linear forms with different \(\zeta\) are linearly independent.
+\end{proof}
+
+If \(V(P)\) is not finite, then we can ask whether the polynomial solutions are dense in the space of all solutions.
+
+\begin{proposition}[{Systems for which the polynomial solutions are dense}\unittag{0KM3}]\label{ma:systems-for-which-the-polynomial-solutions-are-dense}
+Let \(X\ne\varnothing\) be open and convex, and let \(\mathcal L=\mathcal L_1\cap\dots\cap\mathcal L_\varrho\ne R^l\) with primary submodules \(\mathcal L_i\) of which none can be omitted. The solutions of \(P(D)u=0\) whose components are polynomials are dense in the space of all solutions in \(C^\infty(X)^l\) if and only if \(0\in V_i\) for all \(i\).
+\end{proposition}
+\unitrefs{\cite{MA.4.10:Lom19}}
+\begin{proof}
+Let \(\mathcal D_{ij}\) be Noetherian operators of \(\mathcal L_i\) and \(B_{ij}\) the polynomials in (3) in \sectionnumber{ma:MA.4.10:n-fundprinciple}. First let \(0\in V_i\) for all \(i\), and let \(\nu\in\mathcal E'(X)^l\) vanish on all polynomial solutions. Let \(N(\zeta)=\nu(e^{i\langle\,\cdot\,,\zeta\rangle})\). As in the proof of \unitnumber{ma:solutions-of-a-system-on-a-convex-set-are-limits-of-exponential-solutions}{Theorem} it follows from \unitnumber{ma:a-matrix-version-of-the-condition-for-local-division-at-one-point}{Lemma} that \(N\in\mathcal L\mathcal O_0\). So the functions \(\mathcal D_{ij}N\) on \(V_i\) vanish near the point \(0\). Since \(V_i\) is irreducible, its regular points form a connected complex manifold, which is dense in \(V_i\). Hence \(\mathcal D_{ij}N=0\) on \(V_i\). This means that \(\nu\) vanishes on all solutions \(B_{ij}(x,\zeta)e^{i\langle x,\zeta\rangle}\) with \(\zeta\in V_i\), and by \unitnumber{ma:all-solutions-of-a-system-on-a-convex-set-are-integrals-of-exponential-solutions}{Theorem}(b) it vanishes on all solutions in \(C^\infty(X)^l\). The density follows from the theorem of Hahn and Banach.
+
+Now let \(0\notin V_1\). There are a vector \(F\in\mathcal L_2\cap\dots\cap\mathcal L_\varrho\) with \(F\notin\mathcal L_1\) and a polynomial \(g\) with \(g(0)=1\) that vanishes on \(V_1\). We have \(g^mF\in\mathcal L\) for some \(m\), and so \(F\in\mathcal L\mathcal O_0\). For every polynomial solution \(p\) it follows that
+\[
+\sum_{s=1}^lF_s(D)p_s(x)=\sum_{s=1}^lp_s(-i\partial_\zeta)\bigl(F_s(\zeta)e^{i\langle x,\zeta\rangle}\bigr)\Big|_{\zeta=0}=0 .
+\]
+But for some \(j\) there is a \(\zeta\in V_1\) with \(\mathcal D_{1j}F(\zeta)\ne0\). The solution \(w(x)=B_{1j}(x,\zeta)e^{i\langle x,\zeta\rangle}\) satisfies \(\sum_sF_s(D)w_s(x)=\mathcal D_{1j}(e^{i\langle x,\,\cdot\,\rangle}F)(\zeta)\). This is an entire function of \(x\) that is not \(0\) at \(x=0\). So it is not \(0\) in \(X\), and \(w\) is not a limit of polynomial solutions.
+\end{proof}
+
+The polynomial solutions depend only on \(\mathcal L\mathcal O_0\). So in general their closure is the space of all solutions of the system that belongs to the intersection of the \(\mathcal L_i\) with \(0\in V_i\). For one equation with \(P\ne0\) the condition says that every irreducible factor of \(P\) is \(0\) at the point \(0\). This is true for homogeneous polynomials and for the heat operator, but the equation \(\Delta u+u=0\) has no polynomial solution except \(0\). If every row of \(P\) consists of homogeneous polynomials of the same degree, then the density is clear, because the homogeneous parts of the Taylor series of an exponential solution are solutions.
+
+\begin{example}[{Killing vector fields and conformal vector fields}\unittag{0KM4}]\label{ma:killing-vector-fields-and-conformal-vector-fields}
+(1) \emph{Killing vector fields.} For \(u=(u_1,\dots,u_n)\) let \(\partial_iu_j+\partial_ju_i=0\) for all \(i\) and \(j\). If \(\zeta_ia_j+\zeta_ja_i=0\) for all \(i,j\) and \(\zeta\ne0\), then \(a=0\): if \(\zeta_i\ne0\), then \(a_i=0\) and so \(a_j=0\) for all \(j\). So \(V(P)=\{0\}\), and all solutions are polynomials. The expression \(\partial_i\partial_ju_m\) changes its sign if we interchange \(j\) and \(m\), and it does not change if we interchange \(i\) and \(j\). So it is \(0\). Hence \(u(x)=a+Bx\) with a skew-symmetric matrix \(B\), and the dimension is \(\frac12n(n+1)\).
+
+(2) \emph{Finitely many equations for one function.} Let \(l=1\), and let \(P_1,\dots,P_n\) be polynomials with the degrees \(m_1,\dots,m_n\) whose principal parts have only the common zero \(0\). Then \(V(P)\) is finite, and by B\'ezout's theorem the space of the solutions of \(P_1(D)u=\dots=P_n(D)u=0\) has the dimension \(m_1\cdots m_n\).
+\end{example}
+
+\subsection*{Potentials}
+
+The solutions \(u\) of \(\operatorname{div}u=0\) in a convex open subset of \(\mathbb R^3\) are the vector fields \(\operatorname{curl}w\) with arbitrary \(w\). We show for which systems the solutions have such a representation.
+
+\begin{theorem}[{Systems whose solutions are given by potentials}\unittag{0KM5}]\label{ma:systems-whose-solutions-are-given-by-potentials}
+Let \(X\ne\varnothing\) be open and convex. The following conditions are equivalent.
+\begin{enumerate}
+\item[(a)] If \(F\in R^l\) and \(gF\in\mathcal L\) for some \(g\in R\) with \(g\ne0\), then \(F\in\mathcal L\).
+\item[(b)] There is a matrix \(E\) over \(R\) such that the solutions \(u\in C^\infty(X)^l\) of \(P(D)u=0\) are the vectors \(E(D)w\), where the components of \(w\) are arbitrary functions in \(C^\infty(X)\).
+\item[(c)] For every solution \(u\in C^\infty(X)^l\) of \(P(D)u=0\) and every compact set \(K\subset X\) there is a solution in \(C_c^\infty(X)^l\) that is equal to \(u\) near \(K\).
+\item[(d)] The solutions in \(C_c^\infty(X)^l\) are dense in the space of all solutions in \(C^\infty(X)^l\).
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{MA.4.10:Obe90}; \cite{MA.4.10:PiSh99}}
+\begin{proof}
+\emph{(a) implies (b).} The module \(R^l/\mathcal L\) has no torsion. So it is a submodule of a vector space of finite dimension over the field of the rational functions. It has finitely many generators, and we can multiply their coordinates by a common denominator. In this way we get an \(l\times s\) matrix \(E\) over \(R\) such that \(F\in R^l\) belongs to \(\mathcal L\) if and only if \({}^t\!EF=0\). So the rows of \(P\) generate the module of all rows \(q\in R^l\) with \(qE=0\). This means that \(P(D)u=0\) is the compatibility condition for the equation \(E(D)w=u\), and (b) follows from \unitnumber{ma:smooth-solutions-of-systems-with-constant-coefficients-on-convex-open-sets}{Theorem}.
+
+\emph{(b) implies (c).} If \(u=E(D)w\), then we take \(E(D)(\chi w)\) with a function \(\chi\in C_c^\infty(X)\) that is equal to \(1\) near \(K\). It is clear that (c) implies (d).
+
+\emph{(d) implies (a).} Let \(gF\in\mathcal L\) and \(g\ne0\). If \(u\) is a solution with compact support, then the function \(v=\sum_sF_s(D)u_s\) has a compact support, and \(g(D)v=0\). So \(v=0\). By (d) we have \(\sum_sF_s(D)u_s=0\) for all solutions \(u\in C^\infty(X)^l\). For the solutions \(B_{ij}(x,\zeta)e^{i\langle x,\zeta\rangle}\) in \unitnumber{ma:all-solutions-of-a-system-on-a-convex-set-are-integrals-of-exponential-solutions}{Theorem}(a) this sum is \(\mathcal D_{ij}(e^{i\langle x,\,\cdot\,\rangle}F)(\zeta)\). It is an entire function of \(x\), and for \(x=0\) we get \(\mathcal D_{ij}F(\zeta)=0\) for all \(\zeta\in V_i\). So \(F\in\mathcal L\).
+\end{proof}
+
+With \unitnumber{ma:distributional-solutions-of-systems-with-constant-coefficients-on-convex-open-sets}{Theorem} the same is true for \(\mathcal D'(X)\) and \(\mathcal E'(X)\) in place of \(C^\infty(X)\) and \(C_c^\infty(X)\). If the columns of \(P\) are linearly independent, then \(0\) is the only solution with compact support, and there are no potentials unless \(0\) is the only solution. For example, the equations \(\operatorname{div}B=0\) and \(\partial_tB+\operatorname{curl}E=0\) have potentials, as we saw in \unitnumber{ma:compatibility-conditions-for-two-equations-the-gradient-the-cauchy-riemann-equations-and-m}{Example}(4). But for the whole system of Maxwell's equations in a vacuum there are no potentials of this kind: it implies \(\Box E=0\) and \(\Box B=0\), and so \(0\) is the only solution with compact support.
+
+\subsection*{Smoothness of the solutions}
+
+\begin{theorem}[{Systems for which all solutions are smooth (H\"ormander)}\unittag{0KM6}]\label{ma:systems-for-which-all-solutions-are-smooth}
+Let \(X\subseteq\mathbb R^n\) be open, \(X\ne\varnothing\). The following conditions are equivalent.
+\begin{enumerate}
+\item[(a)] Every \(u\in\mathcal D'(X)^l\) with \(P(D)u=0\) is smooth.
+\item[(b)] If \(\zeta_1,\zeta_2,\dots\in V(P)\) and \(|\zeta_j|\to\infty\), then \(|\operatorname{Im}\zeta_j|\to\infty\).
+\item[(c)] There are numbers \(c>0\) and \(\varrho\ge1\) with \(|\operatorname{Im}\zeta|\ge c\,|\zeta|^{1/\varrho}\) for all \(\zeta\in V(P)\) with \(|\zeta|\ge\frac1c\).
+\end{enumerate}
+In this case all \(u\in\mathcal D'(X)^l\) for which \(P(D)u\) is smooth are smooth, and with the number \(\varrho\) in {\rm(c)} the solutions of \(P(D)u=0\) belong to the Gevrey class \(\Gamma^\varrho(X)\). All solutions are real analytic if and only if one can take \(\varrho=1\) in {\rm(c)}.
+\end{theorem}
+\unitrefs{\cite{MA.4.10:Hor58S}}
+\begin{proof}
+\emph{(a) implies (b).} The space of the continuous solutions in \(X\) with the topology of uniform convergence on compact sets is a Fr\'echet space. By (a) and the closed graph theorem its inclusion in \(C^\infty(X)^l\) is continuous. So for \(x_0\in X\) there are a compact set \(K\subset X\) and a number \(C\) with \(|\partial_iu(x_0)|\le C\sup_K|u|\) for all continuous solutions \(u\) and all \(i\). For \(u=a\,e^{i\langle x-x_0,\zeta\rangle}\) with \(\zeta\in V(P)\) we get \(|\zeta|\le C'e^{C'|\operatorname{Im}\zeta|}\).
+
+\emph{(b) implies (c).} The infimum of \(|\operatorname{Im}\zeta|\) over all \(\zeta\in V(P)\) with \(|\zeta|=r\) is a semialgebraic function of \(r\) that tends to \(\infty\). By \unitnumber{ma:asymptotic-power-expansion-of-a-semialgebraic-function-of-one-variable}{Corollary} it is at least \(c\,r^a\) with some \(a>0\) for large \(r\).
+
+\emph{(c) implies (a).} Let \(P(D)u=0\), let \(x_0\in X\), and let \(K\subset X\) be a closed ball with the centre \(x_0\) and the radius \(2r\). By \unitnumber{ma:all-solutions-of-a-system-on-a-convex-set-are-integrals-of-exponential-solutions}{Theorem}(c) \(u\) is in the interior of \(K\) a sum of integrals of \(B_{ij}(x,\zeta)e^{i\langle x,\zeta\rangle}\) with measures \(\mu_{ij}\) on subsets of \(V(P)\) for which \(\langle\zeta\rangle^Me^{H_K(-\operatorname{Im}\zeta)}\) is integrable. For \(|x-x_0|\le r\) we have
+\[
+|e^{i\langle x,\zeta\rangle}|\le e^{H_K(-\operatorname{Im}\zeta)-r|\operatorname{Im}\zeta|}\le Ce^{H_K(-\operatorname{Im}\zeta)}e^{-cr|\zeta|^{1/\varrho}} .
+\]
+Since the maximum of \(t^{j+\nu}e^{-crt^{1/\varrho}}\) over \(t>0\) is at most \(C^{j+1}j^{\varrho j}\) for fixed \(\nu\), the integrals converge with all derivatives, and \(|\partial^\alpha u(x)|\le C^{|\alpha|+1}|\alpha|^{\varrho|\alpha|}\) for \(|x-x_0|\le r\). So \(u\in\Gamma^\varrho\), and for \(\varrho=1\) \(u\) is real analytic.
+
+If \(f=P(D)u\) is smooth, then we choose a convex neighbourhood \(Y\) of a given point. By \unitnumber{ma:smooth-solutions-of-systems-with-constant-coefficients-on-convex-open-sets}{Theorem} there is a \(u_0\in C^\infty(Y)^l\) with \(P(D)u_0=f\) in \(Y\), because \(f\) satisfies the compatibility conditions. So \(u-u_0\) is smooth.
+
+If all solutions are real analytic, then \(|\operatorname{Im}\zeta|\ge c|\zeta|\) on \(V(P)\) for large \(|\zeta|\). This follows as in Step 1 of the proof of \unitnumber{ma:convolution-equations-whose-smooth-solutions-are-all-real-analytic-come-from-elliptic-oper}{Theorem}, if we multiply the exponential functions there by unit vectors \(a_j\) with \(P(\zeta_j)a_j=0\).
+\end{proof}
+
+For the equations \(\partial_1u=\partial_2u=0\) in the plane neither \(\partial_1\) nor \(\partial_2\) is hypoelliptic, but the solutions satisfy the elliptic equation \(\Delta u=0\). This is always so. For a set \(V\subseteq\mathbb C^n\) and \(\xi\in\mathbb R^n\) let \(d(\xi,V)\) be the distance of \(\xi\) from \(V\).
+
+\begin{theorem}[{An ideal contains a polynomial whose zeros are not closer to real points than the common zeros (Lech)}\unittag{0KM7}]\label{ma:an-ideal-contains-a-polynomial-whose-zeros-are-not-closer-to-real-points-than-the-common-z}
+Let \(\mathfrak a\ne0\) be an ideal in \(R\), and let \(V\ne\varnothing\) be the set of its common zeros. There are a polynomial \(p\in\mathfrak a\) and a number \(c>0\) with \(p(\zeta)\ne0\) for all \(\xi\in\mathbb R^n\) and \(\zeta\in\mathbb C^n\) with \(|\zeta-\xi|<c\,d(\xi,V)\). We can choose \(c\) such that it depends only on \(n\) and on the largest degree of an irreducible component of \(V\).
+\end{theorem}
+\unitrefs{\cite{MA.4.10:Lec58}}
+\begin{proof}
+There are prime ideals \(\mathfrak p_1,\dots,\mathfrak p_\varrho\) with varieties \(V_i\) such that \(V=V_1\cup\dots\cup V_\varrho\) and \(\mathfrak p_1^{m_1}\cdots\mathfrak p_\varrho^{m_\varrho}\subseteq\mathfrak a\) for some \(m_i\). If the polynomials \(p_i\in\mathfrak p_i\) have the property in the theorem, then \(p=\prod p_i^{m_i}\) has it too. So let \(\mathfrak a\) be a prime ideal. If \(\dim V=n-1\), then \(\mathfrak a\) is generated by one polynomial \(p\), and \(V\) is the set of its zeros. Let \(d=\dim V\le n-2\), and let \(m\) be the degree of \(V\).
+
+For \(T=(t_0,\dots,t_d)\in(\mathbb C^n)^{d+1}\) and \(x\in\mathbb C^n\) let \(F(x,T)\) be the value of the Chow form of \(V\) at the linear functions \(f_i(v)=\langle t_i,v-x\rangle\), \(i=0,\dots,d\) \cite[{Chapter~3}]{MA.4.10:GKZ94}; see also \cite[{Section~1.2.2}]{MA.4.10:KPS01}. This is a polynomial in \(x\) and \(T\), and \(F(x,T)=0\) if \(x\in V\). For a \((d+1)\times(d+1)\) matrix \(g\) we have
+\[
+F(x,gT)=(\det g)^mF(x,T) .\tag{1}
+\]
+If the plane of all \(v\in\mathbb C^n\) with \(\langle t_i,v-x\rangle=0\) for \(i=1,\dots,d\) does not meet \(V\) at infinity, then it meets \(V\) in \(m\) points \(v_1,\dots,v_m\), counted with multiplicities, and
+\[
+F(x,T)=a(t_1,\dots,t_d)\prod_{\nu=1}^m\langle t_0,v_\nu-x\rangle .\tag{2}
+\]
+The factor \(a(t_1,\dots,t_d)\) does not depend on \(x\). It is the value of the Chow form if we replace \(f_0\) by the constant \(1\), and by the rule that corresponds to (1) we may then add constants to \(f_1,\dots,f_d\).
+
+Let \(N(x)\) be the maximum of \(|F(x,T)|\) over all \(T\) with \(|t_i|\le1\) for all \(i\). We show that there is a number \(C\) that depends only on \(n\) and \(m\) with
+\[
+N(y)\le C\,N(x)\qquad\text{if }|y-x|\le d(x,V),\ x,y\in\mathbb C^n .\tag{3}
+\]
+By continuity we may assume that \(h=y-x\) is not a direction of a point of \(V\) at infinity. Let \(|t_i|\le1\) for all \(i\). In the linear span of \(t_0,\dots,t_d\) there is an orthonormal system \(t_0',\dots,t_d'\) with \(\langle t_i',h\rangle=0\) for \(i=1,\dots,d\), and by (1) \(|F(y,T)|\le|F(y,T')|\). After a small change of \(t_1',\dots,t_d'\) in the space of the vectors \(t\) with \(\langle t,h\rangle=0\) we can use (2) for \(T'\). The planes for \(x\) and for \(y\) are equal, because \(h\) belongs to their direction. So they contain the same points \(v_\nu\), and \(|v_\nu-y|\le|v_\nu-x|+|h|\le2|v_\nu-x|\). We get
+\[
+|F(y,T')|\le2^m|a(t_1',\dots,t_d')|\prod_\nu|v_\nu-x| .
+\]
+The mean value of \(\log|\langle t,e\rangle|\) over the unit sphere \(|t|=1\) in \(\mathbb C^n\) is the same number \(-\gamma\) for all unit vectors \(e\). So the maximum of \(\prod_\nu|\langle t,v_\nu-x\rangle|\) over \(|t|\le1\) is at least \(e^{-\gamma m}\prod_\nu|v_\nu-x|\), and (3) follows from (2) for the point \(x\). If \(N(x)=0\) for a point \(x\notin V\), then it also follows that \(F=0\). So \(N>0\) outside of \(V\).
+
+Let \(F(x,T)=\sum_iq_i(x)\,c_i(T)\), where the \(c_i\) are the monomials that have the degree \(m\) in each of the vectors \(t_0,\dots,t_d\). Then \(q_i\in\mathfrak a\), and \(N(x)\) is between two multiples of \(\sum|q_i(x)|\). All constants in the following depend only on \(n\) and \(m\). Let \(q_i^*(\zeta)\) be the complex conjugate of \(q_i(\bar\zeta)\) and \(p=\sum q_i^*q_i\). Let \(\xi\in\mathbb R^n\) and \(\delta=d(\xi,V)>0\). By (3) we have \(|q_i|\le CN(\xi)\) and \(|q_i^*|\le CN(\xi)\) in the ball \(|\zeta-\xi|\le\delta\). So by Cauchy's estimates \(|p(\zeta)-p(\xi)|\le C\frac{|\zeta-\xi|}\delta N(\xi)^2\) for \(|\zeta-\xi|\le\frac\delta2\). Since \(p(\xi)=\sum|q_i(\xi)|^2\ge cN(\xi)^2\) and \(N(\xi)>0\), it follows that \(p(\zeta)\ne0\) if \(|\zeta-\xi|\le c'\delta\) with a small \(c'>0\).
+\end{proof}
+
+The polynomials \(q_i\) have at most the degree \(m\), because the Chow form is a polynomial in the minors of order \(d+1\) of the matrix of the coefficients of \(f_0,\dots,f_d\), and only the constant terms of the \(f_i\) contain \(x\). If we fix \(t_1,\dots,t_d\) with \(a(t_1,\dots,t_d)\ne0\) in (2), then we see that \(\sum|q_i(x)|\ge c\,d(x,V)^m\) for all \(x\in\mathbb C^n\). So if \(\mathfrak a\) is a prime ideal and \(\dim V\le n-2\), then the polynomial \(p\) has at most the degree \(2m\), and \(|p(\xi)|\ge c\,d(\xi,V)^{2m}\) on \(\mathbb R^n\). For \(\dim V=n-1\) the generator \(p\) of \(\mathfrak a\) has the degree \(m\), and \(|p(\xi)|\ge c\,d(\xi,V)^m\), as we see from the zeros of \(p\) on a line through \(\xi\) whose direction is not a zero of the principal part of \(p\).
+
+\begin{corollary}[{A system is hypoelliptic if and only if its solutions satisfy one hypoelliptic equation (H\"ormander)}\unittag{0KM8}]\label{ma:a-system-is-hypoelliptic-if-and-only-if-its-solutions-satisfy-one-hypoelliptic-equation}
+All solutions of the system \(P(D)u=0\) are smooth if and only if there is a hypoelliptic operator \(p(D)\) such that \(p(D)u=0\) for all solutions \(u\) of the system. They are all real analytic if and only if there is an elliptic operator \(p(D)\) with this property. If \(\varrho\) is a number as in Theorem~\textup{\unitlink{ma:systems-for-which-all-solutions-are-smooth}{\ref*{ma:systems-for-which-all-solutions-are-smooth}}(c)}, \(u\in\mathcal D'(X)^l\) and \(P(D)u\in\Gamma^\varrho(X)^k\), then \(u\in\Gamma^\varrho(X)^l\).
+\end{corollary}
+\unitrefs{\cite{MA.4.10:Hor58S}}
+\begin{proof}
+Let \(V(P)\) satisfy (c) in \unitnumber{ma:systems-for-which-all-solutions-are-smooth}{Theorem} with the number \(\varrho\), and let \(\mathfrak a\) be the ideal of all \(g\in R\) with \(gR^l\subseteq\mathcal L\). If \(\mathcal L=R^l\), then we can take \(p=1\). If not, then the set of the zeros of \(\mathfrak a\) is \(V(P)\). For real \(\xi\) with large \(|\xi|\) we have \(d(\xi,V(P))\ge c'|\xi|^{1/\varrho}\) with some \(c'>0\). For if \(\zeta\in V(P)\) and \(|\zeta-\xi|\le\frac12|\xi|\), then \(|\zeta-\xi|\ge|\operatorname{Im}\zeta|\ge c\,|\zeta|^{1/\varrho}\) and \(|\zeta|\ge\frac12|\xi|\). For the polynomial \(p\) in Lech's theorem we get the same estimate for the distance from the zeros of \(p\), with another number \(c'\). So by \unitnumber{ma:complex-zero-escape-real-zero-distance-divergence-and-every-derivative-ratio-criterion-are-equivalent-with-a-quantitative-positive-power-rate-an01}{Theorem} \(p(D)\) is hypoelliptic, and it is elliptic if \(\varrho=1\). Since \(pR^l\subseteq\mathcal L\), there is a matrix \(T\) over \(R\) with \(p\cdot1=TP\). So \(p(D)u=T(D)P(D)u\). This is \(0\) for the solutions of the system, and it belongs to \(\Gamma^\varrho(X)^l\) if \(P(D)u\in\Gamma^\varrho(X)^k\). In the second case \(u\in\Gamma^\varrho(X)^l\) by \unitnumber{ma:the-directional-gevrey-exponent-varrho-p-y-of-a-hypoelliptic-polynomial}{Lemma}(c) and \unitnumber{ma:anisotropic-gevrey-regularity-for-inhomogeneous-hypoelliptic-equations}{Theorem}. The other statements are clear.
+\end{proof}
+
+This gives a second proof of the implication (c) \(\Rightarrow\) (a) and of the statements on Gevrey classes in \unitnumber{ma:systems-for-which-all-solutions-are-smooth}{Theorem}, which does not use the fundamental principle.
+
+\subsection*{Extension over compact sets}
+
+Let \(Q\) be a matrix over \(R\) whose rows generate all relations of the rows of \(P\), as in \sectionnumber{ma:MA.4.10:n-convexsystems}. If \(f\in\mathcal E'(\mathbb R^n)^k\) satisfies the compatibility conditions \(Q(D)f=0\), then the equation \(P(D)u=f\) has a solution \(u\in\mathcal D'(\mathbb R^n)^l\). When is there a solution with compact support?
+
+\begin{theorem}[{Systems whose solutions extend over compact convex sets}\unittag{0KM9}]\label{ma:systems-whose-solutions-extend-over-compact-convex-sets}
+Suppose that the columns of \(P\) are linearly independent over \(R\). The following conditions are equivalent.
+\begin{enumerate}
+\item[(a)] For every \(f\in\mathcal E'(\mathbb R^n)^k\) with \(Q(D)f=0\) there is a \(u\in\mathcal E'(\mathbb R^n)^l\) with \(P(D)u=f\).
+\item[(b)] The columns of \(P\) generate the \(R\)-module of all \(G\in R^k\) with \(QG=0\).
+\item[(c)] If \(X\subseteq\mathbb R^n\) is open and \(K\subset X\) is compact and convex, then every \(u\in\mathcal D'(X\setminus K)^l\) with \(P(D)u=0\) is the restriction of a \(\tilde u\in\mathcal D'(X)^l\) with \(P(D)\tilde u=0\).
+\end{enumerate}
+In {\rm(a)} and {\rm(c)} \(u\) and \(\tilde u\) are unique, and in {\rm(a)} \(\operatorname{supp}u\) is contained in the convex hull of \(\operatorname{supp}f\).
+\end{theorem}
+\begin{proof}
+If \(u\) has compact support and \(P(D)u=0\), then \(P\hat u=0\). Since the columns of \(P\) are linearly independent, \(\hat u=0\). This gives the uniqueness. If \(P(D)u=f\) with \(u\in\mathcal E'(\mathbb R^n)^l\), then by \unitnumber{ma:systems-with-constant-coefficients-and-solutions-with-compact-support}{Theorem} there is also a solution whose support is contained in the convex hull of \(\operatorname{supp}f\). By the uniqueness this solution is \(u\).
+
+\emph{(b) implies (a).} We have \(Q\hat f=0\). So by \unitnumber{ma:polynomial-relations-of-the-columns-of-a-matrix-generate-all-holomorphic-relations}{Lemma} \(\hat f\) is locally divisible by \(P\), and we can use \unitnumber{ma:systems-with-constant-coefficients-and-solutions-with-compact-support}{Theorem}.
+
+\emph{(a) implies (c).} For small \(\varepsilon>0\) let \(K_\varepsilon\) be the set of all points whose distance from \(K\) is at most \(\varepsilon\). Let \(\chi\in C_c^\infty(X)\) with support in \(K_\varepsilon\) and \(\chi=1\) near \(K\). The product \((1-\chi)u\) is defined on \(X\) if we set it equal to \(0\) near \(K\). Let \(f=P(D)((1-\chi)u)\). The support of \(f\) is contained in \(K_\varepsilon\), and \(Q(D)f=0\). By (a) there is a \(v\in\mathcal E'(\mathbb R^n)^l\) with \(P(D)v=f\), and \(\operatorname{supp}v\subseteq K_\varepsilon\), because \(K_\varepsilon\) is convex. Then \(\tilde u=(1-\chi)u-v\) satisfies \(P(D)\tilde u=0\) in \(X\) and \(\tilde u=u\) outside of \(K_\varepsilon\). By the uniqueness \(\tilde u\) does not depend on \(\varepsilon\) and \(\chi\). So \(\tilde u=u\) on \(X\setminus K\). If \(\tilde u_1\) is another extension, then \(\tilde u-\tilde u_1\) has compact support and is \(0\).
+
+\emph{(c) implies (b).} Let \(G\in R^k\) and \(QG=0\). Then \(f=G(D)\delta\) satisfies \(Q(D)f=0\). By \unitnumber{ma:distributional-solutions-of-systems-with-constant-coefficients-on-convex-open-sets}{Theorem} there is a \(u\in\mathcal D'(\mathbb R^n)^l\) with \(P(D)u=G(D)\delta\). By (c) for \(K=\{0\}\) there is a \(\tilde u\in\mathcal D'(\mathbb R^n)^l\) with \(P(D)\tilde u=0\) that is equal to \(u\) on \(\mathbb R^n\setminus\{0\}\). The support of \(u-\tilde u\) is contained in \(\{0\}\). So by \unitnumber{ma:point-supported-distributions-are-finite-jets}{Theorem} \(u-\tilde u=H(D)\delta\) with \(H\in R^l\). It follows that \(PH=G\).
+\end{proof}
+
+The proof shows that it is enough to require (c) for \(X=\mathbb R^n\) and \(K=\{0\}\). The conditions (a) and (b) are equivalent for every matrix \(P\): if (a) is true and \(QG=0\), then by \unitnumber{ma:systems-with-constant-coefficients-and-solutions-with-compact-support}{Theorem} there is a \(u\) with \(P(D)u=G(D)\delta\) and \(\operatorname{supp}u\subseteq\{0\}\), and we get \(H\) as before. But if the columns of \(P\) are linearly dependent, then (c) is false. For let \(a\in R^l\), \(a\ne0\) and \(Pa=0\). Then \(a(D)g\) is a solution outside of \(0\) for every \(g\in C^\infty(\mathbb R^n\setminus\{0\})\). We take for \(g\) a sum of test functions \(g_1,g_2,\dots\) whose supports are disjoint and converge to \(0\). If we multiply them by numbers that grow sufficiently fast, then \(a(D)g\) is not the restriction of a distribution on \(\mathbb R^n\).
+
+\begin{corollary}[{Hartogs's theorem for several equations for one function (Ehrenpreis)}\unittag{0KMA}]\label{ma:hartogs-s-theorem-for-several-equations-for-one-function}
+Let \(P_1,\dots,P_k\) be polynomials that are not all \(0\). The following conditions are equivalent.
+\begin{enumerate}
+\item[(a)] The polynomials \(P_1,\dots,P_k\) have no common factor of positive degree. In other words, \(\dim V(P)\le n-2\).
+\item[(b)] If \(X\subseteq\mathbb R^n\) is open and \(K\subset X\) is compact and convex, then every \(u\in\mathcal D'(X\setminus K)\) with \(P_1(D)u=\dots=P_k(D)u=0\) can be extended to a solution of these equations in \(X\).
+\end{enumerate}
+\end{corollary}
+\unitrefs{\cite{MA.4.10:Ehr61}}
+\begin{proof}
+Here \(l=1\), and \(P\) is the column with the elements \(P_j\). The rows of \(Q\) generate all relations, and among them are the relations \(P_iP_j-P_jP_i=0\). If \(QG=0\), then \(P_iG_j=P_jG_i\) for all \(i\) and \(j\). So there is a rational function \(g\) with \(G_j=gP_j\) for all \(j\). If the \(P_j\) have no common factor, then \(g\) is a polynomial, and (b) in the theorem is satisfied. If \(p\) is a common factor of positive degree, then \(G=(P_1/p,\dots,P_k/p)\) satisfies \(QG=0\), but it is not a multiple of \(P\) by a polynomial.
+\end{proof}
+
+\begin{example}[{Extension of solutions over compact sets for the Cauchy–Riemann equations and other systems}\unittag{0KMB}]\label{ma:extension-of-solutions-over-compact-sets-for-the-cauchy-riemann-equations-and-other-system}
+(1) For \(n=2m\) and \(m\ge2\) the operators \(\partial/\partial\bar z_1,\dots,\partial/\partial\bar z_m\) satisfy (a). So a holomorphic function on \(X\setminus K\) can be extended to \(X\), if \(K\subset X\subseteq\mathbb C^m\) is compact and convex. More general sets \(K\) are treated in \unitnumber{ma:hartogs-s-continuation-theorem-across-a-compact-set-in-dimension-at-least-two}{Corollary}. For \(m=1\) the function \(\frac1z\) is a counterexample.
+
+(2) For a single operator \(P(D)\) of positive order (b) is false for every \(n\). A fundamental solution is a solution outside of the point \(0\) that has no extension.
+
+(3) The equations of a static electric field in \(\mathbb R^3\) without charges are \(\operatorname{curl}u=0\) and \(\operatorname{div}u=0\). The field \(x/|x|^3\) of a point charge cannot be extended to a solution near \(0\). Here \(P\) has four rows, and all relations follow from \(\operatorname{div}\operatorname{curl}=0\). So \(G=(0,0,0,1)\) satisfies \(QG=0\). But it is not a linear combination of the columns of \(P\) over \(R\), because \(P(0)=0\).
+\end{example}
+
+\subsection*{Tempered solutions}
+
+\begin{proposition}[{Tempered solutions of a system and a theorem of Liouville type}\unittag{0KMC}]\label{ma:tempered-solutions-of-a-system-and-a-theorem-of-liouville-type}
+If \(u\in\mathcal S'(\mathbb R^n)^l\) and \(P(D)u=0\), then \(\operatorname{supp}\hat u\subseteq V(P)\cap\mathbb R^n\). All tempered solutions are polynomials if and only if \(V(P)\cap\mathbb R^n\subseteq\{0\}\). In this case all solutions with \(|u(x)|\le C(1+|x|)^N\) are polynomials of degree at most \(N\).
+\end{proposition}
+\begin{proof}
+We have \(P(\xi)\hat u=0\). If \(\xi_0\in\mathbb R^n\setminus V(P)\), then the rank of \(P(\xi_0)\) is \(l\), and near \(\xi_0\) there is a smooth matrix \(T(\xi)\) with \(T(\xi)P(\xi)=1\). So \(\hat u=0\) near \(\xi_0\). If \(V(P)\cap\mathbb R^n\subseteq\{0\}\), then \(\operatorname{supp}\hat u\subseteq\{0\}\), and \(u\) is a polynomial. If there is a point \(\xi\ne0\) in \(V(P)\cap\mathbb R^n\), then \(a\,e^{i\langle x,\xi\rangle}\) is a tempered solution for some \(a\ne0\), and it is not a polynomial.
+\end{proof}
+
+\subsection*{Comparison of systems}
+
+Let \(P\ne0\) and \(Q\) be polynomials and \(X\) bounded. By \unitnumber{ma:operator-weakness-equivalent-to-compact-data-regular-solvability}{Theorem} there is a number \(C\) with \(\|Q(D)u\|_{L^2}\le C\|P(D)u\|_{L^2}\) for all \(u\in C_c^\infty(X)\) if and only if \(Q\) is weaker than \(P\). We prove a similar theorem for matrices.
+
+\begin{theorem}[{Comparison of the \(L^2\) norms of \(P(D)u\) and \(Q(D)u\) for systems (Fuglede)}\unittag{0KMD}]\label{ma:comparison-of-the-l-2-norms-of-p-d-u-and-q-d-u-for-systems}
+Let \(X\ne\varnothing\) be open and bounded, and let \(P(D)\) and \(Q(D)\) be matrices of differential operators with \(l\) columns, \(P\ne0\). The following conditions are equivalent.
+\begin{enumerate}
+\item[(a)] There is a number \(C\) with \(\|Q(D)u\|_{L^2}\le C\,\|P(D)u\|_{L^2}\) for all \(u\in C_c^\infty(X)^l\).
+\item[(b)] There are a polynomial \(\Delta\ne0\) and a matrix \(S\) over \(R\) with \(\Delta Q=SP\) such that all elements of \(S\) are weaker than \(\Delta\).
+\end{enumerate}
+Moreover, the following conditions are equivalent.
+\begin{enumerate}
+\item[(a\('\))] If \(u_j\in C_c^\infty(X)^l\) and \(\|P(D)u_j\|_{L^2}\le1\), then a subsequence of \(Q(D)u_j\) converges in \(L^2\).
+\item[(b\('\))] There are \(\Delta\) and \(S\) as in {\rm(b)} with \(s(\xi)/\tilde\Delta(\xi)\to0\) for \(|\xi|\to\infty\) and all elements \(s\) of \(S\).
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{MA.4.10:Fug61}}
+\begin{proof}
+\emph{(b) implies (a), and {\rm(b\('\))} implies {\rm(a\('\))}.} Let \(T\) be the operator of \unitnumber{ma:a-bounded-right-inverse-of-p-d-on-l-2-x-for-bounded-open-sets}{Theorem} for the polynomial \(\Delta(-\xi)\). Then \(s(-D)T\) is bounded on \(L^2(X)\) for all elements \(s\) of \(S\), and compact in the case of (b\('\)). Let \(u\in C_c^\infty(X)^l\), \(v=P(D)u\) and \(w=Q(D)u\). We have \(\Delta(D)w=S(D)v\). For \(\psi\in L^2(X)\) and \(\varphi=T\psi\) we get
+\[
+\int w_i\,\psi\,dx=\int(\Delta(D)w_i)\,\varphi\,dx=\sum_j\int v_j\,s_{ij}(-D)T\psi\,dx ,
+\]
+because \(\Delta(-D)\varphi=\psi\). So \(w_i\) is a sum of bounded or compact operators applied to the \(v_j\).
+
+\emph{(a) implies (b), and {\rm(a\('\))} implies {\rm(b\('\))}.} If \(a\in R^l\) and \(Pa=0\), then we use (a) or (a\('\)) for the multiples of \(u=a(D)\psi\) with \(\psi\in C_c^\infty(X)\) and see that \(Qa=0\). For \(\xi\in\mathbb R^n\) let \(P(\xi)^+\) be the pseudo-inverse of Moore and Penrose of the matrix \(P(\xi)\). Outside of the zeros of a polynomial its elements are rational functions of \(\xi\). For if \(\varrho\) is the rank of \(P\) and \(\lambda^{l-\varrho}(\lambda^\varrho+c_1\lambda^{\varrho-1}+\dots+c_\varrho)\) is the characteristic polynomial of \(P(\xi)^*P(\xi)\), then
+\[
+P^+=-\frac1{c_\varrho}\sum_{j=1}^\varrho c_{\varrho-j}\,(P^*P)^{j-1}P^*\qquad(c_0=1) .
+\]
+So \(\Delta=c_\varrho\) is a polynomial \(\ne0\) and \(A=\Delta P^+\) is a matrix over \(R\). The matrix \(PP^+\) is an orthogonal projection, and \(1-P^+P\) is the orthogonal projection on the kernel of \(P\). This kernel is contained in that of \(Q\) for almost all \(\xi\). So for \(S=QA\) we have \(SP=\Delta QP^+P=\Delta Q\). For a vector \(g\) of functions in \(C_c^\infty(X)\) and \(u=A(D)g\) we have \(Q(D)u=S(D)g\), and since \(PA=\Delta PP^+\), Plancherel's formula gives \(\|P(D)u\|_{L^2}\le\|\Delta(D)g\|_{L^2}\). So (a) implies that \(\|s(D)g\|_{L^2}\le C\|\Delta(D)g\|_{L^2}\) for all elements \(s\) of \(S\) and \(g\in C_c^\infty(X)\), and \(s\) is weaker than \(\Delta\) by \unitnumber{ma:operator-weakness-equivalent-to-compact-data-regular-solvability}{Theorem}. In the same way (b\('\)) follows from (a\('\)) with \unitnumber{ma:when-p-d-u-j-bounded-in-l-2-implies-compactness-of-q-d-u-j}{Theorem}.
+\end{proof}
+
+For example, let \(n=l=2\), let \(Q\) be the unit matrix, and let \(P\) have the rows \((\zeta_1^2+\zeta_2^2,\zeta_1)\) and \((\zeta_2,0)\). Then \(P(D)u=0\) only for \(u=0\) in \(C_c^\infty(\mathbb R^2)^2\). We have \(\det P=-\zeta_1\zeta_2\), and \(S=\Delta P^{-1}\) for every \(\Delta\). The element \(-(\zeta_1^2+\zeta_2^2)/(\zeta_1\zeta_2)\) of \(P^{-1}\) shows that (b) would imply that \((\zeta_1^2+\zeta_2^2)f\) is weaker than \(\zeta_1\zeta_2f\) for a polynomial \(f\ne0\). This is false, as we see from the degrees in \(\zeta_1\). So there is no estimate for \(\|u\|_{L^2}\) by \(\|P(D)u\|_{L^2}\).
+
+\subsection*{Notes}
+\unitnumber{ma:systems-whose-solutions-form-a-space-of-finite-dimension}{Theorem} is a well-known consequence of the fundamental principle; see \cite[{Theorem~3.8}]{MA.4.10:RS21}. \unitnumber{ma:systems-for-which-the-polynomial-solutions-are-dense}{Proposition} is Proposition~3.9 there, and it goes back to Lomadze \cite{MA.4.10:Lom19}. \unitnumber{ma:systems-whose-solutions-are-given-by-potentials}{Theorem} is known in the theory of multidimensional linear systems \cite{MA.4.10:Obe90,MA.4.10:PiSh99}, where a system with the property (c) is called controllable. \unitnumber{ma:systems-for-which-all-solutions-are-smooth}{Theorem} and \unitnumber{ma:a-system-is-hypoelliptic-if-and-only-if-its-solutions-satisfy-one-hypoelliptic-equation}{Corollary} are due to H\"ormander \cite{MA.4.10:Hor58S}, who used Lech's theorem to reduce them to the case of one equation. The best exponent for every direction is also determined there, as in \unitnumber{ma:optimality-of-the-directional-gevrey-exponents-varrho-p-y-for-solutions-of-p-d-u-0}{Theorem} for one equation. The proof of the smoothness with the fundamental principle does not need Lech's theorem. \unitnumber{ma:hartogs-s-theorem-for-several-equations-for-one-function}{Corollary} is due to Ehrenpreis \cite{MA.4.10:Ehr61}, who gave with it a new proof of the theorem of Hartogs. Condition (b) in \unitnumber{ma:systems-whose-solutions-extend-over-compact-convex-sets}{Theorem} says that \(\operatorname{Ext}^1(R^l/\mathcal L,R)=0\), and the condition on the columns says that \(\operatorname{Hom}(R^l/\mathcal L,R)=0\). Palamodov studies systems with such modules \cite{MA.4.10:Pal70}. The equivalence of (a) and (b) in \unitnumber{ma:comparison-of-the-l-2-norms-of-p-d-u-and-q-d-u-for-systems}{Theorem} is due to Fuglede \cite[{Theorem~4}]{MA.4.10:Fug61}, who writes the condition with the minors of the matrices. The form with the pseudo-inverse, the statement on compactness and the example are from \cite{MA.4.10:CuRa26}. \unitnumber{ma:an-ideal-contains-a-polynomial-whose-zeros-are-not-closer-to-real-points-than-the-common-z}{Theorem} answers a question of H\"ormander. The polynomials \(q_i\) in the proof are those of Lech \cite{MA.4.10:Lec58}, who describes the planes by vectors that span them. The proof there uses specializations and compactness, and the number \(c\) depends on the ideal. The proof of (3) with planes that contain both points is ours.
+
+\section[{Real analytic solutions\finmark}]{Real analytic solutions}\label{ma:MA.4.10:n-analyticsolutions}
+
+Let \(A(X)\) be the space of all real analytic functions on an open set \(X\subseteq\mathbb R^n\). When does the equation \(P(D)u=f\) have a solution \(u\in A(X)\) for every \(f\in A(X)\)? In a convex set there is always a smooth solution by \unitnumber{ma:systems-that-can-be-solved-for-all-smooth-right-hand-sides-on-a-convex-set}{Corollary}. If \(P(D)\) is elliptic, then all solutions are analytic, and in the plane there is always an analytic solution, as De Giorgi and Cattabriga showed. But Piccinini found that the equation \((\partial_1^2+\partial_2^2)u=f\) in \(\mathbb R^3\) has for some \(f\in A(\mathbb R^3)\) no solution in \(A(\mathbb R^3)\). H\"ormander explained this in 1973: for convex sets the answer depends only on the principal part \(P_m\) of \(P\), and it is given by an inequality of Phragm\'en--Lindel\"of type for plurisubharmonic functions on the zeros of \(P_m\). We prove this theorem. In the next section we study which operators satisfy the condition.
+
+Let \(P\ne0\), let \(X\subseteq\mathbb R^n\) be open and convex, \(X\ne\varnothing\), and let \(V(P)\) be the set of all \(\zeta\in\mathbb C^n\) with \(P(\zeta)=0\). For a compact convex set \(K\subset\mathbb R^n\) and \(r>0\) let
+\[
+h_K(\zeta)=H_K(-\operatorname{Im}\zeta),\qquad K_r=\{z\in\mathbb C^n:\ |z-x|<r\text{ for some }x\in K\} .
+\]
+The supremum of \(|e^{i\langle z,\zeta\rangle}|\) over all \(z\in K_r\) is \(e^{h_K(\zeta)+r|\zeta|}\). The set \(K_r\) is convex. Every function in \(A(X)\) is holomorphic in \(K_r\) for small \(r\) if \(K\subset X\). We often use that for a convex open set \(\Omega\subseteq\mathbb C^n\) and \(f\in\mathcal O(\Omega)\) there is a \(u\in\mathcal O(\Omega)\) with \(P(D)u=f\), and that every \(u\in\mathcal O(\Omega)\) with \(P(D)u=0\) is a limit in \(\mathcal O(\Omega)\) of linear combinations of holomorphic exponential solutions. These are \unitnumber{ma:smooth-solutions-of-systems-with-constant-coefficients-on-convex-open-sets}{Theorem} and \unitnumber{ma:solutions-of-a-system-on-a-convex-set-are-limits-of-exponential-solutions}{Theorem} for the system \(\bar\partial u=0\), \(P(D_x)u=f\) in \(\mathbb R^{2n}\). The compatibility conditions are \(\bar\partial f=0\), because the symbols of \(\partial/\partial\bar z_1,\dots,\partial/\partial\bar z_n\) and \(P\) form a regular sequence.
+
+\subsection*{A sufficient condition}
+
+Let \(p\) be an irreducible polynomial. We say that \(p\) satisfies the condition (PL) in \(X\) if for every compact convex set \(K\subset X\) there are a compact convex set \(K'\subset X\) and a \(\delta>0\) such that for all compact convex sets \(K''\subset X\) and \(0<T\le1\) there is a number \(C\) with the following property. If \(F\) is an entire function on \(\mathbb C^n\) with
+\[
+|F(\zeta)|\le e^{h_K(\zeta)+\delta|\zeta|},\qquad|F(\zeta)|\le e^{h_{K''}(\zeta)+T|\zeta|}\qquad(\zeta\in V(p)) ,\tag{1}
+\]
+then \(|F(\zeta)|\le Ce^{h_{K'}(\zeta)+2T|\zeta|}\) for \(\zeta\in V(p)\). Here we can always make \(K'\) larger and \(\delta\) smaller.
+
+\begin{theorem}[{A condition of Phragmén–Lindelöf type on the zeros that gives real analytic solutions}\unittag{0KME}]\label{ma:a-condition-of-phragmen-lindelof-type-on-the-zeros-that-gives-real-analytic-solutions}
+If all irreducible factors of \(P\) satisfy the condition {\rm(PL)} in \(X\), then for every \(f\in A(X)\) there is a \(u\in A(X)\) with \(P(D)u=f\).
+\end{theorem}
+\begin{proof}
+We can solve the equations for the factors one after another. So let \(P=p\) be irreducible.
+
+\emph{Step 1: a decomposition.} Let \(K\), \(K'\) and \(\delta\) be as in (PL), let \(K\) have interior points and \(K\subseteq K'\), and let \(K''\supseteq K'\) and \(0<T\le1\). Let \(u\) be a bounded holomorphic solution of \(P(D)u=0\) in \(K'_{4T}\). We show that \(u=v+w\) near \(K\) with solutions \(v\in\mathcal O(K''_T)\) and \(w\in\mathcal O(K_\delta)\) of the same equation and
+\[
+\sup_{K''_T}|v|+\sup_{K_\delta}|w|\le C\sup_{K'_{4T}}|u| ,\tag{2}
+\]
+where \(C\) does not depend on \(u\). Let \(\Phi\subset C(K)\) be the set of the restrictions of all sums \(v+w\) of such solutions for which the left side of (2) is at most \(1\). This set is convex and compact by Montel's theorem. Let \(\mu\) be a measure on \(K\) with \(|\mu(\psi)|\le1\) for all \(\psi\in\Phi\), and let \(F(\zeta)=\mu(e^{i\langle\,\cdot\,,\zeta\rangle})\). For \(\zeta\in V(P)\) the function \(e^{i\langle z,\zeta\rangle}\) is a solution. So \(F\) satisfies (1), and \(|F|\le C_1e^{h_{K'}+2T|\zeta|}\) on \(V(P)\). By \unitnumber{ma:entire-vectors-with-bounds-that-agree-modulo-a-submodule-with-given-data-on-varieties}{Theorem} for the ideal \(PR\) there is an entire function \(F'\) with \(|F'(\zeta)|\le C_2\langle\zeta\rangle^Ne^{h_{K'}(\zeta)+2T|\zeta|}\) such that \(F-F'=PG\) with an entire function \(G\). By \unitnumber{ma:division-of-entire-vectors-by-a-polynomial-matrix-with-bounds-by-a-plurisubharmonic-weight}{Theorem} \(G\) has a similar bound. By \unitnumber{ma:characterization-of-the-fourier-laplace-transforms-of-analytic-functionals-carried-by-a-co}{Theorem} \(F'\) and \(G\) belong to analytic functionals \(\nu'\) and \(g\) that are carried by the closure of \(K'_{3T}\), and by the closed graph theorem \(|\nu'(u)|\le C\sup_{K'_{4T}}|u|\) with a number \(C\) that does not depend on \(\mu\). Since entire functions are dense in \(\mathcal O(K'_{4T})\), we get \(\mu(u)=\nu'(u)+g(P(D)u)=\nu'(u)\). So \(|\mu(u)|\le C\sup|u|\) for all these \(\mu\), and by the theorem of Hahn and Banach the restriction of \(u\) to \(K\) belongs to \(C\sup|u|\cdot\Phi\). This is the assertion.
+
+\emph{Step 2: iteration.} We choose compact convex sets \(K_1\subset K_2\subset\cdots\) with interior points and the union \(X\) such that \(K_j\) is contained in the interior of \(K_{j+1}\), and numbers \(1\ge\delta_1\ge\delta_2\ge\dots>0\), such that (PL) is true with \(K_{j+1}\) and \(\delta_j\) for \(K=K_j\). Let \(j\ge1\) and \(0<T\le1\). We show that every bounded holomorphic solution \(u\) in \((K_{j+1})_{4T}\) is a sum \(u=v+w\) of solutions, where \(v\) is holomorphic in a neighbourhood of \(K_{j+2}\) that depends only on \(T\) and \(j\), and \(w\) is holomorphic in
+\[
+(K_1)_{\delta_1/4}\cup\dots\cup(K_j)_{\delta_j/4}\qquad\text{with}\quad|w|\le C\sup|u|\text{ there} .
+\]
+By Step 1 \(u=v_j+w_j\), where \(v_j\) is holomorphic near \(K_{j+2}\) and \(w_j\) in \((K_j)_{\delta_j}\). For \(i=j-1,\dots,1\) we use Step 1 for \(w_{i+1}\) with \(K=K_i\), \(K''=K_{j+2}\) and \(4T=\delta_{i+1}\) and get \(w_{i+1}=v_i+w_i\) with \(v_i\) holomorphic in \((K_{j+2})_{\delta_{i+1}/4}\) and \(w_i\) in \((K_i)_{\delta_i}\). Let \(v=v_1+\dots+v_j\) and \(w=w_1\). Since \(w=w_i-v_1-\dots-v_{i-1}\) and \(\delta_2\ge\dots\ge\delta_i\), the function \(w\) is holomorphic in \((K_i)_{\delta_i/4}\) for all \(i\le j\).
+
+\emph{Step 3.} Let \(f\in A(X)\). We construct functions \(g_1,g_2,\dots\) such that \(g_j\) is holomorphic near \(K_{j+1}\) and \(P(D)g_j=f\), and such that \(g_{j+1}-g_j\) is holomorphic in \((K_i)_{\delta_i/4}\) for all \(i\le j\) and at most \(2^{-j}\) in absolute value there. Then the limit of the functions \(g_j\) is analytic near every \(K_i\), and it is the solution. By the remarks before (PL) there are functions \(u_j\) that are holomorphic near \(K_{j+1}\) with \(P(D)u_j=f\). Let \(g_1=u_1\), and let \(g_j\) be given. In \((K_{j+1})_{5T}\) with a small \(T>0\) the function \(u_{j+1}-g_j\) is a holomorphic solution of the homogeneous equation. So there is an entire solution \(e\) such that \(|u_{j+1}-g_j-e|\) is as small as we want in \((K_{j+1})_{4T}\). By Step 2 \(u_{j+1}-g_j-e=v+w\) with \(|w|\le2^{-j}\) in the sets above. Let \(g_{j+1}=u_{j+1}-e-v=g_j+w\).
+\end{proof}
+
+\subsection*{The necessary condition}
+
+Let \(m\ge1\) be the degree of \(P\) and \(P_m\) its principal part. The set \(V(P_m)\) is a cone.
+
+\begin{theorem}[{A necessary condition for real analytic solutions on convex sets (H\"ormander)}\unittag{0KMF}]\label{ma:a-necessary-condition-for-real-analytic-solutions-on-convex-sets}
+Suppose that for every \(f\in A(X)\) there is a \(u\in A(X)\) with \(P(D)u=f\). Then for every compact convex set \(K\subset X\) there are a compact convex set \(K'\subset X\) and a \(\delta>0\) with the following property. If \(\varphi\) is a plurisubharmonic function on \(\mathbb C^n\) with
+\[
+\varphi(\zeta)\le h_K(\zeta)+\delta|\zeta|\quad(\zeta\in\mathbb C^n),\qquad\varphi(\xi)\le0\quad(\xi\in V(P_m)\cap\mathbb R^n) ,\tag{3}
+\]
+then \(\varphi(\zeta)\le h_{K'}(\zeta)\) for all \(\zeta\in V(P_m)\).
+\end{theorem}
+\unitrefs{\cite{MA.4.10:Hor73}}
+
+We first show how one can change such functions far away from a given point. Let \(\chi\in C_c^\infty(\mathbb R^n)\) be an even function with \(\chi\ge0\), \(\int\chi\,dx=1\) and \(|x|<1\) on \(\operatorname{supp}\chi\). The function \(\Phi=\log|\hat\chi|\) is plurisubharmonic, \(\Phi(\zeta)<|\operatorname{Im}\zeta|\) for \(\zeta\ne0\), and \(\Phi(i\eta)\ge0\) for \(\eta\in\mathbb R^n\).
+
+\begin{lemma}[{Plurisubharmonic functions can be changed far away from a given real point}\unittag{0KMG}]\label{ma:plurisubharmonic-functions-can-be-changed-far-away-from-a-given-real-point}
+Let \(K\subset\mathbb R^n\) be compact and convex and \(0\in K\). Let \(0<r\le\frac12\) and \(\varepsilon>0\). There is a \(\delta>0\) such that for all \(\omega\in\mathbb R^n\) with \(\frac12\le|\omega|\le2\) and all plurisubharmonic functions \(\varphi\) in the ball \(B=\{|\zeta-\omega|<r\}\) with \(\varphi\le h_K+\delta|\zeta|\) the function
+\[
+\varphi_1(\zeta)=\begin{cases}\max\bigl(\varphi(\zeta)+\varepsilon\Phi(\zeta-\omega),\ h_K(\zeta)+\varepsilon|\operatorname{Im}\zeta|\bigr)&(\zeta\in B),\\h_K(\zeta)+\varepsilon|\operatorname{Im}\zeta|&(\zeta\notin B)\end{cases}
+\]
+is plurisubharmonic on \(\mathbb C^n\) and \(\varphi_1\le h_K+2\varepsilon|\zeta|\). If \(\varphi(\xi)\le0\) at a point \(\xi\in B\cap\mathbb R^n\), then \(\varphi_1(\xi)\le0\). For \(\zeta=\omega+i\eta\in B\) with \(\eta\in\mathbb R^n\) we have \(\varphi_1(\zeta)\ge\varphi(\zeta)\).
+\end{lemma}
+\begin{proof}
+There is a \(c>0\) with \(\Phi(\zeta)\le|\operatorname{Im}\zeta|-c\) for \(\frac r2\le|\zeta|\le r\). If \(3\delta<\varepsilon c\), then the second function in the maximum is greater than the first one near the boundary of \(B\). This gives the first statement. We have \(\varphi_1\le h_K+\varepsilon|\operatorname{Im}\zeta|+\delta|\zeta|\) in \(B\), and we can choose \(\delta\le\varepsilon\). The rest is clear, because \(\Phi\le0\) on \(\mathbb R^n\) and \(\Phi(i\eta)\ge0\).
+\end{proof}
+
+\begin{proof}[{Proof of Theorem~\textup{\unitlink{ma:a-necessary-condition-for-real-analytic-solutions-on-convex-sets}{\ref*{ma:a-necessary-condition-for-real-analytic-solutions-on-convex-sets}}}}]
+If the theorem is true for the irreducible factors of \(P\), then it is true for \(P\), because \(V(P_m)\) is the union of the sets for the factors. If \(P(D)\) maps \(A(X)\) onto itself, then so do the factors. So let \(P\) be irreducible. By a translation and by making \(K\) larger we can assume that \(0\) is an interior point of \(K\). Let \(K_1\subset K_2\subset\cdots\) be compact convex sets with the union \(X\) such that \(K\) is contained in the interior of \(K_1\) and \(K_j\) in the interior of \(K_{j+1}\). Let \(h_X=\sup_jh_{K_j}\). This is a function with values in \([0,\infty]\).
+
+\emph{Step 1: a weaker statement is enough.} Suppose that there are \(K'\) and \(\delta\) such that the assertion is true for all functions that satisfy \(\varphi\le h_X\) on \(V(P_m)\) in place of the second condition in (3). We show that then it is true for the functions in (3) with another \(\delta\). Let \(K'\) contain a neighbourhood of \(K\). There is an \(a>1\) with \(aK'\subset X\). If \(\varphi\le h_K+\delta|\zeta|\) and \(\varphi\le a^Nh_X\) on \(V(P_m)\) with \(N\ge1\), then we use the hypothesis for \(a^{-N}\varphi\) and get \(\varphi\le a^Nh_{K'}\le a^{N-1}h_X\) on \(V(P_m)\). We repeat this and get \(\varphi\le h_{K'}\) on \(V(P_m)\). Now let \(\varphi\) satisfy (3) with a small number \(\delta'\) in place of \(\delta\), and let \(\zeta_0\in V(P_m)\). Since \(V(P_m)\) is a cone, we can replace \(\varphi(\zeta)\) by \(\varphi(t\zeta)/t\). If \(\delta'|\zeta_0|\le c|\operatorname{Im}\zeta_0|\) with a number \(c\) that depends on \(K\) and \(K'\), then \(\varphi(\zeta_0)\le h_{K'}(\zeta_0)\) is clear. So we may assume that \(\zeta_0=\omega+i\eta\) with \(|\omega|=1\) and small \(|\eta|\). Let \(\varphi_1\) be the function in \unitnumber{ma:plurisubharmonic-functions-can-be-changed-far-away-from-a-given-real-point}{Lemma} for this \(\omega\), \(r=\frac14\) and \(\varepsilon=\frac12\delta\). Let \(\kappa>0\). By semicontinuity \(\varphi_1<\kappa\) in a neighbourhood of the compact set \(V(P_m)\cap\mathbb R^n\cap\overline B\), and on the rest of \(V(P_m)\cap\overline B\) the function \(|\operatorname{Im}\zeta|\) has a positive lower bound. Since \(0\) is an interior point of \(K\), it follows that \(\varphi_1-\kappa\le a^Nh_X\) on \(V(P_m)\) for some \(N\), and hence \(\varphi_1-\kappa\le h_{K'}\) there. For \(\kappa\to0\) we get \(\varphi(\zeta_0)\le\varphi_1(\zeta_0)\le h_{K'}(\zeta_0)\).
+
+\emph{Step 2: a sequence of counterexamples.} Suppose that the weaker statement is false. Let \(\eta_1,\eta_2,\dots\) be positive numbers that we choose later as small as we need. Then for \(j=1,2,\dots\) there are plurisubharmonic functions \(\varphi_j\) with \(\varphi_j\le h_K+\eta_j|\zeta|\) on \(\mathbb C^n\) and \(\varphi_j\le h_X\) on \(V(P_m)\), and points \(\theta_j\in V(P_m)\) with \(\varphi_j(\theta_j)>h_{K_{j+1}}(\theta_j)\). As in Step 1 we can assume that \(|\operatorname{Re}\theta_j|=1\), and \(\operatorname{Im}\theta_j\to0\) if \(\eta_j\to0\). It is not \(0\). Since \(0\) is an interior point of \(X\), there are numbers \(\lambda_j\) and \(\varepsilon_j\) such that \((1-\lambda_j)h_X+\varepsilon_j|\operatorname{Im}\zeta|\le h_X\) and \((1-\lambda_j)h_{K_{j+1}}\ge h_{K_j}\), and \(\varepsilon_j\to0\). We use \unitnumber{ma:plurisubharmonic-functions-can-be-changed-far-away-from-a-given-real-point}{Lemma} for the functions \((1-\lambda_j)\varphi_j\) with \(\omega=\operatorname{Re}\theta_j\), \(r=\frac14\) and \(\varepsilon=\varepsilon_j\), which determines how small \(\eta_j\) has to be. Then we take a convolution with a radial test function \(\ge0\) with small support and subtract a small number. We get new functions \(\varphi_j\) that satisfy a Lipschitz condition with
+\[
+\begin{gathered}
+\varphi_j\le h_K+3\varepsilon_j|\zeta|\ \text{ on }\mathbb C^n,\qquad\varphi_j\le h_{K_{k_j}}\ \text{ on }V(P_m)\text{ for some }k_j,\\
+\varphi_j\le h_K+\varepsilon_j|\operatorname{Im}\zeta|\ \text{ if }|\zeta-\operatorname{Re}\theta_j|>\tfrac12 .
+\end{gathered}\tag{4}
+\]
+Here we used Dini's theorem for the second inequality. Moreover, \(\varphi_j(\theta_j)>h_{K_j}(\theta_j)\). So there are numbers \(G_1>G_2>\dots>0\) with
+\[
+\varphi_j(\theta_j)>h_{K_j}(\theta_j)+2G_j|\theta_j| .\tag{5}
+\]
+
+\emph{Step 3: auxiliary functions of one variable.} For a unit vector \(\sigma\in\mathbb R^n\) let \(I_j(\sigma)\) be the compact interval of all numbers \(\langle x,\sigma\rangle\) with \(x\in K_j\). Its left end is \(-H_{K_j}(-\sigma)\). We show that there are numbers \(1\ge T_1\ge T_2\ge\dots>0\) such that for every \(J\ge1\) there are entire functions \(\mathcal G_\sigma\) on \(\mathbb C\), which depend continuously on \(\sigma\), with
+\[
+0<\mathcal G_\sigma<G_j\ \text{ on }I_j(\sigma)\setminus I_{j-1}(\sigma),\qquad\operatorname{Re}\mathcal G_\sigma>T_j\ \text{ on }I_j(\sigma)+\{s:|s|\le T_j\}\tag{6}
+\]
+for all \(j\le J\), where \(I_0(\sigma)=\varnothing\). We construct them by induction on \(J\) such that the first inequality is also true at the ends of \(I_{j-1}(\sigma)\), and such that \(\mathcal G_\sigma<G_{J+1}\) on \(I_J(\sigma)+[-T_J,T_J]\) outside of the interior of \(I_J(\sigma)\). We also construct them such that \(\mathcal G_\sigma\) is real on \(\mathbb R\). Here \(T_J\) is so small that \(I_J(\sigma)+[-T_J,T_J]\) is contained in the interior of \(I_{J+1}(\sigma)\). For \(J=1\) we can take a small constant. Let \(\mathcal G_\sigma\) and \(T_1,\dots,T_J\) be given. For a fixed \(\sigma\) let \(M\) be the union of \(I_{J+1}(\sigma)\) and the sets \(I_j(\sigma)+\{s:|s|\le T_j\}\), \(j\le J\). The complement of \(M\) in \(\mathbb C\) is connected. There is a continuous function on \(M\) that is equal to \(\mathcal G_\sigma\) on these sets, positive and less than \(G_{J+1}\) on the rest of \(I_{J+1}(\sigma)\), and less than \(G_{J+2}\) at the ends of \(I_{J+1}(\sigma)\). By the theorem of Mergelyan it is a uniform limit of polynomials with real coefficients. If the approximation is good, then the polynomial has the required properties for this \(\sigma\) and for neighbouring \(\sigma\). Since the conditions are convex, we can use a partition of unity on the sphere. At last we choose \(T_{J+1}\).
+
+\emph{Step 4: Baire's theorem.} Let \(\Omega_j\) be the open set of all \(z\in\mathbb C^n\) for which \(\operatorname{Re}z\) is an interior point of \(K_j\) and \(|\operatorname{Im}z|<T_j\), and let \(\mathcal A\) be the Fr\'echet space of the functions \(f\) that are holomorphic in \(\bigcup\Omega_j\) and bounded on every \(\Omega_j\). By hypothesis for every \(f\in\mathcal A\) there is a \(u\in A(X)\) with \(P(D)u=f\), and \(u\) is holomorphic in \(K_{1/\nu}\) for some integer \(\nu\). For every \(\nu\) the \(u\in C^\infty(X)\) that have a holomorphic extension to \(K_{1/\nu}\) and satisfy \(P(D)u\in\mathcal A\) form a Fr\'echet space. By the theorems of Baire and Banach there is a \(\delta>0\) such that the following is true for every \(k\): for every \(f\in\mathcal A\) there is a solution \(u\) of \(P(D)u=f\) near \(K_k\) that is holomorphic in \(K_\delta\), and
+\[
+\sup_{K_k}|u|+\sup_{K_\delta}|u|\le C_k\sum_{j\le J_k}\sup_{\Omega_j}|f| .
+\]
+
+Let \(k\ge2\), and let \(\mathcal G_\sigma\) be the functions of Step 3 for a \(J\ge\max(k,J_k)\). Let \(\theta=\theta'+i\theta''\in V(P)\) with real \(\theta'\) and \(\theta''\ne0\), \(|\theta'|\ge1\) and \(|\theta''|\le|\theta'|\), and let \(\sigma=\theta''/|\theta''|\). We have \(P(\tau\theta''+\theta')=(\tau-i)\,Q_\theta(\tau)\) with a polynomial \(Q_\theta\) in \(\tau\). Let
+\[
+g(t)=\exp\bigl(-|\theta'|\,\mathcal G_\sigma(t/|\theta''|)\bigr),\qquad f_\theta(x)=-i\,(Q_\theta(D_t)g)(\langle x,\theta''\rangle)\,e^{i\langle x,\theta'\rangle} .
+\]
+The coefficient of \(\tau^l\) in \(Q_\theta\) is \(O(|\theta''|^{l+1}|\theta'|^{m-l-1})\). For \(z\in\Omega_j\) and \(j\le J\) we have \(|g|\le e^{-T_j|\theta'|}\) at \(t=\langle z,\theta''\rangle\), and \(D_t^lg=O((|\theta'|/|\theta''|)^le^{-T_j|\theta'|})\). So \(|f_\theta|\le C|\theta'|^m\) on \(\Omega_j\) for \(j\le J\).
+
+Let \(W(t)=\int_{-h_{K_k}(\theta)}^te^{s-t}g(s)\,ds\). Then \(W'+W=g\), and so \(w_\theta(x)=W(\langle x,\theta''\rangle)e^{i\langle x,\theta'\rangle}\) satisfies \(P(D)w_\theta=f_\theta\), and \(|w_\theta|\le1\) on \(K_k\). For \(2\le i\le k\) and \(-h_{K_i}(\theta)\le s\le-h_{K_{i-1}}(\theta)\) we have \(g(s)\ge e^{-G_i|\theta'|}\) by (6). Hence
+\[
+W(0)\ge c_k\,|\theta''|\,\exp\bigl(-h_{K_i}(\theta)-G_i|\theta'|\bigr)\qquad(2\le i\le k) .\tag{7}
+\]
+For \(x\in K_1\) we have \(g\le e^{-T_1|\theta'|}\) between \(0\) and \(\langle x,\theta''\rangle\). So there are \(a,b>0\) that depend only on \(K_1\) and \(T_1\) with
+\[
+|w_\theta(x)-W(0)e^{i\langle x,\theta\rangle}|\le Ce^{-a|\theta'|}\qquad(x\in K_1,\ |\theta''|\le b|\theta'|) .\tag{8}
+\]
+
+Let \(u_\theta\) be the solution for \(f_\theta\) from Baire's theorem and \(v_\theta=w_\theta-u_\theta\). Then \(|u_\theta|\le C|\theta|^m\) on \(K_k\cup K_\delta\) and \(|v_\theta|\le C|\theta|^m\) on \(K_k\), with a number \(C\) that depends on \(k\), and \(P(D)v_\theta=0\). Let \(L\) be a test function whose support is contained in \(K_{\delta/2}\) and in the interior of \(K_1\), and let \(F(\zeta)=\int L(x)e^{i\langle x,\zeta\rangle}dx\). By \unitnumber{ma:characterization-of-the-fourier-laplace-transforms-of-analytic-functionals-carried-by-a-co}{Theorem} and the closed graph theorem \(|\int Lu_\theta\,dx|\) is at most a multiple of \(\sup_{K_\delta}|u_\theta|\) times the supremum of \(|F|e^{-h_K-\frac\delta2|\zeta|}\). As in the proof of \unitnumber{ma:all-solutions-of-a-system-on-a-convex-set-are-integrals-of-exponential-solutions}{Theorem}(c) \(|\int Lv_\theta\,dx|\) is at most a multiple of \(\sup_{K_k}|v_\theta|\) times the supremum of \(|F(\zeta)|\langle\zeta\rangle^Me^{-h_{K_{k-1}}(\zeta)}\) over \(V(P)\), for some \(M\). With (8) we get for \(|\theta''|\le b|\theta'|\)
+\[
+\begin{split}
+W(0)\,|F(\theta)|\le C|\theta|^m\Bigl(&\sup_{\mathbb C^n}|F|e^{-h_K-\frac\delta2|\zeta|}+\sup_{V(P)}|F|\langle\zeta\rangle^Me^{-h_{K_{k-1}}}\\
+&+e^{-a|\theta'|}\int|L|\,dx\Bigr) .
+\end{split}\tag{9}
+\]
+
+\emph{Step 5: the contradiction.} We fix a number \(j\ge2\) for which \(\varepsilon_j\) and \(|\operatorname{Im}\theta_j|\) are small in comparison with \(\delta\), \(a\) and \(b\), we take \(k>j\) and \(k\ge k_j+2\), and then we choose a small \(\varepsilon>0\). For large integers \(N\) there are \(\theta_N^*\in V(P)\) with \(\theta_N^*/N\to\theta_j\), because \(N^{-m}P(N\zeta)\to P_m(\zeta)\). The functions \(N\varphi_j(\zeta/N)\) satisfy the same Lipschitz condition for all \(N\). By \unitnumber{ma:finite-psh-unit-oscillation-gives-a-pointwise-entire-extension-with-exact-six-pi-codimension-norm-bound-l145-run3}{Corollary} there are entire functions \(f_N\) with
+\[
+f_N(\theta_N^*)=e^{N\varphi_j(\theta_N^*/N)},\qquad|f_N(\zeta)|\le CN^C\langle\zeta\rangle^Ce^{N\varphi_j(\zeta/N)} .
+\]
+Let \(F_N(\zeta)=f_N(\zeta)\,\hat\chi(\varepsilon(\zeta-\operatorname{Re}\theta_N^*))\). The second factor is at most a power of \(N\) times \(\langle\zeta\rangle^{-M'}e^{\varepsilon|\operatorname{Im}\zeta|}\) for every \(M'\), and it is at least \(1\) in absolute value at \(\theta_N^*\). By (4) and \unitnumber{ma:exact-compact-convex-paley-wiener-growth-characterizes-a-unique-compact-distribution-an01}{Theorem} \(F_N\) belongs to a test function \(L_N\) as above. In (9) for \(\theta=\theta_N^*\) and \(F=F_N\) the first supremum is at most a power of \(N\), because \(Nh_K(\zeta/N)=h_K(\zeta)\). In the second one we have \(\varphi_j(z)+\varepsilon|\operatorname{Im}z|\le h_{K_{k-1}}(z)\) for \(|z-\operatorname{Re}\theta_j|>\frac12\), and for the other points \(z\in\frac1NV(P)\) this is true up to an error that tends to \(0\) for \(N\to\infty\), because these points converge to \(V(P_m)\). So the second supremum is \(e^{o(N)}\). The last term tends to \(0\), because \(\int|L_N|\,dx\) is at most a power of \(N\) times \(e^{6\varepsilon_jN}\). With (7) for \(i=j\) we get
+\[
+N\varphi_j(\theta_N^*/N)\le h_{K_j}(\theta_N^*)+G_j|\theta_N^*|+o(N) .
+\]
+We divide by \(N\) and let \(N\to\infty\). This contradicts (5).
+\end{proof}
+
+\subsection*{The converse}
+
+The condition in \unitnumber{ma:a-necessary-condition-for-real-analytic-solutions-on-convex-sets}{Theorem} is also sufficient. For the proof let \(n\ge2\). After a rotation we may assume that \(P_m(0,\dots,0,1)\ne0\). We write \(\zeta=(\zeta',\zeta_n)\). Let \(Q\) be the product of the irreducible factors of \(P_m\), each taken once, and let \(R(\zeta')\) be the discriminant of \(Q\) as a polynomial in \(\zeta_n\), with \(R=1\) if \(Q\) has the degree \(1\). This is a homogeneous polynomial \(\ne0\), and we multiply it by a constant such that \(|R(\zeta')|\le1\) for \(|\zeta'|\le2\). Let \(Z=V(P_m)=V(Q)\), and let \(Z_0\) be the set of all \(\zeta\in Z\) with \(R(\zeta')\ne0\). For \(R(\zeta')\ne0\) all zeros of \(Q(\zeta',\,\cdot\,)\) are simple. So \(Z_0\) is a complex manifold with the local coordinates \(\zeta'\), and it is dense in \(Z\). We allow that a plurisubharmonic function on an open subset of \(Z_0\) is \(-\infty\) on some components.
+
+\begin{lemma}[{An inequality of Phragmén–Lindelöf type near one real point of the zero set}\unittag{0KMH}]\label{ma:an-inequality-of-phragmen-lindelof-type-near-one-real-point-of-the-zero-set}
+Let \(K\) and \(K'\) be compact convex sets, \(0\in K\), and let \(\delta>0\) be such that every plurisubharmonic function \(\varphi\) with (3) satisfies \(\varphi\le h_{K'}\) on \(Z\). Let \(0<r\le\frac1{10}\). There is a \(\delta_1>0\) with the following property. Let \(\omega\in\mathbb R^n\) and \(|\omega|=1\), and let \(u\) be plurisubharmonic on the set of all \(\zeta\in Z_0\) with \(|\zeta-\omega|<r\). If \(u\le h_K+\delta_1\) and if \(u(\xi)\le0\) at the real points \(\xi\) of this set, then \(u(\zeta)\le h_{K'}(\zeta)\) for all \(\zeta\in Z_0\) with \(|\zeta-\omega|<\frac r9\).
+\end{lemma}
+\unitrefs{\cite{MA.4.10:Kan96}}
+\begin{proof}
+Let \(b>0\), let \(M\) be an upper bound of \(h_K+\delta_1\) in the ball \(|\zeta-\omega|<r\), and let \(0<\varepsilon<\varepsilon_1<1\) with \(b\log\varepsilon_1\le-M\). There is a \(\varrho>0\) such that for \(|\zeta'|\le2\) and \(|R(\zeta')|\ge\varepsilon\) different zeros of \(Q(\zeta',\,\cdot\,)\) have at least the distance \(4\varrho\), and we can take \(\varrho\) as small as we need. Let \(U_\varepsilon\) be the set of all \(\zeta\) with \(|\zeta-\omega|<\frac r2\) and \(|R(\zeta')|>\varepsilon\) for which there is a zero \(\tau(\zeta)\) of \(Q(\zeta',\,\cdot\,)\) with \(|\zeta_n-\tau(\zeta)|<\varrho\). There is only one such zero, and it is locally a holomorphic function of \(\zeta'\). Let
+\[
+\varphi_1(\zeta)=\begin{cases}\max\bigl(u(\zeta',\tau(\zeta))+b\log|R(\zeta')|,\ 0\bigr)&(\zeta\in U_\varepsilon),\\0&(|\zeta-\omega|<\tfrac r2,\ |R(\zeta')|<\varepsilon_1).\end{cases}
+\]
+Both definitions give \(0\) where they overlap. So \(\varphi_1\) is plurisubharmonic in a neighbourhood \(U\) of the set of all \(\zeta\in Z\) with \(|\zeta-\omega|<\frac r2\). We have \(\varphi_1\le0\) at the real points of this set, and \(\varphi_1\le h_K+2\delta_1\) on \(U\), if \(\varrho\) is small.
+
+There is a \(\varrho_0>0\) such that \(U\) contains all \(\zeta\) with \(|\zeta-\omega|<\frac r3\) and \(|Q(\zeta)|\le\varrho_0\). Let \(b'>0\) be so small that \(b'\log(|Q|/\varrho_0)\le\delta_1\) in this ball. We extend \(\varphi_1\) from \(Z\) to the ball by
+\[
+\varphi_2=\begin{cases}\max(\varphi_1,\,g)&\text{if }|Q|<\varrho_0,\\g&\text{if }|Q|\ge\varrho_0,\end{cases}\qquad g=h_K+3\delta_1+b'\log\frac{|Q|}{\varrho_0} .
+\]
+Near the points with \(|Q|=\varrho_0\) we have \(g>\varphi_1\). So \(\varphi_2\) is plurisubharmonic in the ball \(|\zeta-\omega|<\frac r3\). We have \(\varphi_2\le h_K+4\delta_1\le h_K+5\delta_1|\zeta|\), and \(\varphi_2=\varphi_1\) on \(Z\).
+
+Let \(\zeta\in Z_0\), \(|\zeta-\omega|<\frac r9\) and \(|R(\zeta')|>\varepsilon\). If \(\delta_1\) is small enough, then we can use \unitnumber{ma:plurisubharmonic-functions-can-be-changed-far-away-from-a-given-real-point}{Lemma} for \(\varphi_2\) in the ball with the centre \(\operatorname{Re}\zeta\) and the radius \(\frac r5\), with \(\frac\delta2\) in place of \(\varepsilon\). This condition on \(\delta_1\) depends only on \(K\), \(\delta\) and \(r\). We get a plurisubharmonic function on \(\mathbb C^n\) that satisfies (3) and is at least \(\varphi_2(\zeta)\) at the point \(\zeta\). Hence
+\[
+u(\zeta)+b\log|R(\zeta')|\le\varphi_1(\zeta)=\varphi_2(\zeta)\le h_{K'}(\zeta) .
+\]
+For \(\varepsilon\to0\) and then \(b\to0\) we get the assertion.
+\end{proof}
+
+\begin{theorem}[{Real analytic solutions exist for all right-hand sides exactly under a condition on the principal part (H\"ormander)}\unittag{0KMI}]\label{ma:real-analytic-solutions-exist-for-all-right-hand-sides-exactly-under-a-condition-on-the-pr}
+The equation \(P(D)u=f\) has a solution \(u\in A(X)\) for every \(f\in A(X)\) if and only if for every compact convex set \(K\subset X\) there are a compact convex set \(K'\subset X\) and a \(\delta>0\) such that every plurisubharmonic function \(\varphi\) with (3) satisfies \(\varphi\le h_{K'}\) on \(V(P_m)\). So the answer depends only on \(X\) and on the principal part of \(P\).
+\end{theorem}
+\begin{proof}
+The condition is necessary by \unitnumber{ma:a-necessary-condition-for-real-analytic-solutions-on-convex-sets}{Theorem}. Suppose that it is satisfied. Let \(p\) be an irreducible factor of \(P\), let \(\mu\) be its degree and \(p_\mu\) its principal part. By \unitnumber{ma:a-condition-of-phragmen-lindelof-type-on-the-zeros-that-gives-real-analytic-solutions}{Theorem} it is enough to show that \(p\) satisfies (PL). This is clear for \(n=1\), because then \(V(p)\) is a point. Let \(n\ge2\). The condition and (PL) are invariant under translations and rotations. So we may assume that \(0\in X\), and we use the notation above.
+
+Let \(K\subset X\) be compact and convex. Since we can make \(K\) larger, we may assume that \(0\in K\). Let \(K_0'\) and \(\delta_0\) be the set and the number in the condition for \(K\), and let \(\delta_1\le1\) be the number in \unitnumber{ma:an-inequality-of-phragmen-lindelof-type-near-one-real-point-of-the-zero-set}{Lemma} for \(K\), \(K_0'\), \(\delta_0\) and \(r=\frac1{10}\). Let \(K'\subset X\) be a compact convex set that contains a neighbourhood of \(K\cup K_0'\). There is a \(c>0\) with \(h_{K'}\ge h_K+c|\operatorname{Im}\zeta|\). Let \(\delta\le\frac12\delta_1\) be small in comparison with \(c\). Suppose that (PL) is not true with these \(K'\) and \(\delta\). Then there are \(K''\) and \(T\), entire functions \(F_j\) with (1) and points \(\theta_j\in V(p)\) such that
+\[
+|F_j(\theta_j)|>j\,e^{h_{K'}(\theta_j)+2T|\theta_j|}\qquad(j=1,2,\dots) .
+\]
+Since \(|F_j(\theta_j)|\le e^{h_K(\theta_j)+\delta|\theta_j|}\), we have \(c|\operatorname{Im}\theta_j|\le\delta|\theta_j|\) and \(|\theta_j|\to\infty\). Let \(t_j=|\operatorname{Re}\theta_j|\) and \(w_j=\theta_j/t_j\). We pass to a subsequence with \(w_j\to w=\omega+i\eta\), where \(\omega\) and \(\eta\) are real, \(|\omega|=1\) and \(|\eta|\le\frac1{200}\). Let
+\[
+\psi_j(\zeta)=\frac1{t_j}\log|F_j(t_j\zeta)|,\qquad V_j=\{\zeta\in\mathbb C^n:\ p(t_j\zeta)=0\} .
+\]
+On \(V_j\) we have \(\psi_j\le h_K+\delta|\zeta|\) and \(\psi_j\le h_{K''}+T|\zeta|\). The polynomials \(t_j^{-\mu}p(t_j\zeta)\) converge to \(p_\mu\), and \(p_\mu\) divides \(P_m\). So \(p_\mu(w)=0\), and there are numbers \(s_j\to0\) such that for \(|\zeta'|\le2\) every zero of \(p(t_j\zeta',t_j\,\cdot\,)\) has at most the distance \(s_j\) from a zero of \(Q(\zeta',\,\cdot\,)\).
+
+\emph{Step 1: a limit on \(Z_0\).} For \(\zeta\in Z_0\) with \(|\zeta-\omega|<\frac1{10}\) let \(u_j(\zeta)\) be the maximum of \(\psi_j(\zeta',\sigma)\) over all zeros \(\sigma\) of \(p(t_j\zeta',t_j\,\cdot\,)\) with \(|\sigma-\zeta_n|\le s_j\), and \(-\infty\) if there is none. Let \(Y\) be a compact subset of \(Z_0\). The zeros of \(Q(\zeta',\,\cdot\,)\) have a positive minimal distance for \(\zeta\in Y\). So for large \(j\) the number of these \(\sigma\) is locally constant on \(Y\), and \(u_j\) is plurisubharmonic in the interior of \(Y\). With a number \(C\) that does not depend on \(j\) we have
+\[
+u_j\le h_K+\delta|\zeta|+Cs_j,\qquad u_j\le h_{K''}+T|\zeta|+Cs_j .
+\]
+Let \(u\) be the upper regularization of \(\limsup u_j\). By \unitnumber{ma:arbitrary-locally-upper-bounded-psh-families-have-measurable-suprema-and-psh-regularizations-equal-almost-everywhere}{Theorem} this is a plurisubharmonic function with \(u\le h_K+\delta|\zeta|\) and \(u\le h_{K''}+T|\zeta|\). At a real point \(\xi\) with \(|\xi-\omega|<\frac1{10}\) it follows that \(u(\xi)-\frac32T\langle\omega,\xi\rangle\le T\bigl(\frac{11}{10}-\frac32\cdot\frac9{10}\bigr)<0\). So we can use \unitnumber{ma:an-inequality-of-phragmen-lindelof-type-near-one-real-point-of-the-zero-set}{Lemma} for \(u-\frac32T\operatorname{Re}\langle\omega,\zeta\rangle\) and get
+\[
+u(\zeta)\le h_{K_0'}(\zeta)+\tfrac32T\operatorname{Re}\langle\omega,\zeta\rangle\qquad(\zeta\in Z_0,\ |\zeta-\omega|<\tfrac1{90}) .\tag{10}
+\]
+
+\emph{Step 2: the maximum principle.} Let \(\kappa>0\). We choose a small number \(r'\) such that \(p_\mu(w',w_n+\sigma)\ne0\) for \(|\sigma|=r'\), and then a vector \(e\in\mathbb C^{n-1}\) with \(|e|<r'\) such that \(p_\mu(w'+\tau e,w_n+\sigma)\ne0\) for \(|\tau|\le1\), \(|\sigma|=r'\), and \(R(w'+\tau e)\ne0\) for \(|\tau|=1\). For large \(j\) the function
+\[
+\Psi_j(\tau)=\max\bigl\{\psi_j(\zeta):\ \zeta=(w_j'+\tau e,w_{j,n}+\sigma)\in V_j,\ |\sigma|<r'\bigr\}
+\]
+is continuous for \(|\tau|\le1\) with values in \([-\infty,\infty)\) and subharmonic for \(|\tau|<1\), and \(\psi_j(w_j)\le\Psi_j(0)\). Let \(|\tau|=1\), and let \(\zeta\) be one of these points. There is a point \(\zeta^*=(\zeta',\zeta_n^*)\in Z\) with \(|\zeta_n^*-\zeta_n|\le s_j\). It belongs to a compact subset of \(Z_0\) that does not depend on \(j\), and \(|\zeta^*-w_j|\le3r'\). By (10) and \unitnumber{ma:hartogs-s-lemma-on-upper-bounds-for-sequences-of-subharmonic-functions}{Theorem} we have for large \(j\)
+\[
+\psi_j(\zeta)\le u_j(\zeta^*)\le h_{K_0'}(\zeta^*)+\tfrac32T\operatorname{Re}\langle\omega,\zeta^*\rangle+\kappa\le h_{K_0'}(w_j)+\tfrac32T+2\kappa ,
+\]
+if \(r'\) is small enough. So \(\psi_j(w_j)\le h_{K_0'}(w_j)+\frac32T+2\kappa\) by the maximum principle. On the other hand \(\psi_j(w_j)>h_{K'}(w_j)+2T\). For \(\kappa<\frac T4\) this is a contradiction.
+\end{proof}
+
+\subsection*{Notes}
+\unitnumber{ma:a-necessary-condition-for-real-analytic-solutions-on-convex-sets}{Theorem} is Theorem~1.1 in \cite{MA.4.10:Hor73}, and we followed H\"ormander's proof. With \unitnumber{ma:entire-vectors-with-bounds-that-agree-modulo-a-submodule-with-given-data-on-varieties}{Theorem} some steps are shorter. \unitnumber{ma:real-analytic-solutions-exist-for-all-right-hand-sides-exactly-under-a-condition-on-the-pr}{Theorem} is contained in Theorem~1.3 there, which also says that there is a solution in a neighbourhood of \(X\) in \(\mathbb C^n\) that depends only on the domain of \(f\). The condition (PL) is the condition (5.1), (5.2) there with \(\log|F|\) in place of plurisubharmonic functions, and the proof of \unitnumber{ma:a-condition-of-phragmen-lindelof-type-on-the-zeros-that-gives-real-analytic-solutions}{Theorem} is H\"ormander's. In \cite[{Section~4}]{MA.4.10:Hor73} (PL) is deduced from the condition for \(P_m\) with explicit estimates for the zeros of \(P\) near those of \(P_m\). We used the functions \(\varphi_1\) and \(\varphi_2\) of that proof, but we replaced the estimates by a limit. Theorem~1.2 there treats solutions that are analytic only near a given compact set. For the results of De Giorgi, Cattabriga and Piccinini see the introduction of \cite{MA.4.10:Hor73}. Andreotti and Nacinovich and Zampieri formulated the condition with plurisubharmonic functions on the set of the zeros, as in \unitnumber{ma:an-inequality-of-phragmen-lindelof-type-near-one-real-point-of-the-zero-set}{Lemma}, and Miwa and Andreotti and Nacinovich treated systems of equations; see \cite[{p.~152}]{MA.4.10:Kan96}. For open sets that are not convex see Langenbruch \cite{MA.4.10:Lan04}, where the conditions are formulated with fundamental solutions that are analytic on large sets.
+
+\section[{Operators with real analytic solutions\finmark}]{Operators with real analytic solutions}\label{ma:MA.4.10:n-analyticoperators}
+
+Let \(X\subseteq\mathbb R^n\) be open and convex, and let \(A(X)\) be the space of all real analytic functions on \(X\). In the last section we saw that \(P(D)\) maps \(A(X)\) onto itself if and only if its principal part \(P_m\) satisfies a condition for plurisubharmonic functions (\unitnumber{ma:real-analytic-solutions-exist-for-all-right-hand-sides-exactly-under-a-condition-on-the-pr}{Theorem}). In this section we study which operators do this. First we derive a necessary condition that one can see: near a real point \(\xi\ne0\) every irreducible part of the set \(V(P_m)\) is determined by its real points. The heat operator in more than one space variable does not satisfy it. Then we show that \(P(D)\) maps \(A(\mathbb R^n)\) onto itself if \(P_m\) is locally hyperbolic. For operators of real principal type and for all operators in the plane this is true for every convex set \(X\). For operators of the second order and for three variables we get a complete answer. Terms of lower order play no role in all this.
+
+As before we write \(h_K(\zeta)=H_K(-\operatorname{Im}\zeta)\). We use the notation \(Q\), \(R\), \(Z\) and \(Z_0\) of \unitnumber{ma:an-inequality-of-phragmen-lindelof-type-near-one-real-point-of-the-zero-set}{Lemma}.
+
+\subsection*{The real zeros of the principal part}
+
+\begin{corollary}[{The zeros of the principal part near real points are determined by the real zeros (H\"ormander)}\unittag{0KMJ}]\label{ma:the-zeros-of-the-principal-part-near-real-points-are-determined-by-the-real-zeros}
+Suppose that \(P(D)\) maps \(A(X)\) onto itself for some open convex set \(X\ne\varnothing\). Let \(\xi_0\in\mathbb R^n\setminus\{0\}\) be a zero of \(P_m\), let \(W\) be an irreducible component of the germ of \(V(P_m)\) at \(\xi_0\), and let \(f\) be a holomorphic function near \(\xi_0\) with \(f=0\) on \(W\cap\mathbb R^n\). Then \(f=0\) on \(W\). In particular, every irreducible factor \(p\) of \(P_m\) satisfies one of the following two conditions.
+\begin{enumerate}
+\item[(a)] \(p(\xi)\ne0\) for \(\xi\in\mathbb R^n\setminus\{0\}\).
+\item[(b)] \(p\) is a multiple of a real polynomial, and every polynomial that vanishes at the real zeros of \(p\) is divisible by \(p\).
+\end{enumerate}
+\end{corollary}
+\unitrefs{\cite{MA.4.10:Hor73}}
+\begin{proof}
+We may assume that \(|\xi_0|=1\), \(0\in X\) and \(P_m(0,\dots,0,1)\ne0\). Let \(K'\) and \(\delta\) belong to \(K=\{0\}\) by \unitnumber{ma:a-necessary-condition-for-real-analytic-solutions-on-convex-sets}{Theorem}. We choose a small \(r\) such that \(W\) and the other components are closed subsets of the ball \(|\zeta-\xi_0|<r\) and \(|f|\le1\) there. Let \(\delta_1\) be the number in \unitnumber{ma:an-inequality-of-phragmen-lindelof-type-near-one-real-point-of-the-zero-set}{Lemma}. The components of the germ meet only outside of \(Z_0\). So for \(\kappa>0\) we get a plurisubharmonic function \(u\) on the part of \(Z_0\) in this ball if we set \(u=\delta_1+\kappa\log|f|\) on \(W\) and \(u=-\infty\) on the other components. It satisfies the hypotheses of the lemma for \(\omega=\xi_0\). So \(\delta_1+\kappa\log|f(\zeta)|\le h_{K'}(\zeta)\) for all \(\zeta\in W\cap Z_0\) near \(\xi_0\). For \(\kappa\to0\) we get \(\delta_1\le h_{K'}(\zeta)\) if \(f(\zeta)\ne0\). If \(f\) is not \(0\) on \(W\), then there are such points \(\zeta\) that converge to \(\xi_0\). This is a contradiction, because \(h_{K'}(\zeta)\to0\).
+
+Let \(p\) be an irreducible factor of \(P_m\) with a real zero \(\xi_0\ne0\), and let \(f\) be a polynomial that vanishes at the real zeros of \(p\). Let \(W\) be an irreducible component of the germ of \(V(p)\) at \(\xi_0\). This is also a component of the germ of \(V(P_m)\). So \(f=0\) on \(W\), and since \(V(p)\) is irreducible, \(f\) is divisible by \(p\). The polynomial with the complex conjugate coefficients of \(p\) vanishes at the real zeros of \(p\). So it is a multiple of \(p\), and \(p\) is a multiple of a real polynomial.
+\end{proof}
+
+\begin{example}[{The heat operator, parabolic operators and the operator \(\partial_1^2+\partial_2^2\) in three variables have right-hand sides without analytic solutions}\unittag{0KMK}]\label{ma:the-heat-operator-parabolic-operators-and-the-operator-1-2-2-2-in-three-variables-have-rig}
+(1) The polynomial \(\zeta_1^2+\zeta_2^2\) on \(\mathbb C^n\) with \(n\ge3\) has the irreducible factors \(\zeta_1\pm i\zeta_2\). They have real zeros \(\xi\ne0\), but they are not multiples of real polynomials. So for \(n\ge3\) no operator with this principal part maps \(A(X)\) onto itself, for any convex open set \(X\ne\varnothing\). In the same way we see this for the operator \(\partial_1+i\partial_2\) in \(\mathbb R^n\), \(n\ge3\), and for the heat operator \(\partial_t-\Delta\) on \(\mathbb R^{1+n}\) with \(n\ge2\): for \(n=2\) its principal part is again \(\zeta_1^2+\zeta_2^2\), and for \(n\ge3\) the polynomial \(\zeta_1^2+\dots+\zeta_n^2\) is irreducible, and \(\zeta_1\) vanishes at all its real zeros.
+
+(2) The irreducible polynomial \(p(\zeta)=\zeta_1(\zeta_2^2+\zeta_3^2)-\zeta_2^3\) in \(\mathbb C^3\) satisfies (b). For \(\zeta_1=1\) its real zeros are the points of the curve \(\zeta_3^2=\zeta_2^2(\zeta_2-1)\) with \(\zeta_2\ge1\) and the point \(\xi_0=(1,0,0)\). Near \(\xi_0\) all real zeros are multiples of \(\xi_0\). So the function \(\zeta_2\) vanishes at them, but it does not vanish on a component of the germ of \(V(p)\). Hence no operator with the principal part \(p\) maps \(A(X)\) onto itself.
+\end{example}
+
+\subsection*{Locally hyperbolic operators}
+
+A homogeneous polynomial \(p\) is called \emph{locally hyperbolic} at a real zero \(\xi_0\ne0\) if there are a vector \(N\in\mathbb R^n\) and a number \(\varepsilon>0\) such that \(w\mapsto p(\xi_0+wN)\) is not identically \(0\) and all zeros \(w\in\mathbb C\) of \(p(\xi+wN)\) with \(|w|<\varepsilon\) are real if \(\xi\in\mathbb R^n\) and \(|\xi-\xi_0|<\varepsilon\). If \(p\) is real and \(p'(\xi_0)\ne0\), then this is true for every \(N\) with \(\langle N,p'(\xi_0)\rangle\ne0\).
+
+\begin{theorem}[{Locally hyperbolic principal parts give real analytic solutions}\unittag{0KML}]\label{ma:locally-hyperbolic-principal-parts-give-real-analytic-solutions}
+\leavevmode
+\begin{enumerate}
+\item[(a)] \textup{(Andersson)} If every irreducible factor of \(P_m\) is locally hyperbolic at all its real zeros \(\xi_0\ne0\), then \(P(D)\) maps \(A(\mathbb R^n)\) onto itself.
+\item[(b)] Suppose that every irreducible factor \(p\) of \(P_m\) that has a real zero different from \(0\) is a multiple of a real polynomial and satisfies \(p'(\xi_0)\ne0\) at all real zeros \(\xi_0\ne0\). Then \(P(D)\) maps \(A(X)\) onto itself for every open convex set \(X\subseteq\mathbb R^n\).
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{MA.4.10:Kaw72}}
+\begin{proof}
+It is enough to verify the condition in \unitnumber{ma:real-analytic-solutions-exist-for-all-right-hand-sides-exactly-under-a-condition-on-the-pr}{Theorem} for every irreducible factor \(p\) of \(P_m\) in place of \(P_m\), because \(V(P_m)\) is the union of the sets \(V(p)\). Let \(0<\delta\le1\), and let \(\varphi\) be a plurisubharmonic function with \(\varphi\le h_K+\delta|\zeta|\) and with \(\varphi\le0\) at the real zeros of \(p\). For \(|\operatorname{Im}\zeta|\ge c|\zeta|\) we have \(\varphi\le h_K+\frac\delta c|\operatorname{Im}\zeta|\). We can also replace \(\varphi(\zeta)\) by \(\varphi(t\zeta)/t\). So by a compactness argument it is enough to consider points \(\zeta=\xi+i\eta\in V(p)\) with \(|\xi|=1\), \(|\xi-\xi_0|\le\varrho\) and \(0<|\eta|\le\varrho\), where \(\xi_0\) is a real zero of \(p\) with \(|\xi_0|=1\) and \(\varrho\) can be chosen small for every \(\xi_0\).
+
+Let \(N\) and \(\varepsilon\) belong to \(\xi_0\). We can choose \(\varepsilon\) so small that \(|\varepsilon N|\le\frac12\) and \(p(\xi_0+wN)\ne0\) for \(|w|=\varepsilon\). Let \(\eta'=\varrho_1\eta/|\eta|\) with a small number \(\varrho_1\), and let \(\varrho\le\frac12\varrho_1\). For \(\tau\in\mathbb C\) with \(|\tau|\le1\) let \(w_1(\tau),\dots,w_\nu(\tau)\) be the zeros of \(w\mapsto p(\xi+\tau\eta'+wN)\) with \(|w|<\varepsilon\). Their number does not depend on \(\tau\), and for real \(\tau\) they are real. The function
+\[
+\Psi(\tau)=\max_j\varphi\bigl(\xi+\tau\eta'+w_j(\tau)N\bigr)
+\]
+is subharmonic for \(|\tau|<1\). For continuous \(\varphi\) this follows from \unitnumber{ma:removable-singularities-of-plurisubharmonic-and-holomorphic-functions-on-polar-sets}{Theorem}, and in general \(\varphi\) is locally the limit of a decreasing sequence of continuous plurisubharmonic functions. We have \(\Psi(\tau)\le0\) for real \(\tau\). For \(s=|\eta|/\varrho_1\) one of the zeros is \(w=0\), because \(\xi+is\eta'=\zeta\). So \(\varphi(\zeta)\le\Psi(is)\).
+
+(a) There is a number \(C_1\) that depends only on \(K\) with \(\Psi\le C_1\). By \unitnumber{ma:phragmen-lindelof-theorems-in-a-half-plane-on-c-n-and-on-a-ball}{Theorem}(c) we have \(\Psi(is)\le2C_1s=\frac{2C_1}{\varrho_1}|\operatorname{Im}\zeta|\). So with \(\delta=1\) we can take a large ball for \(K'\).
+
+(b) Let \(a>0\) be so small that the set \(K'\) of all points whose distance from \(K\) is at most \(a\) is contained in \(X\). Then \(h_{K'}=h_K+a|\operatorname{Im}\zeta|\). We choose \(N\) with \(\langle N,p'(\xi_0)\rangle\ne0\). Then \(\nu=1\), and \(w(\tau)=w_1(\tau)\) is the value at \(\xi+\tau\eta'\) of a holomorphic function near \(\xi_0\) that is real on \(\mathbb R^n\). So \(w(\tau)=\sum_kc_k\tau^k\) with real \(c_k\), and \(\sum_{k\ge2}k|c_k|\le C_2\varrho_1^2\), where \(C_2\) does not depend on \(\xi\), \(\eta\) and \(\varrho_1\). Since \(w(is)=0\), the number \(c_1\) is \(\sum_{k\ge2}\pm c_{2k-1}s^{2k-2}\) and has the same bound. Hence \(|\operatorname{Im}w(\tau)|\le2C_2\varrho_1^2|\operatorname{Im}\tau|\). For \(\operatorname{Im}\tau>0\) it follows that
+\[
+h_K\bigl(\xi+\tau\eta'+w(\tau)N\bigr)\le\bigl(H_K(-\eta')+C_3\varrho_1^2\bigr)\operatorname{Im}\tau .
+\]
+In the half-disc \(|\tau|<1\), \(\operatorname{Im}\tau>0\), the difference of \(\Psi(\tau)\) and the right side is subharmonic and at most \(2\delta\), and its upper limits at the points of the diameter are at most \(0\). We compare it with the harmonic function \(\frac{4\delta}\pi\arg\frac{1+\tau}{1-\tau}\). At the point \(is\) this function is \(\frac{8\delta}\pi\arctan s\le3\delta s\). So
+\[
+\varphi(\zeta)\le s\bigl(H_K(-\eta')+C_3\varrho_1^2\bigr)+3\delta s=h_K(\zeta)+\Bigl(C_3\varrho_1+\frac{3\delta}{\varrho_1}\Bigr)|\operatorname{Im}\zeta| .
+\]
+We choose first \(\varrho_1\) and then \(\delta\) so small that the last factor is at most \(a\).
+\end{proof}
+
+For \(n=2\) every \(P_m\) is a product of linear forms. If \(\xi_0\ne0\) is a real zero of a linear form, then this form is a multiple of a real one. So by (b) every operator \(P(D)\ne0\) maps \(A(X)\) onto itself for every convex open set \(X\subseteq\mathbb R^2\). For \(X=\mathbb R^2\) this is the theorem of De Giorgi and Cattabriga. The wave operator maps \(A(X)\) onto itself for every convex open set \(X\subseteq\mathbb R^{1+n}\), and terms of lower order do not change this.
+
+\subsection*{Second order and three variables}
+
+\begin{proposition}[{Operators of second order that map the real analytic functions onto themselves (H\"ormander)}\unittag{0KMM}]\label{ma:operators-of-second-order-that-map-the-real-analytic-functions-onto-themselves}
+Let \(n\ge3\), and let \(P\) have the degree \(2\). Then \(P(D)\) maps \(A(\mathbb R^n)\) onto itself if and only if \(P(D)\) is elliptic or \(P_2\) is a multiple of a real quadratic form that is indefinite or the square of a linear form.
+\end{proposition}
+\unitrefs{\cite{MA.4.10:Hor73}}
+\begin{proof}
+Let \(P(D)\) map \(A(\mathbb R^n)\) onto itself, and suppose that it is not elliptic. If \(P_2\) is the product of two linear forms, then each of them has a real zero \(\ne0\), because \(n\ge3\). By \unitnumber{ma:the-zeros-of-the-principal-part-near-real-points-are-determined-by-the-real-zeros}{Corollary} they are multiples of real forms \(\ell_1\) and \(\ell_2\), and \(\ell_1\ell_2\) is indefinite or a multiple of a square. If \(P_2\) is irreducible, then it is a multiple of a real form \(A\), and every polynomial that vanishes at the real zeros of \(A\) is divisible by \(A\). If \(A\) were semidefinite, then a linear form would vanish at these zeros. So \(A\) is indefinite.
+
+For elliptic operators and for squares of real linear forms the converse is contained in \unitnumber{ma:locally-hyperbolic-principal-parts-give-real-analytic-solutions}{Theorem}(b). Let \(P_2=A\) be a real indefinite form with the largest eigenvalue \(A_+>0\) and the smallest eigenvalue \(-A_-<0\). Let \(\varphi\) be plurisubharmonic on \(\mathbb C^n\), \(\varphi(\zeta)\le a|\zeta|\), and \(\varphi\le0\) at the real zeros of \(A\). We show that
+\[
+\varphi(\zeta)\le aB\,|\operatorname{Im}\zeta|\quad\text{if }A(\zeta)=0,\qquad B^2=1+\max\Bigl(\frac{A_+}{A_-},\frac{A_-}{A_+}\Bigr) .
+\]
+This is the condition in \unitnumber{ma:real-analytic-solutions-exist-for-all-right-hand-sides-exactly-under-a-condition-on-the-pr}{Theorem} for \(X=\mathbb R^n\) with balls \(K'\). Let \(\zeta=\xi+i\eta\), and let \(A(\,\cdot\,,\,\cdot\,)\) be the symmetric bilinear form that belongs to \(A\). We have \(A(\xi)=A(\eta)\) and \(A(\xi,\eta)=0\). If \(A(\xi)=0\), then \(A(\xi+\tau\eta)=0\) for all \(\tau\in\mathbb C\), and \unitnumber{ma:phragmen-lindelof-theorems-in-a-half-plane-on-c-n-and-on-a-ball}{Theorem}(a) for the function \(\varphi(\xi+\tau\eta)\) gives \(\varphi(\zeta)\le a|\eta|\). If \(A(\xi)\ne0\), then we may assume that \(A(\xi)<0\), since we can replace \(A\) by \(-A\). Let \(e\) be a unit eigenvector for \(A_+\). For \(\tau\in\mathbb C\) let \(\sigma_\pm(\tau)\) be the solutions of
+\[
+A(\xi+\tau\eta+\sigma e)=A_+\sigma^2+2A_+\langle e,\xi+\tau\eta\rangle\,\sigma+A(\xi)(1+\tau^2)=0 .
+\]
+For real \(\tau\) they are real, because \(A(\xi)<0<A_+\). So \(\Psi(\tau)=\max_\pm\varphi(\xi+\tau\eta+\sigma_\pm(\tau)e)\) is a subharmonic function on \(\mathbb C\) with \(\Psi\le0\) on \(\mathbb R\) and \(\Psi(\tau)\le C(1+|\tau|)\). For \(\tau=i\) one of the solutions is \(\sigma=0\), and so \(\varphi(\zeta)\le\Psi(i)\). For \(s\to+\infty\) the limits \(\vartheta\) of \(\sigma_\pm(is)/(is)\) satisfy \(\vartheta^2+2\langle e,\eta\rangle\vartheta=-A(\eta)/A_+\). Hence
+\[
+\limsup_{s\to\infty}\frac{\Psi(is)}s\le a\max_\vartheta|\eta+\vartheta e|=a\Bigl(|\eta|^2-\frac{A(\eta)}{A_+}\Bigr)^{1/2}\le aB|\eta| ,
+\]
+and \unitnumber{ma:phragmen-lindelof-theorems-in-a-half-plane-on-c-n-and-on-a-ball}{Theorem}(a) gives \(\Psi(i)\le aB|\eta|\).
+\end{proof}
+
+For three variables the condition in \unitnumber{ma:locally-hyperbolic-principal-parts-give-real-analytic-solutions}{Theorem}(a) is also necessary.
+
+\begin{proposition}[{In three variables local hyperbolicity is necessary for real analytic solutions (H\"ormander)}\unittag{0KMN}]\label{ma:in-three-variables-local-hyperbolicity-is-necessary-for-real-analytic-solutions}
+Let \(n=3\), and suppose that \(P(D)\) maps \(A(X)\) onto itself for some open convex set \(X\ne\varnothing\). Then \(P_m\) is locally hyperbolic at all its real zeros \(\xi_0\ne0\).
+\end{proposition}
+\unitrefs{\cite{MA.4.10:Hor73}}
+\begin{proof}
+We may assume that \(0\in X\), \(|\xi_0|=1\) and \(P_m(0,0,1)\ne0\). Let \(\xi_0,a,N\) be a basis of \(\mathbb R^3\) such that the lowest homogeneous part of the polynomial \(P_m(\xi_0+z_2a+z_3N)\) in \((z_2,z_3)\) is not \(0\) at the point \((0,1)\). By the theorem of Puiseux every irreducible component \(W\) of the germ of \(V(P_m)\) at \(\xi_0\) consists of the points
+\[
+\lambda\bigl(\xi_0+\tau^qa+h(\tau)N\bigr),\qquad h(\tau)=\sum_{j\ge q}a_j\tau^j ,
+\]
+with \(\lambda\) near \(1\) and \(\tau\) near \(0\), where \(q\ge1\) and the numbers \(q\) and \(j\) with \(a_j\ne0\) have no common factor greater than \(1\). Here \(\tau\) is a holomorphic function on \(W\cap Z_0\). A point of \(W\) is real if and only if \(\lambda\), \(\tau^q\) and \(h(\tau)\) are real.
+
+If all real points of \(W\) near \(\xi_0\) were multiples of \(\xi_0\), then by \unitnumber{ma:the-zeros-of-the-principal-part-near-real-points-are-determined-by-the-real-zeros}{Corollary} every linear form that vanishes at \(\xi_0\) would vanish on \(W\). This is not possible, because \(\dim W=2\). So for some integer \(k\) there are real points of \(W\) with \(\arg\tau=\frac{\pi k}q\) and arbitrarily small \(|\tau|\ne0\). If we replace \(\tau\) by \(e^{i\pi k/q}\tau\) and \(a\) by \((-1)^ka\), then this is true for \(k=0\), and so all \(a_j\) are real. If it is also true for another \(k\), then \(a_je^{i\pi kj/q}\) is real for all \(j\). So \(q\) divides \(kj\) if \(a_j\ne0\), hence \(q\) divides \(k\). This shows that \(\tau\) is real at all real points of \(W\) near \(\xi_0\).
+
+Let \(K'\) and \(\delta\) belong to \(K=\{0\}\) by \unitnumber{ma:a-necessary-condition-for-real-analytic-solutions-on-convex-sets}{Theorem}. We use \unitnumber{ma:an-inequality-of-phragmen-lindelof-type-near-one-real-point-of-the-zero-set}{Lemma} with \(\omega=\xi_0\), a small \(r\) and the function \(u=\kappa|\operatorname{Im}\tau|\) on \(W\), \(u=-\infty\) on the other components, where \(\kappa>0\) is small. We get \(\kappa|\operatorname{Im}\tau|\le h_{K'}(\zeta)\le C|\operatorname{Im}\zeta|\) near \(\xi_0\). For \(\lambda=1\) and \(\tau=x+iy\) with small \(x>0\) and \(y\to0\) we have \(|\operatorname{Im}\zeta|\le C'x^{q-1}|y|+O(y^2)\). So \(\kappa\le CC'x^{q-1}\) for all small \(x>0\), and \(q=1\). Hence for real \(z_2\) near \(0\) all small zeros \(z_3\) of \(P_m(\xi_0+z_2a+z_3N)\) are real. Since \(P_m\) is homogeneous, it is locally hyperbolic at \(\xi_0\) with this vector \(N\).
+\end{proof}
+
+For \(n\ge4\) this is false. The polynomial \((\zeta_1^2-\zeta_2^2-\zeta_3^2)(\zeta_1^2+\zeta_2^2-\zeta_3^2)\) on \(\mathbb C^4\) satisfies the hypothesis of \unitnumber{ma:locally-hyperbolic-principal-parts-give-real-analytic-solutions}{Theorem}(a), but it is not locally hyperbolic at the point \((0,0,0,1)\). An indefinite form such as \(\zeta_1^2+\zeta_2^2-\zeta_3^2-\zeta_4^2\) on \(\mathbb C^5\) is irreducible, and it is not locally hyperbolic at \((0,0,0,0,1)\).
+
+\subsection*{Notes}
+\unitnumber{ma:the-zeros-of-the-principal-part-near-real-points-are-determined-by-the-real-zeros}{Corollary} is \cite[{Theorem~6.3}]{MA.4.10:Hor73}, and Propositions~\unitlink{ma:operators-of-second-order-that-map-the-real-analytic-functions-onto-themselves}{\ref*{ma:operators-of-second-order-that-map-the-real-analytic-functions-onto-themselves}} and~\unitlink{ma:in-three-variables-local-hyperbolicity-is-necessary-for-real-analytic-solutions}{\ref*{ma:in-three-variables-local-hyperbolicity-is-necessary-for-real-analytic-solutions}} are contained in Theorems~6.6 and~6.5 there. The proof of \unitnumber{ma:operators-of-second-order-that-map-the-real-analytic-functions-onto-themselves}{Proposition} with one eigenvector and one complex variable is a shorter form of the proof there. If \(X\) is bounded and convex with a boundary of class \(C^1\), then no irreducible form that is indefinite and degenerate is possible in \unitnumber{ma:operators-of-second-order-that-map-the-real-analytic-functions-onto-themselves}{Proposition} \cite[{Theorem~6.7}]{MA.4.10:Hor73}. For Andersson's theorem and for the theorem of De Giorgi and Cattabriga see the introduction of \cite{MA.4.10:Hor73}. Kawai proved \unitnumber{ma:locally-hyperbolic-principal-parts-give-real-analytic-solutions}{Theorem}(b) for bounded sets \(X\) and operators whose principal part is real and has only simple real zeros, also for some sets that are not convex \cite[{Theorem~3.1}]{MA.4.10:Kaw72}. For \(n=4\) there is a geometric description of the operators that map \(A(\mathbb R^4)\) onto itself \cite{MA.4.10:BMT04}. Kaneko's survey \cite{MA.4.10:Kan96} contains more results, for example for sets that are not convex and for Gevrey classes.
+
+
+\begingroup
+\let\chapter\section
+\renewcommand{\bibname}{References}
+\begin{thebibliography}{HermG26}
+\bibitem[Kan96]{MA.4.10:Kan96} A.~Kaneko, \emph{On the global solvability of linear partial differential equations with constant coefficients in the space of real analytic functions}, in: Singularities and differential equations, Banach Center Publ. 33, Warsaw, 1996, 149--160.
+\bibitem[AtMa69]{MA.4.10:AtMa69} M.~F. Atiyah and I.~G. Macdonald, \emph{Introduction to commutative algebra}, Addison-Wesley, Reading, Mass., 1969.
+\bibitem[Fug61]{MA.4.10:Fug61} B.~Fuglede, \emph{A priori inequalities connected with systems of partial differential equations}, Acta Math. 105 (1961), 177--195.
+\bibitem[Mal64B]{MA.4.10:Mal64B} B.~Malgrange, \emph{Syst\`emes diff\'erentiels \`a coefficients constants}, S\'eminaire Bourbaki 8 (1962--1964), no.~246, 79--89.
+\bibitem[BMT04]{MA.4.10:BMT04} R.~W. Braun, R.~Meise and B.~A. Taylor, \emph{The geometry of analytic varieties satisfying the local Phragm\'en--Lindel\"of condition and a geometric characterization of the partial differential operators that are surjective on \(\mathcal A(\mathbb R^4)\)}, Trans. Amer. Math. Soc. 356 (2004), 1315--1383.
+\bibitem[Lec58]{MA.4.10:Lec58} C.~Lech, \emph{A metric result about the zeros of a complex polynomial ideal}, Ark. Mat. 3 (1958), 543--554.
+\bibitem[CuRa26]{MA.4.10:CuRa26} E.~Curc\u{a} and B.~Rai\c{t}\u{a}, \emph{Comparison of polynomial matrix differential operators}, arXiv 2603.03747, 2026.
+\bibitem[HermG26]{MA.4.10:HermG26} G.~Hermann, \emph{Die Frage der endlich vielen Schritte in der Theorie der Polynomideale}, Math. Ann. 95 (1926), 736--788.
+\bibitem[GKZ94]{MA.4.10:GKZ94} I.~M. Gelfand, M.~M. Kapranov and A.~V. Zelevinsky, \emph{Discriminants, resultants, and multidimensional determinants}, Birkh\"auser, Boston, 1994.
+\bibitem[Ehr61]{MA.4.10:Ehr61} L.~Ehrenpreis, \emph{A new proof and an extension of Hartogs' theorem}, Bull. Amer. Math. Soc. 67 (1961), 507--509.
+\bibitem[Hor58S]{MA.4.10:Hor58S} L.~H\"ormander, \emph{Differentiability properties of solutions of systems of differential equations}, Ark. Mat. 3 (1958), 527--535.
+\bibitem[Hor73]{MA.4.10:Hor73} L.~H\"ormander, \emph{On the existence of real analytic solutions of partial differential equations with constant coefficients}, Invent. Math. 21 (1973), 151--182.
+\bibitem[Hor83]{MA.4.10:Hor83} L.~H\"ormander, \emph{The analysis of linear partial differential operators II. Differential operators with constant coefficients}, Grundlehren 257, Springer, 1983.
+\bibitem[AnWu07]{MA.4.10:AnWu07} M.~Andersson and E.~Wulcan, \emph{Residue currents with prescribed annihilator ideals}, Ann. Sci. \'Ecole Norm. Sup. (4) 40 (2007), 985--1007.
+\bibitem[Lan04]{MA.4.10:Lan04} M.~Langenbruch, \emph{Characterization of surjective partial differential operators on spaces of real analytic functions}, Studia Math. 162 (2004), 53--96.
+\bibitem[RS21]{MA.4.10:RS21} R.~Ait El Manssour, M.~H\"ark\"onen and B.~Sturmfels, \emph{Linear PDE with constant coefficients}, Glasgow Math. J. 65 (2023), S2--S27.
+\bibitem[Pal70]{MA.4.10:Pal70} V.~P. Palamodov, \emph{Linear differential operators with constant coefficients}, Grundlehren 168, Springer, 1970.
+\bibitem[PiSh99]{MA.4.10:PiSh99} H.~K. Pillai and S.~Shankar, \emph{A behavioral approach to control of distributed systems}, SIAM J. Control Optim. 37 (1999), 388--408.
+\bibitem[Kaw72]{MA.4.10:Kaw72} T.~Kawai, \emph{On the global existence of real analytic solutions of linear differential equations (I)}, J. Math. Soc. Japan 24 (1972), 481--517.
+\bibitem[KPS01]{MA.4.10:KPS01} T.~Krick, L.~M. Pardo and M.~Sombra, \emph{Sharp estimates for the arithmetic Nullstellensatz}, Duke Math. J. 109 (2001), 521--598.
+\bibitem[Obe90]{MA.4.10:Obe90} U.~Oberst, \emph{Multidimensional constant linear systems}, Acta Appl. Math. 20 (1990), 1--175.
+\bibitem[Lom13]{MA.4.10:Lom13} V.~Lomadze, \emph{A note on Ehrenpreis' fundamental principle}, Linear Algebra Appl. 438 (2013), 2083--2089.
+\bibitem[Lom19]{MA.4.10:Lom19} V.~Lomadze, \emph{Polynomial solutions to linear PDEs with constant coefficients}, Georgian Math. J. 26 (2019), 287--293.
+\bibitem[CHS21]{MA.4.10:CHS21} Y.~Cid-Ruiz, R.~Homs and B.~Sturmfels, \emph{Primary ideals and their differential equations}, Found. Comput. Math. 21 (2021), 1363--1399.
+\bibitem[CiSt23]{MA.4.10:CiSt23} Y.~Cid-Ruiz and B.~Sturmfels, \emph{Primary decomposition with differential operators}, Int. Math. Res. Not. IMRN 2023, no.~14, 12119--12147.
+\end{thebibliography}
+\endgroup
