@@ -8,7 +8,6 @@ Gaussian functions show how far a function and its Fourier transform can be conc
 \begin{mainresults}
 \item \unitlink{ma:gauss-real-quadratic-multipliers-have-their-exact-extended-dual-form-and-phase-size}{Dual form and phase size of a quadratic multiplier} \mainref{ma:gauss-real-quadratic-multipliers-have-their-exact-extended-dual-form-and-phase-size}
 \item \unitlink{ma:gauss-quadratic-multiplier-tails-decay-in-the-possibly-infinite-phase-distance}{Tail decay of quadratic multipliers in phase distance} \mainref{ma:gauss-quadratic-multiplier-tails-decay-in-the-possibly-infinite-phase-distance}
-\item \unitlink{ma:an06-finite-derivative-the-complete-Gaussian-packet-resolution-includes-representatives-and-norm-synthesis}{Resolution of functions into Gaussian wave packets} \mainref{ma:an06-finite-derivative-the-complete-Gaussian-packet-resolution-includes-representatives-and-norm-synthesis}
 \item \unitlink{ma:complex-packets-and-necessity-arbitrary-order-symbol-packet-action}{Centered packet formula for symbols of every order} \mainref{ma:complex-packets-and-necessity-arbitrary-order-symbol-packet-action}
 \item \unitlink{ma:real-strictly-subunit-band-inputs-have-exactly-one-simple-real-cosine-crossing-per-cell}{Cosine crossings of band-limited functions} \mainref{ma:real-strictly-subunit-band-inputs-have-exactly-one-simple-real-cosine-crossing-per-cell}
 \item \unitlink{ma:normalized-schwartz-convolutions-recover-spectral-plane-wave}{Plane-wave limits at a point of the Fourier support} \mainref{ma:normalized-schwartz-convolutions-recover-spectral-plane-wave}
@@ -1240,121 +1239,6 @@ Translations and fixed rescalings of \(K\) give the same estimate for a function
 
 \section{Gaussian and oscillatory wave packets}\label{ma:MA.2.06:g9}
 
-\subsection{Normalized packets and finite derivative continuity}\label{ma:MA.2.06:s12}
-\begin{setting}{ma:MA.2.06:e74}
-\item \(n\ge 1\), ordinary Lebesgue density, forward Fourier phase \(\exp(-ix\cdot\xi)\).
-\item The Gaussian is \(\exp (-|x|^{2}/2)\); the packet window is \(g=\pi^{-n/4}\exp(-|x|^2/2)\).
-\end{setting}
-\begin{lemma}[{The normalized Gaussian has its mass and Fourier transform}\unittag{03YK}]\label{ma:an06-finite-derivative-the-normalized-Gaussian-has-its-actual-mass-and-Fourier-transform}
-\insetting{ma:MA.2.06:e74}
-The preceding bounds make the one-variable Gaussian integral finite and positive. Its value is \(\int e^{-x^2/2}\,dx=\sqrt{2\pi}\): square the integral, use polar coordinates in the nonnegative two-dimensional integral, and obtain \(2\pi\int_0^\infty re^{-r^2/2}\,dr=2\pi\). For its Fourier transform \(G\), differentiation and integration by parts give \(G'(\xi)=-\xi G(\xi)\) and \(G(0)=\sqrt{2\pi}\), hence \(G(\xi)=\sqrt{2\pi}e^{-\xi^2/2}\). Explicitly, the product and chain rules make the derivative of \(e^{\xi^2/2}G(\xi)\) zero; scalar mean value makes it constant. The radial integral above is one by the primitive \(-e^{-r^2/2}\) and its vanishing limit. All limiting radial integrals use monotone convergence. Product interchange proves the \(n\)-variable formula.
-\end{lemma}
-\unitbackground{\cite[{§3.4, formulas (3.4.1)–(3.4.6) and determinant-branch proof pp. 84–85; Theorem 7.6.1 and proof p. 206}]{MA.2.06:Hor90a}}
-
-\begin{setting}{ma:MA.2.06:e75}
-\item \(\phi_{y,\eta}(x)=\exp(i \eta\cdot x)g(x-y)\), with real \(y,\eta\) in \(\mathbb R^n\) and the norm 1 window from 19.
-\item The target is the original complete \(L^2(\mathbb R^n)\).
-\end{setting}
-\begin{lemma}[{The original Gaussian packet map is norm continuous and strongly measurable}\unittag{03YL}]\label{ma:an06-finite-derivative-the-original-Gaussian-packet-map-is-norm-continuous-and-strongly-measurable}
-\insetting{ma:MA.2.06:e75}
-Here are the integral and representative details. The map \((y,\eta)\mapsto\phi_{y,\eta}\) is norm-continuous into \(L^2\). On a compact parameter set its pointwise differences tend to zero, and their squared absolute values are dominated by \(C e^{-|x|^2/2}\): for bounded \(|y|\), \(|x-y|^2\ge |x|^2/2-|y|^2\). Scalar dominated convergence therefore gives norm continuity. Thus \(F(y,\eta)\phi_{y,\eta}\) is continuous with compact support into the complete space \(L^2\), hence strongly measurable and Bochner integrable by \unitlink{ma:an06-norm-integration-finite-vector-integrals-are-representation-independent-and-norm-bounded}{the exact integral construction}. Pairing with a Schwartz test commutes with the integral and absolute scalar interchange gives exactly the adjoint identity (5).
-\end{lemma}
-\unitbackground{\cite[{§3.4, formulas (3.4.1)–(3.4.6) and determinant-branch proof pp. 84–85; Theorem 7.6.1 and proof p. 206}]{MA.2.06:Hor90a}; \cite[{Lemma 7.1.3, Fourier inversion7.1.5, Parseval7.1.6 and Plancherel7.1.11 with proofs pp. 160–164}]{MA.2.06:Hor90a}}
-
-\begin{setting}{ma:MA.2.06:e76}
-\item \(n\ge 1\); the Hilbert inner product is linear first.
-\item \(V u(y,\eta)=(u,\phi_{y,\eta})\) and \(W=(2\pi)^{-n/2}V\).
-\item The phase-space \(L^2\) measure is ordinary \(dy d\eta\), not \((2\pi)^{-n}dy d\eta\).
-\end{setting}
-\begin{lemma}[{Packet analysis is an isometry with the full two pi normalization}\unittag{03YM}]\label{ma:an06-finite-derivative-packet-analysis-is-an-isometry-with-the-full-two-pi-normalization}
-\insetting{ma:MA.2.06:e76}
-Fix the real Gaussian \(g(x)=\pi^{-n/4}e^{-|x|^2/2}\), so \(\|g\|_2=1\), and put
-\[
- \phi_{y,\eta}(x)=e^{i\eta\cdot x}g(x-y),\qquad
- Vu(y,\eta)=\langle u,\phi_{y,\eta}\rangle.
-\]
-\end{lemma}
-\unitbackground{\cite[{Lemma 7.1.3, Fourier inversion7.1.5, Parseval7.1.6 and Plancherel7.1.11 with proofs pp. 160–164}]{MA.2.06:Hor90a}; \cite[{§3.4, formulas (3.4.1)–(3.4.6) and determinant-branch proof pp. 84–85; Theorem 7.6.1 and proof p. 206}]{MA.2.06:Hor90a}}
-\begin{proof}
-The inner product is linear in the first variable. For Schwartz \(u\), (3) in the \(\eta\) variable and nonnegative interchange give
-\begin{equation*}
-\int |Vu(y,\eta)|^2\,dy\,d\eta
- =(2\pi)^n\int\int |u(x)|^2|g(x-y)|^2\,dx\,dy
- =(2\pi)^n\|u\|_2^2.
-\tag{4}
-\end{equation*}
-Therefore \(W=(2\pi)^{-n/2}V\) extends to an isometry \(L^2(\mathbb R^n)\to L^2(\mathbb R^{2n})\). Polarization of (4) gives \(W^*W=I\); for a compactly supported smooth phase-space function \(F\),
-\begin{equation*}
-W^*F=(2\pi)^{-n/2}\int F(y,\eta)\phi_{y,\eta}\,dy\,d\eta.
-\tag{5}
-\end{equation*}
-\end{proof}
-
-\begin{setting}{ma:MA.2.06:e77}
-\item \(u\) is an arbitrary \(L^2(\mathbb R^n)\) class.
-\item Packet norms equal 1, \(W\) has the normalization of 21, and phase-space Lebesgue equivalence classes retain their usual almost-everywhere meaning.
-\end{setting}
-\begin{lemma}[{The continuous packet pairing is the \(L^2\) analysis representative}\unittag{03YN}]\label{ma:an06-finite-derivative-the-continuous-packet-pairing-is-the-L2-analysis-representative}
-\insetting{ma:MA.2.06:e77}
-For any \(u\in L^2\) the formula \((2\pi)^{-n/2}(u,\phi_{y,\eta})\) is the representative of \(Wu\). Indeed Schwartz approximants converge in each such pairing, uniformly in \((y,\eta)\) by Cauchy--Schwarz and \(\|\phi_{y,\eta}\|_2=1\). Their images also converge in phase-space \(L^2\) by (4). A summable subsequence has the same almost-everywhere limit by the already proved \(L^2\) completeness argument, identifying the two representatives. Finally, polarization can be checked directly by expanding (4) for \(u+v\) and \(u+iv\): both real and imaginary parts of \((Wu,Wv)\) equal those of \((u,v)\). Hence \((W^*Wu,v)=(u,v)\) for all \(v\), proving \(W^*W=I\). The adjoint norm is one. No spectral theorem enters.
-\end{lemma}
-\unitbackground{\cite[{Lemma 7.1.3, Fourier inversion7.1.5, Parseval7.1.6 and Plancherel7.1.11 with proofs pp. 160–164}]{MA.2.06:Hor90a}; \cite[{§3.4, formulas (3.4.1)–(3.4.6) and determinant-branch proof pp. 84–85; Theorem 7.6.1 and proof p. 206}]{MA.2.06:Hor90a}}
-
-\begin{setting}{ma:MA.2.06:e78}
-\item \(F\) belongs to compact smooth functions on \(\mathbb R^{2n}\), and \(W\) is the analysis isometry in 21.
-\item Hilbert inner products are linear first.
-\item No compact-operator spectral theorem is assumed.
-\end{setting}
-\begin{lemma}[{Packet synthesis is the adjoint and the Bochner integral on compact tests}\unittag{03YO}]\label{ma:an06-finite-derivative-packet-synthesis-is-the-adjoint-and-the-actual-Bochner-integral-on-compact-tests}
-\insetting{ma:MA.2.06:e78}
-Therefore \(W=(2\pi)^{-n/2}V\) extends to an isometry \(L^2(\mathbb R^n)\to L^2(\mathbb R^{2n})\). Polarization of (4) gives \(W^*W=I\); for a compactly supported smooth phase-space function \(F\),
-\begin{equation*}
-W^*F=(2\pi)^{-n/2}\int F(y,\eta)\phi_{y,\eta}\,dy\,d\eta.
-\tag{5}
-\end{equation*}
-Here are the integral and representative details. The map \((y,\eta)\mapsto\phi_{y,\eta}\) is norm-continuous into \(L^2\). On a compact parameter set its pointwise differences tend to zero, and their squared absolute values are dominated by \(C e^{-|x|^2/2}\): for bounded \(|y|\), \(|x-y|^2\ge |x|^2/2-|y|^2\). Scalar dominated convergence therefore gives norm continuity. Thus \(F(y,\eta)\phi_{y,\eta}\) is continuous with compact support into the complete space \(L^2\), hence strongly measurable and Bochner integrable by \unitlink{ma:an06-norm-integration-finite-vector-integrals-are-representation-independent-and-norm-bounded}{the exact integral construction}. Pairing with a Schwartz test commutes with the integral and absolute scalar interchange gives exactly the adjoint identity (5).
-\end{lemma}
-\unitbackground{\cite[{Lemma 7.1.3, Fourier inversion7.1.5, Parseval7.1.6 and Plancherel7.1.11 with proofs pp. 160–164}]{MA.2.06:Hor90a}; \cite[{§3.4, formulas (3.4.1)–(3.4.6) and determinant-branch proof pp. 84–85; Theorem 7.6.1 and proof p. 206}]{MA.2.06:Hor90a}}
-
-\begin{setting}{ma:MA.2.06:e79}
-\item \(W\) and \(W^*\) are the original analysis isometry and its bounded adjoint between the two Hilbert \(L^2\) spaces; \(n\ge 1\).
-\end{setting}
-\begin{lemma}[{Polarization gives \(W^*W\) equals the identity and the exact adjoint norm}\unittag{03YP}]\label{ma:an06-finite-derivative-polarization-gives-Wstar-W-equals-the-identity-and-the-exact-adjoint-norm}
-\insetting{ma:MA.2.06:e79}
-For any \(u\in L^2\) the formula \((2\pi)^{-n/2}(u,\phi_{y,\eta})\) is the representative of \(Wu\). Indeed Schwartz approximants converge in each such pairing, uniformly in \((y,\eta)\) by Cauchy--Schwarz and \(\|\phi_{y,\eta}\|_2=1\). Their images also converge in phase-space \(L^2\) by (4). A summable subsequence has the same almost-everywhere limit by the already proved \(L^2\) completeness argument, identifying the two representatives. Finally, polarization can be checked directly by expanding (4) for \(u+v\) and \(u+iv\): both real and imaginary parts of \((Wu,Wv)\) equal those of \((u,v)\). Hence \((W^*Wu,v)=(u,v)\) for all \(v\), proving \(W^*W=I\). The adjoint norm is one. No spectral theorem enters.
-\end{lemma}
-
-\begin{setting}{ma:MA.2.06:e80}
-\item The original Gaussian window is real and has \(L^2\) norm 1; all phases and densities are those of 19--24.
-\item Hilbert pairings are linear first; \(n\ge 1\).
-\end{setting}
-\begin{theorem}[{The complete Gaussian packet resolution includes representatives and norm synthesis}\unittag{03YQ}]\label{ma:an06-finite-derivative-the-complete-Gaussian-packet-resolution-includes-representatives-and-norm-synthesis}
-\insetting{ma:MA.2.06:e80}
-Fix the real Gaussian \(g(x)=\pi^{-n/4}e^{-|x|^2/2}\), so \(\|g\|_2=1\), and put
-\[
- \phi_{y,\eta}(x)=e^{i\eta\cdot x}g(x-y),\qquad
- Vu(y,\eta)=\langle u,\phi_{y,\eta}\rangle.
-\]
-\end{theorem}
-\unitbackground{\cite[{Lemma 7.1.3, Fourier inversion7.1.5, Parseval7.1.6 and Plancherel7.1.11 with proofs pp. 160–164}]{MA.2.06:Hor90a}; \cite[{§3.4, formulas (3.4.1)–(3.4.6) and determinant-branch proof pp. 84–85; Theorem 7.6.1 and proof p. 206}]{MA.2.06:Hor90a}; \cite[{§9.6, Gaussian transform definition(9.6.1) and Proposition 9.6.1 with proofpp.358–359; inversion formulas (9.6.7)–(9.6.8)p. 360 and Proposition 9.6.2p.361}]{MA.2.06:Hor90a}}
-\begin{proof}
-The inner product is linear in the first variable. For Schwartz \(u\), (3) in the \(\eta\) variable and nonnegative interchange give
-\begin{equation*}
-\int |Vu(y,\eta)|^2\,dy\,d\eta
- =(2\pi)^n\int\int |u(x)|^2|g(x-y)|^2\,dx\,dy
- =(2\pi)^n\|u\|_2^2.
-\tag{4}
-\end{equation*}
-Therefore \(W=(2\pi)^{-n/2}V\) extends to an isometry \(L^2(\mathbb R^n)\to L^2(\mathbb R^{2n})\). Polarization of (4) gives \(W^*W=I\); for a compactly supported smooth phase-space function \(F\),
-\begin{equation*}
-W^*F=(2\pi)^{-n/2}\int F(y,\eta)\phi_{y,\eta}\,dy\,d\eta.
-\tag{5}
-\end{equation*}
-Here are the integral and representative details. The map \((y,\eta)\mapsto\phi_{y,\eta}\) is norm-continuous into \(L^2\). On a compact parameter set its pointwise differences tend to zero, and their squared absolute values are dominated by \(C e^{-|x|^2/2}\): for bounded \(|y|\), \(|x-y|^2\ge |x|^2/2-|y|^2\). Scalar dominated convergence therefore gives norm continuity. Thus \(F(y,\eta)\phi_{y,\eta}\) is continuous with compact support into the complete space \(L^2\), hence strongly measurable and Bochner integrable by \unitlink{ma:an06-norm-integration-finite-vector-integrals-are-representation-independent-and-norm-bounded}{the exact integral construction}. Pairing with a Schwartz test commutes with the integral and absolute scalar interchange gives exactly the adjoint identity (5).
-
-For any \(u\in L^2\) the formula \((2\pi)^{-n/2}(u,\phi_{y,\eta})\) is the representative of \(Wu\). Indeed Schwartz approximants converge in each such pairing, uniformly in \((y,\eta)\) by Cauchy--Schwarz and \(\|\phi_{y,\eta}\|_2=1\). Their images also converge in phase-space \(L^2\) by (4). A summable subsequence has the same almost-everywhere limit by the already proved \(L^2\) completeness argument, identifying the two representatives. Finally, polarization can be checked directly by expanding (4) for \(u+v\) and \(u+iv\): both real and imaginary parts of \((Wu,Wv)\) equal those of \((u,v)\). Hence \((W^*Wu,v)=(u,v)\) for all \(v\), proving \(W^*W=I\). The adjoint norm is one. No spectral theorem enters.
-\end{proof}
-
 \subsection{Complex packets and necessity}\label{ma:MA.2.06:s4}
 \begin{setting}{ma:MA.2.06:e81}
 \item Use \(D=-i\) partial and the ordinary Fourier transform on \(\mathbb R^n\).
@@ -1647,31 +1531,6 @@ as a distribution. A compact test function has a partial Fourier transform decre
 For \(y\ne0\), apply \((-\Delta_\xi)^N\) to the amplitude and integrate by parts, gaining \(|y|^{-2N}\). After any fixed time and spatial derivatives, choose \(2N\rho>M_K+|\beta|+n-1\), where \(\beta\) is the spatial derivative index. The differentiated amplitude is integrable. Frequency cutoffs justify integration by parts; terms in which derivatives hit their cutoffs tend to zero by the same bound, since an ordinary cutoff derivative gains a full power, at least as much as \(\rho\). This proves a smooth function on \(y\ne0\), with every derivative rapidly decreasing as \(|y|\to\infty\), uniformly on time compacts. Increasing \(N\) gives any requested decay. Thus a compact time cutoff times \((1-\chi(y))u\), for \(\chi=1\) near zero, is a Schwartz function in all variables.
 \end{unit}
 \unitbackground{\cite[{Definition 7.8.1 pp. 236–237, complete Theorem 7.8.2 pp. 237–238 and complete Theorem 7.8.3 pp. 238–239}]{MA.2.06:Hor90a}}
-
-\begin{unit}[{Rescaled logarithmic packet frequencies have fixed centers and reciprocal-logarithmic widths while their conic directions collapse}\unittag{0FBE}]\label{ma:rescaled-logarithmic-packet-frequencies-fixed-centers-reciprocal-log-widths-collapsing-conic-directions}
-\insetting{ma:MA.2.06:e86}
-\begin{figure}
-\centering
-\lessonfigure{figures/prescribed-concave-packets-f985493d.pdf}
-\caption{Two affine indices and their concave minimum, with the exactly rescaled positive Fourier windows.}
-\end{figure}
-\end{unit}
-\unitbackground{\cite[{Example 26.6.5, complete example pp. 121–123; actual logarithmic packet formula and quadratic expansion p. 122, affine index p. 123}]{MA.2.06:Hor09}}
-\begin{proof}
-Write \(Q(z)=B(z,z)\) with \(B\) its symmetric bilinear form. On the support of the amplitude,
-
-\begin{equation*}
-\frac{Q(\zeta)}\lambda
-  =cL+2B(\theta,\eta)+\frac{Q(\eta)}L,
- \qquad
- \zeta=\theta\sqrt{\lambda L}+\eta\sqrt{\lambda/L}.
-\tag{CR7}
-\end{equation*}
-
-On each compact time interval the last two terms in the exponential give factors bounded above and below by positive constants. This remains true when \(c=0\), and in particular when \(\theta=0\).
-
-\textbf{V0. The affine envelope and the moving frequency windows.} The first panel shows X2's two affine indices and their minimum. The second uses the exact one-dimensional windows of \unitlink{ma:nonnegative-logarithmically-shifted-frequency-packet-exact-quadratic-equation-any-admissible-slope}{(CR5)}, choosing a profile supported in \(|\eta|\le1\) and equal to one for \(|\eta|\le1/2\). In coordinates \(z=\zeta/\sqrt{\lambda\log\lambda}\), their centers are \(\theta\), support half-widths are \(1/\log\lambda\), and plateau half-widths are \(1/(2\log\lambda)\). The rows use \(\log\lambda=4,8,16\). In the original conic coordinate \(\zeta/\lambda\), both centers and widths tend to zero; the displayed rescaling is explicitly different. These are exact support bounds for the chosen profile, not estimates extracted from the drawing.
-\end{proof}
 
 \section{Band-limited functions and periodic comparison}\label{ma:MA.2.06:g11}
 
@@ -2097,27 +1956,6 @@ For \(c_j=R_j^{1/2}\), both operators also preserve \(B^*_0\). Indeed their \(L^
 \end{corollary}
 \unitbackground{\cite[{Chapter XIV §14.1, Corollaries 14.1.5–14.1.6 and their ordinary/weighted adjoints, p. 230}]{MA.2.06:Hor83}}
 
-\begin{setting}{ma:MA.2.06:e112}
-\item \(N\) is a positive integer with \(2^N>M\) and \(q=M\,2^{-N}\).
-\item The weighted norm \(\|u\|_s=\|\langle x\rangle^s u\|_2\).
-\item Fourier transformation is unitary, and pairings are linear in their first input.
-\item \(Q_\eta =\chi (D-\eta)\), \(\chi\in C^\infty_c(\mathbb R^{n})\), translates a frequency window on the same physical shells; \(B\) and \(B^*\) are the special weights \(c_j=2^{j/2}\).
-\end{setting}
-\begin{lemma}[{The translated normalized window reproduces each bandlimited Schwartz pairing}\unittag{0FB4}]\label{ma:continuous-frequency-window-reproduces-bandlimited-schwartz-pairings}
-\insetting{ma:MA.2.06:e112}
-For a Schwartz function \(v\) with compactly supported Fourier transform,
-
-\[
- \int|\chi(\xi-\eta)|^2\widehat v(\xi)\,d\eta
-       =\widehat v(\xi),
- \qquad
- (u,v)=\int(Q_\eta u,Q_\eta v)\,d\eta.
-\]
-\end{lemma}
-\unitbackground{\cite[{Chapter XIV §14.1, normalized reproducing pairing preceding (14.1.10)-prime, p. 232}]{MA.2.06:Hor83}; \cite[{Chapter VII §7.1, Theorem 7.1.14 and proof, pp. 165–166}]{MA.2.06:Hor90a}}
-\begin{proof}
-Here the inner product is linear in its first entry, and its distributional extension has the same convention. Only the compact difference of the supports of \(\widehat v\) and \(\chi\) contributes to the parameter integral. The first identity holds in the topology of smooth functions on that fixed compact frequency support: every derivative may be taken under the integral, with a uniform integrable bound. Applying the Fourier distribution proves the second identity. Also \(Q_\eta u\) has polynomial growth and \(Q_\eta v\) is Schwartz, so the pairing on the right is the ordinary absolutely convergent spatial integral.
-\end{proof}
 
 \begin{exercise}[{Exercise 6.1 (foundation)}\unittag{0FB5}]\label{ma:mild-weights-and-frequency-localization-exercise-6-1}
 Let \(c_j=2^{sj}(1+j)^b\), with \(s,b\in\mathbb R\). Find a valid adjacent-ratio constant \(M\), and an integer condition on \(N\) sufficient for \unitnumber{ma:weighted-l2-transfer-to-adjacent-ratio-shell-norms}{Theorem}.

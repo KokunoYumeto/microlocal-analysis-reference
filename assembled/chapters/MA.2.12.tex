@@ -1,0 +1,1317 @@
+\chapter{Time and frequency: wave packets, Gabor frames, uncertainty}
+\chaptermark{Time and frequency}
+\label{ma:MA.2.12}
+\begin{chapterintro}
+A wave packet is concentrated near one position and near one frequency. The chapter treats modulation spaces and operators in them, asks when the wave packets on a lattice generate all functions, and proves the theorem of Beurling and Malliavin on functions with bounded spectrum and the fractal uncertainty principle.
+\end{chapterintro}
+\begin{finished}All sections of this chapter are finished.\end{finished}
+
+\begin{mainresults}
+\item \unitlink{ma:the-smallest-space-m-1-that-is-invariant-under-translations-and-modulations}{Feichtinger's algebra} \mainref{ma:the-smallest-space-m-1-that-is-invariant-under-translations-and-modulations}
+\item \unitlink{ma:pseudodifferential-operators-with-symbols-in-m-infty-1-form-an-algebra-of-bounded-operator}{Sjöstrand's class of symbols} \mainref{ma:pseudodifferential-operators-with-symbols-in-m-infty-1-form-an-algebra-of-bounded-operator}
+\item \unitlink{ma:symbols-with-2n-1-bounded-derivatives-give-bounded-operators-in-l-2}{Calderón–Vaillancourt theorem} \mainref{ma:symbols-with-2n-1-bounded-derivatives-give-bounded-operators-in-l-2}
+\item \unitlink{ma:dual-windows-of-gabor-frames-and-the-bound-for-the-volume-of-the-cells}{Duality relations for Gabor frames} \mainref{ma:dual-windows-of-gabor-frames-and-the-bound-for-the-volume-of-the-cells}
+\item \unitlink{ma:the-density-of-frames-and-of-riesz-bases-of-wave-packets}{Density theorem for Gabor frames} \mainref{ma:the-density-of-frames-and-of-riesz-bases-of-wave-packets}
+\item \unitlink{ma:gaussian-functions-give-a-gabor-frame-exactly-for-cells-smaller-than-2-pi}{Gabor frames with Gaussian windows} \mainref{ma:gaussian-functions-give-a-gabor-frame-exactly-for-cells-smaller-than-2-pi}
+\item \unitlink{ma:a-riesz-basis-of-wave-packets-has-a-badly-localized-window}{Balian–Low theorem} \mainref{ma:a-riesz-basis-of-wave-packets-has-a-badly-localized-window}
+\item \unitlink{ma:orthonormal-bases-of-sines-and-cosines-times-translates-of-one-good-function}{Wilson bases} \mainref{ma:orthonormal-bases-of-sines-and-cosines-times-translates-of-one-good-function}
+\item \unitlink{ma:functions-with-spectrum-in-a-short-interval-and-a-given-rate-of-decrease}{The multiplier theorem of Beurling and Malliavin} \mainref{ma:functions-with-spectrum-in-a-short-interval-and-a-given-rate-of-decrease}
+\item \unitlink{ma:the-length-of-the-interval-on-which-exponential-functions-are-complete}{Completeness theorem of Beurling and Malliavin} \mainref{ma:the-length-of-the-interval-on-which-exponential-functions-are-complete}
+\item \unitlink{ma:a-function-with-bounded-spectrum-is-controlled-by-its-values-on-a-thick-set}{Logvinenko–Sereda theorem with Kovrijkine's constant} \mainref{ma:a-function-with-bounded-spectrum-is-controlled-by-its-values-on-a-thick-set}
+\item \unitlink{ma:the-fractal-uncertainty-principle-in-r-n}{Fractal uncertainty principle} \mainref{ma:the-fractal-uncertainty-principle-in-r-n}
+\end{mainresults}
+\section[{Wave packets and modulation spaces\finmark}]{Wave packets and modulation spaces}\label{ma:MA.2.12:n-wavepackets}
+
+The functions \(t\mapsto e^{i\langle t,\xi\rangle}g(t-x)\) with a fixed function \(g\in\mathcal S(\mathbb R^n)\) are concentrated near the point \(x\), and their frequencies are concentrated near \(\xi\). They are called \emph{wave packets}. In this section we write functions as integrals and as sums of wave packets. In \chapternumber{ma:MA.2.10} and \chapternumber{ma:MA.2.11} we divided functions into parts whose frequencies lie in the shells \(|\xi|\approx2^j\). Now all parts have frequencies in sets of the same size.
+
+The norms that belong to this decomposition define the modulation spaces of Feichtinger. They are easier than Besov spaces, and we compare the two scales. The smallest of these spaces is the natural space for Poisson's formula. In \sectionnumber{ma:MA.2.12:n-packetoperators} we use modulation spaces for Schr\"odinger's equation and for pseudodifferential operators.
+
+\subsection*{The short-time Fourier transform}
+
+For \(z=(x,\xi)\in\mathbb R^{2n}\) let \(\pi(z)\) be the operator with
+\[
+(\pi(z)f)(t)=e^{i\langle t,\xi\rangle}f(t-x) .
+\]
+It is unitary in \(L^2(\mathbb R^n)\). For \(z=(x,\xi)\) and \(w=(y,\eta)\) we have
+\[
+\pi(z)\pi(w)=e^{-i\langle x,\eta\rangle}\pi(z+w),\qquad(\pi(x,\xi)f)\hat{\ }=e^{i\langle x,\xi\rangle}\,\pi(\xi,-x)\hat f .\tag{1}
+\]
+Let \((f,h)=\int f\bar h\,dt\), and \((f,h)=f(\bar h)\) for \(f\in\mathcal S'\) and \(h\in\mathcal S\). The \emph{short-time Fourier transform} of \(f\) with the window \(g\) is
+\[
+V_gf(z)=(f,\pi(z)g)=\int f(t)\,\overline{g(t-x)}\,e^{-i\langle t,\xi\rangle}\,dt .
+\]
+For \(g=e^{-|t|^2/2}\) this is Bargmann's transformation in \sectionnumber{ma:MA.2.01:n-hermite}, up to a simple factor.
+
+\begin{lemma}[{The short-time Fourier transform: scalar products and inversion}\unittag{0KX9}]\label{ma:the-short-time-fourier-transform-scalar-products-and-inversion}
+\leavevmode
+\begin{enumerate}
+\item[(a)] For \(f,g\in\mathcal S(\mathbb R^n)\) we have \(V_gf\in\mathcal S(\mathbb R^{2n})\). For \(f\in\mathcal S'(\mathbb R^n)\) and \(g\in\mathcal S(\mathbb R^n)\) the function \(V_gf\) is continuous, and \(|V_gf(z)|\le C(1+|z|)^N\) for some \(C\) and \(N\).
+\item[(b)] For \(f_1,f_2,g_1,g_2\in L^2(\mathbb R^n)\)
+\[
+\int_{\mathbb R^{2n}}V_{g_1}f_1\,\overline{V_{g_2}f_2}\,dz=(2\pi)^n\,(f_1,f_2)\,(g_2,g_1) .
+\]
+\item[(c)] Let \(f\in\mathcal S'(\mathbb R^n)\) and \(g,\gamma\in\mathcal S(\mathbb R^n)\) with \((\gamma,g)\ne0\). Then
+\[
+f=\frac1{(2\pi)^n(\gamma,g)}\int_{\mathbb R^{2n}}V_gf(z)\,\pi(z)\gamma\,dz .\tag{2}
+\]
+This means that the scalar products with every function in \(\mathcal S\) are equal. For \(g_1\in\mathcal S(\mathbb R^n)\)
+\[
+|V_{g_1}f|\le\frac1{(2\pi)^n|(\gamma,g)|}\,|V_gf|*|V_{g_1}\gamma| .\tag{3}
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) \(V_gf\) is the partial Fourier transform with respect to \(t\) of the function \(f(t)\,\overline{g(t-x)}\) in \(\mathcal S(\mathbb R^{2n})\). For \(f\in\mathcal S'\) we use that \(z\mapsto\pi(z)g\) is a continuous map into \(\mathcal S\) and that every seminorm of \(\pi(z)g\) is at most \(C(1+|z|)^N\). (b) For functions in \(\mathcal S\) and fixed \(x\) Plancherel's theorem gives
+\[
+\int V_{g_1}f_1(x,\xi)\,\overline{V_{g_2}f_2(x,\xi)}\,d\xi=(2\pi)^n\int f_1(t)\overline{f_2(t)}\,\overline{g_1(t-x)}g_2(t-x)\,dt ,
+\]
+and we integrate over \(x\). By continuity the equation is true in \(L^2\). (c) Let \(h\in\mathcal S\). By (a) the integral \(\int V_\gamma h(z)\,\pi(z)g\,dz\) converges in \(\mathcal S\), and by (b) it is \((2\pi)^n(g,\gamma)h\). We apply \(f\) and get
+\[
+(f,h)=\frac1{(2\pi)^n(\gamma,g)}\int V_gf(z)\,\overline{V_\gamma h(z)}\,dz .
+\]
+This is (2). For \(h=\pi(z)g_1\) we have \(|V_\gamma h(w)|=|(\pi(w)\gamma,\pi(z)g_1)|=|V_{g_1}\gamma(z-w)|\) by (1). This proves (3).
+\end{proof}
+
+\subsection*{Modulation spaces}
+
+Let \(m\) be a temperate weight function on \(\mathbb R^{2n}\) (\unitnumber{ma:temperate-weight-functions}{Definition}), so that \(m(z+w)\le C(1+|w|)^Nm(z)\). For measurable functions \(F\) on \(\mathbb R^{2n}\) let
+\[
+\|F\|_{p,q;m}=\Bigl(\int\Bigl(\int|F(x,\xi)\,m(x,\xi)|^p\,dx\Bigr)^{q/p}d\xi\Bigr)^{1/q}
+\]
+with the usual changes for \(p=\infty\) or \(q=\infty\), and \(\|F\|_{p,q}\) for \(m=1\). These norms do not change if we translate \(|F|m\). So Minkowski's inequality gives
+\[
+\|F*H\|_{p,q;m}\le C\,\|F\|_{p,q;m}\int|H(w)|\,(1+|w|)^N\,dw .\tag{4}
+\]
+
+\begin{definition}[{Modulation spaces}\unittag{0KXA}]\label{ma:modulation-spaces}
+Let \(1\le p,q\le\infty\) and \(g\in\mathcal S(\mathbb R^n)\), \(g\ne0\). The \emph{modulation space} \(M^{p,q}_m(\mathbb R^n)\) is the space of all \(f\in\mathcal S'(\mathbb R^n)\) for which \(\|f\|_{M^{p,q}_m}=\|V_gf\|_{p,q;m}\) is finite. We write \(M^{p,q}\) for \(m=1\), and \(M^p_m=M^{p,p}_m\) and \(M^p=M^{p,p}\).
+\end{definition}
+\unitrefs{\cite{MA.2.12:Fei03}}
+
+\begin{theorem}[{Duality, inclusions and Fourier transforms of modulation spaces (Feichtinger)}\unittag{0KXB}]\label{ma:duality-inclusions-and-fourier-transforms-of-modulation-spaces}
+Let \(1\le p,q\le\infty\).
+\begin{enumerate}
+\item[(a)] Another function \(g\) gives an equivalent norm. The space \(M^{p,q}_m\) is a Banach space, and \(\mathcal S\subset M^{p,q}_m\subset\mathcal S'\) with continuous inclusions. For \(p,q<\infty\) the space \(\mathcal S\) is dense in \(M^{p,q}_m\).
+\item[(b)] The form \((f,h)\) on \(\mathcal S\times\mathcal S\) extends to \(M^{p,q}_m\times M^{p',q'}_{1/m}\). For \(p,q<\infty\) the continuous linear forms on \(M^{p,q}_m\) are the maps \(f\mapsto(f,h)\) with \(h\in M^{p',q'}_{1/m}\), and \(h\) is unique.
+\item[(c)] If \(p_0\le p_1\), \(q_0\le q_1\) and \(m_1\le Cm_0\), then \(M^{p_0,q_0}_{m_0}\subset M^{p_1,q_1}_{m_1}\).
+\item[(d)] We have \(f\in M^p_m\) if and only if \(\hat f\in M^p_{m'}\), where \(m'(\xi,-x)=m(x,\xi)\).
+\item[(e)] If \(m\) depends only on \(\xi\), then \(M^2_m=B_{2,m}\). If it depends only on \(x\), then \(M^2_m=L^2(m^2\,dx)\). In particular \(M^2=L^2\), and \(M^2_m=H^s\) for \(m=\langle\xi\rangle^s\).
+\item[(f)] For \(1\le p\le2\) we have \(M^p\subset L^p\subset M^{p,p'}\), and for \(2\le p\le\infty\) we have \(M^{p,p'}\subset L^p\subset M^p\).
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{MA.2.12:Fei03}}
+\begin{proof}
+(a) The first statement follows from (3) with \(\gamma=g\) and (4). By \unitnumber{ma:the-short-time-fourier-transform-scalar-products-and-inversion}{Lemma}(a) \(\mathcal S\subset M^{p,q}_m\). If \(\|F\|_{p,q;m}<\infty\), then
+\[
+V_g^*F=\int F(z)\,\pi(z)g\,dz\tag{5}
+\]
+defines an element of \(\mathcal S'\) that depends continuously on \(F\), by H\"older's inequality, and \(|V_g(V_g^*F)|\le|F|*|V_gg|\). So \(V_g^*\) is a continuous map from the space of these functions \(F\) to \(M^{p,q}_m\). Since \((2\pi)^{-n}\|g\|_{L^2}^{-2}V_g^*V_gf=f\), the inclusion \(M^{p,q}_m\subset\mathcal S'\) is continuous. If \((f_j)\) is a Cauchy sequence in \(M^{p,q}_m\), then \(V_gf_j\) has a limit \(F\), and \(f_j\) converges to \((2\pi)^{-n}\|g\|_{L^2}^{-2}V_g^*F\). For \(p,q<\infty\) the functions \(V_g^*(1_{\{|z|\le R\}}V_gf)\) belong to \(\mathcal S\), and for \(R\to\infty\) they converge to \((2\pi)^n\|g\|_{L^2}^2f\) in \(M^{p,q}_m\).
+
+(b) We put \((f,h)=(2\pi)^{-n}\|g\|_{L^2}^{-2}\int V_gf\,\overline{V_gh}\,dz\) and use H\"older's inequality. Let \(L\) be a continuous linear form on \(M^{p,q}_m\) with \(p,q<\infty\). The map \(f\mapsto V_gf\) is an isometry of \(M^{p,q}_m\) into the space of the functions \(F\) with \(\|F\|_{p,q;m}<\infty\). By a theorem of Benedek and Panzone \cite{MA.2.12:BePa61} the dual space of this space consists of the functions \(H\) with \(\|H\|_{p',q';1/m}<\infty\). So by the theorem of Hahn and Banach there is such a function \(H\) with \(L(f)=\int V_gf\,\overline H\,dz\). Then \(L(f)=(f,h)\) for \(h=V_g^*H\), first for \(f\in\mathcal S\). If \((f,h)=0\) for all \(f\in\mathcal S\), then \(h=0\).
+
+(c) By (3) \(|V_gf|\le C|V_gf|*|V_gg|\). We use Young's inequality in \(x\) and in \(\xi\) with the exponents that belong to \(p_0,p_1\) and to \(q_0,q_1\). The weight is treated as in (4).
+
+(d) By (1) \(|V_{\hat g}\hat f(\xi,-x)|=(2\pi)^n|V_gf(x,\xi)|\).
+
+(e) By (a) it is enough to compare the norms for \(f\in\mathcal S\), because \(\mathcal S\) is dense in all these spaces. For fixed \(\xi\) the function \(x\mapsto V_gf(x,\xi)\) is up to a factor of absolute value \(1\) the inverse Fourier transform of \(\hat f(\eta)\,\overline{\hat g(\eta-\xi)}\). So the integral of \(|V_gf(x,\xi)|^2m(\xi)^2\) is \((2\pi)^{-n}\) times the integral of \(|\hat f(\eta)|^2|\hat g(\eta-\xi)|^2m(\xi)^2\) over \(\eta\) and \(\xi\), and \(\int|\hat g(\eta-\xi)|^2m(\xi)^2\,d\xi\) is comparable to \(m(\eta)^2\). If \(m\) depends only on \(x\), then we use Plancherel's theorem in the other variable.
+
+(f) Let \(p\le2\). By Minkowski's inequality and the inequality of Hausdorff and Young
+\[
+\|f\|_{M^{p,p'}}^p\le\int\|V_gf(x,\cdot)\|_{L^{p'}}^p\,dx\le C\int\|f\,g(\cdot-x)\|_{L^p}^p\,dx=C\|f\|_{L^p}^p\,\|g\|_{L^p}^p .
+\]
+For \(p\ge2\) the function \(f\,\overline{g(\cdot-x)}\) is the inverse Fourier transform of \(V_gf(x,\cdot)\), and in the same way we get \(\|f\|_{L^p}\le C\|f\|_{M^{p,p'}}\). The map \(f\mapsto V_gf\) is bounded from \(L^2\) to \(L^2(\mathbb R^{2n})\) and from \(L^\infty\) to \(L^\infty(\mathbb R^{2n})\). So by the theorem of Riesz and Thorin \(L^p\subset M^p\) for \(p\ge2\). The operator \(V_g^*\) in (5) is bounded from \(L^1(\mathbb R^{2n})\) to \(L^1\) and from \(L^2(\mathbb R^{2n})\) to \(L^2\). So for \(p\le2\) it is bounded from \(L^p(\mathbb R^{2n})\) to \(L^p\). Since \(f\) is a multiple of \(V_g^*V_gf\), we get \(M^p\subset L^p\).
+\end{proof}
+
+Part (d) is a special case of a rule for all operators that permute the wave packets. Let \(U\) be a unitary operator in \(L^2(\mathbb R^n)\) and an isomorphism of \(\mathcal S(\mathbb R^n)\), and let \(A\) be an invertible real matrix such that \(U\pi(z)U^{-1}\) is a multiple of \(\pi(Az)\) for all \(z\). We put \((Uf,h)=(f,U^{-1}h)\) for \(f\in\mathcal S'\). Then \(|V_g(Uf)(Az)|=|V_{U^{-1}g}f(z)|\), and so \(U\) maps \(M^p\) onto \(M^p\) for all \(p\). Examples are the operators \(e^{it\Delta}\) and the multiplication by \(e^{i\langle Cx,x\rangle}\) with a real symmetric matrix \(C\).
+
+\emph{Weighted Sobolev spaces.} For \(s,t\in\mathbb R\) let \(H^{s,t}(\mathbb R^n)\) be the space of all \(f\in\mathcal S'\) with \(\langle x\rangle^t\langle D\rangle^sf\in L^2\), with the norm of this function in \(L^2\). These spaces are used in scattering theory. \emph{We have \(H^{s,t}=M^2_m\) for \(m(x,\xi)=\langle x\rangle^t\langle\xi\rangle^s\), with equivalent norms.} For \(z=(x,\xi)\) we have \(\langle D\rangle^s\pi(z)g=\langle\xi\rangle^s\pi(z)g_\xi\), where the functions \(g_\xi=\langle\xi\rangle^{-s}\langle D+\xi\rangle^sg\) are bounded in \(\mathcal S\). So \(|V_g(\langle D\rangle^sf)(z)|=\langle\xi\rangle^s|V_{g_\xi}f(z)|\), and by (3) this is at most \(\langle\xi\rangle^s(|V_gf|*\Psi)(z)\) with a rapidly decreasing function \(\Psi\) that does not depend on \(\xi\). Therefore \(\langle D\rangle^s\) is a continuous map from \(M^2_m\) to \(M^2_{m'}\) with \(m'(x,\xi)=\langle x\rangle^t\), and \(\langle D\rangle^{-s}\) is a continuous map back. By (e) \(M^2_{m'}\) is the space \(L^2\) with the measure \(\langle x\rangle^{2t}\,dx\). This proves the statement. With (d) it follows that the Fourier transformation is an isomorphism of \(H^{s,t}\) onto \(H^{t,s}\). So the norms of \(\langle x\rangle^t\langle D\rangle^sf\) and \(\langle D\rangle^s\langle x\rangle^tf\) in \(L^2\) are equivalent. The same proof works for every multiplier \(\chi(D)\) with \(|\partial^\alpha\chi(\xi)|\le C_\alpha\langle\xi\rangle^s\) in place of \(\langle D\rangle^s\). For \(|\alpha|\le k\) the operators \(\partial^\alpha\) are of this kind with \(s=k\), and as in the proof of \unitnumber{ma:the-original-finite-vector-annular-domain-is-complete-for-every-positive-sequence-exponent}{Proposition}(d) we have \(\langle D\rangle^k=\sum_{|\alpha|\le k}\chi_\alpha(D)\,\partial^\alpha\) with functions \(\chi_\alpha\) of this kind for \(s=0\). So for integers \(k\ge0\) the norm in \(H^{k,t}\) is equivalent to the sum of the norms of \(\langle x\rangle^t\partial^\alpha f\) in \(L^2\) over \(|\alpha|\le k\). With respect to \((f,h)\) the dual space of \(H^{s,t}\) is \(H^{-s,-t}\), and the norm of \(h\) as a linear form is the norm of \(\langle x\rangle^{-t}\langle D\rangle^{-s}h\).
+
+The spaces with the same weight can be interpolated. Let \(1\le p_i,q_i<\infty\) for \(i=0,1\), let \(0<\theta<1\), \(\frac1p=\frac{1-\theta}{p_0}+\frac\theta{p_1}\) and \(\frac1q=\frac{1-\theta}{q_0}+\frac\theta{q_1}\). Then
+\[
+[M^{p_0,q_0}_m,M^{p_1,q_1}_m]_\theta=M^{p,q}_m\tag{6}
+\]
+with equivalent norms. For by \unitnumber{ma:complex-interpolation-of-l-p-spaces-with-weights-and-values-in-banach-spaces}{Theorem} this is true for the spaces of the functions \(F\) with the norms \(\|F\|_{p,q;m}\). The map \(f\mapsto V_gf\) is an isometry for these norms, and \(F\mapsto(2\pi)^{-n}\|g\|_{L^2}^{-2}V_g^*F\) is continuous and is a left inverse of it.
+
+We can also use sums in place of integrals. For a sequence \(c=(c_\lambda)\) on the lattice \(\eta\mathbb Z^{2n}\) let \(\|c\|_{\ell^{p,q}_m}\) be the norm that is defined as \(\|F\|_{p,q;m}\) with sums over \(\eta\mathbb Z^n\) in place of the integrals.
+
+\begin{theorem}[{Functions in modulation spaces are sums of wave packets on a fine lattice}\unittag{0KXC}]\label{ma:functions-in-modulation-spaces-are-sums-of-wave-packets-on-a-fine-lattice}
+Let \(g\in\mathcal S(\mathbb R^n)\), \(g\ne0\), and let \(m\) be a temperate weight function. There is \(\eta_0>0\) such that the following is true for \(0<\eta\le\eta_0\) and all \(p,q\in[1,\infty]\). If \(\|c\|_{\ell^{p,q}_m}<\infty\), then the sum
+\[
+f=\sum_{\lambda\in\eta\mathbb Z^{2n}}c_\lambda\,\pi(\lambda)g\tag{7}
+\]
+converges in \(\mathcal S'\), for \(p,q<\infty\) also in \(M^{p,q}_m\), and \(\|f\|_{M^{p,q}_m}\le C\|c\|_{\ell^{p,q}_m}\). Every \(f\in M^{p,q}_m\) is such a sum with \(\|c\|_{\ell^{p,q}_m}\le C\|f\|_{M^{p,q}_m}\).
+\end{theorem}
+\unitrefs{\cite{MA.2.12:FeGr89}}
+\begin{proof}
+Let \(Q=[0,\eta)^{2n}\). If \(F\) is the function that is equal to \(|c_\lambda|\) on \(\lambda+Q\), then for the function \(f\) in (7) \(|V_gf|\) is at most \(\eta^{-2n}F*\Theta\) with \(\Theta(w)=\sup_{u\in Q}|V_gg(w+u)|\). By (4) its norm is at most \(C\|c\|_{\ell^{p,q}_m}\). For \(h\in\mathcal S\) the numbers \(V_gh(\lambda)\) are rapidly decreasing, and so the sum converges in \(\mathcal S'\). For \(p,q<\infty\) the norm of \(c\) without its first \(k\) elements tends to \(0\) for \(k\to\infty\).
+
+For \(\lambda=(y,\zeta)\in\eta\mathbb Z^{2n}\) and \(u=(x',\xi')\in Q\) we have \(\pi(\lambda+u)=e^{i\langle y,\xi'\rangle}\pi(\lambda)\pi(u)\). Let \(\kappa=(2\pi)^{-n}\|g\|_{L^2}^{-2}\) and
+\[
+c_\lambda(f)=\kappa\int_Qe^{i\langle y,\xi'\rangle}V_gf(\lambda+u)\,du,\qquad Tf=\sum_\lambda c_\lambda(f)\,\pi(\lambda)g .
+\]
+The sequence \(c(f)\) has a norm of at most \(C\|f\|_{M^{p,q}_m}\). By (2) with \(\gamma=g\) we get
+\[
+f-Tf=\kappa\sum_\lambda\int_Qe^{i\langle y,\xi'\rangle}V_gf(\lambda+u)\,\pi(\lambda)\bigl(\pi(u)g-g\bigr)\,du .
+\]
+Therefore \(|V_g(f-Tf)|\le\kappa\,|V_gf|*\Theta_\eta\) with \(\Theta_\eta(w)=\sup_{u,u'\in Q}|V_g(\pi(u)g-g)(w+u')|\). For \(u\to0\) the functions \(\pi(u)g\) converge to \(g\) in \(\mathcal S(\mathbb R^n)\), and so the functions \(V_g(\pi(u)g-g)\) converge to \(0\) in \(\mathcal S(\mathbb R^{2n})\). Hence the integral of \(\Theta_\eta(w)(1+|w|)^N\) tends to \(0\) for \(\eta\to0\), and by (4) the norm of \(1-T\) in \(M^{p,q}_m\) is at most \(\frac12\) for small \(\eta\). So \(T\) is invertible, and \(f=T(T^{-1}f)=\sum_\lambda c_\lambda(T^{-1}f)\,\pi(\lambda)g\).
+\end{proof}
+
+The theorem is also true for functions \(g\) that are not smooth. Let \(v(w)=(1+|w|)^N\) with the number \(N\) in (4), and let \(g_0\in\mathcal S\), \(g_0\ne0\). For \(h\in M^1_v\) let \(h^\natural(w)\) be the supremum of \(|V_{g_0}h|\) over the cube \(w+[-1,1]^{2n}\). By (3) \(|V_{g_0}h|\le C|V_{g_0}h|*|V_{g_0}g_0|\), and so
+\[
+\int h^\natural(w)\,v(w)\,dw\le C\,\|h\|_{M^1_v} .\tag{8}
+\]
+Let \(g\in M^1_v\), \(g\ne0\). We use the window \(g_0\) for the norms. With \(g^\natural\) in place of \(\Theta\) the first part of the proof shows that the sum (7) has a norm of at most \(C\eta^{-2n}\|g\|_{M^1_v}\|F\|_{p,q;m}\). Now let \(g_1\in\mathcal S\) be a function near \(g\). By the second part of the proof every \(f\in M^{p,q}_m\) is a sum with \(g_1\) in place of \(g\) whose coefficients satisfy \(\|F\|_{p,q;m}\le C\eta^{2n}\|f\|_{M^{p,q}_m}\). If we put \(g\) in place of \(g_1\) in this sum, then it changes by at most \(C\|g-g_1\|_{M^1_v}\|f\|_{M^{p,q}_m}\), where \(C\) does not depend on \(\eta\) and \(g_1\). So we choose first \(g_1\) and then \(\eta_0\), and Neumann's series shows that the theorem is true for \(g\).
+
+In \sectionnumber{ma:MA.2.12:n-gabor} we shall see how large \(\eta\) can be.
+
+\subsection*{Equal pieces of the frequencies, and Besov spaces}
+
+\begin{proposition}[{The norm of a modulation space by frequency pieces of equal size}\unittag{0KXD}]\label{ma:the-norm-of-a-modulation-space-by-frequency-pieces-of-equal-size}
+Let \(\psi\in C_c^\infty(\mathbb R^n)\) with \(\sum_{k\in\mathbb Z^n}\psi(\xi-k)=1\) for all \(\xi\), let \(m\) be a temperate weight function that depends only on \(\xi\), and let \(1\le p,q\le\infty\). The norm of \(f\in\mathcal S'(\mathbb R^n)\) in \(M^{p,q}_m\) is equivalent to the norm of the sequence \(\bigl(m(k)\,\|\psi(D-k)f\|_{L^p}\bigr)_{k\in\mathbb Z^n}\) in \(\ell^q\).
+\end{proposition}
+\begin{proof}
+We choose \(g\) with \(\hat g\in C_c^\infty(\mathbb R^n)\) and \(\int\hat g\,d\eta=1\). By (1) and Plancherel's theorem
+\[
+V_gf(x,\xi)=e^{-i\langle x,\xi\rangle}\,(f*g_\xi)(x),\qquad\hat g_\xi(\eta)=\overline{\hat g(\eta-\xi)} .\tag{9}
+\]
+So the norm of \(f\) is the norm of the function \(m(\xi)\,\|f*g_\xi\|_{L^p}\) in \(L^q\). There is a number \(R\) with \(\psi(D-k)f*g_\xi=0\) for \(|\xi-k|>R\), and \(\|g_\xi\|_{L^1}=\|g\|_{L^1}\). So \(\|f*g_\xi\|_{L^p}\) is at most \(\|g\|_{L^1}\) times the sum of the numbers \(\|\psi(D-k)f\|_{L^p}\) with \(|\xi-k|\le R\). Conversely, the integral of \(\hat g_\xi(\eta)\) over \(\xi\) is \(1\). So \(\psi(D-k)f\) is the integral of \(\psi(D-k)(f*g_\xi)\) over the ball \(|\xi-k|\le R\), and \(\|\psi(D-k)f\|_{L^p}\) is at most a constant times the integral of \(\|f*g_\xi\|_{L^p}\) over this ball.
+\end{proof}
+
+With this proposition we can compare the modulation spaces with the spaces of \chapternumber{ma:MA.2.11}. By \unitnumber{ma:duality-inclusions-and-fourier-transforms-of-modulation-spaces}{Theorem}(f) we have \(M^{p,r'}\subset L^p\subset M^{p,r}\) for \(r=\max(p,p')\).
+
+\begin{theorem}[{Sharp inclusions between modulation spaces and Besov spaces (Toft; Sugimoto and Tomita)}\unittag{0KXE}]\label{ma:sharp-inclusions-between-modulation-spaces-and-besov-spaces}
+Let \(1\le p,q\le\infty\), \(r=\max(p,p')\) and
+\[
+s=n\Bigl(\frac1q-\frac1r\Bigr)_+,\qquad s'=n\Bigl(\frac1{r'}-\frac1q\Bigr)_+ .
+\]
+Then \(B^s_{p,q}\subset M^{p,q}\subset B^{-s'}_{p,q}\) with continuous inclusions. The numbers \(s\) and \(s'\) cannot be replaced by smaller ones.
+\end{theorem}
+\unitrefs{\cite{MA.2.12:Tof04}; \cite{MA.2.12:SuTo07}}
+\begin{proof}
+Let \(u_j\) be the pieces of \(u\) in \unitnumber{ma:besov-spaces-and-triebel-lizorkin-spaces-inhomogeneous-and-homogeneous}{Definition}, and let \(\psi\) be as in the proposition. At most \(C2^{jn}\) of the functions \(\psi(D-k)u_j\) are different from \(0\). So the proposition, H\"older's inequality for sums and the inclusions \(M^{p,r'}\subset L^p\subset M^{p,r}\) give
+\[
+\|u_j\|_{M^{p,q}}\le C2^{js}\|u_j\|_{L^p},\qquad\|u_j\|_{L^p}\le C2^{js'}\|u_j\|_{M^{p,q}} .
+\]
+For every \(k\) there are at most \(C\) numbers \(j\) with \(\psi(D-k)u_j\ne0\), and \(\|\psi(D-k)u_j\|_{L^p}\le C\|\psi(D-k)u\|_{L^p}\). So the norm of \(u\) in \(M^{p,q}\) is equivalent to the norm of the sequence \((\|u_j\|_{M^{p,q}})_j\) in \(\ell^q\). This proves the inclusions.
+
+Let \(k\) run through the \(N\) points of \(\mathbb Z^n\) with \(2^j\le|k|\le2^{j+1}\). Let \(\varphi\in\mathcal S\), \(\varphi\ne0\), be a function such that \(\hat\varphi\) vanishes outside a small ball, and let \(\eta\in\mathcal S\) with \(\hat\eta=1\) for \(1\le|\xi|\le2\) and \(\hat\eta=0\) for \(|\xi|\le\frac12\) and for \(|\xi|\ge4\). If the distances between the points \(x_k\) are large, then the norms of the functions
+\[
+\sum_ke^{i\langle x,k\rangle}\varphi(x-x_k)\qquad\text{and}\qquad2^{jn}\eta(2^jx)
+\]
+in \(L^p\) are comparable to \(N^{1/p}\) and \(N^{1/p'}\). Their norms in \(M^{p,q}\) are comparable to \(N^{1/q}\). For a single term of the sum all these norms are comparable to \(1\). Since \(N\) is comparable to \(2^{jn}\), the numbers \(s\) and \(s'\) are the best ones.
+\end{proof}
+
+For example \(B^{n/2}_{2,1}\subset M^{2,1}\), and \(B^n_{\infty,1}\subset M^{\infty,1}\subset L^\infty\).
+
+\subsection*{The smallest modulation space}
+
+\begin{theorem}[{The smallest space \(M^1\) that is invariant under translations and modulations (Feichtinger)}\unittag{0KXF}]\label{ma:the-smallest-space-m-1-that-is-invariant-under-translations-and-modulations}
+\leavevmode
+\begin{enumerate}
+\item[(a)] Let \(X\) be a Banach space that is contained in \(\mathcal S'(\mathbb R^n)\) with a continuous inclusion and that contains a function \(g\in M^1(\mathbb R^n)\), \(g\ne0\). If \(\|\pi(z)f\|_X\le C\|f\|_X\) for all \(f\in X\) and \(z\in\mathbb R^{2n}\), then \(M^1\subset X\), and the inclusion is continuous.
+\item[(b)] The functions \(f\in M^1\) are continuous, and \(\sum_{k\in\mathbb Z^n}\sup_{t\in[0,1]^n}|f(t+k)|\le C\|f\|_{M^1}\). The same is true for \(\hat f\). Poisson's formula in \unitnumber{ma:poisson-s-summation-formula}{Theorem} holds for all \(f\in M^1\), all lattices and all \(x\in\mathbb R^n\), and both series converge absolutely.
+\item[(c)] Let \(a,b>0\) with \(\frac na+\frac nb<2\). If \(f\in H^b(\mathbb R^n)\) and \(\hat f\in H^a(\mathbb R^n)\), then \(f\in M^1\).
+\item[(d)] For \(g,\gamma\in M^1\) let \(V_g\gamma(z)=(\gamma,\pi(z)g)\). The sum of the numbers \(\sup_{z\in k+[0,1]^{2n}}|V_g\gamma(z)|\) over \(k\in\mathbb Z^{2n}\) is at most \(C\|g\|_{M^1}\|\gamma\|_{M^1}\).
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{MA.2.12:Fei81}; \cite{MA.2.12:Gro96}}
+\begin{proof}
+(a) By \unitnumber{ma:functions-in-modulation-spaces-are-sums-of-wave-packets-on-a-fine-lattice}{Theorem} for \(p=q=1\) and \(m=1\), which is true for all \(g\ne0\) in \(M^1\), every \(f\in M^1\) is a sum \(\sum c_\lambda\pi(\lambda)g\) with \(\sum|c_\lambda|\le C\|f\|_{M^1}\). The sum converges in \(X\). (b) Let \(g\in\mathcal S\). The sum over \(k\) of the largest values of \(|\pi(z)g|\) on \(k+[0,1]^n\) is at most a number that does not depend on \(z\). So the first statement follows from the same sum, and the second one from \unitnumber{ma:duality-inclusions-and-fourier-transforms-of-modulation-spaces}{Theorem}(d). For every lattice \(\Lambda\) both sides of Poisson's formula are therefore continuous linear forms on \(M^1\). They are equal on \(\mathcal S\), which is dense. (c) By \unitnumber{ma:duality-inclusions-and-fourier-transforms-of-modulation-spaces}{Theorem}(e) and (d) the function \((1+|x|^a+|\xi|^b)V_gf\) is in \(L^2(\mathbb R^{2n})\). The set of the points with \(|x|^a+|\xi|^b\le2^j\) has the measure \(C2^{j(\frac na+\frac nb)}\). So \((1+|x|^a+|\xi|^b)^{-1}\) is in \(L^2(\mathbb R^{2n})\), and we use the inequality of Cauchy and Schwarz. (d) Let \(g_0\in\mathcal S\), \(g_0\ne0\). As in (a) we write \(g=\sum c_\lambda\pi(\lambda)g_0\) and \(\gamma=\sum d_\mu\pi(\mu)g_0\). Then \(|V_g\gamma(z)|\) is at most the sum of the numbers \(|c_\lambda d_\mu|\,|V_{g_0}g_0(z+\lambda-\mu)|\). The function \(V_{g_0}g_0\) is in \(\mathcal S(\mathbb R^{2n})\), and for its translates the sums over \(k\) have a common bound.
+\end{proof}
+
+In (b) it is not enough that \(f\) and \(\hat f\) are continuous and integrable. The function of Katznelson in \unitnumber{ma:katznelson-s-function-for-which-poisson-s-formula-is-false}{Example} does not belong to \(M^1(\mathbb R)\).
+
+\subsection*{Notes}
+Gabor \cite{MA.2.12:Gab46} proposed in 1946 to write signals as sums of wave packets with a Gaussian function \(g\). C\'ordoba and Fefferman \cite{MA.2.12:CoFe78} used wave packets for Fourier integral operators. The modulation spaces were introduced by Feichtinger in 1983 in a report that is printed in \cite{MA.2.12:Fei03}, and \(M^1\) is his Segal algebra in \cite{MA.2.12:Fei81}. The book \cite{MA.2.12:Gro01} of Gr\"ochenig treats all this in detail; see also the survey \cite{MA.2.12:CCGR26}. \unitnumber{ma:functions-in-modulation-spaces-are-sums-of-wave-packets-on-a-fine-lattice}{Theorem} is a special case of a theorem of Feichtinger and Gr\"ochenig \cite{MA.2.12:FeGr89} on representations of groups. \unitnumber{ma:sharp-inclusions-between-modulation-spaces-and-besov-spaces}{Theorem} was found by Gr\"obner in a thesis of 1992 and by Toft \cite{MA.2.12:Tof04}. Sugimoto and Tomita \cite{MA.2.12:SuTo07} showed that it is exact. \unitnumber{ma:the-smallest-space-m-1-that-is-invariant-under-translations-and-modulations}{Theorem}(c) is due to Gr\"ochenig \cite{MA.2.12:Gro96}, who also showed that for \(a=b\) the condition is necessary.
+
+\section[{Operators in modulation spaces\finmark}]{Operators in modulation spaces}\label{ma:MA.2.12:n-packetoperators}
+
+Which operators are bounded in modulation spaces? We consider two classes. The first one contains the operators \(e^{it\Delta}\). They are bounded in all spaces \(M^{p,q}\), but not in \(L^p\) for \(p\ne2\). This gives solutions of nonlinear equations whose initial values are not small at infinity.
+
+The second class contains the pseudodifferential operators whose symbols belong to a modulation space on \(\mathbb R^{2n}\). For such an operator we look at its matrix with respect to wave packets. In this way we get the theorem of Calder\'on and Vaillancourt in a few lines. We also prove the theorem of Cordes, which needs fewer derivatives, and we find the inverse operators and the operators with a trace. The notation is that of \sectionnumber{ma:MA.2.12:n-wavepackets}.
+
+\subsection*{Schr\"odinger's equation}
+
+\begin{theorem}[{Schrödinger's equation and products in modulation spaces (Wang, Zhao and Guo; B\'enyi, Gr\"ochenig, Okoudjou and Rogers)}\unittag{0KXG}]\label{ma:schrodinger-s-equation-and-products-in-modulation-spaces}
+Let \(1\le p,q\le\infty\) and \(\delta=n\bigl|\frac12-\frac1p\bigr|\).
+\begin{enumerate}
+\item[(a)] For all \(t\in\mathbb R\) we have \(\|e^{it\Delta}f\|_{M^{p,q}}\le C(1+|t|)^\delta\,\|f\|_{M^{p,q}}\). For \(p\ge2\) we also have \(\|e^{it\Delta}f\|_{M^{p,q}}\le C(1+|t|)^{-\delta}\,\|f\|_{M^{p',q}}\).
+\item[(b)] Let \(0\le a\le2\). For \(t\in\mathbb R\) and \(f\in\mathcal S\) we have \(\|e^{it|D|^a}f\|_{M^{p,q}}\le C(1+|t|)^\delta\,\|f\|_{M^{p,q}}\). For \(a=1\) and \(n\ge2\) the exponent \((n-1)\bigl|\frac12-\frac1p\bigr|\) is enough.
+\item[(c)] Let \(\frac1p=\frac1{p_1}+\frac1{p_2}\) and \(1+\frac1q=\frac1{q_1}+\frac1{q_2}\) with \(p_i,q_i\in[1,\infty]\). Then we have \(\|fh\|_{M^{p,q}}\le C\|f\|_{M^{p_1,q_1}}\|h\|_{M^{p_2,q_2}}\) for \(f,h\in\mathcal S\). For \(q_1=q_2=1\) this is true for all \(f\in M^{p_1,1}\) and \(h\in M^{p_2,1}\).
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{MA.2.12:WZG06}; \cite{MA.2.12:WaHu07}; \cite{MA.2.12:BGOR07}; \cite{MA.2.12:CFS12}; \cite{MA.2.12:CoNi09}}
+\begin{proof}
+We choose \(g\) with \(\hat g\in C_c^\infty(\mathbb R^n)\). Let \(\chi\in C_c^\infty(\mathbb R^n)\) be \(1\) on the support of \(\hat g\). For fixed \(\xi\) we have \(V_gf(x,\xi)=e^{-i\langle x,\xi\rangle}(f*g_\xi)(x)\), where the Fourier transform of \(g_\xi\) is \(\overline{\hat g(\eta-\xi)}\). Let \(\mu\) be a bounded function, and let \(K_\xi\) be the inverse Fourier transform of \(\mu(\eta)\chi(\eta-\xi)\). Then \(\mu(D)f*g_\xi=K_\xi*(f*g_\xi)\). So if the convolution with \(K_\xi\) has a norm of at most \(A\) in \(L^p(\mathbb R^n)\) for all \(\xi\), then \(\mu(D)\) has a norm of at most \(A\) in \(M^{p,q}\) for all \(q\).
+
+(a) Let \(\mu(\eta)=e^{-it|\eta|^2}\). Since \(|\eta|^2=|\eta-\xi|^2+2\langle\eta,\xi\rangle-|\xi|^2\), the function \(|K_\xi|\) is a translate of \(|K_0|\). The convolution with \(K_\xi\) has a norm of at most \(\sup|\chi|\) in \(L^2\). Let \(l>\frac n2\) be an integer. For \(j\le l\) the derivatives of \(e^{-it|\eta|^2}\chi(\eta)\) of the order \(j\) are at most \(C(1+|t|)^j\). So the inequality of Cauchy and Schwarz gives
+\[
+\|K_0\|_{L^1}\le\Bigl\|\Bigl(1+\frac{|x|}{1+|t|}\Bigr)^{-l}\Bigr\|_{L^2}\Bigl\|\Bigl(1+\frac{|x|}{1+|t|}\Bigr)^lK_0\Bigr\|_{L^2}\le C(1+|t|)^{\frac n2} .\tag{1}
+\]
+This is a bound for the norm in \(L^1\) and in \(L^\infty\). Moreover \(K_0\) is the value of \(e^{it\Delta}\) at a function in \(\mathcal S\), and the kernel of \(e^{it\Delta}\) has the absolute value \((4\pi|t|)^{-n/2}\). So \(|K_0|\le C(1+|t|)^{-n/2}\), and this is a bound for the norm of the convolution as a map from \(L^1\) to \(L^\infty\). For the other \(p\) we use the theorem of Riesz and Thorin.
+
+(b) For \(a=0\) there is nothing to prove. Let \(\mu(\eta)=e^{it|\eta|^a}\) with \(0<a\le2\). It is enough to show that \(\|K_\xi\|_{L^1}\le C(1+|t|)^{n/2}\). If \(|\xi|\) is large, then we subtract from \(|\eta|^a\) its Taylor polynomial of degree \(1\) at the point \(\xi\). This changes \(K_\xi\) only by a translation and a factor of absolute value \(1\). The derivatives of the difference on the support of \(\chi(\cdot-\xi)\) have bounds that do not depend on \(\xi\), because \(a\le2\). So the bound is proved like (1). For bounded \(\xi\) we write \(e^{it|\eta|^a}=1+(e^{it|\eta|^a}-1)\) and divide the second function near \(0\) into parts with \(|\eta|\approx2^{-j}\). Let \(\tau=2^{-ja}|t|\). By a dilation and the same proof the inverse Fourier transform of such a part has a norm of at most \(C\tau\) in \(L^1\) for \(\tau\le1\), and of at most \(C\tau^{n/2}\) for \(\tau\ge1\). The sum over \(j\) is at most \(C(1+|t|)^{n/2}\).
+
+Let \(a=1\), \(n\ge2\) and \(|t|\ge1\). For large \(|\xi|\) and \(b=\chi(\cdot-\xi)\) the function \((|x|^2-t^2)K_\xi\) is the inverse Fourier transform of
+\[
+(-\Delta-t^2)\bigl(e^{it|\eta|}\,b\bigr)=-e^{it|\eta|}\Bigl(\Delta b+2it\,\partial_\varrho b+it\,\frac{n-1}{|\eta|}\,b\Bigr) ,
+\]
+where \(\partial_\varrho\) is the radial derivative. Let \(w(x)=1+|t|^{-1}\bigl||x|^2-t^2\bigr|\). If we repeat this \(l\) times, then we see that \(w^lK_\xi\) is bounded in \(L^2\). For large \(l\) the integral of \(w^{-2l}\) over \(\mathbb R^n\) is at most \(C|t|^{n-1}\). So \(\|K_\xi\|_{L^1}\le C|t|^{(n-1)/2}\). For the parts with \(|\eta|\approx2^{-j}\) and \(\tau=2^{-j}|t|\ge1\) we get \(C\tau^{(n-1)/2}\) in the same way, and the sum over these \(j\) is at most \(C|t|^{(n-1)/2}\).
+
+(c) For fixed \(x\) the function \(V_{g^2}(fh)(x,\cdot)\) is \((2\pi)^{-n}\) times the convolution of \(V_gf(x,\cdot)\) and \(V_gh(x,\cdot)\). We use Minkowski's inequality and H\"older's inequality for the norms in \(L^p\) with respect to \(x\), and then Young's inequality. The elements of \(M^{p_i,1}\) are bounded functions by \unitnumber{ma:duality-inclusions-and-fourier-transforms-of-modulation-spaces}{Theorem}(c), (f), and so the proof is right for them, too.
+\end{proof}
+
+The exponents in (a) are the best ones. For \(g(x)=e^{-|x|^2/2}\) a computation with Gaussian integrals gives
+\[
+|V_g(e^{it\Delta}g)(x,\xi)|=\Bigl(\frac{\pi^2}{1+t^2}\Bigr)^{n/4}\exp\Bigl(-\frac{|x-t\xi|^2}{4(1+t^2)}-\frac{|\xi|^2}4\Bigr) .
+\]
+So the norm of \(e^{it\Delta}g\) in \(M^{p,q}\) is exactly \((1+t^2)^{\frac n2(\frac1p-\frac12)}\) times the norm of \(g\). This shows that both inequalities are sharp, the first one for \(p>2\) with the function \(f=e^{-it\Delta}g\).
+
+In \(L^p\) with \(p\ne2\) the operator \(e^{it\Delta}\), \(t\ne0\), is not bounded. For let \(f_\varepsilon(x)=e^{-|x|^2/2\varepsilon^2}\) and \(p<2\). By dilation \(\|e^{it\Delta}f_\varepsilon\|_{L^p}/\|f_\varepsilon\|_{L^p}\) is the quotient \(\|e^{i\tau\Delta}f_1\|_{L^p}/\|f_1\|_{L^p}\) for \(\tau=\varepsilon^{-2}t\), and this is comparable to \(|\tau|^{n(\frac1p-\frac12)}\) for large \(|\tau|\). For \(p>2\) we use duality.
+
+The theorem gives solutions of nonlinear equations with initial values that need not be small at infinity. By (c) \(M^{p,1}\) is an algebra. Let \(u_0\in M^{p,1}(\mathbb R^n)\). For small \(T>0\), which depends only on the norm of \(u_0\), the equation
+\[
+u(t)=e^{it\Delta}u_0-i\int_0^te^{i(t-s)\Delta}\bigl(|u(s)|^2u(s)\bigr)\,ds\qquad(0\le t\le T)
+\]
+has exactly one solution \(u\) that is a measurable function on \((0,T)\times\mathbb R^n\) with \(\sup_t\|u(t)\|_{M^{p,1}}<\infty\). It exists by Banach's fixed point theorem. For two solutions let \(d(t)\) be the supremum on \([0,t]\) of the norm of their difference. Then \(d(t)\le C\int_0^td(s)\,ds\), and so \(d=0\). This is Schr\"odinger's equation \(i\partial_tu+\Delta u=|u|^2u\) with the initial value \(u_0\). For example, \(M^{\infty,1}\) contains all sums \(\sum c_je^{i\langle x,\xi_j\rangle}\) with \(\sum|c_j|<\infty\).
+
+For \(n\ge2\) the second inequality in (a) gives solutions for all times. By (c) we have \(\||u|^2u\|_{M^{4/3,1}}\le C\|u\|_{M^{4,1}}^3\), and for \(p=4\) the number \(\delta\) is \(\frac n4\). Since \(\frac{3n}4>1\), the integral of \((1+t-s)^{-n/4}(1+s)^{-3n/4}\) over \(0\le s\le t\) is at most \(C(1+t)^{-n/4}\). So if the norm of \(u_0\) in \(M^{4/3,1}\) is small, then we can use the fixed point theorem in a small ball for the norm \(\sup_{t\ge0}(1+t)^{n/4}\|u(t)\|_{M^{4,1}}\). The equation has a solution for all \(t\ge0\), and \(|u(t,x)|\le C(1+t)^{-n/4}\).
+
+\subsection*{Pseudodifferential operators}
+
+For \(a\in\mathcal S'(\mathbb R^{2n})\) let \(a(x,D)\) be the continuous operator from \(\mathcal S(\mathbb R^n)\) to \(\mathcal S'(\mathbb R^n)\) with
+\[
+a(x,D)f(x)=(2\pi)^{-n}\int e^{i\langle x,\xi\rangle}a(x,\xi)\hat f(\xi)\,d\xi .
+\]
+By Schwartz's theorem on kernels every continuous linear operator from \(\mathcal S\) to \(\mathcal S'\) has this form with exactly one \(a\), which is called its \emph{symbol}. The matrix of the operator with respect to wave packets is given by a short-time Fourier transform of \(a\) on \(\mathbb R^{2n}\). Let \(g\in\mathcal S(\mathbb R^n)\), \(g\ne0\), and
+\[
+\Phi(x,\xi)=(2\pi)^{-n}e^{-i\langle x,\xi\rangle}g(x)\,\overline{\hat g(\xi)} .
+\]
+For \(z=(x,\xi)\) and \(w=(y,\eta)\) a short computation with (1) in \sectionnumber{ma:MA.2.12:n-wavepackets} gives
+\[
+\bigl|(a(x,D)\pi(w)g,\pi(z)g)\bigr|=\bigl|V_\Phi a\bigl((x,\eta),(\xi-\eta,y-x)\bigr)\bigr| .\tag{2}
+\]
+
+\begin{theorem}[{Pseudodifferential operators with symbols in \(M^{\infty,1}\) form an algebra of bounded operators (Sj\"ostrand; Gr\"ochenig)}\unittag{0KXH}]\label{ma:pseudodifferential-operators-with-symbols-in-m-infty-1-form-an-algebra-of-bounded-operator}
+\leavevmode
+\begin{enumerate}
+\item[(a)] We have \(a\in M^{\infty,1}(\mathbb R^{2n})\) if and only if there is \(H\in L^1(\mathbb R^{2n})\) with
+\[
+\bigl|(a(x,D)\pi(w)g,\pi(z)g)\bigr|\le H(z-w)\qquad(z,w\in\mathbb R^{2n}).
+\]
+\item[(b)] For \(a\in M^{\infty,1}(\mathbb R^{2n})\) the operator \(a(x,D)\) is bounded in \(M^{p,q}(\mathbb R^n)\) for all \(p,q\in[1,\infty]\), and in particular in \(L^2(\mathbb R^n)\). Its norm is at most \(C\|a\|_{M^{\infty,1}}\).
+\item[(c)] For \(a,b\in M^{\infty,1}(\mathbb R^{2n})\) there is \(c\in M^{\infty,1}(\mathbb R^{2n})\) with \(a(x,D)\,b(x,D)=c(x,D)\). The adjoint operator of \(a(x,D)\) has a symbol in \(M^{\infty,1}(\mathbb R^{2n})\), too.
+\item[(d)] \textup{(Feichtinger)} There is a number \(C\) with \(\|a(x,D)f\|_{M^\infty}\le C\|f\|_{M^1}\) for all \(f\in\mathcal S\) if and only if \(a\in M^\infty(\mathbb R^{2n})\).
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{MA.2.12:Sjo94}; \cite{MA.2.12:GrHe99}; \cite{MA.2.12:Gro06}; \cite{MA.2.12:Gro01}}
+\begin{proof}
+(a) The norm of \(a\) in \(M^{\infty,1}\) is the integral of \(\sup_u|V_\Phi a(u,\zeta)|\) over \(\zeta\in\mathbb R^{2n}\). In (2) we have \(\zeta=(\xi-\eta,y-x)\), and this is a function of \(z-w\). For given \(\zeta\) all \(u=(x,\eta)\) occur. So we can take \(H(z-w)=\sup_u|V_\Phi a(u,\zeta)|\), and conversely this supremum is at most \(H(z-w)\).
+
+(b) For \(f\in\mathcal S\) we apply \(a(x,D)\) to (2) in \sectionnumber{ma:MA.2.12:n-wavepackets} with \(\gamma=g\). This gives \(|V_g(a(x,D)f)|\le C|V_gf|*H\), and we can use (4) in \sectionnumber{ma:MA.2.12:n-wavepackets}. If \(p\) or \(q\) is \(\infty\), then we define \(a(x,D)f\) by the same formula for all \(f\in M^{p,q}\).
+
+(c) If we insert (2) in \sectionnumber{ma:MA.2.12:n-wavepackets} between the two operators, then we see that the matrix of the product is dominated by \(C\,H_1*H_2\), where \(H_1\) and \(H_2\) belong to \(a\) and \(b\). The matrix of the adjoint operator is dominated by \(H(w-z)\). So (c) follows from (a).
+
+(d) By (2) the numbers \((a(x,D)\pi(w)g,\pi(z)g)\) are bounded if and only if \(a\in M^\infty(\mathbb R^{2n})\). The inequality implies this, because all functions \(\pi(w)g\) have the same norm in \(M^1\). Conversely, if the numbers are bounded, then we see as in (b) that \(|V_g(a(x,D)f)|\le C\|V_gf\|_{L^1}\).
+\end{proof}
+
+Weyl's operator with the symbol \(a\) is \(b(x,D)\) with \(b=e^{\frac i2\langle D_x,D_\xi\rangle}a\). The proof of \unitnumber{ma:schrodinger-s-equation-and-products-in-modulation-spaces}{Theorem}(a) is right for every real quadratic form in place of \(|\eta|^2\). So \(a\mapsto b\) is an isomorphism of \(M^{p,q}(\mathbb R^{2n})\) for all \(p\) and \(q\), and \unitnumber{ma:pseudodifferential-operators-with-symbols-in-m-infty-1-form-an-algebra-of-bounded-operator}{Theorem} is also true for Weyl's operators.
+
+\begin{corollary}[{Symbols with \(2n+1\) bounded derivatives give bounded operators in \(L^2\) (Calder\'on and Vaillancourt)}\unittag{0KXI}]\label{ma:symbols-with-2n-1-bounded-derivatives-give-bounded-operators-in-l-2}
+Let \(a\in C^{2n+1}(\mathbb R^{2n})\) be a function whose derivatives of order at most \(2n+1\) are bounded. Then \(a(x,D)\) is bounded in \(L^2(\mathbb R^n)\) and in all spaces \(M^{p,q}(\mathbb R^n)\), and its norm is at most a constant times the sum of the suprema of these derivatives.
+\end{corollary}
+\unitrefs{\cite{MA.2.12:CV71}}
+\begin{proof}
+If we integrate by parts, then we get
+\[
+|V_\Phi a(u,\zeta)|\le C(1+|\zeta|)^{-2n-1}\sum_{|\alpha|\le2n+1}\sup|\partial^\alpha a| ,
+\]
+and the right side is integrable over \(\zeta\in\mathbb R^{2n}\).
+\end{proof}
+
+By \unitnumber{ma:sharp-inclusions-between-modulation-spaces-and-besov-spaces}{Theorem} it is even enough that \(a\in B^{2n}_{\infty,1}(\mathbb R^{2n})\). In \(L^2\) we need far fewer derivatives.
+
+\begin{theorem}[{Cordes' theorem: \(\lfloor\frac n2\rfloor+1\) derivatives in \(x\) and in \(\xi\) suffice in \(L^2\)}\unittag{0KXJ}]\label{ma:cordes-theorem-lfloor-n2-rfloor-1-derivatives-in-x-and-in-xi-suffice-in-l-2}
+Let \(N=\lfloor\frac n2\rfloor+1\), and let \(a\) be a function on \(\mathbb R^{2n}\) whose derivatives \(\partial_x^\beta\partial_\xi^\alpha a\) with \(|\alpha|,|\beta|\le N\) are continuous and bounded. Then
+\[
+\|a(x,D)f\|_{L^2}\le C\sum_{|\alpha|,|\beta|\le N}\sup|\partial_x^\beta\partial_\xi^\alpha a|\;\|f\|_{L^2}\qquad(f\in\mathcal S(\mathbb R^n)) .
+\]
+\end{theorem}
+\unitrefs{\cite{MA.2.12:Cor75}; \cite{MA.2.12:Hwa87}}
+\begin{proof}
+We have \((1+|v|^2)^N=\sum_{|\alpha|\le N}c_\alpha v^{2\alpha}\) with \(c_\alpha>0\). So the functions \(k_\alpha(v)=c_\alpha v^\alpha(1+|v|^2)^{-N}\) satisfy \(\sum_\alpha v^\alpha k_\alpha(v)=1\). All their derivatives are at most \(C(1+|v|)^{-N}\), and since \(2N>n\), they belong to \(L^2(\mathbb R^n)\). For \(f,h\in\mathcal S(\mathbb R^n)\) let
+\[
+\begin{split}
+F_\alpha(x,\xi)&=\int e^{-i\langle y,\xi\rangle}\,k_\alpha(x-y)\,f(y)\,dy,\\
+H_\beta(x,\xi)&=(2\pi)^{-n}\int e^{-i\langle x,\eta\rangle}\,k_\beta(\xi-\eta)\,\overline{\hat h(\eta)}\,d\eta .
+\end{split}
+\]
+Since \((x-y)^\alpha e^{i\langle x-y,\xi\rangle}=D_\xi^\alpha e^{i\langle x-y,\xi\rangle}\), we have
+\[
+e^{i\langle x,\xi\rangle}\hat f(\xi)=\sum_\alpha D_\xi^\alpha\bigl(e^{i\langle x,\xi\rangle}F_\alpha\bigr),\qquad e^{i\langle x,\xi\rangle}\,\overline{h(x)}=\sum_\beta D_x^\beta\bigl(e^{i\langle x,\xi\rangle}H_\beta\bigr) .
+\]
+We insert the first formula into \((2\pi)^n(a(x,D)f,h)=\iint a\,e^{i\langle x,\xi\rangle}\hat f(\xi)\,\overline{h(x)}\,dx\,d\xi\) and integrate by parts with respect to \(\xi\). Then we insert the second formula and integrate by parts with respect to \(x\). This gives
+\[
+(2\pi)^n(a(x,D)f,h)=\sum_{\alpha,\beta}\iint(-D_x)^\beta\bigl((-D_\xi)^\alpha a\cdot F_\alpha\bigr)\;e^{i\langle x,\xi\rangle}H_\beta\,dx\,d\xi .
+\]
+Here \(F_\alpha\) and its derivatives with respect to \(x\) are rapidly decreasing in \(\xi\), uniformly in \(x\), and \(H_\beta\) is rapidly decreasing in \(x\), uniformly in \(\xi\). By Plancherel's theorem in \(\xi\) the norm of \(\partial_x^\gamma F_\alpha\) in \(L^2(\mathbb R^{2n})\) is \((2\pi)^{n/2}\|\partial^\gamma k_\alpha\|_{L^2}\|f\|_{L^2}\), and by Plancherel's theorem in \(x\) the norm of \(H_\beta\) is \(\|k_\beta\|_{L^2}\|h\|_{L^2}\). So the theorem follows from the inequality of Cauchy and Schwarz.
+\end{proof}
+
+\begin{theorem}[{Operators with smooth bounded symbols are characterized by translations in phase space (Beals; Cordes)}\unittag{0KXK}]\label{ma:operators-with-smooth-bounded-symbols-are-characterized-by-translations-in-phase-space}
+A bounded operator \(B\) in \(L^2(\mathbb R^n)\) is of the form \(b(x,D)\) with a function \(b\in C^\infty(\mathbb R^{2n})\) whose derivatives of all orders are bounded if and only if \(z\mapsto\pi(z)B\pi(z)^{-1}\) is a \(C^\infty\) function on \(\mathbb R^{2n}\) with values in the space of bounded operators. So these operators are an algebra. It contains with \(B\) also \(B^*\), and also \(B^{-1}\) if \(B\) is invertible in \(L^2(\mathbb R^n)\).
+\end{theorem}
+\unitrefs{\cite{MA.2.12:Bea77}; \cite{MA.2.12:Cor79}}
+\begin{proof}
+If \(B=b(x,D)\), then the symbol of \(\pi(z)B\pi(z)^{-1}\) is \(b(\,\cdot\,-z)\). If all derivatives of \(b\) are bounded, then by \unitnumber{ma:symbols-with-2n-1-bounded-derivatives-give-bounded-operators-in-l-2}{Corollary} the difference quotients of this function of \(z\) converge in the operator norm to operators with symbols \(-\partial_jb(\,\cdot\,-z)\), and we can repeat this. Conversely, let \(z\mapsto\pi(z)B\pi(z)^{-1}\) be a \(C^\infty\) function, and let \(b\in\mathcal S'(\mathbb R^{2n})\) be the symbol of \(B\). The derivatives at \(z=0\) are bounded operators with the symbols \((-1)^{|\alpha|}\partial^\alpha b\). So all \(\partial^\alpha b\) belong to \(M^\infty(\mathbb R^{2n})\) by (2). If we integrate by parts, then we see that \(|V_\Phi b(u,\zeta)|\le C_N(1+|\zeta|)^{-N}\) for all \(N\). So \(b\in M^{\infty,1}(\mathbb R^{2n})\subset L^\infty\), and the same is true for all derivatives of \(b\). The other statements follow, because products, adjoints and inverses of \(C^\infty\) functions with values in the bounded operators are \(C^\infty\) functions.
+\end{proof}
+
+\begin{theorem}[{Symbols in \(M^1\) give nuclear operators, and the trace formula}\unittag{0KXL}]\label{ma:symbols-in-m-1-give-nuclear-operators-and-the-trace-formula}
+Let \(a\in M^1(\mathbb R^{2n})\). Then \(a(x,D)\) is a nuclear operator in \(L^2(\mathbb R^n)\). It is a sum of operators \(f\mapsto(f,\varphi_j)h_j\) with \(\sum\|\varphi_j\|_{L^2}\|h_j\|_{L^2}\le C\|a\|_{M^1}\), and its trace is \((2\pi)^{-n}\iint a\,dx\,d\xi\). If all derivatives of \(a\) of order at most \(2n+1\) are integrable, then \(a\in M^1(\mathbb R^{2n})\), and \(\|a\|_{M^1}\) is at most a constant times the sum of their norms in \(L^1\).
+\end{theorem}
+\unitrefs{\cite{MA.2.12:Gro96}; \cite{MA.2.12:GrHe99}}
+\begin{proof}
+By \unitnumber{ma:functions-in-modulation-spaces-are-sums-of-wave-packets-on-a-fine-lattice}{Theorem} \(a\) is a sum \(\sum c_\lambda\pi(\lambda)\Phi\) with \(\sum|c_\lambda|\le C\|a\|_{M^1}\), where \(\lambda\) runs through a lattice in \(\mathbb R^{4n}\). The computation for (2) shows that the operator with the symbol \(\pi(u,\zeta)\Phi\) is \(f\mapsto\theta\,(2\pi)^{-n}(f,\pi(w)g)\,\pi(z)g\) with a number \(\theta\) of absolute value \(1\). This proves the first statement. The operator \(f\mapsto(f,\varphi)h\) has the symbol \(e^{-i\langle x,\xi\rangle}h(x)\,\overline{\hat\varphi(\xi)}\). By Fourier's inversion formula the integral of this function is \((2\pi)^n(h,\varphi)\) for \(\varphi,h\in\mathcal S\), and this is \((2\pi)^n\) times the trace. Since \(M^1(\mathbb R^{2n})\subset L^1\), we can add these equations. If the derivatives of \(a\) are integrable, then we integrate by parts as in the proof of \unitnumber{ma:symbols-with-2n-1-bounded-derivatives-give-bounded-operators-in-l-2}{Corollary}. The integral of \(|V_\Phi a(u,\zeta)|\) over \(u\) is at most \(C(1+|\zeta|)^{-2n-1}\sum\|\partial^\alpha a\|_{L^1}\).
+\end{proof}
+
+\subsection*{Notes}
+The first inequality in \unitnumber{ma:schrodinger-s-equation-and-products-in-modulation-spaces}{Theorem}(a) is due to Wang, Zhao and Guo \cite{MA.2.12:WZG06}, and the second one to Wang and Hudzik \cite{MA.2.12:WaHu07}. B\'enyi, Gr\"ochenig, Okoudjou and Rogers \cite{MA.2.12:BGOR07} proved (b) for fixed \(t\), and (a) with the exponent \(\frac n2\) for all \(p\). The growth in (b) was studied in \cite{MA.2.12:CFS12}. Cordero and Nicola \cite{MA.2.12:CoNi09} showed that the exponents in (a) are the best ones. The use of the algebra \(M^{p,1}\) for nonlinear equations is from B\'enyi and Okoudjou \cite{MA.2.12:BeOk09}; for small initial values see \cite{MA.2.12:WaHu07}.
+
+Sj\"ostrand \cite{MA.2.12:Sjo94} introduced the class of symbols in \unitnumber{ma:pseudodifferential-operators-with-symbols-in-m-infty-1-form-an-algebra-of-bounded-operator}{Theorem}, with another definition, and proved (b) for \(L^2\) and (c). Gr\"ochenig and Heil \cite{MA.2.12:GrHe99} found that it is a modulation space and proved (b) for \(p=q\), and (a) is due to Gr\"ochenig \cite{MA.2.12:Gro06}. For all \(p\) and \(q\) and for (d) see \cite{MA.2.12:Gro01}. Calder\'on and Vaillancourt \cite{MA.2.12:CV71} proved \unitnumber{ma:symbols-with-2n-1-bounded-derivatives-give-bounded-operators-in-l-2}{Corollary} for \(L^2\) with the derivatives \(\partial_x^\beta\partial_\xi^\alpha a\) for which all \(\alpha_j\) and \(\beta_j\) are at most \(3\). The number of derivatives in \unitnumber{ma:cordes-theorem-lfloor-n2-rfloor-1-derivatives-in-x-and-in-xi-suffice-in-l-2}{Theorem} is due to Cordes \cite{MA.2.12:Cor75}. The method of proof is due to Hwang \cite{MA.2.12:Hwa87}, who used the derivatives with \(\alpha_j,\beta_j\le1\). \unitnumber{ma:operators-with-smooth-bounded-symbols-are-characterized-by-translations-in-phase-space}{Theorem} is due to Beals \cite{MA.2.12:Bea77} and Cordes \cite{MA.2.12:Cor79}. That symbols in \(M^1\) give nuclear operators was known to Feichtinger, and it was proved in \cite{MA.2.12:Gro96}. By \cite{MA.2.12:GrHe99} it is even enough that \(a\in H^s(\mathbb R^{2n})\) and \((1+|x|+|\xi|)^sa\in L^2(\mathbb R^{2n})\) for some \(s>n\).
+
+\section[{Gabor frames\finmark}]{Gabor frames}\label{ma:MA.2.12:n-gabor}
+
+In \unitnumber{ma:functions-in-modulation-spaces-are-sums-of-wave-packets-on-a-fine-lattice}{Theorem} we wrote functions as sums of wave packets \(\pi(\lambda)g\), where \(\lambda\) runs through a lattice in \(\mathbb R^{2n}\) with small cells. How large can the cells be? We shall see that their volume is at most \((2\pi)^n\). This is a form of the uncertainty principle. One computation with Fourier series gives this bound and all functions with which one can compute the coefficients. The same bound is true for the density of all sets of wave packets, not only for lattices. In \sectionnumber{ma:MA.2.12:n-gaborwindows} we ask which functions \(g\) are possible.
+
+The notation is that of \sectionnumber{ma:MA.2.12:n-wavepackets}. For \(z=(x,\xi)\) and \(w=(y,\eta)\) let \([z,w]=\langle x,\eta\rangle-\langle\xi,y\rangle\). By (1) in \sectionnumber{ma:MA.2.12:n-wavepackets}
+\[
+\pi(z)\,\pi(w)\,\pi(z)^{-1}=e^{-i[z,w]}\,\pi(w) .\tag{1}
+\]
+
+\subsection*{Frames}
+
+A family \((f_j)\) in a Hilbert space is a \emph{frame} if there are numbers \(A,B>0\) with
+\[
+A\|f\|^2\le\sum_j|(f,f_j)|^2\le B\|f\|^2\tag{2}
+\]
+for all \(f\). If only the second inequality is true, then it is a \emph{Bessel family}. For a frame the operator \(Sf=\sum_j(f,f_j)f_j\) satisfies \(A\le S\le B\). So \(f=\sum_j(f,S^{-1}f_j)f_j=\sum_j(f,f_j)S^{-1}f_j\) for all \(f\). For the vectors \(h_j=S^{-1/2}f_j\) we have \(\sum_j|(f,h_j)|^2=\|f\|^2\). If we take \(f=h_i\), then we see that \(\|h_i\|\le1\), and that \(\|h_i\|=1\) only if \(h_i\) is orthogonal to all other \(h_j\). So \(\|h_i\|=1\) for all \(i\) if and only if \((h_i)\) is an orthonormal basis. This is the case if and only if \((f_j)\) is a \emph{Riesz basis}, that is, the image of an orthonormal basis under an invertible operator. For then the coefficients of \(h_i=\sum_j(h_i,h_j)h_j\) are unique.
+
+Let \(\Lambda\subset\mathbb R^{2n}\) be a lattice and \(|\Lambda|\) the volume of its cells. We consider the families \((\pi(\lambda)g)_{\lambda\in\Lambda}\) with \(g\in L^2(\mathbb R^n)\). If such a family is a frame, then it is called a \emph{Gabor frame}. The \emph{adjoint lattice} \(\Lambda^\circ\) is the set of all \(\mu\) with \([\lambda,\mu]\in2\pi\mathbb Z\) for all \(\lambda\in\Lambda\). So \(\pi(\mu)\) commutes with all \(\pi(\lambda)\), and the functions \(z\mapsto e^{i[z,\mu]}\) are the characters of \(\mathbb R^{2n}/\Lambda\). For \(\Lambda=\alpha\mathbb Z^n\times\beta\mathbb Z^n\) we have \(\Lambda^\circ=\frac{2\pi}\beta\mathbb Z^n\times\frac{2\pi}\alpha\mathbb Z^n\). If \((\pi(\lambda)g)\) and \((\pi(\lambda)\gamma)\) are Bessel families, then let
+\[
+S_{g,\gamma}f=\sum_{\lambda\in\Lambda}(f,\pi(\lambda)g)\,\pi(\lambda)\gamma .
+\]
+For \(g\in M^1\) the family \((\pi(\lambda)g)\) is a Bessel family for every lattice. For by \unitnumber{ma:the-smallest-space-m-1-that-is-invariant-under-translations-and-modulations}{Theorem}(d) the sum of \(|V_gg(\lambda)|\) over a lattice is finite, and so we can use Schur's test for the matrix of the scalar products of the vectors \(\pi(\lambda)g\).
+
+\begin{theorem}[{Dual windows of Gabor frames and the bound for the volume of the cells}\unittag{0KXM}]\label{ma:dual-windows-of-gabor-frames-and-the-bound-for-the-volume-of-the-cells}
+Let \((\pi(\lambda)g)_{\lambda\in\Lambda}\) and \((\pi(\lambda)\gamma)_{\lambda\in\Lambda}\) be Bessel families in \(L^2(\mathbb R^n)\).
+\begin{enumerate}
+\item[(a)] \textup{(Wexler and Raz)} We have \(S_{g,\gamma}f=f\) for all \(f\in L^2\) if and only if \((\gamma,g)=(2\pi)^{-n}|\Lambda|\) and \((\gamma,\pi(\mu)g)=0\) for all \(\mu\in\Lambda^\circ\setminus\{0\}\).
+\item[(b)] If \((\pi(\lambda)g)_{\lambda\in\Lambda}\) is a frame, then \(|\Lambda|\le(2\pi)^n\). In this case it is a Riesz basis if and only if \(|\Lambda|=(2\pi)^n\).
+\item[(c)] \textup{(Janssen)} If \(\sum_{\mu\in\Lambda^\circ}|(\gamma,\pi(\mu)g)|<\infty\), then
+\[
+S_{g,\gamma}=\frac{(2\pi)^n}{|\Lambda|}\sum_{\mu\in\Lambda^\circ}(\gamma,\pi(\mu)g)\,\pi(\mu) .
+\]
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{MA.2.12:Hei07}; \cite{MA.2.12:WeRa90}; \cite{MA.2.12:Jan95}}
+\begin{proof}
+Let \(f,h\in L^2\). The function \(\Psi(z)=(S_{g,\gamma}\pi(z)f,\pi(z)h)\) is continuous. By (1) in \sectionnumber{ma:MA.2.12:n-wavepackets} the products of the coefficients are
+\[
+(\pi(z)f,\pi(\lambda)g)\,(\pi(\lambda)\gamma,\pi(z)h)=F(\lambda-z),\qquad F=V_gf\,\overline{V_\gamma h} .
+\]
+So \(\Psi(z)=\sum_\lambda F(\lambda-z)\). This is a function on \(\mathbb R^{2n}/\Lambda\), and its Fourier coefficients are values of the Fourier transform of \(F\in L^1(\mathbb R^{2n})\). By (1) \(e^{-i[z,\mu]}V_gf(z)=(f,\pi(\mu)\pi(z)\pi(\mu)^{-1}g)\). So \unitnumber{ma:the-short-time-fourier-transform-scalar-products-and-inversion}{Lemma}(b) gives
+\[
+\int F(z)\,e^{-i[z,\mu]}\,dz=(2\pi)^n\,(\pi(\mu)^{-1}f,h)\,(\gamma,\pi(\mu)^{-1}g) .
+\]
+Since \(\pi(\mu)^{-1}\) is a multiple of \(\pi(-\mu)\), this means that \(\Psi\) has the Fourier series
+\[
+\Psi(z)\sim\frac{(2\pi)^n}{|\Lambda|}\sum_{\mu\in\Lambda^\circ}(\gamma,\pi(\mu)g)\,(\pi(\mu)f,h)\,e^{i[z,\mu]} .\tag{3}
+\]
+(a) We have \(S_{g,\gamma}=1\) if and only if \(\Psi\) is the constant \((f,h)\) for all \(f\) and \(h\). By (3) this is the condition in (a). (c) In this case the series converges absolutely, and we put \(z=0\).
+
+(b) For \(\lambda'\in\Lambda\) the operator \(S=S_{g,g}\) commutes with \(\pi(\lambda')\). Let \(\gamma=S^{-1}g\). Then \(S^{-1}\pi(\lambda)g=\pi(\lambda)\gamma\), and \(S_{g,\gamma}=1\). So by (a) \(\|S^{-1/2}g\|^2=(\gamma,g)=(2\pi)^{-n}|\Lambda|\). All vectors \(h_\lambda=S^{-1/2}\pi(\lambda)g=\pi(\lambda)S^{-1/2}g\) have the same norm. It is at most \(1\), and it is \(1\) if and only if the frame is a Riesz basis.
+\end{proof}
+
+If \(S_{g,\gamma}=1\), then \(\|f\|^2\) is the sum of the numbers \((f,\pi(\lambda)g)(\pi(\lambda)\gamma,f)\), and with the inequality of Cauchy and Schwarz we see that \((\pi(\lambda)g)\) is a frame. The function \(\gamma\) is then called a \emph{dual window} of \(g\). If \(g\ne0\) is a given function in \(M^1\) and the points of \(\Lambda^\circ\setminus\{0\}\) are far from \(0\), then by (c) \(S_{g,g}\) is close to \((2\pi)^n|\Lambda|^{-1}\|g\|^2\), and we have a frame. This is \unitnumber{ma:functions-in-modulation-spaces-are-sums-of-wave-packets-on-a-fine-lattice}{Theorem} again.
+
+The next theorem says that frames for \(\Lambda\) and Riesz bases for \(\Lambda^\circ\) are the same thing.
+
+\begin{theorem}[{Frames for a lattice correspond to Riesz sequences for the adjoint lattice (Janssen; Daubechies, Landau and Landau; Ron and Shen)}\unittag{0KXN}]\label{ma:frames-for-a-lattice-correspond-to-riesz-sequences-for-the-adjoint-lattice}
+Let \(g\in L^2(\mathbb R^n)\) and \(0<A\le B\). The inequalities
+\[
+A\|f\|^2\le\sum_{\lambda\in\Lambda}|(f,\pi(\lambda)g)|^2\le B\|f\|^2\qquad(f\in L^2(\mathbb R^n))\tag{4}
+\]
+are true if and only if for all finite sums
+\[
+A\sum_{\mu\in\Lambda^\circ}|c_\mu|^2\le\frac{(2\pi)^n}{|\Lambda|}\,\Bigl\|\sum_{\mu\in\Lambda^\circ}c_\mu\,\pi(\mu)g\Bigr\|^2\le B\sum_{\mu\in\Lambda^\circ}|c_\mu|^2 .\tag{5}
+\]
+The inequalities with \(B\) are also equivalent without those with \(A\).
+\end{theorem}
+\unitrefs{\cite{MA.2.12:Jan95}; \cite{MA.2.12:DLL95}; \cite{MA.2.12:RoSh97}; \cite{MA.2.12:FeKo98}}
+\begin{proof}
+Let \(T=\sum c_\mu\pi(\mu)\) be a finite sum, and let \(\varphi\in L^2(\mathbb R^n)\) with \(\|\varphi\|=1\). The operators \(T\) and \(T^*\) commute with all \(\pi(\lambda)\). So \unitnumber{ma:the-short-time-fourier-transform-scalar-products-and-inversion}{Lemma}(b) gives
+\[
+(2\pi)^n\|Tg\|^2=\int_{\mathbb R^{2n}}|(Tg,\pi(z)\varphi)|^2\,dz=\int_{\mathbb R^{2n}/\Lambda}\,\sum_{\lambda\in\Lambda}|(T^*\pi(z)\varphi,\pi(\lambda)g)|^2\,dz .
+\]
+By (1) \(\pi(z)^{-1}T^*\pi(z)\varphi=\sum\overline{c_\mu}\,e^{-i[z,\mu]}\,\pi(\mu)^{-1}\varphi\). By Parseval's formula the integral of \(\|T^*\pi(z)\varphi\|^2\) over \(\mathbb R^{2n}/\Lambda\) is therefore \(|\Lambda|\sum|c_\mu|^2\). So each of the inequalities in (4) implies the one in (5) with the same constant.
+
+We have \((\Lambda^\circ)^\circ=\Lambda\) and \(|\Lambda|\,|\Lambda^\circ|=(2\pi)^{2n}\). The second inequality in (5) means that \((\pi(\mu)g)\) is a Bessel family for \(\Lambda^\circ\). So we can exchange \(\Lambda\) and \(\Lambda^\circ\) in what we have proved, and we get the second inequality in (4).
+
+Now let (5) be true, and let \(K\) be the closed linear span of the functions \(\pi(\mu)g\) with \(\mu\in\Lambda^\circ\). These functions are a Riesz basis of \(K\). So there is \(\gamma\in K\) with \((\gamma,g)=(2\pi)^{-n}|\Lambda|\) and \((\gamma,\pi(\mu)g)=0\) for \(\mu\ne0\). Let \(h=\sum c_\nu\pi(\nu)\gamma\) be a finite sum with \(\nu\in\Lambda^\circ\). Since \(h\in K\), we have \(h=\sum d_\mu\pi(\mu)g\), and therefore \(\|h\|^2=(2\pi)^{-n}|\Lambda|\sum c_\mu\overline{d_\mu}\). With the first inequality in (5) for the sequence \((d_\mu)\) we get \((2\pi)^n|\Lambda|^{-1}\|h\|^2\le A^{-1}\sum|c_\nu|^2\). So \((\pi(\lambda)\gamma)_{\lambda\in\Lambda}\) is a Bessel family with the bound \(A^{-1}\). By \unitnumber{ma:dual-windows-of-gabor-frames-and-the-bound-for-the-volume-of-the-cells}{Theorem}(a) \(S_{g,\gamma}=1\). Hence \(\|f\|^2\) is the sum of the numbers \((f,\pi(\lambda)g)(\pi(\lambda)\gamma,f)\), and with the inequality of Cauchy and Schwarz we get the first inequality in (4).
+\end{proof}
+
+If the functions \(\pi(\lambda)g\) with \(\lambda\in\Lambda\) are a Riesz basis of their closed linear span, then \((\pi(\mu)g)_{\mu\in\Lambda^\circ}\) is a frame. So \(|\Lambda^\circ|\le(2\pi)^n\), and this means that \(|\Lambda|\ge(2\pi)^n\). On the other hand, the bound \(|\Lambda|\le(2\pi)^n\) is true for more families than frames.
+
+\begin{theorem}[{Wave packets on a lattice with large cells are never complete (Baggett; Bekka)}\unittag{0KXO}]\label{ma:wave-packets-on-a-lattice-with-large-cells-are-never-complete}
+If there is a function \(g\in L^2(\mathbb R^n)\) such that the linear combinations of the functions \(\pi(\lambda)g\) with \(\lambda\in\Lambda\) are dense in \(L^2(\mathbb R^n)\), then \(|\Lambda|\le(2\pi)^n\).
+\end{theorem}
+\unitrefs{\cite{MA.2.12:Hei07}; \cite{MA.2.12:Dau90}; \cite{MA.2.12:Bag90}; \cite{MA.2.12:Rie81}; \cite{MA.2.12:Bek04}}
+\begin{proof}
+Let \(Cf\) be the sequence of the numbers \((f,\pi(\lambda)g)\), for all \(f\in L^2(\mathbb R^n)\) for which it belongs to \(\ell^2(\Lambda)\). For \(f\in M^1\) the family \((\pi(\lambda)f)\) is a Bessel family, and \(|(f,\pi(\lambda)g)|=|(g,\pi(-\lambda)f)|\). So \(C\) is a closed operator with a dense domain. By the hypothesis it is injective. Let \(C=U|C|\) be its polar decomposition. Then \(U\) is an isometry from \(L^2(\mathbb R^n)\) into \(\ell^2(\Lambda)\). For \(\lambda'\in\Lambda\) we have \(C\pi(\lambda')=\varrho(\lambda')C\) with a unitary operator \(\varrho(\lambda')\) in \(\ell^2(\Lambda)\), which is the translation by \(\lambda'\) up to factors of absolute value \(1\). The polar decomposition is unique, and so \(U\pi(\lambda')=\varrho(\lambda')U\). Let \(h=U^*\delta_0\), where \(\delta_0\) is the sequence with the value \(1\) at \(0\) and \(0\) at all other points. Then \(|(f,\pi(\lambda)h)|=|(U\pi(\lambda)^{-1}f)(0)|=|(Uf)(\lambda)|\). The sum of the squares is \(\|Uf\|^2=\|f\|^2\). So \((\pi(\lambda)h)\) is a frame, and we use \unitnumber{ma:dual-windows-of-gabor-frames-and-the-bound-for-the-volume-of-the-cells}{Theorem}(b).
+\end{proof}
+
+The bound for the number of wave packets is true for all sets, not only for lattices. Let \(Z\) be a countable set in \(\mathbb R^{2n}\). For \(R>0\) we divide the number of points of \(Z\) in a ball with the radius \(R\) by the volume of the ball. Let \(\nu^-(R)\) and \(\nu^+(R)\) be the infimum and the supremum of these numbers over all balls with the radius \(R\). The \emph{lower density} and the \emph{upper density} of \(Z\) are
+\[
+D^-(Z)=\liminf_{R\to\infty}\nu^-(R),\qquad D^+(Z)=\limsup_{R\to\infty}\nu^+(R) .
+\]
+For a lattice both are equal to \(|\Lambda|^{-1}\).
+
+\begin{theorem}[{The density of frames and of Riesz bases of wave packets (Ramanathan and Steger; Christensen, Deng and Heil)}\unittag{0KXP}]\label{ma:the-density-of-frames-and-of-riesz-bases-of-wave-packets}
+Let \(g\in L^2(\mathbb R^n)\), \(g\ne0\).
+\begin{enumerate}
+\item[(a)] If \((\pi(z)g)_{z\in Z}\) is a frame of \(L^2(\mathbb R^n)\), then \(D^-(Z)\ge(2\pi)^{-n}\).
+\item[(b)] If \((\pi(z)g)_{z\in Z}\) is a Riesz basis of its closed linear span, then \(D^+(Z)\le(2\pi)^{-n}\).
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{MA.2.12:RaSt95}; \cite{MA.2.12:CDH99}; \cite{MA.2.12:BCHL06}}
+\begin{proof}
+In both cases the functions \(\pi(z)g\) are a frame of their closed linear span \(K\). Let \(S\) be the operator of this frame in \(K\), let \(\gamma_z=S^{-1}\pi(z)g\), and let \(\varphi\in\mathcal S\) with \(\|\varphi\|=1\). For \(w\in\mathbb R^{2n}\) let
+\[
+E_z(w)=(\pi(w)\varphi,\pi(z)g)\,(\gamma_z,\pi(w)\varphi) .
+\]
+The sum of these numbers over \(z\) is the square of the norm of the projection of \(\pi(w)\varphi\) to \(K\). So it is at most \(1\), and in (a) it is \(1\). By \unitnumber{ma:the-short-time-fourier-transform-scalar-products-and-inversion}{Lemma}(b) the integral of \(E_z\) over \(\mathbb R^{2n}\) is \((2\pi)^n(\gamma_z,\pi(z)g)=(2\pi)^n\|S^{-1/2}\pi(z)g\|^2\). This is at most \((2\pi)^n\), and in (b) it is \((2\pi)^n\). So both statements follow if we show that for balls \(B\) with the radius \(R\)
+\[
+\int_B\sum_{z\in Z}E_z(w)\,dw=\sum_{z\in Z\cap B}\int_{\mathbb R^{2n}}E_z(w)\,dw+o(R^{2n})\qquad(R\to\infty) ,\tag{6}
+\]
+uniformly for all these balls.
+
+We have \(|(\pi(w)\varphi,\pi(z)g)|=|V_\varphi g(w-z)|\). Since \((\pi(z)g)\) is a Bessel family, the sums of the numbers \(|V_gg(w-z)|^2\) over \(z\) are bounded. The function \(V_gg\) is continuous and \(V_gg(0)\ne0\). So every ball with the radius \(1\) contains at most \(C\) points of \(Z\). Moreover \(|V_\varphi g|^2\le C|V_\varphi g|^2*|V_\varphi\varphi|\) by (3) in \sectionnumber{ma:MA.2.12:n-wavepackets} and the inequality of Cauchy and Schwarz. Therefore
+\[
+\varepsilon(r)=\sup_w\sum_{|z-w|\ge r}|V_\varphi g(w-z)|^2+\int_{|v|\ge r}|V_\varphi g(v)|^2\,dv
+\]
+tends to \(0\) for \(r\to\infty\). The norms of the \(\gamma_z\) and the sums of \(|(\gamma_z,\pi(w)\varphi)|^2\) over \(z\) are bounded.
+
+Let \(r>0\) and \(R>r\). We compare the two sides of (6) for each \(z\). The points \(z\) whose distance from \(B\) is at least \(r\) appear only on the left side. By the inequality of Cauchy and Schwarz for the sum over \(z\) their contribution is at most \(C\varepsilon(r)^{1/2}R^{2n}\). For a point \(z\in B\) whose distance from the boundary is at least \(r\) the difference is the integral of \(E_z\) over the complement of \(B\). It is at most \(C\varepsilon(r)^{1/2}\), and there are at most \(CR^{2n}\) such points. For all other points \(z\) the difference is at most \(C\), and there are at most \(C_rR^{2n-1}\) such points. We choose first \(r\) and then \(R\).
+\end{proof}
+
+A simple example is due to Daubechies, Grossmann and Meyer. Let \(n=1\) and \(\Lambda=\alpha\mathbb Z\times\beta\mathbb Z\), and let \(g\) vanish outside an interval of the length \(\frac{2\pi}\beta\). By Parseval's formula for the functions \(e^{i\beta lt}\) on this interval and its translates
+\[
+\sum_{\lambda\in\Lambda}|(f,\pi(\lambda)g)|^2=\frac{2\pi}\beta\int|f(t)|^2\,\sum_{k\in\mathbb Z}|g(t-\alpha k)|^2\,dt .
+\]
+So \(g\) gives a frame if and only if \(\sum_k|g(t-\alpha k)|^2\) is bounded from above and from below by positive numbers. If \(\alpha\beta<2\pi\), then \(g\) can be a function in \(C_c^\infty\).
+
+\subsection*{Notes}
+Frames were introduced by Duffin and Schaeffer \cite{MA.2.12:DuSc52}, and Daubechies, Grossmann and Meyer \cite{MA.2.12:DGM86} used them for wave packets. \unitnumber{ma:dual-windows-of-gabor-frames-and-the-bound-for-the-volume-of-the-cells}{Theorem}(b) and \unitnumber{ma:wave-packets-on-a-lattice-with-large-cells-are-never-complete}{Theorem} have a long history, which is told in \cite{MA.2.12:Hei07}. For \(\Lambda=\alpha\mathbb Z\times\beta\mathbb Z\) with a rational number \(\frac{\alpha\beta}{2\pi}\) \unitnumber{ma:wave-packets-on-a-lattice-with-large-cells-are-never-complete}{Theorem} was proved in \cite{MA.2.12:Dau90}, and for all \(\alpha\) and \(\beta\) by Baggett \cite{MA.2.12:Bag90}; it can also be derived from a theorem of Rieffel \cite{MA.2.12:Rie81}. Bekka \cite{MA.2.12:Bek04} treated all lattices. The conditions in \unitnumber{ma:dual-windows-of-gabor-frames-and-the-bound-for-the-volume-of-the-cells}{Theorem}(a) are from Wexler and Raz \cite{MA.2.12:WeRa90}. \unitnumber{ma:frames-for-a-lattice-correspond-to-riesz-sequences-for-the-adjoint-lattice}{Theorem} was proved by Janssen \cite{MA.2.12:Jan95}, Daubechies, Landau and Landau \cite{MA.2.12:DLL95} and Ron and Shen \cite{MA.2.12:RoSh97}, and for all lattices by Feichtinger and Kozek \cite{MA.2.12:FeKo98}; formula (c) is in \cite{MA.2.12:Jan95}.
+
+\unitnumber{ma:the-density-of-frames-and-of-riesz-bases-of-wave-packets}{Theorem}(a) is due to Ramanathan and Steger \cite{MA.2.12:RaSt95} for \(n=1\) and to Christensen, Deng and Heil \cite{MA.2.12:CDH99} for all \(n\); for (b) see \cite{MA.2.12:BCHL06}. For functions with bounded spectrum a similar proof was found by Nitzan and Olevskii \cite{MA.2.12:NiOl12}.
+
+\section[{Windows of Gabor frames\finmark}]{Windows of Gabor frames}\label{ma:MA.2.12:n-gaborwindows}
+
+In \sectionnumber{ma:MA.2.12:n-gabor} we found the lattices for which wave packets can be a frame. Now we ask for good functions \(g\). If \(g\) belongs to \(M^1\) or to \(\mathcal S\), then the function with which one computes the coefficients is as good as \(g\). For Gaussian functions in one variable we find all lattices that are possible. If the volume of the cells is \((2\pi)^n\), then a frame of wave packets is a basis, but by the theorem of Balian and Low \(g\) is not a good function. Nevertheless there are orthonormal bases of \(L^2(\mathbb R)\) whose elements are as good as wave packets. They were found by Wilson and by Daubechies, Jaffard and Journ\'e.
+
+The notation is that of \sectionnumber{ma:MA.2.12:n-wavepackets} and \sectionnumber{ma:MA.2.12:n-gabor}. So \(\Lambda\) is a lattice in \(\mathbb R^{2n}\), \(\Lambda^\circ\) is the adjoint lattice, and \(S_{g,\gamma}f=\sum_{\lambda\in\Lambda}(f,\pi(\lambda)g)\,\pi(\lambda)\gamma\).
+
+\subsection*{Good functions have good dual windows}
+
+The next lemma is Wiener's theorem on absolutely convergent Fourier series in a form that Bochner and Phillips found.
+
+\begin{lemma}[{Wiener's lemma for Fourier series with values in a Banach algebra}\unittag{0KXQ}]\label{ma:wiener-s-lemma-for-fourier-series-with-values-in-a-banach-algebra}
+Let \(\mathfrak B\) be a Banach algebra with a unit, and let \(F(\theta)=\sum_{k\in\mathbb Z^d}a_ke^{i\langle k,\theta\rangle}\) with \(a_k\in\mathfrak B\) and \(\sum\|a_k\|<\infty\). If \(F(\theta)\) is invertible for all \(\theta\in\mathbb R^d\), then \(F(\theta)^{-1}=\sum b_ke^{i\langle k,\theta\rangle}\) with \(\sum\|b_k\|<\infty\).
+\end{lemma}
+\unitrefs{\cite{MA.2.12:BoPh42}; \cite{MA.2.12:Bas90}}
+\begin{proof}
+Let \(\mathcal W\) be the Banach algebra of all these functions \(F\) with the norm \(\sum\|a_k\|\). Let \(\theta_0\in\mathbb R^d\). For small \(\varepsilon>0\) let \(\chi_\varepsilon\) be the periodic function that is equal to \(\chi(\varepsilon^{-1}(\theta-\theta_0))\) near \(\theta_0\), where \(\chi\in C_c^\infty(\mathbb R^d)\) is \(1\) near \(0\). The norm of \(\chi_\varepsilon\) in \(\mathcal W\) is bounded for \(\varepsilon\to0\), and for every \(k\) the norm of \(\chi_\varepsilon(\theta)(e^{i\langle k,\theta\rangle}-e^{i\langle k,\theta_0\rangle})\) is at most \(C_k\varepsilon\). So \(\chi_\varepsilon(F-F(\theta_0))\to0\) in \(\mathcal W\). For small \(\varepsilon\) the function \(F(\theta_0)+\chi_\varepsilon(F-F(\theta_0))\) is therefore invertible in \(\mathcal W\) by Neumann's series, and near \(\theta_0\) it is equal to \(F\). So there are finitely many functions \(G_i\in\mathcal W\) and a smooth periodic partition of unity \(\sum\psi_i=1\) with \(G_i=F^{-1}\) on the support of \(\psi_i\). Then \(F^{-1}=\sum\psi_iG_i\in\mathcal W\).
+\end{proof}
+
+\begin{theorem}[{The dual window of a Gabor frame is as good as the window (Janssen; Gr\"ochenig and Leinert)}\unittag{0KXR}]\label{ma:the-dual-window-of-a-gabor-frame-is-as-good-as-the-window}
+Let \((\pi(\lambda)g)_{\lambda\in\Lambda}\) be a frame and \(S=S_{g,g}\).
+\begin{enumerate}
+\item[(a)] If \(g\in M^1\), then \(S^{-1}g\) and \(S^{-1/2}g\) belong to \(M^1\). If \(g\in\mathcal S\), then they belong to \(\mathcal S\).
+\item[(b)] Let \(g\in M^1\), \(\gamma=S^{-1}g\) and \(1\le p\le\infty\). For all \(f\in M^p\) we have \(f=\sum_\lambda(f,\pi(\lambda)g)\,\pi(\lambda)\gamma\), for \(p=\infty\) with convergence in \(\mathcal S'\), and the norm of \(f\) in \(M^p\) is equivalent to the norm of the sequence \((f,\pi(\lambda)g)\) in \(\ell^p\).
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{MA.2.12:Jan95}; \cite{MA.2.12:GrLe04}}
+\begin{proof}
+(a) Let \(\mathcal A\) be the space of all operators \(T=\sum_{\mu\in\Lambda^\circ}c_\mu\pi(\mu)\) with \(\sum|c_\mu|<\infty\). With the norm \(\sum|c_\mu|\) it is a Banach algebra, because products of the \(\pi(\mu)\) are multiples of the \(\pi(\mu')\). By \unitnumber{ma:dual-windows-of-gabor-frames-and-the-bound-for-the-volume-of-the-cells}{Theorem}(c) \(S\in\mathcal A\). Let \(T\in\mathcal A\) be invertible in \(L^2\). We show that \(T^{-1}\in\mathcal A\). By (1) in \sectionnumber{ma:MA.2.12:n-gabor}
+\[
+T(z)=\pi(z)\,T\,\pi(z)^{-1}=\sum_\mu c_\mu e^{-i[z,\mu]}\pi(\mu) .
+\]
+This is an absolutely convergent Fourier series on \(\mathbb R^{2n}/\Lambda\), and \(T(z)\) is invertible. By the lemma \(\pi(z)T^{-1}\pi(z)^{-1}=\sum_\mu B_\mu e^{-i[z,\mu]}\) with \(\sum\|B_\mu\|<\infty\). If we replace \(z\) by \(w+z\), then we see that \(\pi(w)B_\mu\pi(w)^{-1}=e^{-i[w,\mu]}B_\mu\) for all \(w\). So \(B_\mu\pi(\mu)^{-1}\) commutes with all \(\pi(w)\). An operator that commutes with multiplication by the functions \(e^{i\langle t,\xi\rangle}\) is itself multiplication by a function, and if it commutes with translations, then this function is constant. So \(B_\mu=d_\mu\pi(\mu)\) with \(\sum|d_\mu|<\infty\), and for \(z=0\) we get \(T^{-1}\in\mathcal A\).
+
+Elements of \(\mathcal A\) map \(M^1\) into \(M^1\). So \(S^{-1}g\in M^1\). We have
+\[
+S^{-1/2}=\frac1\pi\int_0^\infty s^{-1/2}\,(s+S)^{-1}\,ds .
+\]
+The function \(s\mapsto(s+S)^{-1}\) is continuous with values in \(\mathcal A\), and for large \(s\) its norm in \(\mathcal A\) is at most \(\frac2s\). So \(S^{-1/2}\in\mathcal A\). If \(g\in\mathcal S\), then the numbers \((g,\pi(\mu)g)\) are rapidly decreasing, and \(z\mapsto\pi(z)S\pi(z)^{-1}\) is a \(C^\infty\) function with values in the bounded operators. The same is true for \(S^{-1}\) and \(S^{-1/2}\). So the coefficients of these operators are rapidly decreasing, and they map \(g\) to functions in \(\mathcal S\).
+
+(b) Let \(g_0\in\mathcal S\), \(g_0\ne0\). We have \(|(f,\pi(\lambda)g)|\le C(|V_{g_0}f|*|V_gg_0|)(\lambda)\), and for a sequence \(c\in\ell^p\) the absolute value of \(V_{g_0}(\sum_\lambda c_\lambda\pi(\lambda)\gamma)\) at \(z\) is at most \(\sum_\lambda|c_\lambda|\,|V_{g_0}\gamma(z-\lambda)|\). By \unitnumber{ma:the-smallest-space-m-1-that-is-invariant-under-translations-and-modulations}{Theorem}(d) the largest values of \(V_gg_0\) and of \(V_{g_0}\gamma\) on the unit cubes have finite sums. So both maps between \(M^p\) and \(\ell^p\) are bounded. The equation is true for \(f\in\mathcal S\). For \(p<\infty\) we use that \(\mathcal S\) is dense. For \(p=\infty\) and \(h\in\mathcal S\) the series \(h=\sum(h,\pi(\lambda)\gamma)\,\pi(\lambda)g\) converges in \(M^1\), and so \((f,h)\) is the sum of the numbers \((f,\pi(\lambda)g)\,(\pi(\lambda)\gamma,h)\).
+\end{proof}
+
+For \(\Lambda=\alpha\mathbb Z^n\times\beta\mathbb Z^n\) part (b) is also true for the spaces \(M^{p,q}\) and the norm in \(\ell^{p,q}\).
+
+There is a similar theorem with weights. Let \(v(z)=(1+|z|)^N\) with an integer \(N\ge0\). If \(g\in M^1_v\), then \(S^{-1}g\) and \(S^{-1/2}g\) belong to \(M^1_v\). For the sum of the numbers \(|(g,\pi(\mu)g)|\,v(\mu)\) is finite. This means that the derivatives of \(S(z)=\pi(z)S\pi(z)^{-1}\) up to the order \(N\) are absolutely convergent Fourier series. Since \(\partial_j(S(z)^{-1})=-S(z)^{-1}\,\partial_jS(z)\,S(z)^{-1}\), the proof of (a) shows that this is also true for \(S(z)^{-1}\) and \(S(z)^{-1/2}\). So (b) holds for all spaces \(M^p_m\) with \(m(z+w)\le Cv(w)\,m(z)\) and the norm in \(\ell^p_m\).
+
+The idea in the proof of (a) has another application.
+
+\begin{corollary}[{The inverse of an operator with symbol in \(M^{\infty,1}\) has such a symbol (Sj\"ostrand)}\unittag{0KXS}]\label{ma:the-inverse-of-an-operator-with-symbol-in-m-infty-1-has-such-a-symbol}
+Let \(a\in M^{\infty,1}(\mathbb R^{2n})\), and let \(a(x,D)\) be invertible in \(L^2(\mathbb R^n)\). Then the inverse operator is \(b(x,D)\) with \(b\in M^{\infty,1}(\mathbb R^{2n})\). So by \unitnumber{ma:pseudodifferential-operators-with-symbols-in-m-infty-1-form-an-algebra-of-bounded-operator}{Theorem}(b) \(a(x,D)\) is also invertible in all spaces \(M^{p,q}(\mathbb R^n)\).
+\end{corollary}
+\unitrefs{\cite{MA.2.12:Sjo95}}
+\begin{proof}
+First let \(M=(m_{\lambda\mu})\) be a matrix with indices in \(\mathbb Z^d\) and \(|m_{\lambda\mu}|\le h(\lambda-\mu)\) for a sequence \(h\in\ell^1(\mathbb Z^d)\). If \(M\) is invertible in \(\ell^2(\mathbb Z^d)\), then \(M^{-1}\) has the same property. For let \(U_\theta\) be the multiplication by \(e^{i\langle\lambda,\theta\rangle}\). Then \(U_\theta MU_\theta^{-1}=\sum_\kappa e^{i\langle\kappa,\theta\rangle}M_\kappa\), where \(M_\kappa\) contains only the elements with \(\lambda-\mu=\kappa\), and \(\|M_\kappa\|\le h(\kappa)\). We use \unitnumber{ma:wiener-s-lemma-for-fourier-series-with-values-in-a-banach-algebra}{Lemma} and get a bound for the diagonals of \(M^{-1}\).
+
+There are a lattice \(\Lambda\) and a function \(g\in\mathcal S(\mathbb R^n)\) such that
+\[
+f=\sum_{\lambda\in\Lambda}(f,\pi(\lambda)g)\,\pi(\lambda)g\qquad(f\in L^2(\mathbb R^n)) .
+\]
+For by \unitnumber{ma:the-dual-window-of-a-gabor-frame-is-as-good-as-the-window}{Theorem}(a) we can take \(g=S_{g_0,g_0}^{-1/2}g_0\) with \(g_0\in\mathcal S\) and small cells. Let \(Cf\) be the sequence of the numbers \((f,\pi(\lambda)g)\). Then \(C^*C=1\), and \(P=CC^*\) is a projection. For \(A=a(x,D)\) let \(M_A=CAC^*+1-P\). We have \(M_AM_{A^{-1}}=1\). The elements of the matrix \(M_A\) are \((A\pi(\mu)g,\pi(\lambda)g)\) and the elements of \(1-P\). By \unitnumber{ma:pseudodifferential-operators-with-symbols-in-m-infty-1-form-an-algebra-of-bounded-operator}{Theorem}(a) they are at most \(H(\lambda-\mu)\). By (3) in \sectionnumber{ma:MA.2.12:n-wavepackets} we can choose \(H\) such that the largest values of \(H\) on the unit cubes have a finite sum. So the first step can be used for \(M_A\). The elements \((A^{-1}\pi(\mu)g,\pi(\lambda)g)\) of \(M_{A^{-1}}\) have a bound of the same kind. If we insert the formula for \(f\) on both sides of \(A^{-1}\), then we get the bound for \((A^{-1}\pi(w)g,\pi(z)g)\) that we need in \unitnumber{ma:pseudodifferential-operators-with-symbols-in-m-infty-1-form-an-algebra-of-bounded-operator}{Theorem}(a).
+\end{proof}
+
+The coefficients of \(S\) and \(S^{-1}\) also show what happens if we change the lattice.
+
+\begin{theorem}[{A Gabor frame with a window in \(M^1\) remains a frame for nearby lattices (Feichtinger and Kaiblinger)}\unittag{0KXT}]\label{ma:a-gabor-frame-with-a-window-in-m-1-remains-a-frame-for-nearby-lattices}
+Let \(g\in M^1\), and let \((\pi(\lambda)g)_{\lambda\in\Lambda}\) be a frame. There is \(\varepsilon>0\) such that \((\pi(B\lambda)g_1)_{\lambda\in\Lambda}\) is a frame for all real \(2n\times2n\) matrices \(B\) with \(\|B-1\|<\varepsilon\) and all \(g_1\in M^1\) with \(\|g_1-g\|_{M^1}<\varepsilon\). In particular \(|\Lambda|<(2\pi)^n\).
+\end{theorem}
+\unitrefs{\cite{MA.2.12:FeKa04}}
+\begin{proof}
+For every invertible \(B\) there is exactly one matrix \(B'\) with \([Bz,B'w]=[z,w]\) for all \(z\) and \(w\). Then \((B\Lambda)^\circ=B'\Lambda^\circ\), and \(B'\to1\) for \(B\to1\). By \unitnumber{ma:the-dual-window-of-a-gabor-frame-is-as-good-as-the-window}{Theorem} and its proof \(S=\sum c_\mu\pi(\mu)\) and \(S^{-1}=\sum d_\mu\pi(\mu)\) with \(\sum|c_\mu|+\sum|d_\mu|<\infty\), where \(\mu\in\Lambda^\circ\). By \unitnumber{ma:dual-windows-of-gabor-frames-and-the-bound-for-the-volume-of-the-cells}{Theorem}(c) the operator that belongs to the new family is
+\[
+S_1=\sum_{\mu\in\Lambda^\circ}c_\mu'\,\pi(B'\mu),\qquad c_\mu'=\frac{(2\pi)^n}{|B\Lambda|}\,(g_1,\pi(B'\mu)g_1) .
+\]
+We show that \(\sum|c_\mu'-c_\mu|\to0\) for \(B\to1\) and \(g_1\to g\). By \unitnumber{ma:the-smallest-space-m-1-that-is-invariant-under-translations-and-modulations}{Theorem}(d) a small change of \(g\) alone changes \((c_\mu')\) only a little in \(\ell^1\), uniformly for all \(B\) near \(1\). For \(g_1=g\) every term converges to \(0\), and by the same theorem the sums over \(|\mu|\ge R\) tend to \(0\) for \(R\to\infty\), uniformly in \(B\).
+
+Let \(R_1=\sum d_\mu\pi(B'\mu)\). By (1) in \sectionnumber{ma:MA.2.12:n-wavepackets} we have
+\[
+S_1R_1=\sum_{\mu,\nu\in\Lambda^\circ}c_\mu'\,d_\nu\,\theta'(\mu,\nu)\,\pi(B'(\mu+\nu))
+\]
+with numbers \(\theta'(\mu,\nu)\) of absolute value \(1\). For \(B\to1\) they converge to the numbers \(\theta(\mu,\nu)\) that belong to \(B=1\). Since \(SS^{-1}=1\), the sum of the numbers \(c_\mu d_\nu\theta(\mu,\nu)\) with \(\mu+\nu=\kappa\) is \(1\) for \(\kappa=0\) and \(0\) for all other \(\kappa\). Therefore
+\[
+\|S_1R_1-1\|\le\sum_{\mu,\nu\in\Lambda^\circ}|c_\mu'\theta'(\mu,\nu)-c_\mu\theta(\mu,\nu)|\,|d_\nu| .
+\]
+The right side tends to \(0\). If it is smaller than \(1\), then \(S_1\) is surjective. Since \(S_1\) is selfadjoint, it is then invertible, and we have a frame.
+
+If \(|\Lambda|=(2\pi)^n\), then \(B=1+\delta\) with a small number \(\delta>0\) would give a frame with \(|B\Lambda|>(2\pi)^n\). This is impossible by \unitnumber{ma:dual-windows-of-gabor-frames-and-the-bound-for-the-volume-of-the-cells}{Theorem}(b).
+\end{proof}
+
+\subsection*{Gaussian functions}
+
+\begin{theorem}[{Gaussian functions give a Gabor frame exactly for cells smaller than \(2\pi\)}\unittag{0KXU}]\label{ma:gaussian-functions-give-a-gabor-frame-exactly-for-cells-smaller-than-2-pi}
+Let \(\Lambda\subset\mathbb R^2\) be a lattice.
+\begin{enumerate}
+\item[(a)] \textup{(Lyubarskii; Seip and Wallst\'en)} Let \(g(t)=e^{-t^2/2}\). The family \((\pi(\lambda)g)_{\lambda\in\Lambda}\) is a frame of \(L^2(\mathbb R)\) if and only if \(|\Lambda|<2\pi\).
+\item[(b)] \textup{(Gr\"ochenig and Lyubarskii)} Let \(g(t)=P(t)e^{-t^2/2}\) with a polynomial \(P\) of degree \(N\). If \(|\Lambda|<\frac{2\pi}{N+1}\), then \((\pi(\lambda)g)_{\lambda\in\Lambda}\) is a frame of \(L^2(\mathbb R)\).
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{MA.2.12:Lyu92}; \cite{MA.2.12:SeWa92}; \cite{MA.2.12:GrLy09}; \cite{MA.2.12:Jan94}}
+\begin{proof}
+(a) For \(\gamma\in\mathcal S'(\mathbb R)\) and \(w=x-i\xi\) let \(B\gamma(w)\) be the value of \(\gamma\) at the function \(t\mapsto e^{-t^2/2+tw-w^2/4}\). This is an entire function of \(w\), and
+\[
+|V_g\gamma(x,\xi)|=e^{-|w|^2/4}\,|B\gamma(w)| .\tag{1}
+\]
+It is Bargmann's transformation in the variable \(\frac w{\sqrt2}\). By \unitnumber{ma:bargmann-s-transform}{Theorem} the functions \(B\gamma\) with \(\gamma\in L^2\) are the entire functions \(E\) for which \(e^{-|w|^2/4}E\) is in \(L^2(\mathbb C)\), and those with \(\gamma\in\mathcal S\) the ones for which it is rapidly decreasing.
+
+By \unitnumber{ma:dual-windows-of-gabor-frames-and-the-bound-for-the-volume-of-the-cells}{Theorem}(a) we look for \(\gamma\) such that \(B\gamma\) vanishes at all points of \(\Lambda^\circ\setminus\{0\}\), but not at \(0\). For \(n=1\) we have \(\Lambda^\circ=\frac{2\pi}{|\Lambda|}\Lambda\) and \(|\Lambda^\circ|=\frac{4\pi^2}{|\Lambda|}\). We regard \(\Lambda^\circ\) as a lattice in \(\mathbb C\). By a rotation we may assume that it is generated by \(\omega_1>0\) and \(\omega_2\) with \(\operatorname{Im}\omega_2>0\). Then \(|\Lambda^\circ|=\omega_1\operatorname{Im}\omega_2\). Let \(\zeta=e^{2\pi iw/\omega_1}\), \(Q=e^{2\pi i\omega_2/\omega_1}\) and
+\[
+\vartheta(w)=\sin\frac{\pi w}{\omega_1}\,\prod_{j=1}^\infty(1-Q^j\zeta)(1-Q^j\zeta^{-1}) .
+\]
+Since \(|Q|<1\), the product converges. The zeros of \(\vartheta\) are the points of \(\Lambda^\circ\), and they are simple. We have \(\vartheta(w+\omega_1)=-\vartheta(w)\). If we replace \(w\) by \(w+\omega_2\), then \(\zeta\) becomes \(Q\zeta\), and a comparison of the factors gives \(|\vartheta(w+\omega_2)|=|Q|^{-1/2}|\zeta|^{-1}|\vartheta(w)|\). Therefore the function
+\[
+\Theta(w)=|\vartheta(w)|\,\exp\Bigl(-\frac{\pi(\operatorname{Im}w)^2}{|\Lambda^\circ|}\Bigr)
+\]
+is periodic with respect to \(\Lambda^\circ\). It is bounded, and it vanishes only at the points of \(\Lambda^\circ\). Let \(\kappa=\frac\pi{2|\Lambda^\circ|}\) and \(E_0(w)=\frac1w\,\vartheta(w)\,e^{\kappa w^2}\). This is an entire function with \(E_0(0)\ne0\) that vanishes on \(\Lambda^\circ\setminus\{0\}\), and
+\[
+|E_0(w)|=\frac{\Theta(w)}{|w|}\,e^{\kappa|w|^2} .
+\]
+
+If \(|\Lambda|<2\pi\), then \(|\Lambda^\circ|>2\pi\) and \(\kappa<\frac14\). So \(E_0=B\gamma\) with \(\gamma\in\mathcal S\). A multiple of \(\gamma\) satisfies the condition in \unitnumber{ma:dual-windows-of-gabor-frames-and-the-bound-for-the-volume-of-the-cells}{Theorem}(a), and we have a frame.
+
+If we have a frame, then \(|\Lambda|\le2\pi\) by \unitnumber{ma:dual-windows-of-gabor-frames-and-the-bound-for-the-volume-of-the-cells}{Theorem}(b). Suppose that \(|\Lambda|=2\pi\). Then \(\kappa=\frac14\). By \unitnumber{ma:dual-windows-of-gabor-frames-and-the-bound-for-the-volume-of-the-cells}{Theorem}(a) there is \(\gamma\in L^2\) such that \(E=B\gamma\) vanishes on \(\Lambda^\circ\setminus\{0\}\) and \(E(0)\ne0\). So \(E/E_0\) is an entire function. Since \(\gamma\in L^2\), the function \(e^{-|w|^2/4}|E(w)|\) tends to \(0\) at infinity. On the points whose distance from \(\Lambda^\circ\) is larger than a small number \(\Theta\) has a positive lower bound, and so \(|E/E_0|\le\varepsilon(|w|)\,|w|\) with \(\varepsilon(r)\to0\). By the maximum principle this is true for all \(w\), up to a constant factor. So \(E/E_0\) is constant. But \(e^{-|w|^2/4}|E_0(w)|=\Theta(w)|w|^{-1}\) is not in \(L^2(\mathbb C)\), and this is a contradiction.
+
+(b) For \(j\ge0\) the derivative of order \(j\) of \(e^{w^2/4}B\gamma(w)\) is the value of \(\gamma\) at the function \(t^je^{-t^2/2+tw}\). So for \(w=x-i\xi\) we have
+\[
+(\gamma,\pi(x,\xi)g)=e^{-x^2/2}\,\overline P(\partial_w-x)\bigl(e^{w^2/4}B\gamma(w)\bigr) ,
+\]
+where \(\overline P\) is the polynomial with the conjugate coefficients, and \(x\) is a constant for the derivative \(\partial_w\). If \(|\Lambda|<\frac{2\pi}{N+1}\), then \((N+1)\kappa<\frac14\). So there is \(\gamma\in\mathcal S\) with \(B\gamma(w)=\frac1w\bigl(\vartheta(w)e^{\kappa w^2}\bigr)^{N+1}\). This function has zeros of order \(N+1\) at the points of \(\Lambda^\circ\setminus\{0\}\) and a zero of order \(N\) at \(0\). So \((\gamma,\pi(\mu)g)=0\) for \(\mu\in\Lambda^\circ\setminus\{0\}\), and \((\gamma,g)\ne0\).
+\end{proof}
+
+For \(|\Lambda|<2\pi\) we have found a dual window with
+\[
+|V_g\gamma(x,\xi)|=c\,\frac{\Theta(w)}{|w|}\,e^{-(\frac14-\kappa)|w|^2}\qquad(w=x-i\xi) .
+\]
+For \(|\Lambda|\to2\pi\) it decreases more and more slowly. By \unitnumber{ma:frames-for-a-lattice-correspond-to-riesz-sequences-for-the-adjoint-lattice}{Theorem} for the lattice \(\Lambda^\circ\) the functions \(\pi(\lambda)g\) with \(g(t)=e^{-t^2/2}\) are a Riesz basis of their closed linear span if and only if \(|\Lambda|>2\pi\).
+
+\subsection*{The limit case}
+
+\begin{theorem}[{A Riesz basis of wave packets has a badly localized window (Balian; Low)}\unittag{0KXV}]\label{ma:a-riesz-basis-of-wave-packets-has-a-badly-localized-window}
+Let \(\alpha\beta=2\pi\) and \(g\in L^2(\mathbb R^n)\), and let the functions \(\pi(\alpha k,\beta l)g\) with \(k,l\in\mathbb Z^n\) be a Riesz basis of \(L^2(\mathbb R^n)\). Then \(g\notin M^1\), and for \(j=1,\dots,n\)
+\[
+\int t_j^2|g(t)|^2\,dt\cdot\int\xi_j^2|\hat g(\xi)|^2\,d\xi=\infty .
+\]
+\end{theorem}
+\unitrefs{\cite{MA.2.12:Bal81}; \cite{MA.2.12:Low85}; \cite{MA.2.12:Dau90}; \cite{MA.2.12:Bat88}; \cite{MA.2.12:DaJa93}}
+\begin{proof}
+For \(f\in L^2(\mathbb R^n)\) let \(Zf(t,\xi)=\sum_{k\in\mathbb Z^n}f(t-\alpha k)e^{i\alpha\langle k,\xi\rangle}\) be the \emph{Zak transform}. For the unit vectors \(e_j\) we have
+\[
+Zf(t+\alpha e_j,\xi)=e^{i\alpha\xi_j}\,Zf(t,\xi),\qquad Zf(t,\xi+\beta e_j)=Zf(t,\xi) .\tag{2}
+\]
+Let \(R=[0,\alpha]^n\times[0,\beta]^n\). By Parseval's formula \(\beta^{-n/2}Z\) is a unitary map from \(L^2(\mathbb R^n)\) onto \(L^2(R)\). Since \(\alpha\beta=2\pi\), the Zak transform of \(\pi(\alpha k,\beta l)g\) is \(E_{kl}\,Zg\) with \(E_{kl}(t,\xi)=e^{i\beta\langle l,t\rangle-i\alpha\langle k,\xi\rangle}\). So \((f,\pi(\alpha k,\beta l)g)\) is the integral of \(\beta^{-n}Zf\,\overline{E_{kl}\,Zg}\) over \(R\), and by Parseval's formula the sum of the squares of these numbers is \((\frac\alpha\beta)^n\int_R|Zf|^2|Zg|^2\,dt\,d\xi\). Hence we have a frame if and only if \(G=Zg\) satisfies \(c\le|G|\le C\) almost everywhere with positive numbers \(c\) and \(C\).
+
+If \(g\in M^1\), then \(G\) is continuous by \unitnumber{ma:the-smallest-space-m-1-that-is-invariant-under-translations-and-modulations}{Theorem}(b). So \(G=e^\psi\) with a continuous function \(\psi\) on \(\mathbb R^{2n}\). By (2) the numbers \(\psi(t+\alpha e_1,\xi)-\psi(t,\xi)-i\alpha\xi_1\) and \(\psi(t,\xi+\beta e_1)-\psi(t,\xi)\) do not depend on \((t,\xi)\). We compute \(\psi(t+\alpha e_1,\xi+\beta e_1)-\psi(t,\xi)\) in two ways and get \(i\alpha(\xi_1+\beta)=i\alpha\xi_1\), which is false.
+
+Now suppose that \(\partial_jg\) and \(t_jg\) belong to \(L^2\). Then \(\partial_{t_j}G=Z(\partial_jg)\) and \(\partial_{\xi_j}G=i(t_jG-Z(t_jg))\) are locally square integrable. So for almost all values of the other variables \(G\) is in \(W^{1,2}_{\rm loc}(\mathbb R^2)\) as a function of \(t_j\) and \(\xi_j\), and so is \(\frac1G\). We fix such values and write \(t\) and \(\xi\) for \(t_j\) and \(\xi_j\). The differential form \(\omega=\frac1G\,dG\) has coefficients in \(L^2_{\rm loc}\), and it is closed, because \(d\omega=d(\frac1G)\wedge dG=-\frac1{G^2}\,dG\wedge dG=0\). By regularization the integral of \(\omega\) over the boundary of \([t,t+\alpha]\times[\xi,\xi+\beta]\) is \(0\) for almost all \((t,\xi)\). By (2) the coefficients of \(\omega\) are periodic, up to the summand \(i\alpha\,d\xi\) if we replace \(t\) by \(t+\alpha\). So the integral is \(i\alpha\beta=2\pi i\), and this is a contradiction.
+\end{proof}
+
+The function \(g=\alpha^{-1/2}1_{[0,\alpha]}\) gives even an orthonormal basis, but \(\hat g\) decreases only like \(\frac1{|\xi|}\).
+
+For \(n=1\) the second statement is true for all lattices \(\Lambda\) with \(|\Lambda|=2\pi\). For let \(U_c\) be the multiplication by \(e^{ict^2/2}\). Then \(U_c\pi(x,\xi)U_c^{-1}\) is a multiple of \(\pi(x,\xi+cx)\), and by (1) in \sectionnumber{ma:MA.2.12:n-wavepackets} the Fourier transformation exchanges \(x\) and \(\xi\) up to a sign. With at most two operators \(U_c\) and with Fourier transformations we can change \(\Lambda\) into a lattice \(\alpha\mathbb Z\times\beta\mathbb Z\). If \(tg\) and \(g'\) belong to \(L^2\), then the same is true for \(U_cg\) and \(\hat g\).
+
+\subsection*{Wilson bases}
+
+If we take sines and cosines in place of the functions \(e^{i\beta lt}\), then there are orthonormal bases with good functions \(g\). We begin with a lattice whose cells have half of the volume that a basis would need.
+
+\begin{theorem}[{Orthonormal bases of sines and cosines times translates of one good function (Daubechies, Jaffard and Journ\'e)}\unittag{0KXW}]\label{ma:orthonormal-bases-of-sines-and-cosines-times-translates-of-one-good-function}
+Let \(\Lambda=\frac12\mathbb Z\times2\pi\mathbb Z\), and let \(g\in L^2(\mathbb R)\) be a function with \(g(-t)=\overline{g(t)}\) and \(\sum_{\lambda\in\Lambda}|(f,\pi(\lambda)g)|^2=2\|f\|^2\) for all \(f\in L^2(\mathbb R)\). Then the following functions are an orthonormal basis of \(L^2(\mathbb R)\), where \(k\in\mathbb Z\) and \(l\ge1\):
+\[
+g(t-k),\qquad\begin{cases}\sqrt2\,g(t-\frac k2)\cos(2\pi lt)&\text{for even }k+l,\\[2pt]\sqrt2\,g(t-\frac k2)\sin(2\pi lt)&\text{for odd }k+l.\end{cases}
+\]
+There is such a function \(g\) in \(\mathcal S(\mathbb R)\).
+\end{theorem}
+\unitrefs{\cite{MA.2.12:DJJ91}}
+\begin{proof}
+It is enough to show that all these functions have the norm \(1\), and that the sum of the squares of the coefficients of \(f\) is \(\|f\|^2\) for all \(f\in C_c^\infty(\mathbb R)\). We have \(|\Lambda|=\pi\) and \(\Lambda^\circ=\mathbb Z\times4\pi\mathbb Z\). By \unitnumber{ma:dual-windows-of-gabor-frames-and-the-bound-for-the-volume-of-the-cells}{Theorem}(a) with \(\gamma=\frac12g\) we get \(\|g\|=1\) and \(\int|g(t)|^2e^{4\pi ilt}\,dt=0\) for \(l\ne0\). So all functions have the norm \(1\).
+
+Let \(c_{kl}=(f,\pi(\frac k2,2\pi l)g)\) for \(k,l\in\mathbb Z\). The squares of the coefficients of \(f\) are \(|c_{2k,0}|^2\), and \(\frac12|c_{kl}+(-1)^{k+l}c_{k,-l}|^2\) for \(l\ge1\). Their sum is
+\[
+\frac12\sum_{k,l\in\mathbb Z}|c_{kl}|^2+\frac12\sum_{k,l\in\mathbb Z}(-1)^{k+l}c_{kl}\,\overline{c_{k,-l}} .
+\]
+The first term is \(\|f\|^2\). We have to show that the second one is \(0\). The numbers \(c_{kl}\) are the Fourier coefficients of the function \(a_k(t)=\sum_jf(t+j)\,\overline{g(t+j-\frac k2)}\) with the period \(1\), and \(\overline{c_{k,-l}}\) those of \(\overline{a_k}\). So
+\[
+\begin{split}
+\sum_l(-1)^lc_{kl}\,\overline{c_{k,-l}}&=\int_0^1a_k(t)\,\overline{a_k(\tfrac12-t)}\,dt\\
+&=\sum_j\int f(t)\,\overline{f(j+\tfrac12-t)}\;\overline{g(t-\tfrac k2)}\,g(j+\tfrac12-t-\tfrac k2)\,dt .
+\end{split}
+\]
+By the symmetry of \(g\) the last factor is the conjugate of \(g(t-j-\frac12+\frac k2)\). We multiply by \((-1)^k\) and add over \(k\). For every \(j\) we get the sum over \(k\) of the numbers
+\[
+(-1)^k\;\overline{g(t-\tfrac k2)\,g(t-\tfrac{2j+1-k}2)} .
+\]
+If we replace \(k\) by \(2j+1-k\), then the two factors are exchanged and the sign changes. So the sum is \(0\). All sums and integrals converge absolutely, because \(f\) has compact support and \(\sum_k|g(t-\frac k2)|^2\) is locally integrable.
+
+To find \(g\) in \(\mathcal S\) we begin with \(g_0=e^{-t^2/2}\). By \unitnumber{ma:gaussian-functions-give-a-gabor-frame-exactly-for-cells-smaller-than-2-pi}{Theorem} it gives a frame for \(\Lambda\), and we take \(g=\sqrt2\,S^{-1/2}g_0\) with \(S=S_{g_0,g_0}\). By \unitnumber{ma:the-dual-window-of-a-gabor-frame-is-as-good-as-the-window}{Theorem} \(g\in\mathcal S\). The operator \(S\) commutes with \(f(t)\mapsto f(-t)\) and with \(f\mapsto\overline f\), because \(\Lambda\) is symmetric. So \(g\) is real and even.
+\end{proof}
+
+Let \(g\in M^1\). By \unitnumber{ma:the-dual-window-of-a-gabor-frame-is-as-good-as-the-window}{Theorem}(b) the coefficients with respect to this basis give an isomorphism of \(M^p(\mathbb R)\) onto \(\ell^p\) for \(1\le p\le\infty\). So for \(p<\infty\) it is an unconditional basis of \(M^p(\mathbb R)\). The products of such functions in \(n\) variables are an orthonormal basis of \(L^2(\mathbb R^n)\) with the same properties for \(M^p(\mathbb R^n)\).
+
+\subsection*{Which functions give frames?}
+
+For most functions \(g\) it is not known for which \(\alpha\) and \(\beta\) the family \(\pi(\alpha k,\beta l)g\) is a frame. In 2026 there was much progress. For all continuous integrable totally positive functions \(g\) in one variable, such as \(e^{-|t|}\) and \(\frac1{\cosh t}\), the condition is \(\alpha\beta<2\pi\) \cite{MA.2.12:DGLS26}. For \(g=te^{-t^2/2}\) the values \(\frac{\alpha\beta}{2\pi}=1-\frac1N\) with \(N=2,3,\dots\) have to be excluded, too, and no others \cite{MA.2.12:FaPe26}. The Gaussian functions are the only functions with a continuous Zak transform that give a frame for every set of wave packets with a sufficient density in the plane \cite{MA.2.12:BeMi26}. For every lattice with \(|\Lambda|\le(2\pi)^n\) there is a function in \(L^2(\mathbb R^n)\) that gives a frame \cite{MA.2.12:Bek04}, but for \(n\ge2\) there are lattices with \(|\Lambda|<(2\pi)^n\) for which no function in \(M^1\) gives a frame \cite{MA.2.12:DLT26}.
+
+Can finitely many wave packets \(\pi(z_1)g,\dots,\pi(z_N)g\) with different \(z_j\) and \(g\ne0\) be linearly dependent? If the \(z_j\) belong to a lattice as in \unitnumber{ma:a-riesz-basis-of-wave-packets-has-a-badly-localized-window}{Theorem}, then this is not possible. For \(\sum c_j\pi(z_j)g=0\) means that \(P\cdot Zg=0\) with a trigonometric polynomial \(P\ne0\), and so \(Zg=0\) almost everywhere. Linnell \cite{MA.2.12:Lin99} proved this for all lattices. Heil, Ramanathan and Topiwala \cite{MA.2.12:HRT96} proved it for \(N\le3\) and conjectured that it is true for all \(z_j\). In August 2026 Faulhuber, Petersen, van Velthoven and Voigtlaender \cite{MA.2.12:FPVV26} found a function \(g\in\mathcal S(\mathbb R)\) and twelve points for which it is false. By \cite{MA.2.12:DDSW26} there are also four such points.
+
+\subsection*{Notes}
+For \unitnumber{ma:the-dual-window-of-a-gabor-frame-is-as-good-as-the-window}{Theorem} see \cite{MA.2.12:Jan95} for \(g\in\mathcal S\) and Gr\"ochenig and Leinert \cite{MA.2.12:GrLe04} for \(g\in M^1\). \unitnumber{ma:wiener-s-lemma-for-fourier-series-with-values-in-a-banach-algebra}{Lemma} is due to Bochner and Phillips \cite{MA.2.12:BoPh42}, and its use for matrices to Baskakov \cite{MA.2.12:Bas90}. \unitnumber{ma:the-inverse-of-an-operator-with-symbol-in-m-infty-1-has-such-a-symbol}{Corollary} is in \cite{MA.2.12:Sjo95}. \unitnumber{ma:a-gabor-frame-with-a-window-in-m-1-remains-a-frame-for-nearby-lattices}{Theorem} is from \cite{MA.2.12:FeKa04}.
+
+Daubechies and Grossmann conjectured \unitnumber{ma:gaussian-functions-give-a-gabor-frame-exactly-for-cells-smaller-than-2-pi}{Theorem}(a). Lyubarskii \cite{MA.2.12:Lyu92} and Seip and Wallst\'en \cite{MA.2.12:SeWa92} proved it, also for sets that are not lattices. The proof of \unitnumber{ma:gaussian-functions-give-a-gabor-frame-exactly-for-cells-smaller-than-2-pi}{Theorem}(a) with a dual window is similar to a proof of Janssen \cite{MA.2.12:Jan94}. For Hermite functions part (b) is from \cite{MA.2.12:GrLy09}, with the same method. For \(g=te^{-t^2/2}\) the bound is the best one. The theorem of Balian and Low is in \cite{MA.2.12:Bal81} and \cite{MA.2.12:Low85} for orthonormal bases. Both proofs had a gap, which was closed by Coifman, Daubechies and Semmes, also for Riesz bases; see \cite{MA.2.12:Dau90}. A short proof for orthonormal bases is due to Battle \cite{MA.2.12:Bat88}, and Daubechies and Janssen \cite{MA.2.12:DaJa93} extended it to Riesz bases. For \(n\) variables see \cite{MA.2.12:GHHK02}, and for a form with the best constant \cite{MA.2.12:Kam26}. The bases in \unitnumber{ma:orthonormal-bases-of-sines-and-cosines-times-translates-of-one-good-function}{Theorem} were suggested by the physicist Wilson and constructed in \cite{MA.2.12:DJJ91}. That they are bases of modulation spaces was shown in \cite{MA.2.12:FGW92}.
+
+\section[{The multiplier theorem of Beurling and Malliavin\finmark}]{The multiplier theorem of Beurling and Malliavin}\label{ma:MA.2.12:n-beurlingmalliavin}
+
+How fast can a function on \(\mathbb R\) decrease if its spectrum is contained in a short interval? It cannot decrease too fast. If \(f\ne0\) belongs to \(L^2(\mathbb R)\) and \(\hat f=0\) on a half-line, then
+\[
+\int\frac{\bigl|\log|f(x)|\bigr|}{1+x^2}\,dx<\infty .\tag{1}
+\]
+So \(|f|\le e^{-\omega}\) is only possible if the integral of \(\frac{\omega(x)}{1+x^2}\) is finite. The theorem of Beurling and Malliavin says that for regular functions \(\omega\) this condition is also sufficient, and that the interval can be as short as we want. It is one of the deepest theorems on functions of one variable. The original proof solves a minimum problem in a Hilbert space. We give a short version of it. We minimize an energy for each dyadic part of \(\omega\) separately, and then we put the parts together. In this way we get the theorem for all functions \(\omega\) that satisfy a condition on their energy (\unitnumber{ma:the-multiplier-theorem-for-functions-of-finite-energy}{Theorem}).
+
+The inequality (1) is a part of \unitnumber{ma:the-absolute-values-of-functions-whose-spectrum-lies-in-a-half-line}{Theorem}. For we can translate the spectrum, and if \(\hat f=0\) on \((c,\infty)\), then we replace \(f\) by \(\overline f\).
+
+\begin{theorem}[{Functions with spectrum in a short interval and a given rate of decrease (Beurling and Malliavin)}\unittag{0KXX}]\label{ma:functions-with-spectrum-in-a-short-interval-and-a-given-rate-of-decrease}
+Let \(\omega\ge0\) be a function on \(\mathbb R\) with \(\int\frac{\omega(x)}{1+x^2}\,dx<\infty\). We suppose that one of the following conditions holds:
+\begin{enumerate}
+\item[(a)] \(|\omega(x)-\omega(y)|\le\lambda|x-y|\) for all \(x\) and \(y\), with some number \(\lambda\);
+\item[(b)] \(\omega=\log^+|F|\), where \(F\) is an entire function with \(|F(z)|\le Ce^{a|z|}\) for some numbers \(a\) and \(C\).
+\end{enumerate}
+Then for all \(\sigma>0\) and \(m\ge0\) there is a function \(f\ne0\) with spectrum in \([0,\sigma]\) and \(|f(x)|\le(1+|x|)^{-m}e^{-\omega(x)}\) for all \(x\in\mathbb R\).
+\end{theorem}
+\unitrefs{\cite{MA.2.12:BeMa62}}
+
+If we exchange the roles of \(x\) and \(\xi\), then the theorem says that there are smooth functions \(\ne0\) with support in a given interval, however short, whose Fourier transform is at most \(e^{-\omega}\). For we can use it for \(\omega\) and for \((1+x^2)^{1/4}\), which satisfies (a), with \(\frac\sigma2\) in place of \(\sigma\), and multiply the two functions. In (b) the function \(fF\) belongs to \(L^2\), and its spectrum is bounded. So every entire function of exponential type for which the integral of \(\frac{\log^+|F(x)|}{1+x^2}\) is finite is a quotient of two such functions that are bounded on \(\mathbb R\).
+
+Some regularity of \(\omega\) is necessary. Let \(\delta>0\), and let \(\omega(x)=|x|\) if there is an integer \(k\) with \(|x-\delta k|<e^{-|x|}\), and \(\omega(x)=0\) for all other \(x\). Then the integral of \(\frac{\omega(x)}{1+x^2}\) is finite. Let the spectrum of \(f\) be contained in \([0,\sigma]\) with \(\sigma<\frac{2\pi}\delta\), and let \(|f|\le e^{-\omega}\). Then \(|f(\delta k)|\le e^{-\delta|k|}\) for all \(k\), and so \(\delta\sum_kf(\delta k)e^{-i\delta k\xi}\) is a real analytic function of \(\xi\). By Poisson's formula it is equal to \(\sum_k\hat f(\xi+\frac{2\pi k}\delta)\), and this vanishes for \(\sigma<\xi<\frac{2\pi}\delta\). So it vanishes everywhere, and \(f=0\).
+
+\subsection*{The half-Laplacian}
+
+Let \(|D|\) be the operator with the multiplier \(|\xi|\). We have \(|D|h=\frac d{dx}Hh\) with the Hilbert transform \(H\). For \(\varphi\in C_c^\infty(\mathbb R)\) the function \((1+x^2)\,|D|\varphi(x)\) is bounded. So \(|D|h\) is defined as a distribution by \(\langle|D|h,\varphi\rangle=\int h\,|D|\varphi\,dx\) if \(\frac{h(t)}{1+t^2}\) is integrable. In an open set where \(h\) is twice continuously differentiable we have
+\[
+|D|h(x)=\frac1\pi\int\frac{h(x)-h(t)}{(x-t)^2}\,dt=\frac1\pi\int_0^\infty\frac{2h(x)-h(x+t)-h(x-t)}{t^2}\,dt ,\tag{2}
+\]
+where the first integral is a principal value. The \emph{energy} of a real function \(h\in L^2(\mathbb R)\) is
+\[
+\mathcal E(h)=\frac1{2\pi}\int|\xi|\,|\hat h(\xi)|^2\,d\xi=\frac1{2\pi}\iint\frac{(h(x)-h(y))^2}{(x-y)^2}\,dx\,dy .\tag{3}
+\]
+Let \(\mathcal E(h,g)\) be the corresponding bilinear form. If \(\mathcal E(h)<\infty\) and \(\varphi\in C_c^\infty(\mathbb R)\), then \(\mathcal E(h,\varphi)=\langle|D|h,\varphi\rangle\). We divide the first integral for \(\|h\|_{L^2}^2=\frac1{2\pi}\int|\hat h|^2\,d\xi\) at \(|\xi|=R\) and get \(\|h\|_{L^2}^2\le\frac R\pi\|h\|_{L^1}^2+\frac1R\,\mathcal E(h)\). The best choice of \(R\) gives
+\[
+\|h\|_{L^2}^2\le\frac2{\sqrt\pi}\,\|h\|_{L^1}\,\mathcal E(h)^{1/2} .\tag{4}
+\]
+
+Since \(\hat P_y(\xi)=e^{-y|\xi|}\), we have \(\frac\partial{\partial y}P_y=-|D|P_y\). If \(\frac{h(t)}{1+t^2}\) is integrable and \(|D|h\ge-\varepsilon\), then
+\[
+\frac\partial{\partial y}(P_y*h)\le\varepsilon\qquad(y>0) .\tag{5}
+\]
+For let \(\chi_0\in C_c^\infty(\mathbb R)\) with \(0\le\chi_0\le1\) and \(\chi_0=1\) near \(0\), and let \(\varphi_R(t)=\chi_0(\frac tR)\,P_y(x-t)\). For \(R\ge1\) the functions \((1+t^2)\varphi_R\) and \((1+t^2)^2\varphi_R''\) are uniformly bounded, and by (2) so are the functions \((1+t^2)\,|D|\varphi_R\). For \(R\to\infty\) they converge to \((1+t^2)\,|D|P_y(x-t)\). So \(\frac\partial{\partial y}(P_y*h)(x)=-\lim\int h\,|D|\varphi_R\,dt\le\varepsilon\lim\int\varphi_R\,dt=\varepsilon\).
+
+\begin{lemma}[{The energy of a Lipschitz function is bounded by its integral}\unittag{0KXY}]\label{ma:the-energy-of-a-lipschitz-function-is-bounded-by-its-integral}
+Let \(\omega\ge0\) have compact support and \(|\omega(x)-\omega(y)|\le\lambda|x-y|\). Then \(\mathcal E(\omega)\le\frac{4\lambda}\pi\int\omega\,dx\).
+\end{lemma}
+\begin{proof}
+Let \(m(x,y)=\max(\omega(x),\omega(y))\). The pairs with \(\lambda|x-y|\le m(x,y)\) contribute at most \(\lambda^2\) times their measure, and this measure is at most \(2\int\frac2\lambda\,\omega(x)\,dx\). For the other pairs we use \((\omega(x)-\omega(y))^2\le\omega(x)^2+\omega(y)^2\). For fixed \(x\) the integral of \((x-y)^{-2}\) over \(\lambda|x-y|>\omega(x)\) is \(\frac{2\lambda}{\omega(x)}\). So these pairs contribute at most \(4\lambda\int\omega\,dx\). The sum of both parts is \(8\lambda\int\omega\,dx\), and we divide by \(2\pi\).
+\end{proof}
+
+\begin{lemma}[{The commutator of \(|D|\) with a cutoff function}\unittag{0KXZ}]\label{ma:the-commutator-of-d-with-a-cutoff-function}
+There is an absolute number \(C\) with the following property. Let \(r,q,\varepsilon>0\), let \(h\in L^1(\mathbb R)\) with \(\|h\|_{L^1}\le qr^2\), and let \(|D|h\ge-\varepsilon\) in \((-2r,2r)\). Let \(\theta\in C_c^\infty(\mathbb R)\) have its support in \([-r,r]\), with \(|\theta'|\le\frac1r\) and \(|\theta''|\le\frac1{r^2}\). Then \(|D|(\theta h)-\theta\,|D|h\) is a function, and its absolute value is at most \(C(q+\sqrt{q\varepsilon})\).
+\end{lemma}
+\begin{proof}
+By Taylor's formula \(\theta(x)-\theta(t)=\theta'(x)(x-t)+\varrho(x,t)(x-t)^2\) with \(|\varrho|\le\frac1{2r^2}\). So (2) gives for \(h\in C_c^\infty(\mathbb R)\), and by continuity for \(h\in L^1(\mathbb R)\),
+\[
+|D|(\theta h)(x)=\theta(x)\,|D|h(x)+\theta'(x)\,Hh(x)+\frac1\pi\int\varrho(x,t)\,h(t)\,dt .\tag{6}
+\]
+Here \(Hh\) is the distribution \(\varphi\mapsto-\int h\,H\varphi\,dx\). The last term is at most \(q\). Let \(u=Hh\). In \((-2r,2r)\) we have \(u'=|D|h\ge-\varepsilon\). So \(u(t)+\varepsilon t\) is an increasing function there. We fix a function \(\varphi\ge0\) in \(C_c^\infty(\mathbb R)\) with support in \((0,1)\) and the integral \(1\). Let \(|x|<r\) and \(0<s\le r\). For \(x<t<x+s\) we have \(u(x)\le u(t)+\varepsilon s\). We multiply by \(\frac1s\varphi(\frac{t-x}s)\) and integrate over \(t\). Since \(H\) commutes with translations and dilations, we get
+\[
+u(x)\le\varepsilon s-\int h(t)\,(H\varphi)\bigl(\tfrac{t-x}s\bigr)\,\frac{dt}s\le\varepsilon s+\frac{C'qr^2}s .
+\]
+In the same way the points \(t\) with \(x-s<t<x\) give \(u(x)\ge-\varepsilon s-\frac{C'qr^2}s\). We take \(s=r\min(1,\sqrt{q/\varepsilon})\). Then \(|u(x)|\le(1+C')r(q+\sqrt{q\varepsilon})\), and \(|\theta'|\le\frac1r\).
+\end{proof}
+
+\subsection*{A minimum problem}
+
+\begin{lemma}[{An integrable majorant \(h\) with \(|D|h\ge-\varepsilon\) from a minimum problem}\unittag{0KY0}]\label{ma:an-integrable-majorant-h-with-d-h-ge-varepsilon-from-a-minimum-problem}
+Let \(\omega\in L^1(\mathbb R)\), \(\omega\ge0\), have finite energy, and let \(\varepsilon>0\). There is a function \(h\in L^1(\mathbb R)\) with finite energy and
+\[
+h\ge\omega,\qquad|D|h\ge-\varepsilon,\qquad\int h\,dx\le\int\omega\,dx+\frac1{4\varepsilon}\,\mathcal E(\omega) .
+\]
+\end{lemma}
+\begin{proof}
+Let \(\mathcal K\) be the convex set of all \(v\in L^1(\mathbb R)\) with \(\mathcal E(v)<\infty\) and \(v\ge\omega\), and let \(J(v)=\frac12\,\mathcal E(v)+\varepsilon\int v\,dx\). Let \(v_j\in\mathcal K\) be functions such that \(J(v_j)\) converges to the infimum of \(J\) on \(\mathcal K\). We have
+\[
+\tfrac18\,\mathcal E(v_i-v_j)=\tfrac12J(v_i)+\tfrac12J(v_j)-J\bigl(\tfrac12(v_i+v_j)\bigr) ,
+\]
+and this converges to \(0\) for \(i,j\to\infty\). The norms \(\|v_j\|_{L^1}\) are bounded. So by (4) the sequence converges in \(L^2(\mathbb R)\) to a function \(h\), and \(\mathcal E(v_j-h)\to0\). A subsequence converges almost everywhere. So \(h\ge\omega\), and by Fatou's lemma \(\int h\,dx\le\liminf\int v_j\,dx\). Therefore \(h\in\mathcal K\), and \(J(h)\) is the minimum.
+
+If \(\varphi\in C_c^\infty(\mathbb R)\) and \(\varphi\ge0\), then \(h+\tau\varphi\in\mathcal K\) for \(\tau>0\). So the derivative of \(J(h+\tau\varphi)\) at \(\tau=0\) is not negative, that is, \(\mathcal E(h,\varphi)+\varepsilon\int\varphi\,dx\ge0\). This means that \(|D|h\ge-\varepsilon\). For \(0<\tau<1\) also \(h+\tau(\omega-h)\in\mathcal K\). Therefore \(\mathcal E(h,\omega-h)+\varepsilon\int(\omega-h)\,dx\ge0\). So \(\varepsilon\int(h-\omega)\,dx\) is at most \(\mathcal E(h,\omega)-\mathcal E(h)\), and this is at most \(\frac14\,\mathcal E(\omega)\), because \(\mathcal E(h,\omega)^2\le\mathcal E(h)\,\mathcal E(\omega)\).
+\end{proof}
+
+Let \(\chi\in C_c^\infty(\mathbb R)\) be a function with \(\chi\ge0\), with \(\chi(x)=0\) outside of \(\frac12\le|x|\le2\) and \(\sum_{k\in\mathbb Z}\chi(2^{-k}x)=1\) for \(x\ne0\). For a function \(\omega\) on \(\mathbb R\) let \(\omega_k(x)=\chi(2^{-k}x)\,\omega(x)\). We consider measurable functions \(\omega\ge0\) with
+\[
+\int\frac{\omega(x)}{1+x^2}\,dx<\infty\qquad\text{and}\qquad\sum_{k\ge0}4^{-k}\,\mathcal E(\omega_k)<\infty .\tag{7}
+\]
+
+\begin{proposition}[{A majorant \(h\) with \(|D|h\ge-\varepsilon\) near infinity for functions of finite energy}\unittag{0KY1}]\label{ma:a-majorant-h-with-d-h-ge-varepsilon-near-infinity-for-functions-of-finite-energy}
+Let \(\omega\) satisfy (7). For every \(\varepsilon>0\) there are a number \(R\) and a function \(h\ge0\) on \(\mathbb R\) with \(h\ge\omega\) for \(|x|\ge R\), with \(\int\frac{h(x)}{1+x^2}\,dx<\infty\) and \(|D|h\ge-\varepsilon\).
+\end{proposition}
+\begin{proof}
+Let \(q_k=4^{-k}\bigl(\int\omega_k\,dx+\frac1{4\varepsilon}\,\mathcal E(\omega_k)\bigr)\). The sum of these numbers is finite. Let \(h_k\) be the function in \unitnumber{ma:an-integrable-majorant-h-with-d-h-ge-varepsilon-from-a-minimum-problem}{Lemma} for \(\omega_k\) and \(\varepsilon\). Then \(\|h_k\|_{L^1}\le4^kq_k\). Let \(\theta\in C_c^\infty(\mathbb R)\) be a function with \(0\le\theta\le1\), \(\theta(x)=1\) for \(\frac12\le|x|\le2\) and \(\theta(x)=0\) outside of \(\frac14\le|x|\le4\), and let \(g_k(x)=\theta(2^{-k}x)h_k(x)\). We still have \(g_k\ge\omega_k\). \unitnumber{ma:the-commutator-of-d-with-a-cutoff-function}{Lemma} for \(r=2^{k+2}\) and a multiple of \(\theta(2^{-k}x)\) gives \(|D|g_k\ge-\varepsilon-\varepsilon_k\), where \(\varepsilon_k\to0\) for \(k\to\infty\). If \(|x|\) is not between \(2^{k-3}\) and \(2^{k+3}\), then (2) shows that \(0\ge|D|g_k(x)\ge-C'q_k\).
+
+Let \(h=\sum_{k\ge K}g_k\). For \(|x|\ge2^K\) we have \(h(x)\ge\sum_k\omega_k(x)=\omega(x)\). The integral of \(\frac{h(x)}{1+x^2}\) is at most \(C\sum4^{-k}\|h_k\|_{L^1}<\infty\). For every \(x\) there are at most \(7\) numbers \(k\) with \(2^{k-3}\le|x|\le2^{k+3}\). So for large \(K\)
+\[
+|D|h\ge-7\Bigl(\varepsilon+\sup_{k\ge K}\varepsilon_k\Bigr)-C'\sum_{k\ge K}q_k\ge-8\varepsilon .
+\]
+We replace \(\varepsilon\) by \(\frac\varepsilon8\).
+\end{proof}
+
+\subsection*{Construction of the function}
+
+\begin{theorem}[{The multiplier theorem for functions of finite energy (Beurling and Malliavin)}\unittag{0KY2}]\label{ma:the-multiplier-theorem-for-functions-of-finite-energy}
+Let \(\omega\ge0\) be a measurable function that satisfies (7). For all \(\sigma>0\) and \(m\ge0\) there is a function \(f\ne0\) with spectrum in \([0,\sigma]\) and
+\[
+|f(x)|\le(1+|x|)^{-m}\,e^{-(P_1*\omega)(x)}\qquad(x\in\mathbb R) .
+\]
+\end{theorem}
+\unitrefs{\cite{MA.2.12:BeMa62}}
+\begin{proof}
+Let \(h\) be the function in \unitnumber{ma:a-majorant-h-with-d-h-ge-varepsilon-near-infinity-for-functions-of-finite-energy}{Proposition} for \(\varepsilon=\frac\sigma4\). For a real function \(v\) with \(\int\frac{|v(t)|}{1+t^2}\,dt<\infty\) let
+\[
+\mathcal Hv(z)=\frac i\pi\int v(t)\Bigl(\frac1{z-t}+\frac t{1+t^2}\Bigr)dt\qquad(\operatorname{Im}z>0) .
+\]
+This is a holomorphic function whose real part is the Poisson integral of \(v\), and it has limits almost everywhere on \(\mathbb R\), with the real part \(v\). Let \(\tilde v\) be the imaginary part of these limits. We write \(\mathcal Hh(x+i)=h_1(x)+ih_2(x)\). Then \(h_1=P_1*h\), and by the equations of Cauchy and Riemann
+\[
+h_2'(x)=-\frac\partial{\partial y}(P_y*h)(x)\Big|_{y=1}=\frac1\pi\int h(t)\,\frac{1-(x-t)^2}{(1+(x-t)^2)^2}\,dt .
+\]
+By (5) \(h_2'\ge-\varepsilon\). Since \(1+t^2\le2(1+x^2)(1+(x-t)^2)\), we also have \(h_2'(x)\le C(1+x^2)\). So the function \(\varphi(x)=\frac\sigma2x+2h_2(x)\) satisfies
+\[
+0\le\varphi'(x)\le A(1+x^2)
+\]
+with some number \(A\). Let \(N(x)\) be the largest integer that is at most \(\frac{\varphi(x)}{2\pi}\), and let \(\psi=\varphi-2\pi N\). The function \(N\) is increasing, and \(0\le\psi<2\pi\). Let
+\[
+\Phi(z)=\exp\Bigl(-\mathcal Hh(z+i)+\frac i2\,\mathcal H\psi(z)\Bigr),\qquad f=\exp\Bigl(-h_1-ih_2+\frac i2\psi-\frac12\tilde\psi\Bigr) .
+\]
+The function \(f\) is the limit of \(\Phi\) almost everywhere on \(\mathbb R\), and
+\[
+e^{i\sigma x/2}\,\overline{f(x)}=f(x)\,e^{i(\varphi(x)-\psi(x))}=f(x) .\tag{8}
+\]
+
+\emph{Growth.} Let \(z=x+iy\) with \(y>0\). We have \(|\Phi(z)|=\exp\bigl(-(P_{1+y}*h)(x)-\frac12\operatorname{Im}\mathcal H\psi(z)\bigr)\) and
+\[
+\operatorname{Im}\mathcal H\psi(z)=\frac1\pi\int\psi(t)\Bigl(\frac{x-t}{(x-t)^2+y^2}+\frac t{1+t^2}\Bigr)dt .
+\]
+Let \(\delta=(2+|x|)^{-2}\). The part of this integral with \(|x-t|>\delta\) has at most the absolute value \(C(1+\log(2+|z|))\), because \(\psi\) is bounded. The part with \(|x-t|\le\delta\) is, up to a bounded term,
+\[
+\frac1\pi\int_0^\delta\bigl(\psi(x-s)-\psi(x+s)\bigr)\frac{s\,ds}{s^2+y^2} .
+\]
+Since \(N\) is increasing, \(\psi(x-s)-\psi(x+s)\ge\varphi(x-s)-\varphi(x+s)\), and this is at least \(-\frac{2As}\delta\). So this part is at least \(-A\). We get \(|\Phi(z)|\le C(1+|z|)^{C_1}\) in the half-plane, and for \(y\to0\) in the same way \(|f(x)|\le C(1+|x|)^{C_1}e^{-h_1(x)}\).
+
+\emph{Spectrum.} The functions \(\Phi(\cdot+iy)\) converge to \(f\) in \(\mathcal S'(\mathbb R)\) for \(y\to0\). By \unitnumber{ma:flat-tube-polynomial-bound-has-unique-polar-inverse}{Theorem} the spectrum of \(f\) is contained in \([0,\infty)\). By (8) it is also contained in \((-\infty,\frac\sigma2]\). Now let \(M\ge1\) be an integer with \(M\ge m+C_1\) and \(b=\frac\sigma{2M}\). The function
+\[
+f_1(x)=f(x)\Bigl(\frac{e^{ibx}-1}{ibx}\Bigr)^M
+\]
+is not \(0\), its spectrum is contained in \([0,\sigma]\), and \(|f_1|\le C(1+|x|)^{-m}e^{-h_1}\). Since \(\omega\le h\) for \(|x|\ge R\), the function \(P_1*\omega-h_1\) is at most \(\frac1\pi\int_{-R}^R\omega\,dx\). So a small multiple of \(f_1\) has all properties.
+\end{proof}
+
+\begin{proof}[{Proof of \unitnumber{ma:functions-with-spectrum-in-a-short-interval-and-a-given-rate-of-decrease}{Theorem}}]
+In both cases we show that (7) is true and that
+\[
+P_1*\omega\ge\omega-C\bigl(1+\log(1+|x|)\bigr) .\tag{9}
+\]
+Then \unitnumber{ma:the-multiplier-theorem-for-functions-of-finite-energy}{Theorem} for a larger number \(m\) gives the statement.
+
+(a) We have \(\omega(x)\le\omega(0)+\lambda|x|\). So \(\omega_k\) satisfies for \(k\ge0\) a Lipschitz condition with a constant \(C\) that does not depend on \(k\), and \(\mathcal E(\omega_k)\le2C\int\omega_k\,dx\) by \unitnumber{ma:the-energy-of-a-lipschitz-function-is-bounded-by-its-integral}{Lemma}. This proves (7). Let \(L=1+|x|\). We integrate only over \(|t|\le L\) and get
+\[
+(P_1*\omega)(x)\ge\int_{-L}^LP_1(t)\bigl(\omega(x)-\lambda|t|\bigr)dt\ge\omega(x)-\frac{2\,\omega(x)}{\pi L}-\frac\lambda\pi\log(1+L^2) .
+\]
+
+(b) Let \(G(z)=1+F(z)\,\overline{F(\bar z)}\). We have \(G=1+|F|^2\) on \(\mathbb R\) and \(|G(z)|\le C'e^{2a|z|}\). We may replace \(\omega\) by the larger function \(\frac12\log G\) on \(\mathbb R\). Let \(V(z)=P_y*\log G(x)+2ay-\log|G(z)|\) for \(z=x+iy\), \(y>0\). This function is superharmonic, it is \(0\) on \(\mathbb R\), and it is bounded from below on the imaginary half-axis. By the principle of Phragm\'en and Lindel\"of, first in the two quadrants and then in the half-plane, \(V\ge0\). So the derivative of \(V\) with respect to \(y\) is not negative on \(\mathbb R\). The derivative of \(\log|G|\) with respect to \(y\) is \(0\) on \(\mathbb R\), because \(G\) is real there, and the one of \(P_y*\log G\) is \(-|D|\log G\). So \(|D|\omega\le a\). By (5) for \(-\omega\) we get \(\frac\partial{\partial y}(P_y*\omega)\ge-a\), and therefore \(P_1*\omega\ge\omega-a\).
+
+It remains to estimate the energies. For real functions \(\theta\in C_c^\infty(\mathbb R)\) we have
+\[
+\mathcal E(\theta\omega)=\int\theta^2\omega\,|D|\omega\,dx+\frac1{2\pi}\iint\omega(x)\,\omega(y)\,\frac{(\theta(x)-\theta(y))^2}{(x-y)^2}\,dx\,dy .\tag{10}
+\]
+Indeed \((\theta(x)\omega(x)-\theta(y)\omega(y))^2\) is the sum of \((\omega(x)-\omega(y))(\theta(x)^2\omega(x)-\theta(y)^2\omega(y))\) and \(\omega(x)\,\omega(y)(\theta(x)-\theta(y))^2\), and the integral of the first part is given by (2). Let \(\theta(x)=\chi(2^{-k}x)\) with \(k\ge0\), and let \(S_k\) be the set where \(2^{k-1}\le|x|\le2^{k+1}\). For \(x\in S_k\) and all \(y\) the last quotient is at most \(\frac C{1+y^2}\), and it vanishes if neither \(x\) nor \(y\) belongs to \(S_k\). So
+\[
+\mathcal E(\omega_k)\le\Bigl(a+C\int\frac{\omega(y)}{1+y^2}\,dy\Bigr)\int_{S_k}\omega\,dx ,
+\]
+and (7) follows.
+\end{proof}
+
+The proof of (b) uses only that \(\omega\) is a function in \(C^2(\mathbb R)\) with \(|D|\omega\le a\). So the theorem is true for all these functions, too.
+
+\begin{corollary}[{Functions on \(\mathbb R^n\) with spectrum in a small ball and a given radial decrease (Vasilyev)}\unittag{0KY3}]\label{ma:functions-on-r-n-with-spectrum-in-a-small-ball-and-a-given-radial-decrease}
+Let \(\omega\ge0\) be a function on \([0,\infty)\) with \(|\omega(r)-\omega(s)|\le\lambda|r-s|\) and \(\int_0^\infty\frac{\omega(r)}{1+r^2}\,dr<\infty\). For all \(n\ge1\), \(\sigma>0\) and \(m\ge0\) there is a function \(f\ne0\) on \(\mathbb R^n\) with spectrum in the ball \(|\xi|\le\sigma\) and \(|f(x)|\le(1+|x|)^{-m}e^{-\omega(|x|)}\).
+\end{corollary}
+\unitrefs{\cite{MA.2.12:Vas25}; \cite{MA.2.12:Berg25}}
+\begin{proof}
+We may assume that \(m\ge1\). By \unitnumber{ma:functions-with-spectrum-in-a-short-interval-and-a-given-rate-of-decrease}{Theorem} for the function \(\omega(|x|)\) on \(\mathbb R\) there is a function \(f_1\ne0\) on \(\mathbb R\) with spectrum in \([-\frac\sigma2,\frac\sigma2]\) and \(|f_1(x)|\le(1+|x|)^{-m}e^{-\omega(|x|)}\). The function \(g(x)=f_1(x)f_1(-x)\) is even, it belongs to \(L^1\), and its spectrum is contained in \([-\sigma,\sigma]\). So \(g(z)=G(z^2)\) with an entire function \(G\), and \(|g(z)|\le Ce^{\sigma|\operatorname{Im}z|}\). For \(\zeta=x+iy\in\mathbb C^n\) let \(f(\zeta)=G(\zeta_1^2+\dots+\zeta_n^2)\). This sum is the square of a number \(a+ib\) with \(a^2-b^2=|x|^2-|y|^2\) and \(ab=\langle x,y\rangle\). If \(|b|>|y|\), then \(|a|>|x|\) and \(|ab|>|x|\,|y|\), but this is impossible. So \(|f(\zeta)|\le Ce^{\sigma|\operatorname{Im}\zeta|}\). By \unitnumber{ma:exact-compact-convex-paley-wiener-growth-characterizes-a-unique-compact-distribution-an01}{Theorem} the spectrum of \(f\) is contained in the ball \(|\xi|\le\sigma\). For real \(x\) we have \(f(x)=g(|x|)\).
+\end{proof}
+
+\emph{Weights.} Let \(W\ge1\) be a measurable function on \(\mathbb R\) such that the translations are bounded operators in the space of all \(f\) with \(fW\in L^p(\mathbb R)\). Then the numbers \(\sup_x\frac{W(x+t)}{W(x)}\) are finite and define a submultiplicative measurable function of \(t\). This function is bounded in a set \(E=-E\) of positive measure, and therefore in \(E-E\), which is a neighbourhood of \(0\). So it is at most \(Ce^{\lambda|t|}\), and \(\log W\) differs from the Lipschitz function \(\int_0^1\log W(x+t)\,dt\) only by a bounded function. Therefore the space contains functions \(f\ne0\) whose spectrum is contained in a given interval, however short, if and only if the integral of \(\frac{\log W(x)}{1+x^2}\) is finite. The condition is necessary: if \(f\ne0\) belongs to the space and has a bounded spectrum, then \(f\) is bounded, \(f(x)\,\frac{e^{ix}-1}{ix}\) belongs to \(L^2\) and satisfies (1), and \(\log W\le\log^+|fW|+\bigl|\log|f|\bigr|\). In this form Beurling and Malliavin stated their theorem.
+
+\subsection*{Completeness of exponential functions}
+
+Let \(\Lambda\subset\mathbb R\) be a set without accumulation points. For which numbers \(a\) are the linear combinations of the functions \(e^{i\lambda x}\) with \(\lambda\in\Lambda\) dense in \(L^2(0,a)\)? We call a sequence of disjoint bounded intervals \(I_j\) of positive length \emph{long} if
+\[
+\sum_j\frac{|I_j|^2}{1+\operatorname{dist}(0,I_j)^2}=\infty .
+\]
+Let \(\#S\) be the number of points of \(\Lambda\) in a bounded set \(S\), and let \(\mathcal D(\Lambda)\) be the supremum of all \(d\ge0\) for which there is a long sequence of intervals with \(\#I_j\ge d\,|I_j|\) for all \(j\). For example, \(\mathcal D(\mathbb Z)=1\). If \(\Lambda\) is the set of all integers in the intervals \([2^k,2^k+2^kk^{-s}]\) with \(k\ge1\), then \(\mathcal D(\Lambda)=1\) for \(0<s\le\frac12\) and \(\mathcal D(\Lambda)=0\) for \(s>\frac12\), although \(\#[0,r]=o(r)\) for all \(s>0\).
+
+\begin{theorem}[{The length of the interval on which exponential functions are complete (Beurling and Malliavin)}\unittag{0KY4}]\label{ma:the-length-of-the-interval-on-which-exponential-functions-are-complete}
+The linear combinations of the functions \(e^{i\lambda x}\) with \(\lambda\in\Lambda\) are dense in \(L^2(0,a)\) if \(a<2\pi\mathcal D(\Lambda)\), and they are not dense if \(a>2\pi\mathcal D(\Lambda)\).
+\end{theorem}
+\unitrefs{\cite{MA.2.12:BeMa67}}
+
+They are not dense if and only if there is a function \(f\ne0\) in \(L^2(\mathbb R)\) with spectrum in \([0,a]\) and \(f=0\) on \(\Lambda\). For \(f(\lambda)=\frac1{2\pi}\int_0^a\hat f(\xi)e^{i\lambda\xi}\,d\xi\), and this is \(0\) if and only if the complex conjugate of \(\hat f\) is orthogonal to \(e^{i\lambda\xi}\).
+
+\begin{proof}[{Proof for \(a<2\pi\mathcal D(\Lambda)\)}]
+Suppose that there is such a function \(f\). It is an entire function, and \(f^*(z)=e^{iaz}\,\overline{f(\bar z)}\) has the same properties. One of the functions \(f+f^*\) and \(i(f-f^*)\) is not \(0\). So we may assume that \(f^*=f\). Then \(e^{-iax/2}f(x)\) is real for \(x\in\mathbb R\). By (1) the function \(w=\log|f|\) satisfies \(\int\frac{|w(x)|}{1+x^2}\,dx<\infty\). For \(\delta>0\) the function \(\log(|f|+\delta)\) is subharmonic and bounded for \(\operatorname{Im}z\ge0\). So it is at most the Poisson integral of its boundary values, and with \(\delta\to0\) we get \(\log|f(x+iy)|\le(P_y*w)(x)\). Therefore the function \(fe^{-\mathcal Hw}\) has at most the absolute value \(1\) for \(\operatorname{Im}z>0\). In the real points with \(f\ne0\) it is smooth and has the absolute value \(1\), and by the equations of Cauchy and Riemann its argument has a derivative that is not negative. So \(\tilde w'\le\frac a2\) in these points. In a zero of \(f\) of the order \(\mu\) the function \(\tilde w\) has the jump \(-\pi\mu\), because \(\log\frac{z-\lambda}i\) has the real part \(\log|x-\lambda|\) on \(\mathbb R\). So if \(x<y\) and \(f(x)f(y)\ne0\), then
+\[
+\tilde w(y)-\tilde w(x)\le\frac a2(y-x)-\pi\,\#(x,y) .\tag{11}
+\]
+
+Let \(\frac a{2\pi}<d<\mathcal D(\Lambda)\), let \(I_j\) be a long sequence with \(\#I_j\ge d|I_j|\), and let \(\kappa=\pi d-\frac a2\) and \(s=\frac\kappa{2a}\). If \(L\) is the length of \(I_j\), \(x\) is at most \(sL\) to the left of \(I_j\) and \(y\) at most \(sL\) to the right of \(I_j\), then the right side of (11) is at most \(\frac a2(1+2s)L-\pi dL=-\frac\kappa2L\). There is a function \(g\in C_c^\infty(\mathbb R)\) that depends only on \(s\) such that \(\frac1Lg(\frac{t-c_j}L)\), where \(c_j\) is the centre of \(I_j\), is a mean value over the points \(y\) minus a mean value over the points \(x\). So
+\[
+\frac\kappa2L\le-\int\tilde w(t)\,g\Bigl(\frac{t-c_j}L\Bigr)\frac{dt}L=\int w(t)\,(Hg)\Bigl(\frac{t-c_j}L\Bigr)\frac{dt}L .
+\]
+Since \(\int g\,dt=0\), we have \(|Hg(t)|\le C(1+t^2)^{-1}\). We get a number \(\kappa_1>0\) with
+\[
+\int\frac{|w(t)|}{|I_j|^2+(t-c_j)^2}\,dt\ge\kappa_1\qquad\text{for all }j .\tag{12}
+\]
+
+We show that then the sequence is not long. This is a contradiction. Every \(I_j\) contains a point of \(\Lambda\), so \(|c_j|+|I_j|\to\infty\). If \(|I_j|>|c_j|\), then the integral in (12) is at most \(C\int\frac{|w(t)|}{|I_j|^2+t^2}\,dt\), and this is less than \(\kappa_1\) if \(|I_j|\) is large. So for large \(j\) we have \(|I_j|\le|c_j|\). Let \(2^k\le|c_j|<2^{k+1}\), and let \(w_k(t)=|w(t)|\) for \(2^{k-2}\le|t|\le2^{k+3}\) and \(w_k(t)=0\) for all other \(t\). The other points \(t\) contribute at most \(C4^{-k}\int_{|t|<2^{k-2}}|w|\,dt+C\int_{|t|>2^{k+3}}|w|\,t^{-2}\,dt\) to the integral in (12), and this converges to \(0\) for \(k\to\infty\). So for large \(j\) (12) is true with \(w_k\) and \(\frac12\kappa_1\) in place of \(|w|\) and \(\kappa_1\). Let \(J_{j,i}\) be the interval with the centre \(c_j\) and the length \(2^{i+1}|I_j|\). The integral is at most \(4\sum_{i\ge0}4^{-i}|I_j|^{-2}\int_{J_{j,i}}w_k\,dt\). So there are a number \(c>0\), which does not depend on \(j\), and an \(i=i(j)\ge0\) with \(\int_{J_{j,i}}w_k\,dt\ge c\,2^{3i/2}|I_j|^2\). We fix \(k\) and \(i\) and consider the indices \(j\) with these numbers. By \unitnumber{ma:vitali-s-selection-of-disjoint-balls-whose-enlargements-cover-all-balls-of-a-family}{Lemma} there are among the \(J_{j,i}\) disjoint intervals \(J'\) such that every \(J_{j,i}\) is contained in the interval \(5J'\) for one of them with \(|J_{j,i}|\le2|J'|\). The \(I_j\) that belong to the same \(J'\) are disjoint, so that the sum of \(|I_j|^2\) over them is at most \(2^{-i}|J'|\cdot5|J'|\). If \(J'=J_{l,i}\), then this is equal to \(20\cdot2^i|I_l|^2\) and at most \(\frac{20}c2^{-i/2}\int_{J'}w_k\,dt\). We add over \(J'\) and over \(i\). The sum of \(|I_j|^2\) over all large \(j\) with \(2^k\le|c_j|<2^{k+1}\) is at most \(C\int w_k\,dt\). We multiply by \(4^{-k}\) and add over \(k\). Since \(\operatorname{dist}(0,I_j)\ge\frac12|c_j|\), the sequence is not long.
+\end{proof}
+
+\begin{proof}[{Proof for \(a>2\pi\mathcal D(\Lambda)\)}]
+\emph{Step 1.} Let \(\mathcal D(\Lambda)<d<\frac a{2\pi}\), and let \(n\) be the function with \(n(0)=0\) and \(n(y)-n(x)=\#(x,y]\) for \(x<y\). The function \(g(x)=n(x)-dx\) tends to \(-\infty\) for \(x\to\infty\) and to \(\infty\) for \(x\to-\infty\). Otherwise there would be a number \(d'>\mathcal D(\Lambda)\) and points \(x_1,x_2,\dots\) of the same sign with \(|x_1|\ge1\) and \(|x_{i+1}|\ge2|x_i|\) such that the interval with the end points \(x_i\) and \(x_{i+1}\) contains at least \(d'|x_{i+1}-x_i|\) points for every \(i\). But these intervals form a long sequence. Let \(G(x)=\sup_{t\ge x}g(t)\). This is a decreasing function, and the supremum is attained. Since \(g\) has the slope \(-d\) and only jumps upwards, \(G(x)-G(y)\le d(y-x)\) for \(x<y\). The set where \(G>g\) is open, because \(G\) is continuous and \(g\) is upper semicontinuous. The largest \(t\ge x\) with \(g(t)=G(x)\) does not belong to it. So it is a union of disjoint bounded intervals \((\alpha_j,\beta_j)\), \(G\) is constant in \([\alpha_j,\beta_j]\), and \(g(\alpha_j)=G(\alpha_j)=G(\beta_j)=g(\beta_j)\). This means that \(\#(\alpha_j,\beta_j]=d(\beta_j-\alpha_j)\). Since \(d>\mathcal D(\Lambda)\), the intervals \(I_j=(\alpha_j,\beta_j]\) do not form a long sequence. Let \(\nu(x)=dx+G(x)\) and \(B=\nu-n=G-g\). We have \(0\le\nu'\le d\). The function \(B\ge0\) vanishes outside of the \(I_j\), and \(B\le\nu(\beta_j)-n(\alpha_j)=d|I_j|\) in \(I_j\).
+
+\emph{Step 2.} Let \(\kappa=\frac{a-2\pi d}{8\pi}\) and \(c=\frac\kappa{32}\). We look for a function \(\tau\) with \(|\tau'|\le\kappa\) such that \(B-\tau\) has a good conjugate function. Since \(|I_j|/(1+\operatorname{dist}(0,I_j))\to0\), we have \(B(x)=o(|x|)\) for \(|x|\to\infty\). Let \(\mathcal J\) be the set of the maximal dyadic intervals \(J=[k2^i,(k+1)2^i)\) with \(\sup_JB\ge c|J|\). They are disjoint, they cover the set where \(B>0\), and \(\sup_JB\le2c|J|\). At most two of them have \(0\) as an end point. For the other ones let \(\varrho_J=\operatorname{dist}(0,J)\). Then \(\varrho_J\ge|J|\), and \(\varrho_J\le|t|\le2\varrho_J\) in \(J\). Let \(\tau_J(t)=\kappa_J\operatorname{dist}(t,\mathbb R\setminus J)\), where the number \(\kappa_J\ge0\) is chosen such that
+\[
+\int_J\frac{B(t)-\tau_J(t)}{1+t^2}\,dt=0 .\tag{13}
+\]
+Since \(\int\operatorname{dist}(t,\mathbb R\setminus J)\,dt=\frac14|J|^2\), we get \(\kappa_J\le32c=\kappa\). Let \(\tau\) be the sum of the functions \(\tau_J\).
+
+There is \(x\in J\) with \(B(x)\ge\frac c2|J|\). Since \(B(x)-B(t)\le d(x-t)\) for \(t<x\), the function \(B\) is positive in \([x-s|J|,x]\) with \(s=\min(1,\frac c{4d})\). So this interval is contained in one of the \(I_j\). We have \(|I_j|\ge s|J|\) and \(\operatorname{dist}(0,I_j)\le|x|\le2\varrho_J\). The disjoint intervals \(J\) that belong to the same \(I_j\) are contained in an interval of the length \((1+\frac2s)|I_j|\). So the sum of \(|J|^2\) over them is at most \(C|I_j|^2\), and
+\[
+\sum_J\frac{|J|^2}{1+\varrho_J^2}\le4C\sum_j\frac{|I_j|^2}{1+\operatorname{dist}(0,I_j)^2}<\infty .\tag{14}
+\]
+
+\emph{Step 3.} Let \(b_J=1_J(B-\tau_J)\). Since \(\frac1{x-t}+\frac t{1+t^2}=\frac1{1+t^2}\bigl(\frac{1+x^2}{x-t}-x\bigr)\), (13) shows that
+\[
+\tilde b_J(x)=(1+x^2)\,(Hb_J^*)(x),\qquad b_J^*(t)=\frac{b_J(t)}{1+t^2} .
+\]
+The function \(b_J^*\) vanishes outside of \(J\), its integral is \(0\), and \(|b_J^*|\le\frac{C|J|}{1+\varrho_J^2}\). So it is a multiple of an atom, and by Theorems~\unitlink{ma:every-element-of-h-p-p-le1-is-a-sum-of-atoms}{\ref*{ma:every-element-of-h-p-p-le1-is-a-sum-of-atoms}} and~\unitlink{ma:calder-n-zygmund-operators-map-h-p-to-l-p-and-smooth-multipliers-map-h-p-to-h-p}{\ref*{ma:calder-n-zygmund-operators-map-h-p-to-l-p-and-smooth-multipliers-map-h-p-to-h-p}} the norm of \(Hb_J^*\) in \(L^1\), which is the integral of \(\frac{|\tilde b_J(x)|}{1+x^2}\), is at most \(\frac{C|J|^2}{1+\varrho_J^2}\). For the intervals \(J\) at \(0\) we take \(\tau_J=0\). Then \(\tilde b_J\) is the sum of a function in \(L^2\) and a constant. With (14) we see that \(v=-\pi(B-\tau)^\sim\) satisfies
+\[
+\int\frac{|v(x)|}{1+x^2}\,dx<\infty ,\tag{15}
+\]
+and that \(-\pi\operatorname{Im}\mathcal H(B-\tau)\) is the Poisson integral of \(v\).
+
+\emph{Step 4.} For \(\varphi\in C_c^\infty(\mathbb R)\) we have \(\int v\,|D|\varphi\,dx=-\pi\int(B-\tau)\varphi'\,dx\). So \(|D|v=\pi(B-\tau)'\le a_1=\pi(d+\kappa)\), because \(n\) is increasing. By (5) for \(-v\) the function \(y\mapsto(P_y*v)(x)+a_1y\) is increasing. We compare \(y\) with \(r=1+|z|\) and get
+\[
+(P_y*v)(x)\le(P_r*v)(x)+a_1r\le C(1+|z|)\qquad(z=x+iy,\ y>0) .\tag{16}
+\]
+Let \(a'=2\pi(d+2\kappa)\) and \(N=n+N_1\), where \(N_1(x)\) is the integer part of \((d+2\kappa)x-\nu(x)+\tau(x)\). This function of \(x\) is increasing, and so is \(N\). For \(\psi(x)=a'x-2\pi N(x)\) we have \(\psi=2\pi(B-\tau)+\psi_1\) with \(0\le\psi_1<2\pi\). Let
+\[
+\Phi=\exp\Bigl(\frac i2\,\mathcal H\psi\Bigr)\quad(\operatorname{Im}z>0),\qquad F=\exp\Bigl(\frac i2\psi-\frac12\tilde\psi\Bigr)\quad\text{on }\mathbb R .
+\]
+The function \(\psi_1\) is estimated as in the proof of \unitnumber{ma:the-multiplier-theorem-for-functions-of-finite-energy}{Theorem}, and so \(|\Phi(z)|\le C(1+|z|)^{C_1}\exp((P_y*v)(x))\). As in (8) we have \(e^{ia'x}\,\overline F=F\). So the functions \(\Phi(z)\) for \(\operatorname{Im}z>0\) and \(e^{ia'z}\,\overline{\Phi(\bar z)}\) for \(\operatorname{Im}z<0\), which are bounded near every real point, have the same boundary values \(F\) on \(\mathbb R\). Therefore they are parts of an entire function \(F\). By (16) \(|F(z)|\le Ce^{C|z|}\), and by (15) the integral of \(\frac{\log^+|F(x)|}{1+x^2}\) is finite. At a point \(\lambda\in\Lambda\) the function \(N\) has a jump. So near \(\lambda\) the function \(\psi\) is the sum of \(-2\pi1_{[\lambda,\lambda+1)}\), which gives the factor \(|x-\lambda|\) in \(|F(x)|\), and a function for which the estimate of the growth is still true. This shows that \(F(\lambda)=0\).
+
+By \unitnumber{ma:functions-with-spectrum-in-a-short-interval-and-a-given-rate-of-decrease}{Theorem}(b) there is a function \(f_2\ne0\) with spectrum in \([0,4\pi\kappa]\) and \(|f_2F|\le(1+|x|)^{-1}\). The function \(f=f_2F\) belongs to \(L^2(\mathbb R)\) and vanishes on \(\Lambda\). Since \(\frac1y(P_y*v)(x)\to0\) for \(y\to\infty\), the upper limits of \(\frac1y\log|F(x+iy)|\) and \(\frac1y\log|F(x-iy)|\) for \(y\to\infty\) are at most \(0\) and \(a'\). So for \(f\) they are at most \(0\) and \(a'+4\pi\kappa=a\). Since \(f\) is bounded on \(\mathbb R\) and \(|f(z)|\le Ce^{C|z|}\), the principle of Phragm\'en and Lindel\"of shows that \(|f(z)|\le C\) for \(\operatorname{Im}z\ge0\) and \(|f(z)|\le Ce^{a|\operatorname{Im}z|}\) for \(\operatorname{Im}z\le0\). By \unitnumber{ma:exact-compact-convex-paley-wiener-growth-characterizes-a-unique-compact-distribution-an01}{Theorem} the spectrum of \(f\) is contained in \([0,a]\).
+\end{proof}
+
+\subsection*{Notes}
+Theorems~\unitlink{ma:functions-with-spectrum-in-a-short-interval-and-a-given-rate-of-decrease}{\ref*{ma:functions-with-spectrum-in-a-short-interval-and-a-given-rate-of-decrease}} and~\unitlink{ma:the-multiplier-theorem-for-functions-of-finite-energy}{\ref*{ma:the-multiplier-theorem-for-functions-of-finite-energy}} are from \cite{MA.2.12:BeMa62}. The second one is stated in this form in \cite[{Section~3.4}]{MA.2.12:HMN05}. In \cite{MA.2.12:BeMa62} \(\omega\) is even, and the function \(\frac{\omega(x)}x\) is considered in the Hilbert space of odd functions with a finite Dirichlet integral; the second condition in (7) says that this integral is finite near infinity. The minimum of \(\|u\|^2+2b\int_0^\infty\frac{u(x)}x\,dx\) over all \(u\) with \(u(x)\ge\frac{\omega(x)}x\) for \(x>0\) gives a measure from which the entire function is constructed. Malliavin \cite{MA.2.12:Mal79} describes this minimum with potentials, and there is a variant for Toeplitz operators in \cite[{Section~5}]{MA.2.12:MaPo10}. In the proof given here the functional is the same, but it is applied to the dyadic pieces of \(\omega\). The division into dyadic pieces is also used in Nazarov's proof in \cite{MA.2.12:HMN05}. There the function \(h\) for a Lipschitz function \(\omega\) is built from a system of intervals, and no energy appears. The construction of \(f\) from \(h\) with the integer valued function \(N\) is the one of \cite{MA.2.12:HMN05}, where it is also remarked that a bound for the derivative of \(\tilde h\) from one side is enough; in \cite[{Section~2}]{MA.2.12:BeMa62} a continuous measure is replaced in the same way by a measure with integer masses. Koosis \cite{MA.2.12:Koo83} takes for \(h\) the boundary values of the smallest superharmonic function that is at least \(P_{|y|}*\omega-\varepsilon|y|\) in the plane. Other proofs are due to de Branges \cite{MA.2.12:Bra68} and Koosis \cite{MA.2.12:Koo79}. A survey is in \cite{MA.2.12:HMN05}, and the book \cite{MA.2.12:Koo92} treats the theorem in detail. \unitnumber{ma:the-length-of-the-interval-on-which-exponential-functions-are-complete}{Theorem} is from \cite{MA.2.12:BeMa67}. There the density is defined with regular majorants of the counting function \(n\), and the function that corresponds to \(\nu-\tau\) is found by minimizing \(\int(\Phi-n)^2x^{-2}\,dx\) over all \(\Phi\) with \(0\le\Phi'\le b\); the definition with long sequences of intervals is the one of \cite{MA.2.12:MaPo10}. \unitnumber{ma:functions-on-r-n-with-spectrum-in-a-small-ball-and-a-given-radial-decrease}{Corollary} is from \cite{MA.2.12:Vas25}, and the proof is Bergman's \cite{MA.2.12:Berg25}. For functions on \(\mathbb R^n\) that are not radial there is a theorem of Cohen \cite{MA.2.12:Coh25}.
+
+\section[{Thick sets and the fractal uncertainty principle\finmark}]{Thick sets and the fractal uncertainty principle}\label{ma:MA.2.12:n-fractaluncertainty}
+
+A function and its Fourier transform cannot both be concentrated on small sets. In \sectionnumber{ma:MA.2.02:n-uncertainty} this was made precise for sets of finite measure and for complements of thick sets. Now we consider sets that are small in another sense. They have holes near every point and at every scale, like Cantor's set. We shall see that only a small part of the norm of a function can lie on such a set if its spectrum is contained in another set of this kind. This is the fractal uncertainty principle of Bourgain and Dyatlov. It is used for waves and for the distribution of resonances on hyperbolic surfaces.
+
+We begin with a discrete model, where the proof takes half a page. Then we find the constant in the theorem of Logvinenko and Sereda. It is also useful for the heat equation. With it we prove the principle for all \(n\). The first proof for \(n=1\) used the theorem of Beurling and Malliavin in \sectionnumber{ma:MA.2.12:n-beurlingmalliavin}. The proof given here was found by Badalucco and Franchi in December 2026. It needs no holomorphic functions.
+
+\subsection*{A discrete model}
+
+Let \(M\ge2\) and \(N=M^k\), and let
+\[
+(F_Nu)(\xi)=N^{-1/2}\sum_{x=0}^{N-1}e^{-2\pi ix\xi/N}u(x)
+\]
+be the Fourier transform on the group \(\mathbb Z/N\). It is a unitary map of \(\ell^2(\mathbb Z/N)\). Let \(\mathcal A\) be a subset of \(\{0,\dots,M-1\}\) that is neither empty nor the whole set, and let \(C_k\) be the set of all numbers \(\sum_{i=0}^{k-1}a_iM^i\) with digits \(a_i\in\mathcal A\). For \(M=3\) and \(\mathcal A=\{0,2\}\) the set \(\frac1NC_k\) consists of the left end points of the \(2^k\) intervals in the construction of Cantor's set.
+
+\begin{proposition}[{The fractal uncertainty principle for discrete Cantor sets (Dyatlov and Jin)}\unittag{0KY5}]\label{ma:the-fractal-uncertainty-principle-for-discrete-cantor-sets}
+There are numbers \(C\) and \(\beta>0\), which depend only on \(M\) and \(\mathcal A\), such that the norm of the operator \(1_{C_k}F_N1_{C_k}\) is at most \(CN^{-\beta}\) for all \(k\ge1\).
+\end{proposition}
+\unitrefs{\cite{MA.2.12:DyJi17}}
+\begin{proof}
+Let \(r_k\) be this norm. We show that \(r_{k+l}\le r_kr_l\) and that \(r_k<1\) for some \(k\). This implies the proposition.
+
+For \(x\in C_{k+l}\) we write \(x=x_1+M^kx_2\) with \(x_1\in C_k\) and \(x_2\in C_l\), and for \(\xi\in C_{k+l}\) we write \(\xi=\xi_2+M^l\xi_1\) with \(\xi_2\in C_l\) and \(\xi_1\in C_k\). For \(N=M^{k+l}\) the number \(\frac{x\xi}N\) is the sum of \(\frac{x_1\xi_1}{M^k}\), \(\frac{x_2\xi_2}{M^l}\), \(\frac{x_1\xi_2}N\) and an integer. So we can compute \(1_{C_{k+l}}F_Nu\) for a function \(u\) that vanishes outside \(C_{k+l}\) in three steps. For fixed \(x_1\) we apply \(1_{C_l}F_{M^l}1_{C_l}\) to the function \(x_2\mapsto u(x_1+M^kx_2)\). We multiply the result by \(e^{-2\pi ix_1\xi_2/N}\). For fixed \(\xi_2\) we apply \(1_{C_k}F_{M^k}1_{C_k}\) in the variable \(x_1\). The norms of these steps are at most \(r_l\), \(1\) and \(r_k\).
+
+If \(r_k=1\), then there is a function \(u\ne0\) such that \(u\) and \(F_Nu\) vanish outside \(C_k\). Let \(x_1,\dots,x_s\) be the points with \(u(x_j)\ne0\). We have \(s\le|\mathcal A|^k\). Let \(a\) be a digit that is not in \(\mathcal A\). The numbers \(\xi\) with \(aM^{k-1}\le\xi<(a+1)M^{k-1}\) do not belong to \(C_k\). So \(\sum_ju(x_j)e^{-2\pi ix_j\xi/N}=0\) for \(M^{k-1}\) consecutive integers \(\xi\). If \(s\le M^{k-1}\), then Vandermonde's determinant shows that \(u=0\). Since \(|\mathcal A|<M\), we have \(|\mathcal A|^k\le M^{k-1}\) for large \(k\), and then \(r_k<1\).
+\end{proof}
+
+The sum of the squares of the matrix elements of the operator is \(\frac1N|C_k|^2\). If \(|\mathcal A|<\sqrt M\), then this already proves the proposition. For larger sets \(\mathcal A\) we need the holes. The proof shows what we have to do for sets in \(\mathbb R^n\). We must find something that is multiplied by a number less than \(1\) if we go from one scale to the next.
+
+\subsection*{Thick sets}
+
+By \unitnumber{ma:sets-on-which-functions-with-a-bounded-spectrum-are-controlled}{Theorem} a function with a bounded spectrum is controlled by its values on a thick set. The next theorem says how the constant depends on the set and on the spectrum. It is true in all spaces \(L^p\), and we need the condition on the set only for the cubes of one division of \(\mathbb R^n\).
+
+\begin{theorem}[{A function with bounded spectrum is controlled by its values on a thick set (Kovrijkine)}\unittag{0KY6}]\label{ma:a-function-with-bounded-spectrum-is-controlled-by-its-values-on-a-thick-set}
+Let \(1\le p\le\infty\), \(a,b>0\) and \(0<\gamma\le1\). We divide \(\mathbb R^n\) into cubes with the side length \(a\). Let \(E\subseteq\mathbb R^n\) be a measurable set such that \(|E\cap Q|\ge\gamma a^n\) for every one of these cubes \(Q\). If the spectrum of \(f\in L^p(\mathbb R^n)\) is contained in a ball with the radius \(b\), then
+\[
+\|f\|_{L^p(\mathbb R^n)}\le\Bigl(\frac C\gamma\Bigr)^{C(1+ab)}\|f\|_{L^p(E)} ,
+\]
+where \(C\) depends only on \(n\).
+\end{theorem}
+\unitrefs{\cite{MA.2.12:LoSe74}; \cite{MA.2.12:Kov01}}
+\begin{proof}
+If we multiply \(f\) by \(e^{i\langle x,\eta\rangle}\), then the spectrum is translated. So we may assume that the centre of the ball is \(0\). By \unitnumber{ma:ball-bandwidth-lp-gradient-bernstein}{Theorem} we have \(\|\partial^\alpha f\|_{L^p}\le b^{|\alpha|}\|f\|_{L^p}\) for all \(\alpha\). Let \(A\ge2\) be a number with \((1-A^{-1})^{-n}\le\frac32\). We call one of the cubes \(Q\) good if
+\[
+\|\partial^\alpha f\|_{L^p(Q)}\le(Ab)^{|\alpha|}\|f\|_{L^p(Q)}\qquad\text{for all }\alpha .
+\]
+If \(p<\infty\), then the sum of \(\|f\|_{L^p(Q)}^p\) over the other cubes is at most the sum of \((Ab)^{-p|\alpha|}\|\partial^\alpha f\|_{L^p}^p\le A^{-p|\alpha|}\|f\|_{L^p}^p\) over all \(\alpha\ne0\), and this is at most \(\frac12\|f\|_{L^p}^p\). So the sum over the good cubes is at least \(\frac12\|f\|_{L^p}^p\). If \(p=\infty\), then every cube with \(\|f\|_{L^\infty(Q)}\ge\frac12\|f\|_{L^\infty}\) is good. So it is enough to consider a good cube \(Q\). Let \(\mu=a^{-n/p}\|f\|_{L^p(Q)}\).
+
+A smooth function on an interval of the length \(a\) is at most the mean value of its absolute value plus the integral of the absolute value of its derivative. If we use this for one variable after the other, then we get with H\"older's inequality
+\[
+\sup_Q|\partial^\alpha f|\le\sum_{\beta\in\{0,1\}^n}a^{|\beta|-\frac np}\,\|\partial^{\alpha+\beta}f\|_{L^p(Q)}\le(Ab)^{|\alpha|}(1+Aab)^n\,\mu .
+\]
+There is a point \(y\in\overline Q\) with \(|f(y)|\ge\mu\). Let \(E'\) be the set of all \(x\in E\cap Q\) with \(|f(x)|\le\bigl(\frac2{\gamma a^n}\bigr)^{1/p}\|f\|_{L^p(E\cap Q)}\). The measure of \(E'\) is at least \(\frac12\gamma a^n\). With polar coordinates around \(y\) we find a unit vector \(\theta\) such that the set of all \(t\ge0\) with \(y+t\theta\in E'\) has a measure of at least \(c\gamma a\), where \(c>0\) depends only on \(n\). So for every \(m\ge1\) there are \(m\) points \(t_1<\dots<t_m\) in this set whose distances are at least \(\frac{c\gamma a}{2m}\). Let \(g(t)=f(y+t\theta)\), and let \(P\) be the polynomial of degree less than \(m\) with \(P(t_j)=g(t_j)\) for all \(j\). Let \(K\) be the largest of the numbers \(|g(t_j)|\). Since \(0\le t_j\le\sqrt n\,a\), Lagrange's formula gives
+\[
+|P(0)|\le\sum_{j=1}^m|g(t_j)|\prod_{i\ne j}\frac{t_i}{|t_i-t_j|}\le K\Bigl(\frac{2\sqrt n\,m}{c\gamma}\Bigr)^{m-1}\sum_{j=1}^m\frac1{(j-1)!\,(m-j)!} .
+\]
+The last sum is \(\frac{2^{m-1}}{(m-1)!}\), and \(m^{m-1}\le e^m(m-1)!\). So \(|P(0)|\le(\frac C\gamma)^mK\). The well-known formula for the remainder gives
+\[
+|g(0)-P(0)|\le\frac{t_1\cdots t_m}{m!}\,\sup_{0\le t\le t_m}|g^{(m)}(t)|\le\frac{(nAab)^m}{m!}\,(1+Aab)^n\,\mu .
+\]
+For complex functions \(g\) it follows from the real case if we multiply \(g\) by a number of absolute value \(1\) and take the real part. If \(m\ge C(1+ab)\) and \(C\) is large enough, then the right side is at most \(\frac12\mu\). Then \(\mu\le|g(0)|\le2|P(0)|\), and by the definition of \(E'\)
+\[
+\mu\le2\Bigl(\frac C\gamma\Bigr)^m\Bigl(\frac2{\gamma a^n}\Bigr)^{1/p}\|f\|_{L^p(E\cap Q)} .
+\]
+We take the smallest \(m\) of this kind. For \(p<\infty\) we take the \(p\)-th power and add over the good cubes.
+\end{proof}
+
+The form of the constant is the right one. Let \(n=1\), let \(E\) be the union of the intervals \([ka,ka+\gamma a]\) with \(k\in\mathbb Z\), and let \(f\) be the product of \((\sin\frac{\pi x}a)^m\) and a slowly decreasing function whose spectrum is contained in a very small interval. We may take \(b\) close to \(\frac{\pi m}a\). On \(E\) we have \(|\sin\frac{\pi x}a|\le\pi\gamma\), and the mean value of \((\sin\frac{\pi x}a)^{2m}\) is at least \(cm^{-1/2}\). So the quotient of the two norms is at least \(cm^{-1/4}(\pi\gamma)^{-m}\) with \(m\approx\frac{ab}\pi\).
+
+We give an application to the heat equation. It says from which sets this equation can be controlled.
+
+\begin{theorem}[{The heat equation is observable from a set exactly if it is thick (Egidi and Veseli\'c; Wang, Wang, Zhang and Zhang)}\unittag{0KY7}]\label{ma:the-heat-equation-is-observable-from-a-set-exactly-if-it-is-thick}
+Let \(E\subseteq\mathbb R^n\) be a measurable set and \(T>0\). The following statements are equivalent.
+\begin{enumerate}
+\item[(a)] There are \(a>0\) and \(\gamma>0\) with \(|E\cap Q|\ge\gamma a^n\) for every cube \(Q\) with the side length \(a\).
+\item[(b)] There is a number \(C\) with
+\[
+\|e^{T\Delta}u\|_{L^2(\mathbb R^n)}^2\le C\int_0^T\int_E|e^{t\Delta}u|^2\,dx\,dt\qquad(u\in L^2(\mathbb R^n)).
+\]
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{MA.2.12:EgVe18}; \cite{MA.2.12:WWZZ19}}
+\begin{proof}
+Let (a) be true and \(u(t)=e^{t\Delta}u\). By \unitnumber{ma:a-function-with-bounded-spectrum-is-controlled-by-its-values-on-a-thick-set}{Theorem} there is a number \(A\ge1\) with \(\|f\|_{L^2}\le e^{A(1+b)}\|f\|_{L^2(E)}\) for all \(b>0\) and all \(f\in L^2\) with spectrum in the ball \(|\xi|\le b\). Let \(0\le s<t\), let \(f\) be the part of \(u(t)\) with the frequencies \(|\xi|\le b\), and let \(g=u(t)-f\). We have \(\|g\|_{L^2}\le e^{-b^2(t-s)}\|u(s)\|_{L^2}\). Therefore
+\[
+\|u(t)\|_{L^2}\le2e^{A(1+b)}\bigl(\|u(t)\|_{L^2(E)}+e^{-b^2(t-s)}\|u(s)\|_{L^2}\bigr) .\tag{1}
+\]
+Let \(t_j=2^{-j}T\) and \(\tau_j=t_j-t_{j+1}\) for \(j=0,1,\dots\), and let \(B\ge1\). We use (1) for \(s=t_{j+1}\), \(b=\frac B{\tau_j}\) and \(t_j-\frac12\tau_j\le t\le t_j\). Then \(t-s\ge\frac12\tau_j\) and \(\|u(t_j)\|_{L^2}\le\|u(t)\|_{L^2}\). We square and take the mean value over \(t\), and get
+\[
+\|u(t_j)\|_{L^2}^2\le8e^{2A+2AB/\tau_j}\Bigl(\frac2{\tau_j}\int_{t_{j+1}}^{t_j}\|u(t)\|_{L^2(E)}^2\,dt+e^{-B^2/\tau_j}\|u(t_{j+1})\|_{L^2}^2\Bigr) .
+\]
+We multiply this by \(\lambda_j=e^{-(2AB+1)/\tau_j}\). Since \(\frac1{\tau_j}e^{-1/\tau_j}\le1\), the factor of the integral is at most \(16e^{2A}\). Since \(\tau_{j+1}=\frac12\tau_j\), we have \(\lambda_{j+1}=e^{-(4AB+2)/\tau_j}\), and for large \(B\) the factor of the last term is at most \(\lambda_{j+1}\) for all \(j\). So
+\[
+\lambda_j\|u(t_j)\|_{L^2}^2-\lambda_{j+1}\|u(t_{j+1})\|_{L^2}^2\le16e^{2A}\int_{t_{j+1}}^{t_j}\|u(t)\|_{L^2(E)}^2\,dt .
+\]
+We add over \(j\). Since \(\lambda_j\to0\), this proves (b).
+
+Now let (b) be true. For \(y\in\mathbb R^n\) let \(u(x)=(4\pi)^{-n/2}e^{-|x-y|^2/4}\). Then \(e^{t\Delta}u\) is the function \((4\pi(1+t))^{-n/2}e^{-|x-y|^2/4(1+t)}\). The left side of (b) is a positive number that does not depend on \(y\). If \(\varrho\) is large, then the points with \(|x-y|>\varrho\) contribute at most half of this number to the right side. So the measure of the set of all \(x\in E\) with \(|x-y|\le\varrho\) has a positive lower bound that does not depend on \(y\).
+\end{proof}
+
+\emph{The cost.} The proof gives a bound for the constant in (b) for small \(T\). Let \(T\le1\) and \(B=4A+3\). Then \(B^2-4AB-1=12A+8\), and since \(\tau_j\le\frac12\), the factor of the last term is at most \(\lambda_{j+1}\) for all \(j\). So (b) is true with a constant \(C\le e^{C'(1+1/T)}\), where \(C'\) depends only on \(n\), \(a\) and \(\gamma\). This is the right order if there is a ball \(B(y,r)\) with \(|E\cap B(y,r)|=0\). For let \(u(x)=(4\pi T)^{-n/2}e^{-|x-y|^2/4T}\). The square of the norm of \(e^{T\Delta}u\) is \((16\pi T)^{-n/2}\), and
+\[
+\int_{|x-y|>r}|e^{t\Delta}u|^2\,dx\le2^{n/2}(8\pi T)^{-n/2}\,e^{-r^2/8T}\qquad(0\le t\le T) .
+\]
+So the constant in (b) is at least \(2^{-n}\,T^{-1}\,e^{r^2/8T}\).
+
+By duality (b) says the following. For every \(v_0\in L^2(\mathbb R^n)\) there is a function \(F\in L^2((0,T)\times E)\) such that the solution of \(\partial_tv=\Delta v+1_EF\) with \(v(0)=v_0\) is \(0\) at the time \(T\). For the operator \(F\mapsto\int_0^Te^{(T-t)\Delta}1_EF(t)\,dt\) has the adjoint operator \(w\mapsto1_Ee^{(T-t)\Delta}w\), and (b) implies that its range contains the range of \(e^{T\Delta}\).
+
+\subsection*{Porous sets}
+
+\begin{definition}[{Porous sets and sets that are porous on lines}\unittag{0KY8}]\label{ma:porous-sets-and-sets-that-are-porous-on-lines}
+Let \(0<\nu<\frac12\) and \(R>0\). A set \(X\subset\mathbb R^n\) is \emph{porous} with the number \(\nu\) at the scale \(R\) if every ball with the diameter \(R\) contains an open ball with the radius \(\nu R\) that does not meet \(X\). The set is \emph{porous on lines} with the number \(\nu\) at the scale \(R\) if every segment of the length \(R\) contains the centre of an open ball with the radius \(\nu R\) that does not meet \(X\).
+\end{definition}
+
+If \(X\) is porous on lines with the number \(\nu\), then it is porous with the number \(\frac\nu2\). For \(n=1\) the two conditions are the same up to such a factor. For example, let \(X\subset\mathbb R\) be a set with a measure \(\mu\) on \(X\), let \(0<\delta<1\) and \(K\ge1\), and suppose that \(\mu(I)\le Kr^\delta\) for all intervals \(I\) of a length \(r\) with \(h\le r\le1\), and \(\mu(I)\ge\frac1Kr^\delta\) if the centre of \(I\) belongs to \(X\). Such sets are called \emph{regular} with the dimension \(\delta\). We divide an interval \(I\) of the length \(R\le1\) into \(L\) intervals of the length \(\frac RL\ge h\). If all of them meet \(X\), then there are \(L\) intervals of the length \(\frac RL\) with centres in \(X\cap I\) such that no point belongs to more than \(3\) of them. They are contained in the union of two intervals of the length \(R\). So \(\frac LK\bigl(\frac RL\bigr)^\delta\le6KR^\delta\), and \(L^{1-\delta}\le6K^2\). For larger \(L\) this is impossible. So \(X\) is porous with the number \(\nu=\frac1{2L}\) at all scales between \(Lh\) and \(1\). Cantor's set and the limit sets of convex cocompact Fuchsian groups of the second kind are regular, and so are their neighbourhoods \(\{x:\operatorname{dist}(x,X)\le h\}\).
+
+\begin{theorem}[{The fractal uncertainty principle in \(\mathbb R^n\) (Bourgain and Dyatlov; Cohen)}\unittag{0KY9}]\label{ma:the-fractal-uncertainty-principle-in-r-n}
+Let \(n\ge1\) and \(0<\nu<\frac12\). There are numbers \(C\) and \(\beta>0\), which depend only on \(n\) and \(\nu\), with the following property. Let \(0<h<1\), let \(X\subset\mathbb R^n\) be porous with the number \(\nu\) at all scales between \(h\) and \(1\), and let \(Y\subset\mathbb R^n\) be porous on lines with the number \(\nu\) at all scales between \(1\) and \(\frac1h\). If \(f\in L^2(\mathbb R^n)\) and \(\hat f=0\) outside \(Y\), then
+\[
+\|f\|_{L^2(X)}\le Ch^\beta\,\|f\|_{L^2(\mathbb R^n)} .
+\]
+\end{theorem}
+\unitrefs{\cite{MA.2.12:BoDy18}; \cite{MA.2.12:Coh25}; \cite{MA.2.12:BaFr26}}
+
+The closures of \(X\) and \(Y\) have the same properties, because the smaller balls are open. So we may assume that \(X\) and \(Y\) are closed. For \(n\ge2\) it is not enough that \(Y\) is porous. Let \(n=2\), let \(X\) be the strip \(|x_1|\le\frac h{10}\), and let \(Y\) be the strip \(|\xi_2|\le\frac1{10}\). Both sets are porous at the scales in the theorem. If \(\varphi\in C_c^\infty(\mathbb R)\) vanishes for \(|t|\ge\frac1{10}\), if the spectrum of \(\psi\in\mathcal S(\mathbb R)\) is contained in \([-\frac1{10},\frac1{10}]\) and if \(f(x)=\varphi(\frac{x_1}h)\,\psi(x_2)\), then \(\hat f=0\) outside \(Y\) and \(f=0\) outside \(X\).
+
+The theorem is often used for the unitary operator
+\[
+\mathcal F_hf(\xi)=(2\pi h)^{-n/2}\int e^{-i\langle x,\xi\rangle/h}f(x)\,dx
+\]
+in \(L^2(\mathbb R^n)\). If \(X\) and \(Y\) are porous at all scales between \(h\) and \(1\), and at least one of them is porous on lines, then the norm of \(1_X\mathcal F_h1_Y\) is at most \(Ch^\beta\). For if \(Y\) is porous on lines and \(g=0\) outside \(Y\), then the spectrum of \(\mathcal F_hg\) is contained in \(-\frac1hY\). In the other case we consider the adjoint operator. The Hilbert--Schmidt norm of \(1_X\mathcal F_h1_Y\) is \((2\pi h)^{-n/2}(|X|\,|Y|)^{1/2}\). If \(n=1\) and \(X\) and \(Y\) are the neighbourhoods with the radius \(h\) of regular sets in \([0,1]\) with the dimension \(\delta\), then \(|X|\) and \(|Y|\) are at most \(Ch^{1-\delta}\), and the norm is at most \(Ch^{\frac12-\delta}\). So for \(\delta<\frac12\) the theorem says nothing new, but for \(\delta\ge\frac12\) it does.
+
+\subsection*{From a ball to a larger ball}
+
+The proof of the theorem compares the norm of a function on a ball with its norm on a slightly larger ball. For this we need a multiplier that is large in a part of the larger ball.
+
+\begin{lemma}[{A function with bounded spectrum that is large in a ball and bounded outside}\unittag{0KYA}]\label{ma:a-function-with-bounded-spectrum-that-is-large-in-a-ball-and-bounded-outside}
+There is a number \(c_1>0\), which depends only on \(n\), with the following property. Let \(z\in\mathbb R^n\), \(b>0\), \(0<\delta\le\frac14\), and let \(m\ge1\) be an integer. There is a real function \(w\in C^\infty(\mathbb R^n)\) whose spectrum is contained in the ball \(|\xi|\le\frac mb\), with \(|w|\le4^m\) on \(\mathbb R^n\) and
+\[
+|w(x)|\le1\quad\text{for }|x-z|\ge b,\qquad w(x)\ge\tfrac12e^{c_1m\sqrt\delta}\quad\text{for }|x-z|\le(1-\delta)b .
+\]
+\end{lemma}
+\unitrefs{\cite{MA.2.12:BaFr26}}
+\begin{proof}
+There is a function \(\psi\in\mathcal S(\mathbb R^n)\) with spectrum in the unit ball, \(\psi\ge0\), \(\psi>0\) for \(|x|\le1\) and \((1+|x|^2)\psi\le1\). For example, let \(\hat\varphi\in C_c^\infty\) be a function with \(\hat\varphi\ge0\), \(\hat\varphi\ne0\) and support in the ball \(|\xi|\le\frac12\). Then \(\operatorname{Re}\varphi(x)>0\) for \(|x|\le1\), and we can take a small multiple of \(|\varphi|^2\). Let \(T_m\) be the polynomial of Chebyshev, that is, \(T_m(\cos s)=\cos ms\) and \(T_m(\cosh s)=\cosh ms\), and let
+\[
+G(x)=1+(1-|x|^2)\,\psi(x),\qquad w(z+bx)=T_m(G(x)) .
+\]
+The spectrum of \(G\) is contained in the unit ball. So the spectrum of \(w\) is contained in the ball \(|\xi|\le\frac mb\). We have \(0\le G\le1\) for \(|x|\ge1\), and therefore \(|w(z+bx)|\le1\). For all \(x\) we have \(0\le G\le2\), and \(T_m(2)\le4^m\). Let \(c_1^2\) be the smallest value of \(\psi\) in the unit ball. For \(|x|\le1-\delta\) we have \(G\ge1+c_1^2\delta\). Since \(\cosh\sqrt t\le1+t\) for \(0\le t\le1\), this implies that \(w(z+bx)\ge\cosh(mc_1\sqrt\delta)\).
+\end{proof}
+
+\begin{lemma}[{The norm on a slightly larger ball for functions with porous spectrum}\unittag{0KYB}]\label{ma:the-norm-on-a-slightly-larger-ball-for-functions-with-porous-spectrum}
+There are numbers \(\delta\in(0,\frac14)\), \(c>0\) and \(C\), which depend only on \(n\) and \(\nu\), with the following property. Let \(\ell\ge\frac4\nu\), let \(S\subset\mathbb R^n\) be a closed set that is porous on lines with the number \(\nu\) at the scale \(\ell\), and let \(g\in L^2(\mathbb R^n)\) have its spectrum in the set of all \(\xi\) with \(\operatorname{dist}(\xi,S)\le1\). If \(r>0\) and \(r\ell\ge C\), then for all \(y\in\mathbb R^n\) and \(B(y,r)=\{x:|x-y|\le r\}\)
+\[
+\|g\|_{L^2(B(y,(1+\frac\delta2)r))}\le e^{Cr\ell}\,\|g\|_{L^2(B(y,r))}+e^{-cr\ell}\,\|g\|_{L^2(\mathbb R^n)} .
+\]
+\end{lemma}
+\unitrefs{\cite{MA.2.12:BaFr26}}
+\begin{proof}
+We may assume that \(y=0\). Let \(\delta\in(0,\frac14)\) be a number that we choose later. In the following \(C\) and \(C_\nu\) do not depend on \(\delta\). For a unit vector \(\theta\) let \(z=\frac r2\theta\) and \(b=(\frac12+2\delta)r\), and let \(D\) be the set of all \(x\) with \(|x-z|<b\) and \(|x|>r\), and \(D'\) the set of all \(x\) with \(|x-z|\le(\frac12+\delta)r\) and \(|x|>r\). For \(x\in D\) we have \(r\langle x,\theta\rangle=|x|^2+\frac{r^2}4-|x-z|^2\ge(1-2\delta-4\delta^2)r^2\) and \(\langle x,\theta\rangle\le(1+2\delta)r\). So \(D\) is contained in a slab of the width \(5\delta r\). If \(r<|x|\le(1+\frac\delta2)r\) and if the distance from \(\theta\) to \(\frac x{|x|}\) is at most \(\delta\), then \(|x-z|\le|x|-\frac r2+\frac{\delta r}2\le(\frac12+\delta)r\), and \(x\in D'\). So we can cover the set where \(r<|x|\le(1+\frac\delta2)r\) by finitely many of the sets \(D'\), and their number \(N_\delta\) depends only on \(n\) and \(\delta\).
+
+\emph{Functions on \(D\).} Let \(\Omega\) be the set of all \(\xi\) with \(\operatorname{dist}(\xi,S)>\frac{\nu\ell}2\). We claim that
+\[
+\|h\|_{L^2}\le e^{C_\nu(1+\delta r\ell)}(2\pi)^{-n/2}\,\|\hat h\|_{L^2(\Omega)}\qquad(h\in L^2,\ h=0\text{ outside }D) .\tag{2}
+\]
+Let \(I\) be a segment of the length \(\ell\) with the direction \(\theta\). It contains a point \(\xi_0\) such that the open ball around \(\xi_0\) with the radius \(\nu\ell\) does not meet \(S\). The points of \(I\) whose distance from \(\xi_0\) is less than \(\frac{\nu\ell}2\) belong to \(\Omega\). So \(|I\cap\Omega|\ge\frac{\nu\ell}2\). The restriction of \(\hat h\) to almost every line with the direction \(\theta\) is the Fourier transform of a function in \(L^2\) of one variable that vanishes outside an interval of the length \(5\delta r\). We use \unitnumber{ma:a-function-with-bounded-spectrum-is-controlled-by-its-values-on-a-thick-set}{Theorem} on this line with \(a=\ell\), \(\gamma=\frac\nu2\) and \(b=\frac52\delta r\), and then we integrate over all these lines. This gives (2).
+
+\emph{The multiplier.} Let \(m\) be the largest integer with \(m\le\frac{\nu r\ell}8\), and suppose that \(m\ge1\). Let \(w\) be the function in \unitnumber{ma:a-function-with-bounded-spectrum-that-is-large-in-a-ball-and-bounded-outside}{Lemma} for these numbers \(z\), \(b\), \(\delta\) and \(m\). We have \((\frac12+\delta)r\le(1-\delta)b\). The spectrum of \(v=wg\) is contained in the set of all \(\xi\) with \(\operatorname{dist}(\xi,S)\le1+\frac mb\), and \(1+\frac mb\le1+\frac{\nu\ell}4\le\frac{\nu\ell}2\). So \(\hat v=0\) on \(\Omega\). Let \(h=1_Dv\). On \(\Omega\) the Fourier transform of \(h\) is the one of \(-(1-1_D)v\). So (2) gives
+\[
+\|v\|_{L^2(D)}\le e^{C_\nu(1+\delta r\ell)}\,\|v\|_{L^2(\mathbb R^n\setminus D)} .
+\]
+The left side is at least \(\frac12e^{c_1m\sqrt\delta}\|g\|_{L^2(D')}\). A point outside \(D\) satisfies \(|x|\le r\) or \(|x-z|\ge b\). So the norm on the right side is at most \(4^m\|g\|_{L^2(B(0,r))}+\|g\|_{L^2}\). Since \(m\ge\frac{\nu r\ell}{16}\), we get
+\[
+\|g\|_{L^2(D')}\le2\exp\Bigl(C_\nu+C_\nu\delta r\ell-\frac{c_1\nu}{16}\sqrt\delta\,r\ell\Bigr)\bigl(4^m\|g\|_{L^2(B(0,r))}+\|g\|_{L^2}\bigr) .
+\]
+Now we choose \(\delta\) so small that \(C_\nu\delta\le\frac{c_1\nu}{32}\sqrt\delta\). This is possible, because the width of the slab contributes \(\delta\) and the multiplier \(\sqrt\delta\). If \(r\ell\) is large, then the exponent is at most \(-\frac{c_1\nu}{64}\sqrt\delta\,r\ell-\log(2N_\delta)\). We add over the \(N_\delta\) sets \(D'\) and the ball \(B(0,r)\).
+\end{proof}
+
+\subsection*{Proof of the theorem}
+
+\begin{proposition}[{Functions with porous spectrum are controlled by small balls in all unit cubes}\unittag{0KYC}]\label{ma:functions-with-porous-spectrum-are-controlled-by-small-balls-in-all-unit-cubes}
+Let \(0<\varrho<\frac12\) and \(0<\nu<\frac12\). There are numbers \(R\ge2\) and \(\kappa>0\), which depend only on \(n\), \(\nu\) and \(\varrho\), with the following property. For \(k\in\mathbb Z^n\) let \(U_k\) be a ball with the radius \(\varrho\) in the cube \(Q_k=k+[-\frac12,\frac12]^n\), and let \(U\) be the union of these balls. Let \(S\subset\mathbb R^n\) be a closed set that is porous on lines with the number \(\nu\) at all scales between \(1\) and \(R\). Then for all \(u\in L^2(\mathbb R^n)\) with spectrum in \(S\) and all sets \(F\ne\emptyset\)
+\[
+\int_U\frac{|u(x)|^2}{1+\operatorname{dist}(x,F)}\,dx\ge\kappa\int_{\mathbb R^n}\frac{|u(x)|^2}{1+\operatorname{dist}(x,F)}\,dx .
+\]
+\end{proposition}
+\unitrefs{\cite{MA.2.12:BaFr26}}
+\begin{proof}
+Let \(\delta\), \(c\) and \(C\) be the numbers in \unitnumber{ma:the-norm-on-a-slightly-larger-ball-for-functions-with-porous-spectrum}{Lemma}. Let \(x_k\) be the centre of \(U_k\), let \(r_j=(1+\sqrt n)(1+\frac\delta2)^{-j}\), and let \(J\) be the first number with \(r_J\le\varrho\). Then \(Q_k\subset B(x_k,r_0)\) and \(B(x_k,r_J)\subset U_k\). Let \(\varphi\in\mathcal S(\mathbb R^n)\) have its spectrum in the unit ball and satisfy \(|\varphi|\ge1\) on \(Q_0\), and let \(\varphi_k(x)=\varphi(x-k)\). Let \(w_k\) be the largest value of \(\frac1{1+\operatorname{dist}(x,F)}\) for \(x\in Q_k\). For \(x\in\mathbb R^n\) and \(y\in Q_k\) we have \(1+\operatorname{dist}(x,F)\le(1+|x-y|)(1+\operatorname{dist}(y,F))\). Since \(\varphi\) is rapidly decreasing, there is a number \(K\) that depends only on \(\varphi\) with
+\[
+\sum_kw_k|\varphi_k(x)|^2\le\frac{K^2}{1+\operatorname{dist}(x,F)} .\tag{3}
+\]
+
+Let \(\varepsilon=\frac1{2K}\) and \(A_0=1\). For \(j=1,\dots,J\) we choose one after the other numbers \(\ell_j\ge\frac4\nu\) such that \(r_j\ell_j\ge C\) and \(A_{j-1}e^{-cr_j\ell_j}\le\frac\varepsilon J\), where \(A_j=A_{j-1}e^{Cr_j\ell_j}\). These numbers depend only on \(n\), \(\nu\) and \(\varrho\). Let \(R\) be the largest of them. If the spectrum of \(g\in L^2\) is contained in the set where \(\operatorname{dist}(\xi,S)\le1\), then \unitnumber{ma:the-norm-on-a-slightly-larger-ball-for-functions-with-porous-spectrum}{Lemma} for \(r=r_j\) and \(\ell=\ell_j\) gives
+\[
+A_{j-1}\|g\|_{L^2(B(x_k,r_{j-1}))}\le A_j\|g\|_{L^2(B(x_k,r_j))}+\frac\varepsilon J\|g\|_{L^2} .
+\]
+We add these inequalities and get \(\|g\|_{L^2(Q_k)}\le A_J\|g\|_{L^2(U_k)}+\varepsilon\|g\|_{L^2}\). Let the spectrum of \(u\) be contained in \(S\). Then we can take \(g=\varphi_ku\), and so
+\[
+\|u\|_{L^2(Q_k)}\le A_J\|\varphi_ku\|_{L^2(U_k)}+\varepsilon\|\varphi_ku\|_{L^2} .
+\]
+We multiply by \(\sqrt{w_k}\) and take the norm in \(\ell^2\) over \(k\). Let \(\mathcal N\) and \(\mathcal N_U\) be the square roots of the integrals on the right and on the left side of the proposition. By (3) we get \(\mathcal N\le A_JK\,\mathcal N_U+\varepsilon K\,\mathcal N\). Since \(\varepsilon K=\frac12\), this is the statement with \(\kappa=(2A_JK)^{-2}\).
+\end{proof}
+
+\begin{proof}[{Proof of \unitnumber{ma:the-fractal-uncertainty-principle-in-r-n}{Theorem}}]
+Let \(X\) and \(Y\) be closed, \(X\ne\emptyset\) and \(\hat f=0\) outside \(Y\). For \(t>0\) let \(s_t(x)=\frac1t\operatorname{dist}(x,X)\) and
+\[
+M(t)=\int\frac{|f(x)|^2}{1+s_t(x)}\,dx .
+\]
+Then \(\|f\|_{L^2(X)}^2\le M(t)\le\|f\|_{L^2}^2\). Let \(\varrho=\frac\nu4\), and let \(R\) and \(\kappa\) be the numbers in the proposition. We show that there is a number \(q<1\) that depends only on \(n\) and \(\nu\) with
+\[
+M(\tfrac t2)\le q\,M(t)\qquad\text{for }hR\le t\le1 .\tag{4}
+\]
+Since \(h\le\frac t2\le1\), the ball with the centre \(tk\) and the diameter \(\frac t2\) contains for every \(k\in\mathbb Z^n\) an open ball with the radius \(\frac{\nu t}2\) that does not meet \(X\). Let \(tx_k\) be its centre, and let \(U_k\) be the ball around \(x_k\) with the radius \(\varrho\). Then \(U_k\subset Q_k\), and \(s_t\ge\frac\nu2-\varrho=\varrho\) on \(tU_k\). The function \(x\mapsto f(tx)\) has its spectrum in \(tY\). The set \(tY\) is porous on lines at all scales between \(t\) and \(\frac th\), and so at all scales between \(1\) and \(R\). So we can use the proposition for this function, \(S=tY\) and \(F=\frac1tX\). We go back to the variable \(tx\) and get
+\[
+\int_{\{s_t\ge\varrho\}}\frac{|f(x)|^2}{1+s_t(x)}\,dx\ge\kappa\,M(t) .
+\]
+Since \(s_{t/2}=2s_t\) and since \(\frac s{1+2s}\) is an increasing function of \(s\), we have
+\[
+M(t)-M(\tfrac t2)=\int\frac{s_t}{1+2s_t}\cdot\frac{|f|^2}{1+s_t}\,dx\ge\frac{\varrho\kappa}{1+2\varrho}\,M(t) .
+\]
+This is (4).
+
+Let \(i\) be the number of those among the numbers \(1,\frac12,\frac14,\dots\) that are at least \(hR\). Then \(2^{-i}<hR\), and \(M(2^{-i})\le q^iM(1)\le q^i\|f\|_{L^2}^2\). With \(q=2^{-2\beta}\) we get \(\|f\|_{L^2(X)}^2\le2^{-2\beta i}\|f\|_{L^2}^2\le(hR)^{2\beta}\|f\|_{L^2}^2\).
+\end{proof}
+
+\subsection*{Notes}
+\unitnumber{ma:the-fractal-uncertainty-principle-for-discrete-cantor-sets}{Proposition} is due to Dyatlov and Jin \cite{MA.2.12:DyJi17}, who used it for quantum maps. The theorem of Logvinenko and Sereda \cite{MA.2.12:LoSe74} was proved with the constant in \unitnumber{ma:a-function-with-bounded-spectrum-is-controlled-by-its-values-on-a-thick-set}{Theorem} by Kovrijkine \cite{MA.2.12:Kov01}, for all spaces \(L^p\). He uses an estimate for holomorphic functions where we use interpolation polynomials. The choice of a line through a point where \(|f|\) is large is an idea of Nazarov. \unitnumber{ma:the-heat-equation-is-observable-from-a-set-exactly-if-it-is-thick}{Theorem} was found independently by Egidi and Veseli\'c \cite{MA.2.12:EgVe18} and by Wang, Wang, Zhang and Zhang \cite{MA.2.12:WWZZ19}. That one can derive such an inequality for the heat equation from an inequality for functions with a bounded spectrum is an idea of Lebeau and Robbiano \cite{MA.2.12:LeRo95}, and the short way with a telescoping sum is from Miller \cite{MA.2.12:Mil10}. The bound \(e^{C/T}\) for the constant is in \cite{MA.2.12:EgVe18}, too.
+
+The name fractal uncertainty principle and its first use for hyperbolic surfaces are in the paper \cite{MA.2.12:DyZa16} of Dyatlov and Zahl. \unitnumber{ma:the-fractal-uncertainty-principle-in-r-n}{Theorem} is due to Bourgain and Dyatlov \cite{MA.2.12:BoDy18} for \(n=1\). They showed with it that every convex cocompact hyperbolic surface has an essential spectral gap. Dyatlov and Jin \cite{MA.2.12:DyJi18} used it to show that semiclassical measures on compact hyperbolic surfaces have full support; for surfaces of variable negative curvature see \cite{MA.2.12:DJN22}. For \(n\ge2\) Han and Schlag \cite{MA.2.12:HaSc20} treated sets \(Y\) that can be covered by finitely many products of regular sets in one variable, and Cohen \cite{MA.2.12:Coh25} proved the theorem in general, with a multiplier theorem in \(n\) variables whose proof uses plurisubharmonic functions. The proof in this section is from the paper \cite{MA.2.12:BaFr26} of Badalucco and Franchi. They report that the choice of the parameters in \unitnumber{ma:a-function-with-bounded-spectrum-that-is-large-in-a-ball-and-bounded-outside}{Lemma} goes back to a suggestion of a language model, and that Li and Tao found another simple proof independently. They also show that one can take \(\beta=\exp(-\exp(C|\log\nu|^4\nu^{-2}))\). For earlier explicit exponents see Jin and Zhang \cite{MA.2.12:JiZh20}. If the two sets have holes only at some of the scales \(2^{-j}\), then it depends on these scales whether such a theorem is true. Peng, Tang and Zheng \cite{MA.2.12:PTZ26F} and Wang \cite{MA.2.12:Wan26F} found the exact conditions in 2026. A survey is \cite{MA.2.12:Dya19}.
+
+
+\begingroup
+\let\chapter\section
+\renewcommand{\bibname}{References}
+\begin{thebibliography}{WeRa90}
+\bibitem[BePa61]{MA.2.12:BePa61} A.~Benedek and R.~Panzone, \emph{The space \(L^p\), with mixed norm}, Duke Math. J. 28 (1961), 301--324.
+\bibitem[BGOR07]{MA.2.12:BGOR07} \'A.~B\'enyi, K.~Gr\"ochenig, K.~A. Okoudjou and L.~G. Rogers, \emph{Unimodular Fourier multipliers for modulation spaces}, J. Funct. Anal. 246 (2007), 366--384.
+\bibitem[BeOk09]{MA.2.12:BeOk09} \'A.~B\'enyi and K.~A. Okoudjou, \emph{Local well-posedness of nonlinear dispersive equations on modulation spaces}, Bull. London Math. Soc. 41 (2009), 549--558.
+\bibitem[Berg25]{MA.2.12:Berg25} A.~Bergman, \emph{A remark on the Beurling--Malliavin theorem in several variables}, preprint, 2025, arXiv:2512.07271.
+\bibitem[BeMa62]{MA.2.12:BeMa62} A.~Beurling and P.~Malliavin, \emph{On Fourier transforms of measures with compact support}, Acta Math. 107 (1962), 291--309.
+\bibitem[BeMa67]{MA.2.12:BeMa67} A.~Beurling and P.~Malliavin, \emph{On the closure of characters and the zeros of entire functions}, Acta Math. 118 (1967), 79--93.
+\bibitem[CCGR26]{MA.2.12:CCGR26} A.~Caputo, E.~Cordero, G.~Giachi and L.~Rodino, \emph{Modulation spaces: from Feichtinger's original definition to modern Gabor and symplectic characterizations}, preprint, 2026, arXiv:2609.33894.
+\bibitem[Coh25]{MA.2.12:Coh25} A.~Cohen, \emph{Fractal uncertainty in higher dimensions}, Ann. of Math. 202 (2025), 265--307.
+\bibitem[CoFe78]{MA.2.12:CoFe78} A.~C\'ordoba and C.~Fefferman, \emph{Wave packets and Fourier integral operators}, Comm. Partial Differential Equations 3 (1978), 979--1005.
+\bibitem[RoSh97]{MA.2.12:RoSh97} A.~Ron and Z.~Shen, \emph{Weyl--Heisenberg frames and Riesz bases in \(L_2(\mathbb R^d)\)}, Duke Math. J. 89 (1997), 237--282.
+\bibitem[Bek04]{MA.2.12:Bek04} B.~Bekka, \emph{Square integrable representations, von Neumann algebras and an application to Gabor analysis}, J. Fourier Anal. Appl. 10 (2004), 325--349.
+\bibitem[WZG06]{MA.2.12:WZG06} B.~Wang, L.~Zhao and B.~Guo, \emph{Isometric decomposition operators, function spaces \(E^\lambda_{p,q}\) and applications to nonlinear evolution equations}, J. Funct. Anal. 233 (2006), 1--39.
+\bibitem[WaHu07]{MA.2.12:WaHu07} B.~Wang and H.~Hudzik, \emph{The global Cauchy problem for the NLS and NLKG with small rough data}, J. Differential Equations 232 (2007), 36--73.
+\bibitem[Bag90]{MA.2.12:Bag90} L.~W. Baggett, \emph{Processing a radar signal and representations of the discrete Heisenberg group}, Colloq. Math. 60/61 (1990), 195--203.
+\bibitem[Bas90]{MA.2.12:Bas90} A.~G. Baskakov, \emph{Wiener's theorem and asymptotic estimates for elements of inverse matrices}, Funct. Anal. Appl. 24 (1990), 222--224.
+\bibitem[Bra68]{MA.2.12:Bra68} L.~de Branges, \emph{Hilbert spaces of entire functions}, Prentice-Hall, 1968.
+\bibitem[HRT96]{MA.2.12:HRT96} C.~Heil, J.~Ramanathan and P.~Topiwala, \emph{Linear independence of time-frequency translates}, Proc. Amer. Math. Soc. 124 (1996), 2787--2795.
+\bibitem[Hei07]{MA.2.12:Hei07} C.~Heil, \emph{History and evolution of the density theorem for Gabor frames}, J. Fourier Anal. Appl. 13 (2007), 113--166.
+\bibitem[CV71]{MA.2.12:CV71} A.~P. Calder\'on and R.~Vaillancourt, \emph{On the boundedness of pseudo-differential operators}, J. Math. Soc. Japan 23 (1971), 374--378.
+\bibitem[Cor75]{MA.2.12:Cor75} H.~O. Cordes, \emph{On compactness of commutators of multiplications and convolutions, and boundedness of pseudodifferential operators}, J. Funct. Anal. 18 (1975), 115--131.
+\bibitem[Cor79]{MA.2.12:Cor79} H.~O. Cordes, \emph{On pseudo-differential operators and smoothness of special Lie-group representations}, Manuscripta Math. 28 (1979), 51--69.
+\bibitem[Gab46]{MA.2.12:Gab46} D.~Gabor, \emph{Theory of communication}, J. Inst. Elec. Engrs. Part III 93 (1946), 429--457.
+\bibitem[DuSc52]{MA.2.12:DuSc52} R.~J. Duffin and A.~C. Schaeffer, \emph{A class of nonharmonic Fourier series}, Trans. Amer. Math. Soc. 72 (1952), 341--366.
+\bibitem[CoNi09]{MA.2.12:CoNi09} E.~Cordero and F.~Nicola, \emph{Sharpness of some properties of Wiener amalgam and modulation spaces}, Bull. Aust. Math. Soc. 80 (2009), 105--116.
+\bibitem[Low85]{MA.2.12:Low85} F.~Low, \emph{Complete sets of wave packets}, in: A passion for physics, essays in honor of Geoffrey Chew, World Scientific, 1985, 17--22.
+\bibitem[FGW92]{MA.2.12:FGW92} H.~G. Feichtinger, K.~Gr\"ochenig and D.~Walnut, \emph{Wilson bases and modulation spaces}, Math. Nachr. 155 (1992), 7--17.
+\bibitem[FeGr89]{MA.2.12:FeGr89} H.~G. Feichtinger and K.~Gr\"ochenig, \emph{Banach spaces related to integrable group representations and their atomic decompositions, I}, J. Funct. Anal. 86 (1989), 307--340.
+\bibitem[FeKa04]{MA.2.12:FeKa04} H.~G. Feichtinger and N.~Kaiblinger, \emph{Varying the time-frequency lattice of Gabor frames}, Trans. Amer. Math. Soc. 356 (2004), 2001--2023.
+\bibitem[FeKo98]{MA.2.12:FeKo98} H.~G. Feichtinger and W.~Kozek, \emph{Quantization of TF lattice-invariant operators on elementary LCA groups}, in: Gabor analysis and algorithms, Birkh\"auser, Boston, 1998, 233--266.
+\bibitem[Fei03]{MA.2.12:Fei03} H.~G. Feichtinger, \emph{Modulation spaces on locally compact abelian groups}, in: Wavelets and their applications (Chennai 2002), Allied Publishers, New Delhi, 2003, 99--140.
+\bibitem[Fei81]{MA.2.12:Fei81} H.~G. Feichtinger, \emph{On a new Segal algebra}, Monatsh. Math. 92 (1981), 269--289.
+\bibitem[Bat88]{MA.2.12:Bat88} G.~Battle, \emph{Heisenberg proof of the Balian--Low theorem}, Lett. Math. Phys. 15 (1988), 175--177.
+\bibitem[LeRo95]{MA.2.12:LeRo95} G.~Lebeau and L.~Robbiano, \emph{Contr\^ole exact de l'\'equation de la chaleur}, Comm. Partial Differential Equations 20 (1995), 335--356.
+\bibitem[WWZZ19]{MA.2.12:WWZZ19} G.~Wang, M.~Wang, C.~Zhang and Y.~Zhang, \emph{Observable set, observability, interpolation inequality and spectral inequality for the heat equation in \(\mathbb R^n\)}, J. Math. Pures Appl. 126 (2019), 144--194.
+\bibitem[Hwa87]{MA.2.12:Hwa87} I.~L. Hwang, \emph{The \(L^2\)-boundedness of pseudodifferential operators}, Trans. Amer. Math. Soc. 302 (1987), 55--76.
+\bibitem[DGM86]{MA.2.12:DGM86} I.~Daubechies, A.~Grossmann and Y.~Meyer, \emph{Painless nonorthogonal expansions}, J. Math. Phys. 27 (1986), 1271--1283.
+\bibitem[DJJ91]{MA.2.12:DJJ91} I.~Daubechies, S.~Jaffard and J.-L. Journ\'e, \emph{A simple Wilson orthonormal basis with exponential decay}, SIAM J. Math. Anal. 22 (1991), 554--573.
+\bibitem[DLL95]{MA.2.12:DLL95} I.~Daubechies, H.~J. Landau and Z.~Landau, \emph{Gabor time-frequency lattices and the Wexler--Raz identity}, J. Fourier Anal. Appl. 1 (1995), 437--478.
+\bibitem[DaJa93]{MA.2.12:DaJa93} I.~Daubechies and A.~J. E.~M. Janssen, \emph{Two theorems on lattice expansions}, IEEE Trans. Inform. Theory 39 (1993), 3--6.
+\bibitem[Dau90]{MA.2.12:Dau90} I.~Daubechies, \emph{The wavelet transform, time-frequency localization and signal analysis}, IEEE Trans. Inform. Theory 36 (1990), 961--1005.
+\bibitem[Vas25]{MA.2.12:Vas25} I.~Vasilyev, \emph{The Beurling and Malliavin theorem in several dimensions}, Math. Ann. 391 (2025), 6057--6072.
+\bibitem[BoDy18]{MA.2.12:BoDy18} J.~Bourgain and S.~Dyatlov, \emph{Spectral gaps without the pressure condition}, Ann. of Math. 187 (2018), 825--867.
+\bibitem[CFS12]{MA.2.12:CFS12} J.~Chen, D.~Fan and L.~Sun, \emph{Asymptotic estimates for unimodular Fourier multipliers on modulation spaces}, Discrete Contin. Dyn. Syst. 32 (2012), 467--485.
+\bibitem[HMN05]{MA.2.12:HMN05} J.~Mashreghi, F.~L.~Nazarov and V.~P.~Havin, \emph{Beurling--Malliavin multiplier theorem: the seventh proof}, St. Petersburg Math. J. 17 (2006), 699--744.
+\bibitem[RaSt95]{MA.2.12:RaSt95} J.~Ramanathan and T.~Steger, \emph{Incompleteness of sparse coherent states}, Appl. Comput. Harmon. Anal. 2 (1995), 148--153.
+\bibitem[Sjo94]{MA.2.12:Sjo94} J.~Sj\"ostrand, \emph{An algebra of pseudodifferential operators}, Math. Res. Lett. 1 (1994), 185--192.
+\bibitem[Sjo95]{MA.2.12:Sjo95} J.~Sj\"ostrand, \emph{Wiener type algebras of pseudodifferential operators}, S\'eminaire sur les \'Equations aux D\'eriv\'ees Partielles 1994--1995, \'Ecole Polytechnique, exp. no.~4.
+\bibitem[Tof04]{MA.2.12:Tof04} J.~Toft, \emph{Continuity properties for modulation spaces, with applications to pseudo-differential calculus, I}, J. Funct. Anal. 207 (2004), 399--429.
+\bibitem[WeRa90]{MA.2.12:WeRa90} J.~Wexler and S.~Raz, \emph{Discrete Gabor expansions}, Signal Process. 21 (1990), 207--220.
+\bibitem[Jan94]{MA.2.12:Jan94} A.~J. E.~M. Janssen, \emph{Signal analytic proofs of two basic results on lattice expansions}, Appl. Comput. Harmon. Anal. 1 (1994), 350--354.
+\bibitem[Jan95]{MA.2.12:Jan95} A.~J. E.~M. Janssen, \emph{Duality and biorthogonality for Weyl--Heisenberg frames}, J. Fourier Anal. Appl. 1 (1995), 403--436.
+\bibitem[GHHK02]{MA.2.12:GHHK02} K.~Gr\"ochenig, D.~Han, C.~Heil and G.~Kutyniok, \emph{The Balian--Low theorem for symplectic lattices in higher dimensions}, Appl. Comput. Harmon. Anal. 13 (2002), 169--176.
+\bibitem[GrHe99]{MA.2.12:GrHe99} K.~Gr\"ochenig and C.~Heil, \emph{Modulation spaces and pseudodifferential operators}, Integral Equations Operator Theory 34 (1999), 439--457.
+\bibitem[GrLe04]{MA.2.12:GrLe04} K.~Gr\"ochenig and M.~Leinert, \emph{Wiener's lemma for twisted convolution and Gabor frames}, J. Amer. Math. Soc. 17 (2004), 1--18.
+\bibitem[GrLy09]{MA.2.12:GrLy09} K.~Gr\"ochenig and Yu.~Lyubarskii, \emph{Gabor (super)frames with Hermite functions}, Math. Ann. 345 (2009), 267--286.
+\bibitem[Gro01]{MA.2.12:Gro01} K.~Gr\"ochenig, \emph{Foundations of time-frequency analysis}, Birkh\"auser, Boston, 2001.
+\bibitem[Gro06]{MA.2.12:Gro06} K.~Gr\"ochenig, \emph{Time-frequency analysis of Sj\"ostrand's class}, Rev. Mat. Iberoamericana 22 (2006), 703--724.
+\bibitem[Gro96]{MA.2.12:Gro96} K.~Gr\"ochenig, \emph{An uncertainty principle related to the Poisson summation formula}, Studia Math. 121 (1996), 87--104.
+\bibitem[SeWa92]{MA.2.12:SeWa92} K.~Seip and R.~Wallst\'en, \emph{Density theorems for sampling and interpolation in the Bargmann--Fock space, II}, J. Reine Angew. Math. 429 (1992), 107--113.
+\bibitem[Kam26]{MA.2.12:Kam26} E.~B. Kama, \emph{Orthogonality is free, lattices are not: a sharp Balian--Low theorem via Zak vortices}, preprint, 2026, arXiv:2612.43835.
+\bibitem[JiZh20]{MA.2.12:JiZh20} L.~Jin and R.~Zhang, \emph{Fractal uncertainty principle with explicit exponent}, Math. Ann. 376 (2020), 1031--1057.
+\bibitem[Mil10]{MA.2.12:Mil10} L.~Miller, \emph{A direct Lebeau--Robbiano strategy for the observability of heat-like semigroups}, Discrete Contin. Dyn. Syst. Ser. B 14 (2010), 1465--1485.
+\bibitem[Lin99]{MA.2.12:Lin99} P.~A. Linnell, \emph{Von Neumann algebras and linear independence of translates}, Proc. Amer. Math. Soc. 127 (1999), 3269--3277.
+\bibitem[LoSe74]{MA.2.12:LoSe74} V.~N. Logvinenko and Ju.~F. Sereda, \emph{Equivalent norms in spaces of entire functions of exponential type} (Russian), Teor. Funkci\u\i\ Funkcional. Anal. i Prilo\v zen. 20 (1974), 102--111.
+\bibitem[Lyu92]{MA.2.12:Lyu92} Yu.~I. Lyubarskii, \emph{Frames in the Bargmann space of entire functions}, in: Entire and subharmonic functions, Adv. Soviet Math. 11, Amer. Math. Soc., 1992, 167--180.
+\bibitem[EgVe18]{MA.2.12:EgVe18} M.~Egidi and I.~Veseli\'c, \emph{Sharp geometric condition for null-controllability of the heat equation on \(\mathbb R^d\) and consistent estimates on the control cost}, Arch. Math. 111 (2018), 85--99.
+\bibitem[FPVV26]{MA.2.12:FPVV26} M.~Faulhuber, P.~Petersen, J.~T. van Velthoven and F.~Voigtlaender, \emph{Linear dependence of time-frequency shifts of a Schwartz function}, preprint, 2026, arXiv:2608.05044.
+\bibitem[FaPe26]{MA.2.12:FaPe26} M.~Faulhuber and P.~Petersen, \emph{The frame set of the first Hermite function}, preprint, 2026, arXiv:2609.02610.
+\bibitem[SuTo07]{MA.2.12:SuTo07} M.~Sugimoto and N.~Tomita, \emph{The dilation property of modulation spaces and their inclusion relation with Besov spaces}, J. Funct. Anal. 248 (2007), 79--106.
+\bibitem[MaPo10]{MA.2.12:MaPo10} N.~Makarov and A.~Poltoratski, \emph{Beurling--Malliavin theory for Toeplitz kernels}, Invent. Math. 180 (2010), 443--480.
+\bibitem[CDH99]{MA.2.12:CDH99} O.~Christensen, B.~Deng and C.~Heil, \emph{Density of Gabor frames}, Appl. Comput. Harmon. Anal. 7 (1999), 292--304.
+\bibitem[Kov01]{MA.2.12:Kov01} O.~Kovrijkine, \emph{Some results related to the Logvinenko-Sereda theorem}, Proc. Amer. Math. Soc. 129 (2001), 3037--3047.
+\bibitem[Koo79]{MA.2.12:Koo79} P.~Koosis, \emph{Harmonic estimation in certain slit regions and a theorem of Beurling and Malliavin}, Acta Math. 142 (1979), 275--304.
+\bibitem[Koo83]{MA.2.12:Koo83} P.~Koosis, \emph{La plus petite majorante surharmonique et son rapport avec l'existence des fonctions enti\`eres de type exponentiel jouant le r\^ole de multiplicateurs}, Ann. Inst. Fourier 33 (1983), no.~1, 67--107.
+\bibitem[Koo92]{MA.2.12:Koo92} P.~Koosis, \emph{The logarithmic integral, II}, Cambridge University Press, 1992.
+\bibitem[Mal79]{MA.2.12:Mal79} P.~Malliavin, \emph{On the multiplier theorem for Fourier transforms of measures with compact support}, Ark. Mat. 17 (1979), 69--81.
+\bibitem[DGLS26]{MA.2.12:DGLS26} J.~de Dios Pont, K.~Gr\"ochenig, L.~Liehr, I.~Shafkulovska and M.~A. Taylor, \emph{Gabor frames of totally positive functions: a complete characterization}, preprint, 2026, arXiv:2608.04992.
+\bibitem[DLT26]{MA.2.12:DLT26} J.~de Dios Pont, L.~Liehr and M.~A. Taylor, \emph{On the existence problem of regular Gabor frames}, preprint, 2026, arXiv:2606.26052.
+\bibitem[BCHL06]{MA.2.12:BCHL06} R.~Balan, P.~G. Casazza, C.~Heil and Z.~Landau, \emph{Density, overcompleteness, and localization of frames, II: Gabor systems}, J. Fourier Anal. Appl. 12 (2006), 307--344.
+\bibitem[Bal81]{MA.2.12:Bal81} R.~Balian, \emph{Un principe d'incertitude fort en th\'eorie du signal ou en m\'ecanique quantique}, C. R. Acad. Sci. Paris S\'er. II 292 (1981), 1357--1362.
+\bibitem[Bea77]{MA.2.12:Bea77} R.~Beals, \emph{Characterization of pseudodifferential operators and applications}, Duke Math. J. 44 (1977), 45--57.
+\bibitem[HaSc20]{MA.2.12:HaSc20} R.~Han and W.~Schlag, \emph{A higher-dimensional Bourgain--Dyatlov fractal uncertainty principle}, Anal. PDE 13 (2020), 813--863.
+\bibitem[Rie81]{MA.2.12:Rie81} M.~A. Rieffel, \emph{Von Neumann algebras associated with pairs of lattices in Lie groups}, Math. Ann. 257 (1981), 403--418.
+\bibitem[BoPh42]{MA.2.12:BoPh42} S.~Bochner and R.~S. Phillips, \emph{Absolutely convergent Fourier expansions for non-commutative normed rings}, Ann. of Math. 43 (1942), 409--418.
+\bibitem[DJN22]{MA.2.12:DJN22} S.~Dyatlov, L.~Jin and S.~Nonnenmacher, \emph{Control of eigenfunctions on surfaces of variable curvature}, J. Amer. Math. Soc. 35 (2022), 361--465.
+\bibitem[DyJi17]{MA.2.12:DyJi17} S.~Dyatlov and L.~Jin, \emph{Resonances for open quantum maps and a fractal uncertainty principle}, Comm. Math. Phys. 354 (2017), 269--316.
+\bibitem[DyJi18]{MA.2.12:DyJi18} S.~Dyatlov and L.~Jin, \emph{Semiclassical measures on hyperbolic surfaces have full support}, Acta Math. 220 (2018), 297--339.
+\bibitem[DyZa16]{MA.2.12:DyZa16} S.~Dyatlov and J.~Zahl, \emph{Spectral gaps, additive energy, and a fractal uncertainty principle}, Geom. Funct. Anal. 26 (2016), 1011--1094.
+\bibitem[Dya19]{MA.2.12:Dya19} S.~Dyatlov, \emph{An introduction to fractal uncertainty principle}, J. Math. Phys. 60 (2019), 081505.
+\bibitem[NiOl12]{MA.2.12:NiOl12} S.~Nitzan and A.~Olevskii, \emph{Revisiting Landau's density theorems for Paley--Wiener spaces}, C. R. Math. Acad. Sci. Paris 350 (2012), 509--512.
+\bibitem[BaFr26]{MA.2.12:BaFr26} V.~Badalucco and L.~Franchi, \emph{A simple proof of the fractal uncertainty principle over \(\mathbb R^d\)}, preprint, 2026, arXiv:2612.35433.
+\bibitem[DDSW26]{MA.2.12:DDSW26} X.~Dai, W.~Deng, Y.~Shi, T.~Wu and Y.~Yang, \emph{The minimum cardinality of a dependent finite Gabor system is four}, preprint, 2026, arXiv:2608.08190.
+\bibitem[PTZ26F]{MA.2.12:PTZ26F} Y.~Peng, H.~Tang and Z.~Zheng, \emph{A sharp density threshold for fractal uncertainty on nonconsecutive porous scales}, hexagon:2612.08029 (December 2026).
+\bibitem[BeMi26]{MA.2.12:BeMi26} Yu.~Belov and M.~Mironov, \emph{Density characterizes Gabor frames only for Gaussian windows}, preprint, 2026, arXiv:2612.33278.
+\bibitem[Wan26F]{MA.2.12:Wan26F} Z.~Wang, \emph{Prescribed porous scales and the fractal uncertainty principle}, hexagon:2612.12229 (December 2026).
+\end{thebibliography}
+\endgroup

@@ -1,0 +1,402 @@
+\chapter{Harmonic analysis: recent results and open questions}
+\chaptermark{Harmonic analysis today}
+\label{ma:MA.2.14}
+\begin{chapterintro}
+The chapter proves a theorem of 2026 on the triangular Hilbert transform, describes other recent results of harmonic analysis, and collects open questions.
+\end{chapterintro}
+\begin{finished}All sections of this chapter are finished.\end{finished}
+
+\begin{mainresults}
+\item \unitlink{ma:the-triangular-hilbert-transform-is-bounded-from-l-3-times-l-3-to-l-3-2}{Bound for the triangular Hilbert transform} \mainref{ma:the-triangular-hilbert-transform-is-bounded-from-l-3-times-l-3-to-l-3-2}
+\end{mainresults}
+\section[{The triangular Hilbert transform\finmark}]{The triangular Hilbert transform}\label{ma:MA.2.14:n-triangular}
+
+For functions \(F\) and \(G\) on \(\mathbb R^2\) let
+\[
+T(F,G)(x,y)=\mathrm{p.v.}\int F(x+t,y)\,G(x,y+t)\,\frac{dt}t .\tag{1}
+\]
+At the point \((x,y)\) the function \(F\) appears only on the horizontal line and \(G\) only on the vertical line through this point. The values of \(F\) on different horizontal lines have nothing to do with each other. So it does not help to divide \(F\) into parts with different frequencies. Is \(T\) bounded from \(L^3\times L^3\) to \(L^{3/2}\)? This was an open question for many years, and in September 2026 OpenAI published a proof. It is short. It uses the trace of a power of a matrix as an energy and shows that this energy decreases under the heat flow. We give this proof here.
+
+The inequality is strong. If \(G(x,y)=e^{iN(x)y}\), then \(T(F,G)\) contains Carleson's operator, and if \(F\) and \(G\) depend only on \(x+\alpha y\), then it is the bilinear Hilbert transform. So the theorem connects the last two sections of \chapternumber{ma:MA.2.10}. It gives a second proof of Carleson's theorem for functions in \(L^3\), and a bound for the bilinear Hilbert transform that does not depend on \(\alpha\).
+
+\subsection*{The theorem}
+
+For \(s>0\) let \(g_s(t)=(2\pi s)^{-1/2}e^{-t^2/2s}\) and \(k_s(t)=s^{-1/2}t\,g_s(t)\), and for \(0<r<R\) let
+\[
+K_{r,R}=\int_{r^2}^{R^2}k_s*k_s*k_s\,\frac{ds}s .
+\]
+Since \(k_s=-s^{1/2}g_s'\), the convolution is \(-s^{3/2}g_{3s}'''\). At the point \(t\) this is \(s^{-1/2}q(s^{-1/2}t)\) with \(q=-g_3'''\). With the new variable \(s^{-1/2}|t|\) we find
+\[
+K_{r,R}(t)=\frac1t\Bigl(P\Bigl(\frac{|t|}r\Bigr)-P\Bigl(\frac{|t|}R\Bigr)\Bigr),\qquad P(v)=2\int_0^vq(z)\,dz=2g_3''(0)-2g_3''(v) .\tag{2}
+\]
+The function \(P\) is bounded and smooth, \(P(0)=0\), and for \(v\to\infty\) it converges very fast to \(c_0=2g_3''(0)\ne0\). So \(K_{r,R}\) is an integrable function that is nearly equal to \(\frac{c_0}t\) for \(r\le|t|\le R\).
+
+\begin{theorem}[{The triangular Hilbert transform is bounded from \(L^3\times L^3\) to \(L^{3/2}\) (OpenAI)}\unittag{0L11}]\label{ma:the-triangular-hilbert-transform-is-bounded-from-l-3-times-l-3-to-l-3-2}
+There is an absolute number \(C\) such that for all \(F,G\in L^3(\mathbb R^2)\) and \(0<r<R\)
+\[
+\Bigl\|\int F(x+t,y)\,G(x,y+t)\,K_{r,R}(t)\,dt\Bigr\|_{L^{3/2}(\mathbb R^2)}\le C\,\|F\|_{L^3}\|G\|_{L^3} .
+\]
+For \(F,G\in C_c^\infty(\mathbb R^2)\) we have \(\|T(F,G)\|_{L^{3/2}}\le C\,\|F\|_{L^3}\|G\|_{L^3}\).
+\end{theorem}
+\unitrefs{\cite{MA.2.14:OATr26}}
+
+The second statement follows from the first one. For \(F,G\in C_c^\infty(\mathbb R^2)\), \(r\to0\) and \(R\to\infty\) the integral converges to \(c_0\,T(F,G)(x,y)\) at every point, and we use Fatou's lemma. These integrals are uniformly bounded, and they vanish outside of a fixed compact set. So they also converge in \(L^{3/2}\). By density they converge in \(L^{3/2}\) for all \(F,G\in L^3(\mathbb R^2)\), and this defines \(T(F,G)\) for these functions. The first statement is also true for the kernel \(\frac1t\) with \(r<|t|<R\) in place of \(\frac1{c_0}K_{r,R}\). For the difference of the two kernels is \(\frac1R\vartheta(\frac tR)-\frac1r\vartheta(\frac tr)\) with an integrable function \(\vartheta\), and by H\"older's inequality the norm of \(F(x+t,y)\,G(x,y+t)\) in \(L^{3/2}(\mathbb R^2)\) is at most \(\|F\|_{L^3}\|G\|_{L^3}\) for every \(t\). For the first statement we multiply by \(H\in L^3(\mathbb R^2)\) and integrate. With the variables \(a=-x\), \(b=-y\) and \(c=x+y+t\) and the functions
+\[
+F_0(a,b)=H(-a,-b),\qquad F_1(b,c)=F(b+c,-b),\qquad F_2(c,a)=G(-a,a+c)
+\]
+the resulting integral is
+\[
+\iiint F_0(a,b)\,F_1(b,c)\,F_2(c,a)\,K_{r,R}(a+b+c)\,da\,db\,dc .\tag{3}
+\]
+The norms in \(L^3\) do not change. So we have to show that (3) is at most \(C\prod\|F_v\|_{L^3}\) in absolute value. By H\"older's inequality (3) depends continuously on the \(F_v\in L^3\) for fixed \(r\) and \(R\). So we may assume that the \(F_v\) are continuous and have compact support. If we replace the integrals by sums over \(a,b,c\in h\mathbb Z\), then (3) without the last factor is the trace of a product of three matrices.
+
+\subsection*{Traces of matrices}
+
+All matrices have finitely many complex elements. For Hermitian matrices \(P>0\) and \(K\) let
+\[
+b_P(K)=\frac32\sum_{i,j}\frac{|K_{ij}|^2}{\sqrt{p_i}+\sqrt{p_j}} ,\tag{4}
+\]
+where the \(p_i\) are the eigenvalues of \(P\) and the \(K_{ij}\) are the elements of \(K\) in an orthonormal basis of eigenvectors of \(P\). If only \(P\ge0\), then let \(b_P(K)\in[0,\infty]\) be the supremum of \(b_{P+\eta}(K)\) over all \(\eta>0\). These numbers increase if \(\eta\) decreases.
+
+\begin{lemma}[{The second derivative of the trace of \(P^{3/2}\) for positive Hermitian matrices}\unittag{0L12}]\label{ma:the-second-derivative-of-the-trace-of-p-3-2-for-positive-hermitian-matrices}
+\leavevmode
+\begin{enumerate}
+\item[(a)] On the set of all \(P>0\) the function \(\operatorname{tr}P^{3/2}\) is smooth. Its derivative in the direction \(K\) is \(\frac32\operatorname{tr}(P^{1/2}K)\), and its second derivative is \(b_P(K)\).
+\item[(b)] If \(P,Q\ge0\), \(a\ge1\) and \(P\le aQ\), then \(b_P(K)\ge a^{-1/2}\,b_Q(K)\).
+\end{enumerate}
+\end{lemma}
+\unitrefs{\cite{MA.2.14:OATr26}}
+\begin{proof}
+(a) Let \(B=P^{1/2}\). In a basis of eigenvectors the map \(X\mapsto BX+XB\) multiplies \(X_{ij}\) by \(\sqrt{p_i}+\sqrt{p_j}\). So it is invertible, and by the implicit function theorem \(B\) is a smooth function of \(P\). Its derivative \(X\) in the direction \(K\) satisfies \(BX+XB=K\). The derivative of \(\operatorname{tr}B^3\) is \(3\operatorname{tr}(B^2X)=\frac32\operatorname{tr}(BK)\), and the derivative of this is \(\frac32\operatorname{tr}(XK)=b_P(K)\).
+
+(b) First let \(P,Q>0\). The square root is an increasing function of positive matrices, because \(\sqrt P=\frac1\pi\int_0^\infty\bigl(1-t(P+t)^{-1}\bigr)\,t^{-1/2}\,dt\) and \((P+t)^{-1}\) decreases if \(P\) increases. So \(\sqrt P\le\sqrt a\sqrt Q\). In the Hilbert space of all matrices with the scalar product \(\operatorname{tr}(Y^*X)\) the operator \(X\mapsto\sqrt PX+X\sqrt P\) is therefore at most \(\sqrt a\) times the operator that belongs to \(Q\). For the inverse operators the inequality is reversed, and \(b_P(K)\) is \(\frac32\) times the quadratic form of the inverse operator at \(K\). If \(P,Q\ge0\), then \(P+\eta\le a(Q+\eta)\), and we take the supremum over \(\eta\).
+\end{proof}
+
+Let \(H_0,H_1,H_2\) be Hilbert spaces of finite dimension and \(W_v:H_{v+1}\to H_v\) linear maps, where the indices are taken modulo \(3\). We put
+\[
+R_v=\bigl[\,W_v\ \ W_{v-1}^*\,\bigr]:H_{v+1}\oplus H_{v-1}\to H_v,\qquad \Gamma_v=R_v^*R_v,\qquad S_v=R_vR_v^* .\tag{5}
+\]
+
+\begin{lemma}[{A bound for the trace of a product of six matrices by second derivatives of \(\operatorname{tr}P^{3/2}\)}\unittag{0L13}]\label{ma:a-bound-for-the-trace-of-a-product-of-six-matrices-by-second-derivatives-of-tr-p-3-2}
+Let \(D_v\) be Hermitian maps of \(H_v\) with \(\|D_v\|\le M\). Then
+\[
+|\operatorname{tr}(D_0W_0D_1W_1D_2W_2)|\le\frac{5M}3\sum_{v=0}^2b_{\Gamma_v}(R_v^*D_vR_v) .
+\]
+\end{lemma}
+\unitrefs{\cite{MA.2.14:OATr26}}
+\begin{proof}
+Both sides are homogeneous of degree \(3\) in \((D_v)\) and \(M\). So let \(M=1\). On \(H_0\oplus H_1\oplus H_2\) we consider the Hermitian matrices
+\[
+\mathcal W=\begin{pmatrix}0&W_0&W_2^*\\W_0^*&0&W_1\\W_2&W_1^*&0\end{pmatrix},\qquad D=\begin{pmatrix}D_0&0&0\\0&D_1&0\\0&0&D_2\end{pmatrix} .
+\]
+Let \(P_v\) be the projection to \(H_v\). The only row of \(P_v\mathcal W\) that is not \(0\) contains \(R_v\). So \(\mathcal WP_v\mathcal W\) and \(\mathcal WP_vD\mathcal W\) are the matrices \(\Gamma_v\) and \(R_v^*D_vR_v\), extended by \(0\). We have \(\Gamma_v\le\mathcal W^2\), and the sum of the \(R_v^*D_vR_v\) is \(\mathcal WD\mathcal W\). Let \(\mathcal E\) be the sum on the right side of the lemma. By \unitnumber{ma:the-second-derivative-of-the-trace-of-p-3-2-for-positive-hermitian-matrices}{Lemma}(b) and the convexity of the quadratic form \(b_{\mathcal W^2}\)
+\[
+\mathcal E\ge\sum_vb_{\mathcal W^2}(R_v^*D_vR_v)\ge\tfrac13\,b_{\mathcal W^2}(\mathcal WD\mathcal W) .
+\]
+
+Let \(m_i\) be the eigenvalues of \(\mathcal W\), ordered such that \(q_i=|m_i|\) does not increase, and let \(D_{ij}\) be the elements of \(D\) in the corresponding basis. Then \((\mathcal WD\mathcal W)_{ij}=m_im_jD_{ij}\), and so
+\[
+\mathcal E\ge\frac12\sum_{q_i+q_j>0}\frac{q_i^2q_j^2}{q_i+q_j}\,|D_{ij}|^2\ge\frac12\Bigl(\frac A2+E\Bigr),\qquad A=\sum_iA_i,\quad E=\sum_iE_i ,
+\]
+with \(A_i=q_i^3|D_{ii}|^2\) and \(E_i=q_i\sum_{j>i}q_j^2|D_{ij}|^2\), because \(q_i+q_j\le2q_i\) for \(i<j\).
+
+Now we estimate \(\operatorname{tr}((D\mathcal W)^3)=\sum_{i,j,k}m_im_jm_kD_{ij}D_{jk}D_{ki}\). We arrange the terms by their smallest index \(i\). If it occurs once, then these terms are \(3m_i\sum_{j,k>i}m_jm_kD_{ij}D_{jk}D_{ki}\). This is \(3m_i\) times the value of the quadratic form of a part of \(D\) at the vector \((m_jD_{ji})_{j>i}\), and so it is at most \(3E_i\). If \(i\) occurs twice, then we have \(3m_i^2D_{ii}\sum_{k>i}m_k|D_{ik}|^2\). Since \(\sum_k|D_{ik}|^2\le1\), this is at most \(3\sqrt{A_iE_i}\) by the Cauchy--Schwarz inequality. If it occurs three times, then the term is at most \(A_i\). So
+\[
+|\operatorname{tr}((D\mathcal W)^3)|\le A+3E+3\sqrt{AE}\le\tfrac52A+\tfrac92E\le5\Bigl(\frac A2+E\Bigr)\le10\,\mathcal E .
+\]
+
+The diagonal blocks of \(\mathcal W\) are \(0\). So only closed paths through all three spaces contribute to this trace, and it is equal to \(6\operatorname{Re}\tau\), where \(\tau\) is the trace in the lemma. If we multiply \(W_0\) by a number of absolute value \(1\), then \(R_0\) and \(R_1\) are only multiplied from the right by unitary matrices, and \(\mathcal E\) does not change. So we may assume that \(\tau\ge0\), and we get \(6\tau\le10\,\mathcal E\).
+\end{proof}
+
+\subsection*{An energy that decreases}
+
+Let \(h>0\), let \(u_i=ih\) for the integers \(|i|\le N\), and let \(A_v(i,j)\), \(v=0,1,2\), be complex numbers for \(|i|,|j|\le N\). For \(p\in\mathbb R^3\) and \(\sigma_0,\sigma_1,\sigma_2>0\) let
+\[
+w_v(i)=h\,g_{\sigma_v}(u_i-p_v),\qquad W_v(i,j)=A_v(i,j)\sqrt{w_v(i)\,w_{v+1}(j)} .
+\]
+We use the notation (5) for these matrices. Let \(L_v\) be the diagonal matrix with the elements \(\frac{u_i-p_v}{\sigma_v}\), and
+\[
+U_v=R_v^*L_vR_v,\qquad V_v=b_{\Gamma_v}(U_v),\qquad\mathcal S(A)=\sum_{v=0}^2\sum_{i,j}h^2|A_v(i,j)|^3 .
+\]
+Let \(\Pi_d\) be the plane \(p_0+p_1+p_2=d\) in \(\mathbb R^3\) with the measure \(dp_0\,dp_1\). Any two of the three coordinates give the same measure.
+
+\begin{proposition}[{An energy made from traces of matrices that decreases under the heat flow}\unittag{0L14}]\label{ma:an-energy-made-from-traces-of-matrices-that-decreases-under-the-heat-flow}
+Let \((\alpha_0,\alpha_1,\alpha_2)\) be a permutation of \((1,\frac{11}{10},\frac{11}{10})\), and let \(\sigma_v=\alpha_vs\). Then
+\[
+\int_{h^2}^\infty\int_{\Pi_0}\sum_{v=0}^2V_v\,dp\,ds\le C\,\mathcal S(A)
+\]
+with an absolute number \(C\).
+\end{proposition}
+\unitrefs{\cite{MA.2.14:OATr26}}
+\begin{proof}
+\emph{Derivatives.} Let \(\eta>0\). The matrices \(\Gamma_v\) and \(S_v\) have the same eigenvalues different from \(0\). So
+\[
+e_v=\operatorname{tr}\bigl((\Gamma_v+\eta)^{3/2}-\eta^{3/2}\bigr)=\operatorname{tr}\bigl((S_v+\eta)^{3/2}-\eta^{3/2}\bigr) .
+\]
+This is a smooth function of \(p\) and the \(\sigma_w\). For \(w=h\,g_\sigma(u-p)\) we have \(\partial_pw=\frac{u-p}\sigma w\) and \(\partial_\sigma w=\frac12\partial_p^2w\). If only \(p_v\) and \(\sigma_v\) vary, then \(\Gamma_v\) is a linear function of the numbers \(w_v(i)\). So \(\partial_{p_v}\Gamma_v=U_v\), and by \unitnumber{ma:the-second-derivative-of-the-trace-of-p-3-2-for-positive-hermitian-matrices}{Lemma}(a)
+\[
+\partial_{\sigma_v}e_v=\tfrac12\,\partial_{p_v}^2e_v-\tfrac12\,b_{\Gamma_v+\eta}(U_v) .\tag{6}
+\]
+The matrix \(S_v=W_vW_v^*+W_{v-1}^*W_{v-1}\) is the sum of a linear function of the numbers \(w_{v+1}(j)\) and a linear function of the \(w_{v-1}(j)\). With \(U_{v,w}=\partial_{p_w}S_v\) for \(w\ne v\) we get in the same way
+\[
+\partial_{\sigma_w}e_v=\tfrac12\,\partial_{p_w}^2e_v-\tfrac12\,b_{S_v+\eta}(U_{v,w}),\qquad\partial_{p_{v+1}}\partial_{p_{v-1}}e_v=b_{S_v+\eta}(U_{v,v+1},U_{v,v-1}) ,\tag{7}
+\]
+where \(b_P(K,K')\) is the real bilinear form that belongs to \(b_P(K)\).
+
+\emph{Integration over the planes.} For fixed \(h\), \(\eta\) and \(A\) the functions \(e_v\) and their derivatives decrease on the planes \(\Pi_d\) like Gaussian functions. Let \(J_v(d,s)=\int_{\Pi_d}e_v\,dp\). For a function \(f\) of this kind the second derivative of \(\int_{\Pi_d}f\,dp\) with respect to \(d\) is \(\int_{\Pi_d}\partial_{p_i}\partial_{p_j}f\,dp\) for all \(i\) and \(j\). Let \(\Sigma=\alpha_0+\alpha_1+\alpha_2\). We multiply (6) and (7) by the numbers \(\alpha\), add, integrate and express all second derivatives by the last formula in (7). Since \(2b_P(K,K')\le b_P(K)+b_P(K')\), this gives
+\[
+2\,\partial_sJ_v\le\int_{\Pi_d}\Bigl(-\alpha_v\,b_{\Gamma_v+\eta}(U_v)+\sum_{w\ne v}\Bigl(\frac\Sigma2-\alpha_w\Bigr)b_{S_v+\eta}(U_{v,w})\Bigr)dp .
+\]
+
+\emph{Neighbours.} We show that
+\[
+b_{S_{w+1}+\eta}(U_{w+1,w})+b_{S_{w-1}+\eta}(U_{w-1,w})\le\sqrt2\,b_{\Gamma_w+\eta}(U_w) .\tag{8}
+\]
+Let \(X=W_w\) and \(Y=W_{w-1}^*\). So \(R_w=[X\ Y]\), and \(\Gamma_w\le2Q\), where \(Q\) is the matrix with the diagonal blocks \(X^*X\) and \(Y^*Y\). By \unitnumber{ma:the-second-derivative-of-the-trace-of-p-3-2-for-positive-hermitian-matrices}{Lemma}(b) \(\sqrt2\,b_{\Gamma_w+\eta}(U_w)\ge b_{Q+\eta}(U_w)\). If we leave out the blocks of \(U_w\) outside the diagonal, then the last number becomes smaller. So it is at least \(b_{X^*X+\eta}(X^*L_wX)+b_{Y^*Y+\eta}(Y^*L_wY)\). We have \(X^*X\le S_{w+1}\) and \(X^*L_wX=U_{w+1,w}\), and in the same way \(Y^*Y\le S_{w-1}\) and \(Y^*L_wY=U_{w-1,w}\). So (8) follows from \unitnumber{ma:the-second-derivative-of-the-trace-of-p-3-2-for-positive-hermitian-matrices}{Lemma}(b) with \(a=1\).
+
+We add over \(v\). Since \(\frac\Sigma2=\frac85\), the sum of \(2\,\partial_sJ_v\) is at most the integral of
+\[
+\sum_w\Bigl(-\alpha_w+\sqrt2\Bigl(\frac85-\alpha_w\Bigr)\Bigr)b_{\Gamma_w+\eta}(U_w) .
+\]
+For \(\alpha_w=1\) and for \(\alpha_w=\frac{11}{10}\) the first factor is smaller than \(-\frac1{10}\). We integrate over \(s\ge h^2\) and let \(\eta\to0\). By monotone convergence
+\[
+\frac1{20}\int_{h^2}^\infty\int_{\Pi_0}\sum_wV_w\,dp\,ds\le\int_{\Pi_0}\sum_v\operatorname{tr}\Gamma_v^{3/2}\,dp ,
+\]
+where the right side is taken for \(s=h^2\).
+
+\emph{The energy at the beginning.} Let \(|W_v|^2=\sum_{i,j}|A_v(i,j)|^2w_v(i)w_{v+1}(j)\). Then
+\[
+\operatorname{tr}\Gamma_v^{3/2}\le(\operatorname{tr}\Gamma_v)^{3/2}=\bigl(|W_v|^2+|W_{v-1}|^2\bigr)^{3/2}\le\sqrt2\bigl(|W_v|^3+|W_{v-1}|^3\bigr) .
+\]
+For \(\sigma_v\ge h^2\) the sum of \(w_v(i)\) over \(i\) is at most \(1+2h(2\pi\sigma_v)^{-1/2}\le2\). So by H\"older's inequality \(|W_v|^3\le2\sum|A_v(i,j)|^3w_v(i)w_{v+1}(j)\). The integral of \(w_v(i)w_{v+1}(j)\) over \(\Pi_0\) is \(h^2\). So the right side of the last inequality is at most \(8\,\mathcal S(A)\).
+\end{proof}
+
+\subsection*{The end of the proof}
+
+\begin{proof}[{Proof of \unitnumber{ma:the-triangular-hilbert-transform-is-bounded-from-l-3-times-l-3-to-l-3-2}{Theorem}}]
+Let \(\lambda=\frac{11}{10}\). Now we take \(\sigma_0=\sigma_1=\sigma_2=\lambda s\) in the definition of \(W_v\), \(R_v\) and \(\Gamma_v\), and the diagonal matrices \(D_v\) with the elements
+\[
+D_v(i)=\frac{k_s(u_i-p_v)}{g_{\lambda s}(u_i-p_v)} .
+\]
+For \(z=s^{-1/2}(u_i-p_v)\) this number has the absolute value \(\sqrt\lambda\,|z|\,e^{-(\lambda-1)z^2/2\lambda}\). So \(\|D_v\|\le M\) with an absolute number \(M\). For fixed \(v\) let \(R_v'\), \(\Gamma_v'\), \(U_v'\) and \(V_v'\) be the matrices and the number that we get for the variance \(s\) at \(v\) and \(\lambda s\) at the other two indices. The weights \(w_v(i)\) become at most \(\sqrt\lambda\) times larger, and the other ones do not change. So \(\Gamma_v'\le\sqrt\lambda\,\Gamma_v\). Both \(R_v^*D_vR_v\) and \(\sqrt s\,U_v'\) are the matrix that we get from \(\Gamma_v\) if we replace \(w_v(i)\) by \(h\,k_s(u_i-p_v)\). So they are equal, and \unitnumber{ma:the-second-derivative-of-the-trace-of-p-3-2-for-positive-hermitian-matrices}{Lemma}(b) gives \(b_{\Gamma_v}(R_v^*D_vR_v)\le\lambda^{1/4}s\,V_v'\). With \unitnumber{ma:a-bound-for-the-trace-of-a-product-of-six-matrices-by-second-derivatives-of-tr-p-3-2}{Lemma} and \unitnumber{ma:an-energy-made-from-traces-of-matrices-that-decreases-under-the-heat-flow}{Proposition} for the three permutations we get
+\[
+\int_{h^2}^\infty\int_{\Pi_0}|\operatorname{tr}(D_0W_0D_1W_1D_2W_2)|\,dp\,\frac{ds}s\le C\,\mathcal S(A) .\tag{9}
+\]
+
+The trace is
+\[
+h^3\sum_{i,j,l}A_0(i,j)\,A_1(j,l)\,A_2(l,i)\,k_s(u_i-p_0)\,k_s(u_j-p_1)\,k_s(u_l-p_2) .
+\]
+On \(\Pi_0\) the sum of the three arguments is \(u_i+u_j+u_l\). So the integral of the three factors \(k_s\) over \(\Pi_0\) is \((k_s*k_s*k_s)(u_i+u_j+u_l)\). For \(h\le r<R\) we integrate over \(r^2\le s\le R^2\) and get
+\[
+\Bigl|h^3\sum_{i,j,l}A_0(i,j)\,A_1(j,l)\,A_2(l,i)\,K_{r,R}(u_i+u_j+u_l)\Bigr|\le C\,\mathcal S(A) .
+\]
+If we multiply the \(A_v\) by suitable numbers, then we can replace \(\mathcal S(A)\) by \(3\prod_v(\sum h^2|A_v(i,j)|^3)^{1/3}\). Now let the functions \(F_v\) in (3) be continuous with compact support, and \(A_v(i,j)=F_v(u_i,u_j)\). For \(h\to0\) and \(Nh\to\infty\) the sums converge to the integrals. This proves the theorem.
+\end{proof}
+
+\subsection*{Carleson's operator and the bilinear Hilbert transform}
+
+\begin{corollary}[{Carleson's operator and the bilinear Hilbert transform are bounded, by the triangular Hilbert transform}\unittag{0L15}]\label{ma:carleson-s-operator-and-the-bilinear-hilbert-transform-are-bounded-by-the-triangular-hilbe}
+There is an absolute number \(C\) with the following properties.
+\begin{enumerate}
+\item[(a)] For \(f\in C_c^\infty(\mathbb R)\)
+\[
+\Bigl\|\,\sup_{\xi\in\mathbb R}\Bigl|\mathrm{p.v.}\int f(x+t)\,e^{i\xi t}\,\frac{dt}t\Bigr|\,\Bigr\|_{L^3(\mathbb R)}\le C\,\|f\|_{L^3(\mathbb R)} .
+\]
+\item[(b)] Let \(a\) and \(b\) be different real numbers that are not \(0\). For \(f,g\in C_c^\infty(\mathbb R)\) the operator (1) in \sectionnumber{ma:MA.2.10:n-bilinearhilbert} satisfies \(\|B_{a,b}(f,g)\|_{L^{3/2}}\le C\,\|f\|_{L^3}\|g\|_{L^3}\).
+\end{enumerate}
+\end{corollary}
+\unitrefs{\cite{MA.2.14:OATr26}; \cite{MA.2.14:KTZ15}}
+\begin{proof}
+Let \(\chi\in C_c^\infty(\mathbb R)\) with \(0\le\chi\le1\), \(\chi=1\) on \([-1,1]\) and \(\chi=0\) outside of \([-2,2]\), and let \(L\) be large.
+
+(a) The integral is a continuous function of \(\xi\). So it is enough to consider a finite set of numbers \(\xi\), with a constant that does not depend on it. We choose for every \(x\) one of these numbers for which the absolute value of the integral is as large as possible and call it \(N(x)\), and denote the integral for \(\xi=N(x)\) by \(c(x)\). This is a bounded function. Let \(g(x)=|c(x)|\) for \(|x|\le L^{1/2}\) and \(g(x)=0\) for all other \(x\). We use the theorem for
+\[
+F(x,y)=f(x)\,\chi\Bigl(\frac yL\Bigr),\qquad G(x,y)=g(x)\,e^{iN(x)y}\,\chi\Bigl(\frac yL\Bigr) .
+\]
+Here \(G\) is not smooth in \(x\). But \(F\) is smooth in \(x\) and \(G\) in \(y\), and so the integrals in the theorem converge to \(c_0T(F,G)(x,y)\) at every point. By Fatou's lemma the inequality for \(T(F,G)\) is still true. If \(|x|\le L^{1/2}\), \(|y|\le\frac L2\) and \(f(x+t)\ne0\), then \(|t|\le\frac L2\) for large \(L\), and therefore \(T(F,G)(x,y)=g(x)\,e^{iN(x)y}\,c(x)\). So
+\[
+L\int g^3\,dx\le\|T(F,G)\|_{L^{3/2}}^{3/2}\le C\,\bigl((4L)^{1/3}\|f\|_{L^3}\,(4L)^{1/3}\|g\|_{L^3}\bigr)^{3/2} .
+\]
+This gives \(\|g\|_{L^3}\le C'\|f\|_{L^3}\), and we let \(L\to\infty\).
+
+(b) With the variable \(-at\) in place of \(t\) we see that \(B_{a,b}(f,g)(x)\) is, up to the sign, the principal value of \(\int f(x+t)\,g(x+\alpha t)\,\frac{dt}t\) with \(\alpha=\frac ba\ne1\). We use the theorem for the functions \(F(x,y)=f(x+\alpha y)\,\chi(\frac yL)\) and \(G(x,y)=g(x+\alpha y)\,\chi(\frac yL)\). If \(f(x+\alpha y+t)\) and \(g(x+\alpha y+\alpha t)\) are not \(0\), then \((1-\alpha)t\) is bounded. So for large \(L\) and \(|y|\le\frac L2\) the value of \(T(F,G)\) at \((x,y)\) is the one of this principal value at the point \(x+\alpha y\). The norms of \(F\) and \(G\) are at most \((4L)^{1/3}\|f\|_{L^3}\) and \((4L)^{1/3}\|g\|_{L^3}\). We divide by \(L^{2/3}\).
+\end{proof}
+
+As in \sectionnumber{ma:MA.2.10:n-carlesontheorem} part (a) implies that the Fourier series of every function \(f\in L^3(0,2\pi)\) converges to \(f\) almost everywhere. For functions that are only in \(L^2\) we need \unitnumber{ma:fourier-series-and-integrals-of-functions-in-l-p-p-1-converge-almost-everywhere}{Theorem}.
+
+In the paper the theorem is proved for the maximal function in which one takes the supremum over all \(r\) and \(R\) for each point \((x,y)\). Then the numbers \(A_0(i,j)\) are different from \(0\) only for \(s\) in an interval that depends on \(i\) and \(j\). The energy can jump at the ends of these intervals, and one has to estimate the sum of all jumps. In December 2026 Li, Liu, Wang and Wu \cite{MA.2.14:LLWW26} proved that \(T\) is bounded from \(L^p\times L^q\) to \(L^r\) for all \(p,q>1\) with \(\frac1r=\frac1p+\frac1q<1\). They use an energy that increases more slowly for large eigenvalues. For \(2<p,q<\infty\) they also treat the maximal function. Kova\v c \cite{MA.2.14:Kov26E} found another proof for the same exponents. There the triangular form is a case of a theorem on forms in which every variable is a vertex and every function is an edge of a graph. Then the proof of part (a) works for every exponent \(p>1\) in place of \(3\), and one gets \unitnumber{ma:fourier-series-and-integrals-of-functions-in-l-p-p-1-converge-almost-everywhere}{Theorem} completely.
+
+For more variables there is a similar form. We take \(n+1\) functions of the variables \(x_0,\dots,x_n\), where the function with the index \(j\) does not depend on \(x_j\), and the kernel \(\frac1{x_0+\dots+x_n}\). For \(n\ge3\) no bound is known, but for the truncated kernels the constants grow more slowly than the number of scales \cite{MA.2.14:Tao16C,MA.2.14:ZoK17,MA.2.14:DKT19}.
+
+\subsection*{Notes}
+Demeter and Thiele \cite{MA.2.14:DeTh10} considered averages over two commuting transformations, and in this context the operator \(T\) appeared. That it contains Carleson's operator and the bilinear Hilbert transform is explained in \cite{MA.2.14:KTZ15}, where estimates for a dyadic model are proved if one of the functions is special. Kova\v c \cite{MA.2.14:Kov11B,MA.2.14:Kov12T} had used energies that change monotonically with the scale for similar forms with four functions. \unitnumber{ma:the-triangular-hilbert-transform-is-bounded-from-l-3-times-l-3-to-l-3-2}{Theorem} and its proof are from \cite{MA.2.14:OATr26}. We have left out the maximal function and used \(\Gamma_v+\eta\) in place of matrices that are only semidefinite. The same authors have a dyadic model with the constant \(40\) \cite{MA.2.14:OATd26} and an inequality for the variation over \(r\) and \(R\) \cite{MA.2.14:OATv26}. Uniform bounds for the bilinear Hilbert transform are due to Thiele \cite{MA.2.14:Thi02}, Grafakos and Li \cite{MA.2.14:GrLi04} and Uraltsev and Warcha\l ski \cite{MA.2.14:UrWa22}.
+
+\section[{Recent results and open questions\finmark}]{Recent results and open questions}\label{ma:MA.2.14:n-harmonicoutlook}
+
+In this section we describe results of the year 2026 on the subjects of this book, as far as they do not stand in the other chapters, and we collect questions that the book leaves open. The state is that of the end of December 2026. Nearly all of these papers are preprints, and we have not checked their proofs. In the last months of this year many old questions of harmonic analysis were answered, often with the help of language models. So the list of open questions may soon be out of date.
+
+\subsection*{Means and Hilbert transforms along vector fields}
+
+Let \(v:\mathbb R^2\to S^1\) be a measurable field of directions, and let \(f\in L^2_{\rm loc}(\mathbb R^2)\). Do the mean values of \(f\) over the segments \(\{x+tv(x):|t|\le r\}\) converge to \(f(x)\) for almost every \(x\), if \(r\to0\)? For constant \(v\) this is Lebesgue's theorem on lines. In general it is false. Nikodym \cite{MA.2.14:Nik27} constructed a set \(N\) of measure \(0\) such that for almost every \(x\) in the unit square there is a segment with the centre \(x\) all of whose other points belong to \(N\). Its direction \(v(x)\) can be chosen as a measurable function of \(x\). If \(f\) is the characteristic function of an open set with small measure that contains \(N\), then the mean values are \(1\) for small \(r\), but \(f(x)=0\) for most \(x\). Zygmund conjectured that the answer is yes if \(v\) satisfies a Lipschitz condition, and Stein asked for the corresponding inequality for the Hilbert transform. Let \(|v(x)-v(y)|\le L|x-y|\), let \(0<h\le\frac1L\) and \(2\le p<\infty\). In December 2026 Long \cite{MA.2.14:Lon26} proved that
+\[
+\Bigl\|\sup_{0<r\le h}\frac1{2r}\int_{-r}^r|f(x+tv(x))|\,dt\Bigr\|_{L^p(\mathbb R^2)}\le C\,\|f\|_{L^p(\mathbb R^2)}
+\]
+and
+\[
+\sup_{0<r<a\le h}\,\Bigl\|\int_{r<|t|<a}f(x-tv(x))\,\frac{dt}t\Bigr\|_{L^p(\mathbb R^2)}\le C_p\,\|f\|_{L^p(\mathbb R^2)}
+\]
+with a number \(C\) that does not depend on \(v\), \(h\) and \(p\). So Zygmund's conjecture is true. The second inequality was proved before by OpenAI \cite{MA.2.14:OALd26} for \(p=2\) and \(h\le\frac{a_*}L\) with an absolute constant \(a_*\). The bound \(h\le\frac1L\) is the best one: for \(p=2\) and larger \(h\) there are fields for which not even the weak inequalities hold. A H\"older condition with an exponent smaller than \(1\) is not enough for such inequalities; see \cite{MA.2.14:OALd26}. Long also treats fields of hyperplanes in \(\mathbb R^n\).
+
+\subsection*{Riesz transforms of measures}
+
+Let \(1\le n<d\) be integers. Let \(\mu\) be a measure on \(\mathbb R^d\) such that \(\mu(B(x,r))\) lies between \(c\,r^n\) and \(Cr^n\) for all \(x\) in the support \(F\) of \(\mu\) and \(0<r\le\operatorname{diam}F\). The Riesz transforms of \(f\in L^2(\mu)\) are the integrals
+\[
+R_\varepsilon f(x)=\int_{|x-y|>\varepsilon}\frac{x-y}{|x-y|^{n+1}}\,f(y)\,d\mu(y) .
+\]
+If \(\mu\) is the surface measure of the graph of a Lipschitz function on \(\mathbb R^n\), then they are bounded in \(L^2(\mu)\), uniformly in \(\varepsilon\); for \(d=n+1\) see \unitnumber{ma:singular-integrals-on-the-graph-of-a-lipschitz-function-of-several-variables}{Theorem}. David and Semmes \cite{MA.2.14:DaSe91} asked for which measures this is true. The answer is that \(F\) has to contain large pieces of images of balls: there are \(\theta>0\) and \(M\) such that for all \(x\in F\) and \(0<r\le\operatorname{diam}F\) there is a Lipschitz map with the constant \(M\) from the ball with the radius \(r\) in \(\mathbb R^n\) to \(\mathbb R^d\) whose image contains a part of \(F\cap B(x,r)\) with the measure at least \(\theta r^n\). This condition is sufficient by \cite{MA.2.14:DaSe91}. That it is necessary was proved by Mattila, Melnikov and Verdera \cite{MA.2.14:MMV96} for \(n=1\) and \(d=2\), with the same method for \(n=1\) and all \(d\) \cite{MA.2.14:Far00}, by Nazarov, Tolsa and Volberg \cite{MA.2.14:NTV14} for \(n=d-1\), and by OpenAI \cite{MA.2.14:OARi26} for all other \(n\).
+
+\subsection*{Two weights}
+
+The Riesz transforms are bounded in \(L^2(w)\) exactly for the weights \(w\) in \(A_2\) (\unitnumber{ma:the-norm-of-a-calder-n-zygmund-operator-in-l-p-w-with-the-best-power-of-w-a-p}{Theorem} and \unitnumber{ma:a-weight-for-which-one-riesz-transform-is-of-weak-type-p-p-belongs-to-a-p}{Proposition}). Now let \(\sigma\) and \(w\) be two positive measures on \(\mathbb R^n\) that are finite on compact sets. For which pairs are the operators
+\[
+R_{\varepsilon,\varrho}^\sigma f(x)=\int_{\varepsilon<|x-y|<\varrho}\frac{x-y}{|x-y|^{n+1}}\,f(y)\,d\sigma(y)
+\]
+uniformly bounded from \(L^2(\sigma)\) to \(L^2(w)\)? It is clearly necessary that there is a number \(C\) with
+\[
+\int_Q|R_{\varepsilon,\varrho}^\sigma1_Q|^2\,dw\le C\sigma(Q)\qquad\text{and}\qquad\int_Q|R_{\varepsilon,\varrho}^w1_Q|^2\,d\sigma\le Cw(Q)
+\]
+for all cubes \(Q\) and all \(\varepsilon<\varrho\). For the Hilbert transform it was a conjecture of Nazarov, Treil and Volberg that conditions of this kind are also sufficient. Lacey, Sawyer, Shen and Uriarte-Tuero \cite{MA.2.14:LSSU14,MA.2.14:Lac14} proved it for measures without common point masses and Hyt\"onen \cite{MA.2.14:Hyt18} in general. In December 2026 Li, Shen, Volberg and Wick \cite{MA.2.14:LSVW26} proved that the two inequalities are sufficient for all \(n\). There is a similar theorem for \(L^p\) in \cite{MA.2.14:LSSW26}.
+
+\subsection*{Fourier series and multilinear operators}
+
+Kolmogorov's function in \sectionnumber{ma:MA.2.10:n-carlesontheorem} is integrable, and its Fourier series diverges almost everywhere. By \cite{MA.2.14:OAIF26} this is impossible if \(|f|\log(1+|f|)\) is integrable. In the other direction Konyagin \cite{MA.2.14:Kon00} proved the following. Let \(\varphi\) be a function such that \(\frac{\varphi(u)}u\) is increasing and
+\[
+\varphi(u)=o\Bigl(u\,\Bigl(\frac{\log u}{\log\log u}\Bigr)^{1/2}\Bigr)\qquad(u\to\infty) .
+\]
+Then there is a function \(f\) on the circle for which \(\varphi(|f|)\) is integrable and the partial sums of the Fourier series are unbounded at every point.
+
+For the bilinear Hilbert transform see \sectionnumber{ma:MA.2.10:n-bilinearhilbert} and for the triangular one \sectionnumber{ma:MA.2.14:n-triangular}. The operator
+\[
+(f_1,f_2,f_3)\mapsto\mathrm{p.v.}\!\int f_1(x-t)f_2(x-2t)f_3(x-3t)\,\frac{dt}t
+\]
+is bounded from \(L^3(\mathbb R)\times L^3(\mathbb R)\times L^3(\mathbb R)\) to \(L^1(\mathbb R)\) by a theorem of OpenAI \cite{MA.2.14:OATl26}. The new difficulty in comparison with the bilinear Hilbert transform is a symmetry with squares.
+
+\begin{example}[{A symmetry with squares that trilinear integrals have and bilinear ones do not have}\unittag{0L16}]\label{ma:a-symmetry-with-squares-that-trilinear-integrals-have-and-bilinear-ones-do-not-have}
+Let \(a_1,\dots,a_m\) be different real numbers that are not \(0\). For \(m=3\) there are real numbers \(c_1,c_2,c_3\), not all \(0\), such that \(\sum_jc_j(x+a_jt)^2\) does not depend on \(t\). So the absolute value of the integral
+\[
+\mathrm{p.v.}\!\int f_1(x+a_1t)f_2(x+a_2t)f_3(x+a_3t)\,\frac{dt}t
+\]
+does not change if every function \(f_j\) is multiplied by \(e^{ic_jx^2}\). For \(a_j=-j\) we can take \((c_1,c_2,c_3)=(3,-3,1)\). For \(m=2\) there are no such numbers. For the terms with \(xt\) and with \(t^2\) vanish exactly if \(\sum_jc_ja_j=0\) and \(\sum_jc_ja_j^2=0\). These are two linear equations for the \(c_j\), and for \(m=2\) their determinant is \(a_1a_2(a_2-a_1)\ne0\). In the same way one sees: for \(m\) functions and an integer \(d\ge1\) there are numbers \(c_1,\dots,c_m\), not all \(0\), for which \(\sum_jc_j(x+a_jt)^d\) does not depend on \(t\), if and only if \(d<m\).
+\end{example}
+\unitrefs{\cite{MA.2.14:OATl26}}
+
+Hu \cite{MA.2.14:Hu26} derived from \cite{MA.2.14:OATl26} that the operator for \(a_j=-j\) is bounded from \(L^{p_1}\times L^{p_2}\times L^{p_3}\) to \(L^r\) if \(2<p_j<\infty\) and \(\frac23<r<2\), where \(\frac1r\) is the sum of the numbers \(\frac1{p_j}\).
+
+\subsection*{Restriction of Fourier transforms}
+
+\unitnumber{ma:all-exponents-for-which-the-restriction-theorem-for-the-sphere-is-true}{Theorem} is a theorem on the sphere and the paraboloid. Now let \(S\subset\mathbb R^n\), \(n\ge3\), be a compact piece of a smooth hypersurface whose principal curvatures are all positive, and let \(E\) be its extension operator. X.~Chen \cite{MA.2.14:XChe26} carried the method of \sectionnumber{ma:MA.2.13:n-quaternionhessian} to \sectionnumber{ma:MA.2.13:n-waveenergy} over from \(|\xi|\) to other homogeneous functions of \(\xi\) and proved that
+\[
+\|Eg\|_{L^b(\mathbb R^n)}\le C\,\|g\|_{L^a(S)}
+\]
+if \(b>\frac{2n}{n-1}\) and \(b>\frac{n+1}{n-1}a'\). For \(n=3\) and \(a=b\) OpenAI \cite{MA.2.14:OADe26} had found another proof before. Goel \cite{MA.2.14:Goe26R} proved that the inequality is also true for \(b=\frac{n+1}{n-1}a'\). So for all these surfaces the exponents are the same as for the sphere. The surface \(x_3=x_1x_2\) contains straight lines, and its principal curvatures have different signs. Here Temur \cite{MA.2.14:Tem26} proved the inequality for \(b=2a'>3\), for the whole surface with the measure \(dx_1\,dx_2\). The proof uses a theorem on the geometry of wave packets from an earlier paper of OpenAI on the sphere.
+
+\subsection*{Open questions}
+
+We do not know the answers to the following questions.
+
+(1) (\sectionnumber{ma:MA.2.08:n-maximal}) Let \(M\) be the centred maximal function for cubes, and let \(C_n\) be the smallest number with \(|\{Mf>\lambda\}|\le\frac{C_n}\lambda\|f\|_{L^1(\mathbb R^n)}\) for all \(f\) and \(\lambda\). How fast does \(C_n\) grow? For large \(n\) it lies between \(\frac14\sqrt n\) \cite{MA.2.14:PTZ26A} and \(Cn\log n\) (\unitnumber{ma:centered-cube-maximal-averages-satisfy-weak-and-strong-bounds-an01}{Theorem}(c)). For Euclidean balls in place of cubes there is a bound that does not depend on \(n\). This was a question of Stein and Str\"omberg, and a proof appeared in December 2026 \cite{MA.2.14:WYZZZ26}. In \(L^p\) with \(p>1\) there is even a bound that is the same for all \(n\) and for all norms \cite{MA.2.14:ZWan26}.
+
+(2) (\sectionnumber{ma:MA.2.09:n-hilbert}) Let \(n\ge2\), \(1<p<\infty\) and \(p\ne2\). What is the smallest number \(A\) with \(\bigl\|(\sum_j|R_jf|^2)^{1/2}\bigr\|_{L^p}\le A\|f\|_{L^p}\)? It is not even known for \(n=2\); see \cite{MA.2.14:BaOs26}.
+
+(3) (\sectionnumber{ma:MA.2.09:n-beurling}) Let \(F\) be a continuous function on the space of real \(2\times2\) matrices that is convex on every line whose direction is a matrix of rank one. Is the mean value of \(F(A+\nabla u)\) at least \(F(A)\) for all matrices \(A\) and all smooth periodic maps \(u:\mathbb R^2\to\mathbb R^2\)? This is what is left of Morrey's problem. If \(F\) is positively homogeneous of a degree \(p>1\) and \(F(UAV)=F(A)\) for all rotations \(U\) and \(V\), then the answer is yes \cite{MA.2.14:BaMa26}.
+
+(4) (\sectionnumber{ma:MA.2.09:n-apweights}) Let \(w\in A_2\) on \(\mathbb R\). Then \(w=e^{u+Hv}\) with bounded functions \(u\) and \(v\) and \(\|v\|_{L^\infty}<\frac\pi2\). The known proof goes through the boundedness of the Hilbert transform in \(L^2(w)\). Can one construct \(u\) and \(v\) directly from the condition \(A_2\)?
+
+(5) (\sectionnumber{ma:MA.2.10:n-carlesontheorem}) Let \(\varphi\) be an increasing function. When do the Fourier series of all functions \(f\) for which \(\varphi(|f|)\) is integrable converge almost everywhere? By the theorems of OpenAI and Konyagin \(\varphi(u)=u\log(1+u)\) is large enough, and \(\varphi(u)=u(\log(1+u))^{1/2-\varepsilon}\) with \(\varepsilon>0\) is too small. For \(n\ge2\) variables there is a question for functions in \(L^2(\mathbb R^n)\): is \unitnumber{ma:fourier-integrals-over-the-multiples-of-a-convex-polytope-converge-almost-everywhere}{Corollary} also true for \(p=2\) and the unit ball in place of the polytope \(Q\)? For \(n=2\) this is known for all \(f\) for which the integral of \(|\hat f(\xi)|^2\bigl(1+\log(1+\log(1+|\xi|))\bigr)^\beta\) is finite for some \(\beta>4\) \cite{MA.2.14:CFLL26}.
+
+(6) (\sectionnumber{ma:MA.2.05:n-sobolevextension}) Let \(n\ge3\) and \(1<p<\infty\). Is there a geometric description of the bounded domains \(X\subset\mathbb R^n\) for which there is a bounded extension operator from \(W^{1,p}(X)\) to \(W^{1,p}(\mathbb R^n)\)? By \unitnumber{ma:extension-of-sobolev-functions-from-uniform-domains-by-one-linear-operator}{Theorem} uniform domains have this property. For bounded simply connected plane domains such descriptions are known for all \(p\).
+
+(7) (\sectionnumber{ma:MA.2.05:n-capacity}) Let \(n\ge2\), and let \(M\) be the centred maximal function for cubes. Is \(\|\nabla Mu\|_{L^1(\mathbb R^n)}\le C\|\nabla u\|_{L^1(\mathbb R^n)}\) for all \(u\in W^{1,1}(\mathbb R^n)\)? For Euclidean balls this is true, and also for all convex bodies in place of cubes whose boundary belongs to the class \(C^{1,\theta}\) with some \(\theta>0\) \cite{MA.2.14:Lon26G}. It is also true for the supremum of the mean values over all cubes that contain \(x\) \cite{MA.2.14:Wei25}.
+
+(8) (\sectionnumber{ma:MA.2.12:n-beurlingmalliavin}) Let \(n\ge2\), and let \(\omega\ge0\) be a function on \(\mathbb R^n\) with a Lipschitz condition. When is there for every \(\varepsilon>0\) a function \(f\ne0\) in \(L^2(\mathbb R^n)\) with spectrum in the ball \(|\xi|\le\varepsilon\) and \(|f|\le e^{-\omega}\)? For \(n=1\) this is \unitnumber{ma:functions-with-spectrum-in-a-short-interval-and-a-given-rate-of-decrease}{Theorem}. If one asks for a radial function \(f\), then by a theorem of L.~Wei \cite{MA.2.14:LWei26} it is necessary and sufficient that the condition of \unitnumber{ma:functions-on-r-n-with-spectrum-in-a-small-ball-and-a-given-radial-decrease}{Corollary} is satisfied by \(\max_{|x|=r}\omega(x)\). In general this is not necessary. For functions \(\omega\) with \(|\partial^\alpha\omega(x)|\le C(1+|x|)^{1-|\alpha|}\), \(|\alpha|\le3\), there is a theorem of Cohen \cite{MA.2.14:Coh25} with a weaker condition, in which \(\omega(x)\) is replaced by its mean value over the segment from \(\frac12x\) to \(2x\). It gives for every \(\varepsilon>0\) a function \(f\ne0\) with spectrum in the ball \(|\xi|\le\varepsilon\) and \(|f|\le e^{-c\varepsilon\omega}\), where \(c>0\) depends only on \(n\) and on the constants in the two conditions.
+
+(9) (\sectionnumber{ma:MA.2.12:n-fractaluncertainty}) How large is the best exponent \(\beta\) in \unitnumber{ma:the-fractal-uncertainty-principle-in-r-n}{Theorem}? The known general bounds are extremely small. In one variable Cohen and Dyatlov \cite{MA.2.14:CoDy26} proved an inequality with a better exponent for certain sets of dimension \(\delta\) with \(\frac25<\delta<\frac8{15}\). They derived from it that convex cocompact hyperbolic surfaces with this \(\delta\) have an essential spectral gap of the size \(\frac25-\frac34\delta-\varepsilon\). For \(\delta=\frac12\) this is \(\frac1{40}-\varepsilon\). For the operators that belong to these surfaces Wu and Peng \cite{MA.2.14:WuPe26} found a still better exponent. Their gap is \(\frac{4-7\delta}{12}-\varepsilon\) for \(\frac25<\delta<\frac47\), and so \(\frac1{24}-\varepsilon\) for \(\delta=\frac12\).
+
+(10) (\sectionnumber{ma:MA.2.13:n-restrictionkakeya}) Let \(n\ge3\), and let \(S\subset\mathbb R^n\) be a compact piece of a smooth hypersurface whose principal curvatures are different from \(0\) and do not all have the same sign. Does its extension operator satisfy \(\|Eg\|_{L^b(\mathbb R^n)}\le C\|g\|_{L^a(S)}\) for all \(a\) and \(b\) with \(b>\frac{2n}{n-1}\) and \(b\ge\frac{n+1}{n-1}a'\)? For the surface \(x_3=x_1x_2\) the answer is yes \cite{MA.2.14:Tem26}.
+
+(11) (\sectionnumber{ma:MA.2.13:n-localsmoothing} and \sectionnumber{ma:MA.2.13:n-restrictionkakeya}) What are the best powers of the logarithms in \unitnumber{ma:the-norm-in-space-and-time-of-waves-with-frequencies-of-size-n-at-the-critical-exponent}{Theorem} for \(n\ge2\) and in Theorems~\unitlink{ma:the-estimate-of-eg-for-the-sphere-on-balls-of-radius-r-at-the-critical-exponent}{\ref*{ma:the-estimate-of-eg-for-the-sphere-on-balls-of-radius-r-at-the-critical-exponent}} and~\unitlink{ma:the-bound-in-l-n-with-a-power-of-a-logarithm-for-the-kakeya-maximal-function}{\ref*{ma:the-bound-in-l-n-with-a-power-of-a-logarithm-for-the-kakeya-maximal-function}} for \(n\ge3\)? In the first theorem and in the second one they lie between \(\frac{n-1}{2n}\) and \(\frac{n-1}n\), by \unitnumber{ma:a-wave-that-focuses-at-a-point-shows-which-exponents-in-local-smoothing-are-necessary}{Example} and because \(\hat\sigma\) decreases like \(|x|^{-(n-1)/2}\). In the third one the power lies between \(\frac{n-1}n\) and \(\frac{2(n-1)}n\). For \(n=2\) the best powers in the last two theorems are \(\frac14\) and \(\frac12\). Goel \cite{MA.2.14:Goe26L} conjectures that in \unitnumber{ma:the-norm-in-space-and-time-of-waves-with-frequencies-of-size-n-at-the-critical-exponent}{Theorem} the smaller number is the right one.
+
+(12) (\sectionnumber{ma:MA.2.13:n-mizohatatakeuchi}) What is the smallest \(\alpha\) such that the inequality of Mizohata and Takeuchi for the paraboloid in \(\mathbb R^{n+1}\) and weights on \(0\le t\le R\) is true with the factor \(C_\varepsilon R^{\alpha+\varepsilon}\) on the right side? By \unitnumber{ma:weighted-estimates-for-schrodinger-s-equation-with-integrals-of-the-weight-over-lines}{Corollary} and \unitnumber{ma:the-conjecture-of-mizohata-and-takeuchi-is-false-for-every-hypersurface-that-is-not-flat}{Theorem} it is positive and at most \(\frac n{n+2}\).
+
+(13) (\sectionnumber{ma:MA.2.13:n-falconer}) Let \(E\subset\mathbb R^d\) be a compact set with the Hausdorff dimension larger than \(\frac d2\). Is there a point \(x\in E\) such that the set of the distances \(|x-y|\), \(y\in E\), has positive measure? By \unitnumber{ma:distances-from-one-point-to-a-set-of-large-dimension-have-positive-measure}{Theorem} this is so if the dimension is larger than \(\frac{d^2}{2d-1}\). The best numbers that we know are \(\frac54\) for \(d=2\) \cite{MA.2.14:GIOW20} and \(\frac d2+\frac14-\frac1{8d+4}\) for \(d\ge3\) \cite{MA.2.14:DORZ24}.
+
+(14) (\sectionnumber{ma:MA.2.14:n-triangular}) Let \(n\ge3\). Is there any inequality with constants independent of \(r\) and \(R\) for the form with the kernel \(\frac1{x_0+\dots+x_n}\), truncated to \(r<|x_0+\dots+x_n|<R\), and \(n+1\) functions of \(n\) variables? This form belongs to the integral of \(f_1(x+te_1)\cdots f_n(x+te_n)\,\frac{dt}t\) for functions on \(\mathbb R^n\), where the \(e_j\) are the unit vectors. If we replace \(te_j\) by \(t^je_j\), then there are such inequalities. For \(n=3\) this is due to Durcik, Fraccaroli and Roos \cite{MA.2.14:DFR26} and for all \(n\) to Le \cite{MA.2.14:LeV26}.
+
+\subsection*{What is not proved in this book}
+
+Some important theorems of harmonic analysis are only cited here. The theorem on functions with integrable \(|f|\log(1+|f|)\) (\sectionnumber{ma:MA.2.10:n-carlesontheorem}), the end point in Carleson's problem on Schr\"odinger's equation (\sectionnumber{ma:MA.2.13:n-schrodingermax}) and Falconer's conjecture (\unitnumber{ma:the-set-of-distances-has-positive-measure-if-the-dimension-is-larger-than-d2}{Theorem}) have long proofs. The same is true for decoupling along the curves \((v,v^2,\dots,v^n)\) and for the operator of Carleson with polynomials in place of linear functions. We have also left out Hardy spaces and singular integrals for measures without the doubling condition, and the oscillatory integrals with variable coefficients that belong to the wave equation on manifolds. They need Fourier integral operators and are treated in another book of this series.
+
+\subsection*{Notes}
+Of the papers \cite{MA.2.14:Lon26,MA.2.14:Lon26G,MA.2.14:CoDy26,MA.2.14:OALd26,MA.2.14:OARi26,MA.2.14:LSVW26,MA.2.14:LSSW26,MA.2.14:OATl26,MA.2.14:Hu26,MA.2.14:OADe26,MA.2.14:XChe26,MA.2.14:Goe26R,MA.2.14:Goe26L,MA.2.14:Tem26,MA.2.14:LWei26,MA.2.14:WYZZZ26,MA.2.14:ZWan26,MA.2.14:BaMa26,MA.2.14:CFLL26,MA.2.14:WuPe26,MA.2.14:DFR26,MA.2.14:LeV26} we have read the introductions or parts of them. The papers \cite{MA.2.14:Goe26R,MA.2.14:Goe26L,MA.2.14:BaMa26,MA.2.14:LeV26} say that their proofs are for the most part the work of language models. The older papers \cite{MA.2.14:DaSe91,MA.2.14:MMV96,MA.2.14:NTV14,MA.2.14:LSSU14,MA.2.14:Lac14,MA.2.14:Hyt18} are cited after \cite{MA.2.14:OARi26,MA.2.14:LSVW26}, \cite{MA.2.14:Kon00} after its abstract, and we have not seen \cite{MA.2.14:Nik27}. Question (3) goes back to Morrey, question (7) for balls is due to Haj\l asz and Onninen, question (10) to Stein, and question (14) is discussed in \cite{MA.2.14:Tao16C}.
+
+
+\begingroup
+\let\chapter\section
+\renewcommand{\bibname}{References}
+\begin{thebibliography}{WYZZZ26}
+\bibitem[CoDy26]{MA.2.14:CoDy26} A.~Cohen and S.~Dyatlov, \emph{A \(1/40\) spectral gap for surfaces with \(\delta=1/2\)}, preprint, 2026, arXiv:2609.30261.
+\bibitem[Coh25]{MA.2.14:Coh25} A.~Cohen, \emph{Fractal uncertainty in higher dimensions}, Ann. of Math. 202 (2025), 265--307.
+\bibitem[Hu26]{MA.2.14:Hu26} B.~Hu, \emph{Sparse domination and an extended \(L^p\) range for the trilinear Hilbert transform}, preprint, 2026, arXiv:2610.39096.
+\bibitem[KTZ15]{MA.2.14:KTZ15} V.~Kova\v c, C.~Thiele and P.~Zorin-Kranich, \emph{Dyadic triangular Hilbert transform of two general functions and one not too general function}, Forum Math. Sigma 3 (2015), e25.
+\bibitem[Kov11B]{MA.2.14:Kov11B} V.~Kova\v c, \emph{Bellman function technique for multilinear estimates and an application to generalized paraproducts}, Indiana Univ. Math. J. 60 (2011), 813--846.
+\bibitem[Kov12T]{MA.2.14:Kov12T} V.~Kova\v c, \emph{Boundedness of the twisted paraproduct}, Rev. Mat. Iberoam. 28 (2012), 1143--1164.
+\bibitem[Kov26E]{MA.2.14:Kov26E} V.~Kova\v c, \emph{Entangled singular integral forms associated with undirected graphs}, hexagon:2612.06564 (December 2026).
+\bibitem[DeTh10]{MA.2.14:DeTh10} C.~Demeter and C.~Thiele, \emph{On the two-dimensional bilinear Hilbert transform}, Amer. J. Math. 132 (2010), 201--256.
+\bibitem[Thi02]{MA.2.14:Thi02} C.~Thiele, \emph{A uniform estimate}, Ann. of Math. (2) 156 (2002), 519--563.
+\bibitem[Goe26L]{MA.2.14:Goe26L} D.~Goel, \emph{The endpoint local smoothing conjecture holds in three and higher dimensions}, hexagon:2612.09746 (December 2026).
+\bibitem[Goe26R]{MA.2.14:Goe26R} D.~Goel, \emph{Stein's (1979) restriction conjecture proven in its last open case for positively curved hypersurfaces}, hexagon:2612.05947 (December 2026).
+\bibitem[NTV14]{MA.2.14:NTV14} F.~Nazarov, X.~Tolsa and A.~Volberg, \emph{On the uniform rectifiability of AD-regular measures with bounded Riesz transform operator: the case of codimension \(1\)}, Acta Math. 213 (2014), 237--321.
+\bibitem[Tem26]{MA.2.14:Tem26} F.~Temur, \emph{Fourier restriction for the hyperbolic paraboloid in three dimensions}, preprint, 2026, arXiv:2612.41542.
+\bibitem[Far00]{MA.2.14:Far00} H.~M. Farag, \emph{Curvatures of the Melnikov type, Hausdorff dimension, rectifiability, and singular integrals on \(\mathbb R^n\)}, Pacific J. Math. 196 (2000), 317--339.
+\bibitem[DaSe91]{MA.2.14:DaSe91} G.~David and S.~Semmes, \emph{Singular integrals and rectifiable sets in \(\mathbb R^n\): au-del\`a des graphes lipschitziens}, Ast\'erisque 193 (1991).
+\bibitem[UrWa22]{MA.2.14:UrWa22} G.~Uraltsev and M.~Warcha\l ski, \emph{The full range of uniform bounds for the bilinear Hilbert transform}, preprint, 2022, arXiv:2205.09851.
+\bibitem[CFLL26]{MA.2.14:CFLL26} J.~Chen, D.~Fan, S.~Lin and Z.~Liu, \emph{The Lusin conjecture on \(\mathbb R^n\) and a weak-type criterion}, hexagon:2612.12888 (December 2026).
+\bibitem[LSSW26]{MA.2.14:LSSW26} J.~Li, E.~T.~Sawyer, C.-Y.~Shen and B.~D.~Wick, \emph{Quadratic testing for the Hilbert transform and the Riesz transforms}, preprint, 2026, arXiv:2612.37913.
+\bibitem[LSVW26]{MA.2.14:LSVW26} J.~Li, C.-Y.~Shen, A.~Volberg and B.~D.~Wick, \emph{Two-weight \(T1\) theorem for the Riesz transform}, preprint, 2026, arXiv:2612.32079.
+\bibitem[Wei25]{MA.2.14:Wei25} J.~Weigt, \emph{The variation of the uncentered maximal operator with respect to cubes}, J. Eur. Math. Soc. 27 (2025), 2531--2570.
+\bibitem[GrLi04]{MA.2.14:GrLi04} L.~Grafakos and X.~Li, \emph{Uniform bounds for the bilinear Hilbert transforms. I}, Ann. of Math. (2) 159 (2004), 889--933.
+\bibitem[GIOW20]{MA.2.14:GIOW20} L.~Guth, A.~Iosevich, Y.~Ou and H.~Wang, \emph{On Falconer's distance set problem in the plane}, Invent. Math. 219 (2020), 779--830.
+\bibitem[LWei26]{MA.2.14:LWei26} L.~Wei, \emph{Radial Beurling--Malliavin multipliers: a characterization and sharp logarithmic criteria}, preprint, 2026, arXiv:2611.35593.
+\bibitem[LeV26]{MA.2.14:LeV26} L.~V.~H. Le, \emph{Curved simplex Hilbert transforms in every dimension \(N\ge4\) and anisotropic twisted paraproducts}, hexagon:2612.06265 (December 2026).
+\bibitem[BaMa26]{MA.2.14:BaMa26} M.~Barchiesi and C.~Mantegazza, \emph{Quasiconvexity and polyconvexity of homogeneous isotropic integrands in the plane}, hexagon:2612.04774 (December 2026).
+\bibitem[LSSU14]{MA.2.14:LSSU14} M.~T.~Lacey, E.~T.~Sawyer, C.-Y.~Shen and I.~Uriarte-Tuero, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, I}, Duke Math. J. 163 (2014), 2795--2820.
+\bibitem[Lac14]{MA.2.14:Lac14} M.~T.~Lacey, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, II}, Duke Math. J. 163 (2014), 2821--2840.
+\bibitem[Nik27]{MA.2.14:Nik27} O.~Nikodym, \emph{Sur la mesure des ensembles plans dont tous les points sont rectilin\'eairement accessibles}, Fund. Math. 10 (1927), 116--168.
+\bibitem[OADe26]{MA.2.14:OADe26} OpenAI, \emph{Diagonal Fourier extension for positively curved surfaces in three dimensions}, manuscript, 24 September 2026, \url{https://github.com/openai/math}.
+\bibitem[OAIF26]{MA.2.14:OAIF26} OpenAI, \emph{Almost-everywhere Fourier convergence in \(L\log L\)}, manuscript, 23 September 2026, \url{https://github.com/openai/math}.
+\bibitem[OALd26]{MA.2.14:OALd26} OpenAI, \emph{A uniform Hilbert transform estimate for Lipschitz directions}, manuscript, 25 September 2026, \url{https://github.com/openai/math}.
+\bibitem[OARi26]{MA.2.14:OARi26} OpenAI, \emph{Riesz transforms and uniform rectifiability in higher codimension}, manuscript, 24 September 2026, \url{https://github.com/openai/math}.
+\bibitem[OATd26]{MA.2.14:OATd26} OpenAI, \emph{An \(L^3\) bound for the dyadic triangular Hilbert form}, manuscript, 5 October 2026, \url{https://github.com/openai/math}.
+\bibitem[OATl26]{MA.2.14:OATl26} OpenAI, \emph{An \(L^3\) bound for the trilinear Hilbert transform}, manuscript, 5 October 2026, \url{https://github.com/openai/math}.
+\bibitem[OATr26]{MA.2.14:OATr26} OpenAI, \emph{The maximal triangular Hilbert transform at the symmetric point}, manuscript, 24 September 2026, \url{https://github.com/openai/math}.
+\bibitem[OATv26]{MA.2.14:OATv26} OpenAI, \emph{Annular variation of the triangular Hilbert transform at the symmetric point}, manuscript, 5 October 2026, \url{https://github.com/openai/math}.
+\bibitem[DFR26]{MA.2.14:DFR26} P.~Durcik, M.~Fraccaroli and J.~Roos, \emph{A curved three-dimensional simplex Hilbert transform}, preprint, 2026, arXiv:2610.24850.
+\bibitem[DKT19]{MA.2.14:DKT19} P.~Durcik, V.~Kova\v c and C.~Thiele, \emph{Power-type cancellation for the simplex Hilbert transform}, J. Anal. Math. 139 (2019), 67--82.
+\bibitem[MMV96]{MA.2.14:MMV96} P.~Mattila, M.~S.~Melnikov and J.~Verdera, \emph{The Cauchy integral, analytic capacity, and uniform rectifiability}, Ann. of Math. (2) 144 (1996), 127--136.
+\bibitem[WuPe26]{MA.2.14:WuPe26} P.~Wu and Q.~Peng, \emph{Essential spectral gaps for convex cocompact hyperbolic surfaces with \(2/5<\delta<4/7\)}, hexagon:2612.10012 (December 2026).
+\bibitem[ZoK17]{MA.2.14:ZoK17} P.~Zorin-Kranich, \emph{Cancellation for the simplex Hilbert transform}, Math. Res. Lett. 24 (2017), 581--592.
+\bibitem[BaOs26]{MA.2.14:BaOs26} R.~Ba\~nuelos and A.~Os\k{e}kowski, \emph{An exposition on Stein's \(L^p\) inequality for the vector of Riesz transforms}, preprint, 2026, arXiv:2612.45083.
+\bibitem[Kon00]{MA.2.14:Kon00} S.~V.~Konyagin, \emph{On everywhere divergence of trigonometric Fourier series}, Sb. Math. 191 (2000), 97--120.
+\bibitem[Hyt18]{MA.2.14:Hyt18} T.~P.~Hyt\"onen, \emph{The two-weight inequality for the Hilbert transform with general measures}, Proc. Lond. Math. Soc. (3) 117 (2018), 483--526.
+\bibitem[Tao16C]{MA.2.14:Tao16C} T.~Tao, \emph{Cancellation for the multilinear Hilbert transform}, Collect. Math. 67 (2016), 191--206.
+\bibitem[LLWW26]{MA.2.14:LLWW26} W.~Li, B.~Liu, H.~Wang and S.~Wu, \emph{The triangular Hilbert transform: the full H\"older range and maximal truncations}, preprint, 2026, arXiv:2612.22040.
+\bibitem[ZWan26]{MA.2.14:ZWan26} Zhouzhe Wang, \emph{The Lebesgue differentiation theorem under renorming in infinite dimensions}, preprint, 2026, arXiv:2612.20851.
+\bibitem[XChe26]{MA.2.14:XChe26} X.~Chen, \emph{Critical local smoothing for convex homogeneous phases, with applications to Fourier restriction and Bochner--Riesz means}, preprint, 4 November 2026, Zenodo 23965051.
+\bibitem[DORZ24]{MA.2.14:DORZ24} X.~Du, Y.~Ou, K.~Ren and R.~Zhang, \emph{New improvement to Falconer distance set problem in higher dimensions}, preprint, 2023, arXiv:2309.04103.
+\bibitem[PTZ26A]{MA.2.14:PTZ26A} Y.~Peng, H.~Tang and Z.~Zheng, \emph{A square-root lower bound for centered cubes from finite product grids}, hexagon:2612.03476 (December 2026).
+\bibitem[Lon26]{MA.2.14:Lon26} Z.~Long, \emph{Zygmund's differentiation conjecture and directional Hilbert transforms}, preprint, 2026, arXiv:2612.22769.
+\bibitem[Lon26G]{MA.2.14:Lon26G} Z.~Long, \emph{Endpoint gradient bounds for centered convex maximal operators and probability kernels}, preprint, 2026, arXiv:2610.35760.
+\bibitem[WYZZZ26]{MA.2.14:WYZZZ26} Z.~Wang, J.~Yu, F.~Zhang, X.~Zhang and S.~Zhao, \emph{The Lebesgue differentiation theorem in infinite dimensions}, preprint, 2026, arXiv:2612.15441.
+\end{thebibliography}
+\endgroup
